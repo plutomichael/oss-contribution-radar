@@ -1,0 +1,1278 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-12T19:00:48.036820+00:00",
+  "projects": [
+    {
+      "id": "fastapi--fastapi",
+      "name": "fastapi",
+      "full_name": "fastapi/fastapi",
+      "owner": "fastapi",
+      "repo_url": "https://github.com/fastapi/fastapi",
+      "description": "FastAPI framework, high performance, easy to learn, fast to code, ready for production",
+      "primary_language": "Python",
+      "languages": [],
+      "topics": [
+        "api",
+        "async",
+        "fastapi",
+        "framework",
+        "json",
+        "json-schema",
+        "openapi",
+        "pydantic",
+        "python",
+        "rest",
+        "sse",
+        "streaming",
+        "web",
+        "websockets"
+      ],
+      "license": "MIT",
+      "stars": 105350,
+      "forks": 10384,
+      "open_issues": 45,
+      "last_push_at": "2026-12-11T22:44:54Z",
+      "archived": false,
+      "homepage_url": "https://fastapi.tiangolo.com/",
+      "good_first_issue_count": 0,
+      "help_wanted_count": 0,
+      "labels": [
+        "good first issue",
+        "good-first-issue",
+        "beginner",
+        "beginner-friendly",
+        "easy",
+        "easy pickings",
+        "low-hanging-fruit",
+        "first-timers-only",
+        "starter",
+        "help wanted",
+        "help-wanted",
+        "up-for-grabs",
+        "documentation"
+      ],
+      "difficulty": 1,
+      "difficulty_reason": "Excellent docs, many beginner issues, async Python APIs.",
+      "data_quality": "full",
+      "contributing": {
+        "guide_url": "https://api.github.com/repos/fastapi/fastapi/contents/CONTRIBUTING.md",
+        "steps": [
+          "Fork the repository, create a topic branch, and make a focused change.",
+          "Run the project's test suite locally before opening a pull request.",
+          "Open a PR describing the problem, your change, and how you tested it."
+        ],
+        "prerequisites": [
+          "GitHub account"
+        ],
+        "gotchas": [],
+        "summary": null
+      },
+      "requires_cla": null,
+      "newcomer_stats": {
+        "sample_size": 60,
+        "sample_window_days": 365,
+        "first_time_merged_count": 46,
+        "median_hours_first_response": 0.2,
+        "median_days_to_merge": 0.6,
+        "computed_at": "2026-12-12T19:00:48.036820+00:00",
+        "method": "Newest 60 merged PRs (merged within 365d) via GraphQL; first-timer = aliased search finds no earlier PR by same author in repo before this PR's creation; first response = earliest non-author comment/review. Medians null if <5 first-timers.",
+        "examples": [
+          {
+            "number": 16905,
+            "title": "\ud83d\udd16 Release version 0.168.0",
+            "url": "https://github.com/fastapi/fastapi/pull/16905",
+            "author_login": "pr-submit",
+            "merged_at": "2026-12-11T22:44:10Z",
+            "time_to_first_response_hours": 0.1,
+            "time_to_merge_hours": 0.2
+          },
+          {
+            "number": 16901,
+            "title": "\ud83d\udd16 Release version 0.167.0",
+            "url": "https://github.com/fastapi/fastapi/pull/16901",
+            "author_login": "pr-submit",
+            "merged_at": "2026-12-10T18:06:03Z",
+            "time_to_first_response_hours": 0.0,
+            "time_to_merge_hours": 0.3
+          },
+          {
+            "number": 16893,
+            "title": "\ud83d\udd16 Release version 0.166.0",
+            "url": "https://github.com/fastapi/fastapi/pull/16893",
+            "author_login": "pr-submit",
+            "merged_at": "2026-12-09T00:19:14Z",
+            "time_to_first_response_hours": 0.1,
+            "time_to_merge_hours": 0.2
+          },
+          {
+            "number": 16882,
+            "title": "\ud83d\udd16 Release version 0.165.2",
+            "url": "https://github.com/fastapi/fastapi/pull/16882",
+            "author_login": "pr-submit",
+            "merged_at": "2026-12-05T12:23:58Z",
+            "time_to_first_response_hours": 0.1,
+            "time_to_merge_hours": 0.2
+          },
+          {
+            "number": 16862,
+            "title": "\ud83d\udd16 Release version 0.165.1",
+            "url": "https://github.com/fastapi/fastapi/pull/16862",
+            "author_login": "pr-submit",
+            "merged_at": "2026-12-03T13:10:02Z",
+            "time_to_first_response_hours": 0.1,
+            "time_to_merge_hours": 0.2
+          },
+          {
+            "number": 16855,
+            "title": "\ud83d\udc65 Update FastAPI GitHub topic repositories",
+            "url": "https://github.com/fastapi/fastapi/pull/16855",
+            "author_login": "pr-submit",
+            "merged_at": "2026-12-01T13:18:55Z",
+            "time_to_first_response_hours": 0.3,
+            "time_to_merge_hours": 0.8
+          },
+          {
+            "number": 16854,
+            "title": "\u2b06 Bump pre-commit hooks",
+            "url": "https://github.com/fastapi/fastapi/pull/16854",
+            "author_login": "pr-submit",
+            "merged_at": "2026-12-02T11:48:56Z",
+            "time_to_first_response_hours": null,
+            "time_to_merge_hours": 23.4
+          },
+          {
+            "number": 16853,
+            "title": "\u2b06 Bump annotated-doc from 0.0.5 to 0.0.7",
+            "url": "https://github.com/fastapi/fastapi/pull/16853",
+            "author_login": "dependabot",
+            "merged_at": "2026-12-02T12:06:21Z",
+            "time_to_first_response_hours": 0.2,
+            "time_to_merge_hours": 23.8
+          },
+          {
+            "number": 16852,
+            "title": "\u2b06 Bump typing-inspection from 0.4.4 to 0.4.5",
+            "url": "https://github.com/fastapi/fastapi/pull/16852",
+            "author_login": "dependabot",
+            "merged_at": "2026-12-02T11:53:21Z",
+            "time_to_first_response_hours": 0.2,
+            "time_to_merge_hours": 23.6
+          },
+          {
+            "number": 16851,
+            "title": "\u2b06 Bump python-multipart from 0.0.32 to 0.0.34",
+            "url": "https://github.com/fastapi/fastapi/pull/16851",
+            "author_login": "dependabot",
+            "merged_at": "2026-12-02T12:19:25Z",
+            "time_to_first_response_hours": 0.1,
+            "time_to_merge_hours": 24.0
+          }
+        ]
+      },
+      "ways_to_contribute": [
+        {
+          "type": "triage",
+          "title": "Triage and reproduce issues",
+          "description": "Confirm bug reports, add minimal reproductions, and improve issue titles \u2014 valued before code.",
+          "labels": [],
+          "open_count": null,
+          "search_url": "https://github.com/fastapi/fastapi/issues",
+          "difficulty": 1
+        }
+      ],
+      "source": {
+        "github_updated_at": "2026-12-12T16:26:10Z",
+        "analyzed_at": "2026-12-12T19:00:48.036820+00:00",
+        "analyzer_version": "hermes-radar-1"
+      },
+      "last_researched_at": "2026-12-12"
+    },
+    {
+      "id": "django--django",
+      "name": "django",
+      "full_name": "django/django",
+      "owner": "django",
+      "repo_url": "https://github.com/django/django",
+      "description": "The Web framework for perfectionists with deadlines.",
+      "primary_language": "Python",
+      "languages": [],
+      "topics": [
+        "apps",
+        "django",
+        "framework",
+        "models",
+        "orm",
+        "python",
+        "templates",
+        "views",
+        "web"
+      ],
+      "license": "BSD-3-Clause",
+      "stars": 91307,
+      "forks": 34893,
+      "open_issues": 531,
+      "last_push_at": "2026-12-12T14:53:47Z",
+      "archived": false,
+      "homepage_url": "https://www.djangoproject.com/",
+      "good_first_issue_count": 0,
+      "help_wanted_count": 0,
+      "labels": [
+        "good first issue",
+        "good-first-issue",
+        "beginner",
+        "beginner-friendly",
+        "easy",
+        "easy pickings",
+        "low-hanging-fruit",
+        "first-timers-only",
+        "starter",
+        "help wanted",
+        "help-wanted",
+        "up-for-grabs",
+        "documentation"
+      ],
+      "difficulty": 2,
+      "difficulty_reason": "Batteries-included framework; formal ticket workflow, very welcoming docs.",
+      "data_quality": "full",
+      "contributing": {
+        "guide_url": "https://api.github.com/repos/django/django/contents/CONTRIBUTING.rst",
+        "steps": [
+          "Fork the repository, create a topic branch, and make a focused change.",
+          "Run the project's test suite locally before opening a pull request.",
+          "Open a PR describing the problem, your change, and how you tested it."
+        ],
+        "prerequisites": [
+          "GitHub account"
+        ],
+        "gotchas": [],
+        "summary": null
+      },
+      "requires_cla": null,
+      "newcomer_stats": {
+        "sample_size": 60,
+        "sample_window_days": 365,
+        "first_time_merged_count": 9,
+        "median_hours_first_response": 12.2,
+        "median_days_to_merge": 1.4,
+        "computed_at": "2026-12-12T19:00:48.036820+00:00",
+        "method": "Newest 60 merged PRs (merged within 365d) via GraphQL; first-timer = aliased search finds no earlier PR by same author in repo before this PR's creation; first response = earliest non-author comment/review. Medians null if <5 first-timers.",
+        "examples": [
+          {
+            "number": 22443,
+            "title": "Refs #37600 -- Documented installation of documentation requirements.",
+            "url": "https://github.com/django/django/pull/22443",
+            "author_login": "Abhijeetb0",
+            "merged_at": "2026-12-12T14:53:48Z",
+            "time_to_first_response_hours": 2.4,
+            "time_to_merge_hours": 0.4
+          },
+          {
+            "number": 22417,
+            "title": "Fixed #37590 -- Removed outdated timedelta mention from Task.run_after docs.",
+            "url": "https://github.com/django/django/pull/22417",
+            "author_login": "driftwright",
+            "merged_at": "2026-12-08T20:04:39Z",
+            "time_to_first_response_hours": 4.9,
+            "time_to_merge_hours": 8.2
+          },
+          {
+            "number": 22404,
+            "title": "Fixed #37578 -- Fixed timesince() and timeuntil() when the pivot falls in February of a leap year.",
+            "url": "https://github.com/django/django/pull/22404",
+            "author_login": "Pranjul-00",
+            "merged_at": "2026-12-11T09:54:40Z",
+            "time_to_first_response_hours": 32.8,
+            "time_to_merge_hours": 116.6
+          },
+          {
+            "number": 22370,
+            "title": "Fixed #37555 -- Fixed handling of CSRF + non UTF-8 encodings.",
+            "url": "https://github.com/django/django/pull/22370",
+            "author_login": "tuchfarber",
+            "merged_at": "2026-12-09T18:55:09Z",
+            "time_to_first_response_hours": 171.7,
+            "time_to_merge_hours": 219.4
+          },
+          {
+            "number": 22350,
+            "title": "Fixed #37352 -- Made ServerFormatter.uses_server_time() style-agnostic.",
+            "url": "https://github.com/django/django/pull/22350",
+            "author_login": "HushmKun",
+            "merged_at": "2026-12-07T19:17:48Z",
+            "time_to_first_response_hours": 93.6,
+            "time_to_merge_hours": 237.4
+          },
+          {
+            "number": 22340,
+            "title": "Fixed #37538, Refs CVE-2026-84429 -- Ignored unparsable media ranges in Accept headers.",
+            "url": "https://github.com/django/django/pull/22340",
+            "author_login": "Kingsley1116",
+            "merged_at": "2026-11-27T08:37:29Z",
+            "time_to_first_response_hours": 12.2,
+            "time_to_merge_hours": 32.9
+          },
+          {
+            "number": 22308,
+            "title": "Fixed #37517 -- Corrected parameter names in password hashers docs.",
+            "url": "https://github.com/django/django/pull/22308",
+            "author_login": "farisbasha",
+            "merged_at": "2026-11-26T13:39:13Z",
+            "time_to_first_response_hours": 1.8,
+            "time_to_merge_hours": 169.2
+          },
+          {
+            "number": 22269,
+            "title": "Fixed #37489 -- Added comment documenting Field.template_name.",
+            "url": "https://github.com/django/django/pull/22269",
+            "author_login": "zishankadri",
+            "merged_at": "2026-11-10T12:53:01Z",
+            "time_to_first_response_hours": 19.8,
+            "time_to_merge_hours": 21.9
+          },
+          {
+            "number": 22257,
+            "title": "Fixed #37482 -- Corrected parse_time() docs about UTC offsets.",
+            "url": "https://github.com/django/django/pull/22257",
+            "author_login": "ines-besrour",
+            "merged_at": "2026-11-06T14:38:17Z",
+            "time_to_first_response_hours": 0.0,
+            "time_to_merge_hours": 0.7
+          }
+        ]
+      },
+      "ways_to_contribute": [
+        {
+          "type": "triage",
+          "title": "Triage and reproduce issues",
+          "description": "Confirm bug reports, add minimal reproductions, and improve issue titles \u2014 valued before code.",
+          "labels": [],
+          "open_count": null,
+          "search_url": "https://github.com/django/django/issues",
+          "difficulty": 1
+        }
+      ],
+      "source": {
+        "github_updated_at": "2026-12-12T16:22:43Z",
+        "analyzed_at": "2026-12-12T19:00:48.036820+00:00",
+        "analyzer_version": "hermes-radar-1"
+      },
+      "last_researched_at": "2026-12-12"
+    },
+    {
+      "id": "pallets--flask",
+      "name": "flask",
+      "full_name": "pallets/flask",
+      "owner": "pallets",
+      "repo_url": "https://github.com/pallets/flask",
+      "description": "The Python micro framework for building web applications.",
+      "primary_language": "Python",
+      "languages": [],
+      "topics": [
+        "flask",
+        "jinja",
+        "pallets",
+        "python",
+        "web-framework",
+        "werkzeug",
+        "wsgi"
+      ],
+      "license": "BSD-3-Clause",
+      "stars": 74614,
+      "forks": 17345,
+      "open_issues": 4,
+      "last_push_at": "2026-10-30T15:05:22Z",
+      "archived": false,
+      "homepage_url": "https://flask.palletsprojects.com",
+      "good_first_issue_count": 0,
+      "help_wanted_count": 0,
+      "labels": [
+        "good first issue",
+        "good-first-issue",
+        "beginner",
+        "beginner-friendly",
+        "easy",
+        "easy pickings",
+        "low-hanging-fruit",
+        "first-timers-only",
+        "starter",
+        "help wanted",
+        "help-wanted",
+        "up-for-grabs",
+        "documentation"
+      ],
+      "difficulty": 1,
+      "difficulty_reason": "Small core team, focused microframework, beginner-friendly issues.",
+      "data_quality": "sparse",
+      "contributing": {
+        "guide_url": "https://api.github.com/repos/pallets/flask/contents/docs/contributing.rst",
+        "steps": [
+          "Fork the repository, create a topic branch, and make a focused change.",
+          "Run the project's test suite locally before opening a pull request.",
+          "Open a PR describing the problem, your change, and how you tested it."
+        ],
+        "prerequisites": [
+          "GitHub account"
+        ],
+        "gotchas": [],
+        "summary": null
+      },
+      "requires_cla": null,
+      "newcomer_stats": {
+        "sample_size": 19,
+        "sample_window_days": 365,
+        "first_time_merged_count": 4,
+        "median_hours_first_response": null,
+        "median_days_to_merge": null,
+        "computed_at": "2026-12-12T19:00:48.036820+00:00",
+        "method": "Newest 60 merged PRs (merged within 365d) via GraphQL; first-timer = aliased search finds no earlier PR by same author in repo before this PR's creation; first response = earliest non-author comment/review. Medians null if <5 first-timers.",
+        "examples": [
+          {
+            "number": 6096,
+            "title": "Fix `.partition(\":\")` usage on potential IPv6 addresses",
+            "url": "https://github.com/pallets/flask/pull/6096",
+            "author_login": "lkk7",
+            "merged_at": "2026-08-11T19:48:41Z",
+            "time_to_first_response_hours": 2.0,
+            "time_to_merge_hours": 676.3
+          },
+          {
+            "number": 6095,
+            "title": "Replace the use of private `monkeypatch` fixture API",
+            "url": "https://github.com/pallets/flask/pull/6095",
+            "author_login": "mgorny",
+            "merged_at": "2026-07-30T17:05:05Z",
+            "time_to_first_response_hours": 0.1,
+            "time_to_merge_hours": 390.7
+          },
+          {
+            "number": 5865,
+            "title": "Increase required flit_core version to 3.11",
+            "url": "https://github.com/pallets/flask/pull/5865",
+            "author_login": "marcows",
+            "merged_at": "2026-01-25T03:04:07Z",
+            "time_to_first_response_hours": null,
+            "time_to_merge_hours": 923.7
+          },
+          {
+            "number": 5827,
+            "title": "clarify 415 vs 400 errors for request.json",
+            "url": "https://github.com/pallets/flask/pull/5827",
+            "author_login": "adityasah104",
+            "merged_at": "2026-01-25T02:46:57Z",
+            "time_to_first_response_hours": 1304.0,
+            "time_to_merge_hours": 2587.7
+          }
+        ]
+      },
+      "ways_to_contribute": [
+        {
+          "type": "triage",
+          "title": "Triage and reproduce issues",
+          "description": "Confirm bug reports, add minimal reproductions, and improve issue titles \u2014 valued before code.",
+          "labels": [],
+          "open_count": null,
+          "search_url": "https://github.com/pallets/flask/issues",
+          "difficulty": 1
+        }
+      ],
+      "source": {
+        "github_updated_at": "2026-12-12T16:16:44Z",
+        "analyzed_at": "2026-12-12T19:00:48.036820+00:00",
+        "analyzer_version": "hermes-radar-1"
+      },
+      "last_researched_at": "2026-12-12"
+    },
+    {
+      "id": "vitejs--vite",
+      "name": "vite",
+      "full_name": "vitejs/vite",
+      "owner": "vitejs",
+      "repo_url": "https://github.com/vitejs/vite",
+      "description": "Next generation frontend tooling. It's fast!",
+      "primary_language": "TypeScript",
+      "languages": [],
+      "topics": [
+        "build-tool",
+        "dev-server",
+        "frontend",
+        "hmr",
+        "vite"
+      ],
+      "license": "MIT",
+      "stars": 84521,
+      "forks": 9360,
+      "open_issues": 871,
+      "last_push_at": "2026-12-11T10:10:10Z",
+      "archived": false,
+      "homepage_url": "http://vite.dev",
+      "good_first_issue_count": 0,
+      "help_wanted_count": 0,
+      "labels": [
+        "good first issue",
+        "good-first-issue",
+        "beginner",
+        "beginner-friendly",
+        "easy",
+        "easy pickings",
+        "low-hanging-fruit",
+        "first-timers-only",
+        "starter",
+        "help wanted",
+        "help-wanted",
+        "up-for-grabs",
+        "documentation"
+      ],
+      "difficulty": 2,
+      "difficulty_reason": "Next-gen frontend tooling; active maintainer reviews.",
+      "data_quality": "full",
+      "contributing": {
+        "guide_url": "https://api.github.com/repos/vitejs/vite/contents/CONTRIBUTING.md",
+        "steps": [
+          "Run `pnpm i` in Vite's root folder.",
+          "Run `pnpm run build` in Vite's root folder.",
+          "If you are developing Vite itself, you can go to `packages/vite` and run `pnpm run dev` to automatically rebuild Vite whenever you change its code.",
+          "Run `pnpm run docs` in Vite's root folder.",
+          "Click the \"Run and Debug\" icon in the activity bar of the editor, which opens the _Run and Debug view_.",
+          "Click the \"JavaScript Debug Terminal\" button in the _Run and Debug view_, which opens a terminal in VS Code."
+        ],
+        "prerequisites": [
+          "GitHub account"
+        ],
+        "gotchas": [],
+        "summary": "# Vite Contributing Guide  Hi! We're really excited that you're interested in contributing to Vite! Before submitting your contribution, please read through the following guide. We also suggest you read the [Project Philosophy](https://vite.dev/guide/philosophy) in our documentation.  ## Repo Setup  To develop locally, fork the Vite repository and clone it in your local machine. The Vite repo is a monorepo using pnpm workspaces. The package manager used to install and link dependencies must be [pnpm](https://pnpm.io/). You can find the required pnpm version in `package.json` under the `package"
+      },
+      "requires_cla": false,
+      "newcomer_stats": {
+        "sample_size": 60,
+        "sample_window_days": 365,
+        "first_time_merged_count": 15,
+        "median_hours_first_response": 9.2,
+        "median_days_to_merge": 0.2,
+        "computed_at": "2026-12-12T19:00:48.036820+00:00",
+        "method": "Newest 60 merged PRs (merged within 365d) via GraphQL; first-timer = aliased search finds no earlier PR by same author in repo before this PR's creation; first response = earliest non-author comment/review. Medians null if <5 first-timers.",
+        "examples": [
+          {
+            "number": 24385,
+            "title": "release: plugin-legacy@8.2.5",
+            "url": "https://github.com/vitejs/vite/pull/24385",
+            "author_login": "github-actions",
+            "merged_at": "2026-12-10T10:25:49Z",
+            "time_to_first_response_hours": null,
+            "time_to_merge_hours": 0.0
+          },
+          {
+            "number": 24361,
+            "title": "docs: update module preload link in backend guide",
+            "url": "https://github.com/vitejs/vite/pull/24361",
+            "author_login": "Flaybe",
+            "merged_at": "2026-12-09T03:58:33Z",
+            "time_to_first_response_hours": 0.8,
+            "time_to_merge_hours": 14.6
+          },
+          {
+            "number": 24359,
+            "title": "release: v8.4.2",
+            "url": "https://github.com/vitejs/vite/pull/24359",
+            "author_login": "github-actions",
+            "merged_at": "2026-12-08T07:57:38Z",
+            "time_to_first_response_hours": null,
+            "time_to_merge_hours": 0.0
+          },
+          {
+            "number": 24341,
+            "title": "fix(deps): update rolldown-related dependencies",
+            "url": "https://github.com/vitejs/vite/pull/24341",
+            "author_login": "renovate",
+            "merged_at": "2026-12-07T11:25:55Z",
+            "time_to_first_response_hours": 1.9,
+            "time_to_merge_hours": 1.9
+          },
+          {
+            "number": 24335,
+            "title": "fix(deps): update all non-major dependencies",
+            "url": "https://github.com/vitejs/vite/pull/24335",
+            "author_login": "renovate",
+            "merged_at": "2026-12-07T11:08:32Z",
+            "time_to_first_response_hours": 9.2,
+            "time_to_merge_hours": 9.4
+          },
+          {
+            "number": 24333,
+            "title": "chore(deps): bump minimatch from 11.0.8 to 11.0.10",
+            "url": "https://github.com/vitejs/vite/pull/24333",
+            "author_login": "dependabot",
+            "merged_at": "2026-12-07T11:09:35Z",
+            "time_to_first_response_hours": 13.6,
+            "time_to_merge_hours": 13.6
+          },
+          {
+            "number": 24286,
+            "title": "release: v8.4.1",
+            "url": "https://github.com/vitejs/vite/pull/24286",
+            "author_login": "github-actions",
+            "merged_at": "2026-12-02T03:19:43Z",
+            "time_to_first_response_hours": null,
+            "time_to_merge_hours": 0.0
+          },
+          {
+            "number": 24270,
+            "title": "chore(deps): bump cross-spawn from 7.0.6 to 7.1.2",
+            "url": "https://github.com/vitejs/vite/pull/24270",
+            "author_login": "dependabot",
+            "merged_at": "2026-12-02T08:17:08Z",
+            "time_to_first_response_hours": 2.5,
+            "time_to_merge_hours": 25.4
+          },
+          {
+            "number": 24252,
+            "title": "fix(deps): update all non-major dependencies",
+            "url": "https://github.com/vitejs/vite/pull/24252",
+            "author_login": "renovate",
+            "merged_at": "2026-11-30T06:46:26Z",
+            "time_to_first_response_hours": 0.0,
+            "time_to_merge_hours": 5.2
+          },
+          {
+            "number": 24246,
+            "title": "fix(dev): set `external: false` by default for `this.resolve`",
+            "url": "https://github.com/vitejs/vite/pull/24246",
+            "author_login": "jipeng6036-del",
+            "merged_at": "2026-11-30T10:06:06Z",
+            "time_to_first_response_hours": 55.4,
+            "time_to_merge_hours": 55.4
+          }
+        ]
+      },
+      "ways_to_contribute": [
+        {
+          "type": "docs",
+          "title": "Improve documentation",
+          "description": "Open documentation issues \u2014 often the fastest first merged PR.",
+          "labels": [
+            "documentation"
+          ],
+          "open_count": 15,
+          "search_url": "https://github.com/vitejs/vite/issues?q=is%3Aissue+is%3Aopen+label%3Adocumentation",
+          "difficulty": 1
+        },
+        {
+          "type": "triage",
+          "title": "Triage and reproduce issues",
+          "description": "Confirm bug reports, add minimal reproductions, and improve issue titles \u2014 valued before code.",
+          "labels": [],
+          "open_count": null,
+          "search_url": "https://github.com/vitejs/vite/issues",
+          "difficulty": 1
+        }
+      ],
+      "source": {
+        "github_updated_at": "2026-12-12T19:00:45Z",
+        "analyzed_at": "2026-12-12T19:00:48.036820+00:00",
+        "analyzer_version": "hermes-radar-1"
+      },
+      "last_researched_at": "2026-12-12"
+    },
+    {
+      "id": "vuejs--core",
+      "name": "core",
+      "full_name": "vuejs/core",
+      "owner": "vuejs",
+      "repo_url": "https://github.com/vuejs/core",
+      "description": "\ud83d\udd96 Vue.js is a progressive, incrementally-adoptable JavaScript framework for building UI on the web.",
+      "primary_language": "TypeScript",
+      "languages": [],
+      "topics": [],
+      "license": "MIT",
+      "stars": 55153,
+      "forks": 9330,
+      "open_issues": 960,
+      "last_push_at": "2026-12-12T15:49:52Z",
+      "archived": false,
+      "homepage_url": "https://vuejs.org/",
+      "good_first_issue_count": 0,
+      "help_wanted_count": 0,
+      "labels": [
+        "good first issue",
+        "good-first-issue",
+        "beginner",
+        "beginner-friendly",
+        "easy",
+        "easy pickings",
+        "low-hanging-fruit",
+        "first-timers-only",
+        "starter",
+        "help wanted",
+        "help-wanted",
+        "up-for-grabs",
+        "documentation"
+      ],
+      "difficulty": 2,
+      "difficulty_reason": "Vue 3 core framework; progressive docs and test coverage work.",
+      "data_quality": "sparse",
+      "contributing": {
+        "guide_url": "https://api.github.com/repos/vuejs/core/contents/.github/contributing.md",
+        "steps": [
+          "Fork the repository, create a topic branch, and make a focused change.",
+          "Run the project's test suite locally before opening a pull request.",
+          "Open a PR describing the problem, your change, and how you tested it."
+        ],
+        "prerequisites": [
+          "GitHub account"
+        ],
+        "gotchas": [],
+        "summary": null
+      },
+      "requires_cla": null,
+      "newcomer_stats": {
+        "sample_size": 60,
+        "sample_window_days": 365,
+        "first_time_merged_count": 2,
+        "median_hours_first_response": null,
+        "median_days_to_merge": null,
+        "computed_at": "2026-12-12T19:00:48.036820+00:00",
+        "method": "Newest 60 merged PRs (merged within 365d) via GraphQL; first-timer = aliased search finds no earlier PR by same author in repo before this PR's creation; first response = earliest non-author comment/review. Medians null if <5 first-timers.",
+        "examples": [
+          {
+            "number": 16629,
+            "title": "fix(compat): avoid caching parent and propsData in optionsCache (fix #16628)",
+            "url": "https://github.com/vuejs/core/pull/16629",
+            "author_login": "kgaries-hue",
+            "merged_at": "2026-12-09T06:17:07Z",
+            "time_to_first_response_hours": 0.0,
+            "time_to_merge_hours": 10.4
+          },
+          {
+            "number": 16627,
+            "title": "fix(types): preserve declared members when RawBindings is any (fix #16626)",
+            "url": "https://github.com/vuejs/core/pull/16627",
+            "author_login": "abdul-karim-mia",
+            "merged_at": "2026-12-09T07:10:50Z",
+            "time_to_first_response_hours": 0.0,
+            "time_to_merge_hours": 14.9
+          }
+        ]
+      },
+      "ways_to_contribute": [
+        {
+          "type": "triage",
+          "title": "Triage and reproduce issues",
+          "description": "Confirm bug reports, add minimal reproductions, and improve issue titles \u2014 valued before code.",
+          "labels": [],
+          "open_count": null,
+          "search_url": "https://github.com/vuejs/core/issues",
+          "difficulty": 1
+        }
+      ],
+      "source": {
+        "github_updated_at": "2026-12-12T18:32:25Z",
+        "analyzed_at": "2026-12-12T19:00:48.036820+00:00",
+        "analyzer_version": "hermes-radar-1"
+      },
+      "last_researched_at": "2026-12-12"
+    },
+    {
+      "id": "tailwindlabs--tailwindcss",
+      "name": "tailwindcss",
+      "full_name": "tailwindlabs/tailwindcss",
+      "owner": "tailwindlabs",
+      "repo_url": "https://github.com/tailwindlabs/tailwindcss",
+      "description": "A utility-first CSS framework for rapid UI development.",
+      "primary_language": "TypeScript",
+      "languages": [],
+      "topics": [
+        "css",
+        "css-framework",
+        "functional-css",
+        "postcss",
+        "responsive",
+        "tailwindcss",
+        "utility-classes"
+      ],
+      "license": "MIT",
+      "stars": 99149,
+      "forks": 6184,
+      "open_issues": 147,
+      "last_push_at": "2026-12-09T17:44:28Z",
+      "archived": false,
+      "homepage_url": "https://tailwindcss.com/",
+      "good_first_issue_count": 0,
+      "help_wanted_count": 0,
+      "labels": [
+        "good first issue",
+        "good-first-issue",
+        "beginner",
+        "beginner-friendly",
+        "easy",
+        "easy pickings",
+        "low-hanging-fruit",
+        "first-timers-only",
+        "starter",
+        "help wanted",
+        "help-wanted",
+        "up-for-grabs",
+        "documentation"
+      ],
+      "difficulty": 2,
+      "difficulty_reason": "Utility-first CSS; docs and playground contributions common.",
+      "data_quality": "full",
+      "contributing": {
+        "guide_url": "https://api.github.com/repos/tailwindlabs/tailwindcss/contents/.github/CONTRIBUTING.md",
+        "steps": [
+          "Fork the repository, create a topic branch, and make a focused change.",
+          "Run the project's test suite locally before opening a pull request.",
+          "Open a PR describing the problem, your change, and how you tested it."
+        ],
+        "prerequisites": [
+          "GitHub account"
+        ],
+        "gotchas": [],
+        "summary": null
+      },
+      "requires_cla": null,
+      "newcomer_stats": {
+        "sample_size": 60,
+        "sample_window_days": 365,
+        "first_time_merged_count": 17,
+        "median_hours_first_response": 0.0,
+        "median_days_to_merge": 2.2,
+        "computed_at": "2026-12-12T19:00:48.036820+00:00",
+        "method": "Newest 60 merged PRs (merged within 365d) via GraphQL; first-timer = aliased search finds no earlier PR by same author in repo before this PR's creation; first response = earliest non-author comment/review. Medians null if <5 first-timers.",
+        "examples": [
+          {
+            "number": 20813,
+            "title": "Ignore arbitrary properties with an invalid leading dash",
+            "url": "https://github.com/tailwindlabs/tailwindcss/pull/20813",
+            "author_login": "cucumber5252",
+            "merged_at": "2026-12-09T17:26:38Z",
+            "time_to_first_response_hours": 14.3,
+            "time_to_merge_hours": 14.3
+          },
+          {
+            "number": 20810,
+            "title": "perf(@tailwindcss/vite): avoid recompiling identical CSS twice in Vite multi-environment builds",
+            "url": "https://github.com/tailwindlabs/tailwindcss/pull/20810",
+            "author_login": "FullStraing",
+            "merged_at": "2026-12-08T12:15:10Z",
+            "time_to_first_response_hours": 29.7,
+            "time_to_merge_hours": 30.1
+          },
+          {
+            "number": 20807,
+            "title": "Migrate PostCSS configs that quote the `tailwindcss` plugin name",
+            "url": "https://github.com/tailwindlabs/tailwindcss/pull/20807",
+            "author_login": "bhargavjoshi1237",
+            "merged_at": "2026-12-07T16:53:05Z",
+            "time_to_first_response_hours": 29.9,
+            "time_to_merge_hours": 30.3
+          },
+          {
+            "number": 20805,
+            "title": "Don't print `undefined` when a value or selector ends with a backslash",
+            "url": "https://github.com/tailwindlabs/tailwindcss/pull/20805",
+            "author_login": "farisbasha",
+            "merged_at": "2026-12-07T16:24:46Z",
+            "time_to_first_response_hours": 42.0,
+            "time_to_merge_hours": 42.0
+          },
+          {
+            "number": 20803,
+            "title": "Preserve query strings and fragments when rebasing asset URLs",
+            "url": "https://github.com/tailwindlabs/tailwindcss/pull/20803",
+            "author_login": "YouKnowChatta",
+            "merged_at": "2026-12-07T17:20:48Z",
+            "time_to_first_response_hours": 51.2,
+            "time_to_merge_hours": 51.9
+          },
+          {
+            "number": 20745,
+            "title": "Always remove `tailwindcss/nesting` when migrating a PostCSS config",
+            "url": "https://github.com/tailwindlabs/tailwindcss/pull/20745",
+            "author_login": "thejesh23",
+            "merged_at": "2026-11-23T12:59:42Z",
+            "time_to_first_response_hours": 2.9,
+            "time_to_merge_hours": 4.2
+          },
+          {
+            "number": 20723,
+            "title": "Optimize `@tailwindcss/webpack` output in webpack production mode",
+            "url": "https://github.com/tailwindlabs/tailwindcss/pull/20723",
+            "author_login": "ragib-mrb",
+            "merged_at": "2026-11-16T17:43:11Z",
+            "time_to_first_response_hours": 0.0,
+            "time_to_merge_hours": 12.1
+          },
+          {
+            "number": 20721,
+            "title": "Remove invalid `justify-baseline` utility",
+            "url": "https://github.com/tailwindlabs/tailwindcss/pull/20721",
+            "author_login": "TanmayNileshShinde",
+            "merged_at": "2026-11-17T12:00:38Z",
+            "time_to_first_response_hours": 0.0,
+            "time_to_merge_hours": 67.2
+          },
+          {
+            "number": 20716,
+            "title": "Recognize `abs(\u2026)` and `sign(\u2026)` as math functions in arbitrary values",
+            "url": "https://github.com/tailwindlabs/tailwindcss/pull/20716",
+            "author_login": "Mwrnk",
+            "merged_at": "2026-11-18T17:14:13Z",
+            "time_to_first_response_hours": 0.0,
+            "time_to_merge_hours": 118.9
+          },
+          {
+            "number": 20698,
+            "title": "Canonicalization: reuse dynamic utility lookups across candidate collapse groups",
+            "url": "https://github.com/tailwindlabs/tailwindcss/pull/20698",
+            "author_login": "rudy-07",
+            "merged_at": "2026-11-20T15:24:13Z",
+            "time_to_first_response_hours": 0.0,
+            "time_to_merge_hours": 237.0
+          }
+        ]
+      },
+      "ways_to_contribute": [
+        {
+          "type": "triage",
+          "title": "Triage and reproduce issues",
+          "description": "Confirm bug reports, add minimal reproductions, and improve issue titles \u2014 valued before code.",
+          "labels": [],
+          "open_count": null,
+          "search_url": "https://github.com/tailwindlabs/tailwindcss/issues",
+          "difficulty": 1
+        }
+      ],
+      "source": {
+        "github_updated_at": "2026-12-12T18:16:11Z",
+        "analyzed_at": "2026-12-12T19:00:48.036820+00:00",
+        "analyzer_version": "hermes-radar-1"
+      },
+      "last_researched_at": "2026-12-12"
+    },
+    {
+      "id": "vercel--next.js",
+      "name": "next.js",
+      "full_name": "vercel/next.js",
+      "owner": "vercel",
+      "repo_url": "https://github.com/vercel/next.js",
+      "description": "The React Framework",
+      "primary_language": "JavaScript",
+      "languages": [],
+      "topics": [
+        "blog",
+        "browser",
+        "compiler",
+        "components",
+        "hybrid",
+        "nextjs",
+        "node",
+        "react",
+        "server-rendering",
+        "ssg",
+        "static",
+        "static-site-generator",
+        "universal",
+        "vercel"
+      ],
+      "license": "MIT",
+      "stars": 144005,
+      "forks": 32554,
+      "open_issues": 4227,
+      "last_push_at": "2026-12-12T17:41:27Z",
+      "archived": false,
+      "homepage_url": "https://nextjs.org",
+      "good_first_issue_count": 11,
+      "help_wanted_count": 0,
+      "labels": [
+        "good first issue",
+        "good-first-issue",
+        "beginner",
+        "beginner-friendly",
+        "easy",
+        "easy pickings",
+        "low-hanging-fruit",
+        "first-timers-only",
+        "starter",
+        "help wanted",
+        "help-wanted",
+        "up-for-grabs",
+        "documentation"
+      ],
+      "difficulty": 3,
+      "difficulty_reason": "React framework at huge scale; steep codebase but many labelled issues.",
+      "data_quality": "sparse",
+      "contributing": {
+        "guide_url": "https://api.github.com/repos/vercel/next.js/contents/contributing.md",
+        "steps": [
+          "Fork the repository, create a topic branch, and make a focused change.",
+          "Run the project's test suite locally before opening a pull request.",
+          "Open a PR describing the problem, your change, and how you tested it."
+        ],
+        "prerequisites": [
+          "GitHub account"
+        ],
+        "gotchas": [],
+        "summary": null
+      },
+      "requires_cla": null,
+      "newcomer_stats": {
+        "sample_size": 60,
+        "sample_window_days": 365,
+        "first_time_merged_count": 1,
+        "median_hours_first_response": null,
+        "median_days_to_merge": null,
+        "computed_at": "2026-12-12T19:00:48.036820+00:00",
+        "method": "Newest 60 merged PRs (merged within 365d) via GraphQL; first-timer = aliased search finds no earlier PR by same author in repo before this PR's creation; first response = earliest non-author comment/review. Medians null if <5 first-timers.",
+        "examples": [
+          {
+            "number": 103059,
+            "title": "docs: clarify Suspense fallbacks on prerendered routes",
+            "url": "https://github.com/vercel/next.js/pull/103059",
+            "author_login": "stevef24",
+            "merged_at": "2026-12-09T09:43:13Z",
+            "time_to_first_response_hours": 0.0,
+            "time_to_merge_hours": 21.4
+          }
+        ]
+      },
+      "ways_to_contribute": [
+        {
+          "type": "code",
+          "title": "Fix a newcomer-labelled issue",
+          "description": "Open issues with beginner labels (good first issue / beginner-friendly / easy / easy pickings / first-timers-only\u2026) \u2014 count is the sum across those labels; the link opens the canonical 'good first issue' label search.",
+          "labels": [
+            "good first issue"
+          ],
+          "open_count": 11,
+          "search_url": "https://github.com/vercel/next.js/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22",
+          "difficulty": 1
+        },
+        {
+          "type": "docs",
+          "title": "Improve documentation",
+          "description": "Open documentation issues \u2014 often the fastest first merged PR.",
+          "labels": [
+            "documentation"
+          ],
+          "open_count": 1,
+          "search_url": "https://github.com/vercel/next.js/issues?q=is%3Aissue+is%3Aopen+label%3Adocumentation",
+          "difficulty": 1
+        },
+        {
+          "type": "triage",
+          "title": "Triage and reproduce issues",
+          "description": "Confirm bug reports, add minimal reproductions, and improve issue titles \u2014 valued before code.",
+          "labels": [],
+          "open_count": null,
+          "search_url": "https://github.com/vercel/next.js/issues",
+          "difficulty": 1
+        }
+      ],
+      "source": {
+        "github_updated_at": "2026-12-12T17:10:26Z",
+        "analyzed_at": "2026-12-12T19:00:48.036820+00:00",
+        "analyzer_version": "hermes-radar-1"
+      },
+      "last_researched_at": "2026-12-12"
+    },
+    {
+      "id": "prettier--prettier",
+      "name": "prettier",
+      "full_name": "prettier/prettier",
+      "owner": "prettier",
+      "repo_url": "https://github.com/prettier/prettier",
+      "description": "Prettier is an opinionated code formatter.",
+      "primary_language": "JavaScript",
+      "languages": [],
+      "topics": [
+        "angular",
+        "ast",
+        "css",
+        "flow",
+        "formatter",
+        "graphql",
+        "html",
+        "javascript",
+        "json",
+        "jsx",
+        "less",
+        "markdown",
+        "prettier",
+        "printer",
+        "scss",
+        "typescript",
+        "vue",
+        "yaml"
+      ],
+      "license": "MIT",
+      "stars": 52808,
+      "forks": 5094,
+      "open_issues": 1532,
+      "last_push_at": "2026-12-12T08:51:48Z",
+      "archived": false,
+      "homepage_url": "https://prettier.io",
+      "good_first_issue_count": 0,
+      "help_wanted_count": 43,
+      "labels": [
+        "good first issue",
+        "good-first-issue",
+        "beginner",
+        "beginner-friendly",
+        "easy",
+        "easy pickings",
+        "low-hanging-fruit",
+        "first-timers-only",
+        "starter",
+        "help wanted",
+        "help-wanted",
+        "up-for-grabs",
+        "documentation"
+      ],
+      "difficulty": 2,
+      "difficulty_reason": "Code formatter; language-plugin and docs contributions welcome.",
+      "data_quality": "full",
+      "contributing": {
+        "guide_url": "https://api.github.com/repos/prettier/prettier/contents/CONTRIBUTING.md",
+        "steps": [
+          "NODE_ENV=production` ensures Prettier and its dependencies run in production mode.",
+          "compare AST** - re-parses the output and makes sure the new AST is equivalent to the original one.",
+          "Only submit code you fully understand and have tested."
+        ],
+        "prerequisites": [
+          "GitHub account"
+        ],
+        "gotchas": [],
+        "summary": "# Contributing to Prettier  To get up and running, install the dependencies and run the tests:  ```bash yarn yarn test ```  ## Tests  The tests use [Jest snapshots](https://jestjs.io/docs/snapshot-testing). You can make changes and run `jest -u` (or `yarn test -u`) to update the snapshots. Then run `git diff` to take a look at what changed. Always update the snapshots when opening a PR.  Each test directory in `tests/format` has a `format.test.js` file that controls how exactly the rest of the files in the directory are used for tests. This file must contain one or more calls to the `runFormat"
+      },
+      "requires_cla": false,
+      "newcomer_stats": {
+        "sample_size": 60,
+        "sample_window_days": 365,
+        "first_time_merged_count": 39,
+        "median_hours_first_response": 0.0,
+        "median_days_to_merge": 0.1,
+        "computed_at": "2026-12-12T19:00:48.036820+00:00",
+        "method": "Newest 60 merged PRs (merged within 365d) via GraphQL; first-timer = aliased search finds no earlier PR by same author in repo before this PR's creation; first response = earliest non-author comment/review. Medians null if <5 first-timers.",
+        "examples": [
+          {
+            "number": 20734,
+            "title": "Lock file maintenance",
+            "url": "https://github.com/prettier/prettier/pull/20734",
+            "author_login": "renovate",
+            "merged_at": "2026-12-10T14:34:20Z",
+            "time_to_first_response_hours": 0.0,
+            "time_to_merge_hours": 2.4
+          },
+          {
+            "number": 20733,
+            "title": "Update typescript-eslint to v8.75.0",
+            "url": "https://github.com/prettier/prettier/pull/20733",
+            "author_login": "renovate",
+            "merged_at": "2026-12-10T12:03:46Z",
+            "time_to_first_response_hours": 0.0,
+            "time_to_merge_hours": 0.1
+          },
+          {
+            "number": 20732,
+            "title": "Update non-major dev-dependencies",
+            "url": "https://github.com/prettier/prettier/pull/20732",
+            "author_login": "renovate",
+            "merged_at": "2026-12-10T12:05:17Z",
+            "time_to_first_response_hours": 0.0,
+            "time_to_merge_hours": 0.2
+          },
+          {
+            "number": 20731,
+            "title": "Update ESLint related dependencies",
+            "url": "https://github.com/prettier/prettier/pull/20731",
+            "author_login": "renovate",
+            "merged_at": "2026-12-10T12:08:39Z",
+            "time_to_first_response_hours": 0.0,
+            "time_to_merge_hours": 0.2
+          },
+          {
+            "number": 20730,
+            "title": "Update dependency @angular/compiler to v22.3.3",
+            "url": "https://github.com/prettier/prettier/pull/20730",
+            "author_login": "renovate",
+            "merged_at": "2026-12-10T12:02:25Z",
+            "time_to_first_response_hours": 0.0,
+            "time_to_merge_hours": 0.1
+          },
+          {
+            "number": 20722,
+            "title": "Update dependency yuku to v0.30.1",
+            "url": "https://github.com/prettier/prettier/pull/20722",
+            "author_login": "renovate",
+            "merged_at": "2026-12-09T08:03:37Z",
+            "time_to_first_response_hours": 0.0,
+            "time_to_merge_hours": 1.5
+          },
+          {
+            "number": 20721,
+            "title": "Update dependency meriyah to v7.4.5",
+            "url": "https://github.com/prettier/prettier/pull/20721",
+            "author_login": "renovate",
+            "merged_at": "2026-12-09T08:14:17Z",
+            "time_to_first_response_hours": 0.0,
+            "time_to_merge_hours": 1.7
+          },
+          {
+            "number": 20720,
+            "title": "Update babel to v8.1.6",
+            "url": "https://github.com/prettier/prettier/pull/20720",
+            "author_login": "renovate",
+            "merged_at": "2026-12-09T07:32:13Z",
+            "time_to_first_response_hours": 0.0,
+            "time_to_merge_hours": 1.0
+          },
+          {
+            "number": 20703,
+            "title": "Update non-major dev-dependencies",
+            "url": "https://github.com/prettier/prettier/pull/20703",
+            "author_login": "renovate",
+            "merged_at": "2026-12-08T03:09:21Z",
+            "time_to_first_response_hours": 0.0,
+            "time_to_merge_hours": 15.1
+          },
+          {
+            "number": 20701,
+            "title": "Update flow-parser to v0.346.0",
+            "url": "https://github.com/prettier/prettier/pull/20701",
+            "author_login": "renovate",
+            "merged_at": "2026-12-07T09:09:31Z",
+            "time_to_first_response_hours": 0.0,
+            "time_to_merge_hours": 1.5
+          }
+        ]
+      },
+      "ways_to_contribute": [
+        {
+          "type": "code",
+          "title": "Pick up a 'help wanted' issue",
+          "description": "Broader maintainer-flagged help-wanted work (count summed across help wanted / help-wanted / up-for-grabs labels).",
+          "labels": [
+            "help wanted"
+          ],
+          "open_count": 43,
+          "search_url": "https://github.com/prettier/prettier/issues?q=is%3Aissue+is%3Aopen+label%3A%22help+wanted%22",
+          "difficulty": 2
+        },
+        {
+          "type": "triage",
+          "title": "Triage and reproduce issues",
+          "description": "Confirm bug reports, add minimal reproductions, and improve issue titles \u2014 valued before code.",
+          "labels": [],
+          "open_count": null,
+          "search_url": "https://github.com/prettier/prettier/issues",
+          "difficulty": 1
+        }
+      ],
+      "source": {
+        "github_updated_at": "2026-12-12T16:01:10Z",
+        "analyzed_at": "2026-12-12T19:00:48.036820+00:00",
+        "analyzer_version": "hermes-radar-1"
+      },
+      "last_researched_at": "2026-12-12"
+    }
+  ]
+}
