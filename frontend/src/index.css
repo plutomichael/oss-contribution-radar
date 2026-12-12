@@ -150,6 +150,8 @@ caption { text-align: left; color: var(--apple-text-secondary); padding: 6px 0; 
 th, td { border-bottom: 1px solid rgba(0,0,0,0.08); padding: 11px 10px; text-align: left; vertical-align: top; }
 th { color: var(--apple-text-secondary); font-size: 14px; }
 ol.steps li, ul.plain li { margin: 0.35em 0; }
+.flow-table .claim-evidence { min-width: 180px; overflow-wrap: anywhere; }
+.flow-table code { overflow-wrap: anywhere; }
 .muted { color: var(--apple-text-secondary); } .small { font-size: 14px; }
 .badge { display: inline-block; border-radius: 980px; padding: 3px 12px; font-size: 12px; background: var(--apple-track); color: var(--apple-primary); }
 .badge.archived { background: var(--apple-primary); color: #f5f5f7; }

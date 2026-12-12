@@ -131,8 +131,28 @@ function sourceRows(p) {
   return Object.entries(p.source).map(([k, v]) => [k, v == null ? INSUFFICIENT : String(v)]);
 }
 
+function ClaimedBadge({ value }) {
+  if (value === true) return <span className="badge ok">Yes</span>;
+  if (value === false) return <span className="badge unknown">No</span>;
+  return <span className="badge unknown">Unknown</span>;
+}
+
 function Detail({ p, envelope }) {
   const st = p.newcomer_stats || {};
+  const flow = p.issue_to_pr_flow || {};
+  const flowExamples = (Array.isArray(flow.examples) && flow.examples.length ? flow.examples
+    : (Array.isArray(st.examples) ? st.examples.filter((e) => e?.linked_issue_number != null || e?.linked_issue_url)
+      .map((e) => ({
+        pr_number: e.number, pr_url: e.url, issue_number: e.linked_issue_number,
+        issue_url: e.linked_issue_url, issue_title: e.title, author_login: e.author_login,
+        branch: e.branch ?? null, claimed_before_pr: e.claimed_before_pr ?? null,
+        claim_evidence: e.claim_evidence ?? null,
+      })) : []));
+  const claimLine = flow?.claim_first_share_pct != null
+    ? `Claimed/assigned before PR: ${flow.claim_first_share_pct}% (${fmtInt(flow.claimed_before_pr_count)} of ${fmtInt(flow.claim_checked_count)} checked linked PRs; ${fmtInt(flow.linked_first_time_merged_count)} linked total)`
+    : isNum(flow?.linked_first_time_merged_count)
+      ? `Linked first-time merged PRs: ${fmtInt(flow.linked_first_time_merged_count)} — ${INSUFFICIENT} for claim share (no checked linked PRs recorded).`
+      : `${INSUFFICIENT} — no linked issue → PR data recorded for this project yet.`;
   const c = p.contributing || {};
   const ways = [...(Array.isArray(p.ways_to_contribute) ? p.ways_to_contribute : [])];
   // Actionable links first: has search_url + known positive open_count rank highest
@@ -172,6 +192,49 @@ function Detail({ p, envelope }) {
       </dl>
       {Array.isArray(p.topics) && p.topics.length ? <div className="tags">{p.topics.map((t) => <span className="tag" key={t}>#{t}</span>)}</div> : null}
       {Array.isArray(p.labels) && p.labels.length ? <div className="tags" style={{ marginTop: 8 }}>{p.labels.map((t) => <span className="tag" key={t}>{t}</span>)}</div> : null}
+
+      <section className="panel" aria-labelledby="flowH">
+        <h2 id="flowH">Issue → merged PR: how first-time contributors actually did it</h2>
+        <p>{claimLine}</p>
+        {flow?.method ? <p className="muted small"><strong>Method:</strong> {flow.method}</p> : null}
+        <h3>Steps from issue to merged PR</h3>
+        {Array.isArray(flow?.steps_issue_to_pr) && flow.steps_issue_to_pr.length
+          ? <ol className="steps">{flow.steps_issue_to_pr.map((s, i) => <li key={i}>{typeof s === 'string' ? s : JSON.stringify(s)}</li>)}</ol>
+          : <p className="insufficient">{INSUFFICIENT} — no issue-to-PR steps recorded.</p>}
+        {flow?.pr_template_url ? (
+          <p><a href={flow.pr_template_url} target="_blank" rel="noopener noreferrer">PR template ›</a></p>
+        ) : null}
+        {Array.isArray(flow?.pr_template_checklist) && flow.pr_template_checklist.length ? (
+          <>
+            <h3>PR template checklist</h3>
+            <ul className="plain">{flow.pr_template_checklist.map((x, i) => <li key={i}>{typeof x === 'string' ? x : JSON.stringify(x)}</li>)}</ul>
+          </>
+        ) : null}
+        <h3>Examples</h3>
+        {flowExamples.length ? (
+          <div className="tablewrap">
+            <table className="flow-table">
+              <caption>Example first-time merged PRs linked to their issue</caption>
+              <thead><tr><th scope="col">PR</th><th scope="col">Issue</th><th scope="col">Author</th><th scope="col">Branch</th><th scope="col">Claimed before PR</th><th scope="col">Claim evidence</th></tr></thead>
+              <tbody>
+                {flowExamples.map((e, i) => (
+                  <tr key={i}>
+                    <td>{e?.pr_number != null ? (e.pr_url ? <a href={e.pr_url} target="_blank" rel="noopener noreferrer">#{e.pr_number}</a> : `#${e.pr_number}`) : INSUFFICIENT}</td>
+                    <td>
+                      {e?.issue_number != null ? (e.issue_url ? <a href={e.issue_url} target="_blank" rel="noopener noreferrer">#{e.issue_number}</a> : `#${e.issue_number}`) : e?.issue_url ? <a href={e.issue_url} target="_blank" rel="noopener noreferrer">Issue ↗</a> : INSUFFICIENT}
+                      {e?.issue_title ? <div className="muted small">{e.issue_title}</div> : null}
+                    </td>
+                    <td>{e?.author_login || INSUFFICIENT}</td>
+                    <td>{e?.branch ? <code>{e.branch}</code> : INSUFFICIENT}</td>
+                    <td><ClaimedBadge value={e?.claimed_before_pr} /></td>
+                    <td className="claim-evidence">{e?.claim_evidence ? <span className="muted small">“{e.claim_evidence}”</span> : INSUFFICIENT}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ) : <p className="insufficient">{INSUFFICIENT} — no linked PR examples recorded.</p>}
+      </section>
 
       <section className="panel" aria-labelledby="waysH">
         <h2 id="waysH">Ways to contribute</h2>
