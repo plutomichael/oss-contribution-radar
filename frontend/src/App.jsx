@@ -152,6 +152,15 @@ function Detail({ p, envelope }) {
     : flow.sample_scope === 'all_closed_issues' ? 'all closed issues' : 'Measured from recent closed issues';
   const successfulClaims = Array.isArray(flow.successful_claims) ? flow.successful_claims.filter(Boolean) : [];
   const failedClaims = Array.isArray(flow.failed_claims) ? flow.failed_claims.filter(Boolean) : [];
+  // v4 qualitative report (per-project, may be absent — v3 flow rendering below is the fallback)
+  const report = p.issue_take_report && typeof p.issue_take_report === 'object' ? p.issue_take_report : null;
+  const isV4 = !!report;
+  const reportClaims = Array.isArray(report?.successful_claims) ? report.successful_claims.filter(Boolean) : [];
+  const reportFailed = Array.isArray(report?.failed_claims) ? report.failed_claims.filter(Boolean) : [];
+  const reportSteps = Array.isArray(report?.steps) ? report.steps.filter((s) => typeof s === 'string' && s.trim()) : [];
+  const howTake = report?.how_take && typeof report.how_take === 'object' ? report.how_take : {};
+  const howTakeEntries = [['Klaim', howTake.claim], ['Assign', howTake.assign], ['PR', howTake.pr], ['Close', howTake.close]]
+    .filter(([, v]) => typeof v === 'string' && v.trim());
   const botGuidance = Array.isArray(flow.bot_guidance) ? flow.bot_guidance.filter(Boolean) : [];
   const claimPct = isNum(flow.claim_success_pct) ? flow.claim_success_pct : flow.claim_first_share_pct;
   const hasTakeCounts = [flow.claimed_before_pr_count, flow.claim_checked_count, flow.closed_without_pr_count,
@@ -203,84 +212,154 @@ function Detail({ p, envelope }) {
       {Array.isArray(p.labels) && p.labels.length ? <div className="tags" style={{ marginTop: 8 }}>{p.labels.map((t) => <span className="tag" key={t}>{t}</span>)}</div> : null}
 
       <section className="panel" aria-labelledby="flowH">
-        <h2 id="flowH">How newcomers take an issue</h2>
+        <h2 id="flowH">{isV4 ? 'Cara newcomer mengambil issue' : 'How newcomers take an issue'}</h2>
         <p className="muted small">{scopeText} · Core self-merges excluded.</p>
         <div className="stats take-stats" aria-label="How newcomers took recent closed issues">
           <div className="stat"><b>{ratioText(flow.resolved_by_newcomer_pr_count, flow.sample_size) ?? <Insufficient />}</b><span>Taken by newcomer PR</span></div>
           <div className="stat"><b>{isNum(claimPct) ? `${claimPct}%` : <Insufficient />}</b><span>Claimed first</span></div>
           <div className="stat"><b>{ratioText(flow.closed_without_pr_count, flow.sample_size) ?? <Insufficient />}</b><span>Closed without PR</span></div>
         </div>
-        {hasTakeCounts ? (
-          <p className="muted small take-counts">
-            {countText(flow.claimed_before_pr_count)} of {countText(flow.claim_checked_count)} checked claimed before their PR ·{' '}
-            {countText(flow.closed_without_pr_count)} closed without a PR ·{' '}
-            {countText(flow.completed_count)} completed / {countText(flow.not_planned_count)} not planned ·{' '}
-            core self-merges excluded: {countText(flow.excluded_core_self_merged_count)}
-            {isNum(flow.stuck_external_pr_count) && flow.stuck_external_pr_count > 0
-              ? <> · {countText(flow.stuck_external_pr_count)} stuck on an external PR</> : null}
-          </p>
-        ) : null}
-        {showMedianLine ? <p className="muted small take-counts">Median: {medianParts.join(' · ')}</p> : null}
-        {flow.summary ? <p className="take-summary">{flow.summary}</p> : null}
-        {successfulClaims.length ? (
+        {isV4 ? (
           <>
-            <h3>Successful claims here</h3>
-            <ul className="claim-list">
-              {successfulClaims.map((raw, i) => {
-                const cl = raw && typeof raw === 'object' ? raw : {};
-                return (
-                  <li key={i} className="claim-card">
-                    {cl.quote ? <span>“{cl.quote}”</span> : null}
-                    {cl.author_login ? <> — @{cl.author_login}</> : null}
-                    {cl.issue_number != null
-                      ? <> on {cl.issue_url ? <a href={cl.issue_url} target="_blank" rel="noopener noreferrer">#{cl.issue_number}</a> : `#${cl.issue_number}`}</>
-                      : cl.issue_url ? <> on <a href={cl.issue_url} target="_blank" rel="noopener noreferrer">Issue ↗</a></> : null}
-                    {cl.pr_number != null
-                      ? <>, → {cl.pr_url ? <a href={cl.pr_url} target="_blank" rel="noopener noreferrer">PR #{cl.pr_number}</a> : `PR #${cl.pr_number}`}</>
-                      : cl.pr_url ? <>, → <a href={cl.pr_url} target="_blank" rel="noopener noreferrer">PR ↗</a></> : null}
-                  </li>
-                );
-              })}
-            </ul>
-          </>
-        ) : null}
-        {failedClaims.length ? (
-          <>
-            <h3>Failed claims</h3>
-            <div className="failed-claims">
-              <ul className="plain">
-                {failedClaims.map((raw, i) => {
+            {typeof report.narrative === 'string' && report.narrative.trim() ? <p className="take-narrative">{report.narrative}</p> : null}
+            {howTakeEntries.length ? (
+              <>
+                <h3>How take works here</h3>
+                <div className="take-how-grid">
+                  {howTakeEntries.map(([label, value]) => (
+                    <div key={label} className="take-how-cell"><span>{label}</span><p>{value}</p></div>
+                  ))}
+                </div>
+              </>
+            ) : null}
+            <h3>Klaim yang berhasil di repo ini</h3>
+            {reportClaims.length ? (
+              <ul className="claim-list">
+                {reportClaims.map((raw, idx) => {
                   const cl = raw && typeof raw === 'object' ? raw : {};
                   return (
-                    <li key={i}>
-                      {cl.author_login ? `@${cl.author_login}` : INSUFFICIENT}
+                    <li key={idx} className="claim-card">
+                      {cl.quote ? <span>“{cl.quote}”</span> : null}
+                      {cl.author_login ? <> — @{cl.author_login}</> : null}
                       {cl.issue_number != null
                         ? <> on {cl.issue_url ? <a href={cl.issue_url} target="_blank" rel="noopener noreferrer">#{cl.issue_number}</a> : `#${cl.issue_number}`}</>
                         : cl.issue_url ? <> on <a href={cl.issue_url} target="_blank" rel="noopener noreferrer">Issue ↗</a></> : null}
-                      {cl.outcome ? <> — {cl.outcome}</> : null}
+                      {cl.pr_number != null
+                        ? <>, → {cl.pr_url ? <a href={cl.pr_url} target="_blank" rel="noopener noreferrer">PR #{cl.pr_number}</a> : `PR #${cl.pr_number}`}</>
+                        : cl.pr_url ? <>, → <a href={cl.pr_url} target="_blank" rel="noopener noreferrer">PR ↗</a></> : null}
                     </li>
                   );
                 })}
               </ul>
-            </div>
+            ) : <p className="insufficient">{INSUFFICIENT} — no successful claims recorded.</p>}
+            {reportFailed.length ? (
+              <>
+                <h3>Klaim yang gagal</h3>
+                <div className="failed-claims">
+                  <ul className="plain">
+                    {reportFailed.map((raw, idx) => {
+                      const cl = raw && typeof raw === 'object' ? raw : {};
+                      return (
+                        <li key={idx}>
+                          {cl.author_login ? `@${cl.author_login}` : INSUFFICIENT}
+                          {cl.issue_number != null
+                            ? <> on {cl.issue_url ? <a href={cl.issue_url} target="_blank" rel="noopener noreferrer">#{cl.issue_number}</a> : `#${cl.issue_number}`}</>
+                            : cl.issue_url ? <> on <a href={cl.issue_url} target="_blank" rel="noopener noreferrer">Issue ↗</a></> : null}
+                          {cl.outcome ? <> — {cl.outcome}</> : null}
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              </>
+            ) : null}
           </>
-        ) : null}
-        {botGuidance.map((raw, i) => {
-          const b = raw && typeof raw === 'object' ? raw : {};
-          return (
-            <p key={i} className="muted small bot-guidance">
-              Bot guidance:{b.bot_login ? ` @${b.bot_login}` : ''}
-              {b.issue_number != null
-                ? <> on {b.issue_url ? <a href={b.issue_url} target="_blank" rel="noopener noreferrer">#{b.issue_number}</a> : `#${b.issue_number}`}</>
-                : b.issue_url ? <> on <a href={b.issue_url} target="_blank" rel="noopener noreferrer">Issue ↗</a></> : null}
-              {b.quote ? <> — “{b.quote}”</> : null}
+        ) : (
+          <>
+          {hasTakeCounts ? (
+            <p className="muted small take-counts">
+              {countText(flow.claimed_before_pr_count)} of {countText(flow.claim_checked_count)} checked claimed before their PR ·{' '}
+              {countText(flow.closed_without_pr_count)} closed without a PR ·{' '}
+              {countText(flow.completed_count)} completed / {countText(flow.not_planned_count)} not planned ·{' '}
+              core self-merges excluded: {countText(flow.excluded_core_self_merged_count)}
+              {isNum(flow.stuck_external_pr_count) && flow.stuck_external_pr_count > 0
+                ? <> · {countText(flow.stuck_external_pr_count)} stuck on an external PR</> : null}
             </p>
-          );
-        })}
-        <h3>Take an issue</h3>
-        {takeSteps.length
-          ? <ol className="steps">{takeSteps.map((s, i) => <li key={i}>{typeof s === 'string' ? s : JSON.stringify(s)}</li>)}</ol>
-          : <p className="insufficient">{INSUFFICIENT} — no steps recorded.</p>}
+          ) : null}
+          {showMedianLine ? <p className="muted small take-counts">Median: {medianParts.join(' · ')}</p> : null}
+          {flow.summary ? <p className="take-summary">{flow.summary}</p> : null}
+          {successfulClaims.length ? (
+            <>
+              <h3>Successful claims here</h3>
+              <ul className="claim-list">
+                {successfulClaims.map((raw, i) => {
+                  const cl = raw && typeof raw === 'object' ? raw : {};
+                  return (
+                    <li key={i} className="claim-card">
+                      {cl.quote ? <span>“{cl.quote}”</span> : null}
+                      {cl.author_login ? <> — @{cl.author_login}</> : null}
+                      {cl.issue_number != null
+                        ? <> on {cl.issue_url ? <a href={cl.issue_url} target="_blank" rel="noopener noreferrer">#{cl.issue_number}</a> : `#${cl.issue_number}`}</>
+                        : cl.issue_url ? <> on <a href={cl.issue_url} target="_blank" rel="noopener noreferrer">Issue ↗</a></> : null}
+                      {cl.pr_number != null
+                        ? <>, → {cl.pr_url ? <a href={cl.pr_url} target="_blank" rel="noopener noreferrer">PR #{cl.pr_number}</a> : `PR #${cl.pr_number}`}</>
+                        : cl.pr_url ? <>, → <a href={cl.pr_url} target="_blank" rel="noopener noreferrer">PR ↗</a></> : null}
+                    </li>
+                  );
+                })}
+              </ul>
+            </>
+          ) : null}
+          {failedClaims.length ? (
+            <>
+              <h3>Failed claims</h3>
+              <div className="failed-claims">
+                <ul className="plain">
+                  {failedClaims.map((raw, i) => {
+                    const cl = raw && typeof raw === 'object' ? raw : {};
+                    return (
+                      <li key={i}>
+                        {cl.author_login ? `@${cl.author_login}` : INSUFFICIENT}
+                        {cl.issue_number != null
+                          ? <> on {cl.issue_url ? <a href={cl.issue_url} target="_blank" rel="noopener noreferrer">#{cl.issue_number}</a> : `#${cl.issue_number}`}</>
+                          : cl.issue_url ? <> on <a href={cl.issue_url} target="_blank" rel="noopener noreferrer">Issue ↗</a></> : null}
+                        {cl.outcome ? <> — {cl.outcome}</> : null}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </>
+          ) : null}
+          {botGuidance.map((raw, i) => {
+            const b = raw && typeof raw === 'object' ? raw : {};
+            return (
+              <p key={i} className="muted small bot-guidance">
+                Bot guidance:{b.bot_login ? ` @${b.bot_login}` : ''}
+                {b.issue_number != null
+                  ? <> on {b.issue_url ? <a href={b.issue_url} target="_blank" rel="noopener noreferrer">#{b.issue_number}</a> : `#${b.issue_number}`}</>
+                  : b.issue_url ? <> on <a href={b.issue_url} target="_blank" rel="noopener noreferrer">Issue ↗</a></> : null}
+                {b.quote ? <> — “{b.quote}”</> : null}
+              </p>
+            );
+          })}
+          </>
+        )}
+        {isV4 ? (
+          <>
+            <h3>Langkah take issue di repo ini</h3>
+            {reportSteps.length
+              ? <ol className="steps">{reportSteps.map((st, idx) => <li key={idx}>{st}</li>)}</ol>
+              : <p className="insufficient">{INSUFFICIENT} — no steps recorded.</p>}
+          </>
+        ) : (
+          <>
+          <h3>Take an issue</h3>
+          {takeSteps.length
+            ? <ol className="steps">{takeSteps.map((s, i) => <li key={i}>{typeof s === 'string' ? s : JSON.stringify(s)}</li>)}</ol>
+            : <p className="insufficient">{INSUFFICIENT} — no steps recorded.</p>}
+          </>
+        )}
         {flow?.pr_template_url ? (
           <p className="muted small"><a href={flow.pr_template_url} target="_blank" rel="noopener noreferrer">PR template ›</a></p>
         ) : null}
@@ -312,7 +391,9 @@ function Detail({ p, envelope }) {
             </table>
           </div>
         ) : <p className="insufficient">{INSUFFICIENT} — no examples recorded.</p>}
-        {flow?.method ? <p className="muted small take-method"><strong>Method:</strong> {flow.method}</p> : null}
+        {isV4 && typeof report.caveats === 'string' && report.caveats.trim()
+          ? <p className="muted small take-method">{report.caveats}</p>
+          : flow?.method ? <p className="muted small take-method"><strong>Method:</strong> {flow.method}</p> : null}
       </section>
 
       <section className="panel" aria-labelledby="waysH">

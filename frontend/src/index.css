@@ -164,6 +164,13 @@ ol.steps li, ul.plain li { margin: 0.35em 0; }
 .failed-claims { color: var(--apple-text-secondary); margin: 0 0 6px; overflow-wrap: anywhere; }
 .failed-claims li { overflow-wrap: anywhere; }
 .bot-guidance { margin: 8px 0 0; overflow-wrap: anywhere; }
+/* v4 qualitative report: narrative + How-take mini-grid; 2x2 desktop, 1 col mobile; wraps anywhere at 375px */
+.take-narrative { font-size: 17px; line-height: 1.47; margin: 14px 0 4px; overflow-wrap: anywhere; min-width: 0; }
+.take-how-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 8px 0 14px; }
+.take-how-cell { background: var(--apple-filter-bg); border-radius: 12px; padding: 12px 14px; min-width: 0; overflow-wrap: anywhere; }
+.take-how-cell span { display: block; color: var(--apple-text-tertiary); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; overflow-wrap: anywhere; }
+.take-how-cell p { margin: 4px 0 0; overflow-wrap: anywhere; }
+@media (max-width: 640px) { .take-how-grid { grid-template-columns: 1fr; } }
 .muted { color: var(--apple-text-secondary); } .small { font-size: 14px; }
 .badge { display: inline-block; border-radius: 980px; padding: 3px 12px; font-size: 12px; background: var(--apple-track); color: var(--apple-primary); }
 .badge.archived { background: var(--apple-primary); color: #f5f5f7; }
