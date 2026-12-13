@@ -61,10 +61,11 @@ def req(path, params=None):
 
 def gql(query):
     body = json.dumps({"query": query}).encode()
-    for attempt in range(3):
+    last_exc = None
+    for attempt in range(5):
         r = urllib.request.Request(API + "/graphql", data=body, headers={**HEADERS, "Content-Type": "application/json"})
         try:
-            with urllib.request.urlopen(r, timeout=90) as resp:
+            with urllib.request.urlopen(r, timeout=120) as resp:
                 payload = json.load(resp)
             if payload.get("errors") and not payload.get("data"):
                 raise RuntimeError(str(payload["errors"])[:300])
@@ -72,10 +73,16 @@ def gql(query):
                 print(f"graphql partial errors: {str(payload['errors'])[:200]}", flush=True)
             return payload.get("data") or {}
         except urllib.error.HTTPError as e:
-            if e.code in (403, 429) and attempt < 2:
-                time.sleep(20); continue
+            last_exc = e
+            if e.code in (403, 429, 500, 502, 503, 504) and attempt < 4:
+                time.sleep(15 * (attempt + 1)); continue
             raise
-    return {}
+        except Exception as e:  # URLError, timeouts, resets
+            last_exc = e
+            if attempt < 4:
+                time.sleep(15 * (attempt + 1)); continue
+            raise
+    raise last_exc
 
 def parse_dt(s):
     return datetime.fromisoformat(s.replace("Z", "+00:00")) if s else None
