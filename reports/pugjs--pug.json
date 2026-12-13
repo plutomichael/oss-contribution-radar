@@ -1,0 +1,59 @@
+{
+  "version": 4,
+  "repo": "pugjs/pug",
+  "sample_scope": "Fallback per protocol: per-label Search API closed updated-desc counts good first issue=3, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0 (after paced 403 retries), easy pickings=0, first-timers-only=0 (after paced 403 retries), starter=0, help wanted=0; labelled union=3 (743,2907,2961) <8, so sampled newest 20 closed overall by updated desc: 1385,3111,3011,2534,3460,3312,2118,3317,1105,1811,3421,1165,2649,3198,3455,3382,3415,3383,3205,3441. Per issue read all comments, ASSIGNED/CLOSED/CROSS_REFERENCED timeline, assignees, and cross-referenced pug PR details (3312 had hundreds of foreign renovate/dependabot cross-refs, excluded; its in-repo PR 3314 fetched manually).",
+  "sampled_issue_numbers": [
+    1385,
+    3111,
+    3011,
+    2534,
+    3460,
+    3312,
+    2118,
+    3317,
+    1105,
+    1811,
+    3421,
+    1165,
+    2649,
+    3198,
+    3455,
+    3382,
+    3415,
+    3383,
+    3205,
+    3441
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di sampel fallback 20 issue tertutup terbaru ini bukan klaim-pemula melainkan penutupan pertanyaan/dukungan: tidak ada satu pun peristiwa ASSIGNED/UNASSIGNED dan semua assignees kosong, 19 issue tidak punya PR di pugjs/pug sama sekali, dan satu-satunya PR dalam repo adalah PR keamanan #3314 oleh ForbesLindesay (MEMBER) yang juga menjadi merged_by-nya sendiri untuk issue #3312, sehingga dikecualikan sebagai pekerjaan core. Sebanyak 13 issue ditutup sendiri oleh reporternya (mis. #3011 ditandai dupe, #3198 dan #3455 setelah reporter menemukan workaround, #2534/#3421/#3441 tanpa komentar), dan 7 ditutup MEMBER yang menjelaskan perilaku sudah benar/tidak dapat diperbaiki (#3111, #1105, #1811, #3383) atau merilis fix core (#3312). Komentar dari luar hanya sesekali menawarkan di luar jalur: austindebruyn membuat plugin try-catch eksternal pada #2649 tetapi maintainer menunda memasukkannya ke bahasa sampai plugin diadopsi luas, ghost pada #3460 mengarahkan pelapor ke fork Beagle, dan seebaermichi pada #1385 menyarankan penutupan karena dokumentasi kini di pugjs/pug-en. Jadi gerbangnya bukan assignment, melainkan keputusan maintainer/reporter apakah issue ini bug yang diperbaiki core, pertanyaan yang dijawab lalu ditutup, atau fitur plugin yang ditunda.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang teramati di 20 issue sampel: tidak ada komentar pengambilalihan, tidak ada assignee, dan tidak ada bot assign. Satu-satunya penawaran kontribusi eksternal adalah plugin di #2649 (austindebruyn menawarkan plugin try-catch-nya untuk disumbangkan) dan itu diarahkan maintainer menjadi plugin dulu, bukan klaim issue.",
+    "assign": "Tidak ada assignment sama sekali dalam sampel: nol peristiwa ASSIGNED/UNASSIGNED pada timeline ke-20 issue dan assignees kosong di semuanya, termasuk issue keamanan #3312 dan fitur bahasa #2649. Siapa pun yang bekerja tidak ditugaskan secara formal di GitHub.",
+    "pr": "Hampir tidak ada jalur PR eksternal dalam sampel: 19/20 issue tanpa PR pug, dan satu-satunya PR dalam repo, #3314 untuk #3312, ditulis dan di-merge sendiri oleh ForbesLindesay (author==merged_by, merged 2021-02-28) setelah ia menulis akan merilis fix sesegera mungkin. Untuk fitur #2649, maintainer ForbesLindesay menuntut plugin eksternal diadopsi luas dulu sebelum masuk bahasa, lalu memberi ulasan teknis atas plugin austindebruyn, bukan mengundang PR pug langsung.",
+    "close": "Penutupan berarti selesai secara administratif, bukan selalu teratasi: 13 issue ditutup reporter sendiri (sering setelah workaround/duplikat atau tanpa komentar) dan 7 ditutup MEMBER (ForbesLindesay/TimothyGu) setelah menjelaskan perilaku memang begitu, bukan bug pug (#3383 diarahkan ke Express/Stack Overflow), atau setelah fix core #3312. Cross-reference ratusan PR renovate/dependabot dari repo asing pada #3312 adalah kebisingan dependabot pasca-rilis, bukan kontributor pug."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "austindebruyn",
+      "quote": "I made a plugin for this here https://github.com/austindebruyn/pug-plugin-try-catch. I could contribute this back if try/catch becomes part of the language.",
+      "issue_number": 2649,
+      "issue_url": "https://github.com/pugjs/pug/issues/2649",
+      "outcome": "Diarahkan maintainer (ForbesLindesay) untuk tetap sebagai plugin eksternal dan menunggu adopsi luas; ulasan pada unbuffered code blocks dan semantik all-or-nothing, tidak pernah menjadi PR ter-merge ke pug; issue ditutup reporter jlissner pada 2023 tanpa implementasi bahasa."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu klaim/assignment: di sampel tidak ada assignee; maintainer/reporter menutup issue lebih dulu, jadi siapkan bukti reproduksi sebagai bug (bukan pertanyaan pemakaian seperti #2118/#1105) sebelum berharap dikerjakan.",
+    "Untuk fitur bahasa baru seperti try/catch (#2649): bangun plugin eksternal dulu dan tunjukkan adopsi, karena ForbesLindesay secara eksplisit menunda memasukkannya ke bahasa sampai plugin dipakai luas; ikuti ulasan code-gen-nya soal unbuffered blocks dan output all-or-nothing.",
+    "Untuk kontribusi dokumentasi: kirim PR ke pugjs/pug-en (sebagaimana komentar seebaermichi pada #1385), bukan ke pugjs/pug, karena docs resmi pugjs.org tinggal di repo itu.",
+    "Untuk kerentanan: ikuti SECURITY.md secara privat dan jangan posting PoC publik seperti #3312; maintainer yang mengerjakannya dan merilis fix core (#3314), bukan contributor publik yang mengklaimnya."
+  ],
+  "caveats": [
+    "Sampel fallback bukan sampel beginner: union berlabel hanya 3 issue (743, 2907, 2961; ketiganya 2018-2020) sehingga per protokol diganti 20 closed overall terbaru berdasarkan updated desc; confidence rendah dan pola klaim pemula berlabel tidak terwakili.",
+    "Skew updated desc/necrobump: sampel kuat berisi issue lama 2013-2019 yang baru tertutup 2025-2026 (#1385 sejak 2014 ditutup 2026, #3011, #2534), beberapa hanya ditutup reporter tanpa diskusi; ini bukan kohort issue baru.",
+    "Label easy dan first-timers-only sempat 403 secondary rate limit dan baru 0 setelah retry terpacing; label lain 0 pada percobaan pertama.",
+    "Status core disimpulkan dari author_association MEMBER dan author==merged_by pada PR #3314; endpoint collaborators tidak dipakai.",
+    "Ratusan cross-reference asing (renovate/dependabot) pada #3312 dikecualikan sebagai bukti; cross-repo PR issues tidak dihitung sebagai PR pug.",
+    "Tidak adanya assignment di sampel hanya membuktikan tidak ada assignment pada 20 issue ini, bukan membuktikan assignment tidak pernah terjadi di pug secara umum."
+  ]
+}

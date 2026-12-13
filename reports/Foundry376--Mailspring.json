@@ -1,0 +1,115 @@
+{
+  "version": 4,
+  "repo": "Foundry376/Mailspring",
+  "sample_scope": "Search API per label (is:issue is:closed, updated desc, 2.2s pacing, 403 retry): 'good first issue'=64, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=403 berulang pada percobaan awal (retries habis) lalu 0 pada retry terpisah, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0. Union=64, tanpa fallback. Sampel 20 terbaru menurut updated_at: 97,92,81,670,650,648,54,1493,420,37,287,283,269,234,232,1611,1609,156,1541,1530 (created 2017-10 s/d 2019-08; updated_at sampel semuanya 2026-01-27 karena label sweep). Untuk tiap issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-reference dalam repo; PR yang disebut di komentar (#1559, #2261) juga diambil langsung. Referensi PR lintas-fork/luar repo (mis. Thalexander/Mailspring#1 untuk #81, snyk-bot di repo fork untuk #269/#156) dikeluarkan sebagai bukti penyelesaian dalam repo.",
+  "sampled_issue_numbers": [
+    97,
+    92,
+    81,
+    670,
+    650,
+    648,
+    54,
+    1493,
+    420,
+    37,
+    287,
+    283,
+    269,
+    234,
+    232,
+    1611,
+    1609,
+    156,
+    1541,
+    1530
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel adalah PR-first tanpa assignment: bengotow (COLLABORATOR) memberi label 'good first issue' lalu dalam komentar menunjuk file/baris yang tepat dan mempersilakan siapa pun mengambilnya ('If anyone wants to take a stab at this', #92; 'great starter issue', #670), tanpa assign, tanpa bot klaim, dan tanpa tenggat. Kontributor eksternal lalu membuka PR dalam hitungan hari dan bengotow yang me-merge; issue sering baru ditutup setelah rilis berikutnya dinyatakan shipped (label done-pending-release, komentar 'shipped in 1.2.2'), bukan otomatis saat merge. Hanya #420 yang berakhir dengan assignment resmi: Phylu menulis 'I am taking over this issue.' pada 2021-01-26 setelah issue sempat ditutup untuk migrasi Discourse, CodeMouse92 meng-assign-nya, lalu PR #2261 Phylu di-merge bengotow. Selain pola utama itu, sampel berisi penyelesaian oleh core sendiri (#283 diimplementasikan bengotow lewat commit, #234 dibuatkan proof-of-concept oleh bengotow), penutupan karena perbaikan upstream/Electron (#670, #648), reporter-fix (#287 oleh agurod42 yang juga pelapornya; #1541 oleh mslourens yang juga pelapornya), dan penutupan massal migrasi ke Discourse oleh CodeMouse92 pada 2021 (#1493, #1609, #1530 yang PR-nya sudah merge tetapi issue-nya tertinggal terbuka). Beberapa pemenang PR tidak pernah berkomentar klaim di issue (#54/#267 jeffreyssmith2nd, #650/#698 carlosjdelgado, #92/#179 dbhowell), sehingga tidak dihitung sebagai klaim berhasil. Klaim gagal yang nyata: PR sanity-check nickolasclarke #172 untuk #92 ditutup tanpa merge dan digantikan PR dbhowell #179; PR pertama agurod42 #319 untuk #269 ditutup karena kesalahan penanganan branch lalu diajukan ulang sebagai #328 yang di-merge.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim formal (tidak ada /assign, bot, atau syarat di CONTRIBUTING yang terlihat dari thread). Klaim bersifat informal dalam komentar: alemagio 'Hi i would like to work on this.' (#1530) dan piotrzarycki 'ok,  i will add' (#1611) keduanya diikuti PR yang di-merge; mattlyons0 mengumumkan sedang menulis PR (#156) sebelum PR #249 di-merge. Sebaliknya banyak PR pemenang dibuka tanpa komentar klaim sama sekali (#54, #650, #92 oleh dbhowell), jadi klaim komentar bukan syarat — PR yang lengkaplah yang dinilai. Pengecualian gaya Phylu di #420: pernyataan takeover eksplisit setelah issue dibuka kembali dari migrasi Discourse.",
+    "assign": "Hampir tidak ada assignment. Pada 19 dari 20 issue sampel tidak ada ASSIGNED event dan tidak ada assignee aktif selama proses; bengotow hanya melabeli dan mengarahkan. Satu-satunya assignment adalah di #420: CodeMouse92 meng-assign Phylu pada 2021-01-26, beberapa menit setelah Phylu menyatakan mengambil alih, dan tidak ada unassign/rotasi yang terlihat. Tidak ada tenggat pengerjaan maupun penarikan assignee karena tidak ada yang menganggur menunggu.",
+    "pr": "PR eksternal yang mengikuti arahan file bengotow cenderung di-merge oleh bengotow dalam beberapa hari (mis. #84 Thalexander untuk #81 menonaktifkan auto-hide sesuai diagnosis komentarnya sendiri; #249 mattlyons0 untuk #156; #1662 piotrzarycki untuk #1611; #1559 alemagio untuk #1530; #2261 Phylu untuk #420). Judul/body PR biasanya memuat 'Fixes #N'/'Resolves #N' atau 'related to feature #N'. Mode gagalnya: PR sanity-check yang belum jadi direferensi maintainer dan kalah dari PR lengkap lain (#172 vs #179 di #92), PR pertama tertutup karena branch handling lalu diajukan ulang dengan nomor baru (#319 -> #328 di #269), dan ketergantungan upstream (mattlyons0 juga mengirim PR electron/electron#10902 untuk #156). PR reporter-sendiri (agurod42 #296 untuk #287; mslourens #1545 untuk #1541, sesudah bengotow menyilakan pelapor mengirim PR) di-merge dengan pola yang sama tetapi bukan klaim eksternal.",
+    "close": "Penutup utama adalah bengotow: ia me-merge PR lalu menutup issue setelah fitur dinyatakan shipped di rilis berikut ('This feature has shipped in 1.2.2' #650; label done-pending-release), jadi 'closed' sering tertinggal jauh dari merge. Sebagian issue ditutup bengotow sebagai sudah teratasi oleh upstream/Electron tanpa PR dalam repo (#670 oleh Electron/snapcraft, #648 oleh Electron 1.6.3, #97 karena perpindahan dari CoffeeScript, #37 karena hanya screenshot lama). Pada 2021 CodeMouse92 menutup banyak issue abadi lewat migrasi ke Discourse (#1493, #1609) termasuk #1530 yang PR-nya sudah merge sejak 2019 tetapi tidak pernah ditutup — close di sini berarti migrasi, bukan resolusi pada tanggal itu; komentar bengotow 2026-01-27 pada #1493 mengklaim perbaikan sudah ada di rilis mutakhir."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Thalexander",
+      "quote": "The menu bar is set to auto hide in app/src/browser/mailspring-window.coffee on line 56. Changing that to false corrects the behaviour under KDE",
+      "issue_number": 81,
+      "issue_url": "https://github.com/Foundry376/Mailspring/issues/81",
+      "pr_number": 84,
+      "pr_url": "https://github.com/Foundry376/Mailspring/pull/84"
+    },
+    {
+      "author_login": "Phylu",
+      "quote": "I am taking over this issue.",
+      "issue_number": 420,
+      "issue_url": "https://github.com/Foundry376/Mailspring/issues/420",
+      "pr_number": 2261,
+      "pr_url": "https://github.com/Foundry376/Mailspring/pull/2261"
+    },
+    {
+      "author_login": "piotrzarycki",
+      "quote": "ok,  i will add",
+      "issue_number": 1611,
+      "issue_url": "https://github.com/Foundry376/Mailspring/issues/1611",
+      "pr_number": 1662,
+      "pr_url": "https://github.com/Foundry376/Mailspring/pull/1662"
+    },
+    {
+      "author_login": "mattlyons0",
+      "quote": "As for the feature request, I agree this is annoying and am writing a PR to make opening the directory configurable",
+      "issue_number": 156,
+      "issue_url": "https://github.com/Foundry376/Mailspring/issues/156",
+      "pr_number": 249,
+      "pr_url": "https://github.com/Foundry376/Mailspring/pull/249"
+    },
+    {
+      "author_login": "alemagio",
+      "quote": "Hi i would like to work on this.",
+      "issue_number": 1530,
+      "issue_url": "https://github.com/Foundry376/Mailspring/issues/1530",
+      "pr_number": 1559,
+      "pr_url": "https://github.com/Foundry376/Mailspring/pull/1559"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "nickolasclarke",
+      "quote": "I wanted to sanity check my implementation of #92",
+      "issue_number": 92,
+      "issue_url": "https://github.com/Foundry376/Mailspring/issues/92",
+      "outcome": "PR #172 (kutipan dari body PR, bukan komentar issue) ditutup tanpa merge karena penulis masih menyiapkan environment WSL dan hanya meminta sanity-check; issue akhirnya diselesaikan PR #179 dbhowell yang di-merge bengotow. Kutipan dari body PR.."
+    },
+    {
+      "author_login": "ericnewton76",
+      "quote": "I might try to work on that",
+      "issue_number": 234,
+      "issue_url": "https://github.com/Foundry376/Mailspring/issues/234",
+      "outcome": "Minat tentatif tanpa PR lanjutan; bengotow mengambil alih dengan proof-of-concept branch sendiri pada 2019-01-01 dan menutup issue pada 2019-03-09. Ini cerminan core-takeover, bukan penolakan eksplisit."
+    },
+    {
+      "author_login": "agurod42",
+      "quote": "Dupe of #319 because the last one was closed due to my bad branch handling",
+      "issue_number": 269,
+      "issue_url": "https://github.com/Foundry376/Mailspring/issues/269",
+      "outcome": "PR pertama #319 ditutup tanpa merge karena kesalahan penanganan branch (kutipan dari body PR #328); penulis mengajukan ulang sebagai #328 yang kemudian di-merge bengotow. Gagal pada percobaan pertama, berhasil pada pengajuan ulang oleh orang yang sama."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign: pantau issue berlabel 'good first issue' yang sudah dikomentari bengotow; pola dalam sampel adalah ia menunjuk file/baris persis (mis. app/keymaps/base.json dan composer-view.jsx untuk #92, system-tray-manager untuk #650, window-manager.ts#L264 untuk #1541) — kerjakan perubahan minimal di titik itu.",
+    "Tulis komentar klaim singkat sebelum membuka PR bila sungguh akan mengerjakan (alemagio #1530 dan piotrzarycki #1611 melakukannya dan PR mereka di-merge), tetapi klaim bukan syarat: PR lengkap tanpa klaim juga berulang kali menang (#54, #650) selama mengikuti arahan maintainer.",
+    "Cantumkan 'Fixes #N'/'Resolves #N' di body PR dan buat PR benar-benar jalan di environment lokal; PR sanity-check nickolasclarke #172 untuk #92 kalah dari PR lengkap dbhowell #179, dan PR #319 untuk #269 tertutup karena branch handling yang buruk sebelum diajukan ulang sebagai #328.",
+    "Perkirakan bengotow me-merge tetapi issue tetap terbuka sampai rilis berikutnya (label done-pending-release, lalu komentar shipped); jangan menganggap PR yang ter-merge berarti issue sudah tertutup, dan cek issue terkait sebelum membuka PR duplikat untuk masalah tray/desktop-file Linux yang beririsan (#648/#670/#420).",
+    "Untuk issue Linux soal tray ikon, badge, dan file .desktop, reproduksi per desktop environment sangat menentukan: bukti yang akhirnya diimplementasikan Phylu (#420 -> PR #2261) adalah rename mailspring.desktop menjadi Mailspring.desktop, bukan perubahan UI."
+  ],
+  "caveats": [
+    "Sampel 'newest updated desc' terdistorsi berat: updated_at 20 issue semuanya 2026-01-27 karena labeling sweep (label ai:resolved oleh bengotow), padahal resolusi aktualnya 2017-2019 dan penutupan migrasi Discourse 2021; sampel ini bukan kohort pendatang mutakhir.",
+    "Label 'beginner' gagal pada percobaan pertama (403 hingga retries habis) tetapi retry paced terpisah mengembalikan 0; label lain selain 'good first issue' semuanya 0, jadi union murni dari satu label.",
+    "Status core disimpulkan secara perilaku dari author_association COLLABORATOR/MEMBER dan peran merger/closer (terutama bengotow dan CodeMouse92); endpoint collaborators tidak diambil.",
+    "Reporter-fix sengaja tidak dimasukkan ke successful_claims: #287 (agurod42 adalah pelapor dan penulis PR #296) dan #1541 (mslourens adalah pelapor dan penulis PR #1545). Pemenang PR senyap tanpa komentar klaim (#54/#267, #650/#698, #92/#179 oleh dbhowell) juga hanya dicatat di naratif.",
+    "Quote untuk dua failed_claims (nickolasclarke #92, agurod42 #269) berasal dari body PR, bukan komentar di issue, karena keduanya tidak berkomentar klaim di issue; outcome diterangkan pada entri masing-masing.",
+    "Cross-reference lintas-fork dan bot (snyk-bot di fork sanyamason/sohsatoh/terrorizer1980, PR electron/electron#10902) dikeluarkan sebagai bukti penyelesaian dalam repo; PR #1559 dan #2261 yang hanya disebut di komentar diambil langsung dari repo target."
+  ]
+}

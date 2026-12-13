@@ -1,0 +1,118 @@
+{
+  "version": 4,
+  "repo": "KaTeX/KaTeX",
+  "sample_scope": "Search API per-label (repo:KaTeX/KaTeX is:issue is:closed, sort updated desc, per_page 20, pacing 2.2s + retry 403): 'good first issue'=20, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=7. Union terdeduplikasi=26 issue; diambil 20 terbaru berdasarkan updated_at (rentang updated 2018-08-17 s.d. 2026-09-23, created 2016-03-21 s.d. 2025-11-02). Tanpa fallback closed-overall karena labelled union >=8. Per issue dibaca semua komentar, timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED), assignees, dan PR cross-referenced/termenion yang diverifikasi manual via REST pulls.",
+  "sampled_issue_numbers": [
+    2126,
+    4101,
+    2026,
+    897,
+    2376,
+    1225,
+    1717,
+    2708,
+    1616,
+    1646,
+    2414,
+    2063,
+    1866,
+    1753,
+    450,
+    1718,
+    1686,
+    1682,
+    1677,
+    1244
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di 20 issue berlabel pemula yang ditutup ini adalah PR-first tanpa assignment: tidak ada satu pun event ASSIGNED/UNASSIGNED dan daftar assignees selalu kosong di seluruh sampel. Klaim bersifat informal dan tidak mengikat — komentar seperti izin maintainer 'go for it'/'Feel free to submit a pull request!' (#1717, #2708) tidak memberi reservasi, sehingga pemenang sesungguhnya sering orang yang tidak pernah berkomentar klaim sama sekali (silent PR winner: Guflly #2126/PR4250, kkreine #2708/PR3444, AlbertHilb #450/PR1784, leungbk #1677/PR1684, ronkok #2063/PR2067, jaydeep-pipaliya #897/PR4181). Sebaliknya, klaim yang terang-terangan justru sering gagal atau macet: naclonts pada #897 membuka PR1747 yang ditutup tak-termerge pada 2019 dan issue baru selesai bertahun-tahun kemudian lewat PR orang lain; VinVaz pada #1616 membuka PR1641 tak-termerge lalu issue ditolak maintainer karena alasan performa; baigfaizan95 (#1717) dan ConaGo (#2376) mendapat lampu hijau tetapi tidak pernah membuka PR, dan issue akhirnya diselesaikan/diambil alih core (PR3954 grigoriy-reshetniak) atau menjadi usang (Flow diganti TypeScript). Dua klaim eksternal yang benar-benar berujung PR sendiri yang di-merge core adalah naclonts #1682/PR1748 dan mothas #1866/PR1932. Banyak issue lama pula ditutup core bertahun-tahun kemudian sebagai sudah selesai/usang (#4101, #2026, #1646, #2376) — penutupan berarti 'diselesaikan core, sudah dikerjakan PR lain, atau tidak lagi relevan', bukan bukti klaim pemula berhasil. Reporter-fix murni tidak tampak sebagai pola (haoqiang #1753 mengerjakan PR eksternal di repo Docusaurus, bukan KaTeX), dan bot release KaTeX-bot/semantic-release hanya mengumumkan resolusi setelah maintainer menutup issue dalam detik yang sama dengan merge PR.",
+  "how_take": {
+    "claim": "Klaim hanya berupa komentar informal, bukan mekanisme reservasi. Contoh gagal: amuif di #2126 menulis 'can I try to work on this?' lalu maintainer edemaine menjawab sudah ada PR aktif; roshninaktode di #4101 meminta 'Please assign this issue to me' tetapi tidak pernah di-assign dan tidak membuka PR. Contoh berhasil: naclonts di #1682 menyatakan niat lalu langsung membuka PR, dan mothas di #1866 menanyakan lokasi perubahan lalu mengumumkan PR-nya sendiri.",
+    "assign": "Tidak ada assignment di KaTeX untuk issue-issue ini: nol event ASSIGNED/UNASSIGNED dan assignees kosong pada ke-20 sampel, termasuk pada klaim yang disambut maintainer. Persetujuan maintainer bersifat lisan di komentar — ylemkimon 'Go ahead' untuk baigfaizan95 (#1717), k4b7 'go for it.' untuk ConaGo (#2376), edemaine 'Feel free to submit a pull request!' untuk suraj10k (#2708) — tanpa nama masuk daftar assignees, tanpa deadline, dan tanpa unassign otomatis. Akibatnya klaim tidak melindungi dari pengambilalihan: suraj10k yang disambut justru kalah oleh PR diam-diam kkreine (#3444).",
+    "pr": "Jalur nyata adalah membuka PR yang terhubung ke issue secepat mungkin; merge dilakukan core (k4b7, ylemkimon, edemaine, grigoriy-reshetniak) dan penutupan issue terjadi pada detik yang sama dengan merge. PR pemula yang macet ditutup tak-termerge tanpa janji pengerjaan ulang (naclonts PR1747 pada #897 ditutup 2019; VinVaz PR1641 pada #1616 ditutup 2018; nnethaji PR3863 dan MegaaDev PR3902 kalah oleh PR core). Sebagian besar penyelesaian pemula justru silent winner tanpa komentar klaim — PR pertamanya yang aktif dan dapat di-merge yang menang, bukan klaim komentarnya.",
+    "close": "Issue hampir selalu ditutup manusia core (edemaine, k4b7, ylemkimon, grigoriy-reshetniak), sering sedetik setelah PR di-merge, lalu KaTeX-bot (semantic-release) berkomentar 'resolved in version X' dan memasang label released. Namun 'closed completed' di sampel ini juga mencakup penutupan sebagai sudah selesai/usang/ditolak tanpa PR pemula: #4101 ditutup setelah audit membuktikan semua alt text sudah ada, #2026 karena opsi MathML sudah ada di playground, #2376 karena migrasi Flow ke TypeScript, #1616 karena proposal ditolak demi performa. Tidak ditemukan penutupan massal oleh stale[bot]."
+  },
+  "successful_claims": [
+    {
+      "author_login": "naclonts",
+      "quote": "I'd like to give this one a go. I can put the PR up shortly for a basic page, and add helpful information from there.",
+      "issue_number": 1682,
+      "issue_url": "https://github.com/KaTeX/KaTeX/issues/1682",
+      "pr_number": 1748,
+      "pr_url": "https://github.com/KaTeX/KaTeX/pull/1748"
+    },
+    {
+      "author_login": "mothas",
+      "quote": "I have made a PR #1932 for this issue. Let me know if it looks good.",
+      "issue_number": 1866,
+      "issue_url": "https://github.com/KaTeX/KaTeX/issues/1866",
+      "pr_number": 1932,
+      "pr_url": "https://github.com/KaTeX/KaTeX/pull/1932"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "naclonts",
+      "quote": "I just started working on this one. It seems to be working fine now, but I need to fix a linting issue before submitting the PR",
+      "issue_number": 897,
+      "issue_url": "https://github.com/KaTeX/KaTeX/issues/897",
+      "outcome": "PR1747 miliknya ditutup tak-termerge (2019). Issue baru ditutup 2026 setelah PR2460 (ronkok, tak-terkait-kan) dan PR4181 (jaydeep-pipaliya) di-merge; klaim dan PR-nya sendiri gagal."
+    },
+    {
+      "author_login": "VinVaz",
+      "quote": "Can I work on this one?",
+      "issue_number": 1616,
+      "issue_url": "https://github.com/KaTeX/KaTeX/issues/1616",
+      "outcome": "Disambut k4b7 dan membuka PR1641, tetapi PR ditutup tak-termerge (2018). Issue akhirnya ditutup 2022 karena maintainer menolak proposal demi performa JavaScript; klaim berakhir tanpa merge."
+    },
+    {
+      "author_login": "baigfaizan95",
+      "quote": "Is this already done, would love to give it a go",
+      "issue_number": 1717,
+      "issue_url": "https://github.com/KaTeX/KaTeX/issues/1717",
+      "outcome": "Mendapat 'Go ahead' dari ylemkimon dan ditagih ben-dyer 17 hari kemudian, tetapi tidak pernah membuka PR. PR eksternal lain (sneznaj PR3308, MegaaDev PR3902) juga tak-termerge; issue diselesaikan PR3954 milik core grigoriy-reshetniak."
+    },
+    {
+      "author_login": "ConaGo",
+      "quote": "Hi, i would like to resolve this issue as my first open-source contribution",
+      "issue_number": 2376,
+      "issue_url": "https://github.com/KaTeX/KaTeX/issues/2376",
+      "outcome": "Mendapat 'go for it.' dari k4b7 tetapi tidak membuka PR dan tidak ada tindak lanjut. Klaim susulan Hachibroku/EverusLainus juga tanpa PR; issue ditutup 2026 sebagai usang setelah KaTeX beralih dari Flow ke TypeScript (PR4149 agentic-sanyam ditutup tak-termerge di hari yang sama)."
+    },
+    {
+      "author_login": "amuif",
+      "quote": "can I try to work on this?",
+      "issue_number": 2126,
+      "issue_url": "https://github.com/KaTeX/KaTeX/issues/2126",
+      "outcome": "Klaim ditolak secara faktual: edemaine menjawab sudah ada PR aktif (PR4250 Guflly, silent winner yang kemudian di-merge grigoriy-reshetniak). Tidak ada assignment yang melindunginya."
+    },
+    {
+      "author_login": "roshninaktode",
+      "quote": "Hi @parth-117, I'd like to work on this issue . Please assign this issue to me .",
+      "issue_number": 4101,
+      "issue_url": "https://github.com/KaTeX/KaTeX/issues/4101",
+      "outcome": "Tidak pernah di-assign (tidak ada mekanisme assign), tidak membuka PR, dan tidak menindaklanjuti. Issue ditutup 2026 setelah abhijnyan-codes mengaudit repo dan maintainer menyimpulkan semua alt text sudah ada."
+    },
+    {
+      "author_login": "suraj10k",
+      "quote": "hey can i pls work on this?",
+      "issue_number": 2708,
+      "issue_url": "https://github.com/KaTeX/KaTeX/issues/2708",
+      "outcome": "Disambut edemaine dengan 'Feel free to submit a pull request!' tetapi tidak membuka PR. Issue diselesaikan PR3444 milik kkreine (silent winner, tanpa komentar klaim) yang di-merge ylemkimon."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign: di KaTeX tidak ada assignment (0 event ASSIGNED pada 20 sampel). Komentari niat secara singkat, lalu langsung buka PR yang terhubung ke issue — izin maintainer seperti 'go for it' tidak memesan issue untukmu.",
+    "Sebelum mengklaim, periksa cross-reference/PR terbuka pada issue itu: amuif (#2126) ditolak karena PR4250 sudah aktif, dan banyak issue 'good first issue' lama ternyata sudah dikerjakan PR diam-diam atau sudah selesai di kode (#2026, #4101) — audit kode/laporkan temuanmu di issue sebelum menulis kode.",
+    "Kirim PR yang siap di-review dengan cepat setelah klaim: klaim yang tidak diikuti PR menguap (baigfaizan95 #1717, ConaGo #2376, suraj10k #2708), sedangkan pemenang berulang adalah PR pertama yang aktif dan bisa di-merge meski tanpa klaim komentar.",
+    "Tanggapi review dan jaga PR tetap hidup: PR1747 naclonts (#897) dan PR1641 VinVaz (#1616) mati tak-termerge setelah macet; maintainer tidak mengejar atau meng-assign ulang PR yang mandek.",
+    "Waspadai penutupan core bertahun-tahun kemudian: label 'good first issue' pada issue tua (2017-2020) sering berakhir diambil alih PR core, ditolak demi performa (#1616), atau usang karena migrasi teknologi (#2376 Flow ke TypeScript) — prioritaskan issue dengan diff kecil yang terdefinisi jelas di body dan belum ada PR terkait."
+  ],
+  "caveats": [
+    "Sampel adalah 20 terbaru menurut updated_at dari union 26 berlabel; ordering ini mencondongkan issue yang di-necrobump/ditutup core pada 2024-2026 padahal dibuat 2016-2020, sehingga campuran 'klaim pemula historis' dan 'pembersihan core belakangan' tidak terhindarkan.",
+    "Status core disimpulkan secara perilaku dari author_association MEMBER/CONTRIBUTOR pada komentar issue serta pola merger/closer (k4b7, ylemkimon, edemaine, grigoriy-reshetniak); endpoint collaborators tidak dipakai.",
+    "PR cross-referenced diverifikasi manual per nomor dari timeline (parser awal melewatkan flag pull_request pada payload timeline); PR lintas-repo (meta/docusaurus#1080 untuk #1753, notable/notable#434 untuk #1866) dikeluarkan sebagai bukti penyelesaian KaTeX.",
+    "Merge oleh core dari PR kontributor eksternal dihitung keberhasilan flow; PR core (grigoriy-reshetniak PR4072/PR3954, ylemkimon PR1781/PR1615 self-merge) dikeluarkan dari successful_claims dan hanya dipakai sebagai konteks pengambilalihan.",
+    "Dua successful_claims yang lolos syarat ketat (komentar klaim + PR sendiri di-merge core) berjumlah kecil dibanding silent winners, sehingga pola dominan PR-first tanpa klaim lebih kuat daripada contoh klaim->PR yang terdokumentasi."
+  ]
+}

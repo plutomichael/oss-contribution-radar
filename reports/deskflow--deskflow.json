@@ -1,0 +1,149 @@
+{
+  "version": 4,
+  "repo": "deskflow/deskflow",
+  "sample_scope": "Search API repo:deskflow/deskflow is:issue is:closed sort=updated order=desc per label (pace 2.2s, retry 403/429). Label totals closed: 'good first issue'=16, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0 (sempat 403 rate-limit lalu retry berhasil 0), 'starter'=0, 'help wanted'=0. Labelled unique=16, karena >=8 tidak memakai fallback 20 closed overall. Sampel = seluruh 16 labelled closed issue (di bawah plafon ~20), urutan updated desc dari API sesuai fetch. Per issue dibaca: issue detail/assignees, semua comments, timeline ASSIGNED/CLOSED/CROSS_REFERENCED/dll, dan detail semua PR cross-referenced.",
+  "sampled_issue_numbers": [
+    8114,
+    8816,
+    7800,
+    8560,
+    7466,
+    7610,
+    9541,
+    7774,
+    8538,
+    8332,
+    3665,
+    7130,
+    9006,
+    8819,
+    8542,
+    8459
+  ],
+  "confidence": "high untuk pola take-issue pada label ini karena sampel adalah seluruh populasi closed 'good first issue' (16/16) dan timeline+comments+PR details dibaca per issue; medium untuk generalisasi ke issue tanpa label karena pola assign/PR core bisa berbeda. Catatan: satu cross-reference PR #1 pada #8816 adalah PR dari repo/fork lain (GET /pulls/1 di repo ini 404) sehingga tidak dipakai sebagai bukti PR deskflow.",
+  "narrative": "Pola dominan bukan claim lalu di-assign, melainkan claim/komentar minat lalu langsung buka PR tanpa assign: maintainer sithlord48 berulang kali menolak assign non-member dengan kalimat seperti 'we do not assign tasks to non members if you want to fix it make a pull request' (#7466), \"correct we don't assign issues to non members. you want to work on it just work on it\" (#7800), dan 'We do not assign tasks to random people if you want to work on this just make a PR' (#8114, #8816). Di 16 issue, ASSIGNED hanya muncul untuk core sithlord48 sendiri (#8459 oleh dirinya, #8114 awalnya oleh dirinya lalu di-unassign 2026-02-06); tidak ada assignee non-core pada issue sampel saat ditutup. Alur sukses non-core adalah PR langsung (sering tanpa komentar claim sama sekali, mis. Ashutosh0x #9353/#9355 dan Razano26 #9445) lalu merge oleh sithlord48/nbolton dan close oleh maintainer pada menit yang sama. Banyak PR pesaing/duplikat untuk issue yang sama ditutup tanpa merge (#8114: #9807/#9860/#9902/#9906 sebelum #9918 merge setelah ~4 bulan; #8816: #9932/#9933 ditutup di hari yang sama sebelum #9934 merge ~1 bulan kemudian; #7610: #9537/#9604/#9605 ditutup sebelum PR core #9607) dan beberapa kali maintainer mengganti PR kontributor dengan PR core sendiri yang merged (#8538: #9357 'replaces: #9351'; #7610: #9607 'inspired by #9604'; #8332: PR core #9356 setelah #9354 ditutup tanpa merge). Issue yang diselesaikan core sendiri dikecualikan dari successful_claims: #8459, #8542, #8819, #9006, #7610, #8332, #8538 (author/merged_by sithlord48, sebagian di-merge nbolton) dan #9541 ditutup tanpa PR setelah maintainer menyatakan pasca pengujian sepertinya input monitoring tidak diperlukan. Tidak ditemukan pola reporter-fix yang jelas di sampel: reporter bukan author PR merged (mis. #9006 reporter joshuawalker diminta menguji PR core sithlord48 #9129). Bot hanya periferal: SymlessBot dan github-actions[bot] stale menutup #7130 pada 2023-02-06 lalu issue dibuka lagi oleh nbolton pada 2024-10-07 setelah komentar pengguna; pull[bot] muncul sebagai referencer commit sesudah merge pada beberapa issue.",
+  "how_take": {
+    "claim": "Komentar minat singkat di issue diterima sebagai sinyal, bukan reservasi. Pertanyaan 'bisakah di-assign?' dijawab maintainer dengan penolakan assign non-member dan arahan langsung membuat PR, dengan rujukan wiki Contributing (#7466 alizane, #7800 evolvomind, #8114 Zish19/AtifAzeem, #8560 Aether-REX501 dijawab ajakan mengikuti Contributing guide). Klaim tidak mengunci issue: claimant yang sama atau orang lain tetap bisa dilewati PR lain (#8816 Zish19 mengklaim, praharshaAdhikari yang merge; #8560 Aether-REX501 mengklaim, 64johnlee yang merge). Banyak kontributor sukses bahkan tanpa komentar claim, langsung membuka PR yang menyebut Fixes/Closes issue.",
+    "assign": "Assign efektif hanya untuk core. Di sampel, event assigned oleh sithlord48 untuk dirinya sendiri (#8459, dan #8114 yang kemudian di-unassign oleh sithlord48 pada 2026-02-06); assignees akhir kosong pada hampir semua issue dan satu-satunya assignee akhir adalah sithlord48 di #8459. Jangan mengandalkan GitHub assignee sebagai tanda kepemilikan untuk kontributor luar.",
+    "pr": "Buka PR langsung mengikuti template repo, sebut Fixes #nomor, jelaskan perubahan dan pengujian, serta isi bagian AI tools/disclosure karena beberapa PR sampel memuatnya secara eksplisit (#8816 praharshaAdhikari memakai Claude Opus 4.8 via Claude Code; #8114 #9918 menyebut Antigravity/Gemini). Harapkan PR pesaing yang sangat rapat: beberapa PR untuk issue sama dibuka/ditutup dalam jam yang sama (#8816 tiga PR pada 2026-07-02; #8114 empat PR gagal sebelum yang kelima merge) dan maintainer dapat menutup PR kontributor lalu me-merge PR core pengganti (#8538, #8332, #7610) atau me-review lama (merge #9918 ~4 bulan, #9934 ~1 bulan setelah PR dibuka, dibanding PR kecil #9353/#9355/#9665 yang merge di hari yang sama).",
+    "close": "Penutupan dilakukan maintainer yang me-merge (sithlord48 atau nbolton sebagai merged_by/closed_by), umumnya berpasangan pada timestamp yang sama dengan merge. Issue dapat ter-close tanpa PR kontributor ketika diselesaikan core (#8542, #8819, #9006) atau ditutup sebagai tidak jadi dikerjakan setelah pengujian maintainer (#9541). Bot stale pernah menutup #7130 tetapi reopen oleh nbolton menunjukkan close oleh bot bukan final secara sosial apabila issue dibuktikan masih ada."
+  },
+  "successful_claims": [
+    {
+      "author_login": "evolvomind",
+      "quote": "May I work on this issue?",
+      "issue_number": 7800,
+      "issue_url": "https://github.com/deskflow/deskflow/issues/7800",
+      "pr_number": 9412,
+      "pr_url": "https://github.com/deskflow/deskflow/pull/9412"
+    },
+    {
+      "author_login": "alizane",
+      "quote": "I'm looking to make my first open-source contribution and would love to tackle this.",
+      "issue_number": 7466,
+      "issue_url": "https://github.com/deskflow/deskflow/issues/7466",
+      "pr_number": 9665,
+      "pr_url": "https://github.com/deskflow/deskflow/pull/9665"
+    },
+    {
+      "author_login": "Ashutosh0x",
+      "quote": "Adds support for specifying multiple server IP addresses as a comma-separated list.",
+      "issue_number": 3665,
+      "issue_url": "https://github.com/deskflow/deskflow/issues/3665",
+      "pr_number": 9355,
+      "pr_url": "https://github.com/deskflow/deskflow/pull/9355"
+    },
+    {
+      "author_login": "Ashutosh0x",
+      "quote": "Adds comma and semicolon to the special keys list so they are serialized as 'Comma' and 'Semicolon' in the config file",
+      "issue_number": 7130,
+      "issue_url": "https://github.com/deskflow/deskflow/issues/7130",
+      "pr_number": 9353,
+      "pr_url": "https://github.com/deskflow/deskflow/pull/9353"
+    },
+    {
+      "author_login": "Razano26",
+      "quote": "Adds a new CI step that installs the built package and runs `deskflow-core --version` on every platform",
+      "issue_number": 7774,
+      "issue_url": "https://github.com/deskflow/deskflow/issues/7774",
+      "pr_number": 9445,
+      "pr_url": "https://github.com/deskflow/deskflow/pull/9445"
+    },
+    {
+      "author_login": "64johnlee",
+      "quote": "The server-side config already parsed and applied `altgr = <modifier>` correctly; only the GUI widget was missing.",
+      "issue_number": 8560,
+      "issue_url": "https://github.com/deskflow/deskflow/issues/8560",
+      "pr_number": 9751,
+      "pr_url": "https://github.com/deskflow/deskflow/pull/9751"
+    },
+    {
+      "author_login": "praharshaAdhikari",
+      "quote": "Replaces the hand-rolled `QDomDocument` parsing of `evdev.xml` with **libxkbregistry**",
+      "issue_number": 8816,
+      "issue_url": "https://github.com/deskflow/deskflow/issues/8816",
+      "pr_number": 9934,
+      "pr_url": "https://github.com/deskflow/deskflow/pull/9934"
+    },
+    {
+      "author_login": "anushkagupta200615-jpg",
+      "quote": "This PR makes it an editable drop-down that remembers the last 10 servers the client connected to, with a Clear Server History button in Configure Client.",
+      "issue_number": 8114,
+      "issue_url": "https://github.com/deskflow/deskflow/issues/8114",
+      "pr_number": 9918,
+      "pr_url": "https://github.com/deskflow/deskflow/pull/9918"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "themachinehf",
+      "quote": "I'd like to work on this issue.",
+      "issue_number": 7610,
+      "issue_url": "https://github.com/deskflow/deskflow/issues/7610",
+      "outcome": "PR #9604 dan #9605 ditutup tanpa merge; issue diselesaikan lewat PR maintainer sithlord48 #9607 yang disebut terinspirasi oleh #9604."
+    },
+    {
+      "author_login": "Zish19",
+      "quote": "Could this issue be assigned to me?",
+      "issue_number": 8816,
+      "issue_url": "https://github.com/deskflow/deskflow/issues/8816",
+      "outcome": "Assign ditolak maintainer untuk non-member; tidak ada PR dari Zish19 di issue ini, yang merge adalah PR praharshaAdhikari #9934 setelah #9932/#9933 ditutup tanpa merge."
+    },
+    {
+      "author_login": "Zish19",
+      "quote": "I’d be happy to work on this if no one is actively implementing it.",
+      "issue_number": 8114,
+      "issue_url": "https://github.com/deskflow/deskflow/issues/8114",
+      "outcome": "Assign ditolak; PR Zish19 #9860 ditutup tanpa merge, yang merge adalah PR anushkagupta200615-jpg #9918 berbulan-bulan kemudian."
+    },
+    {
+      "author_login": "Aether-REX501",
+      "quote": "Hey, I’ll take a look at this and try to fix the missing AltGr option.",
+      "issue_number": 8560,
+      "issue_url": "https://github.com/deskflow/deskflow/issues/8560",
+      "outcome": "Tidak ada PR dari Aether-REX501 di timeline; PR Ashutosh0x #9352 juga ditutup tanpa merge, yang merge adalah PR 64johnlee #9751."
+    },
+    {
+      "author_login": "AtifAzeem",
+      "quote": "hey, I'd like to work on this issue. Can I get started??",
+      "issue_number": 8114,
+      "issue_url": "https://github.com/deskflow/deskflow/issues/8114",
+      "outcome": "Maintainer hanya menjawab ajakan kontribusi mengikuti wiki Contributing; tidak ada PR dari AtifAzeem, dan beberapa PR pesaing ditutup tanpa merge sebelum #9918 merge."
+    }
+  ],
+  "steps": [
+    "Baca komentar maintainer di issue untuk arah desain yang sudah dikunci sebelum coding, misalnya #8114 diminta editable QComboBox (bukan line edit) dengan history terakhir 10 dan tombol clear, #7610 diminta retry 1 detik untuk 1-2 menit pertama lalu timeout makin panjang disertai pesan status ke pengguna, dan #7130 maintainer menunjuk Input Leap PR #916 sebagai referensi fix koma/semicolon.",
+    "Kerjakan satu permukaan kecil dan terarah sesuai contoh merged: log level DEBUG->INFO untuk pesan mismatch protokol (#7800, 1 baris), setlocale LC_NUMERIC \"C\" di initTestCase LogTests (#7466, ditambah <clocale>), tambah Qt::Key_Comma/Qt::Key_Semicolon ke tabel special keys sebelum printable characters (#7130), tambah AltGr ke enum Modifier dan m_ModifierNames ScreenConfig (#8560, karena parser server sudah mendukung altgr), atau tambah step CI install package lalu jalankan deskflow-core --version lewat composite action .github/actions/test-package/ (#7774).",
+    "Sebelum membuka PR, periksa timeline CROSS_REFERENCED issue yang sama untuk PR pesaing yang sedang berjalan; sampel berulang menunjukkan PR duplikat ditutup tanpa merge (#8114, #8816, #8538) sehingga PR baru harus berbeda jelas dari yang masih terbuka atau menunggu yang terbuka selesai.",
+    "Isi PR template secara lengkap: Fixes #nomor, ringkasan file/fungsi yang diubah, cara pengujian lokal (mis. build CMake/Ninja dan menjalankan test terkait atau memverifikasi log di level INFO), dan disclosure AI tools apabila dipakai, mengikuti pola PR #9934/#9918/#9665.",
+    "Jangan menanyakan assignment sebagai syarat mulai; setelah komentar minat, langsung kirim PR. Apabila maintainer me-replace pendekatanmu dengan PR core (pola #9607 terhadap #9604 dan #9357 terhadap #9351), perlakukan itu sebagai resolusi issue dan berhenti mendorong PR duplikat."
+  ],
+  "caveats": [
+    "Sampel hanya issue closed berlabel 'good first issue' (16 kasus, satu-satunya label beginner dari daftar pencarian yang menghasilkan data); issue tanpa label, PR-only, dan issue yang masih terbuka tidak terwakili.",
+    "Tanggal timeline/PR di repo ini mencakup tanggal jauh ke depan relatif terhadap pembuatan issue lama (mis. issue 2014 #3665 baru closed 2026-01-17); analisis mengikuti timestamp API apa adanya tanpa koreksi.",
+    "Daftar collaborators repo tidak dapat diambil dengan PAT ini (403 Must have push access), sehingga klasifikasi core didasarkan pada bukti perilaku di sampel (self-assign, merged_by, closed_by, dan penolakan assign non-member oleh sithlord48/nbolton), bukan daftar membership resmi.",
+    "Sebagian quotes successful_claims berasal dari body PR, bukan komentar claim, karena author tersebut tidak pernah berkomentar mengklaim di issue (Ashutosh0x #3665/#7130, Razano26 #7774, 64johnlee #8560, praharshaAdhikari #8816, anushkagupta200615-jpg #8114); quote tetap verbatim dari teks yang terbaca di PR issue terkait.",
+    "Review maintainer di luar timeline/comments (mis. review approval GitHub yang tidak muncul sebagai komentar) tidak dianalisis mendalam; status stuck dinilai dari jeda buka->merge/close pada data PR dan timeline.",
+    "Selama fetch terjadi 403 rate-limit pada satu pencarian label dan 403 permanen pada endpoint collaborators; pencarian label yang terkena rate-limit berhasil pada retry dan tidak memengaruhi himpunan sampel."
+  ]
+}

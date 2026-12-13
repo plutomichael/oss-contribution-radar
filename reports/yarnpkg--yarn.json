@@ -1,0 +1,140 @@
+{
+  "version": 4,
+  "repo": "yarnpkg/yarn",
+  "sample_scope": "Labelled (bukan fallback): Search API `repo:yarnpkg/yarn is:issue is:closed label:\"<label>\" sort:updated-desc per_page=20`, pace 2.2s + retry 403/429 (label starter kena 403 dua kali lalu retry berhasil). Total_count: good first issue=139, help wanted=175, good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter=0. Union labelled >=8 sehingga fallback tidak dipakai. Diambil top-20 per label untuk dua label aktif itu, dideduplikasi, lalu diurutkan updated_at desc lintas label: [610,2717,2611,5839,4451,3330,3433,3145,6894,499,3967,4379,6592,2394,2878,1874,3209,1503,5733,3821]. Urutan updated sangat terdistorsi necrobump: mayoritas issue 2016-2019 yang closed_at-nya 2017-2021 (banyak closed massal 2021-01-03 sebagai fixed-in-modern), bukan issue beginner baru.",
+  "sampled_issue_numbers": [
+    610,
+    2717,
+    2611,
+    5839,
+    4451,
+    3330,
+    3433,
+    3145,
+    6894,
+    499,
+    3967,
+    4379,
+    6592,
+    2394,
+    2878,
+    1874,
+    3209,
+    1503,
+    5733,
+    3821
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan BUKAN claim->assign->PR->merge, melainkan diskusi panjang lalu ditutup core/reporter tanpa PR newcomer. Dari 20 issue hanya 3 PR merged eksternal non-core yang terkait langsung dengan issue sampel: mkosieradzki #2717->PR#5398 (merged arcanis), KidkArolis #4451->PR#5216 (merged arcanis; PR pertamanya #5162 closed unmerged lalu superseded oleh PR-nya sendiri), dan reporter-fix jimmyhchan #5839->PR#5843 (merged BYK) yang tidak pernah klaim/assign di komentar — assignee-nya rally25rs hanya berkomentar akan menandai sebagai feature request. Satu merged eksternal lain, pfeigl PR#6635, menutup issue induk duplikat #5949 dan body-nya menyebut #6592, tetapi #6592 sendiri sudah ditutup rally25rs sebagai duplikat #5949 beberapa jam sebelum PR itu merged, jadi tidak dihitung sebagai klaim sukses dari issue ini; PR#3921 kaylie-alexa pada #3821 adalah self-assign+PR MEMBER sehingga dikeluarkan dari klaim newcomer. Event ASSIGNED ada di 7/20 (#2611 BYK->arcanis core lalu unassigned; #5839/#6894/#5733 rally25rs di-assign ghost saat issue dibuat dan tidak pernah menghasilkan PR; #3145 arcanis self-assign; #1874 bestander self-assign lalu unassigned; #3821 kaylie-alexa self-assign) — tak satu pun assignee non-core menyelesaikan lewat PR-nya sendiri. Klaim verbal ke assignee yang macet berulang gagal: Tranced lalu peijiesim lalu mbpreble pada #6894 (PR ulentini #7159 dan mbpreble #7603 keduanya masih open/unmerged saat diambil, issue ditutup arcanis 2020 dengan alasan v2 `workspaces foreach`), pjaehrling #5733 hanya mengirim link compare/draft dan meminta review rally25rs sebelum membuat PR (tidak pernah jadi PR; ditutup Haroenv 2020 dengan alasan env var chalk), deecewan #3209 berjanji membuat RFC lifecycle tetapi tidak ada RFC/PR di issue itu dan ditutup BYK karena lack of activity. Doxiaodong #3330 memang mengirim RFC ke yarnpkg/rfcs#64 sesuai undangan bestander, tetapi diskusinya derailed, RFC pengganti #84 hanya menunggu champion, dan issue ditutup arcanis sebagai duplikat #5892/v2. Reporter Congelli501 pada #3433 melakukan diagnosis auth Verdaccio yang substantif, ditanya bestander 'what would be the next action then?', lalu tidak menjawab dan issue ditutup BYK karena lack of response. Selebihnya penutupan administratif: fixed-in-modern/v2 (#4451 dan #4379 dan #1503 dan #499 ditutup 2021-01-03 oleh arcanis/paul-soporan/merceyz, #2611 ditutup BYK 2019 mengarah ke workspaces/link:/portal: v2), duplikat (#6592->#5949), unable to reproduce pada versi lama (#2878 ditutup rally25rs), sudah resolved di release lama tanpa PR pada issue ini (#3145 ditutup arcanis sebagai resolved sejak 0.27.0; #2394 ditutup rally25rs mengklaim sudah fixed), reporter menutup sendiri setelah bertahun-tahun diskusi (#610 cpojer 2026, #3967 xdumaine 2023, #1874 janv 2022 'cleaning up my open issues'), dan #3330 di atas. Tidak ditemukan bot-claim/assign di sampel ini; ghost pada event assigned awal adalah actor sistem saat issue dibuat, bukan bot klaim.",
+  "how_take": {
+    "claim": "Klaim verbal di Yarn klasik hampir tidak punya efek: tidak ada ritual maintainer membalas klaim lalu meng-assign. Klaim yang diarahkan ke assignee yang sudah terpasang sejak issue dibuat (Tranced/peijiesim ke rally25rs pada #6894, pjaehrling ke rally25rs pada #5733) tidak pernah dibalas dengan assign baru, pointer file, atau PR. Yang bekerja adalah langsung membuka PR penaut (mkosieradzki #5398 'I have created a PR for this issue', KidkArolis #5162->#5216) atau, untuk perubahan desain besar, RFC ke yarnpkg/rfcs atas undangan MEMBER (doxiaodong #3330) — itu pun tidak menjamin implementasi.",
+    "assign": "ASSIGNED bukan gerbang dan bukan sinyal hidup di repo ini: 7/20 issue punya event itu, mayoritas di-assign ghost/sistem saat issue dibuat ke rally25rs atau self-assign MEMBER (arcanis #3145, bestander #1874, kaylie-alexa #3821), dan tidak satu pun berakhir dengan PR merged dari assignee non-core. Jangan menunggu assign; tetapi jangan klaim ulang issue ber-assignee secara diam-diam — satu-satunya jalur eksplisit yang terlihat adalah meminta deassign di komentar (lcswillems pada #6894 menyarankan rally25rs dide-assign agar mbpreble bisa diproses), dan itu pun tidak ditindaklanjuti sebelum issue ditutup v2.",
+    "pr": "PR penaut dengan `Fixes #N` di body adalah satu-satunya jalur sukses eksternal yang terbukti: #5398 (Fixes #2717), #5216 (body 'Fixes #4157, #4451, #4672, #4119', superseding #5162), #5843 dari reporter #5839. PR yang macet tanpa merge/member adalah nasib umum PR verbal/awal: #7159 ulentini dan #7603 mbpreble (--if-present) masih open/unmerged bertahun-tahun, #4689 pvdz (--peer untuk #1503) closed unmerged 2018-04-03, #5162 KidkArolis closed unmerged sebelum diganti #5216 miliknya sendiri. Semua merged PR eksternal di sampel di-merge MEMBER (arcanis/BYK), jadi responsivitas terhadap review core menentukan, bukan panjangnya klaim.",
+    "close": "Penutupan didominasi keputusan administratif core (BYK/arcanis/merceyz/paul-soporan/Haroenv/rally25rs sebagai contributor triager) — fixed-in-modern di v2/Berry, duplikat, lack of activity/response, atau unable to reproduce di versi lama — jauh lebih sering daripada ditutup karena PR newcomer merged tepat pada issue itu. Reporter menutup sendiri pada #610/#3967/#1874 setelah diskusi bertahun-tahun. Komentar pasca-close bertahun-tahun (necrobump 'still an issue in 1.22.x') tidak membuka kembali issue mana pun di sampel ini; untuk #2611 arcanis menegaskan 1.x frozen dan fitur/bugfix kini di yarnpkg/berry."
+  },
+  "successful_claims": [
+    {
+      "author_login": "mkosieradzki",
+      "quote": "@BYK I have created a PR for this issue.",
+      "issue_number": 2717,
+      "issue_url": "https://github.com/yarnpkg/yarn/issues/2717",
+      "pr_number": 5398,
+      "pr_url": "https://github.com/yarnpkg/yarn/pull/5398"
+    },
+    {
+      "author_login": "KidkArolis",
+      "quote": "Opened a PR - #5162 feedback (or even QA) welcome.",
+      "issue_number": 4451,
+      "issue_url": "https://github.com/yarnpkg/yarn/issues/4451",
+      "pr_number": 5216,
+      "pr_url": "https://github.com/yarnpkg/yarn/pull/5216"
+    },
+    {
+      "author_login": "jimmyhchan",
+      "quote": "this reverts most of #3395 992b5c9086406b57416e1b0c3c77bea894fc97f0 which appears only necessary to work around #3329",
+      "issue_number": 5839,
+      "issue_url": "https://github.com/yarnpkg/yarn/issues/5839",
+      "pr_number": 5843,
+      "pr_url": "https://github.com/yarnpkg/yarn/pull/5843"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Tranced",
+      "quote": "@rally25rs Hey, I'd like to take this on!",
+      "issue_url": "https://github.com/yarnpkg/yarn/issues/6894",
+      "issue_number": 6894,
+      "outcome": "Diarahkan ke rally25rs yang sudah jadi assignee sejak issue dibuat (#6894 di-assign ghost 2019-01-09); tidak dibalas assign/pointer, Tranced tidak membuka PR. peijiesim, mbpreble, lalu PR ulentini #7159 dan mbpreble #7603 semuanya tidak merged (keduanya masih open/unmerged saat sampel diambil); arcanis menutup issue 2020-06-19 dengan alasan perilaku setara sudah ada di v2 `yarn workspaces foreach run`."
+    },
+    {
+      "author_login": "peijiesim",
+      "quote": "Hi @Tranced, are you actively working on this? If not, I'd like to give it a shot. Thanks.",
+      "issue_url": "https://github.com/yarnpkg/yarn/issues/6894",
+      "issue_number": 6894,
+      "outcome": "Tidak ada jawaban assign dari Tranced/rally25rs dan tidak ada PR dari peijiesim di issue ini; rantai klaim berlanjut ke mbpreble dan PR-PR yang tetap unmerged, issue ditutup arcanis 2020 sebagai sudah terlayani v2 foreach."
+    },
+    {
+      "author_login": "mbpreble",
+      "quote": "I'd like to pick this up - it wasn't too bad to get working locally, hope to have something reviewable soon.",
+      "issue_url": "https://github.com/yarnpkg/yarn/issues/6894",
+      "issue_number": 6894,
+      "outcome": "Membuka PR #7603 pada hari yang sama dan mengakui PR itu tidak berbeda jauh dari PR ulentini #7159 yang konversasinya stalled; kedua PR masih open/unmerged, mbpreble sendiri meminta arcanis memberi resolusi, dan arcanis menutup issue 2020 dengan alasan v2 foreach."
+    },
+    {
+      "author_login": "deecewan",
+      "quote": "Yeah, I'm happy to give this a shot.",
+      "issue_url": "https://github.com/yarnpkg/yarn/issues/3209",
+      "issue_number": 3209,
+      "outcome": "Menyetujui undangan bestander untuk membuat RFC lifecycle hooks di yarnpkg/rfcs dan berjanji mulai beberapa hari kemudian ('good first crack at the yarn codebase'), tetapi tidak ada RFC/PR darinya pada issue ini; BYK menutup 2017-10-30 karena lack of activity, dan reporter lain bertahun-tahun kemudian menyatakan masalah prepublish masih ada di 1.x."
+    },
+    {
+      "author_login": "graup",
+      "quote": "If we get consensus on this I'm sure we can find someone to implement it (I'll gladly give it a shot).",
+      "issue_url": "https://github.com/yarnpkg/yarn/issues/2611",
+      "issue_number": 2611,
+      "outcome": "Tawaran implementasi pada hari yang sama dengan penutupan: BYK menutup #2611 beberapa jam kemudian dengan alasan solusi yang ada (workspaces, yarn link, selective resolutions) dan v2 nested workspaces/portal:, tanpa PR dari graup."
+    },
+    {
+      "author_login": "avegancafe",
+      "quote": "I actually totally forgot I said I was gonna work on this so haven't started yet, I'll try to work on it when I can though",
+      "issue_url": "https://github.com/yarnpkg/yarn/issues/1503",
+      "issue_number": 1503,
+      "outcome": "Klaim berulang sejak 2017-2018 (termasuk fork pribadi kyleholzinger/yarn yang ia sebut 'bad implementation' dengan opsi yang tidak bisa dibuat truthy) tanpa PR ke yarnpkg/yarn; PR orang lain pvdz #4689 untuk isu yang sama closed unmerged 2018-04-03, dan issue akhirnya ditutup merceyz 2021 sebagai fixed-in-v2 via plugin focus."
+    },
+    {
+      "author_login": "pjaehrling",
+      "quote": "Could you have a look and let me know (pm or here) if I'm on the right track or what should be added/changed, before creating a PR.",
+      "issue_url": "https://github.com/yarnpkg/yarn/issues/5733",
+      "issue_number": 5733,
+      "outcome": "Hanya mengirim link compare/draft branch dan meminta review rally25rs (assignee sejak issue dibuat) sebelum membuat PR; tidak ada PR darinya di timeline. Rally25rs tidak membalas dengan assign/PR, dan Haroenv (MEMBER) menutup issue 2020-11-26 dengan alasan env var chalk FORCE_COLOR sudah mengatasinya."
+    },
+    {
+      "author_login": "doxiaodong",
+      "quote": "I have sent a pr https://github.com/yarnpkg/rfcs/pull/64",
+      "issue_url": "https://github.com/yarnpkg/yarn/issues/3330",
+      "issue_number": 3330,
+      "outcome": "Reporter mengirim RFC sesuai undangan bestander, tetapi bestander kemudian menyatakan diskusi RFC#64 derailed dan meminta RFC backwards-compatible yang lebih sederhana; RFC pengganti vernak2539 rfcs#84 disetujui bestander sebagai 'waiting for a champion to implement it' tanpa champion terlaksana di issue ini. Arcanis menutup #3330 2019-03-07 sebagai duplikat #5892 dan bagian dari v2."
+    },
+    {
+      "author_login": "Congelli501",
+      "quote": "I made some more checks, and bug is caused by the Verdaccio configuration:",
+      "issue_url": "https://github.com/yarnpkg/yarn/issues/3433",
+      "issue_number": 3433,
+      "outcome": "Reporter (CONTRIBUTOR) memberi diagnosis getAuth localhost vs 127.0.0.1 yang rinci, ditanya bestander langkah berikutnya, lalu tidak menjawab; BYK menutup 2017-10-30 karena lack of response dan mempersilakan reopen dengan next steps — tidak ada PR darinya."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu klaim/assign: pola sukses eksternal di repo ini adalah PR penaut langsung dengan `Fixes #N` di body yang di-mention ke MEMBER (mkosieradzki #5398 ke BYK; KidkArolis #5216 dengan body 'Fixes #4157, #4451, #4672, #4119'), bukan komentar 'I'd like to take this on' (gagal pada #6894 tiga kali berurutan).",
+    "Baca timeline ASSIGNED sebelum bergerak: bila assignee sudah terpasang sejak issue dibuat (rally25rs pada #6894/#5733/#5839), minta deassign secara eksplisit di komentar seperti saran lcswillems pada #6894 — atau langsung buka PR; klaim verbal ke assignee macet tidak pernah menghasilkan assign/pointer baru di sampel.",
+    "Sertakan repro yang bisa dijalankan maintainer sejak komentar/PR pertama: pada #4451 KidkArolis meminta repo repro teredacted (.npmrc/.yarnrc/package.json/lockfile) dan steps kmoe-lah yang me-reopen issue; pada #3967 repro repo xdumaine yang terisolasi menjadi bahan diskusi bertahun-tahun. Tanpa repro, issue cepat ditutup unable-to-reproduce/lack of activity (#2878, #3433).",
+    "Untuk perubahan format lockfile atau lifecycle scripts, jalur resminya RFC di yarnpkg/rfcs dulu atas diskusi MEMBER (#3330: rfcs#64 derailed lalu rfcs#84 'waiting for a champion'; #3209: bestander meminta RFC hooks) — PR kode besar tanpa RFC/champion di sampel tidak ada yang merged.",
+    "Tulis test di pola existing repo dan sebutkan di test plan PR seperti PR#7159/#7603 (`--if-present`, 'Added a couple of tests in run.js') dan PR#4689 (test cases untuk `--peer`); dua PR pertama itu tetap macet karena keputusan maintainer, bukan karena tidak ada test — jadi kejar keputusan MEMBER secara eksplisit di PR, bukan hanya membuka PR.",
+    "Periksa label dan status repo sebelum berinvestasi: banyak issue sampel berlabel needs-discussion/fixed-in-modern dan repo 1.x dinyatakan frozen (arcanis pada #2611, 2025: fitur/bugfix kini di yarnpkg/berry), sehingga issue klasik yang belum ditutup besar peluangnya berakhir fixed-in-modern/duplikat — pastikan perubahanmu memang untuk jalur 1.x dan bukan sudah direncanakan v2."
+  ],
+  "caveats": [
+    "Sort updated-desc sangat terdistorsi necrobump: '20 terbaru' berisi issue 2016-2019 dengan closed_at 2017-2021 (termasuk gelombang tutup massal 2021-01-03 fixed-in-modern) dan satu issue (#610) yang baru ditutup reporternya 2026-05-18, bukan cerminan issue beginner terkini di yarnpkg/yarn.",
+    "Timeline beberapa issue melebihi 100 event (#4451, #1503, #2611, #499, #3967): halaman timeline berikutnya diambil untuk #4451 (menemukan xref PR#5162/#5216), #3967 (menemukan closed oleh reporter xdumaine 2023-04-03), #2611 dan #499; komentar halaman-2 kosong untuk issue yang diperiksa, termasuk #4451 yang tepat 100 komentar. Cross-reference ke repo lain (mis. sindresorhus/np, tensorflow/tfjs-core) diperlakukan sebagai noise; nomor PR dari xref lintas-repo yang kebetulan sama dengan nomor PR yarn tidak dipakai sebagai bukti.",
+    "Penentuan 'core' memakai author_association MEMBER/COLLABORATOR pada komentar/PR serta fungsi aktual sebagai merger/closer (BYK, arcanis, bestander, merceyz, Haroenv, sebmck); rally25rs berasosiasi CONTRIBUTOR tetapi berfungsi sebagai triager-assignee yang macet (#5839/#6894/#5733) sehingga tidak dihitung core self-merge, dan PR kaylie-alexa #3921 (MEMBER, self-assign) dikeluarkan dari klaim sukses newcomer.",
+    "Kutipan jimmyhchan pada successful_claims diambil verbatim dari body PR#5843 (bukan komentar issue) karena reporter-fix ini tidak memiliki komentar klaim di #5839; ia ditandai sebagai reporter-fix dalam narrative. PR pfeigl #6635 yang merged untuk issue induk #5949 dan menyebut #6592 sengaja tidak dimasukkan ke successful_claims #6592 karena #6592 sudah ditutup sebagai duplikat sebelum PR itu merged."
+  ]
+}

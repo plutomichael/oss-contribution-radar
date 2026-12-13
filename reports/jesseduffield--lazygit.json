@@ -1,0 +1,141 @@
+{
+  "version": 4,
+  "repo": "jesseduffield/lazygit",
+  "sample_scope": "Closed beginner-labelled issues via Search API (label:the 9 label diminta; dedup 34, per-label: 'good first issue'=78 total_count hanya 30 teratas per halaman, 'help wanted'=4, label lain 0, 'easy pickings' gagal 403 rate-limit sekali) sort updated desc, diambil 20 terbaru. Fallback newest-20-closed-overall tidak dipakai karena labelled >=8.",
+  "sampled_issue_numbers": [
+    3015,
+    3200,
+    2026,
+    4355,
+    2957,
+    2606,
+    4240,
+    4636,
+    2968,
+    3423,
+    2291,
+    3272,
+    2848,
+    855,
+    1158,
+    3275,
+    3198,
+    2625,
+    1363,
+    3672
+  ],
+  "confidence": "high untuk 20 issue tersampel (semua komentar+timeline+PR cross-ref dibaca); medium untuk generalisasi karena label efektif hanya 'good first issue'/'help wanted', banyak issue lama, dan penutupan issue sering jauh sesudah PR dimerge.",
+  "narrative": "Pola dominan: klaim eksplisit di komentar tidak wajib dan tidak menjamin merge. Dari 20 issue, hanya 4 klaim eksplisit non-core yang berakhir PR-nya sendiri dimerge (AzraelSec #3200/#3577, barthr #2606/#2785, fsmiamoto #855/#985, Neko-Box-Coder reporter #2625/#3807). Sebanyak 8 klaim eksplisit gagal/superseded (lihat failed_claims): PR tidak dimerge, ditinggalkan, diblokir dependensi (#3272 menunggu #1807), atau issue ditutup karena kompleksitas tidak sebanding (#3275). Jalur resolusi terbanyak justru PR-first tanpa klaim di issue: molejnik88 #3198/#3240, mkock #1363/#3354 (PR #2380 shinhs0506 masih open/stuck), WaterLemons2k #3672/#3676, johnhamlin #4636/#4640 (komentar pengumuman sesudah PR dibuka), ChrisMcD1 #3423/#4394, lmnek #2026/#4889 sesudah PR #3477 recht macet open sejak 2024, dejlek #4355/#4792 sesudah PR reporter #4362 ditutup tanpa merge, dan jwhitley #3015/#3183. Assignment tidak konsisten (kadang maintainer memberi setelah diminta: barthr, nhAnik, ankit-pn; kadang PR merged tanpa assignment). Core yang dikecualikan dari klaim sukses: jesseduffield (OWNER, mis. PR #1170 untuk #1158 dan kelanjutan PR #3080 untuk #2968), stefanhaller (COLLABORATOR, mis. PR #4444 untuk #3272, #4376 untuk #4240, #3983 penyempurnaan #3198, #4833 untuk regresi #2957), mark2185 (COLLABORATOR, PR #2293 untuk #2291). Reporter-fix: Neko-Box-Coder berhasil (#2625), chmouel (#3015/PR #3017) dan danila-zol (#4355/PR #4362) gagal dimerge. Bot: github-actions[bot] menutup #2291 dan #3423 pada 2025 segera sesudah komentar '/close' ChrisMcD1; itu penutupan bot, bukan merge pada tanggal tersebut. Penutupan manual core sering sangat telat sesudah fix (mis. #2606 PR 2023-08 ditutup 2025-07-06, #3015 PR 2024-01 ditutup 2026-04-06, #2968 PR 2023-10 ditutup 2025-05-28), dan #1158 sempat reopened 2022 sebelum ditutup lagi 2025 dengan alasan PR #3787.",
+  "how_take": {
+    "claim": "Komentar singkat di issue menandai maintainer (pola terbaca: 'I want to pick this up', 'I can tackle this', 'I'd really like to tackle this one') meminta/menyatakan ambil bagian; owner sering membalas 'Go for it' dan menunjuk file awal (mis. #855 pushFiles/app_config.go, #3275 branches_controller.go, #2957 test worktree). Klaim tidak mengunci issue secara andal: ankit-pn dan nhAnik tetap di-assign tetapi tidak selesai, dan uberrice ikut mengerjakan #3272 saat ankit-pn masih assignee.",
+    "assign": "Assignment oleh jesseduffield/stefanhaller ada di sebagian kasus yang diminta eksplisit (barthr #2606, AzraelSec #3200, nhAnik #3275, ankit-pn #3272, aashish2057 #2968, john-mutuma #2957), tetapi bukan prasyarat: fsmiamoto, johnhamlin, molejnik88, mkock, WaterLemons2k dimerge tanpa assignment tercatat. Jangan menunggu assignment; PR yang siap lebih menentukan.",
+    "pr": "Buka PR yang merujuk issue (Fixes/Closes/Addresses #nomor) dan penuhi checklist template repo yang terlihat di PR: cheatsheet `go generate ./...`, formatting CONTRIBUTING.md, i18n bila menyentuh teks, serta integration test bila relevan. Sebelum membuka, cek PR open lama yang stuck untuk issue sama (#3477 untuk #2026, #2380 untuk #1363) karena maintainer/core akhirnya dimergekan PR penerus (lmnek, mkock).",
+    "close": "Merge dilakukan core (jesseduffield/stefanhaller sebagai merged_by pada hampir semua sukses tersampel). Penutupan issue tidak selalu otomatis/tepat waktu: core sering menutup manual bulan/tahun kemudian dengan komentar 'Fixed by #...'/'Added in #...', atau bot github-actions menutup sesudah '/close'. Pantau PR sampai review core; jangan anggap PR dimerge = issue langsung closed."
+  },
+  "successful_claims": [
+    {
+      "author_login": "AzraelSec",
+      "quote": "Hey @jesseduffield - I started working on this, but I need clarification on the best path.",
+      "issue_number": 3200,
+      "issue_url": "https://github.com/jesseduffield/lazygit/issues/3200",
+      "pr_number": 3577,
+      "pr_url": "https://github.com/jesseduffield/lazygit/pull/3577"
+    },
+    {
+      "author_login": "barthr",
+      "quote": "I want to pick this up if that is okay!",
+      "issue_number": 2606,
+      "issue_url": "https://github.com/jesseduffield/lazygit/issues/2606",
+      "pr_number": 2785,
+      "pr_url": "https://github.com/jesseduffield/lazygit/pull/2785"
+    },
+    {
+      "author_login": "fsmiamoto",
+      "quote": "@jesseduffield I'd really like to tackle this one!",
+      "issue_number": 855,
+      "issue_url": "https://github.com/jesseduffield/lazygit/issues/855",
+      "pr_number": 985,
+      "pr_url": "https://github.com/jesseduffield/lazygit/pull/985"
+    },
+    {
+      "author_login": "Neko-Box-Coder",
+      "quote": "Yeah no problem, I will create a PR for it.",
+      "issue_number": 2625,
+      "issue_url": "https://github.com/jesseduffield/lazygit/issues/2625",
+      "pr_number": 3807,
+      "pr_url": "https://github.com/jesseduffield/lazygit/pull/3807"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "chmouel",
+      "quote": "sure @jesseduffield will send the pr :)",
+      "issue_number": 3015,
+      "issue_url": "https://github.com/jesseduffield/lazygit/issues/3015",
+      "outcome": "PR #3017 oleh reporter ditutup tanpa merge (2024-01-01); perbaikan dimerge lewat PR #3183 oleh jwhitley; issue baru ditutup stefanhaller 2026-04-06."
+    },
+    {
+      "author_login": "pr-313",
+      "quote": "I'd like to give it a shot!",
+      "issue_number": 2026,
+      "issue_url": "https://github.com/jesseduffield/lazygit/issues/2026",
+      "outcome": "Tidak ada PR dari pr-313 di timeline; PR #3477 oleh recht tetap open; lmnek PR #4889 dimerge 2025-10-09."
+    },
+    {
+      "author_login": "aashish2057",
+      "quote": "I can tackle this",
+      "issue_number": 2968,
+      "issue_url": "https://github.com/jesseduffield/lazygit/issues/2968",
+      "outcome": "PR draft #3050 dan PR #3057 ditutup tanpa merge; kelanjutan oleh core jesseduffield sebagai PR #3080 dimerge dengan kredit 'Thanks to @aashish2057'."
+    },
+    {
+      "author_login": "nhAnik",
+      "quote": "Hi @jesseduffield , I would like to give it a try. Would you please assign me?",
+      "issue_number": 3275,
+      "issue_url": "https://github.com/jesseduffield/lazygit/issues/3275",
+      "outcome": "Di-assign Jesse, PR #3288 ditutup tanpa merge 2024-11-09; owner menutup issue: kompleksitas tidak sebanding."
+    },
+    {
+      "author_login": "ankit-pn",
+      "quote": "Hey i would love to work on this. it would be great if you assign this to me! thanks",
+      "issue_number": 3272,
+      "issue_url": "https://github.com/jesseduffield/lazygit/issues/3272",
+      "outcome": "Di-assign oleh jesseduffield; tidak ada PR dari ankit-pn di timeline; core stefanhaller PR #4444 dimerge 2025-04-20."
+    },
+    {
+      "author_login": "danila-zol",
+      "quote": "@jesseduffield Yes, opened https://github.com/jesseduffield/lazygit/pull/4362",
+      "issue_number": 4355,
+      "issue_url": "https://github.com/jesseduffield/lazygit/issues/4355",
+      "outcome": "PR #4362 reporter ditutup tanpa merge 2025-08-05; dejlek PR #4792 dimerge pada hari yang sama."
+    },
+    {
+      "author_login": "uberrice",
+      "quote": "As nothing was happening here for a while and I was looking for something to contribute, I took a crack at it.",
+      "issue_number": 3272,
+      "issue_url": "https://github.com/jesseduffield/lazygit/issues/3272",
+      "outcome": "Mengerjakan fork/branch sendiri dan menunggu dependensi #1807; tidak ada PR uberrice yang dimerge; core stefanhaller PR #4444 yang dimerge."
+    },
+    {
+      "author_login": "pavleprica",
+      "quote": "Hey team, is this still active? Would love to take it on if it's fine with you :)",
+      "issue_number": 2291,
+      "issue_url": "https://github.com/jesseduffield/lazygit/issues/2291",
+      "outcome": "Menyadari PR sudah ada (#2293 oleh kolaborator mark2185, dimerge); tidak melanjutkan klaim."
+    }
+  ],
+  "steps": [
+    "Baca komentar maintainer di issue untuk penunjuk file/fungsi yang sudah diberikan (mis. #2625: ubah FastForward di pkg/commands/git_commands/sync.go; #2968: mapping di pkg/gui/presentation/icons/file_icons.go; #2957: salin test pkg/integration/tests/worktree/fast_forward_worktree_branch.go) sebelum menulis kode.",
+    "Tulis klaim satu baris yang menandai @jesseduffield atau @stefanhaller di issue, tetapi langsung lanjutkan ke PR; bukti sampel menunjukkan assignment sering menyusul atau tidak ada sama sekali untuk PR yang dimerge.",
+    "Untuk opsi konfigurasi baru (pola #855 disableForcePushing dan #4636 skipAmendWarning), tambahkan field UserConfig + dokumentasikan di docs/Config.md dan jalankan `go generate ./...` untuk cheatsheet sesuai checklist PR.",
+    "Cek timeline issue untuk PR open/stuck dan dependensi yang disebut maintainer (mis. #3272 ditahan menunggu #1807; #2026 PR #3477 open lebih dari setahun) agar tidak menduplikasi atau mengerjakan scope yang sudah ditolak maintainer.",
+    "Setelah PR dibuka, respons review core secara aktif: AzraelSec #3200 sempat menunggu klarifikasi soal merge-conflict error lalu restart dari branch kosong dan PR-nya dimerge sehari sesudah dibuka; nhAnik #3275 sebaliknya ditutup karena maintainer menilai kompleksitas tidak sebanding, jadi konfirmasi arah UX sebelum implementasi besar.",
+    "Verifikasi penutupan sesudah merge: bila issue belum tertutup lama sesudah PR dimerge (pola berulang di #2606, #3015, #2968), beri komentar singkat merujuk nomor PR merge agar core menutup manual."
+  ],
+  "caveats": [
+    "Label 'easy pickings' satu kali gagal HTTP 403 karena rate limit Search API bersama; label lain yang diminta ber-total 0 pada pencarian ini, dan total dedup labelled 34 berasal dari 30 item 'good first issue' teratas + 4 'help wanted', jadi sampel adalah 20 terbaru menurut updated desc, bukan seluruh 78 issue 'good first issue' closed.",
+    "Penilaian semantik manual dari komentar/timeline/PR; tidak ada regex untuk klaim. 'Klaim eksplisit' dibatasi pada komentar issue yang menyatakan niat mengambil/mengerjakan; pengumuman sesudah PR dibuka (johnhamlin #4636) dan PR-first tanpa komentar (molejnik88, mkock, WaterLemons2k) tidak dimasukkan ke successful_claims meski PR-nya dimerge.",
+    "Core ditentukan dari author_association/aktor timeline (OWNER jesseduffield; COLLABORATOR stefanhaller, mark2185) dan PR self-merge/continuation core dikecualikan dari successful_claims sesuai instruksi.",
+    "Tanggal closed issue tidak selalu tanggal fix: banyak penutupan manual/bot jauh sesudah PR dimerge, dan #1158 pernah reopened; urutan claim->PR->merge dibaca dari timeline/PR, bukan hanya closed_at."
+  ]
+}

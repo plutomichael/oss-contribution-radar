@@ -1,0 +1,165 @@
+{
+  "version": 4,
+  "repo": "vuetifyjs/vuetify",
+  "sample_scope": "20 issue closed terbaru hasil union Search API label beginner (sort=updated, order=desc, per_page=30 per label lalu digabung dan diurutkan updated desc): 'good first issue' total_count=173 closed, 'help wanted'=178 closed, good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter semuanya 0; karena union first-page >=8 (60 distinct), fallback 20 closed overall tidak dipakai. Semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference dibaca langsung via REST (pace 2.2 detik, retry 403). Sampel didominasi issue lama yang baru ditutup/diperbarui pada sapuan manual Okt-Des 2026, bukan issue baru.",
+  "sampled_issue_numbers": [
+    3493,
+    21452,
+    23321,
+    23401,
+    20245,
+    20792,
+    11249,
+    5521,
+    20409,
+    21773,
+    21183,
+    19275,
+    23245,
+    10544,
+    22893,
+    17670,
+    20560,
+    21420,
+    11006,
+    22035
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan BUKAN claim->assign->PR: assignment formal hanya untuk core. J-Sek menyatakan eksplisit pada #23321 'We don't assign issues outside of core team, but feel free to post a PR anyway', pada #20560 'We don't assign random people to issues. Need a solid PR first', dan pada #23401 'we only assign some long-standing issues to core team members. PRs are the only thing that matters anyway' (reporter Daenara bahkan menyampaikan hal yang sama kepada pengklaim template). Dari 20 sampel, jalur sukses non-core yang terverifikasi hanya enam PR merged oleh non-core dan di-merge J-Sek/KaelWD: MannXo #23321->#23322 adalah satu-satunya dengan komentar klaim eksplisit sebelum PR; lazerg (#23401->#23402), cestercian (#23245->#23256 backport ke v3-stable atas arahan J-Sek), morimorimokenpi (#19275->#23233 docs), mahsarajabpour (#22893->#22906, dibuka Juni baru di-merge Oktober), dan DangTAnh (#17670->#23238) semuanya PR-first tanpa komentar klaim di issue (quote mereka di successful_claims diambil verbatim dari badan PR, bukan komentar klaim). Sebaliknya pola gagal yang berulang: PR komunitas dibuka lalu closed tanpa merge, kemudian core J-Sek membuat dan memerge sendiri PR pengganti — #21452 cestercian #23326 digantikan #23454, #20409 eldardada #22947/sridhar-3009 #22952 digantikan #23280, #22035 prestonyford #22367/sridhar-3009 #22962 digantikan #22983, #21420 mixelburg #22705 digantikan #23108, dan #3493 ditutup J-Sek sebagai 'resolved by #23458' (PR J-Sek sendiri) — semua self-merge itu dikecualikan dari successful_claims. sridhar-3009 adalah kontributor PR-first berulang yang enam PR-nya di sampel (#22952, #22957, #22958, #22959, #22955, #22962) closed tanpa merge tanpa komentar klaim, sehingga tidak dimasukkan ke failed_claims yang butuh quote. #21773 ekstrem: klaim Bhumi18 tanpa PR, lalu tiga PR (jaskeerat911, sridhar-3009, adestr yang menyadari dua PR sebelumnya dormant) semuanya ditutup tanpa merge pada hari yang sama, J-Sek meng-assign diri sendiri, bot menutup issue. Sejumlah issue ditutup stale tanpa fix apa pun oleh sapuan J-Sek Okt 2026 (#20245, #20792, #11249, #5521 'no PR from community ever landed', #20560 setelah indulgeback tidak membuka PR), #21183 ditutup dengan 'seems it got resolved' tanpa PR, #10544 ditutup bot setelah kedua PR-nya (mixelburg, cvigueras) closed tanpa merge, dan #11006 ditutup setelah J-Sek meng-assign diri sendiri dengan catatan direction=vertical sudah ada. Tidak ditemukan reporter-fix (reporter #23401/#21183/#20792 hanya berdiskusi/mendiagnosis, bukan memerge PR). Bot github-actions[bot] dominan sebagai penutup otomatis sesaat setelah merge core (dan beberapa kali meng-assign assignee SETELAH issue closed, mis. #23321 MannXo, #21452/#20409 J-Sek — artefak pull_request closed webhook, bukan assignment sebelum pengerjaan, sehingga assignees akhir tidak boleh dibaca sebagai jalur assign).",
+  "how_take": {
+    "claim": "Komentar klaim opsional dan tidak mengunci issue: MannXo (#23321) dan cestercian (#21452) sama-sama mengklaim lalu diarahkan langsung membuka PR; sebaliknya lima dari enam PR sukses non-core dibuka tanpa komentar klaim sama sekali. Klaim panjang yang menunggu assignment justru gagal (#20560 indulgeback: 'Need a solid PR first').",
+    "assign": "Hanya untuk core team: J-Sek/KaelWD/johnleider meng-assign diri sendiri atau sesama core pada issue lama (mis. J-Sek pada #21773/#11006 sesaat sebelum penutupan). Non-core tidak di-assign (ditegaskan J-Sek di #23321/#23401/#20560); assignee yang muncul via github-actions[bot] setelah CLOSED adalah artefak bot, bukan janji assignment.",
+    "pr": "Buka PR yang menyebut issue langsung tanpa menunggu assign; lima PR sukses non-core berstatus PR-first. merge dilakukan core (J-Sek hampir selalu, KaelWD untuk #23233). PR yang dormant dengan unresolved requests ditutup massal (#21773, tiga PR komunitas). Beberapa PR komunitas yang 'sampai' tetap digantikan PR core sendiri yang di-merge sendiri (self-merge core, dikecualikan dari hitungan sukses).",
+    "close": "Issue tertutup otomatis oleh github-actions[bot] dalam hitungan menit setelah PR merged (pola dominan pada kasus sukses), atau ditutup manual J-Sek/KaelWD saat sapuan stale Okt-Des 2026 tanpa fix maupun dengan alasan resolved-by-PR-core (#3493 via #23458). Penutupan tidak selalu berarti merged PR pengklaim."
+  },
+  "successful_claims": [
+    {
+      "author_login": "MannXo",
+      "quote": "Hi, I'd like to work on this issue. Can I be assigned?",
+      "issue_number": 23321,
+      "issue_url": "https://github.com/vuetifyjs/vuetify/issues/23321",
+      "pr_number": 23322,
+      "pr_url": "https://github.com/vuetifyjs/vuetify/pull/23322"
+    },
+    {
+      "author_login": "lazerg",
+      "quote": "An indeterminate switch with a truthy model kept its thumb on the right.",
+      "issue_number": 23401,
+      "issue_url": "https://github.com/vuetifyjs/vuetify/issues/23401",
+      "pr_number": 23402,
+      "pr_url": "https://github.com/vuetifyjs/vuetify/pull/23402"
+    },
+    {
+      "author_login": "cestercian",
+      "quote": "Backport of a9528b528d (#23124) to `v3-stable`, as suggested in #23245.",
+      "issue_number": 23245,
+      "issue_url": "https://github.com/vuetifyjs/vuetify/issues/23245",
+      "pr_number": 23256,
+      "pr_url": "https://github.com/vuetifyjs/vuetify/pull/23256"
+    },
+    {
+      "author_login": "morimorimokenpi",
+      "quote": "The `non-linear` prop was documented as allowing users to jump to any step, but it only increases the opacity of unfinished steps.",
+      "issue_number": 19275,
+      "issue_url": "https://github.com/vuetifyjs/vuetify/issues/19275",
+      "pr_number": 23233,
+      "pr_url": "https://github.com/vuetifyjs/vuetify/pull/23233"
+    },
+    {
+      "author_login": "mahsarajabpour",
+      "quote": "Adds mouse wheel navigation support for `VCarousel`.",
+      "issue_number": 22893,
+      "issue_url": "https://github.com/vuetifyjs/vuetify/issues/22893",
+      "pr_number": 22906,
+      "pr_url": "https://github.com/vuetifyjs/vuetify/pull/22906"
+    },
+    {
+      "author_login": "DangTAnh",
+      "quote": "The `rowProps` callback did not receive selection state, so there was no supported way to highlight a selected row without overriding the `item` slot",
+      "issue_number": 17670,
+      "issue_url": "https://github.com/vuetifyjs/vuetify/issues/17670",
+      "pr_number": 23238,
+      "pr_url": "https://github.com/vuetifyjs/vuetify/pull/23238"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "cestercian",
+      "quote": "hey, I'd like to take this one, will open a PR shortly",
+      "issue_number": 21452,
+      "issue_url": "https://github.com/vuetifyjs/vuetify/issues/21452",
+      "outcome": "PR #23326 (base master) dibuka 2026-10-28 lalu closed tanpa merge 2026-12-03; pada hari yang sama core J-Sek memerge PR pengganti #23454 (base dev, merged_by dirinya) dan github-actions[bot] menutup issue."
+    },
+    {
+      "author_login": "eldardada",
+      "quote": "Opened #22947 for this.",
+      "issue_number": 20409,
+      "issue_url": "https://github.com/vuetifyjs/vuetify/issues/20409",
+      "outcome": "PR #22947 closed tanpa merge 2026-10-19; core J-Sek memerge PR pengganti #23280 (merged_by dirinya) dan bot menutup issue. PR lain sridhar-3009 #22952 juga closed tanpa merge."
+    },
+    {
+      "author_login": "Bhumi18",
+      "quote": "Hi, I'd like to work on this.",
+      "issue_number": 21773,
+      "issue_url": "https://github.com/vuetifyjs/vuetify/issues/21773",
+      "outcome": "Tidak ada PR darinya di timeline; tiga PR komunitas (#22924 jaskeerat911, #22959 sridhar-3009, #23219 adestr) semuanya closed tanpa merge pada 2026-10-15, lalu J-Sek meng-assign dirinya sendiri dan bot menutup issue tanpa PR merged."
+    },
+    {
+      "author_login": "jaskeerat911",
+      "quote": "Hey, I've worked on this and opened a PR here: #22924",
+      "issue_number": 21773,
+      "issue_url": "https://github.com/vuetifyjs/vuetify/issues/21773",
+      "outcome": "PR #22924 (base master) closed tanpa merge 2026-10-15 setelah dormant; issue ditutup hari yang sama tanpa PR merged dari siapa pun."
+    },
+    {
+      "author_login": "adestr",
+      "quote": "Both existing PRs appear dormant and have unresolved requests, so I figured this was fair game and have added a third.",
+      "issue_number": 21773,
+      "issue_url": "https://github.com/vuetifyjs/vuetify/issues/21773",
+      "outcome": "PR #23219 (base dev) closed tanpa merge 2026-10-15, menit-menit sebelum J-Sek meng-assign dirinya sendiri dan bot menutup issue; tidak ada PR merged untuk #21773."
+    },
+    {
+      "author_login": "indulgeback",
+      "quote": "I'd like to investigate this.",
+      "issue_number": 20560,
+      "issue_url": "https://github.com/vuetifyjs/vuetify/issues/20560",
+      "outcome": "Berjanji menunggu konfirmasi/assignment sebelum PR; J-Sek membalas 'We don't assign random people to issues. Need a solid PR first.' Tidak ada PR darinya; J-Sek menutup issue 2026-09-23 tanpa PR merged."
+    },
+    {
+      "author_login": "prestonyford",
+      "quote": "I opened a PR that addresses the behavior.",
+      "issue_number": 22035,
+      "issue_url": "https://github.com/vuetifyjs/vuetify/issues/22035",
+      "outcome": "PR #22367 (base master) closed tanpa merge 2026-07-02 bersamaan dengan penutupan PR sridhar-3009 #22962; core J-Sek lalu memerge PR pengganti #22983 (merged_by dirinya) dan bot menutup issue."
+    },
+    {
+      "author_login": "MacZel",
+      "quote": "I'm open to contribute to this issue if possible.",
+      "issue_number": 5521,
+      "issue_url": "https://github.com/vuetifyjs/vuetify/issues/5521",
+      "outcome": "Tidak ada PR darinya; issue lama ditutup stale oleh J-Sek 2026-10-20 dengan komentar 'no PR from community ever landed'."
+    },
+    {
+      "author_login": "Src-Bhavesh",
+      "quote": "Would a focused contribution for this dynamic-header regression be welcome?",
+      "issue_number": 23245,
+      "issue_url": "https://github.com/vuetifyjs/vuetify/issues/23245",
+      "outcome": "Hanya inquiry; tidak ada PR darinya. Keesokan harinya cestercian memerge backport PR #23256 ke v3-stable (atas arahan J-Sek untuk cherry-pick commit v4) dan issue tertutup."
+    }
+  ],
+  "steps": [
+    "Jangan meminta assignment: pada #23321 J-Sek menjawab 'We don't assign issues outside of core team, but feel free to post a PR anyway' dan pada #23401 'PRs are the only thing that matters anyway' — langsung buka PR yang menautkan issue (pola lima dari enam PR sukses non-core di sampel, mis. lazerg #23402 langsung PR tanpa klaim).",
+    "Pilih base branch dari pola merge terakhir komponen yang sama, bukan menebak: PR sukses/core-replacement mayoritas base 'dev' (#23322, #22906, #23238, #23454, #23280), tetapi #23402 dan #23233 merged ke 'master' dan #23256 khusus backport ke 'v3-stable' hanya setelah J-Sek di #23245 meminta cherry-pick commit v4 — tanyakan target branch di issue/PR bila tidak jelas, karena banyak PR base-master komunitas berakhir closed tanpa merge saat PR dev dari core yang di-merge.",
+    "Baca keputusan maintainer sebelum mengimplementasikan perilaku: pada #19275 KaelWD memutuskan non-linear 'leave it as is' sehingga yang merged adalah PR docs morimorimokenpi (#23233), bukan PR perilaku sridhar-3009; pada #22893 J-Sek menyatakan PR/workaround komunitas dipersilakan sampai rebuild v5 — PR yang melawan keputusan ini tersisih.",
+    "Jangan biarkan PR dormant: ketiga PR #21773 ditutup tanpa merge serentak pada 2026-10-15 dan adestr sendiri mencatat 'Both existing PRs appear dormant and have unresolved requests'; respons cepat terhadap review core adalah syarat implisit agar PR tidak ikut ditutup massal.",
+    "Sertakan reproduksi Vuetify Play dan konteks browser/platform persis seperti issue yang diprioritaskan core (mis. diagnosis overflow Safari pada #20792 oleh reporter, tetapi tetap ditutup stale tanpa PR; kasus iPhone/Safari #20245/#20792 mati tanpa PR sama sekali) — untuk bug platform-specific, PR dengan repro lintas browser-lah pembedanya, bukan klaim."
+  ],
+  "caveats": [
+    "Sampel 'newest 20 updated desc' bias berat: mayoritas adalah issue lama (2018-2025) yang baru ditutup/diupdate dalam sapuan manual J-Sek/KaelWD pada Okt-Des 2026 (banyak closed 2026-10-20 beruntun dengan alasan stale/lack of community involvement), sehingga pola ini menggambarkan triase akhir-2026, bukan pengalaman kontributor pada issue yang baru dibuka.",
+    "Quote lima dari enam successful_claims diambil verbatim dari badan PR karena tidak ada komentar klaim di issue (PR-first); hanya MannXo yang quote-nya komentar klaim issue. Membaca quote tersebut sebagai 'klaim' akan keliru — mereka adalah bukti jalur PR-first.",
+    "Assignees akhir dan event ASSIGNED oleh github-actions[bot] pada beberapa issue terjadi SETELAH event CLOSED (artefak bot: #23321, #21452, #20409, #10544, #22035, #23245), sehingga tidak dipakai sebagai bukti assignment selama pengerjaan; assignment bermakna hanya yang dilakukan manusia sebelum PR/close.",
+    "PR #23124 yang menjadi sumber backport cestercian #23256 tidak dibaca isinya selain pernyataan di badan PR #23256 dan komentar J-Sek; klasifikasi 'sukses non-core' untuk #23256 adalah untuk pekerjaan backport-nya, bukan untuk fix orisinal di v4.",
+    "Label pada sampel campuran 'good first issue' dan 'help wanted'; 'help wanted' lama sering dilekatkan pada feature request besar (#3493 sejak 2018, #5521, #11249) yang akhirnya ditutup stale, jadi label bukan jaminan issue kecil/siap kerjakan.",
+    "Outcome #10544 dan #21773 tidak memiliki PR merged siapa pun di timeline; penutupannya (bot setelah self-assign core / massal) tidak dapat disimpulkan sebagai penyelesaian fungsional dari data issue semata."
+  ]
+}

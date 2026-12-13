@@ -1,0 +1,135 @@
+{
+  "version": 4,
+  "repo": "bitcoin/bitcoin",
+  "sample_scope": "Search API: 9 label beginner (good first issue, good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted) masing-masing total_count=0 untuk repo:bitcoin/bitcoin is:issue is:closed sort updated desc; karena labelled <8 dipakai fallback 20 closed overall terbaru (updated desc) sesuai instruksi. Per issue dibaca semua comment, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference (merged/merged_by/author/state/reviews).",
+  "sampled_issue_numbers": [
+    26391,
+    34052,
+    34055,
+    34056,
+    37212,
+    37198,
+    37200,
+    33901,
+    34030,
+    34021,
+    23015,
+    30694,
+    34041,
+    32661,
+    37063,
+    36502,
+    37179,
+    37174,
+    28179,
+    28620
+  ],
+  "confidence": "medium",
+  "narrative": "Dominan dalam 20 sampel fallback ini bukan jalur beginner terlabel: tidak ada satu pun event ASSIGNED di timeline (0 dari 20), semua assignees kosong, dan 9 label beginner yang dicari semuanya 0. Penutupan didominasi maintainer/core sendiri atau close tanpa PR terkait: misalnya infra depends ditutup fanquake/theuni setelah perbaikan server (#33901, #34021), pertanyaan/support ditutup maflcko (#34055, #34056, #37174, #37200), RFC brainstorming ditutup reporter sebagai not_planned (#34030), dan spam ditutup bot DrahtBot (#37212). GUI issue #34052 dialihkan ke bitcoin-core/gui oleh pinheadmz, bukan dikerjakan di repo ini. Pola sukses eksternal yang terlihat sempit: kontributor non-MEMBER membuka PR (sering bertahap/stacked), PR di-review panjang, lalu di-merge oleh MEMBER lain (sedited/achow101/glozow/ryanofsky) dan issue ditutup orang lain — contoh enochaz #23015/#37063, rkrux #32661 (seri PR deprecate -walletrbf/replaceable, beberapa merged, #35405 closed unmerged dan #35442 masih open saat dibaca), dan mzumsande #26391 yang PR #33553-nya merged oleh glozow meski reporter da2ce7 tetap protes loop presync belum tuntas. Konsep ACK muncul sebagai dukungan konsep, bukan assignment: pablomartin4btc menulis Concept ACK di #28620, tetapi PR hernanmarino #28659 closed unmerged dan issue ditutup not_planned oleh Sjors. Klaim informal berulang di #28179 (eriknylund, SambhavsCreation, subhakundu, yuvicc) tidak menghasilkan merge: PR eriknylund #28212 closed unmerged setelah 34 review, PR draft gianlucamazza #33239 closed di hari yang sama, dan issue akhirnya ditutup Sjors sebagai completed tanpa PR merged di timeline. Reporter-fix juga gagal/stuck: vasild (#30694, PR #30988 unmerged, issue ditutup karena diskusi pindah ke PR) dan Barba2k2 (#37198, PR #37199 unmerged, ditutup maflcko). Core self-resolution dikeluarkan dari successful_claims, misalnya ryanofsky #36502/#37179 dan fanquake/maflcko pada banyak issue infra/CI.",
+  "how_take": {
+    "claim": "Tidak ada klaim formal/assignment di sampel: klaim dibaca dari komentar sukarela seperti 'I am looking into doing this' (vasild #30694), 'Opened #35118 as a first step' (enochaz #23015), atau daftar PR stacked (rkrux #32661); banyak issue bahkan tanpa klaim sama sekali dan langsung dijawab/ditutup maintainer.",
+    "assign": "Assignees kosong di 20/20 issue dan 0 event ASSIGNED di timeline, jadi assign dari maintainer tidak terbukti di sampel ini; jangan mengandalkan GitHub assignee sebagai tanda issue sudah diambil.",
+    "pr": "Bukti pengambilan yang sebenarnya adalah PR cross-referenced di timeline: periksa PR terkait masih open/merged/closed-unmerged dan siapa merged_by; PR sukses di sampel di-merge reviewer/maintainer lain, sedangkan PR stuck (#28212, #28659, #30988, #37199) closed tanpa merged_at.",
+    "close": "Close oleh reporter/maintainer/bot setelah fix infra, jawaban support, pengalihan repo (GUI ke bitcoin-core/gui), penolakan brainstorming (not_planned), atau merge PR; state_reason completed sering dipakai maintainer bahkan saat PR terkait unmerged (#28179) atau reporter masih keberatan (#26391), jadi close bukan bukti PR eksternal merged."
+  },
+  "successful_claims": [
+    {
+      "author_login": "enochaz",
+      "quote": "Opened #35118 as a first step.",
+      "issue_number": 23015,
+      "issue_url": "https://github.com/bitcoin/bitcoin/issues/23015",
+      "pr_number": 35118,
+      "pr_url": "https://github.com/bitcoin/bitcoin/pull/35118"
+    },
+    {
+      "author_login": "enochaz",
+      "quote": "Fixed in #37100",
+      "issue_number": 37063,
+      "issue_url": "https://github.com/bitcoin/bitcoin/issues/37063",
+      "pr_number": 37100,
+      "pr_url": "https://github.com/bitcoin/bitcoin/pull/37100"
+    },
+    {
+      "author_login": "rkrux",
+      "quote": "Yes, I'm waiting for these three to get merged first.",
+      "issue_number": 32661,
+      "issue_url": "https://github.com/bitcoin/bitcoin/issues/32661",
+      "pr_number": 35433,
+      "pr_url": "https://github.com/bitcoin/bitcoin/pull/35433"
+    },
+    {
+      "author_login": "mzumsande",
+      "quote": "I'll work on a PR suggesting to use this check in the pre-sync header loop situation",
+      "issue_number": 26391,
+      "issue_url": "https://github.com/bitcoin/bitcoin/issues/26391",
+      "pr_number": 33553,
+      "pr_url": "https://github.com/bitcoin/bitcoin/pull/33553"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "eriknylund",
+      "quote": "I've had a look at adding the tests mentioned in the issue by extending the tests in `wallet_taproot.py`. I'll open a PR - happy to get feedback on it.",
+      "issue_number": 28179,
+      "issue_url": "https://github.com/bitcoin/bitcoin/issues/28179",
+      "outcome": "PR #28212 oleh eriknylund closed tanpa merged_at setelah 34 review (closed 2024-04-09); issue ditutup Sjors sebagai completed pada 2025-12-09 tanpa PR merged di timeline, dan PR draft pengganti #33239 juga closed unmerged."
+    },
+    {
+      "author_login": "SambhavsCreation",
+      "quote": "Is someone still working on this? Please let me know as if not I might start working on it myself",
+      "issue_number": 28179,
+      "issue_url": "https://github.com/bitcoin/bitcoin/issues/28179",
+      "outcome": "Diberitahu eriknylund bahwa PR #28212 sudah open; tidak ada PR/merge dari SambhavsCreation di timeline."
+    },
+    {
+      "author_login": "subhakundu",
+      "quote": "Is someone working on it? Otherwise, I would like to work on it.",
+      "issue_number": 28179,
+      "issue_url": "https://github.com/bitcoin/bitcoin/issues/28179",
+      "outcome": "Diberitahu eriknylund bahwa PR #28212 sudah open; tidak ada PR/merge dari subhakundu di timeline."
+    },
+    {
+      "author_login": "yuvicc",
+      "quote": "What's the status of this, @Sjors? If no one is working can I take this up?",
+      "issue_number": 28179,
+      "issue_url": "https://github.com/bitcoin/bitcoin/issues/28179",
+      "outcome": "Sjors mengarahkan ke pekerjaan tnndbtc yang disebut terkait PR #31719; tidak ada merge dari yuvicc di timeline issue ini."
+    },
+    {
+      "author_login": "hernanmarino",
+      "quote": "This would be nice, is anyone working on this ? I might take it",
+      "issue_number": 28620,
+      "issue_url": "https://github.com/bitcoin/bitcoin/issues/28620",
+      "outcome": "PR #28659 oleh hernanmarino closed tanpa merged_at (2024-02-22); issue #28620 akhirnya ditutup Sjors sebagai not_planned pada 2025-12-09. Concept ACK pablomartin4btc di issue ini bukan assignment."
+    },
+    {
+      "author_login": "vasild",
+      "quote": "I am looking into doing this.",
+      "issue_number": 30694,
+      "issue_url": "https://github.com/bitcoin/bitcoin/issues/30694",
+      "outcome": "Reporter-fix: PR #30988 oleh vasild sendiri closed tanpa merged_at; issue ditutup vasild sebagai completed karena diskusi disebut sudah berada di PR, bukan karena merge."
+    },
+    {
+      "author_login": "Barba2k2",
+      "quote": "index: fail on a corrupt hashing salt instead of replacing it",
+      "issue_number": 37198,
+      "issue_url": "https://github.com/bitcoin/bitcoin/issues/37198",
+      "outcome": "Reporter-fix: PR #37199 oleh Barba2k2 (judul dikutip verbatim) closed tanpa merged_at; maflcko menutup issue dengan alasan pengguna yang sengaja mengkorupsi file tidak dapat dibantu software."
+    }
+  ],
+  "steps": [
+    "Sebelum klaim, buka timeline issue dan cari CROSS_REFERENCED: di bitcoin/bitcoin tidak ada assignee (0 ASSIGNED di 20 sampel), jadi PR open/stuck/merged yang sudah cross-reference adalah sinyal utama issue sudah diambil orang — contoh jangan duplikasi #28212/#28659/#30988 yang stuck.",
+    "Tulis klaim singkat di issue lalu langsung tautkan PR pertama yang kecil: pola sukses enochaz di #23015 adalah membuka PR stub terpisah (#35118) dan melapor 'Opened #35118 as a first step', bukan mengklaim satu RFC besar sekaligus.",
+    "Untuk seri wallet/RPC seperti #32661, kerjakan sebagai stacked PR berurutan dan posting daftar urutan review di issue; rkrux menunggu tiga PR merged dulu sebelum PR berikutnya, dan beberapa PR seri itu (#34911, #34917, #35381, #35404, #35433) di-merge bergantian oleh sedited/achow101.",
+    "Bedakan Concept ACK dari izin eksekusi: di #28620 Concept ACK dari pablomartin4btc tidak mencegah PR #28659 stuck unmerged; kejar review dan merge oleh maintainer lain, bukan hanya ACK di issue.",
+    "Cek tujuan repo sebelum mulai: issue GUI #34052 dialihkan pinheadmz ke bitcoin-core/gui, issue depends/CI #33901/#34021 selesai lewat perbaikan server oleh maintainer infra, dan issue support/salt #34055/#37198 ditutup tanpa PR — jangan ambil jalur PR untuk kategori ini di bitcoin/bitcoin.",
+    "Verifikasi close secara manual: state completed bisa berarti ditutup maintainer/reporter tanpa PR eksternal merged (#28179, #30694) atau reporter tetap keberatan (#26391, PR mzumsande #33553 merged oleh glozow); cek merged_at dan merged_by pada PR cross-reference, bukan hanya status issue."
+  ],
+  "caveats": [
+    "Semua label beginner yang dicari (termasuk good first issue/help wanted) total_count=0 pada saat pengambilan, sehingga sampel adalah fallback 20 closed overall terbaru, bukan 20 issue beginner terlabel; kesimpulan jalur beginner rendah keyakinannya.",
+    "Tidak ada event ASSIGNED dan semua assignees kosong di 20 issue; absennya assign di sampel ini tidak membuktikan assign tidak pernah dipakai di luar jendela updated terbaru ini.",
+    "Core dibedakan dari author_association MEMBER dan penutup/merged_by di timeline: successful_claims hanya memuat non-MEMBER yang PR-nya merged oleh orang lain (mzumsande berasosiasi CONTRIBUTOR, bukan MEMBER, di API); resolusi oleh MEMBER/penjaga mapan seperti ryanofsky (#36502) dikeluarkan.",
+    "Satu cross-reference non-bitcoin (#425 di bitcoinknots) muncul di timeline #26391 dan tidak dihitung sebagai PR bitcoin/bitcoin; beberapa PR seri rkrux masih open/unmerged (#35405, #35442) sehingga klaim suksesnya parsial per-PR, bukan penyelesaian penuh #32661.",
+    "Banyak penutupan di sampel berupa close massal maintainer/bot pada Dec 2025/Dec 2026 (termasuk DrahtBot spam #37212) dengan state_reason completed; status close dipakai apa adanya dari API dan tidak diperlakukan sebagai bukti merge."
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "version": 4,
+  "repo": "uutils/coreutils",
+  "sample_scope": "Search API closed beginner-labelled (repo:uutils/coreutils is:issue is:closed label:<label>, sort updated desc, per_page=30, pacing 2.2 dtk, retry 403/429): 'good first issue'=568 total_count (halaman pertama 30), 'help wanted'=10, label lain 0 ('good-first-issue','beginner-friendly','beginner','easy','easy pickings','first-timers-only','starter'). Beberapa label awal kena 403 rate-limit lalu berhasil pada retry. Dedup 40 nomor unik, diambil 20 terbaru menurut updated desc; seluruh top-20 berasal dari halaman pertama 'good first issue'. Fallback newest-20-closed-overall tidak dipakai karena label >=8. Per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED (nama event API huruf kecil: assigned/closed/cross-referenced), assignees, dan detail PR cross-ref di repo ini; PR yang disebut di komentar penutup tetapi tidak muncul sebagai cross-ref (mis. #15642, #15929, #8296, #7709, #7716) juga diverifikasi terpisah. Satu cross-ref eksternal systemd/systemd#41627 tidak bisa diambil dari repo uutils (404) dan diabaikan sebagai noise.",
+  "sampled_issue_numbers": [15795, 15987, 12581, 15758, 14688, 7995, 16349, 4606, 15983, 15809, 11615, 5692, 4614, 4949, 4833, 16496, 15804, 16643, 15757, 11658],
+  "confidence": "high untuk 20 issue tersampel (semua komentar, timeline, assignees, dan PR cross-ref dibaca); medium untuk generalisasi karena sampel newest-updated didominasi sapuan penutupan sylvestre pada 2026-11-27 dan issue-issue oss-scanner Oktober 2026, bukan distribusi issue beginner sepanjang sejarah repo.",
+  "narrative": "Pola dominan: PR-first tanpa assignment, dengan sylvestre sebagai author issue, pemberi label, merger, dan penutup. Dalam 20 issue tidak ada satu pun event assigned dan assignees selalu kosong, jadi klaim formal tidak pernah terjadi; mayoritas issue bahkan 0 komentar sebelum PR resolver muncul (15795, 15987, 15758, 14688, 15804, 16643, 15757). Resolver PR-first yang PR-nya dimerge tanpa komentar klaim di issue: vibhuthespeedst #15795/#15851, unsound-mint #15758/#16149, o-gojayev #14688/#16955, MadeNavaneeth #15987/#17192, DevKaurav-14 #15804/#15845, costajohnt #16643/#16670, KrushnXGIT #15757/#16251, Abak2006 #16496/#16852, serta resolver yang disebut komentar penutup emirmrkaljevic #15983/#15642 dan EyeCantCU #15809/#15929. Reporter-fix tanpa klaim di komentar issue: leeewee #12581 langsung membuka #12582 dalam jam yang sama, PR-nya sempat konflik sejak pertengahan Oktober lalu dimerge sylvestre 2026-12-02 sesudah sylvestre mempersilakan newcomer mengambil alih (rebase atau mulai baru dengan kredit penulis asal). Klaim eksplisit yang berakhir PR-nya sendiri dimerge hanya 2 (lihat successful_claims): garydev10 #4614/#4901 (disetujui sylvestre 'yeah, let's try that :)') dan Alonely0 #11615/#13237 (pengumuman 'Fixed by #13237'). Klaim eksplisit yang gagal/superseded ada 7 (lihat failed_claims): Razepriv #16349, ashish358 #15983, ankit-pn dan zaira-bibi #5692, majidninja #16496, Skallwar #4833, dcampbell24 #4949. PR stuck/tidak dimerge sangat menonjol dan berulang pada issue yang sama: Logic769 #15987/#16021 masih open lalu MadeNavaneeth #17192 yang dimerge; Ascol57 #14792 dan zhengzongmin8 #16918 closed tanpa merge lalu o-gojayev #16955 dimerge; ImBinarry #16353 dan eddyflores100-lang #16358 closed tanpa merge pada #16349, lalu Devel08 #13849 masih open sebagai kandidat fix umum; cerdelen #11650, gabrielhnf #12352 closed tanpa merge pada #11615 sebelum Alonely0 #13237 dimerge; sjhddh #11778, dragutreis #12064, blixygetir #12098, igorgbr #13788 closed tanpa merge pada #11658 sebelum anastygnome #15111 dimerge cakebaker, dan issue itu masih sempat reopened/closed dua kali oleh xtqqczze; 18Abhinav07 #15809/#15857 dan Logic769 #15983/#16030 closed tanpa merge, resolvernya datang dari PR lain yang hanya disebut sylvestre di komentar penutup. Issue tanpa fix PR sama sekali: #4606 ditolak sylvestre ('Closing, we don't want an extra dependency for this') sesudah tertsdiepraam dan memark mempertanyakan relevansi, #7995 ditutup sylvestre sebagai duplikat #7375 dengan klaim sudah fixed di main sementara PR alexchen-sys #13420 closed tanpa merge, #16349 ditutup sylvestre sebagai duplikat #13720. Core yang dikecualikan dari klaim sukses: sylvestre adalah author 14 dari 20 issue, memasang label 'good first issue' pada sapuan 2026-11-27, merged_by pada hampir semua PR resolver, dan penutup final 19 dari 20 issue; PR resolver oleh sylvestre sendiri untuk #4833 (#8296, dimerge cakebaker) dikecualikan. cakebaker adalah merger kedua (mis. #4901, #15642, #15111, #7709, #12010) dan pemberi label util. Bot/agent yang tercatat: vatsanbalaji-ossagent membuka PR #15201/#15257/#15283 pada #4949 yang dimerge cakebaker/sylvestre/RenjiSann tanpa komentar klaim; chatgpt-codex-connector[bot] dan coderabbitai[bot] hanya noise cross-reference eksternal pada #11615/#11658; kernel-patches-daemon-bpf[bot] memenuhi timeline #11658 dengan event referenced berulang yang tidak berkaitan dengan resolusi.",
+  "how_take": {
+    "claim": "Klaim bersifat opsional, informal, dan tidak mengunci apa pun: contoh terbukti 'Can I fix it by adding a dummy command test in Windows?' pada #4614 lalu dijawab sylvestre 'yeah, let's try that :)'. Sebaliknya ankit-pn (#5692) meminta 'it would be great if you assign this to me!' tetapi tidak pernah di-assign dan cakebaker menjawab PR dvalere sudah memperbaiki sebagian besar; majidninja (#16496) menyatakan fix siap dan akan membuka PR, tetapi PR yang dimerge justru milik Abak2006; kualitas klaim tidak menentukan siapa yang PR-nya dimerge. Pola dominan adalah langsung membuka PR yang terhubung ke issue tanpa komentar klaim sama sekali.",
+    "assign": "Assignment tidak ditemukan sama sekali: nol event assigned/unassigned di timeline 20 issue dan assignees selalu kosong pada semua issue tersampel. Jangan menunggu di-assign; satu-satunya undangan 'ambil alih' yang eksplisit adalah komentar sylvestre pada #12581 yang mempersilakan newcomer me-rebase PR leeewee #12582 yang konflik atau mulai baru sambil memberi kredit penulis asal, tanpa assign formal.",
+    "pr": "Buka PR yang dirujuk dari issue (cross-reference timeline adalah jalur resolver pada hampir semua issue teratasi) mengikuti lokasi persis yang disebut issue, misalnya version_cmp() di src/uucore/src/lib/features/version_cmp.rs:106 pada #15795, mount_info_from_path() di src/uu/df/src/filesystem.rs:93 pada #15758, BytesChunkBuffer::fill() di src/uu/tail/src/chunks.rs:296 pada #15804. Sebelum menulis dari nol, periksa PR stuck pada issue yang sama karena pola berulang adalah satu sampai empat PR closed tanpa merge sebelum satu PR kemudian dimerge (lihat narrative); untuk #16349 kandidat yang masih hidup adalah PR Devel08 #13849 tentang strip_errno umum, dan untuk sisa bentuk rename pada #4833 PR gonzalemario #16125 masih open. Itu penilaian semantik per issue, bukan tebakan dari judul.",
+    "close": "Merge dilakukan sylvestre atau cakebaker (merged_by pada PR resolver), dan penutupan issue hampir selalu manual oleh sylvestre, sering jauh sesudah merge: issue 2023-2025 ditutup massal pada 2026-11-27 dengan komentar 'Fixed by #... Results with main ...'; Alonely0 bahkan harus meminta '@sylvestre mind closing?' sesudah #13237 dimerge, dan #11658 reopened/closed berulang sebelum ditutup final xtqqczze. Sesudah PR dimerge, verifikasi status issue dan tinggalkan komentar yang merujuk nomor PR merge bila belum tertutup; format bukti yang dipakai penutup adalah output binary main hasil build lokal."
+  },
+  "successful_claims": [
+    {
+      "author_login": "garydev10",
+      "quote": "Can I fix it by adding a dummy command test in Windows?",
+      "issue_number": 4614,
+      "issue_url": "https://github.com/uutils/coreutils/issues/4614",
+      "pr_number": 4901,
+      "pr_url": "https://github.com/uutils/coreutils/pull/4901"
+    },
+    {
+      "author_login": "Alonely0",
+      "quote": "Fixed by #13237",
+      "issue_number": 11615,
+      "issue_url": "https://github.com/uutils/coreutils/issues/11615",
+      "pr_number": 13237,
+      "pr_url": "https://github.com/uutils/coreutils/pull/13237"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Razepriv",
+      "quote": "Hi, I'd like to pick this up, since #16353 was closed.",
+      "issue_number": 16349,
+      "issue_url": "https://github.com/uutils/coreutils/issues/16349",
+      "outcome": "Mengajukan pertanyaan desain (fix umum strip_errno vs menunggu #13849/#13815) lalu menyatakan akan menyerahkan ke #13849 dan tidak membuka PR terpisah; tidak ada PR dari Razepriv di timeline. Issue ditutup sylvestre sebagai duplikat #13720 dengan instruksi menutup semua errno, bukan hanya EACCES; kandidat aktif yang tersisa adalah PR Devel08 #13849 yang masih open."
+    },
+    {
+      "author_login": "ashish358",
+      "quote": "Hi, I'm interested in working on this issue as my first Rust contribution.",
+      "issue_number": 15983,
+      "issue_url": "https://github.com/uutils/coreutils/issues/15983",
+      "outcome": "Tidak ada PR dari ashish358 di timeline; PR Logic769 #16030 closed tanpa merge dan resolver adalah emirmrkaljevic #15642 (disebut sylvestre di komentar penutup, dimerge cakebaker 2026-11-04), lalu sylvestre menutup issue 2026-11-27."
+    },
+    {
+      "author_login": "ankit-pn",
+      "quote": "hey i want to work on this, it would be great if you assign this to me!",
+      "issue_number": 5692,
+      "issue_url": "https://github.com/uutils/coreutils/issues/5692",
+      "outcome": "Tidak pernah di-assign (assignees kosong di seluruh sampel) dan tidak ada PR darinya; cakebaker menjawab dvalere sudah memperbaiki sebagian besar lewat PR #5696 yang dimerge sylvestre beberapa hari kemudian, dan sisa checklist diselesaikan bertahun-tahun kemudian oleh alexandruatomei03 #5747, rwdj #7303, dan Its-Just-Nans #7936."
+    },
+    {
+      "author_login": "zaira-bibi",
+      "quote": "Hi @tertsdiepraam! I would like to work on the remaining issues in the docs.",
+      "issue_number": 5692,
+      "issue_url": "https://github.com/uutils/coreutils/issues/5692",
+      "outcome": "Dipersilakan tertsdiepraam mengerjakan sisa isu lalu zaira-bibi sendiri menyimpulkan semua isu sudah fixed sesudah memeriksa checklist dan repo; tidak ada PR darinya di timeline, sehingga tidak ada claim-to-merge yang bisa dibuktikan."
+    },
+    {
+      "author_login": "majidninja",
+      "quote": "Hi, I'd like to take this one. I've got a fix ready and will open a PR soon.",
+      "issue_number": 16496,
+      "issue_url": "https://github.com/uutils/coreutils/issues/16496",
+      "outcome": "Tidak ada PR majidninja di timeline; Abak2006 membuka PR #16852 yang dimerge sylvestre 2026-11-26 dan issue ditutup sylvestre pada menit yang sama."
+    },
+    {
+      "author_login": "Skallwar",
+      "quote": "I got the test working, I will try to fix this then",
+      "issue_number": 4833,
+      "issue_url": "https://github.com/uutils/coreutils/issues/4833",
+      "outcome": "Melacak penyebab ke move_dir dari fs_extra pada 2023 dan mempertanyakan mengimplementasikan sendiri di sisi uutils; tidak ada PR darinya di timeline uutils. Issue ditutup sylvestre 2026-11-27 sebagai Fixed by #8296 oleh sylvestre sendiri (core, dimerge cakebaker), sementara PR lanjutan gonzalemario #16125 untuk bentuk rename lintas filesystem masih open."
+    },
+    {
+      "author_login": "dcampbell24",
+      "quote": "I'm fixing a bunch of the remaining clippy pedantics",
+      "issue_number": 4949,
+      "issue_url": "https://github.com/uutils/coreutils/issues/4949",
+      "outcome": "PR #6720 miliknya closed tanpa merge pada 2024-10-13; issue baru ditutup sylvestre 2026-11-27 dengan menyebut pekerjaan lain, dan PR gabelluardo #8201/#8203 serta nyurik #7709/#7716 diverifikasi dimerge di rantai penyelesaian yang sama."
+    }
+  ],
+  "steps": [
+    "Mulai dari reproducer dan lokasi kode yang sudah ditulis di issue: issue oss-scanner seperti #15795 menyebut file dan fungsi persis (version_cmp.rs:106, version_cmp()), #15758 framework mount_info_from_path() di filesystem.rs:93, #15804 BytesChunkBuffer::fill() di chunks.rs:296; issue fuzzer seperti #15987/#15983 memberi pasangan output GNU vs uutils dan exit code yang diharapkan.",
+    "Periksa timeline issue sebelum membuka PR untuk PR stuck pendahulu yang masih open atau baru closed tanpa merge, misalnya Logic769 #16021 pada #15987, Devel08 #13849 pada #16349, gonzalemario #16125 pada #4833; pola sampel adalah PR pertama closed tanpa merge lalu PR berikutnya yang dimerge, jadi jangan menduplikasi scope yang sudah dikerjakan PR yang masih hidup.",
+    "Tulis klaim satu-dua kalimat bila ingin menandai niat (pola yang berhasil pada #4614, dan pola gagal yang tetap informatif pada #16496/#15983), tetapi jangan menunggu assignment: 0 dari 20 issue tersampel memiliki event assigned dan ankit-pn pada #5692 tidak pernah di-assign meski secara eksplisit memintanya.",
+    "Bila mengambil alih PR orang lain yang stuck seperti leeewee #12582 pada #12581, ikuti undangan sylvestre secara harfiah: rebase PR tersebut atau mulai baru sambil memberi kredit penulis asal; komentar itu adalah satu-satunya undangan take-over eksplisit maintainer di sampel ini.",
+    "Jaga PR tetap terhubung ke satu util/fitur (src/uu/<util> atau modul uucore yang disebut issue) dan sertakan pengujian yang membuktikan paritas GNU yang diminta issue, karena penutupan sampel dibuktikan sylvestre dengan menjalankan binary main hasil build lokal dan membandingkan outputnya, bukan dengan deskripsi PR saja.",
+    "Sesudah PR dimerge sylvestre atau cakebaker, cek status issue secara aktif: penutupan manual sering tertunda berbulan-bulan sampai bertahun-tahun (sapuan 2026-11-27 menutup issue 2023-2025), dan Alonely0 pada #11615 harus secara eksplisit meminta penutupan sesudah #13237 dimerge."
+  ],
+  "caveats": [
+    "Sampel adalah 20 issue closed terbaru menurut updated dari label 'good first issue' yang pada run ini berada dalam sapuan penutupan massal sylvestre 2026-11-27; tanggal closed_at karena itu sering bukan tanggal fix (mis. #5692 PR terakhirnya merge 2026-02-05 tetapi issue baru closed 2026-11-27, #4614 PR merge 2023-05-29 tetapi issue closed 2026-11-27), sehingga urutan claim->PR->merge dibaca dari timeline dan merged_at PR.",
+    "Penilaian semantik manual dari seluruh komentar, timeline, dan detail PR; tidak ada regex untuk klaim. 'Klaim eksplisit' dibatasi pada komentar issue yang menyatakan niat mengambil/mengerjakan issue tersebut atau mengumumkan PR miliknya untuk issue tersebut; resolver PR-first tanpa komentar klaim (vibhuthespeedst, unsound-mint, o-gojayev, MadeNavaneeth, DevKaurav-14, costajohnt, KrushnXGIT, Abak2006, emirmrkaljevic, EyeCantCU) sengaja tidak dimasukkan ke successful_claims meski PR-nya dimerge, sesuai pola laporan sebelumnya.",
+    "Core dalam sampel ini terbukti dari data: sylvestre (author 14/20 issue, pemberi label 'good first issue' pada sapuan Nov 2026, merged_by pada hampir semua PR resolver, penutup final 19/20 issue) dan cakebaker (merger/pelabel kedua). PR resolver oleh sylvestre sendiri (#8296 untuk #4833) dikecualikan dari successful_claims; sylvestre sebagai author issue tidak mengeluarkan resolver non-core, misalnya MadeNavaneeth tetap resolver #15987 yang issue-nya ditulis sylvestre.",
+    "Tidak semua penutupan berarti fix oleh PR di sampel: #4606 ditolak sebagai tidak diinginkan, #7995 dan #16349 ditutup sebagai duplikat dengan klaim fixed di main, dan #11658 ditutup final xtqqczze (bukan sylvestre) sesudah reopened dua kali; ketiganya tidak menghasilkan successful_claim baru.",
+    "Cross-reference eksternal dan bot adalah noise yang diabaikan untuk atribusi resolver: systemd/systemd#41627 pada #11658 (404 dari repo uutils), PR di repo lain pada #5692/#4833/#15804, chatgpt-codex-connector[bot] pada #11615, coderabbitai[bot] pada #11658, dan ratusan event referenced kernel-patches-daemon-bpf[bot] pada #11658. Sebaliknya vatsanbalaji-ossagent adalah author PR sungguhan yang dimerge pada #4949, dicatat sebagai agent/bot resolver tanpa klaim komentar.",
+    "Detail PR cross-ref yang nomornya bertabrakan lintas repo (mis. #312/#430/#3959/#3960/#4150-an di repo GNU coreutils, gke-labs, atau repo fork) diambil dari endpoint pulls uutils sehingga sebagian metadata yang tersimpan tidak correspond dengan PR eksternal sebenarnya; atribusi resolver hanya dipakai bila URL sumber cross-reference menunjuk github.com/uutils/coreutils atau PR diverifikasi terpisah di repo ini (#15642, #15929, #8296, #7709, #7716)."
+  ]
+}

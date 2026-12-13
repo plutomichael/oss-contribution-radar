@@ -1,0 +1,114 @@
+{
+  "version": 4,
+  "repo": "astral-sh/uv",
+  "sample_scope": "Search API per label is:issue is:closed sort=updated desc (pace 2.2s, retry 403): 'good first issue'=185, 'help wanted'=236, good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter=0; unik 39. Terambil 20 terbaru berlabel (bukan fallback): [12988, 5147, 8523, 9634, 4988, 12492, 16235, 15276, 7040, 15767, 9707, 4711, 15220, 5878, 5189, 13626, 9822, 6638, 6534, 6985]. Per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-ref (37 PR terfetch; 404=Gagal fetch lintas-repo yang diabaikan).",
+  "sampled_issue_numbers": [
+    12988,
+    5147,
+    8523,
+    9634,
+    4988,
+    12492,
+    16235,
+    15276,
+    7040,
+    15767,
+    9707,
+    4711,
+    15220,
+    5878,
+    5189,
+    13626,
+    9822,
+    6638,
+    6534,
+    6985
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan adalah PR langsung tanpa assignment, bukan klaim-assign-reserve: di 20 issue hanya ada 1 pasang ASSIGNED/UNASSIGNED di timeline, yaitu zanieb meng-assign dirinya sendiri (#6638, 2024-08-26) lalu melepasnya sendiri 2025-09-11 saat melabeli ulang 'good first issue', dan assignees kosong di semua issue sampel. Klaim verbal memang dijawab core dalam satu-dua kata ('Yeah that sounds roughly correct to me' charliermarsh ke danielenricocahall #5147; 'Yep!' zanieb ke 11happy #15220), tetapi jawaban itu tidak pernah menjadi ASSIGNED dan tidak mengunci issue dari PR lain. Sebagian besar klaim verbal yang terbaca gagal berujung merge (Prhmma mengalah, refeed tak pernah membuka PR, 11happy lalu mud2monarch dua-duanya ditutup tak digabung di #15220, CodeMan62 di #13626), sedangkan 4 klaim sukses semuanya berujung PR eksternal yang di-merge core (danielenricocahall #5208 oleh charliermarsh, eduardorittner #13266 oleh konstin setelah ia bertanya apakah layak dibuka PR, assadyousuf #16245 oleh konstin setelah ~9 bulan, AiLunSin #23580 oleh zanieb). Banyak PR eksternal yang digabung justru tanpa klaim verbal sama sekali di issue (Di-Is #5036 untuk #4988, Choudhry18 #12156 untuk #9822 setelah 14 bulan, LJX-xixi #19691 untuk #9707), dan j178 (CONTRIBUTOR) menggantikan PR-nya sendiri #7322 yang tertutup dengan #7754 untuk #6638. Pola kedua yang kuat: issue 'help wanted' lama ditutup manual bertahun-tahun kemudian oleh core dengan menunjuk PR yang sudah lama merge di jalur lain (#4988 ditutup lalu reopened lalu ditutup lagi, #8523/#9634/#5878/#7040/#15276/#5189/#6534/#6985 semuanya ditutup dengan satu komentar penjelas sharifhsn/zanieb/woodruffw), sehingga label 'help wanted' sering basi dan bukan sinyal pekerjaan yang masih tersedia. Balapan PR duplikat dan PR macet terlihat jelas: #12988 punya PR eduardorittner #13021 yang masih open dan dirty tanpa review, PR xAbdr #23244 tertutup tak digabung, baru AiLunSin #23580 yang merge; #4711 menutup dua PR (ChannyClaus #4821, tjni #10886) dan akhirnya ditutup not_planned oleh zsol karena `uv export` SBOM supersede; #15220 menampung empat PR gagal (`--force`/`--rewrite`) sebelum not_planned. Core self-merge/resolver sengaja dikecualikan dari klaim sukses: EliteTK berstatus MEMBER dengan branch astral-sh:tk/preview-features-toml yang self-merge #18437 untuk #15767 (menggantikan PR eksternal j-helland #16452 yang tertutup), konstin self-merge #8440 terkait #6985, serta penutupan-penutupan manual charliermarsh/zanieb/konstin/woodruffw. Tidak ditemukan reporter-fix eksternal (reporter parsial seperti debnath-d #12492 dan Ben-grmbl #15220 tidak membuka PR pemenang; eduardorittner yang menang di #12492 bukan reporter). Bot hanya di pinggir: astral-automations-bot dan pull[bot] tercatat sebagai 'referenced by' pasca-close (#12988, #15767), CodSpeed disebut AiLunSin sebagai satu-satunya aktivitas di PR macet #13021, dan coderabbitai[bot]/cross-repo lain adalah noise cross-reference, bukan pengklaim.",
+  "how_take": {
+    "claim": "Klaim itu satu komentar pendek (sering hanya pertanyaan teknis atau 'can I work on this?') dan core menjawab ya dalam satu baris, tetapi tanpa ASSIGNED dan tanpa reservasi: pengklaim pertama kalah dari PR kedua di #15220, #13626, dan klaim refeed #9707 tidak menghasilkan PR sama sekali. Perlakuan klaim yang aman: anggap sebagai pemberitahuan niat untuk menghindari duplikasi slice, bukan hak eksklusif, dan tetap buka PR sesegera mungkin.",
+    "assign": "Jangan menunggu assignment: nol assignment ke kontributor eksternal di sampel; satu-satunya ASSIGNED adalah zanieb ke dirinya sendiri di #6638 lalu di-unassign. Anggap assignee kosong sebagai normal dan jangan diam menunggu ditugaskan.",
+    "pr": "Pola menang adalah PR fork langsung ke astral-sh:main yang di-merge core (charliermarsh/zanieb/konstin/EliteTK sebagai merger), sering tanpa komentar klaim sebelumnya sama sekali (Di-Is, Choudhry18, LJX-xixi). PR yang macet berbulan-bulan (#13021 dirty open, #16245 baru merge setelah ~9 bulan) atau yang membuka desain baru tanpa persetujuan eksplisit soal nama flag (`--force` vs `--rewrite` vs `--refresh` di #15220) umumnya tertutup tak digabung, jadi cek dulu issue/PR tetangga dan jalur yang sudah ada sebelum mengimplementasikan nama/flag baru.",
+    "close": "Penutupan sering bukan otomatis dari merge PR yang menaut: banyak issue ditutup manual core bertahun-tahun kemudian dengan komentar menunjuk PR lain yang sudah release, atau ditutup not_planned karena superseded (`uv export` menggantikan #4711, `--refresh` menggantikan #15220). Verifikasi di `main`/release notes bahwa perilaku yang diminta benar-benar sudah ada sebelum mengklaim, dan jangan percaya label 'help wanted' lama sebagai sinyal tersedia."
+  },
+  "successful_claims": [
+    {
+      "author_login": "danielenricocahall",
+      "quote": "Would it be a matter of swapping `fs::hard_link` for `std::os::unix::fs::symlink` (after adding a `Symlink` value to the enum and mapping it to a new callable?",
+      "issue_number": 5147,
+      "issue_url": "https://github.com/astral-sh/uv/issues/5147",
+      "pr_number": 5208,
+      "pr_url": "https://github.com/astral-sh/uv/pull/5208"
+    },
+    {
+      "author_login": "eduardorittner",
+      "quote": "Do you think it's worth opening a PR?",
+      "issue_number": 12492,
+      "issue_url": "https://github.com/astral-sh/uv/issues/12492",
+      "pr_number": 13266,
+      "pr_url": "https://github.com/astral-sh/uv/pull/13266"
+    },
+    {
+      "author_login": "assadyousuf",
+      "quote": "@Prhmma I have some work on a PR that i think fixes this. Did you want to take it over?",
+      "issue_number": 16235,
+      "issue_url": "https://github.com/astral-sh/uv/issues/16235",
+      "pr_number": 16245,
+      "pr_url": "https://github.com/astral-sh/uv/pull/16245"
+    },
+    {
+      "author_login": "AiLunSin",
+      "quote": "I'd like to work on #12988.",
+      "issue_number": 12988,
+      "issue_url": "https://github.com/astral-sh/uv/issues/12988",
+      "pr_number": 23580,
+      "pr_url": "https://github.com/astral-sh/uv/pull/23580"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Prhmma",
+      "quote": "Hello, can I start working on it?",
+      "issue_number": 16235,
+      "issue_url": "https://github.com/astral-sh/uv/issues/16235",
+      "outcome": "Mengalah ke assadyousuf yang sudah punya PR (komentar berikutnya: akan ambil hal lain); PR rival assadyousuf #16245 akhirnya di-merge konstin 2026-07-21, tanpa ASSIGNED ke siapa pun."
+    },
+    {
+      "author_login": "refeed",
+      "quote": "Hi, I'd like to work on this. Is there an easy way to reproduce this?",
+      "issue_number": 9707,
+      "issue_url": "https://github.com/astral-sh/uv/issues/9707",
+      "outcome": "Tidak ada PR dari refeed di timeline; issue baru ditutup 2026-06-07 lewat PR orang lain LJX-xixi #19691 yang di-merge EliteTK, sekitar 18 bulan setelah klaim."
+    },
+    {
+      "author_login": "11happy",
+      "quote": "Hii @zanieb  :) , Can I work on this ?",
+      "issue_number": 15220,
+      "issue_url": "https://github.com/astral-sh/uv/issues/15220",
+      "outcome": "Dijawab 'Yep!' oleh zanieb tapi tidak di-ASSIGN; PR #15757 ditutup tak digabung 2026-05-07, lalu 11happy menyerahkan ke mud2monarch ('sure go ahead, I will close mine')."
+    },
+    {
+      "author_login": "mud2monarch",
+      "quote": "If not, or if you don't respond, then @zanieb can I take this on? I commit to following the AI policy.",
+      "issue_number": 15220,
+      "issue_url": "https://github.com/astral-sh/uv/issues/15220",
+      "outcome": "PR pengganti #19217 (`--rewrite`) juga ditutup tak digabung 2026-05-14; bersama PR pallab-js #19000 dan arieleli01212 #19579 semuanya gagal, issue ditutup not_planned oleh zanieb dengan rekomendasi `--refresh`."
+    },
+    {
+      "author_login": "CodeMan62",
+      "quote": "i will try to do this and propose a PR asap",
+      "issue_number": 13626,
+      "issue_url": "https://github.com/astral-sh/uv/issues/13626",
+      "outcome": "PR #13760 ditutup tak digabung pada menit yang sama dengan penutupan issue oleh reporter eaubin (2025-07-11) setelah core charliermarsh membuat error lock non-fatal di jalur tertentu; klaim tidak berujung merge."
+    }
+  ],
+  "steps": [
+    "Cek `main` dan PR tetangga sebelum klaim: di #12988 PR #13021 masih open-dirty dan #23244 sudah tertutup, di #4711 `uv export --format cyclonedx/spdx` sudah supersede — implementasi yang menang (AiLunSin #23580) dimulai dengan audit kondisi itu, bukan klaim buta.",
+    "Tulis klaim satu kalimat spesifik (slice/pendekatan teknis, mis. ganti operasi `fs::hard_link` dengan symlink seperti danielenricocahall di #5147, atau 'max_len di BarState' seperti eduardorittner di #12492) lalu langsung buka PR draft ke astral-sh:main; jawaban 'Yep!'/'roughly correct' dari core bukan assignment dan tidak menghentikan PR balapan lain.",
+    "Sertakan reproduksi sebelum-sesudah dan test/snapshot yang relevan di PR pertama: pemenang seperti AiLunSin menyertakan unit test diagnostics + integrasi `uv add` dan pembaruan 8 snapshot, sedangkan PR tanpa kemajuan review (#13021: 0 review_comments) dibiarkan macet terbuka.",
+    "Jangan ciptakan nama flag/konsep baru tanpa menanyakan bentuk yang diinginkan maintainer: empat PR `--force`/`--rewrite` di #15220 semuanya mati dan issue ditutup not_planned dengan rekomendasi `--refresh`; diskusikan dulu apakah yang diminta adalah flag baru atau perilaku existing.",
+    "Pantau PR balapan: jika kontributor lain sudah punya PR untuk slice yang sama, koordinasi terang-terangan di issue (pola assadyousuf ke Prhmma di #16235: menawarkan takeover alih-alih diam-diam paralel) dan periksa status mergeable sebelum menginvestasikan waktu berjam-jam."
+  ],
+  "caveats": "(1) Sampel adalah 20 terbaru by updated_at dari 39 issue unik berlabel 'good first issue'/'help wanted'; banyak issue lama yang baru ditutup manual 2026 dengan menunjuk PR yang tidak muncul sebagai CROSS_REFERENCED di timeline (mis. #21275 untuk #8523, #14496 untuk #9634, #18217/#18952 untuk #5878) sehingga atribusi PR untuk penutupan tersebut bersumber dari komentar penutup, bukan fetch PR langsung. (2) Klaim hanya dicatat bila ada komentar verbal yang terbaca sebelum/saat PR; PR eksternal yang menang tanpa komentar klaim (Di-Is #5036, Choudhry18 #12156, LJX-xixi #19691, j178 #7754) sengaja tidak dimasukkan ke successful_claims agar tidak mengarang kutipan, tetapi dibahas di narasi. (3) Status MEMBER/CONTRIBUTOR dari author_association PR dipakai untuk menyingkirkan core self-merge (EliteTK #18437); kontributor lama seperti j178/eduardorittner diperlakukan eksternal sesuai asosiasi CONTRIBUTOR saat PR. (4) Timeline memuat banyak noise cross-reference lintas-repo (PR dengan nomor sama di repo lain, fetch 404) yang diabaikan secara semantik. (5) Tanggal baca adalah sampel Dec 2026 sesuai `updated_at` API; issue yang disebut 'open/stuck' berarti open pada saat fetch terakhir."
+}

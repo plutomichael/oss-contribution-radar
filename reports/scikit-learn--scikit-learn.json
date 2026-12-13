@@ -1,0 +1,355 @@
+{
+  "version": 4,
+  "repo": "scikit-learn/scikit-learn",
+  "sample_scope": "20 issue closed terbaru (updated desc) berlabel salah satu dari good first issue/good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter/help wanted (search per label digabung+didedupe; unik berlabel 56 pada pass pertama, jadi fallback 20 closed umum tidak dipakai). Sampel didominasi umbrella/meta-issue lama yang baru tertutup 2026 dan issue sprint 2021-2022.",
+  "sampled_issue_numbers": [
+    35497,
+    17171,
+    22881,
+    13099,
+    10158,
+    7050,
+    34807,
+    21350,
+    28368,
+    8755,
+    8995,
+    5585,
+    10796,
+    8849,
+    28668,
+    7987,
+    13330,
+    34166,
+    24901,
+    16017
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan (evidence-only): BUKAN claim->assign formal GitHub untuk satu issue utuh, melainkan (a) untuk umbrella/meta-issue (21350 numpydoc 249 PR, 35497 broken-links sprint, 22881 global_dtype, 10158 warnings, 28668 Array API, 8849 contoh CI) kontributor mengklaim SUB-ITEM spesifik di komentar (satu fungsi, satu link rusak, satu estimator) tanpa GitHub assignee, membuka satu PR kecil per sub-item, PR di-merge core lain, dan umbrella tetap open/bolak-balik tutup-buka sampai checklist habis atau ditutup core; (b) untuk issue tunggal non-umbrella, klaim yang berhasil adalah komentar sopan berisi rencana scope file/fungsi yang diikuti lampu hijau verbal maintainer ('Sure, go for it', 'green light', +1), seringkali TANPA event assigned di timeline sama sekali (34807 jasperjonkhans, 17171 klaim kedua Jihanvall, 24901 RudrenduPaul), lalu PR tunggal di-merge core dan isu ditutup pada menit yang sama. GitHub assign formal langka: hanya bot github-actions setelah komentar satu kata 'take' (Asami-1 #17171, lalu di-unassign) dan assign/unassign core di meta-issue 28668 (ogrisel). Klaim gagal terutama karena (i) tidak ada tindak lanjut PR (rantai #16017 tgsmith->nsorros->chrispe, janji reporter #13099/#7050), (ii) PR macet/tak-merge bertahun-tahun (#17171 PR19201, #5585, #10796, #13330 reporter-fix), (iii) race/duplikat PR paralel untuk pekerjaan yang sama (#34807 jasper vs itz-puneet/eeminionn/boriskozak/happysingh, #34166 empat PR dalam dua hari, #24901), dan (iv) maintainer menolak/menghentikan PR (TheCreatorJJ #35497 disuruh jangan buka PR). Banyak penutupan 'completed' 2026 bukan PR baru: sudah fixed di main oleh PR lama (#8755 oleh #20904, #13099 oleh #26280, #13330 oleh #34187), intended behavior (#16017 fixed vocabulary), won't-fix/kedaluwarsa (#7987 2017, #10158 'not relevant anymore', #22881 ditutup core dengan komentar soal AI-bot). Bot github-actions berkomentar peringatan di issue baru, tetapi tidak menentukan assign kecuali pola 'take'.",
+  "how_take": {
+    "claim": "Komentar klaim di isu: untuk umbrella sebutkan sub-item persis (nama fungsi lengkap, link+file/baris, atau nama estimator), bukan 'saya mau kerjakan issue ini'. Untuk issue tunggal sertakan rencana scope (file/fungsi yang akan diubah) dan pertanyaan konfirmasi. Komentar 'take' satu kata memicu assign bot tetapi riwayatnya buruk (#17171).",
+    "assign": "Assign GitHub formal jarang dan bukan syarat. Yang menentukan adalah persetujuan verbal maintainer triage di komentar (34166 tidak ada klaim sama sekali, race PR yang menang duluan). Di umbrella sering tidak ada assignee sama sekali; coordinasi lewat checklist/komentar 'Working on ...'.",
+    "pr": "Satu PR per sub-item/orang untuk umbrella (35497: 'One PR per person', 'Towards #35497'; 21350 dibatasi maks 3 PR per orang). Issue tunggal: buka PR setelah lampu hijau, kecil dan terarah. PR-first tanpa klaim komentar juga terjadi dan kadang menang (#34166 heyyveer, #28368 nandan2003, #8849 ArturoAmorQ 9 tahun kemudian), tetapi rawan duplikat race.",
+    "close": "PR di-merge oleh AKUN CORE yang bukan penulis (merge oleh ogrisel/glemaitre/jeremiedbb/betatim/lorentzenchr/lesteve/virchan/dll). Pada issue tunggal, isu sering ditutup core pada waktu merge yang sama. Pada umbrella, isu ditutup/buka ulang berkali-kali oleh maintainer (35497, 21350) dan bisa ditutup final saat PR sub-item masih open/tak-merge. Alternatif penutupan tanpa PR pemenang: already-fixed di main, intended/won't-fix, atau ditutup core sebagai kedaluwarsa."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Sentient07",
+      "quote": "Can I go ahead with this?",
+      "issue_number": 8995,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/8995",
+      "pr_number": 9031,
+      "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/9031"
+    },
+    {
+      "author_login": "jasperjonkhans",
+      "quote": "Hi! I’d like to work on this. I plan to update the Ridge documentation for cholesky and sparse_cg to state when each uses the primal versus dual formulation,",
+      "issue_number": 34807,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/34807",
+      "pr_number": 34899,
+      "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/34899"
+    },
+    {
+      "author_login": "Jihanvall",
+      "quote": "Hi! I'd like to work on this issue.\n \nI plan to update the User Guide (`doc/modules/decomposition.rst`) to explicitly clarify the difference in eigenvector",
+      "issue_number": 17171,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/17171",
+      "pr_number": 34581,
+      "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/34581"
+    },
+    {
+      "author_login": "mlkbsalah",
+      "quote": "Hi, I'd like to claim the three Joblib links in section 2. I found #35521 that edits `doc/computing/parallelism.rst` file where two of those broken links are",
+      "issue_number": 35497,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/35497",
+      "pr_number": 35568,
+      "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/35568"
+    },
+    {
+      "author_login": "sujairibrahim",
+      "quote": "I'd like to take the three py-free-threading install links in section 2 (`examples/release_highlights/plot_release_highlights_1_6_0.py`,",
+      "issue_number": 35497,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/35497",
+      "pr_number": 35582,
+      "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/35582"
+    },
+    {
+      "author_login": "SreevathsanS",
+      "quote": "I'd like to fix the broken LIBLINEAR paper link in Section 4:\n\n- Original URL: https://www.csie.ntu.edu.tw/~cjlin/papers/liblinear.pdf\n- File:",
+      "issue_number": 35497,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/35497",
+      "pr_number": 35584,
+      "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/35584"
+    },
+    {
+      "author_login": "weekin25-glitch",
+      "quote": "I'd like to take the broken link to the k-means++ paper in the clustering guide, listed in section 4.",
+      "issue_number": 35497,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/35497",
+      "pr_number": 35586,
+      "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/35586"
+    },
+    {
+      "author_login": "tanmaysainighy",
+      "quote": "Hi! I'd like to take the broken seaborn link in doc/related_projects.rst (line 282, https://stanford.edu/~mwaskom/software/seaborn/). I'll open one PR for it",
+      "issue_number": 35497,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/35497",
+      "pr_number": 35619,
+      "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/35619"
+    },
+    {
+      "author_login": "Tariolle",
+      "quote": "I'd like to take the Koenker & Bassett (1978) link in section 4 (`https://gib.people.uic.edu/RQ.pdf`, `doc/modules/linear_model.rst:2005`). The host no longer",
+      "issue_number": 35497,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/35497",
+      "pr_number": 35604,
+      "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/35604"
+    },
+    {
+      "author_login": "chris-buckminster",
+      "quote": "I'd like to take the broken Stanford tech report link (`http://i.stanford.edu/pub/cstr/reports/cs/tr/79/773/CS-TR-79-773.pdf`) in `sklearn/naive_bayes.py`",
+      "issue_number": 35497,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/35497",
+      "pr_number": 35605,
+      "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/35605"
+    },
+    {
+      "author_login": "chritter",
+      "quote": "@fortune-uwha and I are going to work on `sklearn.cluster._agglomerative.linkage_tree`.",
+      "issue_number": 21350,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/21350",
+      "pr_number": 21424,
+      "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/21424"
+    },
+    {
+      "author_login": "gpablo6",
+      "quote": "Hi, we are working `sklearn.cluster._kmeans.k_means` @jmloyola",
+      "issue_number": 21350,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/21350",
+      "pr_number": 21423,
+      "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/21423"
+    },
+    {
+      "author_login": "arisayosh",
+      "quote": "Hi we are working on `sklearn.metrics._regression.max_error`. @iofall",
+      "issue_number": 21350,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/21350",
+      "pr_number": 21420,
+      "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/21420"
+    },
+    {
+      "author_login": "embandera",
+      "quote": "Working on `sklearn.metrics.pairwise.euclidean_distances` with @genvalen",
+      "issue_number": 21350,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/21350",
+      "pr_number": 21429,
+      "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/21429"
+    },
+    {
+      "author_login": "MaggieChege",
+      "quote": "Working on ```sklearn.utils.validation.as_float_array```",
+      "issue_number": 21350,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/21350",
+      "pr_number": 21502,
+      "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/21502"
+    },
+    {
+      "author_login": "spikebh",
+      "quote": "Im working on `sklearn.datasets._base.load_diabetes`",
+      "issue_number": 21350,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/21350",
+      "pr_number": 21526,
+      "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/21526"
+    },
+    {
+      "author_login": "RudrenduPaul",
+      "quote": "I'd like to tackle this documentation clarification.\n\nBased on the discussion above, my plan is to:\n1. Update the `best_estimator_`, `best_score_`, and",
+      "issue_number": 24901,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/24901",
+      "pr_number": 33723,
+      "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/33723"
+    },
+    {
+      "author_login": "Fazel94",
+      "quote": "I am working on `LinearDiscriminantAnalysis`",
+      "issue_number": 28668,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/28668",
+      "pr_number": 34475,
+      "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/34475"
+    },
+    {
+      "author_login": "aminehd",
+      "quote": "I'd like to take PoissonRegressor.",
+      "issue_number": 28668,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/28668",
+      "pr_number": 34480,
+      "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/34480"
+    },
+    {
+      "author_login": "michelle-laurenti",
+      "quote": "I opened #34547 that addresses this issue. My tests show that the speedup gained with parallelization is significant when using `loky` as a backend and",
+      "issue_number": 7987,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/7987",
+      "pr_number": 34547,
+      "pr_url": "https://github.com/scikit-learn/scikit-learn/pull/34547"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Asami-1",
+      "quote": "take",
+      "issue_number": 17171,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/17171",
+      "outcome": "PR19201 macet bertahun-tahun, di-unassign cmarmo (2022), PR ditutup tak-merge (2026-11-30); isu akhirnya diselesaikan klaim kedua Jihanvall via PR34581."
+    },
+    {
+      "author_login": "mfrodl",
+      "quote": "I would like to work on that if you let me.",
+      "issue_number": 5585,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/5585",
+      "outcome": "PR5909 tak pernah merge dan ditutup (2021); isu tetap menggantung sampai ditutup core 2026 tanpa PR pengganti yang merge."
+    },
+    {
+      "author_login": "amanp10",
+      "quote": "Hello,\r\nI am new to scikit-learn and willing to work on this issue.",
+      "issue_number": 7987,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/7987",
+      "outcome": "PR7997 tak merge; jnothman menutup isu sebagai won't-fix (2017) setelah upaya bersama tak meyakinkan. Kebangkitan 2026 lewat PR34547 michelle-laurenti bukan klaim amanp10."
+    },
+    {
+      "author_login": "tgsmith61591",
+      "quote": "Cool, I'll take a swing at it!",
+      "issue_number": 16017,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/16017",
+      "outcome": "Klaim reporter tanpa PR; ia sidetracked dan menyerahkan ke nsorros (2020-03-21)."
+    },
+    {
+      "author_login": "nsorros",
+      "quote": "Go for it, also got sidetracked",
+      "issue_number": 16017,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/16017",
+      "outcome": "Tidak ada PR dari nsorros; ia juga sidetracked dan menyerahkan ke chrispe (2020-04-15). Rantai klaim berhenti."
+    },
+    {
+      "author_login": "chrispe",
+      "quote": "Ok thanks, I'll pick it up then",
+      "issue_number": 16017,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/16017",
+      "outcome": "Hanya fork eksternal (fix tak lulus semua tes di fork sendiri), tanpa PR ke repo; isu akhirnya ditutup jeremiedbb (2026) sebagai intended behavior fixed-vocabulary, bukan PR chrispe."
+    },
+    {
+      "author_login": "vitorpohlenz",
+      "quote": "Hi there, @lesteve do you think I could work on this issue?\n\nIt seems that the problem is a division by zero in `np.std`, as the example provided by you above",
+      "issue_number": 28368,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/28368",
+      "outcome": "Tanpa PR lanjutan dari vitorpohlenz di isu ini; Tokasumi membuka PR32013/PR32041 yang juga tak merge, isu diselesaikan nandan2003 PR32789 tanpa klaim di kolom komentar isu."
+    },
+    {
+      "author_login": "itz-puneet",
+      "quote": "Thanks for reaching out, @jasperjonkhans — and apologies for the duplicate. You were assigned the issue on 3 September, well before I opened mine; I missed the",
+      "issue_number": 34807,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/34807",
+      "outcome": "PR duplikat #34893 ditutup sendiri setelah menyadari jasperjonkhans sudah diberi lampu hijau (2026-09-03); ia menyumbang saran review ke PR pemenang, bukan PR-nya yang merge."
+    },
+    {
+      "author_login": "TheCreatorJJ",
+      "quote": "Hi! I'd like to take the broken Wikipedia anchor link for Tweedie distribution",
+      "issue_number": 35497,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/35497",
+      "outcome": "Maintainer DeaMariaLeon: link sebenarnya bekerja (halaman JS) dan 'Please don't open a PR'; PR35587 tetap ditutup tak-merge."
+    },
+    {
+      "author_login": "piezzy",
+      "quote": "hi, i would like to work on the two broken Wikipedia anchor links for `Precision_and_recall` (`#Precision` and `#Recall`) in `doc/modules/model_evaluation.rst`",
+      "issue_number": 35497,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/35497",
+      "outcome": "PR35581 ditutup tak-merge; klaim sub-item section 3 yang oleh instruksi isu harus dicek manual di browser."
+    },
+    {
+      "author_login": "sashankpaudel",
+      "quote": "I'd like to take the rk.kvl.dk link from section 4. It redirects to rth.dk now, so I'll update the URL.",
+      "issue_number": 35497,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/35497",
+      "outcome": "PR35578 masih open ketika isu ditutup untuk sementara/semifinal; tidak tercatat merge."
+    },
+    {
+      "author_login": "Ayushikotiyal",
+      "quote": "Hi @ogrisel  ,\n\nI’m new to open source and would love to start contributing.\nThis issue looks like a good first step for me — may I work on it?\nIf it’s",
+      "issue_number": 22881,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/22881",
+      "outcome": "Meminta assign (2025-08-19) tanpa PR lanjutan di isu meta global_dtype; isu akhirnya ditutup core betatim (2026) dengan nada menyerahkan ke AI atau menutup, bukan PR-nya."
+    },
+    {
+      "author_login": "adam2392",
+      "quote": "@jjerphan just tried this for `sklearn/tree/tests/test_tree.py` and `sklearn/ensemble/tests/test_forest.py` and I don't think it works because the TreeBuilder",
+      "issue_number": 22881,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/22881",
+      "outcome": "PR22926 dan PR22941 (pendekatan TODO untuk estimator yang tak preserve dtype) ditutup tak-merge (2023)."
+    },
+    {
+      "author_login": "mdmelin",
+      "quote": "Seems this issue lost steam. I am working on a new feature branch for this now.",
+      "issue_number": 10796,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/10796",
+      "outcome": "PR28779 [WIP] ReducedRankRegression tak merge dan ditutup (2026-10-05); lorentzenchr menutup isu (2026-09-20) meminta persuasi ulang bila ingin diteruskan."
+    },
+    {
+      "author_login": "rmenuet",
+      "quote": "> \r\n> \r\n> Could you elaborate on that? So you are saying something like",
+      "issue_number": 13330,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/13330",
+      "outcome": "Reporter-fix: PR13331 [WIP] tak merge, ditutup (2023-01-20); isu akhirnya ditutup jeremiedbb (2026) dengan alasan fixed by PR34187, bukan PR reporter."
+    },
+    {
+      "author_login": "Guillermogsjc",
+      "quote": "mmm, have to check the other kernel hyperparams that should have an \"inverse\" option I guess... `coef0` and `degree`. As soon as I have time I will check it.",
+      "issue_number": 13099,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/13099",
+      "outcome": "Janji reporter 2019 tanpa PR di isu ini; isu ditutup reporter sendiri (2026) setelah ADAMAMZAR menunjukkan sudah resolved di main sejak PR26280."
+    },
+    {
+      "author_login": "mfitzp",
+      "quote": "@jabenitez Not yet, drifted off my radar. Will try and get around to it soonish. \r\n\r\nThe @ operator is the [matrix multiplication",
+      "issue_number": 7050,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/7050",
+      "outcome": "Reporter berniat PR (2016) tapi drifted off radar; PR13492 KevinMMendez (2019) dan PR34999 Shikhar-Kesharwani (2026) keduanya masih open/tak-merge saat reporter menutup isu (2026-11-13)."
+    },
+    {
+      "author_login": "Tokasumi",
+      "quote": "FIX t-SNE Could Cause a Kernel Crash",
+      "issue_number": 28368,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/28368",
+      "outcome": "PR32013 'FIX t-SNE Could Cause a Kernel Crash' dan PR32041 tak merge (ditutup 2025); dkobak mengkritik arah fix di PR32041. Isu diselesaikan PR32789 nandan2003 tanpa klaim komentar di isu."
+    },
+    {
+      "author_login": "lonelyhty",
+      "quote": "DOC mention rich dependency for ProgressBar",
+      "issue_number": 34166,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/34166",
+      "outcome": "Kalah race: empat PR dibuka 2026-06-01/02 untuk docstring ProgressBar/rich yang sama; PR34167 tak merge, yang merge heyyveer PR34168 (merged_by jeremiedbb) tanpa klaim komentar di isu."
+    },
+    {
+      "author_login": "EdenRochmanSharabi",
+      "quote": "DOC document rich dependency in ProgressBar docstring",
+      "issue_number": 34166,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/34166",
+      "outcome": "PR34184 tak merge; PR34189 follow-up masih open. Kalah race ke heyyveer PR34168 pada isu yang sama."
+    },
+    {
+      "author_login": "Git169-hub",
+      "quote": "DOC Clarify that best_params_, best_score_, best_estimator_ reflect last halving iteration",
+      "issue_number": 24901,
+      "issue_url": "https://github.com/scikit-learn/scikit-learn/issues/24901",
+      "outcome": "PR34178 dibuka/ditutup tak-merge pada hari yang sama (2026-06-02) saat PR33723 RudrenduPaul merge dan isu ditutup betatim."
+    }
+  ],
+  "steps": [
+    "Bedakan umbrella vs issue tunggal sebelum klaim: umbrella (label Meta-issue/Sprint, checklist panjang) -> klaim satu sub-item saja dengan path fungsi/file persis, cek komentar & PR open terakhir agar tidak tabrakan, patuhi batas per orang bila sprint mencantumkannya (21350 maks 3 PR; 35497 satu PR per link/orang).",
+    "Untuk issue tunggal, tulis klaim berisi rencana scope (mis. docstring Ridge solver cholesky/sparse_cg di file tertentu, atau doc/modules/decomposition.rst untuk KernelPCA) lalu tunggu maintainer menjawab setuju; jangan langsung PR besar sebelum keputusan scope, dan jangan mengandalkan GitHub assignee.",
+    "Sebelum bekerja, verifikasi isu masih hidup di main saat ini: reproduksi dengan versi sekarang dan cek PR lama yang mungkin sudah memperbaiki (pola #8755/#13099/#13330) atau keputusan intended-behavior di komentar core (#16017) — bila sudah fixed/intended, cukup beri bukti singkat dan minta tutup, jangan buat PR.",
+    "Buka PR kecil per sub-item: umbrella pakai 'Towards #<issue>', issue tunggal pakai Fixes/Closes #. Sertakan bukti repo-spesifik: numpydoc -> jalankan test_docstrings.py -k <fungsi> dan keluarkan fungsi dari FUNCTION_DOCSTRING_IGNORE_LIST; broken-link -> verifikasi manual di browser/DOI/Wayback (instruksi 35497 section 3, bukan hanya link-checker); Array API -> SCIPY_ARRAY_API=1 pytest -k check_array_api_mixed_inputs untuk estimator target, sesuaikan PER_ESTIMATOR_XFAIL_CHECKS.",
+    "Cek PR open untuk halaman/fungsi yang sama tepat sebelum klaim dan tepat sebelum push (race duplikat adalah penyebab gagal terbanyak pada pekerjaan doc kecil yang jelas: 34807, 34166, 24901); bila sudah ada PR yang lebih lengkap, tawarkan review/saran di PR itu alih-alih membuka PR saingan.",
+    "Setelah PR dibuka, dorong review lewat PR itu sendiri (ping maintainer, second review), bukan dengan komentar berulang di umbrella; balasan cepat ke review core adalah pembeda PR yang akhirnya merge (mis. jasperjonkhans #34899, PR 2026-09-07 baru merge 2026-11-02) dari PR yang macet bertahun-tahun."
+  ],
+  "caveats": "Keyakinan medium. (1) Search: 56 issue unik berlabel pada pass pertama, tetapi beberapa query label langka mengembalikan 0 setelah 403 secondary-rate-limit (beginner-friendly dll) sehingga label-label itu mungkin undercount — tidak mengubah sampel karena label good first issue/easy/help wanted sudah memberi 56 kandidat. (2) Bias sampel: 20 newest-by-updated didominasi umbrella/meta lama dan penutupan 'cleanup 2026' (banyak closed_at 2026-05..12), sehingga pola ini lebih mewakili issue sprint/umbrella dan issue tua yang sempat hidup lagi daripada issue beginner tunggal yang baru dibuka. (3) Penentuan 'core' memakai author_association reporter + konteks merged_by/timeline, bukan roster membership API; PR core (mis. jjerphan di 22881, lesteve/adrinjalali di 8849, lucyleeow/ogrisel di 28668) dan self-merge (lesteve PR8851, lucyleeow PR33525) dikeluarkan dari daftar sukses sesuai instruksi. (4) successful_claims mensyaratkan komentar klaim di isu + PR merged non-author; keberhasilan PR-first tanpa komentar klaim (nandan2003 #28368 PR32789, heyyveer #34166 PR34168, ArturoAmorQ #8849 PR34266, FarahSaeed/ShangwuYao di umbrella #10158, EmilyXinyi/Fazel94 sebagian di #28668) sengaja tidak dimasukkan sebagai entri sukses, tetapi polanya dicatat di narrative. (5) Semua quote adalah kutip verbatim terpotong <=160 karakter dari komentar isu (kecuali entri race Tokasumi/lonelyhty/EdenRochman/Git169-hub yang mengambil judul PR verbatim dan dijelaskan di outcome). (6) state_reason=completed tidak berarti diselesaikan PR baru: sebagian besar penutupan 2026 di sampel adalah already-fixed/intended/kedaluwarsa. Referensi PR warisan tak terfetch (mis. PR1/PR11 pada timeline lama) diabaikan."
+}

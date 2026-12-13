@@ -1,0 +1,144 @@
+{
+  "version": 4,
+  "repo": "gradle/gradle",
+  "sample_scope": "Search API per label (closed, updated desc, per_page 30): 'good first issue'=128, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0 setelah retry 403 berurutan, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0. Union berlabel 30 issue; diambil 20 terbaru by updated_at, fallback tidak dipakai. Updated range sampel 2025-11-06 s.d. 2026-12-10, created range 2018-07-31 s.d. 2026-08-12 (banyak issue lama yang di-necrobump). Per issue dibaca: semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees saat fetch + histori assign, dan semua PR cross-reference/tertaut di komentar (author, merged/merged_by, body).",
+  "sampled_issue_numbers": [
+    28479,
+    21583,
+    38812,
+    6144,
+    25266,
+    15235,
+    19417,
+    37017,
+    33407,
+    37346,
+    27084,
+    30101,
+    25036,
+    36251,
+    14116,
+    35766,
+    35875,
+    35722,
+    35548,
+    35524
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominannya bukan reservasi lewat assignment, melainkan PR-first tanpa perlindungan klaim: maintainer/core berulang kali menempel template 'good choice for first-time contributors' lalu membiarkan siapa pun langsung membuka PR, dan issue ditutup oleh core yang me-merge PR pemenang pada detik yang hampir sama. Pada #35875 maintainer justru mengutip panduan kontribusi bahwa tidak perlu meminta assignment atau izin, dan pada #35722 core mengatakan PR boleh tanpa assignment; namun akankshaa-00 tetap diizinkan lanjut dan PR-nya di-merge ljacomet. Klaim teks ('I want to work on this') sering tidak mengamankan apa pun: EliasHdzR mengklaim #15235 tetapi gbhavya07 yang PR-nya di-merge lkasso; spider-yamet mengklaim #37017 tetapi VedantMadane yang di-merge; Navadeep0007 meminta assignment di #35722 tetapi stephan2405 yang di-merge ov7a. Sebaliknya banyak pemenang sama sekali tanpa klaim pendahulu di issue (itsCodeTide #21583, gbhavya07 #15235, psoni674 #19417, stephan2405 #35722, saikirankanakala #35548, minjun011026 #35524, JulianW03 #35766). Assignment yang tercatat di sampel hampir selalu ke orang core (reinsch82; jbartok meng-assign diri sendiri; lkasso/eskatos/ov7a/blindpirate bahkan di-assign setelah issue tutup), bukan ke newcomer. Pengecualian nyata adalah jalur termentori usv240 di #14116: ia berdiskusi pendekatan TAPI dengan eskatos/donat, di-assign donat, PR pertamanya ditutup tanpa merge lalu dua PR lanjutannya di-merge cobexer dan donat. Gerbang sebenarnya adalah kesesuaian arah dengan maintainer area dan kecepatan PR yang rapi — bukan siapa yang paling dulu berkomentar.",
+  "how_take": {
+    "claim": "Klaim bersifat tekstual dan opsional: komentar pendek seperti 'I want to work on this' (EliasHdzR #37346, lalu PR-nya di-merge) atau 'I'd like to take this issue' (seanxuu #38812). Namun klaim tidak mengunci issue: claimant yang sama kalah di #15235, spider-yamet kalah di #37017, dan jolness1 ('I am taking this on') di #27084 tidak pernah menghasilkan PR sementara issue akhirnya diselesaikan kamalkansal27 dua tahun lebih kemudian. Banyak pemenang tidak pernah mengklaim di issue sama sekali.",
+    "assign": "Assignment untuk newcomer praktis tidak ada dan secara eksplisit ditolak: di #35875 ljacomet mengutip CONTRIBUTING bahwa tidak perlu meminta assignment/izin sehingga akankshaa-00 langsung bekerja; di #35722 6hundreds mengatakan submit PR saja, tidak perlu assigned. Assignee yang terlihat di data sampel adalah core (reinsch82 di #33407; jbartok meng-assign diri sendiri di #30101) atau ditetapkan setelah issue ditutup (lkasso #15235, eskatos #19417, ov7a #35722, blindpirate #35766 oleh cobexer/jvandort sesudah close), jadi tidak boleh dibaca sebagai reservasi newcomer. Satu pengecualian: donat meng-assign usv240 di #14116 setelah sesi tanya-jawab pendekatan yang panjang.",
+    "pr": "PR yang menang umumnya berisi 'Fixes #N' dan di-merge oleh core/MEMBER (blindpirate, lkasso, ov7a, donat, h0tk3y, ljacomet, 6hundreds, hegyibalint), bukan self-merge — kecuali PR release-notes penutup #30101 (jbartok, author==mergedBy) yang dikeluarkan dari hitungan sukses eksternal. Balapan PR itu nyata: dua PR berbeda untuk #25266 sama-sama ter-merge (Develop-KIM menutup issue 2026-07-10, Uomocapra ter-merge 2026-07-14); PR Pankraz76 (#35821/#35838) ditolak alllex karena pendekatan Optional berlawanan dengan maksud issue, lalu JulianW03 yang di-merge. Untuk issue non-dokumentasi, arah teknis harus dikonfirmasi dulu ke tim area (usv240 ke donat/eskatos; seung-hun-h diarahkan lkasso ke @gradle/bt-jvm; ploober ke octylFractal) sebelum PR besar dibuka.",
+    "close": "Close hampir selalu dilakukan core yang me-merge pada saat merge (closed_at berselisih ~1-2 detik dari merged_at PR pemenang; penutup: blindpirate, lkasso, ov7a, donat, cobexer, h0tk3y, ljacomet, 6hundreds, hegyibalint, octylFractal, jbartok), bukan oleh claimant. 'Closed' tidak selalu berarti PR pertama yang terkait menang: #30101 ditutup-dibuka lagi dua kali oleh github-actions[bot] soal release notes sebelum PR core jbartok menutupnya definitif, dan #14116 sempat ditutup cobexer lalu dibuka lagi donat sebelum PR final usv240. Bot lama juga berperan historis: stale[bot] menutup #6144 dua kali sebelum akhirnya diselesaikan PR dokumentasi qiu-tiandev; bot-gradle menutup #25036 lewat PR bdecroix-spiria tanpa klaim eksternal apa pun di thread."
+  },
+  "successful_claims": [
+    {
+      "author_login": "seanxuu",
+      "quote": "I’d like to take this issue.",
+      "issue_number": 38812,
+      "issue_url": "https://github.com/gradle/gradle/issues/38812",
+      "pr_number": 38841,
+      "pr_url": "https://github.com/gradle/gradle/pull/38841"
+    },
+    {
+      "author_login": "EliasHdzR",
+      "quote": "Hi, I want to work on this.",
+      "issue_number": 37346,
+      "issue_url": "https://github.com/gradle/gradle/issues/37346",
+      "pr_number": 37392,
+      "pr_url": "https://github.com/gradle/gradle/pull/37392"
+    },
+    {
+      "author_login": "akankshaa-00",
+      "quote": "Hi! I’d like to work on this issue. Could you please assign it to me?",
+      "issue_number": 35875,
+      "issue_url": "https://github.com/gradle/gradle/issues/35875",
+      "pr_number": 35945,
+      "pr_url": "https://github.com/gradle/gradle/pull/35945"
+    },
+    {
+      "author_login": "R0h1tAnand",
+      "quote": "Happy to submit a PR if this is what's needed and if it can be assigned to me.",
+      "issue_number": 36251,
+      "issue_url": "https://github.com/gradle/gradle/issues/36251",
+      "pr_number": 36385,
+      "pr_url": "https://github.com/gradle/gradle/pull/36385"
+    },
+    {
+      "author_login": "usv240",
+      "quote": "I'd like to take a shot at the client-side classloading approach you described.",
+      "issue_number": 14116,
+      "issue_url": "https://github.com/gradle/gradle/issues/14116",
+      "pr_number": 35987,
+      "pr_url": "https://github.com/gradle/gradle/pull/35987"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "EliasHdzR",
+      "quote": "Hi, I want to work on this issue.",
+      "issue_number": 15235,
+      "issue_url": "https://github.com/gradle/gradle/issues/15235",
+      "outcome": "Klaim tidak melindungi: tidak ada PR darinya; gbhavya07 membuka PR #37981 yang di-merge lkasso dan menutup issue. Assignee lkasso baru ditetapkan jvandort setelah close."
+    },
+    {
+      "author_login": "jolness1",
+      "quote": "I am taking this on but had a couple of questions:",
+      "issue_number": 27084,
+      "issue_url": "https://github.com/gradle/gradle/issues/27084",
+      "outcome": "Stalled: maintainer menjawab arahnya, tetapi ia mengaku tidak punya waktu dan tidak membuka PR; issue diambil major-mira666 lalu akhirnya diselesaikan kamalkansal27 (PR #36765, 2026)."
+    },
+    {
+      "author_login": "major-mira666",
+      "quote": "I am interested in picking this one up.",
+      "issue_number": 27084,
+      "issue_url": "https://github.com/gradle/gradle/issues/27084",
+      "outcome": "Dua PR darinya (#29561, #29562) ditutup tanpa merge; issue tetap terbuka sampai PR kamalkansal27 #36765 di-merge h0tk3y pada 2026-03-31."
+    },
+    {
+      "author_login": "seung-hun-h",
+      "quote": "May I work on this issue? If helpful, please assign it to me.",
+      "issue_number": 19417,
+      "issue_url": "https://github.com/gradle/gradle/issues/19417",
+      "outcome": "Tidak di-assign dan tidak membuka PR: lkasso meneruskannya ke @gradle/bt-jvm, big-guy memberi petunjuk kode; pemenang akhirnya psoni674 (PR #38198 di-merge octylFractal)."
+    },
+    {
+      "author_login": "Navadeep0007",
+      "quote": "Hi! I'd like to work on this issue. Could someone please assign it to me?",
+      "issue_number": 35722,
+      "issue_url": "https://github.com/gradle/gradle/issues/35722",
+      "outcome": "Maintainer (6hundreds, lalu reporter kelemen) mengatakan cukup submit PR tanpa assignment; yang di-merge adalah PR stephan2405 #35862 oleh ov7a, bukan miliknya."
+    },
+    {
+      "author_login": "spider-yamet",
+      "quote": "May I work on this?",
+      "issue_number": 37017,
+      "issue_url": "https://github.com/gradle/gradle/issues/37017",
+      "outcome": "Kalah balapan: tidak ada PR darinya; VedantMadane membuka PR #37018 (unmerged) lalu #37282 yang di-merge hegyibalint; PR JivinSardine #37287 juga unmerged."
+    },
+    {
+      "author_login": "JayWei1215",
+      "quote": "May I work on this issue?",
+      "issue_number": 25266,
+      "issue_url": "https://github.com/gradle/gradle/issues/25266",
+      "outcome": "PR darinya #28640 ditutup tanpa merge; sesudah klaim-klaim lain yang tak ber-PR, issue diselesaikan PR Develop-KIM #38469 (di-merge blindpirate, menutup issue)."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: di #35875 dan #35722 maintainer eksplisit mengatakan tidak perlu minta assign/izin — komentar niat satu baris lalu langsung kerjakan dan buka PR; assignment di repo ini dicadangkan untuk core, bukan newcomer.",
+    "Anggap klaim sebagai pengumuman, bukan reservasi: kecepatan dan kerapian PR pertama yang sesuai arahan maintainer-lah yang menang (EliasHdzR kalah oleh gbhavya07 di #15235; spider-yamet kalah oleh VedantMadane di #37017), jadi jangan menunda PR setelah berkomentar.",
+    "Untuk issue kode/non-dokumentasi, konfirmasi pendekatan dulu ke maintainer/tim area yang disebut di thread (mis. pola donat–usv240 di #14116, @gradle/bt-jvm untuk #19417) — PR dengan arah yang ditolak maintainer (Pankraz76, #35821/#35838) akan dibuang meski sudah jadi.",
+    "Ikuti pointer spesifik maintainer di issue, bukan tebakan sendiri: file/kelas yang ditaut (BuildLayoutValidator #35875, VersionCatalogGenerator #35524, Sign.generate + DocumentationRegistry #19417) dan — khusus dokumentasi — panduan 'contributing to documentation' di CONTRIBUTING.md yang diposting template maintainer.",
+    "Perbarui semua lokasi terkait dalam satu PR seperti yang dilakukan pemenang: generator + file hasil generate yang ter-check-in + snippet user manual + Javadoc (seanxuu #38812; Develop-KIM/Uomocapra #25266), bukan hanya satu file yang disebut judul issue.",
+    "Jangan menghilang setelah klaim: jolness1 dan major-mira666 macet bertahun-tahun di #27084 sampai diambil orang lain; bila PR ditutup, issue bisa dibuka lagi (pola #14116) — respons aktif ke reviewer core-lah yang membuat PR lanjutanmu di-merge."
+  ],
+  "caveats": [
+    "Sampel 'updated desc' miring ke issue tua yang di-necrobump/bot-bump: created 2018-2026, beberapa baru ditutup 2025-2026 setelah bertahun terbuka, sehingga pola ini menggambarkan penyelesaian backlog, bukan kohort newcomer baru.",
+    "Label 'easy' mengembalikan 0 hanya setelah beberapa retry 403 (secondary rate limit di akun token bersama); label lain 0 konsisten. Label yang benar-benar hidup di repo ini praktis hanya 'good first issue' (128 closed).",
+    "Timeline sejumlah issue dipenuhi cross-reference bot (github-actions[bot]/coderabbitai/claude) ke PR lama tak terkait dan nomor PR repo lain (404 saat diverifikasi di gradle/gradle); nomor-nomor itu dikeluarkan dari bukti dan hanya PR yang body-nya menyatakan Fixes/Related ke issue sampel yang dipakai.",
+    "Beberapa assignee tercatat ditetapkan setelah tanggal close oleh jvandort/cobexer (lkasso #15235, eskatos #19417, ov7a #35722, blindpirate #35766); assignee saat fetch tidak dibaca sebagai assignment sebelum penyelesaian.",
+    "Status core disimpulkan dari author_association (MEMBER/COLLABORATOR) dan pola merged_by/closer; endpoint collaborators tidak dipakai. PR author==mergedBy (jbartok #36994 di #30101, bot-gradle di #25036) dikeluarkan dari sukses eksternal sebagai self-merge/core.",
+    "Di #28479 issue ditutup ov7a pada 2024-05-21 setelah PR tianyeeT #28992 ('Related Issue'), lalu thread hidup lagi dengan komentar 2026 — kasus penutup historis yang tidak dipakai sebagai klaim sukses karena tidak ada komentar klaim dari penulis PR."
+  ]
+}

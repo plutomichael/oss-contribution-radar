@@ -1,0 +1,171 @@
+{
+ "version": 4,
+ "repo": "twentyhq/twenty",
+ "sample_scope": "20 closed issue terbaru berlabel beginner dari Search API (sort=updated desc, per_page=20 per label, pace 2.2s, retry 403): hanya label 'good first issue' yang menghasilkan item (total_count=822 closed); delapan label lain (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted) masing-masing total_count=0, sehingga union labelled = 20 item terbaru 'good first issue'. Fallback 20 closed overall tidak dipakai karena labelled_unique=20 (>=8).",
+ "sampled_issue_numbers": [
+  20502,
+  17411,
+  17101,
+  15314,
+  16852,
+  8701,
+  16412,
+  16637,
+  16636,
+  15797,
+  16538,
+  16200,
+  16162,
+  15950,
+  16023,
+  14723,
+  14695,
+  13506,
+  15368,
+  15630
+ ],
+ "confidence": "medium",
+ "narrative": "Pola dominan: label 'good first issue' di sampel ini mayoritas issue UI yang dibuat core sendiri (10 dari 20 ber-author MEMBER: FelixMalfait, Bonapara, prastoin), bukan issue newcomer yang dikurasi dari laporan eksternal. Klaim formal lewat GitHub assignee jarang: event assigned hanya muncul pada #8701, #14723, #15368, #16162 (core/self-assign), #20502 (sonarly[bot] meng-assign FelixMalfait), dan #15630 sesaat ke Bonapara lalu di-unassign; pada issue sukses eksternal seperti #15950 (AntonAmbarov), #16412 (Abhay-86), dan #16538 (adityashirsatrao007) tidak ada event assigned, cukup komentar klaim + izin verbal core ('Please have a go', 'Cool ! Feel free to reach out'). Jalur menang yang tercatat adalah klaim komentar lalu PR dalam hitungan hari (#16547 merged hari yang sama dengan penutupan #16538; #16455 merged sehari setelah klaim Abhay-86), tetapi banyak PR merged justru tanpa klaim komentar sama sekali: GusFromSpace #20505 pada #20502 (bersaing dengan PR xlocalvn-svg #20508 yang tidak merged, sementara sonarly[bot] memberi analisis + label + auto-assign ke Felix), VedantMadane #17160 pada #17101, pvrnn #15119 pada #13506, anadi45 #15489 pada #15368, TakuyaKurimoto #15729 pada #15630, dan ManikanthMartha yang PR pertamanya #16641 closed tanpa merged lalu PR keduanya #16643 merged pada #16636. Kegagalan dominan berbentuk klaim/assign tanpa PR merged: pengklaim diberi izin atau bahkan di-assign lalu PR-nya closed tanpa merged (#16859 aditya-cherukuru, #14748 Amumug, #11759 StormNinja17) atau tidak jadi membuat PR dan digantikan orang lain (#15368 Ayush975637 di-assign tetapi anadi45 yang merged; #13506 bansalhimanshu0296 tidak menghasilkan PR). Issue berulang kali menunjukkan beberapa PR eksternal terbuka bersamaan (#14723 tiga PR lintas September-November, hanya #15786 codiearyan yang merged; #15797 dua PR bersaing lalu PR kedua #16582 merged setelah issue ditutup), sehingga kepemilikan de facto ditentukan PR yang di-merge core, bukan komentar klaim. Penutupan hampir selalu dilakukan core (FelixMalfait, Bonapara, prastoin, charlesBochet, Weiko, etiennejouan, lucasbordeau), sering bersamaan dengan merged PR eksternal atau lebih lambat, dan kadang tanpa PR sama sekali karena sudah fixed di main (#16200 ditutup setelah asasin235 memeriksa main; #16852 ditutup 'cannot reproduce'). Resolver core/self-merge dikeluarkan dari klaim sukses: ehconitin #16299 self-merged pada #16162, prastoin PR docs #12031 self-merged pada #8701, etiennejouan PR lanjutan #20545 pada #20502, neo773 (MEMBER) #16038 pada #16023; bot twill-hq[bot] menulis PR #15023 yang merged pada #14695. Reporter umumnya tidak me-fix sendiri: dusatvoj (#17101) dan nemphys (#15314) hanya berdiskusi hingga scope dipersempit core, lalu kontributor/core lain yang mengeksekusi.",
+ "how_take": {
+  "claim": "Klaim berupa satu komentar pendek bermuatan permintaan izin/assign yang ditujukan ke maintainer bernama di issue, terutama Bonapara untuk issue UI/front (AntonAmbarov #15950, Abhay-86 dan harikapadia999 #16412, bansalhimanshu0296 #13506, lima pengklaim berurutan pada #15630), FelixMalfait (dovansy1998 #17411), atau prastoin (aditya-cherukuru #16852). Balasan core bersifat verbal dan longgar ('Please have a go @AntonAmbarov!', 'Cool ! Feel free to reach out if you have any questions', 'Please go ahead' + arahan teknis dari etiennejouan pada #15368) dan tidak selalu diikuti event assigned; banyak pemenang (GusFromSpace #20502, VedantMadane #17101, pvrnn #13506, anadi45 #15368, TakuyaKurimoto #15630) tidak meninggalkan klaim komentar sama sekali dan langsung membuka PR.",
+  "assign": "Assignment GitHub formal adalah pengecualian dan tidak mengunci kepemilikan: pada 20 issue sampel event assigned hanya tercatat pada #8701 (prastoin, lalu StormNinja17/ERipperda, lalu kembali ke prastoin), #14723 (Amumug, lalu di-unassign), #15368 (Ayush975637 oleh etiennejouan, tetapi PR yang merged milik anadi45), #16162 (thomtrp self-assign singkat lalu ehconitin MEMBER), #20502 (sonarly[bot] meng-assign FelixMalfait), dan #15630 (Bonapara sesaat lalu di-unassign). Pada klaim sukses eksternal #15950/#16412/#16538 tidak ada assigned sama sekali, sehingga siapa pun yang PR-nya di-merge core menjadi pemilik de facto.",
+  "pr": "PR dibuka dari fork dengan nomor issue/rujukan terlihat di judul atau isi (mis. 'fix(#15950)', 'fix - nav drawer expansion', 'feat(workflow): improve Add node discovery'); pemenang umumnya membuka PR dalam 0-2 hari setelah klaim atau tanpa klaim (#16455, #16547, #20505). Core sempat memberi arahan scope di komentar sebelum PR (Bonapara memperluas #16412 ke dua tempat dan menambah secondary-action button pada #15797; prastoin menjelaskan batas superuser Postgres pada #8701; FelixMalfait menyempitkan #17101 menjadi hide/disable custom domain di self-hosted). Pola retry tercatat: PR pertama closed tanpa merged lalu PR kedua dari penulis sama merged (#16641 lalu #16643 ManikanthMartha pada #16636; #16307 lalu #16582 Lakshayyy-m pada #15797).",
+  "close": "Issue ditutup manusia core yang me-merge atau maintainer lain (charlesBochet, prastoin, FelixMalfait, Weiko, lucasbordeau, etiennejouan), kerap pada timestamp yang sama dengan merged PR pemenang (#16538/#16547, #15950/#16118, #16636/#16643), kadang tertunda (PR #16455 merged 2025-12-10 tetapi #16412 baru closed Weiko pada 2025-12-22), kadang ditutup tanpa PR merged karena sudah fixed di main (#16200, #16852, #15314 setelah PR core #16867), atau setelah PR bot merged (#14695/#15023 twill-hq[bot] ditutup prastoin)."
+ },
+ "successful_claims": [
+  {
+   "author_login": "Abhay-86",
+   "quote": "Hi @Bonapara — I'd like to work on this!",
+   "issue_number": 16412,
+   "issue_url": "https://github.com/twentyhq/twenty/issues/16412",
+   "pr_number": 16455,
+   "pr_url": "https://github.com/twentyhq/twenty/pull/16455"
+  },
+  {
+   "author_login": "AntonAmbarov",
+   "quote": "Hi! I’d like to work on this issue. Could you please assign it to me?",
+   "issue_number": 15950,
+   "issue_url": "https://github.com/twentyhq/twenty/issues/15950",
+   "pr_number": 16118,
+   "pr_url": "https://github.com/twentyhq/twenty/pull/16118"
+  },
+  {
+   "author_login": "adityashirsatrao007",
+   "quote": "Hi! I'd like to work on this issue.",
+   "issue_number": 16538,
+   "issue_url": "https://github.com/twentyhq/twenty/issues/16538",
+   "pr_number": 16547,
+   "pr_url": "https://github.com/twentyhq/twenty/pull/16547"
+  },
+  {
+   "author_login": "codiearyan",
+   "quote": "@Bonapara if this isssue is still not resolved, i would like to work on it",
+   "issue_number": 14723,
+   "issue_url": "https://github.com/twentyhq/twenty/issues/14723",
+   "pr_number": 15786,
+   "pr_url": "https://github.com/twentyhq/twenty/pull/15786"
+  }
+ ],
+ "failed_claims": [
+  {
+   "author_login": "harikapadia999",
+   "quote": "Hi @Bonapara! I'd like to work on this issue.",
+   "issue_number": 16412,
+   "issue_url": "https://github.com/twentyhq/twenty/issues/16412",
+   "outcome": "PR #16451 miliknya closed tanpa merged (2025-12-12); PR #16455 Abhay-86 yang merged (2025-12-10), meski Bonapara sempat meminta tooltip dipasang di kedua tempat."
+  },
+  {
+   "author_login": "aditya-cherukuru",
+   "quote": "I would like to work on this!",
+   "issue_number": 16852,
+   "issue_url": "https://github.com/twentyhq/twenty/issues/16852",
+   "outcome": "PR #16859 closed tanpa merged pada 2026-01-08; issue ditutup charlesBochet dengan komentar 'I cannot reproduce anymore, it seems to have been fixed'."
+  },
+  {
+   "author_login": "StormNinja17",
+   "quote": "Our team would love to look into this and try to find a solution. Could we get this issue assigned to one of our team members?",
+   "issue_number": 8701,
+   "issue_url": "https://github.com/twentyhq/twenty/issues/8701",
+   "outcome": "Sempat di-assign prastoin (2025-04-23), PR #11759 timnya closed tanpa merged (2025-05-05); prastoin lalu unassign tim itu dan menutup issue lewat PR docs #12031 milik core."
+  },
+  {
+   "author_login": "dovansy1998",
+   "quote": "Can I work to fix this issue?",
+   "issue_number": 17411,
+   "issue_url": "https://github.com/twentyhq/twenty/issues/17411",
+   "outcome": "Tidak ada PR atas namanya di timeline; PR #17606 njg7194 closed tanpa merged, dan PR #17598 BOHEUS (COLLABORATOR) yang merged."
+  },
+  {
+   "author_login": "Ayush975637",
+   "quote": "I’d love to work on this issue if it’s still available.",
+   "issue_number": 15368,
+   "issue_url": "https://github.com/twentyhq/twenty/issues/15368",
+   "outcome": "Di-assign etiennejouan lewat timeline, tetapi tidak ada PR darinya; PR #15489 anadi45 yang merged."
+  },
+  {
+   "author_login": "bansalhimanshu0296",
+   "quote": "@Bonapara I would really like to work on this. Can you please assign it to me?",
+   "issue_number": 13506,
+   "issue_url": "https://github.com/twentyhq/twenty/issues/13506",
+   "outcome": "Dijawab Bonapara 'please have a go!' dan sempat terkendala laptop 8GB, tetapi tidak ada PR darinya; PR #15119 pvrnn yang merged."
+  },
+  {
+   "author_login": "Amumug",
+   "quote": "@Bonapara could you please assign this to me!",
+   "issue_number": 14723,
+   "issue_url": "https://github.com/twentyhq/twenty/issues/14723",
+   "outcome": "Di-assign Weiko (2025-09-30), PR #14748 closed tanpa merged (2025-10-06) lalu di-unassign Bonapara (2025-10-08)."
+  },
+  {
+   "author_login": "madhanmonishj",
+   "quote": "Hi, I’d like to take this issue.. can this be assigned to me please. Thank you very much",
+   "issue_number": 14723,
+   "issue_url": "https://github.com/twentyhq/twenty/issues/14723",
+   "outcome": "Diberi izin Bonapara 'Please have a go :)' (2025-10-31), tetapi tidak ada PR darinya; PR #15786 codiearyan yang merged sebulan kemudian."
+  },
+  {
+   "author_login": "bobbyy16",
+   "quote": "Thanks for the update, I'm working on it!!",
+   "issue_number": 15797,
+   "issue_url": "https://github.com/twentyhq/twenty/issues/15797",
+   "outcome": "Tidak ada PR atas namanya; PR #16265 abk404 merged (2025-12-12) dan PR lanjutan #16582 Lakshayyy-m merged setelah issue ditutup."
+  },
+  {
+   "author_login": "Shivam-Batham",
+   "quote": "/assign me",
+   "issue_number": 15630,
+   "issue_url": "https://github.com/twentyhq/twenty/issues/15630",
+   "outcome": "Tidak ada event assigned kepadanya dan tidak ada PR darinya; PR #15729 TakuyaKurimoto yang merged untuk Notes & Tasks."
+  },
+  {
+   "author_login": "Mang0codes",
+   "quote": "If this issue hasn't been resolved yet, I'd like to take it on.",
+   "issue_number": 8701,
+   "issue_url": "https://github.com/twentyhq/twenty/issues/8701",
+   "outcome": "Ditolak prastoin: 'sorry this issue is unavailable' karena sudah ditangani tim StormNinja17; penyelesaian akhir tetap PR docs core #12031."
+  },
+  {
+   "author_login": "agussantos023",
+   "quote": "I was planning to work on this issue",
+   "issue_number": 15314,
+   "issue_url": "https://github.com/twentyhq/twenty/issues/15314",
+   "outcome": "Datang setelah fix core: PR #16867 BOHEUS (COLLABORATOR) sudah merged 2025-12-31; prastoin menutup issue sambil mengonfirmasi 'seems to be fixed already'."
+  }
+ ],
+ "steps": [
+  "Sebelum klaim, baca timeline penuh issue (comments + cross-referenced PR) dan cek apakah sudah ada PR eksternal yang merged/terbuka atau fix sudah ada di main: pola kalah pada #16412, #20502, #15797, dan #16200 adalah klaim/PR yang datang setelah PR lain menang atau setelah issue ternyata sudah fixed di main, sehingga verifikasi main branch adalah langkah pertama yang membedakan.",
+  "Klaim lewat komentar singkat yang menyebut maintainer pemilik area (Bonapara untuk UI view/filter/sidebar/workflow, FelixMalfait untuk permission/navigation, prastoin untuk import/viewField), dan tanyakan klarifikasi scope dalam komentar itu juga bila ambigu — AntonAmbarov (#15950) dan bobbyy16 (#15797) mendapat jawaban scope spesifik dari core, sedangkan pengklaim tanpa klarifikasi pada #15630 hanya menumpuk '/assign me'.",
+  "Jangan menunggu GitHub assignee: assignment formal hanya muncul pada 6 dari 20 issue sampel dan bahkan Ayush975637 yang di-assign pada #15368 kalah oleh PR anadi45. Izin verbal core ('please have a go') sudah cukup untuk mulai, jadi langsung buka PR dari fork yang menautkan nomor issue segera setelah klaim dibalas.",
+  "Kirim PR pertama secepat mungkin (pola pemenang #16455, #16547, #20505, #16118 membuka dalam hitungan hari), dan bila PR pertama closed tanpa merged, kirim PR kedua yang diperbaiki dari penulis yang sama seperti ManikanthMartha (#16641 lalu #16643 merged pada #16636) atau Lakshayyy-m (#16307 lalu #16582 pada #15797) alih-alih menunggu assign ulang.",
+  "Tindak lanjuti PR dengan komentar di issue yang menautkan PR secara eksplisit dan siap direvisi core: beberapa pemenang membuka PR tanpa klaim awal tetapi tetap mengumumkan PR di komentar (Abhay-86 menautkan #16455, aditya-cherukuru menautkan #16547), dan penutupan issue dilakukan core setelah merge sehingga tautan eksplisit memudahkan pelacakan cross-reference.",
+  "Untuk issue setup/docs seperti #8701, reproduksi kegagalan di lingkungan bersih (container Postgres baru) dan ikuti batasan yang dikoreksi core di komentar (superuser tidak bisa dibuat programatis tanpa kredensial) — PR #11759 tim StormNinja17 yang tidak bisa mereproduksi berakhir closed tanpa merged, sedangkan PR docs #12031 core yang merged lahir dari arahan repro yang sama."
+ ],
+ "caveats": [
+  "Sampel didominasi satu label: 'good first issue' menghasilkan 822 closed dan 20 sampled terbaru; kesembilan label beginner lain yang dicoba semuanya 0, jadi temuan ini praktis hanya tentang populasi 'good first issue' twentyhq/twenty, bukan label beginner lain.",
+  "10 dari 20 issue sampel dibuat sendiri oleh MEMBER (FelixMalfait, Bonapara, prastoin) sebagai task UI internal, sehingga label 'good first issue' di repo ini tidak selalu berarti issue komunitas yang terbuka untuk newcomer; beberapa ditutup core tanpa kontributor eksternal (#16162 ehconitin self-merge, #16023 neo773 MEMBER, #16637 lucasbordeau) dan itu dikeluarkan dari successful_claims.",
+  "successful_claims hanya memuat klaim komentar yang berujung PR merged dari penulis yang sama; PR merged tanpa klaim komentar (GusFromSpace #20505, VedantMadane #17160, pvrnn #15119, anadi45 #15489, TakuyaKurimoto #15729, abk404 #16265, ManikanthMartha #16643) tidak masuk daftar sukses karena tidak ada kutipan klaim, sehingga daftar sukses meremehkan jalur 'PR langsung tanpa komentar' yang justru sering menang.",
+  "Status core dibaca dari author_association (MEMBER/COLLABORATOR) dan peran merge di timeline: BOHEUS (COLLABORATOR) dan lucasbordeau (CONTRIBUTOR tetapi tercatat sebagai merged_by/penutup berulang) diperlakukan sebagai resolver core dan bukan klaim newcomer, sedangkan CONTRIBUTOR lain (Abhay-86, AntonAmbarov, codiearyan, adityashirsatrao007) diperlakukan eksternal.",
+  "Cross-reference timeline memuat noise lintas-repo (mis. PR foldkit/foldkit #863 yang ter-404 saat diambil sebagai PR twenty pada #16200, serta issue #19899/#23073 yang me-referensikan #16200 berbulan-bulan setelah closed) dan event sonarly[bot]/github-project-automation[bot]; hanya cross-reference PR di repo yang sama yang dipakai untuk rantai claim->PR->merge.",
+  "Dua issue pada #8701 dan #20502 memiliki aktivitas setelah closed (komentar 2026 pada #8701; PR lanjutan core #20545 setelah #20502 closed) sehingga tanggal closed_at tidak selalu menandai akhir aktivitas; rantai penyelesaian dibaca dari merged_at PR, bukan hanya closed_at issue."
+ ]
+}

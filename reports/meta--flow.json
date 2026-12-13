@@ -1,0 +1,76 @@
+{
+  "version": 4,
+  "repo": "meta/flow",
+  "sample_scope": "Search API per label (is:issue is:closed, updated desc, paced 2.2s, 403 retry): good first issue=8, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=40; deduped union=38, no fallback. Newest 20 by updated_at sampled and fully read (all comments, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, cross-referenced PRs in meta/flow): [2255,7961,1825,4487,5019,4500,2422,1857,7291,1648,7400,4647,7453,4090,8930,8970,2006,1758,7939,1152]. Issues date 2015-2022, closures 2021-2026, heavily skewed to ancient issues closed by later sweeps.",
+  "sampled_issue_numbers": [2255, 7961, 1825, 4487, 5019, 4500, 2422, 1857, 7291, 1648, 7400, 4647, 7453, 4090, 8930, 8970, 2006, 1758, 7939, 1152],
+  "confidence": "medium-low",
+  "narrative": "Pola dominannya bukan klaim-terkunci, melainkan PR-first tanpa reservasi: dari 20 issue berlabel pemula/help wanted, hanya #4647 (mrkev meng-assign dirinya) dan #1152 (mroch meng-assign dirinya, perilaku core) yang punya assignee; tidak ada assign oleh maintainer kepada pengklaim eksternal dan tidak ada bot assign. Komentar seperti \u2018We\u2019d love to merge a PR fixing this!\u2019 pada #4487/#4500 dan \u2018Would you like to send a PR?\u2019 pada #2255 berfungsi sebagai undangan PR, bukan janji assignment. Klaim informal (\u2018Can i take this?\u2019, \u2018Can I work on this if it\u2019s still open?\u2019) tidak mengunci issue: beberapa pengklaim bisa hadir tanpa PR, PR eksternal bisa macet bertahun-tahun (#4090, #5019), atau ditunda core. Satu-satunya rantai klaim eksternal yang terverifikasi sampai fix benar-benar mendarat adalah jeffersoneagley pada #4647: diundang \u2018ping me\u2019 oleh mrkev, ia membuka PR #6575, lalu commit internal 61817c3 (Pull Request resolved: #6575, Pulled By: mrkev) mendaratkannya meski badge GitHub menunjukkan merged=false. Reporter-fix juga nyata tetapi bukan klaim eksternal: Robloche (penulis #8970) langsung membuka PR #8974 sendiri dan facebook-github-bot menyatakan @mroch merged di commit ab62307. Banyak closure akhir adalah sapuan maintainer (SamChou19815, 2025) yang menyatakan libdef node/dom sudah pindah ke flow-typed, sehingga \u2018closed\u2019 sering berarti not_planned untuk repo ini, bukan resolved.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang mengikat. Pengunjung menulis komentar informal seperti \u2018I would love to work on this\u2019 (#7453, jamesgeorge007), \u2018Can i take this?\u2019 (#4090, wuweiweiwu), \u2018I\u2019m willing to make a PR for this one\u2019 (#5019, MichaelDeBoey), tetapi maintainer umumnya tidak membalas dengan assignment maupun reservasi; beberapa pengklaim dapat muncul berurutan pada issue yang sama (#7453). Jalur yang benar-benar jalan adalah undangan maintainer yang spesifik: mrkev pada #4647 menulis \u2018if anyone wants to make a PR of this and ping me, the fix seems simple\u2019 lalu menunjuk baris persisnya.",
+    "assign": "Assignment praktis tidak ada untuk newcomer. Dalam sampel, hanya #4647 (mrkev self-assign 2018-07-04) dan #1152 (mroch self-assign) yang memiliki assignee, keduanya perilaku core/contributor lama; tidak ditemukan maintainer yang meng-assign pengklaim eksternal, tidak ada bot /assign, dan tidak ada deadline/unassign. Label \u2018help wanted\u2019/\u2018good first issue\u2019/\u2018Accepting PRs\u2019 adalah undangan membuka PR, bukan janji di-assign.",
+    "pr": "PR eksternal tidak selalu berstatus merged=true di GitHub karena alur internal Meta: facebook-github-bot mengimpor PR, lalu commit shipit yang merujuk \u2018Pull Request resolved\u2019 mendaratkannya (terverifikasi #6575 via commit 61817c3, #8974 via ab62307, #7655 via f14dff4). Jadi merged=false != gagal di repo ini. Sebaliknya PR yang benar-benar macet juga banyak: #5027/#7714 (Crypto) ditutup tak ter-merge setelah penulis menyerah, PR docs #7655 untuk #4090 terbuka 2019-2022 sebelum akhirnya mendarat, dan #8734 untuk #7453 ditolak maintainer (\u2018using vw for anything other than 100vw is not a good idea\u2019 dalam diskusi PR) lalu issue-nya ditutup karena website baru. Kontributor juga diminta menandatangani CLA Meta (komentar bot facebook-github-bot pada #7714/#2361) dan, untuk libdef, merekam ulang ekspektasi test dengan build flow lokal.",
+    "close": "Penutupan didominasi maintainer/bot, bukan otomatis oleh merge PR eksternal pada detik yang sama secara konsisten. Bot facebook-github-bot menutup issue dengan commit ketika fix internal mendarat (#4090, #8930, #8970, #1152). Selebihnya SamChou19815 melakukan sapuan 2022-2026: \u2018Fixed\u2019 untuk sisa lama (#7961, #1857, #7291, #7939), atau not_planned dengan alasan \u2018The libdef has been moved to flow-typed\u2019 untuk issue libdef node/dom (#1825, #4487, #5019, #4500, #2422). Maka closed tidak otomatis berarti resolved oleh PR newcomer."
+  },
+  "successful_claims": [
+    {
+      "author_login": "jeffersoneagley",
+      "quote": "I'm new here, ran into the same problem.  I wanted it working, and it was indeed an easy fix, so I put up a PR.",
+      "issue_number": 4647,
+      "issue_url": "https://github.com/meta/flow/issues/4647",
+      "pr_number": 6575,
+      "pr_url": "https://github.com/meta/flow/pull/6575"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "MichaelDeBoey",
+      "quote": "I'm willing to make a PR for this one if someone can give me a head start...?",
+      "issue_number": 5019,
+      "issue_url": "https://github.com/meta/flow/issues/5019",
+      "outcome": "Membuka PR #5027 lalu #7714 (Supersedes #5027); keduanya closed unmerged. Di PR #7714 ia menutup sendiri dengan alasan tidak punya waktu mengurus kegagalan test dan tidak ada yang menjawab. Issue ditutup 2025 not_planned: libdef sudah pindah ke flow-typed."
+    },
+    {
+      "author_login": "wuweiweiwu",
+      "quote": "Can i take this?",
+      "issue_number": 4090,
+      "issue_url": "https://github.com/meta/flow/issues/4090",
+      "outcome": "Tidak ada assign dan tidak ada PR darinya; pada 2018-08-24 reyronald menanyakan apakah masih berminat. Fix docs akhirnya mendarat 2022-12-22 lewat PR #7655 oleh goodmind (bukan pengklaim ini), issue ditutup facebook-github-bot dengan commit f14dff4."
+    },
+    {
+      "author_login": "jamesgeorge007",
+      "quote": "I would love to work on this",
+      "issue_number": 7453,
+      "issue_url": "https://github.com/meta/flow/issues/7453",
+      "outcome": "Dibalas maintainer bahwa ia akan senang me-review, tetapi tidak ada assign dan tidak ada PR darinya. Pengklaim lain muncul kemudian; issue akhirnya ditutup 2023 completed dengan alasan website baru yang seharusnya sudah memperbaiki masalah."
+    },
+    {
+      "author_login": "Adityaintel",
+      "quote": "Can I work on this if it's still open?",
+      "issue_number": 7453,
+      "issue_url": "https://github.com/meta/flow/issues/7453",
+      "outcome": "Membuka PR #8734, tetapi PR closed unmerged (maintainer menilai pendekatan vw tidak baik) dan issue ditutup 2023 karena website baru, bukan karena PR-nya di-merge."
+    },
+    {
+      "author_login": "rishabh-ink",
+      "quote": "I\u2019d like to give this a try but I\u2019ll need your guidance on the next steps.",
+      "issue_number": 1648,
+      "issue_url": "https://github.com/meta/flow/issues/1648",
+      "outcome": "Meminta panduan langkah berikutnya; tidak ada assign/PR di thread. Issue ditutup 2023 oleh gkz (MEMBER) dengan menyatakan tim tidak punya bandwidth untuk fitur versioned docs."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: tidak ada bot assign di meta/flow. Setelah maintainer menunjuk fix spesifik (pola #4647 oleh mrkev), langsung ping maintainer itu di PR-mu; undangan \u2018ping me\u2019 adalah gerbang sesungguhnya.",
+    "Tandatangani CLA Meta di code.facebook.com/cla sebelum berharap di-review: facebook-github-bot menahan PR #7714/#2361 sampai CLA terdaftar.",
+    "Untuk issue libdef Node/DOM (node.js/dom.js), periksa dulu closure SamChou19815 2025: libdef sudah dipindah ke flow-typed, jadi buat PR perbaikan libdef di flow-typed, bukan di meta/flow.",
+    "Siapkan build flow lokal dan rekam ulang hasil test yang berubah (./runtests.sh -r -b path/to/compiled/flow-bin) seperti diminta SamChou19815 pada PR #8974; kegagalan line-number pada tests/dom/dom.exp adalah alasan MichaelDeBoey menyerah di #5019.",
+    "Nilai keberhasilan dari jejak facebook-github-bot/shipit, bukan badge merged GitHub: PR yang sah bisa tampil merged=false tetapi mendarat via commit \u2018Pull Request resolved\u2019 (#6575, #8974, #7655)."
+  ],
+  "caveats": [
+    "Sampel sangat miring ke issue lama (2015-2022) yang baru ditutup 2022-2026 oleh sapuan maintainer; \u2018newest by updated desc\u2019 di repo ini berarti tanggal sapuan/closure, bukan kohort newcomer segar.",
+    "Hanya 1 rantai klaim eksternal terverifikasi sampai mendarat dalam sampel; pola assignment-sentris tidak bisa disimpulkan positif, confidence rendah-menengah.",
+    "Status core disimpulkan secara perilaku dari author_association (MEMBER/CONTRIBUTOR), komentar bot, dan siapa yang meng-assign/merge/close; endpoint collaborators tidak dipakai.",
+    "Cross-reference lintas repo dikecualikan sebagai bukti PR Flow: yarnpkg/yarn#766 dari #1825, nowait/flow-typed#2 dari #4500, box/box-ui-elements#2150 dari #7291, babel/babel#10669 dari #2006.",
+    "Reporter-fix dan pemenang PR diam tidak dihitung sebagai successful_claims: Robloche #8970/#8974 (penulis issue = penulis PR, tanpa komentar klaim) dan goodmind #4090/#7655 (PR tanpa klaim di issue); keduanya dicatat di narrative/how_take saja.",
+    "Label beginner sempat terkena 403 pada percobaan pertama dan berhasil setelah retry dengan hasil 0 pada percobaan kedua; label lain selain good first issue (8) dan help wanted (40) bernilai 0 dalam percobaan terkonfirmasi."
+  ]
+}

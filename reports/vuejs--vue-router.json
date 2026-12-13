@@ -1,0 +1,92 @@
+{
+  "version": 4,
+  "repo": "vuejs/vue-router",
+  "sample_scope": "Search API per label (repo:vuejs/vue-router is:issue is:closed, sort updated desc, pace 2.2s, retry 403): 'good first issue'=15, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0 (verified on paced retry after initial 403), 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0 (verified on paced retry after initial 403). Union deduped=15, all sampled (no fallback, >=8), newest by updated_at. Dates: created 2018-01-12..2021-01-25, updated/closed mostly 2018-2021 plus #2038 necrobumped/closed 2026-07-01. Per issue read: all comments (paginated), timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED (paginated), current assignees, and every same-repo cross-referenced PR (author, merged, merged_by, body); PRs mentioned only in prose (#3002, #2802) also fetched. Cross-repo snyk-bot/dependabot/coderabbit cross-references excluded as evidence.",
+  "sampled_issue_numbers": [
+    2038,
+    3457,
+    2718,
+    2951,
+    2503,
+    2493,
+    2131,
+    3001,
+    3106,
+    3091,
+    3072,
+    1986,
+    2863,
+    2938,
+    2550
+  ],
+  "confidence": "medium-low",
+  "narrative": "Pola dominan di sampel 15 isu tertutup berlabel 'good first issue' adalah PR-first tanpa assignment: tidak ada satu pun event ASSIGNED/UNASSIGNED dan semua assignees kosong di akhir thread, sehingga klaim tidak pernah mengunci isu untuk siapa pun. Sebagian PR eksternal yang akhirnya merged justru menang diam-diam tanpa komentar klaim sama sekali (#3457 nol komentar lalu PR #3458 jonaskuske merged; #2863 AVGP #2954 dan #2131 MohamedAhmed12 #3232 juga tanpa klaim di isu). Klaim informal pun tidak menjamin hasil: suprabhasupi diizinkan posva ('go ahead') untuk #2493 tetapi PR #2499 ditutup posva tanpa merge setelah ~19 bulan, Zarad1993 bertanya di #2550 tanpa jawaban lalu PR ExtraSettings #2591 yang merged, dan PR AlbertLucianto #2041 untuk #2038 masih open tidak ter-merge sejak 2018. Gerbang nyata adalah posva sebagai satu-satunya merger/penutup di hampir semua jalur sukses: ia me-merge PR eksternal (#2591, #2954, #3081, #3232, #3458, plus #3002 reporter-fix BARNZ dan #2802 zrh122 yang menutup #2938 secara tidak langsung), sekaligus banyak isu ditutupnya lewat commit langsung tanpa PR eksternal (#2503, #2951, #3091, #3106, #2718, #2493 docs). Hanya satu rantai klaim eksternal penuh yang bersih di sampel: yinm meminta izin di #3072, diizinkan kazupon, lalu PR #3081 miliknya di-merge posva. Reporter-fix dicatat terpisah, misalnya BARNZ (pelapor #3001) mengirim PR #3002 sendiri, dan penutupan oleh reporter sendiri terjadi di #1986 dan #2038; bot (snyk-bot/dependabot/coderabbitai) hanya muncul sebagai cross-reference lintas repo yang tidak relevan, bukan penutup isu.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim formal. Pemula kadang menulis komentar izin singkat seperti 'Can I work on this?' (#3072 yinm, #2550 Zarad1993) atau '@posva I would like to pick this up' (#2493 suprabhasupi), lalu maintainer menjawab 'go ahead'/'You can contribute to it!'. Tetapi izin itu tidak mengunci isu: tidak ada assignment menyusulnya, dan beberapa pemenang merged tidak berkomentar sama sekali di isu (#3457, #2863, #2131), jadi klaim bersifat opsional dan tidak melindungi dari PR lain.",
+    "assign": "Tidak ada assignment di sampel ini. Di kelima belas isu tidak ditemukan event ASSIGNED/UNASSIGNED dan assignees akhir selalu kosong. Permintaan eksplisit 'Can you assign me?' (daisuke85a di #2718) tidak dibalas dengan assignment maupun PR darinya; isu itu akhirnya ditutup commit langsung posva. Assignment bukan gerbang di repo ini pada era sampel — yang menentukan adalah siapa yang PR-nya di-merge posva.",
+    "pr": "PR-first race dengan penekanan 'Fixes/closes/fix #N' pada judul/body (#2591, #3081, #3232, #3458, #2954). Semua PR eksternal yang merged di-merge oleh posva, sering setelah penundaan panjang (#2591 Januari->Agustus 2019; #3002 Oktober 2019->Mei 2020), dan kegagalan review berarti stuck: #2499 ditolak/ditutup tanpa merge meski posva berkata 'It's not getting merged yet because I haven't checked', dan #2041 masih open sejak 2018. Jalur lain yang setara adalah maintainer mengambil alih: banyak isu 'good first issue' selesai lewat commit langsung posva tanpa PR eksternal yang merged (#2503, #2951, #3091, #3106, #2718), dan #2938 ditutup karena PR #2802 yang dibuat untuk isu lain (#2800).",
+    "close": "Penutup dominan adalah posva: ia menutup isu pada detik yang sama dengan merge PR eksternal (#2550/#2591, #2863/#2954, #3072/#3081, #2131/#3232, #3457/#3458) atau lewat commit docs-nya sendiri (#2493, #2503, #2951, #3001). 'Closed' karena itu tidak selalu berarti klaim eksternal berhasil. Pengecualian: reporter menutup sendiri (#1986 oleh lengziyu setelah menemukan workaround di luar repo; #2038 oleh mortyccp pada 2026 tanpa bukti merge PR #2041). Tidak ditemukan penutupan massal stale-bot sebagai resolusi dalam sampel; bot hanya terlihat sebagai cross-reference snyk/dependabot lintas repo."
+  },
+  "successful_claims": [
+    {
+      "author_login": "yinm",
+      "quote": "Can I work on this?",
+      "issue_number": 3072,
+      "issue_url": "https://github.com/vuejs/vue-router/issues/3072",
+      "pr_number": 3081,
+      "pr_url": "https://github.com/vuejs/vue-router/pull/3081"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "suprabhasupi",
+      "quote": "@posva I would like to pick this up",
+      "issue_number": 2493,
+      "issue_url": "https://github.com/vuejs/vue-router/issues/2493",
+      "outcome": "Diizinkan posva ('go ahead') dan membuka PR #2499, tetapi PR itu ditutup posva pada 2020-06-24 tanpa merge (merged=false) setelah posva mengakui belum memeriksanya; isu baru ditutup posva 2020-08-08 lewat commit langsung docs, bukan merge PR miliknya."
+    },
+    {
+      "author_login": "Zarad1993",
+      "quote": "Can I work on this?",
+      "issue_number": 2550,
+      "issue_url": "https://github.com/vuejs/vue-router/issues/2550",
+      "outcome": "Tidak ada balasan/assignment di thread; PR #2591 oleh ExtraSettings (tanpa komentar klaim) yang akhirnya di-merge posva pada 2019-08-30 dan menutup isu, sehingga klaim Zarad1993 tersalip/terlupakan."
+    },
+    {
+      "author_login": "serge1peshcoff",
+      "quote": "I will try to implement this the next week if nobody would be faster than me",
+      "issue_number": 2038,
+      "issue_url": "https://github.com/vuejs/vue-router/issues/2038",
+      "outcome": "Posva langsung menjawab 'There's already a pr' (PR #2041 AlbertLucianto), klaimnya batal; PR #2041 itu sendiri masih open belum ter-merge dan isu akhirnya ditutup reporter mortyccp pada 2026 tanpa bukti merge."
+    },
+    {
+      "author_login": "daisuke85a",
+      "quote": "I want to challenge this. Can you assign me?",
+      "issue_number": 2718,
+      "issue_url": "https://github.com/vuejs/vue-router/issues/2718",
+      "outcome": "Tidak ada assignment, PR, atau balasan persetujuan di thread setelah permintaan itu; isu ditutup posva pada 2021-01-05 lewat commit langsung (berlabel 'fixed on 4.x'), bukan lewat PR peminta assignment."
+    },
+    {
+      "author_login": "AlbertLucianto",
+      "quote": "Add assertion when a route component is null or undefined, a fix for issue #2038.",
+      "issue_number": 2038,
+      "issue_url": "https://github.com/vuejs/vue-router/issues/2038",
+      "outcome": "Kutipan dari body PR #2041 miliknya (bukan komentar klaim di isu). PR #2041 masih berstatus open dan merged=false sejak 2018-02-02 (stuck PR), isu ditutup reporter pada 2026 tanpa merge PR ini; posva hanya memberi arahan teknis di PR ('check it only in dev mode' di isu)."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: di sampel tidak pernah ada ASSIGNED, jadi langsung kerjakan dan buka PR dengan 'fix #N'/'closes #N' di judul/body seperti pemenang diam-diam #3458 (untuk #3457), #2954 (untuk #2863), dan #3232 (untuk #2131); komentar 'Can I work on this?' hanya izin informal dan tidak mengunci isu.",
+    "Sebelum mulai, cek thread dan label 'has PR'/'fixed on 4.x' serta PR open yang sudah ada — #2038 sudah punya PR #2041 yang open bertahun-tahun, dan mulai dari situ berisiko menumpuk PR stuck yang sama.",
+    "Ikuti arahan posva di thread sebagai syarat review, misalnya hanya cek di dev mode untuk #2038, tempatkan docs di passing-props/Named Views untuk #2493, dan tanpa variasi ikon untuk favicon #3001; arahan semacam itu adalah instruksi maintainer yang menentukan penerimaan.",
+    "Siapkan follow-up yang sabar: penundaan merge berbulan-bulan adalah pola normal (#2591 dan #3002 sekitar 7 bulan), tetapi PR yang dibiarkan tanpa tindak lanjut bisa ditutup tanpa merge seperti #2499 — tanyakan statusnya secara sopan ke posva bila PR menggantung.",
+    "Untuk isu docs, sadari posva sering menutup isu lewat commit docs langsungnya sendiri (#2493, #2503, #2951) daripada me-merge PR eksternal, jadi PR docs tetap harus kecil, tepat di halaman yang diminta, dan mudah di-cherry-pick/diambil alih bila maintainer memilih menulisnya sendiri."
+  ],
+  "caveats": [
+    "Sampel historis era vue-router 3.x (2018-2021); satu-satunya updated 2026 adalah #2038 yang dikomentari/ditutup reporter setelah bertahun-tahun, bukan kohort newcomer baru, sehingga pola 4.x/5.x saat ini bisa berbeda.",
+    "Label selain 'good first issue' semuanya 0 pada Search API; 'easy' dan 'help wanted' sempat 403 (secondary rate limit) pada percobaan awal tetapi terverifikasi 0 pada retry terpaced — tidak ada label beginner lain yang terlewat dari union 15 ini.",
+    "Status core disimpulkan dari author_association (posva/kazupon/LinusBorg = MEMBER) dan pola merged_by/closer yang konsisten; collaborators endpoint tidak dipakai, jadi klasifikasi core bersifat behavioral.",
+    "Cross-reference lintas repo dari snyk-bot, dependabot[bot], dan coderabbitai[bot] (sangat banyak di timeline, mis. #2550/#2938/#3457) dikeluarkan dari bukti; hanya PR https://github.com/vuejs/vue-router/pull/* dan PR yang disebut dalam prosa komentar (#3002, #2802) yang dihitung.",
+    "Hanya satu successful_claim yang memenuhi rantai penuh klaim-eksplisit -> PR milik sendiri -> merged oleh orang lain (yinm #3072->#3081); pemenang PR diam-diam lain dan reporter-fix BARNZ (#3001->#3002) sengaja tidak dimasukkan ke successful_claims tetapi dijelaskan di narrative.",
+    "Timeline diurutkan updated desc sehingga condong ke isu lama yang tertutup commit langsung maintainer; tidak ada isu stale-bot mass-close dalam sampel, jadi temuan 'close' terutama mencerminkan penutupan oleh posva/reporter pada era itu."
+  ]
+}

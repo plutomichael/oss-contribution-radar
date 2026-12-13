@@ -1,0 +1,109 @@
+{
+  "version": 4,
+  "repo": "numpy/numpy",
+  "sample_scope": "GitHub Search API via terminal python3 (PAT_GITHUB, pace 2.2s, retry 403/429), closed beginner-labelled dicari per label 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0 (total_count closed); karena labelled <8, fallback 20 closed terbaru overall (sort updated desc): 33665,33633,33608,21461,33594,22459,25007,21941,17202,13765,26783,31036,27435,25580,25548,20114,17835,14397,12935,11683. Per issue dibaca semua comments, timeline (assigned/closed/cross-referenced/referenced/dll), assignees, dan detail cross-ref PR di numpy/numpy.",
+  "sampled_issue_numbers": [
+    33665,
+    33633,
+    33608,
+    21461,
+    33594,
+    22459,
+    25007,
+    21941,
+    17202,
+    13765,
+    26783,
+    31036,
+    27435,
+    25580,
+    25548,
+    20114,
+    17835,
+    14397,
+    12935,
+    11683
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan dalam 20 issue ini bukan claim->assign->PR->merge, melainkan triage/penutupan massal oleh core pada 10-11 Des 2026: dari 20 issue tidak ada satu pun yang punya assignees dan tidak ada event assigned pada timeline; 15 event closed oleh jorenham, mayoritas dengan komentar 'I can no longer reproduce, so I'll close this as fixed' pada numpy 2.5.5 (mis. #25548, #20114, #17835, #14397, #12935, #27435, #25580) atau duplicate/wontfix/tidak spesifik/completed (#13765 duplicate #13299, #33633 enhancement ditolak, #33665 ditolak sebagai garbage-in, #21461 tracking non-spesifik ditutup, #26783 completed karena NumPy kini mensyaratkan Python 3.12+). Hanya satu PR merged non-core yang terhubung ke penutupan: tanveer-arch membuka #33656 untuk #33608 setelah meminta konfirmasi maintainer, lalu di-merge oleh ngoldbaum (member). Merge oleh author+merger core dikecualikan: ngoldbaum (MEMBER) menjadi author sekaligus merger #33596 untuk #33594 (plus backport charris #33662), setelah reporter nevercodecorrect menawarkan PR. PR eksternal lain justru closed tanpa merge (#33609 oleh lazerg untuk #33608, #33632/#33638 oleh sutharshikhar-gif untuk #22459, #33657 untuk #21461 yang issue-nya ditutup sebagai non-spesifik, #31064 oleh gambletan untuk #31036, dan #26784 reporter-fix oleh Andrej730 untuk #26783). Terlihat juga satu pengguna diblokir (user_blocked mohammedsalman06112-blip pada #31036 setelah mengulang komentar berisi kutipan email reporter), tanpa mekanisme bot-claim/assign yang terlihat di sampel.",
+  "how_take": {
+    "claim": "Klaim bersifat informal di komentar issue atau langsung membuka PR, bukan reservasi yang ditegakkan. Bukti berhasil: tanveer-arch menulis 'Hi! I'd like to work on this fix.' lalu secara eksplisit bertanya apakah komentar maintainer sudah cukup sebagai konfirmasi untuk membuka PR; mattip menjawab bahwa perbaikan itu layak. Pada #11683 seberg menjawab tawaran Bhargavasomu dengan 'sure, go ahead just open a PR', tetapi tidak ada PR yang menyusul. Pada #33594 niat reporter ('I will make a PR later if it is okay.') langsung diambil alih core yang berkata akan membuka PR sendiri.",
+    "assign": "Tidak ada assign dalam praktik sampel: ke-20 issue memiliki assignees kosong dan timeline tidak menunjukkan event assigned, termasuk #33608 yang PR non-core-nya merged. Jangan mengharapkan field assignee terisi sebagai sinyal kepemilikan; kepemilikan hanya tersirat dari siapa membuka PR dan komentar maintainer.",
+    "pr": "PR yang mengacu issue dapat menutup issue saat merged (tanveer-arch #33656 merged 2026-12-11T23:50:11Z, issue #33608 closed pada detik yang sama), tetapi cross-reference tidak menjamin apa pun: beberapa PR closed tanpa merge sementara issue tetap terbuka sampai ditutup dengan alasan lain (#33609 bersaing untuk #33608 dibuka ~1,5 jam setelah issue; #33632/#33638 untuk #22459 ditutup maintainer dengan alasan np.ma.expand_dims hanya alias np.expand_dims; #31064 untuk #31036 closed unmerged). Maintainer juga dapat membuka PR sendiri lebih dulu atas issue orang lain (#33596 oleh ngoldbaum untuk #33594).",
+    "close": "Penutupan didominasi keputusan triage core, bukan otomatis karena PR: tidak-bisa-direproduksi lagi di 2.5.5 (sapuan jorenham 10-11 Des 2026), duplicate (#13765 ke #13299; #21941 dinyatakan duplikat gh-8237), wontfix/tidak spesifik (#33665, #33633, #21461, #22459), atau completed karena perubahan versi (#26783). Beberapa issue lama (2018-2024) tetap terbuka bertahun-tahun sebelum akhirnya ditutup dalam sapuan yang sama, jadi tanggal close bukan ukuran waktu pengerjaan."
+  },
+  "successful_claims": [
+    {
+      "author_login": "tanveer-arch",
+      "quote": "Hi! I'd like to work on this fix.",
+      "issue_number": 33608,
+      "issue_url": "https://github.com/numpy/numpy/issues/33608",
+      "pr_number": 33656,
+      "pr_url": "https://github.com/numpy/numpy/pull/33656"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "lazerg",
+      "quote": "I use NumPy day to day and picked this up from the issue tracker.",
+      "issue_number": 33608,
+      "issue_url": "https://github.com/numpy/numpy/issues/33608",
+      "outcome": "PR #33609 (CONTRIBUTOR, dibuka sebagai PR pertama untuk issue ini) closed tanpa merge; versi tanveer-arch #33656 yang kemudian merged oleh ngoldbaum untuk issue yang sama."
+    },
+    {
+      "author_login": "rajveer43",
+      "quote": "@jsaladich Would liek to work on this",
+      "issue_number": 22459,
+      "issue_url": "https://github.com/numpy/numpy/issues/22459",
+      "outcome": "Klaim komentar 2023-08-21 ditujukan ke reporter, tidak diikuti PR dari rajveer43 di timeline; issue akhirnya ditutup ikrommyd (MEMBER) sebagai tidak dikerjakan, dengan penjelasan np.ma.expand_dims adalah alias np.expand_dims."
+    },
+    {
+      "author_login": "sutharshikhar-gif",
+      "quote": "can you please tell me in which file does the example be added?please..",
+      "issue_number": 22459,
+      "issue_url": "https://github.com/numpy/numpy/issues/22459",
+      "outcome": "Dua PR untuk issue ini (#33632 dan #33638) keduanya closed tanpa merge; maintainer menolak menambah fungsi/docstring terpisah untuk sebuah alias dan menutup issue tanpa tindakan."
+    },
+    {
+      "author_login": "Bhargavasomu",
+      "quote": "I would like to work on this issue.",
+      "issue_number": 11683,
+      "issue_url": "https://github.com/numpy/numpy/issues/11683",
+      "outcome": "Setelah seberg mempersilakan membuka PR (2018-08-10), tidak ada cross-referenced PR dari Bhargavasomu; issue dibiarkan sampai ditutup jorenham pada 2026-12-10 dengan alasan tidak lagi bisa direproduksi."
+    },
+    {
+      "author_login": "VascoConceicao",
+      "quote": "Hello, I'm new here and I'm trying to solve this issue.",
+      "issue_number": 27435,
+      "issue_url": "https://github.com/numpy/numpy/issues/27435",
+      "outcome": "Percobaan pendatang baru via komentar (2025-03) tanpa PR tertaut di timeline; usulan special-case scalar-return untuk multiply ditolak sebagai pendekatan yang salah (seberg/eendebakpt mengarahkan solusi lokal di np.cross); issue akhirnya ditutup jorenham sebagai tidak bisa direproduksi pada 2.5.5."
+    },
+    {
+      "author_login": "nevercodecorrect",
+      "quote": "I will make a PR later if it is okay.",
+      "issue_number": 33594,
+      "issue_url": "https://github.com/numpy/numpy/issues/33594",
+      "outcome": "Tawaran reporter diambil alih core: ngoldbaum (MEMBER) membuka, menulis, dan me-merge #33596 sendiri (kemudian di-backport charris #33662); reporter hanya diminta memberi pendapat. Ini core self-merge sehingga tidak dimasukkan ke successful_claims."
+    },
+    {
+      "author_login": "gambletan",
+      "quote": "Objects that implement `__array_interface__` as a *property* (returning a fresh dict each call) but do **not** implement `__array_struct__`",
+      "issue_number": 31036,
+      "issue_url": "https://github.com/numpy/numpy/issues/31036",
+      "outcome": "PR #31064 (author NONE) closed tanpa merge; issue kemudian ditutup jorenham sebagai tidak bisa direproduksi pada numpy 2.5.5."
+    }
+  ],
+  "steps": [
+    "Sebelum mengklaim, reproduksi ulang persis contoh issue pada versi terbaru/main: sapuan jorenham menutup banyak issue lama hanya dengan 'I can no longer reproduce' di 2.5.5 (mis. #25548 masked mean, #12935 NaN comparison), jadi klaim atas bug yang sudah hilang akan langsung ditutup tanpa PR.",
+    "Minta konfirmasi maintainer secara eksplisit di thread sebelum membuka PR bila arah perbaikan belum jelas, seperti tanveer-arch pada #33608; samakan dulu apakah perbaikan harus kecil dan lokal (peringatan mattip: periksa undefined behaviour/compiler warnings, perluas test yang ada tanpa menambah banyak test baru, dan bila lebih dari beberapa baris pertimbangkan alternatif disallow bool).",
+    "Periksa PR tertaut yang sudah ada pada timeline issue sebelum mulai: pada #33608 sudah ada PR pesaing #33609 sebelum klaim yang berhasil, dan beberapa PR dokumentasi (#33632/#33638) mati karena maintainer tidak menyetujui pendekatannya.",
+    "Hindari special-case yang ditolak maintainer: pada #27435 usulan kondisi khusus hanya untuk ufunc multiply/dtype object dianggap salah arah; seberg mengarahkan perbaikan lokal di np.cross, dan eendebakpt menegaskan issue memang harus diperbaiki tetapi bukan dengan special cases.",
+    "Untuk usulan dokumentasi, pastikan dulu maintainer memang mau perubahan itu: pada #22459 ikrommyd menolak fungsi/docstring baru hanya untuk alias np.ma.expand_dims, dan pada #21461 tracker docs non-spesifik ditutup tanpa PR yang merged (#33657 closed unmerged)."
+  ],
+  "caveats": [
+    "Bias sampel berat: label beginner tidak ada sama sekali di closed issues (9 label yang dicari semuanya total_count 0), sehingga sampel adalah fallback 20 closed terbaru overall, bukan issue beginner. Kesimpulan 'tidak ada assign' dan dominasi sapuan triage berlaku untuk sampel ini, terutama karena 20 terbaru by updated desc didominasi gelombang penutupan massal 10-11 Des 2026 oleh jorenham/ikrommyd/ngoldbaum.",
+    "Banyak issue berumur panjang (dibuka 2018-2024, ditutup 2026) sehingga pola ini lebih menggambarkan cara issue basi akhirnya ditutup daripada lifecycle kontribusi pemula pada issue baru.",
+    "Cross-reference dari repo lain (mis. djl11/ivy #19098 pada #21941, spacetelescope/stcal #319 pada #25548, data-apis/array-api #303 pada #20114) dikeluarkan; hanya PR di numpy/numpy yang dipakai sebagai bukti take-issue, dan nomor PR se-nama di repo lain tidak diperlakukan sebagai PR numpy.",
+    "Kompetisi klaim dinilai dari komentar, timeline cross-referenced, dan status merged PR; tidak ada bukti mekanisme bot-claim/assign otomatis di sampel, dan satu-satunya event user_blocked adalah tindakan anti-spam pada komentar berulang, bukan assign bot."
+  ]
+}

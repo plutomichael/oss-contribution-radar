@@ -1,0 +1,143 @@
+{
+  "version": 4,
+  "repo": "brave/brave-browser",
+  "sample_scope": "Search API is:issue is:closed sort updated desc per label: 'good first issue'=128, 'help wanted'=14, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0 (sempat 403 rate-limit lalu berhasil setelah retry/backoff), 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0; union dari 100 hasil pertama per label=111 issue, labelled >=8 sehingga fallback closed-overall tidak terpicu; diambil 20 labelled terbaru (updated desc). Semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees dibaca penuh; PR cross-referenced diverifikasi di repo aslinya brave/brave-core (bukan brave-browser, di sana 404).",
+  "sampled_issue_numbers": [
+    61900,
+    57638,
+    41637,
+    54884,
+    56137,
+    51435,
+    38755,
+    53357,
+    53986,
+    13834,
+    19790,
+    50771,
+    30163,
+    51740,
+    51069,
+    51363,
+    51362,
+    44455,
+    50517,
+    50496
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan (20 issue dibaca penuh beserta komentar, timeline, dan PR brave-core terkait): brave-browser berfungsi sebagai repo tracking — issue dibuka/di-assign di sini, tetapi kode dan PR-nya ada di brave/brave-core ('Resolves https://github.com/brave/brave-browser/issues/<n>'), lalu merge PR di core hampir selalu diikuti penutupan issue browser pada detik yang sama oleh core (umumnya wknapik/bsclifton). Sukses eksternal itu nyata tetapi minoritas: hanya 4 dari 20 yang landing lewat PR penulis luar (0xDazzer #61900->brave-core#42419 merged oleh wknapik; bas1c-codes #54884->#37325; seichris #56137->#37712; gowthamrdyy #51435->#33003), dan ketiganya yang berkomentar klaim meminta izin/assign secara eksplisit ('can I help','please assign it to me','Opened a draft PR'). Sebagian besar sampel diselesaikan core sendiri dan dieksklusi dari klaim sukses: zenparsing self-merge+self-close #53357/#44455/#50517/#50496, EliHini #51069/#51363/#51362, StephenHeaps (reporter sekaligus fixer) #50771, dan shisirbasel #53986 yang merged_by dirinya sendiri. Klaim gagal menumpuk karena ask/assign tidak mengunci pekerjaan dan sering datang setelah core sudah mengerjakan: #41637 empat orang bertanya dari 2025-2026 (PrathameshGujar08, Ayushsaxena0227 yang sempat di-assign 2025-08-08 tetapi tidak pernah membuka PR, Luis-Coforge, AribaRazi), PR anandude brave-core#40151 justru closed unmerged dan aguscruiz menutup issue sebagai wontfix; AdminAdi #50771 dianjurkan ShivanKaul mengikuti wiki iOS lalu ditagih status EliHini tanpa PR; rakib13x #53986, skyrabbit4 #53357, kartikmawani/sumitjhacodes #50496 tersalip resolver yang sudah di-assign. Kebijakan assign ditegaskan pes10k di #30163: umumnya tidak meng-assign orang luar Brave, assign bersifat retroaktif bila fix di-merge — terbukti pada bas1c-codes (PR 17 Jun, assign 18 Jun), seichris (assign bsclifton sesudah close), shisirbasel. PR stuck/superseded: gowthamrdyy brave-core#33171 (#51740) closed unmerged dan issue ditutup EliHini karena update Dark Reader core kylehickinson #33018. Issue tanpa jalur PR sama sekali: HarlowWorks #57638 menutup issue-nya sendiri tanpa komentar, #19790 ditutup bbondy sebagai duplikat, #38755 ditutup fallaciousreasoning sebagai works-for-me, #13834 ditutup fmarier sebagai duplikat #1135. Bot hanya tampil sebagai otomasi uplift brave-builds (brave-core#33236 untuk #51435), bukan pengklaim. Reporter-fix eksternal yang sukses tidak ditemukan di sampel; satu-satunya reporter-fix adalah StephenHeaps #50771 yang merupakan core.",
+  "how_take": {
+    "claim": "Tanya dulu secara eksplisit ke reporter/maintainer di issue brave-browser ('can I help with this task?', 'hey can I work on this?', 'Can you assign this to me @<maintainer>'); klaim tanpa PR tidak mengikat — banyak penanya berbulan-bulan tidak menghasilkan PR (#41637, #30163).",
+    "assign": "Assign UI sering terlambat atau retroaktif, bukan syarat mulai: bas1c-codes di-assign sehari setelah PR dibuka, seichris di-assign bsclifton setelah issue closed, dan pes10k (#30163) menyatakan Brave umumnya tidak meng-assign kontributor luar. Cek timeline ASSIGNED — bila sudah ada assignee core (zenparsing/EliHini/StephenHeaps), issue praktis sudah dikerjakan core.",
+    "pr": "Buka PR di brave/brave-core (bukan brave-browser) dengan 'Resolves https://github.com/brave/brave-browser/issues/<n>'; sertakan test plan yang bisa diverifikasi reviewer (mis. brave_unit_tests/brave_browser_tests yang disebut 0xDazzer) dan ikuti CONTRIBUTING brave-core/wiki yang dirujuk maintainer.",
+    "close": "Core yang merge PR di brave-core (sering wknapik) menutup issue brave-browser pada saat yang sama; komentar verifikasi QA bisa datang berminggu-minggu setelah close dan tidak membuka ulang. PR closed unmerged berarti gagal/superseded (anandude#40151, gowthamrdyy#33171)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "0xDazzer",
+      "quote": "Hi @r0hit0303 can I help with this task?",
+      "issue_number": 61900,
+      "issue_url": "https://github.com/brave/brave-browser/issues/61900",
+      "pr_number": 42419,
+      "pr_url": "https://github.com/brave/brave-core/pull/42419"
+    },
+    {
+      "author_login": "bas1c-codes",
+      "quote": "@ShivanKaul hey can I work on this? If yes please assign it to me :)",
+      "issue_number": 54884,
+      "issue_url": "https://github.com/brave/brave-browser/issues/54884",
+      "pr_number": 37325,
+      "pr_url": "https://github.com/brave/brave-core/pull/37325"
+    },
+    {
+      "author_login": "seichris",
+      "quote": "Opened a draft PR for this: https://github.com/brave/brave-core/pull/37712",
+      "issue_number": 56137,
+      "issue_url": "https://github.com/brave/brave-browser/issues/56137",
+      "pr_number": 37712,
+      "pr_url": "https://github.com/brave/brave-core/pull/37712"
+    },
+    {
+      "author_login": "gowthamrdyy",
+      "quote": "the browser now displays the contact in a native `CNContactViewController` modal",
+      "issue_number": 51435,
+      "issue_url": "https://github.com/brave/brave-browser/issues/51435",
+      "pr_number": 33003,
+      "pr_url": "https://github.com/brave/brave-core/pull/33003"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Ayushsaxena0227",
+      "quote": "@rebron is this issue closed ? may i work on this?",
+      "issue_number": 41637,
+      "issue_url": "https://github.com/brave/brave-browser/issues/41637",
+      "outcome": "Di-assign rebron 2025-08-08 tetapi tidak ada PR darinya; anandude membuka brave-core#40151 yang closed unmerged, lalu aguscruiz menutup issue 2026-09-23 sebagai tidak akan dikerjakan (deskripsi tidak akurat). Klaim+assign gagal/stuck lebih dari setahun."
+    },
+    {
+      "author_login": "anandude",
+      "quote": "Opened a fix in brave/brave-core#40151 - sets font-weight for .product-title in the About page override, no logic changes.",
+      "issue_number": 41637,
+      "issue_url": "https://github.com/brave/brave-browser/issues/41637",
+      "outcome": "PR brave-core#40151 closed tanpa merge (merged=false, tanpa merged_by); issue ditutup aguscruiz dengan alasan perubahan tidak diperlukan. PR gagal, bukan landing manual."
+    },
+    {
+      "author_login": "AdminAdi",
+      "quote": "HEy @ShivanKaul i want to work on this issue",
+      "issue_number": 50771,
+      "issue_url": "https://github.com/brave/brave-browser/issues/50771",
+      "outcome": "ShivanKaul menyarankan setup wiki iOS, EliHini menagih status sebulan kemudian; tidak ada PR AdminAdi. Issue diselesaikan PR core StephenHeaps brave-core#33102 (self-merge) dan ditutup StephenHeaps."
+    },
+    {
+      "author_login": "anushagh",
+      "quote": "Hey, I'm interested in working on this issue. Could you assign it to me?",
+      "issue_number": 30163,
+      "issue_url": "https://github.com/brave/brave-browser/issues/30163",
+      "outcome": "pes10k menjawab Brave umumnya tidak meng-assign orang luar dan assign hanya retroaktif bila fix di-merge; tidak ada PR cross-referenced dari anushagh. Issue akhirnya ditutup ShivanKaul 2026-03-17 tanpa PR penulis luar di timeline."
+    },
+    {
+      "author_login": "rakib13x",
+      "quote": "Hi @petemill , I'd like to work on this issue if it's still available.",
+      "issue_number": 53986,
+      "issue_url": "https://github.com/brave/brave-browser/issues/53986",
+      "outcome": "Mengajukan rencana global search data-test-id; tidak membuka PR. Pekerjaan diselesaikan shisirbasel (brave-core#34787 dan #35317, merged_by dirinya sendiri/core) yang di-assign petemill sesudahnya. Klaim tersalip."
+    },
+    {
+      "author_login": "skyrabbit4",
+      "quote": "Can you assign this to me @petemill",
+      "issue_number": 53357,
+      "issue_url": "https://github.com/brave/brave-browser/issues/53357",
+      "outcome": "Meminta assign pada 2026-03-04; pada hari yang sama petemill sudah meng-assign zenparsing (core) yang membuka brave-core#34475, self-merge dan self-close keesokan harinya. Klaim tidak pernah ditindaklanjuti."
+    },
+    {
+      "author_login": "youneedgreg",
+      "quote": "I can also work on this.",
+      "issue_number": 51740,
+      "issue_url": "https://github.com/brave/brave-browser/issues/51740",
+      "outcome": "EliHini menjawab 'Go ahead @youneedgreg', tetapi tidak ada PR darinya; PR gowthamrdyy brave-core#33171 closed unmerged dan EliHini menutup issue karena terselesaikan update Dark Reader core brave-core#33018 (kylehickinson)."
+    },
+    {
+      "author_login": "ParagGhatage",
+      "quote": "I would like to work on this.",
+      "issue_number": 38755,
+      "issue_url": "https://github.com/brave/brave-browser/issues/38755",
+      "outcome": "Bertanya 2024-08-02 apakah issue masih terbuka; tidak ada PR/assign. fallaciousreasoning menutup 2026-04-22 sebagai works-for-me setelah memeriksa link sudah ke Brave Support."
+    }
+  ],
+  "steps": [
+    "Perlakukan brave-browser sebagai tracker: baca issue-nya untuk scope/STR, tetapi buat perubahan dan PR di brave/brave-core dengan baris 'Resolves https://github.com/brave/brave-browser/issues/<n>' seperti pola 0xDazzer/bas1c-codes/seichris — PR yang dibuka di brave-browser akan 404/tidak relevan.",
+    "Sebelum mengklaim, periksa timeline ASSIGNED di issue: bila assignee sudah core (zenparsing, EliHini, StephenHeaps, shisirbasel) atau ada PR core yang baru cross-referenced, jangan ikut mengklaim — pola gagal #50496/#53357/#53986 semuanya tersalip dalam hari yang sama.",
+    "Minta izin+assign dalam satu komentar singkat ke reporter/maintainer yang dirujuk issue (r0hit0303, ShivanKaul), tetapi jangan menunggu assign untuk mulai draft PR: assign Brave ke kontributor luar bersifat retroaktif sesudah PR (pes10k #30163; bas1c-codes di-assign setelah PR; seichris sesudah close).",
+    "Untuk issue iOS selesaikan dulu prasyarat wiki yang disebut maintainer (ShivanKaul pada #50771 mengarahkan ke wiki iOS-Development-Environment) dan nyatakan di PR bahwa setup itu sudah dilakukan — AdminAdi berhenti tepat setelah langkah ini.",
+    "Isi test plan ala brave-core: sebutkan target spesifik yang benar-benar dijalankan (0xDazzer mencantumkan brave_unit_tests WebGLExtensionHandlerTest dan brave_browser_tests; seichris memverifikasi sprite sheet Chromium 150 dan patch game_over_panel.ts), bukan klaim build penuh yang tidak dijalankan (kelemahan yang diakui anandude pada #40151 yang akhirnya closed unmerged).",
+    "Setelah merge, pantau komentar verifikasi QA Brave (srirambv/hffvld/Uni-verse) yang kerap datang berminggu-minggu kemudian di issue yang sudah closed; bila QA menemukan regresi, follow-up biasanya PR brave-core baru yang cross-reference issue lama, bukan reopen manual."
+  ],
+  "caveats": [
+    "Label sumber hanya 'good first issue' (128) dan 'help wanted' (14); tujuh label beginner lain bernilai 0, dan pencarian label 'beginner' sempat terkena rate-limit 403 lalu berhasil dengan retry — angka 0 untuk label itu dibaca setelah retry, bukan asumsi kosong.",
+    "Cross-reference PR dari brave-browser menunjuk brave/brave-core; fetch awal ke repo brave-browser menghasilkan 404 untuk semua PR tersebut dan harus diverifikasi ulang di brave-core (merged/merged_by/author diambil dari sana).",
+    "Status 'core' disimpulkan dari perilaku di sampel: self-merge/self-close berulang (zenparsing, EliHini, StephenHeaps, shisirbasel) dan peran merge/close/QA resmi (wknapik, petemill, bsclifton, fallaciousreasoning, ShivanKaul). Kasus shisirbasel #53986 dieksklusi sebagai core self-merge karena merged_by=dirinya sendiri pada kedua PR-nya; bila ternyata kontributor luar dengan hak merge sementara, klasifikasi successful_claims bisa bertambah satu.",
+    "Beberapa issue sampel tidak memiliki jalur PR yang terlihat di timeline (#30163 ditutup ShivanKaul tanpa komentar penjelas, #57638 ditutup reporter sendiri tanpa komentar, #13834/#19790 ditutup sebagai duplikat) — resolusi pastinya tidak dapat dibuktikan dari komentar/timeline saja dan tidak dihitung sebagai klaim sukses maupun gagal penulis luar.",
+    "gowthamrdyy tidak meninggalkan komentar klaim di #51435; kutipannya diambil verbatim dari badan PR brave-core#33003 yang merged, dan PR keduanya #33171 closed unmerged — penulis yang sama punya satu sukses dan satu gagal di sampel.",
+    "Urutan sampel mengikuti updated desc, sehingga issue lama yang teraktivasi ulang masuk (#13834 dari 2020, #19790, #38755 dari 2023); label 'good first issue' masih tampil pada issue sampel saat dibaca."
+  ]
+}

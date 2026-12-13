@@ -1,0 +1,128 @@
+{
+  "version": 4,
+  "repo": "camel-ai/camel",
+  "sample_scope": "Search API per-label (repo:camel-ai/camel is:issue is:closed, sort updated desc, pace 2.2s, retry 403 dengan backoff): 'good first issue'=51, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0 (sempat 403, retry), 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0 (sempat 403, retry). Union=51 >=8 sehingga tanpa fallback; diambil 20 closed labelled terbaru berdasarkan updated_at (2025-06-08 s.d. 2026-02-08). Per issue dibaca seluruh komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail setiap PR cross-referenced di repo yang sama.",
+  "sampled_issue_numbers": [
+    2129,
+    1622,
+    1513,
+    1415,
+    863,
+    624,
+    3640,
+    2628,
+    3334,
+    3278,
+    3177,
+    2998,
+    3134,
+    2765,
+    2638,
+    2655,
+    2661,
+    2714,
+    2564,
+    2451
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel adalah klaim lewat komentar yang ditujukan ke maintainer (terutama Wendong-Fan/lightaime), lalu maintainer yang meng-assign secara manual, kemudian PR dari pengklaim digabung oleh Wendong-Fan dan issue tertutup pada detik yang sama. Rantai bersih seperti itu terlihat pada #2451, #2638, #2998, #3177, dan #3334. Namun gerbang sebenarnya adalah kelanjutan setelah assign: penerima assign yang tidak mengirim PR tetap tercatat sebagai assignee berbulan-bulan sampai issue ditutup massal sebagai 'outdated' oleh lightaime pada Februari 2026 (#2129, #1622, #1513, #1415, #863, #624). Transfer antar-kontributor tidak otomatis: pada #1622 yongli-abc merelakan issue kepada vickywane, tetapi vickywane tidak pernah di-assign maintainer dan issue tetap mati. Ada juga PR yang macet terbuka (#1531/#1550 untuk #1513; #2766 untuk #2765), pemenang diam-diam tanpa klaim (#2655 oleh Harsh1tSh, #3640 oleh VahantSharma), reporter-fix (#3134 oleh pelapornya coolbeevip), dan self-merge core (PR #2648 untuk #624 digabung Jack-mi sendiri) yang dikeluarkan dari klaim sukses eksternal.",
+  "how_take": {
+    "claim": "Klaim dilakukan dengan komentar publik yang menyebut maintainer, misalnya Lucas-CX pada #2451 ('hi wendong, i am willing to solve this problem...'), hobbytp pada #3177 ('please assign me...'), dan haoye2 pada #3334. Tidak ada bot claim; komentar coderabbitai[bot] pada #3640 hanya membuat rencana usulan dan tidak mengklaim.",
+    "assign": "Assign manual oleh maintainer/kolaborator (Wendong-Fan, lightaime, zjrwtx, Saedbhati, fengju0213), kadang self-assign oleh pengklaim (#3278, #2564). Maintainer dapat membagi issue (#1513 dibagi Rkejji/Asib27) atau memprioritaskan pengklaim pertama dan mengalihkan pengklaim kedua ke review (#624). Tidak ada deadline/unassign otomatis yang terlihat; assignee pasif dibiarkan sampai housekeeping menutup issue.",
+    "pr": "PR pengklaim yang menyebut 'Fixes #N' dan digabung Wendong-Fan menutup issue pada saat merge (mis. #2581, #2790, #3228, #3311, #3404). Kegagalan nyata: PR terbuka lama (#1531, #1550, #2766), tidak ada PR sama sekali dari assignee (#863, #1415, #2129), serta PR pemenang diam-diam tanpa klaim/assign (#2773, #3642).",
+    "close": "Close berarti resolved hanya bila terjadi bersamaan dengan merge PR pengklaim oleh Wendong-Fan. Pada subset tertua, lightaime menutup enam issue pada 7-8 Februari 2026 dengan komentar 'Closed since it is outdated' tanpa PR pengganti. Ada juga close sepihak maintainer (#2661 ditutup Wendong-Fan karena kunci opsional) dan close oleh assignee sendiri (#2765 oleh nsingh347 meskipun PR-nya masih terbuka)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Lucas-CX",
+      "quote": "hi wendong, i am willing to solve this problem. Is there anything else that needs attention?",
+      "issue_number": 2451,
+      "issue_url": "https://github.com/camel-ai/camel/issues/2451",
+      "pr_number": 2581,
+      "pr_url": "https://github.com/camel-ai/camel/pull/2581"
+    },
+    {
+      "author_login": "stevenchendan",
+      "quote": "I want to contribute to this ticket. Assign this to me",
+      "issue_number": 2638,
+      "issue_url": "https://github.com/camel-ai/camel/issues/2638",
+      "pr_number": 2790,
+      "pr_url": "https://github.com/camel-ai/camel/pull/2790"
+    },
+    {
+      "author_login": "xfsnowind",
+      "quote": "@Wendong-Fan I can take it as first try.",
+      "issue_number": 2998,
+      "issue_url": "https://github.com/camel-ai/camel/issues/2998",
+      "pr_number": 3228,
+      "pr_url": "https://github.com/camel-ai/camel/pull/3228"
+    },
+    {
+      "author_login": "hobbytp",
+      "quote": "please assign me and I would like to start from easy one ;-)",
+      "issue_number": 3177,
+      "issue_url": "https://github.com/camel-ai/camel/issues/3177",
+      "pr_number": 3311,
+      "pr_url": "https://github.com/camel-ai/camel/pull/3311"
+    },
+    {
+      "author_login": "haoye2",
+      "quote": "I am very interested in this issue and hope to participate in its development.",
+      "issue_number": 3334,
+      "issue_url": "https://github.com/camel-ai/camel/issues/3334",
+      "pr_number": 3404,
+      "pr_url": "https://github.com/camel-ai/camel/pull/3404"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "yongli-abc",
+      "quote": "I'm new to the project and this looks like a good learning exercise. How do I take this?",
+      "issue_number": 1622,
+      "issue_url": "https://github.com/camel-ai/camel/issues/1622",
+      "outcome": "Di-assign lightaime, tidak pernah mengirim PR; merelakan issue ke vickywane pada Juli 2025, lalu issue ditutup lightaime sebagai outdated pada Februari 2026."
+    },
+    {
+      "author_login": "vickywane",
+      "quote": "@Wendong-Fan can you assign this to me?",
+      "issue_number": 1622,
+      "issue_url": "https://github.com/camel-ai/camel/issues/1622",
+      "outcome": "Pengambilan-alih gagal: assignee sebelumnya setuju melepas, tetapi maintainer tidak pernah meng-assign vickywane; issue kemudian ditutup sebagai outdated."
+    },
+    {
+      "author_login": "JNSHI427",
+      "quote": "I would like to work on the feature, may I get a chance to solve it?",
+      "issue_number": 863,
+      "issue_url": "https://github.com/camel-ai/camel/issues/863",
+      "outcome": "Di-assign Wendong-Fan setelah diberi panduan cookbook, tidak ada PR dari pengklaim; issue ditutup sebagai outdated pada Februari 2026."
+    },
+    {
+      "author_login": "Asib27",
+      "quote": "I would like to work in this issue, though I need guidance working on it.",
+      "issue_number": 1513,
+      "issue_url": "https://github.com/camel-ai/camel/issues/1513",
+      "outcome": "Di-assign dengan pembagian kerja oleh Wendong-Fan dan sempat bertanya klarifikasi; tidak ada PR dari Asib27. PR rekan sebaginya (Rkejji #1531/#1550) masih terbuka dan issue ditutup sebagai outdated."
+    },
+    {
+      "author_login": "scyyh11",
+      "quote": "I’d like to work on this issue.",
+      "issue_number": 624,
+      "issue_url": "https://github.com/camel-ai/camel/issues/624",
+      "outcome": "Klaim kalah dari pengklaim lebih awal Jack-mi; Wendong-Fan mengalihkan scyyh11 menjadi peninjau kode, bukan pengimplementasi. Issue akhirnya ditutup sebagai outdated."
+    }
+  ],
+  "steps": [
+    "Klaim di komentar issue dengan menyebut Wendong-Fan (atau maintainer yang aktif di thread) dan tanyakan apakah issue masih tersedia; jangan mengandalkan label 'good first issue' saja, karena banyak issue berlabel sudah ditutup outdated.",
+    "Tunggu assign manual dari maintainer—self-assign tidak selalu terjadi—dan bila maintainer membagi ruang lingkup (seperti #1513) atau menunjuk PR referensi (integrasi vector DB #1942/#2014 untuk #2451, cookbook untuk #863), kerjakan persis potongan itu dan kirim PR cepat.",
+    "Buka PR dengan 'Fixes #N' di badan PR; merge oleh Wendong-Fan adalah penutup issue, jadi PR yang terbuka berbulan-bulan (seperti #1531/#1550/#2766) dianggap macet, bukan sukses.",
+    "Bila assignee lama merelakan issue kepadamu di komentar (kasus vickywane pada #1622), tetap minta maintainer meng-assign namamu sebelum mulai; persetujuan sesama kontributor tidak memindahkan kepemilikan.",
+    "Bila pengklaim lain lebih dulu, terima peralihan maintainer ke code review (#624 untuk scyyh11) dan jangan membuka PR tandingan diam-diam; pemenang diam-diam memang ada (#2655, #3640) tetapi tidak tercatat sebagai klaim yang aman."
+  ],
+  "caveats": [
+    "Sampel terbaru berdasarkan updated_at terdistorsi housekeeping: enam issue ditutup massal lightaime pada 7-8 Februari 2026 sebagai outdated, sehingga proporsi kegagalan pada subset tua lebih tinggi daripada kohort saat ini.",
+    "Label 'easy' dan 'help wanted' sempat memicu 403 dan baru terverifikasi 0 setelah retry backoff; label lain selain 'good first issue' semuanya 0 pada pencarian individual.",
+    "Status core disimpulkan secara perilaku dari author_association dan pola assign/merge (Wendong-Fan, lightaime, zjrwtx, dkk.); kontributor berasosiasi COLLABORATOR yang PR-nya digabung maintainer (mis. #2719, #2722, #2706, #3340) dikeluarkan dari daftar sukses eksternal agar tidak menghitung resolver core.",
+    "Reporter-fix #3134 (coolbeevip) dan self-merge core PR #2648 untuk #624 dikeluarkan dari successful_claims; cross-reference asing nsingh347/camel#1 pada #2765 dikecualikan sebagai bukti.",
+    "PR #2648 tidak muncul sebagai timeline cross-reference untuk #624, tetapi disebut Jack-mi di komentar dan diverifikasi terpisah sebagai self-merged (author=merged_by)."
+  ]
+}

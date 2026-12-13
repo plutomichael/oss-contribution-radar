@@ -1,0 +1,103 @@
+{
+  "version": 4,
+  "repo": "AssemblyScript/assemblyscript",
+  "sample_scope": "Search API per label (is:issue is:closed, sort updated desc, pace 2.2s, retry 403): good first issue=22, good-first-issue=0, beginner-friendly=0, beginner=0 (2x403 retries then 0), easy=0, easy pickings=0, first-timers-only=0, starter=0 (403 retries then 0), help wanted=3; union deduped=23, no fallback (<8 tidak terjadi). Diambil newest 20 by updated_at: 3024,2877,2392,1125,1994,434,1999,1472,1753,1708,1492,1230,1059,893,1304,825,1063,1139,1010,793 (updated 2019-12-05 s/d 2026-07-11). Per issue dibaca semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua cross-ref PR same-repo.",
+  "sampled_issue_numbers": [
+    3024,
+    2877,
+    2392,
+    1125,
+    1994,
+    434,
+    1999,
+    1472,
+    1753,
+    1708,
+    1492,
+    1230,
+    1059,
+    893,
+    1304,
+    825,
+    1063,
+    1139,
+    1010,
+    793
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan dalam 20 issue tertutup berlabel pemula ini adalah PR-first tanpa assignment: tidak ada satu pun event ASSIGNED/UNASSIGNED di timeline (0/20) dan semua issue berakhir tanpa assignee, termasuk satu-satunya permintaan assign eksplisit di #3024 yang tidak dijawab dengan assignment melainkan issue ditutup reporter karena dinilai tidak berdampak. Klaim verbal jarang menentukan hasil: hanya #1063 (jtenner, 'I think I could work on this' lalu PR #1198 di-merge dcodeIO) yang membentuk rantai claim->PR merge oleh non-author terverifikasi; pemenang PR lain seperti KazChe #2877/PR2890, technohippy #1125/PR2252, HerrCai0907 #1999/PR2011, bnbarak #1708/PR1765 dan pulpdrew #1059/PR1385 adalah silent PR winners tanpa komentar klaim, sehingga tidak dihitung sebagai successful_claims. Kegagalan nyata berupa PR eksternal yang ditutup unmerged (#793/PR797 DanielRX, #825/PR877 JamesLMilner, #1059/PR1093 koluch lalu digantikan PR lain, #1230/PR1134 jhwgh1968), minat tanpa PR yang berakhir bot-stale (#1472), dan banyak issue yang ditutup core sendiri atau '2020 vacuum' tanpa PR pemula sama sekali. Gerbangnya bukan assignment, melainkan kelayakan PR itu sendiri di mata maintainer yang me-merge/menutup.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang mengikat. Komentar minat bersifat informal dan tidak memberi reservasi: di #1063 jtenner bertanya 'Any status on this? I think I could work on this.' lalu membuka PR yang di-merge; di #1472 Suket-shah dan OAyomide menyatakan minat/mau membuat PR tanpa pernah mendapat pekerjaan atau PR, dan berakhir stale oleh bot. Permintaan assign eksplisit pun tidak dipenuhi (#3024).",
+    "assign": "Assignment praktis tidak ada di repo ini: 0 event ASSIGNED/UNASSIGNED dari 20 timeline, assignees kosong di semua issue sampel. Tidak ada bot assign, tidak ada deadline/unassign, dan tidak ditemukan penolakan assignment tertulis; stage ini cukup dinyatakan tidak eksis, dengan contoh negatif #3024 di mana permintaan 'Could you assign it to me?' tidak menghasilkan assignment apa pun.",
+    "pr": "Yang menentukan adalah PR yang bisa di-merge maintainer: pola 'Fixes/Implements #N' dengan PR template, lalu merge oleh core (dcodeIO/MaxGraey/HerrCai0907 dalam sampel). PR pertama tidak selalu menang (#1059 PR koluch ditutup unmerged, pulpdrew yang kemudian merge) dan PR yang terbuka tidak menjamin (#793, #825, #1230 ditutup unmerged; #2392 PR CountBleck yang berstatus MEMBER juga ditutup unmerged). Core self-merge (mis. dcodeIO #1010/#1139/#1753, MaxGraey #1492) dan reporter-fix (#1304 jletellier, reporter sekaligus author PR1309 di-merge dcodeIO) dikeluarkan dari successful_claims.",
+    "close": "Issue hampir selalu ditutup manusia core setelah PR/substitusi jelas ('Implemented in #...', 'Fixed in #2252', closing comment dcodeIO) atau dalam sweep '2020 vacuum' (#434, #825) yang menutup issue lama sebagai sudah tercakup; close tidak selalu berarti PR pemula merge. Pengecualian bot: #1472 ditutup github-actions[bot] setelah stale-warning tanpa resolusi, dan #434/#1230 sempat kena stale[bot] sebelum ditutup manual."
+  },
+  "successful_claims": [
+    {
+      "author_login": "jtenner",
+      "quote": "Any status on this? I think I could work on this.",
+      "issue_number": 1063,
+      "issue_url": "https://github.com/AssemblyScript/assemblyscript/issues/1063",
+      "pr_number": 1198,
+      "pr_url": "https://github.com/AssemblyScript/assemblyscript/pull/1198"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "cuhadarbilal838-cell",
+      "quote": "I'm interested in investigating how this affects AssemblyScript and would like to work on this issue. Could you assign it to me?",
+      "issue_number": 3024,
+      "issue_url": "https://github.com/AssemblyScript/assemblyscript/issues/3024",
+      "outcome": "Permintaan assign eksplisit tidak menghasilkan assignment (tidak ada event ASSIGNED); issue ditutup reporter MaxGraey (MEMBER) karena dinilai tidak berdampak pada AssemblyScript, tanpa PR."
+    },
+    {
+      "author_login": "Suket-shah",
+      "quote": "I wanted to see if there was a more in-depth explanation of what I could do to resolve this issue!",
+      "issue_number": 1472,
+      "issue_url": "https://github.com/AssemblyScript/assemblyscript/issues/1472",
+      "outcome": "Minat sebagai first-contribution dibalas arahan ke diagnosticMessages/website oleh willemneal, tetapi tidak ada PR yang muncul; issue akhirnya ditutup github-actions[bot] setelah stale warning, tanpa resolusi."
+    },
+    {
+      "author_login": "OAyomide",
+      "quote": "if still open, i'd love to make a PR for this.",
+      "issue_number": 1472,
+      "issue_url": "https://github.com/AssemblyScript/assemblyscript/issues/1472",
+      "outcome": "Dipersilakan membuka PR ke repo website dan sempat membuat file lokal, tetapi tidak ada PR cross-ref di sampel; issue ditutup bot stale tanpa merge."
+    },
+    {
+      "author_login": "DanielRX",
+      "quote": "Me and @karzanbotani are currently working this fix now, is there a set way you want it to error?",
+      "issue_number": 793,
+      "issue_url": "https://github.com/AssemblyScript/assemblyscript/issues/793",
+      "outcome": "PR #797 (Catch duplicate instance and static members) ditutup unmerged; issue kemudian ditutup dcodeIO yang menyatakan diagnostic terkait range kini sudah di-emit core."
+    },
+    {
+      "author_login": "JamesLMilner",
+      "quote": "So I had a little go at writing some of the tests in paralell using `cluster`.",
+      "issue_number": 825,
+      "issue_url": "https://github.com/AssemblyScript/assemblyscript/issues/825",
+      "outcome": "PR #877 '[WIP] Parallel tests' ditutup unmerged; dcodeIO menutup issue dalam '2020 vacuum' karena sudah tercakup opsi --parallel yang ditambahkan kemudian."
+    },
+    {
+      "author_login": "jtenner",
+      "quote": "I am taking a break from open source development for a while, and I don't want this issue to die, because it's important to AssemblyScript.",
+      "issue_number": 1230,
+      "issue_url": "https://github.com/AssemblyScript/assemblyscript/issues/1230",
+      "outcome": "Pekerjaan desain asconfig ditinggalkan ('before I leave this issue up for grabs'); PR terkait jhwgh1968 #1134 ditutup unmerged; issue akhirnya ditutup reporter jtenner dengan 'No. I think our needs are covered.' tanpa PR merge dari keduanya."
+    }
+  ],
+  "steps": [
+    "Langsung buka PR dengan 'Fixes #N'/'Implements #N' mengikuti PR template repo; jangan menunggu assignment atau 'assign me' karena tidak ada assignment di 20 sampel (permintaan di #3024 tidak dipenuhi) dan pemenang merge mayoritas silent tanpa komentar klaim.",
+    "Sertakan satu komentar minat singkat bergaya #1063 ('I think I could work on this') hanya sebagai sinyal, bukan reservasi; tanpa PR yang layak, minatmu tidak menahan issue (cf. #1472 yang stale oleh bot).",
+    "Antisipasi PR lain bisa menyalip atau menutup pekerjaanmu: #1059 PR pertama ditutup unmerged dan PR kedua yang merge; jaga PR tetap kecil, terbaru, dan mudah di-review maintainer yang me-merge (dcodeIO/MaxGraey/HerrCai0907 dalam sampel).",
+    "Untuk issue dokumentasi/website (#1472) sadari pekerjaannya diarahkan ke repo AssemblyScript/website, bukan repo ini; PR di repo yang salah tidak akan tercatat sebagai penyelesaian di sini.",
+    "Jangan biarkan thread diam: stale[bot]/github-actions memberi peringatan lalu menutup (#1472, peringatan di #434/#1230); dorong PR menuju merge atau minta maintainer menutup/menetapkan status sebelum sweep 'vacuum' menutupnya."
+  ],
+  "caveats": [
+    "Skew waktu berat: hanya 2 dari 20 issue diperbarui setelah 2021 (#3024 2026, #2877 2024); 18 lainnya 2019-2023, sehingga pola assignment modern bisa tidak tertangkap dan confidence diturunkan ke medium.",
+    "Label beginner/starter sempat 403 berulang (retry dengan backoff sebelum akhirnya 0); label lain 0 pada pencarian terjadwal, jadi union praktis hanya good first issue (22) + help wanted (3).",
+    "Cross-repo refs di #1230 (PR #9/#10/#11/#12/#14/#16/#17 milik fork MaxMood96/ekmixon) dikecualikan; nomor PR yang sama di repo target adalah PR lama yang tidak terkait, dan tidak dipakai sebagai bukti.",
+    "Status core (MEMBER/COLLABORATOR) diambil dari author_association komentar/PR dan perilaku merge/close; collaborators endpoint tidak dipakai, jadi klasifikasi core sebagian bersifat inferensi perilaku (mis. HerrCai0907 tampil CONTRIBUTOR tetapi bertindak sebagai merger di #2877).",
+    "Silent PR winners (KazChe, technohippy, HerrCai0907, bnbarak, pulpdrew) dan reporter-fix jletellier #1304 dicatat di narrative tetapi sengaja tidak masuk successful_claims karena tanpa komentar klaim; CountBleck #2392 dikeluarkan karena MEMBER. Ini membuat successful_claims konservatif (hanya 1) secara disengaja."
+  ]
+}

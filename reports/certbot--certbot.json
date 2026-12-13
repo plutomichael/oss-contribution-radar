@@ -1,0 +1,98 @@
+{
+  "version": 4,
+  "repo": "certbot/certbot",
+  "sample_scope": "help_wanted_labelled_closed_newest_by_updated",
+  "sampled_issue_numbers": [
+    10281,
+    5087,
+    6576,
+    3783,
+    4774,
+    5958,
+    6328,
+    6255,
+    7691,
+    6036,
+    7291,
+    5424,
+    2301,
+    5651,
+    7216,
+    5737,
+    5996,
+    5027,
+    6728,
+    4298
+  ],
+  "confidence": "medium",
+  "narrative": "Dari 20 issue tertutup berlabel help wanted terbaru menurut updated_at (label beginner lain yang dicari — good first issue, good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter — semuanya 0; daftar label repo memang tidak memuat label beginner semacam itu), pola dominan bukan klaim->assign->PR, melainkan kelambanan lalu penutupan: 20/20 berakhir tanpa assignee, hanya 2/20 yang pernah punya event assigned (keduanya insider: pde di #4774 dan sydneyli lalu bmw di #5087), dan penutup terakhir 10/20 adalah bot (stale[bot] 6, github-actions[bot] 4) setelah rangkaian peringatan tidak-aktivitas 30 hari; label completed pada sebagian penutupan stale itu menyesatkan karena bukan berarti PR merged. Satu-satunya rantai bersih klaim eksternal->PR->merge->close adalah ldlb9527 di #10281 (tanpa komentar klaim dan tanpa assignment): PR #10319 dibuka 2025-06-07, di-merge ohemorange dan issue ditutup pada detik yang sama 2025-06-27. Satu keberhasilan eksternal lain bersifat pasca-tutup: PR #8521 lfundaro untuk #6036 di-merge alexzorin 2020-12-17 padahal issue sudah ditutup stale[bot] 2020-11-24 dan tidak dibuka kembali. Kegagalan terutama PR langsung yang menggantung tanpa merge: jnahmias #7962 dan nagmat84 #9917 untuk #5087 (keduanya closed unmerged Maret 2025, beberapa hari sebelum issue ditutup not_planned oleh ohemorange) serta Knight-Ops #6612 untuk #5958 (closed unmerged 2020), ditambah niat ki9us di #5087 yang berhenti pada diskusi desain. Sisanya adalah thread dukungan tanpa perbaikan kode (mis. #6328 konflik paket yum/pip, #5651 mismatch cryptography/pyOpenSSL, #2301 Arch locale), workaround oleh pelapor/pengguna (#6255 ditutup sendiri alper setelah dibantu DomT4, #5424 workaround cron oleh torbennehmer), atau resolusi core yang dikeluarkan dari hitungan (PR self-merge bmw #6074 untuk #5737; bmw sebagai reporter sekaligus penutup #7691/#7216/#6728; PR adferrand #7157 yang terhubung tidak langsung ke #7216 dan tidak menutupnya secara kausal).",
+  "how_take": {
+    "claim": "Klaim formal nyaris tidak ada dan tidak diperlukan. Di #10281 satu-satunya komentar adalah undangan maintainer: zoracon (CONTRIBUTOR) menulis 'If you could manage a PR around this we'd be glad to take a look into it, otherwise I labeled it to call out to the general community as well.' — pemenang ldlb9527 bahkan tidak pernah berkomentar di issue, ia langsung membuka PR dengan body 'fixed: #10281'. Untuk usulan yang kontroversial secara desain (#5087 soal file gabungan privkey+fullchain), bmw secara eksplisit meminta proposal tertulis sebelum implementasi ('If someone would like to propose a design and PR for this, please do so! I'd recommend sharing your design first...'), dan niat ki9us ('Never contributed to open source before either but I'll give it a whirl.') berhenti di diskusi nama file tanpa menghasilkan PR darinya.",
+    "assign": "Assignment bukan jalur masuk bagi kontributor eksternal: 20/20 issue sampel berakhir tanpa assignee dan hanya #4774 (pde, oleh pde) dan #5087 (sydneyli oleh bmw pada 2018-11-01, lalu bmw meng-assign dirinya sendiri dan melepas sydneyli pada 2025-02-11) yang pernah punya event ASSIGNED — keduanya orang dalam. Jangan menunggu ditugaskan; jalur yang terbukti adalah PR langsung.",
+    "pr": "PR langsung dari kontributor non-core dengan penyebutan issue di body adalah satu-satunya rute sukses yang teramati: ldlb9527 #10319 ('fixed: #10281', di-merge ohemorange) dan lfundaro #8521 ('This PR fixes #6036 and #8523 .', di-merge alexzorin) — keduanya tanpa komentar klaim di issue. Balasannya nyata: tiga PR eksternal tertahan lalu closed unmerged (jnahmias #7962 dan nagmat84 #9917 untuk #5087; Knight-Ops #6612 untuk #5958) dan #5087 sendiri akhirnya ditutup not_planned setelah diskusi 2017-2025. PR yang ter-cross-reference tetapi tidak menyelesaikan issue sampel (SwartzCr #4991 untuk #4152 yang muncul di #4774; adferrand #7157 tentang Pebble/Windows-CI yang muncul di #7216) tidak dihitung sebagai klaim sukses.",
+    "close": "Penutupan didominasi bot dan core, bukan merge PR eksternal: penutup terakhir adalah stale[bot] pada 6 issue (#6036, #7291, #5651, #5737, #5027, #4298) dan github-actions[bot] pada 4 issue (#6576, #4774, #5958, #6328) setelah peringatan inaktivitas berulang — sebagian berbendera 'completed' di API meskipun tidak ada PR yang merged (#6036, #7291, #5651, #5737, #5027, #4298). bmw menutup 5 issue secara manual (termasuk #7691, #7216, #6728 yang dilaporkan/ditangani core sendiri), ohemorange menutup #10281 tepat saat PR pemenang di-merge dan #5087 sebagai not_planned, dan reporter alper menutup sendiri #6255. Bot adalah aktor dominan penutup di sampel ini, bukan sekadar pelabel."
+  },
+  "successful_claims": [
+    {
+      "author_login": "ldlb9527",
+      "quote": "fixed: #10281",
+      "issue_number": 10281,
+      "issue_url": "https://github.com/certbot/certbot/issues/10281",
+      "pr_number": 10319,
+      "pr_url": "https://github.com/certbot/certbot/pull/10319"
+    },
+    {
+      "author_login": "lfundaro",
+      "quote": "This PR fixes #6036 and #8523 .",
+      "issue_number": 6036,
+      "issue_url": "https://github.com/certbot/certbot/issues/6036",
+      "pr_number": 8521,
+      "pr_url": "https://github.com/certbot/certbot/pull/8521"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "ki9us",
+      "quote": "Never contributed to open source before either but I'll give it a whirl.",
+      "issue_number": 5087,
+      "issue_url": "https://github.com/certbot/certbot/issues/5087",
+      "outcome": "Niat implementasi tanpa PR dari ki9us; hanya diskusi desain (nama dan lokasi file gabungan di certbot/storage.py). Assignment justru diberikan bmw ke sydneyli, dan dua PR eksternal sesudahnya untuk issue yang sama closed unmerged; issue ditutup not_planned oleh ohemorange pada 2025-03-27 setelah diskusi sejak 2017."
+    },
+    {
+      "author_login": "jnahmias",
+      "quote": "Closes: #5087",
+      "issue_number": 5087,
+      "issue_url": "https://github.com/certbot/certbot/issues/5087",
+      "outcome": "PR #7962 (file kelima privkey_fullchainNNN.pem) tidak pernah di-merge; closed unmerged pada 2025-03-27, hari yang sama issue ditutup not_planned."
+    },
+    {
+      "author_login": "nagmat84",
+      "quote": "Fixes #5087.",
+      "issue_number": 5087,
+      "issue_url": "https://github.com/certbot/certbot/issues/5087",
+      "outcome": "PR #9917 (file kelima everything.pem) tidak pernah di-merge; closed unmerged pada 2025-03-22, lima hari sebelum issue ditutup not_planned oleh ohemorange setelah ia menyimpulkan proyek-proyek terkait sudah fixed di sisi mereka masing-masing."
+    },
+    {
+      "author_login": "Knight-Ops",
+      "quote": "Fixes #5958",
+      "issue_number": 5958,
+      "issue_url": "https://github.com/certbot/certbot/issues/5958",
+      "outcome": "PR #6612 (error HostnameTooLong untuk socket.getfqdn() Python 3) closed unmerged pada 2020-02-15; issue dibiarkan lalu ditutup github-actions[bot] sebagai not_planned pada 2023-06-26 karena inaktivitas."
+    }
+  ],
+  "steps": [
+    "Buktikan masalahnya masih hidup di jalur instalasi yang didukung (pip/snap/Docker image resmi, bukan Python 2/EL7/EOL seperti #6328/#5651/#2301): sampel ini penuh issue yang dibiarkan stale[bot]/github-actions[bot] dan ditutup setelah ±30 hari tanpa aktivitas, jadi komentar reproduksi yang segar dan langkah melewati bot adalah syarat bertahan hidup pertama.",
+    "Untuk issue desain di certbot/storage.py dan lineage sertifikat (pola #5087), kirim proposal tertulis singkat ke issue lebih dulu — core meminta ini secara eksplisit ('sharing your design first to get feedback before you spend time implementing it') karena risiko kebingungan pengguna adalah alasan penolakan utamanya, bukan kesulitan kodenya.",
+    "Jangan menunggu assignment (tidak pernah terjadi untuk eksternal di sampel): langsung buka PR dari fork dengan 'Fixes #N'/'fixed: #N' di body seperti ldlb9527 (#10281, --eab-hmac-alg menggantikan HS256 hardcoded di acme messages.py) — undangan zoracon di #10281 menunjukkan maintainer memang mengharapkan jalur ini.",
+    "Selaraskan PR dengan konvensi repo yang terlihat di PR merged #8521: tambahkan entri master di CHANGELOG.md, perbarui dokumentasi bila menyentuh komponen terdistribusi (mis. certbot-dns-google), dan cantumkan nama di AUTHORS.md.",
+    "Balas dan perbarui PR secara aktif sampai merge; tiga PR eksternal di sampel (#7962, #9917, #6612) mati closed-unmerged setelah menggantung bertahun-tahun, dan issue-nya kemudian ditutup bot/core — PR yang senyap diperlakukan sebagai ditinggalkan."
+  ],
+  "caveats": [
+    "Sampel adalah 20 closed issue berlabel help wanted terbaru menurut updated_at dari Search API (label beginner lain 0 hasil; daftar label repo hanya memuat 'help wanted' dan 'easy-fix' dari kosakata yang dicari, dan 'easy-fix' di luar daftar label tugas). Karena diurutkan updated_at, sampel ini adalah issue lama yang baru-baru ini disentuh/ditutup (#3783 ditutup 2017 tetapi dikomentari lagi 2024; #6255 ditutup 2018, dikomentari 2022), bukan kohort issue beginner yang baru dibuka — pola 'tanpa klaim' bisa berbeda untuk issue yang benar-benar baru.",
+    "Search API sempat HTTP 403 (secondary rate-limit) pada label starter dan help wanted; retry backoff berhasil untuk help wanted (total 50) tetapi total_count=0 untuk label lain sebaiknya diperlakukan hati-hati. Label help wanted yang masuk sampel bukan label beginner khusus, jadi temuan ini adalah pola pengambilan alih pada issue komunitas umum, bukan kurasi good-first-issue.",
+    "Quote successful_claims diambil verbatim dari body PR (kedua pemenang tidak pernah berkomentar di issue, sehingga tidak ada komentar klaim yang bisa dikutip); failed_claims ki9us dikutip dari komentar issue, sedangkan jnahmias/nagmat84/Knight-Ops dari body PR mereka.",
+    "Status core disimpulkan semantik dari author_association dan peran teramati (MEMBER bmw/pde/joohoi/hlieberman sebagai closer/merger/labeler; self-merge bmw #6074 dikeluarkan), bukan dari daftar membership resmi. ldlb9527 dan lfundaro berasosiasi CONTRIBUTOR dan PR mereka di-merge pihak lain (ohemorange, alexzorin), sehingga diperlakukan non-core.",
+    "PR #8521 untuk #6036 di-merge setelah issue ditutup stale[bot] dan tidak pernah dibuka kembali di timeline, sehingga ia adalah merged fix pasca-tutup, bukan rantai claim->merge->close yang kausal; satu-satunya rantai kausal bersih di sampel adalah #10281.",
+    "Penilaian dibatasi pada PR certbot/certbot yang ter-cross-reference di timeline; fix lewat commit langsung core, issue saudara (#4152 untuk #4774, #7156 untuk #7216), atau repo lain (mis. Pebble pada #4298) tidak dihitung sebagai klaim kontributor eksternal."
+  ]
+}

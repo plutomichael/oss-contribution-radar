@@ -1,0 +1,91 @@
+{
+  "version": 4,
+  "repo": "lerna/lerna",
+  "sample_scope": "FALLBACK (labelled<8): Search API per label [good first issue, good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted] `repo:lerna/lerna is:issue is:closed` sort=updated desc pace 2.2s retry 403 — semua total_count=0 (label tsb tidak ada di daftar label repo; yang ada antara lain accepting-prs, community, type: bug/docs/feature). Lalu newest 20 closed overall via Search API sort updated desc. Per issue dibaca: issue+assignees, semua komentar, timeline filtered ASSIGNED/CLOSED/CROSS_REFERENCED/referenced, dan detail PR cross-ref/tertaut di komentar (PR #4556, #4397, #4402 diverifikasi terpisah).",
+  "sampled_issue_numbers": [
+    4236,
+    4555,
+    4427,
+    4433,
+    4414,
+    4405,
+    4345,
+    4404,
+    3211,
+    2060,
+    3530,
+    3808,
+    2766,
+    3568,
+    3049,
+    4156,
+    4217,
+    2489,
+    3311,
+    3272
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan BUKAN claim->assign, melainkan langsung PR oleh non-core yang di-merge core, atau issue ditutup core tanpa PR sama sekali. Bukti: pada 20 timeline sampel 0 event ASSIGNED dan assignees kosong semua; penutup dominan JamesHenry (MEMBER) — termasuk mass-closing 2026-07-14 (#3530, #3808, #2766, #3568, #3049, #4156, #4217, #2489, #3311, #3272) dengan alasan stale/duplicate/\"already answered\"/salah-paham semver, bukan karena PR kontributor. Reporter-fix yang berhasil hanya janpaepke pada #4555 (reporter=CONTRIBUTOR, komentar \"Fix for the prompt type: #4556.\" 15 menit setelah issue, PR #4556 merged oleh JamesHenry hari yang sama, issue ditutup JamesHenry). Satu lagi keberhasilan eksternal tidak langsung: PR #4397 oleh i62navpm (CONTRIBUTOR, merged JamesHenry) untuk tar/js-yaml, ditautkan andrew-demb di #4345 dan JamesHenry menutup #4345 dengan \"Addressed in the latest version\". Core self-merge dikesampingkan: JamesHenry author+merger PR #4402 yang menutup #2060 (\"Addressed by #4402\"). Gagal/stuck tekstual: NMinhNguyen menawarkan PR di #2060 tetapi tidak ada PR lerna darinya dan isu baru selesai 2026 via PR core #4402; matzeeable di #2766 menyebut patch siap tetapi tidak jadi PR; bimbiltu (reporter #2060) hanya membuka PR reproducer di lerna/repro#2, bukan PR fix di lerna. Bot tercatat hanya sebagai komentar stale github-actions[bot] di #2060 (2022); tidak ada bot yang mengklaim/menutup sampel ini sebagai resolver (Cursor Bugbot hanya ringkasan review pada PR #4397). Closed tidak selalu fixed: Deklin melaporkan #4427 masih rusak di lerna@10.0.1 setelah ditutup, dan #4236 menerima komentar reproduksi lanjutan (2026-08 s.d. 2026-11) setelah reporter menutupnya 2026-03-19.",
+  "how_take": {
+    "claim": "Jangan mengandalkan komentar klaim: tidak ada satu pun klaim tekstual di sampel yang berujung assign/PR merged oleh pengklaim. Yang muncul hanya tawaran izin (NMinhNguyen di #2060: \"would you accept a PR...?\") yang tidak berlanjut, dan janji patch (matzeeable di #2766) yang tidak jadi PR. Keberhasilan janpaepke (#4555) dan i62navpm (PR #4397/#4345) berbentuk PR langsung, bukan komentar \"saya kerjakan\".",
+    "assign": "Tidak dipakai pada sampel: 0 event ASSIGNED, 0 assignee pada 20 issue (snapshot). Jangan menunggu assignment; CONTRIBUTING.md hanya mewajibkan fork model + reproduksi minimal (\"insisting on a minimal reproduction\"), bukan klaim/assign.",
+    "pr": "Fork lerna/lerna, buat reproduksi minimal (pola repo memakai lerna/repro, mis. janpaepke merujuk lerna/repro#16 pada PR #4556), tulis PR body dengan \"Closes #<issue>\", jalur file konkret (mis. libs/core/src/lib/prompt.ts), dan test yang tidak hanya mock (PR #4556 menambahkan prompt.spec.ts terhadap inquirer asli karena spec lama mem-mock @lerna/core). Untuk bump dependensi, PR #4397 menunjukkan diff package.json+lockfile dan verifikasi npm audit.",
+    "close": "Issue umumnya ditutup manual oleh MEMBER (JamesHenry) setelah PR merged+rilis (\"Addressed in the latest version\" pada #4345) — atau ditutup tanpa fix sama sekali (stale/duplicate pada mass-closing 2026-07-14). Jadi status closed bukan bukti fix ter-merge; cek merged_at/merged_by PR dan catatan rilis. Pengecualian reporter-close: gflohr menutup sendiri #4236 dengan commit_id=None."
+  },
+  "successful_claims": [
+    {
+      "author_login": "janpaepke",
+      "quote": "Fix for the prompt type: #4556.",
+      "issue_number": 4555,
+      "issue_url": "https://github.com/lerna/lerna/issues/4555",
+      "pr_number": 4556,
+      "pr_url": "https://github.com/lerna/lerna/pull/4556"
+    },
+    {
+      "author_login": "i62navpm",
+      "quote": "Bumps two runtime dependencies of the `lerna` package to their latest patched releases:",
+      "issue_number": 4345,
+      "issue_url": "https://github.com/lerna/lerna/issues/4345",
+      "pr_number": 4397,
+      "pr_url": "https://github.com/lerna/lerna/pull/4397"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "NMinhNguyen",
+      "quote": "@evocateur would you accept a PR that removes the `+${sha}` part or changes it to `.${sha}` maybe?",
+      "issue_number": 2060,
+      "issue_url": "https://github.com/lerna/lerna/issues/2060",
+      "outcome": "Tawaran PR tanpa PR lanjutan dari NMinhNguyen di lerna; isu dibiarkan bertahun-tahun (komentar bot stale 2022) dan akhirnya ditutup 2026-07-29 oleh JamesHenry dengan PR core-nya sendiri #4402 (self-merge, dikesampingkan dari successful_claims)."
+    },
+    {
+      "author_login": "matzeeable",
+      "quote": "I have prepared a `.patch` for this change but had not yet time to create a PR for this.",
+      "issue_number": 2766,
+      "issue_url": "https://github.com/lerna/lerna/issues/2766",
+      "outcome": "Patch tidak pernah menjadi PR pada thread; issue ditutup JamesHenry 2026-07-14 sebagai salah-paham semver/duplicate #2761, tanpa PR merged dari matzeeable."
+    },
+    {
+      "author_login": "bimbiltu",
+      "quote": "I've opened a PR with a reproducer for this https://github.com/lerna/repro/pull/2",
+      "issue_number": 2060,
+      "issue_url": "https://github.com/lerna/lerna/issues/2060",
+      "outcome": "Reporter-fix parsial: PR hanya di repo reproduksi lerna/repro, bukan fix di lerna/lerna; resolusi akhir datang dari PR core #4402 (JamesHenry, self-merged) pada 2026."
+    }
+  ],
+  "steps": [
+    "Karena sembilan label beginner yang dicari tidak eksis di repo ini (total_count=0, daftar label resmi hanya memuat accepting-prs/community/type:*/scope:* dsb.), jangan menyaring hanya dengan label tsb.; pilih issue closed/open yang petunjuk fix-nya sudah konkret di body seperti #4555 (menunjuk promptSelectOne di libs/core/src/lib/prompt.ts dan cast `as any`) atau #4345/#4405 (pin exact tar/js-yaml di packages/lerna/package.json), lalu verifikasi di timeline belum ada PR merged yang menutupnya.",
+    "Buat reproduksi minimal di pola lerna/repro (CONTRIBUTING.md: \"insisting on a minimal reproduction\"; PR #4556 memakai lerna/repro#16) dan sertakan lerna-debug.log — pada #4555 error hanya muncul di log karena prompt.ts memanggil log.pause() tanpa resume saat prompt reject.",
+    "Pakai Volta yang ter-pin di root package.json (CONTRIBUTING.md; PR #4556 memakai Node 26.10.0/npm 12.2.0), `npm ci`, lalu uji lewat Nx (`npx nx test core` sesuai CONTRIBUTING.md; PR #4556 menjalankan `nx run-many -t lint,test,build -p core,commands-version,lerna`).",
+    "Hindari jebakan mock yang terbukti di #4555: spec version-command memakai mock @lerna/core sehingga bug inquirer nyata lolos; tambahkan spec terhadap modul asli (pola prompt.spec.ts pada PR #4556) — dengan `type: \"list\"` dikembalikan test harus gagal.",
+    "Buka PR dari fork dengan body \"Closes #<issue>\", sebutkan file yang diubah (libs/, packages/lerna/, package-lock.json untuk bump pin persis seperti PR #4397), dan harapkan merger adalah core (JamesHenry pada kedua keberhasilan sampel) serta penutupan issue menunggu rilis — klaim \"Addressed\" pada #4345 baru muncul via release v10.0.0."
+  ],
+  "caveats": [
+    "Sampel fallback, bukan sampel beginner-labelled: repo tidak memiliki label good first issue/beginner*/easy/help wanted sama sekali, sehingga pola ini tidak terverifikasi untuk jalur \"first issue\" resmi; confidence low.",
+    "Timeline sampel memuat 0 CROSS_REFERENCED dan hanya 5 event referenced; tautan PR #4556/#4397/#4402 ditemukan dari komentar/PR body dan diverifikasi via endpoint pulls. Detail PR yang tidak tertaut tekstual di thread bisa terlewat.",
+    "Dua successful_claims bersifat tidak simetris: janpaepke adalah reporter-fix langsung (#4555->#4556, \"Closes #4555\" di PR body); i62navpm tidak menulis \"Closes #4345\" — tautannya lewat komentar andrew-demb di #4345 dan penutupan JamesHenry berbasis rilis.",
+    "Core self-merge dikesampingkan sesuai instruksi: PR #4402 (JamesHenry, author+merged_by sama) yang menyelesaikan #2060, dan resolusi core tanpa PR eksternal pada #4433 (renovate workflow dijanjikan JamesHenry) serta #4427, tidak dihitung sebagai keberhasilan kontributor luar.",
+    "Mass-closing 2026-07-14 oleh JamesHenry mendominasi sampel newest-updated, sehingga klaim tentang issue baru (mis. janpaepke, 2026-10) bertumpu pada sedikit observasi segar; issue lama yang ditutup stale (#3311, #3272, #4156) bukan bukti jalur kontributor baru.",
+    "Closed != fixed: bukti pasca-tutup pada #4427 (Deklin: masih rusak di 10.0.1) dan #4236 (komentar reproduksi 2026-08..2026-11 meminta reopen) menunjukkan penutupan bisa prematur/stale."
+  ]
+}

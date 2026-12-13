@@ -1,0 +1,309 @@
+{
+ "version": 4,
+ "repo": "immich-app/immich",
+ "sample_scope": "newest 20 closed beginner-labelled issues deduped dari labels ['good first issue','good-first-issue','beginner-friendly','beginner','easy','easy pickings','first-timers-only','starter','help wanted'] (is:issue is:closed, sort updated desc); deduped labelled = 219, semuanya dari label 'good first issue' (label lain 0 hasil), jadi >=8 dan tidak memakai fallback newest 20 closed overall",
+ "sampled_issue_numbers": [
+  34017,
+  33930,
+  28709,
+  31483,
+  32476,
+  8670,
+  31746,
+  23055,
+  31496,
+  31369,
+  29111,
+  28316,
+  22985,
+  30634,
+  30727,
+  25689,
+  21279,
+  16151,
+  22342,
+  19618
+ ],
+ "confidence": "medium",
+ "narrative": "Pola dominannya tegas dan berulang di kata-kata core sendiri: PR-first tanpa assign. Pada #34017 timonrieger membalas klaim akhil9tiet dengan 'we already told you that we don't assign. stop your bot lol' dan pada #33930 YarosMallorca menulis 'just submit a PR, we don't assign issues.'; pola yang sama muncul pada #28709 (YarosMallorca ke UzumakiODZ) dan #31369 (YarosMallorca ke MannXo: 'yeah, just submit a PR!'). Tidak ada satu pun kasus di sampel di mana klaim komentar outsider diubah menjadi GitHub assignee lalu berujung merged: MontejoJorge pada #19618 meminta '@jrasm91 can u assign me this issue? i am working on it' tetapi timeline tidak mencatat assign dan PR22633-nya tetap merged_by mertalev; lorypota pada #29111 berkomentar 'I'd like to try fixing this one, following @jrasm91 suggestion' tanpa assign. Assign yang benar-benar tercatat hanya untuk core: alextran1502 mengassign jrasm91 pada #29111 beberapa menit setelah isu dibuat, alextran1502 mengassign santoshakil saat me-reopen #8670, dan santoshakil self-assign pada #22342. Karena itu 15 successful_claims di bawah adalah PR outsider/contributor yang merged_by orang lain (agg23, danieldietzler, mertalev, alextran1502, jrasm91, shenlong-tanwen), bukan hasil jalur klaim-assign; kutipannya adalah komentar klaim penulis bila ada (lorypota, jithendrabathala, MontejoJorge), selain itu verbatim dari body PR penulis. Ciri kedua adalah balapan PR pada isu yang sama dalam hitungan jam sampai bulan: #31746 punya tiga PR dalam satu hari (31758 merged, 31762 dan 31763 dari daiviksg closed tanpa merge), #31483 dua PR berjarak ~90 menit (31643 merged, 31646 closed), #30727 dua PR typo yang sama (30736 closed, 30742 merged), #30634 tiga PR sebelum yang ketiga merged (30644, 30733 closed; 30787 merged), #22985 empat PR dengan diagnosis yang sama (29407, 30523, 30555 closed; 31319 merged), dan #25689 lima PR outsider semuanya closed tanpa merge sebelum core bwees menutup isu lewat PR27971 self-merge-nya. Isu yang lebih tua justru tertutup setelah diskusi diagnosa panjang oleh core/reporter: jrasm91 pada #19618 merumuskan empat skenario medium test untuk handleTagCleanup sebelum MontejoJorge mengerjakan PR22633; jrasm91 pada #29111 mengusulkan kolom oauthBearerToken di session sebelum lorypota menulis PR29720 dengan Keycloak lokal dan dikonfirmasi reporter frenzeldk; reporter akaiprogrammer pada #31483 sendiri menemukan akar masalah konversi timezone memoryAt dan meesfrensel menunjuk web/src/lib/utils.ts#L392-L397; pada #23055 reporter wdp-2010 hampir mengerjakan perbaikan yang diundang jrasm91 dengan tenggat pribadi 'monday the 16th' tetapi tidak pernah membuka PR, sehingga saurav61091 yang merged. Penutupan tanpa PR outsider merged juga nyata: #8670 diassign ke santoshakil (MEMBER) dan PR32460-nya self-merge, #22342 ditutup PR29754 santoshakil (MEMBER) setelah PR27717 marianwolf closed tanpa merge, #28709 ditutup santoshakil dengan menyebut #28531 dan #29754, dan #28316 ditutup bo0tzz setelah ketiga PR outsider (28827, 29849, 30815) closed tanpa merge. Klaim yang gagal menunjukkan tiga risiko yang terlihat di thread: klaim bot berulang (akhil9tiet memakai kalimat identik di #34017 dan #33930 dan ditegur timonrieger), klaim yang ditarik karena kebijakan LLM (YinkaMetrics pada #29111), dan klaim berbayar yang ditolak eksplisit (prajwalsangole777 pada #22342 ditegur zackpollard 'We do not allow monetary rewards').",
+ "how_take": {
+  "claim": "Klaim komentar outsider tidak menghasilkan assign dan sering tidak mengubah apa pun selama PR belum dibuka: akhil9tiet (#34017, #33930) ditegur, UzumakiODZ (#28709) dialihkan ke 'just submit a PR', MannXo (#31369) disetujui tetapi kalah balapan oleh jithendrabathala, jmdlrg (#30634) dijawab reporter 'I don't have the power to assign, but go for it.', dan wdp-2010 (#23055) diundang jrasm91 secara terbuka tetapi tidak pernah membuka PR. Satu-satunya pola klaim yang berujung merged adalah klaim yang langsung diikuti PR oleh orang yang sama (lorypota #29111, MontejoJorge #19618) — dan itupun tanpa ASSIGNED di timeline.",
+  "assign": "Assign hampir selalu keputusan internal core, bukan respons terhadap klaim outsider: alextran1502 -> jrasm91 pada #29111 (2026-06-15, menit setelah isu dibuat), alextran1502 -> santoshakil saat reopen #8670 (2026-08-10), dan santoshakil self-assign pada #22342 (2026-07-08) sebelum PR29754-nya sendiri. Tidak ditemukan kasus klaim outsider -> assigned -> PR merged di 20 isu ini.",
+  "pr": "Yang merged adalah PR komunitas yang dibuka langsung, sering dalam balapan multi-PR untuk isu yang sama: benlukka #34035 (#34017), SynthReaper #33972 (#33930), Dhruthiya #31643 (#31483), dikshit-n #31758 (#31746), saurav61091 #26898 (#23055), TokenLimitExceeded #31609 (#31496), jithendrabathala #31393 (#31369), lorypota #29720 (#29111, setelah PR29718-nya sendiri ditutup 'Opened by mistake, closed.'), jake-bybee #31319 (#22985, percobaan keempat), nikhilpodila #30787 (#30634, percobaan ketiga), ihmcsm #30742 (#30727), timjonez #27452 (#21279), justadityaraj #29354 (#16151), MontejoJorge #22633 (#19618), dan MateusNavarro77 #32503 (#32476, pola reporter-fix: PR32494 pertamanya closed tanpa merge lalu PR32503 merged_by agg23). Banyak PR kompetitor closed tanpa merge (lihat failed_claims), dan PR28925 milik timonrieger (COLLABORATOR) untuk #28709 masih open/stuck.",
+  "close": "Penutupan dilakukan core setelah PR merged (agg23 untuk #34017/#33930/#32476/#31496, danieldietzler untuk #31483/#31746/#29111/#30727/#21279/#16151, mertalev untuk #22985/#19618, alextran1502 untuk #31369, jrasm91 untuk #23055, shenlong-tanwen untuk #30634), atau tanpa PR outsider merged sama sekali: santoshakil menutup #8670 lewat PR32460 self-merge-nya dan #28709 dengan menyebut #28531/#29754, bwees menutup #25689 lewat PR27971 self-merge-nya, alextran1502 menutup #22342 setelah PR29754 santoshakil merged, dan bo0tzz menutup #28316 setelah ketiga PR outsider closed tanpa merge."
+ },
+ "successful_claims": [
+  {
+   "author_login": "benlukka",
+   "quote": "Tapping the EXIF map on iOS now opens the location with the maps URI scheme, so it opens in the native iOS Maps app instead of the web version.",
+   "issue_number": 34017,
+   "issue_url": "https://github.com/immich-app/immich/issues/34017",
+   "pr_number": 34035,
+   "pr_url": "https://github.com/immich-app/immich/pull/34035"
+  },
+  {
+   "author_login": "SynthReaper",
+   "quote": "Updates the Android `geo` URI construction in `ExifMap` to use `path` instead of `host` so that launched intents conform to [RFC 5870]",
+   "issue_number": 33930,
+   "issue_url": "https://github.com/immich-app/immich/issues/33930",
+   "pr_number": 33972,
+   "pr_url": "https://github.com/immich-app/immich/pull/33972"
+  },
+  {
+   "author_login": "Dhruthiya",
+   "quote": "Fixed an issue where the memory title showed a date one day behind the date of the associated assets.",
+   "issue_number": 31483,
+   "issue_url": "https://github.com/immich-app/immich/issues/31483",
+   "pr_number": 31643,
+   "pr_url": "https://github.com/immich-app/immich/pull/31643"
+  },
+  {
+   "author_login": "MateusNavarro77",
+   "quote": "I fixed the some UI inconsitency in the library page. The \"Folders\",\"Locked Folder\" and \"Partners\" List tiles had a splash effect inconsistency",
+   "issue_number": 32476,
+   "issue_url": "https://github.com/immich-app/immich/issues/32476",
+   "pr_number": 32503,
+   "pr_url": "https://github.com/immich-app/immich/pull/32503"
+  },
+  {
+   "author_login": "dikshit-n",
+   "quote": "Fixes a race condition where editing an album's description while files are uploading causes the description change to be silently dropped.",
+   "issue_number": 31746,
+   "issue_url": "https://github.com/immich-app/immich/issues/31746",
+   "pr_number": 31758,
+   "pr_url": "https://github.com/immich-app/immich/pull/31758"
+  },
+  {
+   "author_login": "saurav61091",
+   "quote": "When downloading a live photo from a shared album link in Safari, both the image and motion video share the same base filename.",
+   "issue_number": 23055,
+   "issue_url": "https://github.com/immich-app/immich/issues/23055",
+   "pr_number": 26898,
+   "pr_url": "https://github.com/immich-app/immich/pull/26898"
+  },
+  {
+   "author_login": "TokenLimitExceeded",
+   "quote": "fix #31496 by setting a a maximum of 10× the fitted size",
+   "issue_number": 31496,
+   "issue_url": "https://github.com/immich-app/immich/issues/31496",
+   "pr_number": 31609,
+   "pr_url": "https://github.com/immich-app/immich/pull/31609"
+  },
+  {
+   "author_login": "jithendrabathala",
+   "quote": "@YarosMallorca I have raised a pr for the fix. have a look into it once. the CI is failing at in-correct tag. Please do review that",
+   "issue_number": 31369,
+   "issue_url": "https://github.com/immich-app/immich/issues/31369",
+   "pr_number": 31393,
+   "pr_url": "https://github.com/immich-app/immich/pull/31393"
+  },
+  {
+   "author_login": "lorypota",
+   "quote": "I'd like to try fixing this one, following @jrasm91 suggestion. I've got Keycloak set up locally to test against.",
+   "issue_number": 29111,
+   "issue_url": "https://github.com/immich-app/immich/issues/29111",
+   "pr_number": 29720,
+   "pr_url": "https://github.com/immich-app/immich/pull/29720"
+  },
+  {
+   "author_login": "jake-bybee",
+   "quote": "The live photos .mov file wouldn't re-transcode when the user clicked the re-transcode missing files because the db query filtered out visibility != hidden.",
+   "issue_number": 22985,
+   "issue_url": "https://github.com/immich-app/immich/issues/22985",
+   "pr_number": 31319,
+   "pr_url": "https://github.com/immich-app/immich/pull/31319"
+  },
+  {
+   "author_login": "nikhilpodila",
+   "quote": "`_buildMemoryDeepLink(String? memoryId)` accepts a `null` argument and uses it to derive the entire memory lane for the user.",
+   "issue_number": 30634,
+   "issue_url": "https://github.com/immich-app/immich/issues/30634",
+   "pr_number": 30787,
+   "pr_url": "https://github.com/immich-app/immich/pull/30787"
+  },
+  {
+   "author_login": "ihmcsm",
+   "quote": "Fixes #30727",
+   "issue_number": 30727,
+   "issue_url": "https://github.com/immich-app/immich/issues/30727",
+   "pr_number": 30742,
+   "pr_url": "https://github.com/immich-app/immich/pull/30742"
+  },
+  {
+   "author_login": "timjonez",
+   "quote": "Add a per-user preference that controls the \"minimum face count\" that is used when returning/displaying people",
+   "issue_number": 21279,
+   "issue_url": "https://github.com/immich-app/immich/issues/21279",
+   "pr_number": 27452,
+   "pr_url": "https://github.com/immich-app/immich/pull/27452"
+  },
+  {
+   "author_login": "justadityaraj",
+   "quote": "Stack cleanup in `handleAssetDeletion` only ran when the **primary** asset of a stack was deleted (`asset.stack?.primaryAssetId === id`).",
+   "issue_number": 16151,
+   "issue_url": "https://github.com/immich-app/immich/issues/16151",
+   "pr_number": 29354,
+   "pr_url": "https://github.com/immich-app/immich/pull/29354"
+  },
+  {
+   "author_login": "MontejoJorge",
+   "quote": "@jrasm91 can u assign me this issue? i am working on it",
+   "issue_number": 19618,
+   "issue_url": "https://github.com/immich-app/immich/issues/19618",
+   "pr_number": 22633,
+   "pr_url": "https://github.com/immich-app/immich/pull/22633"
+  }
+ ],
+ "failed_claims": [
+  {
+   "author_login": "akhil9tiet",
+   "quote": "I'd like to work on this — please assign it to me.",
+   "issue_number": 34017,
+   "issue_url": "https://github.com/immich-app/immich/issues/34017",
+   "outcome": "Tidak diassign; timonrieger (COLLABORATOR) membalas 'we already told you that we don't assign. stop your bot lol'. PR yang merged adalah PR34035 milik benlukka (merged_by agg23). Klaim yang sama persis muncul juga di #33930."
+  },
+  {
+   "author_login": "akhil9tiet",
+   "quote": "I'd like to work on this — please assign it to me.",
+   "issue_number": 33930,
+   "issue_url": "https://github.com/immich-app/immich/issues/33930",
+   "outcome": "Tidak diassign; YarosMallorca membalas 'just submit a PR, we don't assign issues.' PR33972 milik SynthReaper yang merged (merged_by agg23)."
+  },
+  {
+   "author_login": "UzumakiODZ",
+   "quote": "Hey, I would like to work on this issue can you please assign me?",
+   "issue_number": 28709,
+   "issue_url": "https://github.com/immich-app/immich/issues/28709",
+   "outcome": "YarosMallorca menjawab 'just submit a PR, we don't assign people to issues usually.'; UzumakiODZ menjawab 'okay working on it' tetapi tidak ada PR darinya yang ter-cross-reference. PR29395 milik sahilsoni9905 closed tanpa merge, dan PR28925 milik timonrieger (COLLABORATOR) masih open; isu ditutup santoshakil dengan menyebut #28531 dan #29754."
+  },
+  {
+   "author_login": "sahilsoni9905",
+   "quote": "can we show number or something .. for better idea to user ? .. like added 5 and 2 of theme were already added?",
+   "issue_number": 28709,
+   "issue_url": "https://github.com/immich-app/immich/issues/28709",
+   "outcome": "PR29395 miliknya closed tanpa merge (merged=False); isu akhirnya ditutup santoshakil sebagai sudah diperbaiki #28531 dan #29754 di v3.1.0, bukan PR-nya."
+  },
+  {
+   "author_login": "Minhal128",
+   "quote": "Fixes #31483",
+   "issue_number": 31483,
+   "issue_url": "https://github.com/immich-app/immich/issues/31483",
+   "outcome": "PR31646 miliknya closed tanpa merge; PR31643 milik Dhruthiya yang dibuka 90 menit lebih awal merged_by danieldietzler, sehingga ia kalah balapan PR yang sama."
+  },
+  {
+   "author_login": "daiviksg",
+   "quote": "`AlbumDescription` now edits a local `$derived` copy of the description, the same pattern `AlbumTitle` already uses.",
+   "issue_number": 31746,
+   "issue_url": "https://github.com/immich-app/immich/issues/31746",
+   "outcome": "Dua PR-nya, PR31762 dan PR31763, sama-sama closed tanpa merge pada hari yang sama; PR31758 milik dikshit-n yang dibuka lebih dulu merged_by danieldietzler."
+  },
+  {
+   "author_login": "wdp-2010",
+   "quote": "Alr, can you get me started on fixing this or are you gonna do it yourself, I sure as hell wanna help you or learn something by trying to fix it myself, is",
+   "issue_number": 23055,
+   "issue_url": "https://github.com/immich-app/immich/issues/23055",
+   "outcome": "Reporter-fix yang gagal: jrasm91 mengundang PR ('Feel free to take a shot at it', lalu 'Feel free to throw up a pull request'), tetapi tidak ada PR dari reporter; yang merged adalah PR26898 milik saurav61091 (merged_by jrasm91)."
+  },
+  {
+   "author_login": "MannXo",
+   "quote": "I can pick this up. Is it available?",
+   "issue_number": 31369,
+   "issue_url": "https://github.com/immich-app/immich/issues/31369",
+   "outcome": "YarosMallorca menyetujui ('yeah, just submit a PR!'), tetapi sekitar 40 menit kemudian jithendrabathala membuka PR31393 yang merged_by alextran1502; MannXo tidak membuka PR yang ter-cross-reference."
+  },
+  {
+   "author_login": "YinkaMetrics",
+   "quote": "I won't proceed with a PR from this workflow and am retracting my claim so someone else can pick this up.",
+   "issue_number": 29111,
+   "issue_url": "https://github.com/immich-app/immich/issues/29111",
+   "outcome": "Klaim ditarik sendiri setelah membaca panduan kontribusi: 'the project asks contributors not to open LLM-generated PRs.' Tidak ada PR darinya; PR29720 milik lorypota yang merged."
+  },
+  {
+   "author_login": "sparsh985",
+   "quote": "I’m also happy to take a look at this, if @lorypota hasn’t started already.",
+   "issue_number": 29111,
+   "issue_url": "https://github.com/immich-app/immich/issues/29111",
+   "outcome": "lorypota menjawab ia tetap mengerjakan dan menyelesaikan PR29720 yang merged_by danieldietzler; sparsh985 tidak membuka PR yang ter-cross-reference."
+  },
+  {
+   "author_login": "kyo5uke",
+   "quote": "On Safari (macOS/iOS), bulk downloads such as albums hang around 30% and the browser download never starts.",
+   "issue_number": 28316,
+   "issue_url": "https://github.com/immich-app/immich/issues/28316",
+   "outcome": "PR28827 miliknya closed tanpa merge. Dua PR lain untuk isu yang sama, PR29849 (ankit1324) dan PR30815 (MHJahanbakhsh), juga closed tanpa merge; isu ditutup bo0tzz tanpa PR merged yang ter-cross-reference di timeline."
+  },
+  {
+   "author_login": "deveshkolte",
+   "quote": "Hi, I'd like to work on this. I saw PR #29407 had a fix that got auto-closed due to the template issue — I can look at resubmitting a similar fix if that's",
+   "issue_number": 22985,
+   "issue_url": "https://github.com/immich-app/immich/issues/22985",
+   "outcome": "Tidak ada PR darinya yang ter-cross-reference dan tidak ada assign. Tiga PR lain (29407, 30523, 30555) closed tanpa merge sebelum PR31319 milik jake-bybee merged_by mertalev."
+  },
+  {
+   "author_login": "LashaJaparidze15",
+   "quote": "The **Transcode Videos** job (when not set to \"All videos\") skips assets with `visibility = hidden`.",
+   "issue_number": 22985,
+   "issue_url": "https://github.com/immich-app/immich/issues/22985",
+   "outcome": "PR29407 closed tanpa merge (disebut deveshkolte auto-closed karena masalah template); pola perbaikan yang sama baru merged pada percobaan keempat, PR31319 milik jake-bybee."
+  },
+  {
+   "author_login": "jmdlrg",
+   "quote": "Hi! I'd like to work on this, could you assign it to me? @tim-coutinho",
+   "issue_number": 30634,
+   "issue_url": "https://github.com/immich-app/immich/issues/30634",
+   "outcome": "Reporter tim-coutinho menjawab 'I don't have the power to assign, but go for it.' Tidak ada PR dari jmdlrg; PR30644 dan PR30733 dari orang lain closed tanpa merge, dan PR30787 milik nikhilpodila yang merged_by shenlong-tanwen."
+  },
+  {
+   "author_login": "djadji-gueye",
+   "quote": "fix a typo in two language in library.service.ts that printed an extra }",
+   "issue_number": 30727,
+   "issue_url": "https://github.com/immich-app/immich/issues/30727",
+   "outcome": "PR30736 miliknya closed tanpa merge; PR30742 milik ihmcsm yang dibuka malam berikutnya dengan perbaikan typo yang sama merged_by danieldietzler."
+  },
+  {
+   "author_login": "okxint",
+   "quote": "I can take a look at this. Looks like a deep link navigation issue where the router isn't replacing the current route when opening a new photo link",
+   "issue_number": 25689,
+   "issue_url": "https://github.com/immich-app/immich/issues/25689",
+   "outcome": "Tidak ada PR dari okxint. Lima PR outsider lain (27248, 27525, 27723, 27724, 27979) closed tanpa merge; isu ditutup setelah PR27971 milik bwees (MEMBER) self-merge, yang dikecualikan dari successful_claims."
+  },
+  {
+   "author_login": "Jtho28",
+   "quote": "Does anyone have a branch open already for this? I'm thinking I will pick this up but don't want to step on anyone's toes.",
+   "issue_number": 21279,
+   "issue_url": "https://github.com/immich-app/immich/issues/21279",
+   "outcome": "jrasm91 (MEMBER, juga reporter) menjawab 'Nope, feel free!', lalu Jtho28 melaporkan 'This is done, but I'm wondering if we really want to add a whole new 'people' key' — tetapi tidak ada PR darinya yang ter-cross-reference. Yang merged tujuh bulan kemudian adalah PR27452 milik timjonez (merged_by danieldietzler). tysoncung kemudian juga hanya meminta konteks tanpa membuka PR."
+  },
+  {
+   "author_login": "prajwalsangole777",
+   "quote": "Hi @looowizz, I’m interested in working on this task. Could you please confirm if there is a monetary reward for completing it?",
+   "issue_number": 22342,
+   "issue_url": "https://github.com/immich-app/immich/issues/22342",
+   "outcome": "zackpollard (MEMBER) menolak secara eksplisit: 'We do not allow monetary rewards to be applied to issues in our repo, so no, there will be no reward'. PR27717 milik marianwolf closed tanpa merge; yang merged adalah PR29754 milik santoshakil (MEMBER, self-assign), yang dikecualikan."
+  },
+  {
+   "author_login": "marianwolf",
+   "quote": "Add null return in AlbumService when both added and duplicates are empty,",
+   "issue_number": 22342,
+   "issue_url": "https://github.com/immich-app/immich/issues/22342",
+   "outcome": "PR27717 miliknya closed tanpa merge; santoshakil (MEMBER) self-assign pada 2026-07-08 dan PR29754-nya merged_by alextran1502, menutup jalur outsider untuk isu ini."
+  }
+ ],
+ "steps": [
+  "Jangan minta assign sama sekali: core berulang kali menulis 'just submit a PR, we don't assign issues.' (YarosMallorca pada #33930 dan #31369) dan menegur klaim bot akhil9tiet pada #34017. Langsung buka PR dengan 'Fixes #<nomor>' di body seperti benlukka #34035 untuk #34017 dan SynthReaper #33972 untuk #33930, yang keduanya merged_by agg23 tanpa assign.",
+  "Cek timeline CROSS_REFERENCED sebelum menulis kode untuk menghindari balapan buta: #31746 menerima tiga PR dalam satu hari, #31483 dua PR dalam ~90 menit, dan #22985 empat PR dengan diagnosis sama. Bila sudah ada PR outsider yang searah, PR baru hanya masuk akal bila scope atau diagnosisnya berbeda secara nyata (mis. jake-bybee #31319 menang pada percobaan keempat untuk #22985 setelah tiga PR sebelumnya closed), bukan duplikasi.",
+  "Ikuti resep diagnosa core yang ditulis di thread sebelum coding, karena PR yang merged mengikutinya secara harfiah: empat skenario medium test handleTagCleanup dari jrasm91 untuk #19618 yang dikerjakan MontejoJorge #22633, usulan kolom oauthBearerToken pada session dari jrasm91 untuk #29111 yang dikerjakan lorypota #29720, dan penunjuk file web/src/lib/utils.ts#L392-L397 dari meesfrensel untuk #31483.",
+  "Persempit perubahan ke satu titik yang disebut isu: SynthReaper #33972 hanya mengganti host menjadi path pada konstruksi geo URI di ExifMap (file yang ditautkan reporter pada #33930), TokenLimitExceeded #31609 hanya membatasi zoom maksimum 10x pada asset viewer untuk #31496, dan ihmcsm #30742 hanya menghapus kurung kurawal ekstra pada pesan log library.service.ts untuk #30727.",
+  "Sertakan bukti pengujian spesifik platform di PR, bukan checklist kosong: benlukka #34035 mencatat pengujian manual di iOS 27.2 dan secara eksplisit menandai Android tidak diuji karena perubahan iOS-specific; lorypota #29720 menyiapkan Keycloak lokal dan reporter frenzeldk mengonfirmasi 'your PR fixes this issue'; MateusNavarro77 #32503 menyertakan screenshot ink-splash ter-clipping untuk #32476.",
+  "Hindari tiga pola yang terlihat gagal di thread: klaim bot/instan berulang (akhil9tiet ditegur 'stop your bot lol' pada #34017), klaim tanpa PR lanjutan dalam waktu lama (Jtho28 pada #21279 melaporkan implementasi selesai tetapi tidak ada PR yang ter-cross-reference, digantikan timjonez tujuh bulan kemudian), dan tawaran berbayar atau PR hasil workflow LLM (prajwalsangole777 ditolak zackpollard pada #22342; YinkaMetrics menarik klaimnya pada #29111 setelah membaca larangan LLM-generated PR)."
+ ],
+ "caveats": [
+  "Seluruh 219 isu closed berlabel beginner yang ter-dedup berasal dari label 'good first issue'; label good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, dan help wanted menghasilkan 0 isu closed di repo ini, sehingga sampel sepenuhnya didominasi label tunggal itu dan diurutkan updated desc (beberapa isu lama seperti #8670 dari 2024 masuk karena baru saja di-update/ditutup).",
+  "successful_claims hanya berisi PR yang merged=True dan merged_by != penulis serta penulisnya bukan MEMBER/COLLABORATOR core. Yang dikecualikan: santoshakil #32460 untuk #8670 (MEMBER, self-merge), bwees #27971 untuk #25689 (MEMBER, self-merge), santoshakil #29754 untuk #22342 (MEMBER, merged_by alextran1502), dan timonrieger #28925 untuk #28709 (COLLABORATOR, masih open/stuck).",
+  "MateusNavarro77 #32476 adalah pola reporter-fix: ia reporter isu sekaligus penulis PR32494 (closed tanpa merge) dan PR32503 (merged_by agg23); ia tetap dimasukkan sebagai successful karena merged oleh orang lain, dengan catatan PR pertamanya gagal. Pola reporter-fix lain yang gagal adalah wdp-2010 pada #23055 (diundang core, tidak membuka PR) dan Jtho28 pada #21279 (melaporkan selesai tanpa PR ter-cross-reference).",
+  "Untuk mayoritas successful_claims tidak ada komentar klaim pra-PR dari penulis di thread (benlukka, SynthReaper, Dhruthiya, dikshit-n, saurav61091, TokenLimitExceeded, jake-bybee, nikhilpodila, ihmcsm, timjonez, justadityaraj), sehingga quote yang dipakai adalah verbatim dari body PR penulis; hanya lorypota, jithendrabathala, dan MontejoJorge yang quote-nya berasal dari komentar klaim penulis. Ini konsisten dengan pola dominan PR-first tanpa assign.",
+  "Cross-reference PR214 pada #31746 berasal dari repo lain (advisory oleh dux-nine) dan mengembalikan 404 pada endpoint pulls repo ini, sehingga tidak dihitung sebagai PR. Komentar santoshakil pada #28709 menyebut #28531 sebagai perbaikan, tetapi PR itu tidak muncul sebagai CROSS_REFERENCED pada #28709 dan tidak diambil detailnya secara sistematis.",
+  "#28316 ditutup bo0tzz tanpa PR merged yang ter-cross-reference di timeline dan tanpa komentar penutup yang menjelaskan resolusi; ketiga PR outsider untuk isu itu (28827, 29849, 30815) closed tanpa merge, sehingga jalur penutupannya tidak dapat diverifikasi dari data timeline sampel.",
+  "Status open/stuck dinilai saat pengambilan data (lingkungan Desember 2026): PR28925 milik timonrieger untuk #28709 masih open. Beberapa closed_at dan tanggal aktivitas isu memang berada di 2026 pada data API, konsisten dengan tanggal lingkungan saat pengambilan."
+ ]
+}

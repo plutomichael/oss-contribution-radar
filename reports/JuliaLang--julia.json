@@ -1,0 +1,234 @@
+{
+  "version": 4,
+  "repo": "JuliaLang/julia",
+  "sample_scope": "Labelled (bukan fallback): Search API `repo:JuliaLang/julia is:issue is:closed` per label, sort updated desc, pace 2.2s + retry 403. Total_count: good first issue=448, help wanted=595, good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter=0. Union >=8 sehingga diambil 20 union terbaru (updated 2026-10-13 s.d. 2026-12-09). 17/20 berlabel good first issue, sisanya help wanted saja (#47706, #60479, #9668, #11234, #35852, #11522 sebagian overlap) — lihat labels per issue pada timeline sampel.",
+  "sampled_issue_numbers": [
+    39938,
+    47706,
+    52772,
+    63218,
+    52641,
+    34761,
+    33666,
+    50872,
+    57072,
+    60479,
+    24624,
+    9668,
+    28993,
+    51020,
+    7283,
+    11234,
+    35852,
+    11522,
+    34072,
+    20286
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan: tanpa claim/assign sama sekali. Pada 20 issue sampel tidak ada satu pun event ASSIGNED pada timeline (per_page=100) dan semua assignees kosong pada snapshot; komentar klaim tekstual berulang kali dialihkan maintainer — LilithHafner pada #47706: “You can! Anyone can :) You don't need anyone's permission”, vchuravy pada #63218 menolak assign, StefanKarpinski pada #34072: “No need to \\\"call it\\\" just make a PR!”. CONTRIBUTING.md menegaskan hal yang sama: rarely assign, jangan cookie-licking, buka PR langsung dan paralel boleh. Penutupan sampel sangat miring ke batch maintainer Okt–Des 2026: KristofferC/vtjnash menutup issue-issue tua 2014–2020 (#11234 umbrella docs, #35852 build errors, #11522 Rational, #34072, #20286) sebagai sudah teratasi/outdated/terpecah ke issue spesifik, dan banyak PR baru menutup issue lama sekaligus (#33666 via raman118 #65067, #34761 via raman118 #65068, #52641 via raman118 #65095, #39938/#52772 via kukanggg89, #57072 via RohitYandigeri #64107 setelah dua PR pendahulu gagal, #28993 via RohitYandigeri #64114). Klaim gagal/superseded menonjol: divyaS09 dan vishal2005025 (#39938), Aryankankurti/akshat-lakhera/NginxL (#47706; vtjnash menutup dengan “Fixed by #52157” milik BioTurboNick), xiao115255 (#52772), wofiporia (#63218, lalu nol0gin merged dengan kredit patch Hriday13), 11happy (#52641; PR GregPlowman hanya merged di fork-nya), generationzcode (#33666, PR parsial jaideep-seth/Delta456/ArunS-tack merged bertahun-tahun tanpa menutup issue), Jay-sanjay (#50872, awalnya PR ke fork sendiri), JimCircadian+xingzihai (#57072). PR parsial yang merged tetapi tidak terminal juga ada pada #11522 (Liozou #35492). Dikeluarkan dari klaim sukses: self-merge/kerja core KristofferC pada #60479 (#60490/#60514/#60515/#60599/#60678, merged_by=KristofferC sendiri) dan tanmaykm #9668 (author core historis, merged ViralBShah). Tidak ditemukan bot yang claim/assign; opensource-fork-sync[bot] hanya muncul sebagai referenced setelah close (#52641, #34761, #51020). Tidak ada reporter-fix terminal: reporter (#51020 ericphanson, #52641 stevengj) hanya memberi petunjuk lokasi/patch yang disarankan, penyelesaian datang dari kontributor lain.",
+  "how_take": {
+    "claim": "Jangan claim. Komentar “I would like to work on this / Please assign” tidak menghasilkan assignment pada sampel (#39938 divyaS09, #47706 Aryankankurti/akshat-lakhera, #63218 abarnaanbazhagan2727 ditolak vchuravy). CONTRIBUTING.md: “There's no need to ask for permission or comment that you're planning to work on it—just start working and submit your PR when ready.”",
+    "assign": "Praktis tidak dipakai untuk kontributor baru: 0 event assigned dari 20 timeline sampel, assignees kosong semua. “We rarely assign issues to contributors, especially not to new contributors.” Pendekatan paralel dari beberapa orang eksplisit diizinkan.",
+    "pr": "Fork JuliaLang/julia, build dari source, rebase sering, lalu buka PR langsung ke repo upstream (bukan hanya fork — kegagalan #52641 GregPlowman dan #50872 Jay-sanjay awal). Sertakan reproduksi minimal + versioninfo(); untuk bug sertakan test regresi. Jika ada kontribusi AI substantif wajib disclose detailnya dan review semua perubahan sendiri sebelum membuka PR (CONTRIBUTING.md [!IMPORTANT]).",
+    "close": "Umumnya ditutup maintainer/committer yang merge PR-nya (vtjnash, aviatesk, IanButterworth, adienes, JeffBezanson, fredrikekre) atau ditutup KristofferC sebagai outdated/umbrella yang sudah terpecah (#11234, #11522, #20286, #35852). PR yang merged parsial tidak otomatis menutup issue lama (#33666, #11522)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "twistedcubic",
+      "quote": "use empirically found threshold to speed up issubset by creating Set",
+      "issue_number": 24624,
+      "issue_url": "https://github.com/JuliaLang/julia/issues/24624",
+      "pr_number": 26198,
+      "pr_url": "https://github.com/JuliaLang/julia/pull/26198"
+    },
+    {
+      "author_login": "ArunS-tack",
+      "quote": "I would like to take up this issue to update the documentation. I am new to Open Source and Julia. Any help would be appreciated.",
+      "issue_number": 33666,
+      "issue_url": "https://github.com/JuliaLang/julia/issues/33666",
+      "pr_number": 39609,
+      "pr_url": "https://github.com/JuliaLang/julia/pull/39609"
+    },
+    {
+      "author_login": "SwayamBorateIIT",
+      "quote": "I would like to work on this issue.",
+      "issue_number": 51020,
+      "issue_url": "https://github.com/JuliaLang/julia/issues/51020",
+      "pr_number": 63942,
+      "pr_url": "https://github.com/JuliaLang/julia/pull/63942"
+    },
+    {
+      "author_login": "lgoettgens",
+      "quote": "Show documentation for the latest prerelease",
+      "issue_number": 50872,
+      "issue_url": "https://github.com/JuliaLang/julia/issues/50872",
+      "pr_number": 62611,
+      "pr_url": "https://github.com/JuliaLang/julia/pull/62611"
+    },
+    {
+      "author_login": "RohitYandigeri",
+      "quote": "strings: implement `String` constructor for arbitrary iterables",
+      "issue_number": 57072,
+      "issue_url": "https://github.com/JuliaLang/julia/issues/57072",
+      "pr_number": 64107,
+      "pr_url": "https://github.com/JuliaLang/julia/pull/64107"
+    },
+    {
+      "author_login": "RohitYandigeri",
+      "quote": "bitarray: fast chunk-wise cmp and isless for BitVector",
+      "issue_number": 28993,
+      "issue_url": "https://github.com/JuliaLang/julia/issues/28993",
+      "pr_number": 64114,
+      "pr_url": "https://github.com/JuliaLang/julia/pull/64114"
+    },
+    {
+      "author_login": "raman118",
+      "quote": "docs: Improve REPL help for punctuation",
+      "issue_number": 33666,
+      "issue_url": "https://github.com/JuliaLang/julia/issues/33666",
+      "pr_number": 65067,
+      "pr_url": "https://github.com/JuliaLang/julia/pull/65067"
+    },
+    {
+      "author_login": "raman118",
+      "quote": "docs: Clarify callable lookup in methods",
+      "issue_number": 34761,
+      "issue_url": "https://github.com/JuliaLang/julia/issues/34761",
+      "pr_number": 65068,
+      "pr_url": "https://github.com/JuliaLang/julia/pull/65068"
+    },
+    {
+      "author_login": "raman118",
+      "quote": "base: Check identifier normalization for symbols",
+      "issue_number": 52641,
+      "issue_url": "https://github.com/JuliaLang/julia/issues/52641",
+      "pr_number": 65095,
+      "pr_url": "https://github.com/JuliaLang/julia/pull/65095"
+    },
+    {
+      "author_login": "nol0gin",
+      "quote": "codegen: coerce float<->pointer bitcasts through an integer",
+      "issue_number": 63218,
+      "issue_url": "https://github.com/JuliaLang/julia/issues/63218",
+      "pr_number": 65151,
+      "pr_url": "https://github.com/JuliaLang/julia/pull/65151"
+    },
+    {
+      "author_login": "kukanggg89",
+      "quote": "Add hint for transpose/adjoint MethodError pointing to permutedims",
+      "issue_number": 39938,
+      "issue_url": "https://github.com/JuliaLang/julia/issues/39938",
+      "pr_number": 65472,
+      "pr_url": "https://github.com/JuliaLang/julia/pull/65472"
+    },
+    {
+      "author_login": "kukanggg89",
+      "quote": "IRShow: suppress misleading `::Any` on unused SSA values",
+      "issue_number": 52772,
+      "issue_url": "https://github.com/JuliaLang/julia/issues/52772",
+      "pr_number": 65524,
+      "pr_url": "https://github.com/JuliaLang/julia/pull/65524"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "divyaS09",
+      "quote": "I would like to contribute to resolving this issue. Please assign this issue to me.",
+      "issue_number": 39938,
+      "issue_url": "https://github.com/JuliaLang/julia/issues/39938",
+      "outcome": "Klaim assign tanpa PR lanjutan; issue akhirnya ditutup via PR kukanggg89 #65472 (merged adienes), setelah PR vishal2005025 #60536 juga tidak merged."
+    },
+    {
+      "author_login": "Aryankankurti",
+      "quote": "Hi, I’d like to work on improving the docstring for reinterpret.",
+      "issue_number": 47706,
+      "issue_url": "https://github.com/JuliaLang/julia/issues/47706",
+      "outcome": "Diberi izin terbuka oleh reporter LilithHafner tetapi tidak ada PR darinya; klaim serupa akshat-lakhera dan PR NginxL #65492 juga tidak merged. vtjnash menutup: “Fixed by #52157” (BioTurboNick, merged vtjnash)."
+    },
+    {
+      "author_login": "abarnaanbazhagan2727",
+      "quote": "@YuanchengJiang i would like to work on this plz assign it to me",
+      "issue_number": 63218,
+      "issue_url": "https://github.com/JuliaLang/julia/issues/63218",
+      "outcome": "Assign ditolak vchuravy (“We don't assign work to contributors”); tidak ada PR darinya. Diselesaikan nol0gin #65151."
+    },
+    {
+      "author_login": "wofiporia",
+      "quote": "Should we fix codegen to bitcast float→int→ptr (consistent with runtime jl_bitcast), or should we throw an error in codegen when the source is float?",
+      "issue_number": 63218,
+      "issue_url": "https://github.com/JuliaLang/julia/issues/63218",
+      "outcome": "PR #63240 closed tanpa merge; digantikan nol0gin #65151 yang merged IanButterworth dan memberi kredit patch codegen kepada Hriday13 dari thread issue."
+    },
+    {
+      "author_login": "xiao115255",
+      "quote": "IRShow: suppress misleading `::Any` on unused SSA values",
+      "issue_number": 52772,
+      "issue_url": "https://github.com/JuliaLang/julia/issues/52772",
+      "outcome": "PR #63497 closed tanpa merge; pendekatan yang sama merged sebagai kukanggg89 #65524 (merged vtjnash)."
+    },
+    {
+      "author_login": "11happy",
+      "quote": "This pull request fixes #52641, `Base.isidentifier` lack Unicode normalization checks, leading to inconsistencies in symbol validation and display",
+      "issue_number": 52641,
+      "issue_url": "https://github.com/JuliaLang/julia/issues/52641",
+      "outcome": "PR [RFC] #52735 closed tanpa merge. Upaya lain GregPlowman hanya merged di fork pribadinya (ditandai stevengj 2026). Terminal: raman118 #65095."
+    },
+    {
+      "author_login": "generationzcode",
+      "quote": "I'm a beginner at contributing to julia. But I guess I'm working on my first task...",
+      "issue_number": 33666,
+      "issue_url": "https://github.com/JuliaLang/julia/issues/33666",
+      "outcome": "PR #33733 closed tanpa merge; beberapa PR parsial lain merged bertahun-tahun kemudian tanpa menutup checklist issue. Terminal: raman118 #65067 (2026)."
+    },
+    {
+      "author_login": "Jay-sanjay",
+      "quote": "Yes sir , that sounds interesting I would like to work on it sir.",
+      "issue_number": 50872,
+      "issue_url": "https://github.com/JuliaLang/julia/issues/50872",
+      "outcome": "PR awal hanya ke fork Jay-sanjay/julia dan dinilai mortenpi tidak benar/tidak parse; PR upstream #51329 closed tanpa merge. Terminal: lgoettgens #62611 dengan pendekatan lebih sederhana."
+    },
+    {
+      "author_login": "JimCircadian",
+      "quote": "Looking at implementing this, but as it's my first Julia contribution happy to take a steer on things I'm almost certainly overlooking.",
+      "issue_number": 57072,
+      "issue_url": "https://github.com/JuliaLang/julia/issues/57072",
+      "outcome": "PR WIP #59683 masih open/stalled saat fetch dan VanitasCodes menyatakan akan membuka PR bersih tetapi tidak ada PR darinya; xingzihai #61475 juga tidak merged. Terminal: RohitYandigeri #64107."
+    },
+    {
+      "author_login": "jamesonquinn",
+      "quote": "https://github.com/JuliaLang/julia/pull/20965 starts this... if this looks good, I'll keep doing it.",
+      "issue_number": 20286,
+      "issue_url": "https://github.com/JuliaLang/julia/issues/20286",
+      "outcome": "PR pemecahan bitarray #20963 closed tanpa merge; issue ditutup KristofferC 2026 sebagai outdated (test terkait sudah pindah repo/runner berubah)."
+    },
+    {
+      "author_login": "nakul-shahdadpuri",
+      "quote": "I would like to work on this issue.",
+      "issue_number": 34072,
+      "issue_url": "https://github.com/JuliaLang/julia/issues/34072",
+      "outcome": "Klaim tanpa PR; StefanKarpinski menjawab tidak perlu call it, buat PR saja. KristofferC menutup 2026 karena sudah diperbaiki mlechu #57268 untuk laporan duplikat #56936."
+    },
+    {
+      "author_login": "ketgg",
+      "quote": "Hey @stevengj I made the above changes as suggested and added a test, but the build process fails due to segmentation fault.",
+      "issue_number": 52641,
+      "issue_url": "https://github.com/JuliaLang/julia/issues/52641",
+      "outcome": "Percobaan fix sesuai saran reporter gagal build (segfault, log terlampir) dan tidak berlanjut menjadi PR upstream yang merged; terminal tetap raman118 #65095 dua tahun kemudian."
+    }
+  ],
+  "steps": [
+    "Ambil issue good first issue/help wanted yang petunjuk file dan patch-nya sudah konkret di body/komentar (pola #39938 menunjuk base/errorshow.jl, #52641 saran patch ~5 baris dari stevengj, #33666 teks doc dari doc/src/base/punctuation.md per mbauman) — tapi verifikasi dulu issue belum dikerjakan PR paralel di timeline CROSS_REFERENCED, karena klaim lisan tidak mengunci apa pun.",
+    "Fork JuliaLang/julia (bukan fork orang lain), build sumber lokal sesuai README/CONTRIBUTING dan rebase sering; untuk crash gunakan build debug (`make debug` menghasilkan usr/bin/julia-debug, jalur yang gagal pada percobaan ketgg di #52641). Buka PR ke upstream JuliaLang/julia — PR yang hanya merged di fork (GregPlowman pada #52641, Jay-sanjay awal pada #50872) tidak menyelesaikan issue.",
+    "Jangan tulis komentar claim/assign; langsung kerjakan dan buka PR bahkan bila orang lain sedang mencoba pendekatan yang sama (kebijakan anti-cookie-licking di CONTRIBUTING.md). Sertakan reproduksi minimal yang bisa dipaste ke REPL + versioninfo(), sesuai format bug report repo.",
+    "Disclose kontribusi AI substantif dengan detail dan review seluruh perubahan sendiri sebelum membuka PR (peringatan [!IMPORTANT] CONTRIBUTING.md); PR #65095 raman118 menandai “Assisted-by: AI USED” dan tetap merged setelah direview committer.",
+    "Tambahkan test regresi di area yang sama (docs: contoh yang bisa dijalankan seperti pada basedocs.jl untuk #33666; REPL shell-mode pada #51020 menyertakan kasus dir selain env) dan harapkan merge dilakukan committer pihak ketiga (vtjnash/aviatesk/IanButterworth/adienes) — issue lama sering hanya tertutup setelah PR terminal, bukan PR parsial."
+  ],
+  "caveats": [
+    "Search API sempat 403 secondary rate-limit (label easy pickings, 5x retry dengan backoff 2.2s+ sebelum berhasil); total_count label lain yang dilaporkan 0 bisa terpengaruh bila rate-limit kambuh, tetapi good first issue=448 dan help wanted=595 diperoleh jelas sehingga sampel labelled tetap valid.",
+    "Timeline dan komentar diambil per_page=100 tanpa paginasi lanjutan; pada sampel tidak ada issue yang menembus batas itu pada event relevan (komentar terbanyak #11522=48), tetapi event assigned sangat awal pada issue 2014–2015 berpotensi terpotong bila melebihi 100 event.",
+    "Status core disimpulkan dari pola merged_by/closed_by berulang dan self-merge, bukan API membership (tidak dicek): vtjnash, KristofferC, JeffBezanson, aviatesk, IanButterworth, adienes, fredrikekre, fingolfin diperlakukan sebagai committer/resolver; tanmaykm dikeluarkan sebagai author core historis pada #9668. lgoettgens dan raman118/kukanggg89/RohitYandigeri diperlakukan non-core karena PR mereka di-merge pihak ketiga dan mereka tidak muncul sebagai closer/labeler di sampel — bila salah satu ternyata core, jumlah klaim sukses non-core menyusut tetapi pola tanpa-assign tidak berubah.",
+    "Sampel newest-updated sangat miring ke batch penutupan Okt–Des 2026 (banyak issue 2014–2020 ditutup KristofferC/vtjnash berdekatan, PR raman118/kukanggg89/RohitYandigeri mengerjakan banyak issue lama sekaligus); pola ini membuktikan jalur PR-langsung bekerja, tetapi bukan laju penyelesaian tipikal sepanjang tahun.",
+    "Cross-reference lintas-repo dikeluarkan dari klaim: Distributed.jl #161 dan Pkg.jl #4908 pada #60479, docs.julialang.org #67 pada #50872, Ratios.jl/FastRationals.jl pada #11522; hanya PR JuliaLang/julia/pull/* yang dihitung. PR #52157 (BioTurboNick, relevan #47706) dan #57268 (mlechu, relevan duplikat #34072) diambil langsung karena hanya disebut di komentar penutup, bukan timeline cross-reference.",
+    "Sebagian “failed claim” adalah kegagalan PR yang digantikan PR lain dengan pendekatan sama (xiao115255→kukanggg89, wofiporia→nol0gin yang mengkredit Hriday13), bukan penolakan personal; dan PR parsial yang merged (#33824, #34035, #35492) tidak dicantumkan sebagai successful_claims terminal melainkan dicatat di narasi."
+  ]
+}

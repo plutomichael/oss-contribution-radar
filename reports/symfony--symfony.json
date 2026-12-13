@@ -1,0 +1,275 @@
+{
+  "version": 4,
+  "repo": "symfony/symfony",
+  "sample_scope": "Search API is:issue is:closed sort updated desc; 9 label beginner dicoba satu per satu, hanya 'good first issue' (956) dan 'help wanted' (963) yang nonzero dan keduanya overlap pada 20 teratas; 20 merged-unique terbaru",
+  "sampled_issue_numbers": [
+    68603,
+    68519,
+    64481,
+    67434,
+    64490,
+    64499,
+    53012,
+    64510,
+    65569,
+    67416,
+    66100,
+    66093,
+    67426,
+    67419,
+    67422,
+    67420,
+    67431,
+    67430,
+    64516,
+    67428
+  ],
+  "confidence": "medium",
+  "narrative": "Dari 20 issue tertutup berlabel beginner terbaru (diperbarui Okt–Des 2026), semuanya adalah issue bot carsonbot 'Missing translations' berlabel Good first issue + Help wanted + Missing translations, bukan issue kode umum. Pola dominannya: tidak ada assignment sama sekali (assignees kosong dan tidak ada event assigned pada 20 issue), melainkan klaim informal satu baris oleh native speaker bahasa terkait lalu PR dibuka menit–jam kemudian, di-merge core nicolas-grekas, lalu issue ditutup nicolas-grekas atau carsonbot. Syarat native speaker di badan issue adalah gerbang kerasnya: batch PR non-native sadiqk2 pada 2026-08-07 (65200, 65205, 65211, 65216, 65218, 65227) semuanya ditutup tanpa merge dalam ±20 menit, dan issue-issue itu baru selesai ketika native speaker membuka PR pengganti (mis. dbuhonov, hrabosh, oriko9, ikerib). Klaim tanpa PR lanjutan (aetxebeste 2024, romeovegvari, lazerg, kasevvlad) tidak mengunci issue — kontributor lain tetap bisa menyelesaikan. Satu-satunya issue tanpa PR merged adalah duplikat Armenia #68519 yang ditutup carsonbot; PR rilis fabpot yang self-merge (#67839–#67841) muncul sebagai cross-reference sesudah penutupan dan dikeluarkan dari analisis sebagai core self-merge.",
+  "how_take": {
+    "claim": "Klaim berupa komentar satu baris sebagai native speaker bahasa issue, sering diikuti PR dalam hitungan menit: edmer664 'I'll take this and open a PR shortly.' lalu PR 2 menit kemudian di #67434, alkinbg di #67419, lukaszkrakowiak 'I get this one' di #67428. Sebagian kontributor langsung membuka PR tanpa komentar klaim (hrabosh, KalimeroMK, sogav21, HypeMC). Komentar carsonbot juga mem-ping kontributor bahasa itu sebelumnya (#64481, #53012, #65569) dan klaim sesudah ping itu yang berlanjut ke PR.",
+    "assign": "Tidak ada assignment formal pada satu pun dari 20 issue (assignees kosong, tidak ada event ASSIGNED di timeline). Jangan menunggu ditugaskan: pola yang bekerja adalah klaim komentar singkat, lalu langsung PR; maintainer tidak menugaskan dari sampel ini.",
+    "pr": "PR menargetkan branch yang tertulis di badan issue (6.4 untuk hampir semua; 7.4 khusus #68603) dan hanya mengedit file .xlf yang terdaftar: meninjau string berstatus needs-review-translation, memperbaiki yang perlu, menghapus marker review, menjaga gaya/indentation yang ada. Judul mengikuti pola '[Form][Validator] Review <bahasa> translations' dan badan PR memakai tabel template Symfony dengan 'Fix #<issue>'. PR non-native ditutup tanpa merge; PR native speaker di-merge core nicolas-grekas, biasanya dalam 1 hari.",
+    "close": "Merge dan penutupan dilakukan core nicolas-grekas (sebagian diteruskan/ditutup bot carsonbot sesudahnya); author PR tidak pernah menjadi merger pada kasus yang dihitung. PR rilis fabpot yang self-merge dan cross-reference eksternal TanbirRamim/open-source-radar#457 di #66100 dikeluarkan sebagai core/self-merge yang tidak relevan."
+  },
+  "successful_claims": [
+    {
+      "author_login": "asxxb",
+      "quote": "I'd like to work on this issue.",
+      "issue_number": 68603,
+      "issue_url": "https://github.com/symfony/symfony/issues/68603",
+      "pr_number": 68604,
+      "pr_url": "https://github.com/symfony/symfony/pull/68604"
+    },
+    {
+      "author_login": "dbuhonov",
+      "quote": "i can do it",
+      "issue_number": 64481,
+      "issue_url": "https://github.com/symfony/symfony/issues/64481",
+      "pr_number": 68496,
+      "pr_url": "https://github.com/symfony/symfony/pull/68496"
+    },
+    {
+      "author_login": "edmer664",
+      "quote": "I'll take this and open a PR shortly.",
+      "issue_number": 67434,
+      "issue_url": "https://github.com/symfony/symfony/issues/67434",
+      "pr_number": 68407,
+      "pr_url": "https://github.com/symfony/symfony/pull/68407"
+    },
+    {
+      "author_login": "hrabosh",
+      "quote": "I reviewed all 36 flagged Czech strings in the Form and Validator catalogs as a native Czech speaker.",
+      "issue_number": 64490,
+      "issue_url": "https://github.com/symfony/symfony/issues/64490",
+      "pr_number": 68319,
+      "pr_url": "https://github.com/symfony/symfony/pull/68319"
+    },
+    {
+      "author_login": "oriko9",
+      "quote": "I'm a native Hebrew speaker and I would like to work on this translation issue on both files, I will open a PR for branch 6.4.",
+      "issue_number": 64499,
+      "issue_url": "https://github.com/symfony/symfony/issues/64499",
+      "pr_number": 68289,
+      "pr_url": "https://github.com/symfony/symfony/pull/68289"
+    },
+    {
+      "author_login": "ikerib",
+      "quote": "I'm a native Basque speaker and I'll take care of this one.",
+      "issue_number": 53012,
+      "issue_url": "https://github.com/symfony/symfony/issues/53012",
+      "pr_number": 68269,
+      "pr_url": "https://github.com/symfony/symfony/pull/68269"
+    },
+    {
+      "author_login": "TiagoCruz1224",
+      "quote": "I'm a native European Portuguese speaker",
+      "issue_number": 64510,
+      "issue_url": "https://github.com/symfony/symfony/issues/64510",
+      "pr_number": 68222,
+      "pr_url": "https://github.com/symfony/symfony/pull/68222"
+    },
+    {
+      "author_login": "turgunovabb1",
+      "quote": "Hi! I'm a native Uzbek speaker and I'd like to work on this.",
+      "issue_number": 65569,
+      "issue_url": "https://github.com/symfony/symfony/issues/65569",
+      "pr_number": 68151,
+      "pr_url": "https://github.com/symfony/symfony/pull/68151"
+    },
+    {
+      "author_login": "isihussain",
+      "quote": "Reviewed translations for Albanian (sq) in `validators.sq.xlf` and removed the `needs-review-translation` state attributes for the 14 verified entries.",
+      "issue_number": 67416,
+      "issue_url": "https://github.com/symfony/symfony/issues/67416",
+      "pr_number": 68085,
+      "pr_url": "https://github.com/symfony/symfony/pull/68085"
+    },
+    {
+      "author_login": "connorhu",
+      "quote": "I reviewed the translations and marked them as reviewed.",
+      "issue_number": 66100,
+      "issue_url": "https://github.com/symfony/symfony/issues/66100",
+      "pr_number": 68071,
+      "pr_url": "https://github.com/symfony/symfony/pull/68071"
+    },
+    {
+      "author_login": "Victor-369",
+      "quote": "Hello, I'll work on this.",
+      "issue_number": 66093,
+      "issue_url": "https://github.com/symfony/symfony/issues/66093",
+      "pr_number": 67989,
+      "pr_url": "https://github.com/symfony/symfony/pull/67989"
+    },
+    {
+      "author_login": "KalimeroMK",
+      "quote": "I am a native Macedonian speaker.",
+      "issue_number": 67426,
+      "issue_url": "https://github.com/symfony/symfony/issues/67426",
+      "pr_number": 67962,
+      "pr_url": "https://github.com/symfony/symfony/pull/67962"
+    },
+    {
+      "author_login": "alkinbg",
+      "quote": "I’m a native Bulgarian speaker and I’ll take this one.",
+      "issue_number": 67419,
+      "issue_url": "https://github.com/symfony/symfony/issues/67419",
+      "pr_number": 67866,
+      "pr_url": "https://github.com/symfony/symfony/pull/67866"
+    },
+    {
+      "author_login": "sogav21",
+      "quote": "Native Greek speaker; prepared with AI assistance (Cursor) and reviewed by me.",
+      "issue_number": 67422,
+      "issue_url": "https://github.com/symfony/symfony/issues/67422",
+      "pr_number": 67795,
+      "pr_url": "https://github.com/symfony/symfony/pull/67795"
+    },
+    {
+      "author_login": "HypeMC",
+      "quote": "[Form] Review Croatian translations",
+      "issue_number": 67420,
+      "issue_url": "https://github.com/symfony/symfony/issues/67420",
+      "pr_number": 67773,
+      "pr_url": "https://github.com/symfony/symfony/pull/67773"
+    },
+    {
+      "author_login": "Trysha-rbrn",
+      "quote": "Fix #67430, Fix #67431",
+      "issue_number": 67431,
+      "issue_url": "https://github.com/symfony/symfony/issues/67431",
+      "pr_number": 67675,
+      "pr_url": "https://github.com/symfony/symfony/pull/67675"
+    },
+    {
+      "author_login": "Trysha-rbrn",
+      "quote": "Fix #67430, Fix #67431",
+      "issue_number": 67430,
+      "issue_url": "https://github.com/symfony/symfony/issues/67430",
+      "pr_number": 67675,
+      "pr_url": "https://github.com/symfony/symfony/pull/67675"
+    },
+    {
+      "author_login": "mikocevar",
+      "quote": "I'll cover this.",
+      "issue_number": 64516,
+      "issue_url": "https://github.com/symfony/symfony/issues/64516",
+      "pr_number": 67676,
+      "pr_url": "https://github.com/symfony/symfony/pull/67676"
+    },
+    {
+      "author_login": "lukaszkrakowiak",
+      "quote": "I get this one",
+      "issue_number": 67428,
+      "issue_url": "https://github.com/symfony/symfony/issues/67428",
+      "pr_number": 67674,
+      "pr_url": "https://github.com/symfony/symfony/pull/67674"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "sadiqk2",
+      "quote": "Note: I am not a native speaker — the review is anchored on the catalog's established entries; happy to adjust any wording that native speakers flag.",
+      "issue_number": 64481,
+      "issue_url": "https://github.com/symfony/symfony/issues/64481",
+      "outcome": "PR #65200 dibuka sekaligus dengan batch PR serupa lalu ditutup tanpa merge pada 2026-08-07; issue kemudian diselesaikan PR native speaker dbuhonov #68496 yang di-merge nicolas-grekas"
+    },
+    {
+      "author_login": "sadiqk2",
+      "quote": "Note: I am not a native speaker — the review is anchored on the catalog's established entries; happy to adjust any wording that native speakers flag.",
+      "issue_number": 64490,
+      "issue_url": "https://github.com/symfony/symfony/issues/64490",
+      "outcome": "PR #65205 ditutup tanpa merge pada 2026-08-07; issue kemudian diselesaikan PR native speaker hrabosh #68319 yang di-merge nicolas-grekas"
+    },
+    {
+      "author_login": "sadiqk2",
+      "quote": "Note: I am not a native speaker — the review is anchored on the catalog's established entries; happy to adjust any wording that native speakers flag.",
+      "issue_number": 64499,
+      "issue_url": "https://github.com/symfony/symfony/issues/64499",
+      "outcome": "PR #65211 ditutup tanpa merge pada 2026-08-07; issue kemudian diselesaikan PR native speaker oriko9 #68289 yang di-merge nicolas-grekas"
+    },
+    {
+      "author_login": "sadiqk2",
+      "quote": "Note: I am not a native speaker — the review is anchored on the catalog's established entries; happy to adjust any wording that native speakers flag.",
+      "issue_number": 53012,
+      "issue_url": "https://github.com/symfony/symfony/issues/53012",
+      "outcome": "PR #65227 ditutup tanpa merge pada 2026-08-07; issue kemudian diselesaikan PR native speaker ikerib #68269 yang di-merge nicolas-grekas"
+    },
+    {
+      "author_login": "sadiqk2",
+      "quote": "Note: I am not a native speaker — the review is anchored on the catalog's established entries; happy to adjust any wording that native speakers flag.",
+      "issue_number": 64510,
+      "issue_url": "https://github.com/symfony/symfony/issues/64510",
+      "outcome": "PR #65216 ditutup tanpa merge pada 2026-08-07; issue kemudian diselesaikan PR native speaker TiagoCruz1224 #68222 yang di-merge nicolas-grekas"
+    },
+    {
+      "author_login": "sadiqk2",
+      "quote": "Note: I am not a native speaker — the review is anchored on the catalog's established entries; happy to adjust any wording that native speakers flag.",
+      "issue_number": 64516,
+      "issue_url": "https://github.com/symfony/symfony/issues/64516",
+      "outcome": "PR #65218 ditutup tanpa merge pada 2026-08-07; issue kemudian diselesaikan PR native speaker mikocevar #67676 yang di-merge nicolas-grekas"
+    },
+    {
+      "author_login": "aetxebeste",
+      "quote": "I'll do this translation.",
+      "issue_number": 53012,
+      "issue_url": "https://github.com/symfony/symfony/issues/53012",
+      "outcome": "Klaim 2024-05-01 tanpa PR lanjutan yang ter-cross-reference; issue baru diselesaikan ikerib lewat PR #68269 pada 2026-11-19"
+    },
+    {
+      "author_login": "romeovegvari",
+      "quote": "I'm a native hungarian speaker. Can I pick this up?",
+      "issue_number": 66100,
+      "issue_url": "https://github.com/symfony/symfony/issues/66100",
+      "outcome": "Klaim 2026-10-07 tanpa PR dari pengklaim; issue diselesaikan connorhu lewat PR #68071 yang di-merge nicolas-grekas"
+    },
+    {
+      "author_login": "lazerg",
+      "quote": "Hi, I am happy to help. I will take if you want",
+      "issue_number": 65569,
+      "issue_url": "https://github.com/symfony/symfony/issues/65569",
+      "outcome": "Klaim setelah ping carsonbot tanpa PR lanjutan; issue diselesaikan turgunovabb1 lewat PR #68151"
+    },
+    {
+      "author_login": "kasevvlad",
+      "quote": "I'd like to work on this. The translations will be reviewed by a native Uzbek speaker who is helping me, and I'll open the PR against 6.4.",
+      "issue_number": 65569,
+      "issue_url": "https://github.com/symfony/symfony/issues/65569",
+      "outcome": "Klaim tanpa PR lanjutan dari pengklaim; issue diselesaikan turgunovabb1 lewat PR #68151 yang di-merge nicolas-grekas"
+    }
+  ],
+  "steps": [
+    "Pilih issue 'Missing translations' carsonbot untuk bahasa yang benar-benar kamu kuasai sebagai native speaker, dan hanya kerjakan file .xlf yang terdaftar di badan issue (Form/Validator/Security per bahasa).",
+    "Komentari klaim satu baris sebagai native speaker bahasa itu (pola asxxb/edmer664/alkinbg), lalu langsung buat PR — tidak ada assignment yang akan diberikan maintainer.",
+    "Targetkan branch persis seperti tertulis di issue (6.4 pada hampir semua sampel; 7.4 untuk #68603), tinjau string needs-review-translation terhadap entri katalog yang sudah reviewed, perbaiki seperlunya, dan hapus marker review-nya.",
+    "Buka PR dengan judul pola '[Form][Validator] Review <bahasa> translations', isi tabel template Symfony (Branch/Bug fix?/Issues: Fix #…) dan sebutkan di badan PR bahwa kamu native speaker serta string mana yang diubah/dikonfirmasi.",
+    "Tunggu merge oleh nicolas-grekas lalu penutupan issue oleh nicolas-grekas/carsonbot; PR non-native (batch sadiqk2) menunjukkan klaim tanpa keahlian bahasa native akan ditutup tanpa merge."
+  ],
+  "caveats": [
+    "Sampel sangat sempit: 20 issue beginner-labelled terbaru yang tertutup semuanya issue bot carsonbot 'Missing translations' (Okt–Des 2026), jadi pola ini tidak membuktikan perilaku untuk issue kode non-terjemahan di symfony/symfony.",
+    "Label lain yang dicoba (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter) berjumlah 0 pada query closed tersebut; hanya 'good first issue' dan 'help wanted' yang nonzero dan keduanya overlap.",
+    "Tidak ditemukan assignment, core-as-author, maupun reporter-fix pada sampel; reporter semua issue adalah bot carsonbot. PR rilis fabpot self-merge (#67839–#67841) dan PR eksternal open-source-radar#457 dikecualikan.",
+    "#68519 (Armenia, duplikat #64481) ditutup carsonbot completed tanpa komentar, klaim, atau PR pada datanya, dan PR sukses #68496 untuk #64481 justru menargetkan 7.4 padahal badan issue menyebut 6.4 — perlakukan branch issue sebagai pedoman, bukan jaminan.",
+    "Cutoff 20 terbaru berdasarkan updated desc; issue lama yang belum tertutup atau baru saja dibuka tidak terwakili."
+  ]
+}

@@ -1,0 +1,306 @@
+{
+  "version": 4,
+  "repo": "jax-ml/jax",
+  "sample_scope": "20 closed 'good first issue' terbaru by updated_at (Search API; total_count 40; label lain yang diperiksa satu per satu: good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter/help wanted semuanya 0). Sampel didominasi issue lama 2020-2023 yang baru saja ter-update/tertutup pada 2021-2026, plus tiga issue yang ditutup nyata pada 2026 (#14337, #1987, #10144).",
+  "sampled_issue_numbers": [
+    14337,
+    1987,
+    10144,
+    438,
+    862,
+    8978,
+    9527,
+    8100,
+    5850,
+    5226,
+    2006,
+    2347,
+    4795,
+    138,
+    5842,
+    1114,
+    5010,
+    5009,
+    4882,
+    4775
+  ],
+  "confidence": "medium — comments, timeline (assigned/closed/cross-referenced), assignees, dan detail PR cross-reference diambil langsung dari GitHub API untuk 20 issue dan dibaca semantik per issue; 'core' disimpulkan dari author_association COLLABORATOR/MEMBER dan dari pernyataan eksplisit jakevdp di #10144 bahwa issue tidak di-assign di luar core team. Beberapa issue ditutup dengan merujuk PR yang tidak muncul sebagai cross-reference di timeline (#5226→#5446, #2006→#6269, #4795→#5768), jadi status PR-PR itu tidak diverifikasi langsung; review inline per PR juga tidak diambil.",
+  "narrative": "Pola dominan BUKAN claim->assign->PR, melainkan PR-first tanpa assign — dan ini kebijakan eksplisit: jakevdp menutup #10144 dengan 'we don't assign issues outside the core team. If you'd like to contribute, please feel free to open a pull request'. Dari 20 issue, hampir tidak ada fixer non-core yang pernah di-assign: satu-satunya assign ke kontributor luar adalah pnkraemer di #10144 pada 2022 (bersamaan jakevdp), yang segera di-unassign pada 2023 dan PR Hilbert-nya #10161 closed-unmerged. Assign yang ada bersifat shepherding core: mattjj di-assign zhangqiaorjc di #5226 ('Matt, i'm assigning to you to shepherd this issue'), jakevdp meng-assign dirinya sendiri sesaat setelah menutup #2347 dan #1987. Fix yang merged justru datang dari orang yang tidak pernah mengklaim: TheSkyentist di #1987 (#37580, setelah PR erfcx WindQAQ, k4tta, zk-quantum, vibeswithkk berurutan closed-unmerged sejak 2020), cloudhan di #438 (#4843, satu-satunya PR Windows yang merged), saklani di #5009 (#5035 — soumya997 yang bertanya justru diberitahu 'there is already an effort underway'), ashridh di #4882 (#4893) dan #4775 (#4822), jcopo di #8100 (#8308, di hari yang sama; dua pengklaim sebelumnya ghost dan AniketARS tidak menghasilkan PR). Klaim balasan maintainer membantu sebagai panduan teknis, bukan sebagai kunci: mtsokol di #5842 dan tudorcebere di #2347 memang menjawab tawaran jakevdp lalu PR-nya merged, tetapi keduanya tetap tidak pernah di-assign. Reporter-fixer adalah jalur yang terbukti tetapi rapuh: pnkraemer (reporter #10144) PR pertamanya ditutup tanpa merge dan issue baru selesai empat tahun kemudian lewat belasan PR orang lain; minoring di #5010 adalah pengecualian sukses — enam PR pad-mode berurutan (#5060, #5110, #5177, #5204, #5229, #5277) semuanya merged. Issue umbrella adalah jebakan waktu: #10144, #5850 (mgrid/ogrid/r_/c_/s_ dari minoring, nicholasjng, charmerDark), dan #1987 hidup bertahun-tahun dengan PR tandingan yang stale ditutup, sampai PR yang menangani komentar maintainer dan menyelesaikan sisa scope-lah yang merged (ylamidon #12683 untuk #8978 secara eksplisit 'largely based on these previous contributions' setelah #9141 Yash621 dan #11475 big-c-note stuck). Kegagalan khas lain: klaim generik tanpa PR (#5850 VikasHanumegowda mundur untuk minoring; #5226 LuiGiovanni 'I will take this issue' tanpa PR; #1114 xysun), klaim terlambat pada issue yang sebenarnya sudah selesai (#14337: Mudassir55, LeonxLJX dan deretan PR docs duplikat closed-unmerged setelah wasim-builds #39230 merged), dan penutupan core tanpa PR luar sama sekali (#862 ditutup hawkinsp setelah ia sendiri menambahkan jax.image.resize; #5226, #2006, #4795 ditutup mkunesch/jakevdp dengan merujuk fix yang sudah ada; #138 ditolak sebagai proyek di luar core; #1114 ditutup karena stax tidak lagi dikembangkan). Akun yang sama muncul berulang sebagai pemenang diam-diam: minoring (tiga issue), nicholasjng (#9527, #5850), ashridh (dua issue) — semuanya lewat PR langsung, bukan lewat assign. Bot yang berperan hanya copybara-service[bot] yang melakukan merge/close mekanis dan github-actions tidak tampak melakukan auto-assign di sampel ini.",
+  "how_take": {
+    "claim": "Komentar klaim di JAX bukan reservasi. Bukti paling keras adalah pernyataan jakevdp di #10144 (2026-05-29): 'we don't assign issues outside the core team. If you'd like to contribute, please feel free to open a pull request'. Klaim tetap berguna sebagai tempat meminta arahan file/test dari maintainer (mtsokol #5842, tudorcebere #2347, ghost yang mendapat petunjuk baris persis dari jakevdp di #8100), tetapi klaim tanpa PR yang menyusul selalu kalah balapan: LuiGiovanni di #5226, VikasHanumegowda di #5850, xysun di #1114, dan pengklaim-pengklaim #14337 pada 2026 tidak menghasilkan apa pun.",
+    "assign": "Jangan menunggu assign. Dari 20 issue, assignee hampir selalu kosong atau core yang shepherding (mattjj pada #5226 oleh zhangqiaorjc; jakevdp meng-assign diri sendiri setelah menutup #2347/#1987). Satu-satunya assign ke outsider, pnkraemer di #10144, dicabut setahun kemudian dan PR-nya tidak merged. Hampir semua fix non-core yang merged (#37580, #4843, #5035, #4893, #4822, #8308) dilakukan oleh orang yang tidak pernah berstatus assignee.",
+    "pr": "PR-first adalah jalur masuk yang terbukti: buka PR terfokus yang menyebut issue-nya ('Fixes #…' / 'Addresses #…'), seperti ashridh #4893/#4822 dan saklani #5035 yang merged tanpa satu pun komentar klaim. Kegagalan PR di sampel ini hampir selalu karena stuck/tidak menindaklanjuti review lalu digantikan orang lain (#9141→#12683, #10161, deretan PR erfcx, PR docs duplikat #14337), bukan karena kalah klaim. Untuk issue umbrella, pecah per fungsi dan pakai 'Related/Refs #…' per PR seperti seri minoring di #5010 dan Saumay di #10144, jangan satu PR bundling semua scope (bundle lima matriks yurekami #35075 closed-unmerged).",
+    "close": "Penutupan biasanya mekanis oleh copybara-service[bot] begitu PR fix merged, atau manual oleh maintainer yang merujuk PR yang sudah merged sebelumnya (#862 hawkinsp, #5226 mkunesch→#5446, #2006 mkunesch→#6269, #4795 jakevdp→#5768) — dalam kasus terakhir PR penutup tidak selalu muncul di timeline cross-reference issue. Issue juga bisa ditutup tanpa fix: ditolak keluar dari scope core (#138 ONNX, #1114 stax yang digantikan Flax/Haiku) atau dinyatakan selesai karena fungsi-fungsinya sudah mendarat satu per satu (#5850 oleh jakevdp setelah saran lgeiger)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "wasim-builds",
+      "quote": "docs: update transpose_kernel docstring for TF compatibility",
+      "issue_number": 14337,
+      "issue_url": "https://github.com/jax-ml/jax/issues/14337",
+      "pr_number": 39230,
+      "pr_url": "https://github.com/jax-ml/jax/pull/39230"
+    },
+    {
+      "author_login": "TheSkyentist",
+      "quote": "Add erfcx with stable asymptotic expansion",
+      "issue_number": 1987,
+      "issue_url": "https://github.com/jax-ml/jax/issues/1987",
+      "pr_number": 37580,
+      "pr_url": "https://github.com/jax-ml/jax/pull/37580"
+    },
+    {
+      "author_login": "mattbahr",
+      "quote": "Add pascal matrix to jax.scipy.linalg",
+      "issue_number": 10144,
+      "issue_url": "https://github.com/jax-ml/jax/issues/10144",
+      "pr_number": 27404,
+      "pr_url": "https://github.com/jax-ml/jax/pull/27404"
+    },
+    {
+      "author_login": "Harshadev-24",
+      "quote": "Hi! I’d like to open a new PR adding another special matrix to `jax.scipy.linalg`.",
+      "issue_number": 10144,
+      "issue_url": "https://github.com/jax-ml/jax/issues/10144",
+      "pr_number": 35223,
+      "pr_url": "https://github.com/jax-ml/jax/pull/35223"
+    },
+    {
+      "author_login": "Saumay",
+      "quote": "Add jax.scipy.linalg.companion",
+      "issue_number": 10144,
+      "issue_url": "https://github.com/jax-ml/jax/issues/10144",
+      "pr_number": 37333,
+      "pr_url": "https://github.com/jax-ml/jax/pull/37333"
+    },
+    {
+      "author_login": "adityasingh2400",
+      "quote": "Add jax.scipy.linalg.invpascal, invhilbert, fiedler_companion",
+      "issue_number": 10144,
+      "issue_url": "https://github.com/jax-ml/jax/issues/10144",
+      "pr_number": 37967,
+      "pr_url": "https://github.com/jax-ml/jax/pull/37967"
+    },
+    {
+      "author_login": "cloudhan",
+      "quote": "Build on Windows",
+      "issue_number": 438,
+      "issue_url": "https://github.com/jax-ml/jax/issues/438",
+      "pr_number": 4843,
+      "pr_url": "https://github.com/jax-ml/jax/pull/4843"
+    },
+    {
+      "author_login": "ylamidon",
+      "quote": "Add JAX equivalent of scipy.stats.mode",
+      "issue_number": 8978,
+      "issue_url": "https://github.com/jax-ml/jax/issues/8978",
+      "pr_number": 12683,
+      "pr_url": "https://github.com/jax-ml/jax/pull/12683"
+    },
+    {
+      "author_login": "nicholasjng",
+      "quote": "Validate `lax.broadcast_shape` inputs before control flow execution",
+      "issue_number": 9527,
+      "issue_url": "https://github.com/jax-ml/jax/issues/9527",
+      "pr_number": 9576,
+      "pr_url": "https://github.com/jax-ml/jax/pull/9576"
+    },
+    {
+      "author_login": "jcopo",
+      "quote": "I've given it a go in #8308",
+      "issue_number": 8100,
+      "issue_url": "https://github.com/jax-ml/jax/issues/8100",
+      "pr_number": 8308,
+      "pr_url": "https://github.com/jax-ml/jax/pull/8308"
+    },
+    {
+      "author_login": "minoring",
+      "quote": "Is there an any update for this issue? If not, I would like to progress it :)",
+      "issue_number": 5850,
+      "issue_url": "https://github.com/jax-ml/jax/issues/5850",
+      "pr_number": 6248,
+      "pr_url": "https://github.com/jax-ml/jax/pull/6248"
+    },
+    {
+      "author_login": "nicholasjng",
+      "quote": "This PR contains the `jax.numpy` equivalents of `np.r_` and `np.c_`.",
+      "issue_number": 5850,
+      "issue_url": "https://github.com/jax-ml/jax/issues/5850",
+      "pr_number": 6593,
+      "pr_url": "https://github.com/jax-ml/jax/pull/6593"
+    },
+    {
+      "author_login": "charmerDark",
+      "quote": "Adding np.s_ functionality and associated test",
+      "issue_number": 5850,
+      "issue_url": "https://github.com/jax-ml/jax/issues/5850",
+      "pr_number": 7114,
+      "pr_url": "https://github.com/jax-ml/jax/pull/7114"
+    },
+    {
+      "author_login": "tudorcebere",
+      "quote": "Hello! Is this still open? I would love to tackle it.",
+      "issue_number": 2347,
+      "issue_url": "https://github.com/jax-ml/jax/issues/2347",
+      "pr_number": 4323,
+      "pr_url": "https://github.com/jax-ml/jax/pull/4323"
+    },
+    {
+      "author_login": "mtsokol",
+      "quote": "Hi! I would like to try solving it as a first issue if it's still free to take 🙂",
+      "issue_number": 5842,
+      "issue_url": "https://github.com/jax-ml/jax/issues/5842",
+      "pr_number": 5966,
+      "pr_url": "https://github.com/jax-ml/jax/pull/5966"
+    },
+    {
+      "author_login": "minoring",
+      "quote": "Implement statistic pad mode in jax.numpy.pad",
+      "issue_number": 5010,
+      "issue_url": "https://github.com/jax-ml/jax/issues/5010",
+      "pr_number": 5060,
+      "pr_url": "https://github.com/jax-ml/jax/pull/5060"
+    },
+    {
+      "author_login": "minoring",
+      "quote": "Implement \"function\" padding mode in jax.numpy.pad",
+      "issue_number": 5010,
+      "issue_url": "https://github.com/jax-ml/jax/issues/5010",
+      "pr_number": 5277,
+      "pr_url": "https://github.com/jax-ml/jax/pull/5277"
+    },
+    {
+      "author_login": "saklani",
+      "quote": "added prepend and append to diff",
+      "issue_number": 5009,
+      "issue_url": "https://github.com/jax-ml/jax/issues/5009",
+      "pr_number": 5035,
+      "pr_url": "https://github.com/jax-ml/jax/pull/5035"
+    },
+    {
+      "author_login": "ashridh",
+      "quote": "More stable implementation of np.hypot",
+      "issue_number": 4882,
+      "issue_url": "https://github.com/jax-ml/jax/issues/4882",
+      "pr_number": 4893,
+      "pr_url": "https://github.com/jax-ml/jax/pull/4893"
+    },
+    {
+      "author_login": "ashridh",
+      "quote": "jax.scipy.signal functions for n-dim arrays",
+      "issue_number": 4775,
+      "issue_url": "https://github.com/jax-ml/jax/issues/4775",
+      "pr_number": 4822,
+      "pr_url": "https://github.com/jax-ml/jax/pull/4822"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "SinghSyntax001",
+      "quote": "I recently submitted a PR to add the tf_style: bool = False argument to the conv_transpose function, but it was closed because the new argument was unused.",
+      "issue_number": 14337,
+      "issue_url": "https://github.com/jax-ml/jax/issues/14337",
+      "outcome": "PR #26935 closed-unmerged: argumen tf_style yang ditambahkan tidak terpakai di logika fungsi; issue baru selesai lewat PR docs wasim-builds #39230 pada 2026."
+    },
+    {
+      "author_login": "Mudassir55",
+      "quote": "Hi, I am a beginner contributor and I would like to work on the documentation part of this issue.",
+      "issue_number": 14337,
+      "issue_url": "https://github.com/jax-ml/jax/issues/14337",
+      "outcome": "PR #38455 closed-unmerged (cleanup Oktober 2026); ia mengklaim pada Juni 2026 padahal dokumentasi yang diminta sudah mendarat lewat #33419 (Nov 2025) — klaim terlambat tanpa mengecek state repo."
+    },
+    {
+      "author_login": "LeonxLJX",
+      "quote": "I'd like to take this one.",
+      "issue_number": 14337,
+      "issue_url": "https://github.com/jax-ml/jax/issues/14337",
+      "outcome": "Klaim generik ber-template pada 2026-09-02 tanpa PR; sebulan kemudian issue ditutup oleh merge #39230 milik wasim-builds. Orang yang sama mengklaim #1987 di hari yang sama dengan hasil serupa."
+    },
+    {
+      "author_login": "pnkraemer",
+      "quote": "#10161 adds the Hilbert matrix.",
+      "issue_number": 10144,
+      "issue_url": "https://github.com/jax-ml/jax/issues/10144",
+      "outcome": "Reporter-fixer: ia sempat di-assign (bersama jakevdp) lalu di-unassign pada 2023; PR #10161 closed-unmerged Nov 2023. Issue umbrella baru selesai 2026 lewat belasan PR kontributor lain."
+    },
+    {
+      "author_login": "Akshat19G",
+      "quote": "Hi, I'd like to work on this issue. Could I be assigned?",
+      "issue_number": 10144,
+      "issue_url": "https://github.com/jax-ml/jax/issues/10144",
+      "outcome": "Ditolak eksplisit oleh jakevdp: 'we don't assign issues outside the core team... please feel free to open a pull request' — beberapa jam kemudian issue ditutup lewat PR terakhir adityasingh2400 #37967."
+    },
+    {
+      "author_login": "k4tta",
+      "quote": "Add scipy.special.erfcx function",
+      "issue_number": 1987,
+      "issue_url": "https://github.com/jax-ml/jax/issues/1987",
+      "outcome": "PR #7372 closed-unmerged; pola yang sama menimpa WindQAQ #3856, zk-quantum #30506, vibeswithkk #33797. Yang merged adalah #37580 TheSkyentist dengan ekspansi asimtotik stabil."
+    },
+    {
+      "author_login": "Yash621",
+      "quote": "@gianlucadetommaso  can i work on this ?",
+      "issue_number": 8978,
+      "issue_url": "https://github.com/jax-ml/jax/issues/8978",
+      "outcome": "Mendapat izin reporter dan arahan lokasi file dari jakevdp, tetapi PR #9141 stuck berbulan-bulan lalu closed-unmerged; ylamidon #12683 yang menyelesaikan pekerjaan itu sebagian berbasis PR-nya."
+    },
+    {
+      "author_login": "MichaelMarien",
+      "quote": "Check input of broadcast_shapes:",
+      "issue_number": 9527,
+      "issue_url": "https://github.com/jax-ml/jax/issues/9527",
+      "outcome": "PR #9571 closed-unmerged hanya ~12 menit setelah dibuka; nicholasjng #9576 yang dibuka beberapa jam kemudian untuk issue yang sama merged dan menutup issue."
+    },
+    {
+      "author_login": "VikasHanumegowda",
+      "quote": "I'd love to solve this.",
+      "issue_number": 5850,
+      "issue_url": "https://github.com/jax-ml/jax/issues/5850",
+      "outcome": "Pengklaim pertama tanpa PR; ia mundur eksplisit ('I didn't find time for this @minoring') dan minoring mengambil alih mgrid/ogrid."
+    },
+    {
+      "author_login": "LuiGiovanni",
+      "quote": "Hi, I will take this issue. It's my first time working on an issue here in Jax",
+      "issue_number": 5226,
+      "issue_url": "https://github.com/jax-ml/jax/issues/5226",
+      "outcome": "Tidak ada PR darinya; issue di-assign core mattjj sebagai shepherd lalu ditutup mkunesch pada 2021 dengan merujuk perbaikan #5446 yang sudah ada."
+    },
+    {
+      "author_login": "TuanNguyen27",
+      "quote": "@mattjj I'm interested in fixing this ! Could you give me some pointer to where I should add the error ?",
+      "issue_number": 2006,
+      "issue_url": "https://github.com/jax-ml/jax/issues/2006",
+      "outcome": "PR #2019 'Proper error handling for scalar overflow' closed-unmerged Apr 2021 (penulis sendiri mencatat TODO test yang belum selesai); issue ditutup mkunesch dengan merujuk #6269."
+    },
+    {
+      "author_login": "soumya997",
+      "quote": "hey, @jakevdp I want to contribute to this, but I am fairly new to JAX.",
+      "issue_number": 5009,
+      "issue_url": "https://github.com/jax-ml/jax/issues/5009",
+      "outcome": "Diberitahu jakevdp bahwa PR saklani #5035 sudah berjalan; #5035 merged tiga hari kemudian tanpa soumya997 pernah membuka PR."
+    },
+    {
+      "author_login": "xysun",
+      "quote": "If no one has picked this up I'll have a go.",
+      "issue_number": 1114,
+      "issue_url": "https://github.com/jax-ml/jax/issues/1114",
+      "outcome": "Tanpa PR; issue ditutup hawkinsp pada 2020 karena stax tidak lagi dikembangkan (digantikan Flax/Haiku) — klaim pada subsistem yang sudah abandoned."
+    }
+  ],
+  "steps": [
+    "Jangan minta assign — itu jalur buntu di JAX. Jakevdp menyatakan eksplisit di #10144 bahwa issue tidak di-assign di luar core team, dan di sampel ini tidak ada fixer non-core yang merged dalam status assignee. Komentar klaim hanya dipakai untuk meminta arahan teknis (file, pola test) kepada maintainer seperti jakevdp/mattjj, lalu langsung buka PR; pola ghost→jcopo di #8100 menunjukkan klaim bahkan tidak perlu: jcopo merged di hari yang sama setelah dua pengklaim sebelumnya tidak menghasilkan PR.",
+    "Sebelum membuka PR, cek timeline cross-reference issue: di #1987 empat PR erfcx pendahulu semuanya closed-unmerged, di #9527 PR MichaelMarien ditutup dalam 12 menit sebelum PR nicholasjng masuk, dan di #8978 dua PR stuck digantikan ylamidon. PR pertama yang benar-benar menindaklanjuti komentar review-lah yang merged — jadi responsif terhadap review mengalahkan kecepatan membuka PR.",
+    "Untuk parity NumPy/SciPy (jalur GFI yang paling sering merged di sampel: #8100 FFT norm, #5842 where, #5010 pad, #5009 diff, #4882 hypot, #4775 convolve), tiru pola jakevdp: implementasikan di jax/_src/numpy/ atau jax/_src/scipy/, jangan menyalin kode NumPy (strukturkan ulang; bila terpaksa menyalin, taruh di jax/_src/third_party/ demi lisensi — arahan eksplisit di #5850), dan tambahkan fungsi itu ke daftar parametrizasi test yang ada (fft_test.py, lax_numpy_test.py, scipy_stats_test.py) dengan skip berbasis versi NumPy bila argumennya baru.",
+    "Tangani issue umbrella seperti #10144 dan #5850 dengan PR kecil per fungsi yang hanya me-Refs issue itu, mengikuti seri minoring di #5010 (enam PR pad terpisah, semua merged) dan Saumay di #10144 (circulant/hadamard/dft/companion/fiedler/leslie/helmert terpisah). PR bundling banyak fungsi sekaligus adalah pola gagal di sampel: yurekami #35075 (lima matriks sekaligus) dan hrideymarwah15 #34460 closed-unmerged, digantikan PR companion tunggal Saumay #37333.",
+    "Periksa dulu apakah issue sebenarnya sudah selesai sebelum mengklaim: #14337 ditutup pada 2026 meski solusinya sudah mendarat sejak 2025 (#33419), dan deretan pengklaim 2026 (Mudassir55, LeonxLJX, wasim-builds) hanya menghasilkan PR docs duplikat yang closed-unmerged — kecuali wasim-builds yang PR-nya kebetulan menjadi PR penutup. Verifikasi perilaku saat ini di main (mis. transpose_kernel/TF-compatibility note di docstring lax.conv_transpose) dan tutup lingkaran dengan mengusulkan penutupan bila sudah beres, seperti lgeiger di #5850 dan kodlan di #14337.",
+    "Waspadai issue yang ditutup tanpa PR luar: #862 diselesaikan core hawkinsp sendiri (jax.image.resize), #138 ditolak sebagai proyek di luar JAX core, #1114 mati bersama stax. Bila maintainer menyatakan subsistem tidak lagi dikembangkan atau fitur milik library lain (Flax/Haiku), jangan membuka PR — minta konfirmasi scope di komentar dulu."
+  ],
+  "caveats": [
+    "Sampel adalah 20 closed 'good first issue' terbaru by updated_at dari total_count 40 — bukan 20 yang paling baru dibuat: label lain yang ditugaskan semuanya 0, dan karena issue lama yang disentuh ulang, sampel miring berat ke era 2020-2021 (#438, #138, #1114, #5010, #5009, #4882, #4775) dan ke tiga penutupan 2026 (#14337, #1987, #10144). Pola 'tidak ada assign' terkonfirmasi oleh pernyataan maintainer 2026, tetapi praktik 2020-an bisa berbeda dari praktik repo saat ini.",
+    "API mengembalikan tanggal hingga Oktober 2026 dan PR berumur sampai #40532; semua klaim didasarkan pada respons API tersebut apa adanya. Sebagian PR cross-reference berstatus closed dengan closed_at Oktober 2026 (cleanup massal, mis. PR-PR #14337) — diperlakukan sebagai closed-unmerged apa adanya.",
+    "Core vs non-core disimpulkan dari author_association (COLLABORATOR/MEMBER = core) pada issue/PR/komentar; resolver core yang dikeluarkan dari successful_claims: hawkinsp #862 (self-fix jax.image.resize), jakevdp #6356 (unifikasi mgrid/ogrid di #5850), mkunesch penutupan #5226/#2006. Kontributor dengan asosiasi CONTRIBUTOR yang berulang merged (minoring, nicholasjng, ashridh) diperlakukan sebagai non-core.",
+    "Tiga issue ditutup dengan merujuk PR yang tidak muncul di timeline cross-referenced (#5226→#5446, #2006→#6269, #4795→#5768); PR-PR itu tidak diambil detailnya, jadi tidak dimasukkan ke successful_claims dan jalur claim->close di issue tersebut hanya direkonstruksi dari komentar penutup maintainer.",
+    "Untuk issue umbrella #10144 dan #5850 serta seri #5010, successful_claims hanya mencantumkan PR representatif/penutup (masing-masing ada belasan/satu seri PR merged lain yang dirinci di narrative), bukan seluruh PR merged yang me-Refs issue tersebut.",
+    "Bot tercatat: copybara-service[bot] melakukan merge dan penutupan mekanis pada hampir semua PR merged; tidak ditemukan bot auto-assign — berbeda dengan pola repo lain, tidak ada bukti github-actions meng-assign siapa pun di sampel ini."
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "version": 4,
+  "repo": "spaceship-prompt/spaceship-prompt",
+  "sample_scope": "Search API per label (closed, updated desc, pace 2.2s, retry 403): good first issue=23, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union=23, fallback tidak dipakai. Dibaca penuh 20 issue terbaru dari union (comments, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, PR cross-ref; PR #1135 pada #83 diambil terpisah karena hanya disebut di komentar). Updated range 2021-06-04 sampai 2025-12-20; created range jauh lebih tua (2017-2022) karena ordering updated desc dan release/necrobump.",
+  "sampled_issue_numbers": [
+    1313,
+    1224,
+    1226,
+    1214,
+    1221,
+    1220,
+    1217,
+    650,
+    83,
+    1223,
+    1218,
+    1213,
+    1212,
+    1047,
+    478,
+    585,
+    578,
+    977,
+    90,
+    837
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel adalah PR-first tanpa assignment formal: dari 20 issue, hampir tidak ada ASSIGNED/UNASSIGNED (satu-satunya assignee tercatat ialah reporter #837 yusufkandemir, yang juga author PR #838 sendiri), dan maintainer denysdovhan adalah merger sekaligus penutup nyaris semua issue. Klaim komentar singkat kadang diizinkan maintainer lalu diikuti PR sendiri yang di-merge, misalnya louis-json pada #1223 dan barbacbd pada #83, tetapi banyak PR section yang di-merge justru tanpa komentar klaim sama sekali (mis. #1292, #1301, #1249, #1254) sehingga pemenang itu bukan klaim yang terverifikasi. Kegagalan nyata berupa claimant yang hilang setelah diizinkan (#1047 akbhuker), PR yang ditutup tanpa merge lalu issue dinyatakan sudah terimplementasi (#585 Kshitiz-Mhto, PR #1151), dan PR yang macet bertahun-tahun sebelum dibuat ulang oleh author yang sama (#1313 Sukhacoder02: #1367 ditutup tanpa merge, #1513 di-merge). Issue core yang diselesaikan maintainer sendiri (author=merged_by, mis. #1214/#1221/#578) dan closure bot semantic-release sesudah rilis harus dipisahkan dari keberhasilan newcomer.",
+  "how_take": {
+    "claim": "Klaim berbentuk komentar satu-dua baris di issue, bukan perintah bot: 'I will take this one' (barbacbd, #83), \"I'll take care of this if you don't mind :)\" (louis-json, #1223), atau 'can I have this issue?' (#1047). Maintainer biasanya hanya membalas singkat 'Sure! Go ahead!' / 'go ahead with that' tanpa meng-assign. Sebaliknya banyak kontributor langsung membuka PR section tanpa klaim sama sekali dan tetap di-merge, jadi klaim di repo ini opsional secara sosial, bukan gerbang teknis.",
+    "assign": "Assignment formal praktis tidak ada di sampel: tidak ditemukan ASSIGNED/UNASSIGNED untuk claimant eksternal pada 19 dari 20 issue; assignees akhir kosong kecuali #837. Di #837, Runrioter meng-assign yusufkandemir setelah PR reporter itu sendiri (#838) sudah cross-referenced, jadi itu reporter-fix, bukan assignment klaim newcomer. Tidak ada bot assign, deadline unassign otomatis, atau rotasi yang teramati; satu-satunya tekanan waktu adalah teguran manual maintainer di #1047 yang menyebut orang lain boleh mengambil alih bila tidak membalas sampai 27 September.",
+    "pr": "PR yang menang umumnya satu PR section yang self-contained dengan 'Fixes/Resolves/Closes #N', screenshot, dan mengikuti pola section lama (file section, urutan prompt, tests, docs). Merger hampir selalu denysdovhan. Pola gagalnya jelas: PR macet tanpa tindak lanjut berbulan-tahun (#1367/#1371 Sukhacoder02 baru diganti #1513/#1514 pada 2025), PR ditutup tanpa merge saat maintainer menyatakan sudah terimplementasi (#1151 pada #585), atau perubahan yang dibutuhkan justru di repo lain dan ditolak di sana (PR Homebrew #88215 untuk #1047). PR maintainer sendiri (author=merged_by, mis. #1308, #1307, #963) adalah pekerjaan core dan dikecualikan dari klaim eksternal.",
+    "close": "Penutupan nyaris selalu oleh denysdovhan, sering detik yang sama dengan merge PR yang menyelesaikan (closed_at = merged_at + 0-1 detik), lalu komentar semantic-release 'resolved in version X' menyusul beberapa hari kemudian; komentar bot itu bukan closure-nya. 'Closed' tidak selalu berarti PR claimant di-merge: #585 ditutup dengan PR eksternal unmerged dan ucapan 'Already implemented', #478 ditutup dengan 'Try using 4.x' setelah PR terkait ditutup unmerged bertahun-tahun sebelumnya, dan #90 ditutup karena formula Homebrew eksternal sudah ada. Cross-reference dependabot #1059 pada #90 tidak relevan dengan resolusi."
+  },
+  "successful_claims": [
+    {
+      "author_login": "barbacbd",
+      "quote": "Perfect, thanks. I will take this one.",
+      "issue_number": 83,
+      "issue_url": "https://github.com/spaceship-prompt/spaceship-prompt/issues/83",
+      "pr_number": 1135,
+      "pr_url": "https://github.com/spaceship-prompt/spaceship-prompt/pull/1135"
+    },
+    {
+      "author_login": "louis-json",
+      "quote": "I'll take care of this if you don't mind :)",
+      "issue_number": 1223,
+      "issue_url": "https://github.com/spaceship-prompt/spaceship-prompt/issues/1223",
+      "pr_number": 1269,
+      "pr_url": "https://github.com/spaceship-prompt/spaceship-prompt/pull/1269"
+    },
+    {
+      "author_login": "RhnSharma",
+      "quote": "I would like to take this one.",
+      "issue_number": 977,
+      "issue_url": "https://github.com/spaceship-prompt/spaceship-prompt/issues/977",
+      "pr_number": 1016,
+      "pr_url": "https://github.com/spaceship-prompt/spaceship-prompt/pull/1016"
+    },
+    {
+      "author_login": "cdimitroulas",
+      "quote": "OK, I will do. I switched it up a bit to get it fully working for me",
+      "issue_number": 650,
+      "issue_url": "https://github.com/spaceship-prompt/spaceship-prompt/issues/650",
+      "pr_number": 1248,
+      "pr_url": "https://github.com/spaceship-prompt/spaceship-prompt/pull/1248"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "nithinexe",
+      "quote": "Hi, I'm a newbie in open source I'd like to contribute to this.",
+      "issue_number": 1224,
+      "issue_url": "https://github.com/spaceship-prompt/spaceship-prompt/issues/1224",
+      "outcome": "Tidak ada PR dari nithinexe; maintainer hanya mengirim link Discord. Issue akhirnya diselesaikan PR Sukhacoder02 #1514 yang di-merge Desember 2025, bukan klaim ini."
+    },
+    {
+      "author_login": "akbhuker",
+      "quote": "hey, can I have this issue?",
+      "issue_number": 1047,
+      "issue_url": "https://github.com/spaceship-prompt/spaceship-prompt/issues/1047",
+      "outcome": "Maintainer mengizinkan ('sure, go ahead'), tetapi akbhuker tidak pernah mengirim PR; maintainer kemudian menagih dan menyebut orang lain bisa mengambil alih bila tidak membalas sampai 27 Sep. Issue ditutup 2022 tanpa PR di repo ini."
+    },
+    {
+      "author_login": "Kshitiz-Mhto",
+      "quote": "can i work on this @salmanulfarzy ?",
+      "issue_number": 585,
+      "issue_url": "https://github.com/spaceship-prompt/spaceship-prompt/issues/585",
+      "outcome": "Maintainer menjawab 'go ahead with that', PR #1151 dibuat tetapi ditutup tanpa merge pada 2022-09-01; maintainer menutup issue dengan 'Already implemented.'"
+    },
+    {
+      "author_login": "agent255",
+      "quote": "can i have this? it seems perfect for me",
+      "issue_number": 578,
+      "issue_url": "https://github.com/spaceship-prompt/spaceship-prompt/issues/578",
+      "outcome": "Tidak ada PR dari agent255. Issue ditutup oleh PR core '4.x' #963 milik denysdovhan (author=merged_by) pada 2022, jadi klaim eksternal tidak berujung pada PR sendiri."
+    },
+    {
+      "author_login": "bsmirks",
+      "quote": "@denysdovhan May I have this issue, please?",
+      "issue_number": 1047,
+      "issue_url": "https://github.com/spaceship-prompt/spaceship-prompt/issues/1047",
+      "outcome": "PR eksternal Homebrew/homebrew-core #88215 ditutup tanpa merge; komentarnya sendiri mencatat tim Homebrew menilai caveat tidak cocok untuk formula. Tidak ada PR di repo spaceship-prompt."
+    },
+    {
+      "author_login": "Sukhacoder02",
+      "quote": "Hey @denysdovhan, I have raised a [PR](https://github.com/spaceship-prompt/spaceship-prompt/pull/1367) for the above.",
+      "issue_number": 1313,
+      "issue_url": "https://github.com/spaceship-prompt/spaceship-prompt/issues/1313",
+      "outcome": "PR awal #1367 macet hampir dua tahun lalu ditutup tanpa merge (2025-09-30); author yang sama membuat PR pengganti #1513 yang akhirnya di-merge denysdovhan pada 2025-12-20."
+    },
+    {
+      "author_login": "satya-nutella",
+      "quote": "Hi @denysdovhan is this issue still up for grabs! If so I'd love to take this up",
+      "issue_number": 1047,
+      "issue_url": "https://github.com/spaceship-prompt/spaceship-prompt/issues/1047",
+      "outcome": "Tidak ada balasan/penerusan yang tercatat di thread dan tidak ada PR darinya; fokus berpindah ke claimant lain dan PR eksternal Homebrew."
+    }
+  ],
+  "steps": [
+    "Pilih issue berlabel 'good first issue' + 'help-wanted' yang berupa proposal section baru (pola dominan sampel: #1212-#1226, #1313); body issue biasanya sudah menetapkan file/ekstensi deteksi dan perintah versi, jadi implementasikan persis kontrak itu, bukan menawar scope di komentar.",
+    "Sesudah komentar klaim singkat yang menyebut maintainer (mis. pola louis-json/barbacbd), langsung buka PR sendiri dan jangan menunggu assignment GitHub: di sampel assignment tidak diberikan kepada claimant eksternal, dan beberapa PR tanpa klaim tetap di-merge.",
+    "Buat PR mengikuti anatomis section yang sudah ada seperti terlihat pada PR yang di-merge (#1249/#1254): file section baru, pendaftaran urutan prompt di spaceship.zsh, tests section, docs/sections, referensi mkdocs.yml dan config/prompt.md, serta registry docs/registry/internal.json bila pola section sejenis memakainya; cantumkan Fixes #N dan screenshot terminal.",
+    "Ekspektasikan denysdovhan sebagai reviewer/merger/penutup tunggal dan pantau PR sampai merge: preseden #1313/#1224 menunjukkan PR bisa macet hampir dua tahun lalu harus dibuat ulang sebagai PR baru oleh author yang sama sebelum akhirnya di-merge.",
+    "Jangan meniru jalur #1047 untuk kebutuhan di luar repo: caveat Homebrew memerlukan PR terpisah di Homebrew/homebrew-core dan PR #88215 ditolak tim Homebrew sebagai tidak cocok untuk caveats, meskipun maintainer spaceship sempat mengizinkan klaimnya di issue ini.",
+    "Bila sudah mengklaim, kirim PR atau kabar progres: pada #1047 maintainer secara eksplisit membuka jalan bagi orang lain bila claimant tidak membalas sampai batas yang ia sebut, meski tanpa unassign formal."
+  ],
+  "caveats": [
+    "Sampel skew lama: 20 issue teratas menurut updated desc mencakup issue 2017-2022 yang terangkat karena rilis semantic-release (komentar bot beberapa hari sesudah close) dan necrobump Desember 2025 pada #1313/#1224; bukan kohort newcomer terkini.",
+    "Hanya label 'good first issue' yang menghasilkan hasil (23); delapan label lain bernilai 0 sesudah retry 403 dengan backoff pada label yang terkena rate-limit, tetapi rate-limit bersama antar-agent bisa membuat label lain kurang terverifikasi penuh.",
+    "PR silent winners (mis. grimmyson #1292, leap0x7b #1301, merikan #1249/#1254, HarshNarayanJha #1439 yang hanya mengumumkan PR sesudah dibuat) sengaja tidak dimasukkan sebagai successful_claims karena tidak ada komentar klaim sebelum PR; mereka disebut hanya sebagai konteks PR-first.",
+    "Status core disimpulkan dari author_association MEMBER dan pola author=merged_by=denysdovhan/salmanulfarzy, bukan dari daftar collaborators yang diambil terpisah.",
+    "#83 tidak memiliki CROSS_REFERENCED untuk PR #1135; PR itu diverifikasi terpisah (merged oleh denysdovhan, author barbacbd) karena disebut di komentar issue dan komentar maintainer 'Resolved by #1135'.",
+    "Cross-reference lintas repo/lintas issue dikecualikan sebagai bukti resolusi: PR Homebrew #88215 untuk #1047, dependabot #1059 untuk #90, dan PR ta4j pada timeline #585.",
+    "#977: PR RhnSharma #1016 memang merged dan menutup issue, tetapi komentar 2022 di issue yang sama menyebut PR itu kemudian di-revert; keberhasilan di sini berarti merge pada saat itu, bukan efek permanen.",
+    "#1212 (Crystal) tertutup tanpa komentar, timeline cross-ref, atau PR dalam data yang diambil, sehingga cara resolusinya tidak dapat diverifikasi dari thread; #837 adalah reporter-fix (issue author = PR author) dan bukan klaim eksternal."
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "version": 4,
+  "repo": "huggingface/transformers",
+  "sample_scope": "20 issue closed terbaru (sort updated desc) berlabel salah satu dari: good first issue, good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted. Praktis semua dari label 'Good First Issue' (total_count 209; label lain 0, query help wanted kena 403 rate-limit setelah retry). Karena label >=8, tidak memakai fallback closed-overall. Sampel didominasi issue lama yang baru ditutup pada sweep backlog Feb-Mar 2026 dan 3 mega-issue/tracker (43979, 36979, 33345) plus tracker 12126.",
+  "sampled_issue_numbers": [
+    43979,
+    33345,
+    44016,
+    9059,
+    46015,
+    36979,
+    42371,
+    15354,
+    14368,
+    18926,
+    33290,
+    12126,
+    10816,
+    4483,
+    21110,
+    11307,
+    28103,
+    43906,
+    41553,
+    30579
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan dari 20 issue: klaim eksternal hampir selalu berupa komentar pendek yang menyebut model/sub-item spesifik, tanpa assign, lalu lomba membuka PR kecil; yang di-merge adalah PR kontributor non-core oleh MEMBER/COLLABORATOR lain (mis. Sriniketh24 #46035 untuk #46015 di-merge Rocketknight1 pada hari yang sama; khushali9 #42428 untuk #42371 di-merge ArthurZucker; rentetan PR per-model di #30579 — jla524 #30630, davidgxue #30719, OmarManzoor #31053 — di-merge asartran; y3sar #23318 untuk sub-item dokumentasi #18926 di-merge asartran; dan klaim per-model-card di #36979 seperti rafakatri #40233 dan shubham0204 #37065 di-merge stevhliu). Sebaliknya assign oleh maintainer kepada kontributor eksternal praktis tidak ditemukan di sampel: satu-satunya assign yang terlihat adalah ke core/tracker (patrickvonplaten di #4483, stas00/patil-suraj di #12126), dan maintainer menyatakan eksplisit tidak meng-assign — ArthurZucker di #18926 ('We don't usually assign issues') dan di tracker #33345 ('We don't assign issue, first PR that is up will be reviewed'). Akibatnya klaim bersifat tidak mengunci dan sering tabrakan: di #41553 muncul sedikitnya 3 PR eksternal dalam hari pertama (masing-masing closed tanpa merge) sebelum issue ditutup oleh PR core ArthurZucker #42299; di #44016 beberapa orang mengklaim setelah Rocketknight1 sudah membuka PR core #44182; di mega-issue #43979 puluhan klaim per-model berdatangan dalam 2 hari tetapi PR-PR yang terverifikasi (#44022, #44023, #44114) semuanya closed tanpa merge dengan komentar 'Are these PRs going to be reviewed?' sebagai bukti bottleneck review. Jalur lain yang umum: issue lama good-first ditutup tanpa merge apa pun saat sweep backlog (mis. #15354 dan #33290 ditutup Rocketknight1/SunMarc pada 2026-03-02, #21110 ditutup NielsRogge karena pipelinenya sudah digantikan image-text-to-text, #4483 ditutup karena fitur sudah didukung cara lain), dan resolver core yang me-merge PR-nya sendiri dikeluarkan dari hitungan sukses (Rocketknight1 #44182 untuk #44016; patrickvonplaten #15687 untuk #11307; ArthurZucker #42299 untuk #41553) sehingga tidak dipakai sebagai bukti pola take-issue eksternal.",
+  "how_take": {
+    "claim": "Komentar singkat pada issue yang menyebut model/sub-item yang diambil, mis. 'I'd like to work on vivit' (#30579), 'I can take siglip' (#30579), klaim per model-card di #36979 dan per-model di #43979 ('Please claim one or several models by commenting before starting'). Klaim tidak mengunci: orang lain tetap bisa membuka PR, dan maintainer menjawab dengan izin longgar ('feel free to start working on it', #21110) atau langsung mengarahkan membuka PR (#18926).",
+    "assign": "Hampir tidak ada untuk kontributor eksternal. Maintainer eksplisit: 'We don't usually assign issues as they can be taken over in case of inactivity' (ArthurZucker, #18926) dan 'We don't assign issue, first PR that is up will be reviewed, if stale anyone can take it' (#33345). Permintaan assign (AnshArya927 #42371, kishore-s-15 #30579) tidak berbuah assign. Assign hanya terlihat untuk core/tracker: patrickvonplaten (#4483), stas00 & patil-suraj (#12126).",
+    "pr": "Satu PR per model/sub-item, dan untuk mega-issue/checklist maintainer menyarankan menulis 'Addresses #...' bukan 'Fixes #...' agar issue tidak otomatis tertutup saat satu PR merge (asartran, #30579); untuk issue spesifik satu-tujuan, PR yang merge memakai Fixes (Sriniketh24 #46035). Pattern yang berhasil: klaim spesifik -> PR kecil -> ping reviewer bernama di thread -> di-merge MEMBER/COLLABORATOR lain. Kegagalan umum: PR duplikat yang bersaing (#41553: #41575/#41584/#41592/#41718/#41771 semuanya closed tanpa merge), draft WIP yang ditinggalkan (#21227, #23348, #34646), dan PR yang macet tanpa review di mega-issue (#43979).",
+    "close": "Dua jalur: (1) PR eksternal di-merge oleh maintainer lain lalu issue ditutup pada saat/bersamaan merge (#46015, #42371, #30579 ditutup setelah rentetan merge, #36979 sub-PR di-merge stevhliu); (2) issue ditutup tanpa merge saat sweep backlog/stale/obsolete oleh MEMBER/COLLABORATOR (#15354, #33290, #12126, #10816, #21110, #18926 pada Feb-Mar 2026). Self-merge core (Rocketknight1 #44182, patrickvonplaten #15687, ArthurZucker #42299) dikeluarkan dari klaim sukses sesuai aturan exclude core self-merges."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Sriniketh24",
+      "quote": "I'd like to work on this. I've traced the root cause and have a minimal fix ready.",
+      "issue_number": 46015,
+      "issue_url": "https://github.com/huggingface/transformers/issues/46015",
+      "pr_number": 46035,
+      "pr_url": "https://github.com/huggingface/transformers/pull/46035"
+    },
+    {
+      "author_login": "khushali9",
+      "quote": "I have my PR out and made unit test and tested on older/newer version",
+      "issue_number": 42371,
+      "issue_url": "https://github.com/huggingface/transformers/issues/42371",
+      "pr_number": 42428,
+      "pr_url": "https://github.com/huggingface/transformers/pull/42428"
+    },
+    {
+      "author_login": "davidgxue",
+      "quote": "I can take `siglip`.",
+      "issue_number": 30579,
+      "issue_url": "https://github.com/huggingface/transformers/issues/30579",
+      "pr_number": 30719,
+      "pr_url": "https://github.com/huggingface/transformers/pull/30719"
+    },
+    {
+      "author_login": "jla524",
+      "quote": "I'd like to work on vivit",
+      "issue_number": 30579,
+      "issue_url": "https://github.com/huggingface/transformers/issues/30579",
+      "pr_number": 30630,
+      "pr_url": "https://github.com/huggingface/transformers/pull/30630"
+    },
+    {
+      "author_login": "OmarManzoor",
+      "quote": "Can I try out beit or data2vec?",
+      "issue_number": 30579,
+      "issue_url": "https://github.com/huggingface/transformers/issues/30579",
+      "pr_number": 31053,
+      "pr_url": "https://github.com/huggingface/transformers/pull/31053"
+    },
+    {
+      "author_login": "y3sar",
+      "quote": "then I would like to take it up if there is no problem with you",
+      "issue_number": 18926,
+      "issue_url": "https://github.com/huggingface/transformers/issues/18926",
+      "pr_number": 23318,
+      "pr_url": "https://github.com/huggingface/transformers/pull/23318"
+    },
+    {
+      "author_login": "rafakatri",
+      "quote": "would like to work on the OLMo model card",
+      "issue_number": 36979,
+      "issue_url": "https://github.com/huggingface/transformers/issues/36979",
+      "pr_number": 40233,
+      "pr_url": "https://github.com/huggingface/transformers/pull/40233"
+    },
+    {
+      "author_login": "AceHunterr",
+      "quote": "I'd like to work on the trocr Model Card. I'll be making my PR soon for the model card.",
+      "issue_number": 36979,
+      "issue_url": "https://github.com/huggingface/transformers/issues/36979",
+      "pr_number": 40240,
+      "pr_url": "https://github.com/huggingface/transformers/pull/40240"
+    },
+    {
+      "author_login": "shubham0204",
+      "quote": "I will update the model card for `depth_anything`. PR: #37065",
+      "issue_number": 36979,
+      "issue_url": "https://github.com/huggingface/transformers/issues/36979",
+      "pr_number": 37065,
+      "pr_url": "https://github.com/huggingface/transformers/pull/37065"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "haroon712",
+      "quote": "I would like to work on this issue.",
+      "issue_number": 42371,
+      "issue_url": "https://github.com/huggingface/transformers/issues/42371",
+      "outcome": "Klaim pertama di thread, tetapi tidak ada PR darinya di timeline; PR khushali9 #42428 yang dibuka keesokan harinya dan di-merge (ArthurZucker)."
+    },
+    {
+      "author_login": "AnshArya927",
+      "quote": "Please assign this issue to me so I can submit a PR with a fix.",
+      "issue_number": 42371,
+      "issue_url": "https://github.com/huggingface/transformers/issues/42371",
+      "outcome": "Meminta assign; tidak pernah di-assign dan tidak muncul PR darinya. Issue diselesaikan PR #42428 khushali9."
+    },
+    {
+      "author_login": "Khansa435",
+      "quote": "Can you please review the changes I made to my PR #41592",
+      "issue_number": 41553,
+      "issue_url": "https://github.com/huggingface/transformers/issues/41553",
+      "outcome": "PR #41592 closed tanpa merge (31 commit); issue ditutup oleh PR core ArthurZucker #42299. Vasqu mencatat ada 3 PR berbeda untuk issue yang sama dalam sehari."
+    },
+    {
+      "author_login": "ManasVardhan",
+      "quote": "I'll work on `convbert` and `nystromformer`. PRs incoming:",
+      "issue_number": 43979,
+      "issue_url": "https://github.com/huggingface/transformers/issues/43979",
+      "outcome": "PR #44022 dan #44023 keduanya closed tanpa merge (terverifikasi via API); tidak ada PR merged untuk klaim ini pada sampel PR terbaru."
+    },
+    {
+      "author_login": "23atharvaS",
+      "quote": "Completed and opened PR #44114 for this task",
+      "issue_number": 43979,
+      "issue_url": "https://github.com/huggingface/transformers/issues/43979",
+      "outcome": "PR #44114 closed tanpa merge (terverifikasi via API), meski komentar klaim menyebut CI checks passing."
+    },
+    {
+      "author_login": "Aryan8912",
+      "quote": ".take",
+      "issue_number": 33290,
+      "issue_url": "https://github.com/huggingface/transformers/issues/33290",
+      "outcome": "PR #34646 closed tanpa merge; issue akhirnya ditutup SunMarc sebagai issue lama tanpa fix."
+    },
+    {
+      "author_login": "atturaioe",
+      "quote": "can work on it?",
+      "issue_number": 21110,
+      "issue_url": "https://github.com/huggingface/transformers/issues/21110",
+      "outcome": "Dijawab 'feel free to start' oleh NielsRogge, tetapi PR WIP #21227 closed tanpa merge; sub-bagian pipeline kemudian dikerjakan PR lain/core dan issue ditutup 2026-03-02 karena pipeline digantikan image-text-to-text."
+    },
+    {
+      "author_login": "cogniera",
+      "quote": "Hi I would like to contribute to this issue",
+      "issue_number": 44016,
+      "issue_url": "https://github.com/huggingface/transformers/issues/44016",
+      "outcome": "Bersama ManasVardhan dan srikrish3 ikut mengklaim; tidak ada PR transformers dari mereka yang merge — PR core Rocketknight1 #44182 (self-merge, dikeluarkan dari klaim sukses) yang menutup issue, PR eksternal #44216 closed tanpa merge dan PR notebooks/course terpisah."
+    }
+  ],
+  "steps": [
+    "Ambil sub-item yang bisa disebutkan dalam satu kalimat (satu model untuk #43979/#30579, satu model-card untuk #36979, satu pesan error untuk #41553), lalu cek komentar terakhir dan tab 'Pull requests' untuk PR terbuka pada model yang sama sebelum mengklaim — tabrakan klaim duplikat adalah mode kegagalan #1 di sampel.",
+    "Tiru PR merged sekeluarga sebagai template: untuk refactor output-tracing pakai referensi llama/mistral/qwen2 dan decorator @capture_outputs/@can_return_tuple sesuai instruksi #43979; untuk model vision hasil 'Copied from CLIP' jalankan pola bertahap asartran di #30579 (ubah CLIP -> make fix-copies -> sesuaikan model turunan -> tambah test) dan jangan kerjakan model turunan secara terpisah.",
+    "Jangan menunggu assign dan jangan bertanya 'is it still available?' berulang di issue lama: maintainer menyatakan first-PR-reviewed, jadi langsung buka PR kecil (satu model/sub-item per PR), tulis 'Addresses #<mega-issue>' untuk checklist mega-issue dan 'Fixes #<issue>' hanya untuk issue satu-tujuan.",
+    "Ping reviewer yang memang disebut di thread (mis. Rocketknight1/ArthurZucker untuk umum, stevhliu untuk model-card/docs, asartran/NielsRogge untuk vision/pipeline) satu kali setelah CI hijau, dengan ringkasan 2-3 baris + bukti test lokal; hindari PR raksasa/komentar bot — Rocketknight1 di #46015 secara eksplisit meminta PR minimal dan menyindir PR agent 100+ LOC.",
+    "Lacak PR sampai merge: PR klaim-pertama yang dibiarkan tanpa follow-up berulang kali closed tanpa merge atau ditutup stale (#21227, #44022/#44114), jadi lakukan satu follow-up sopan berisi link PR + status CI, dan berhenti mengklaim issue yang sudah ditutup sweep backlog (pola tutup massal Feb-Mar 2026)."
+  ],
+  "caveats": [
+    "Detail PR untuk mega-issue dibatasi 25 PR terbaru per issue (43979: 83 cross-referenced PR; 36979: 138) — klaim sukses #36979 di atas terverifikasi dari PR yang ter-fetch, dan kegagalan #43979 terverifikasi dari fetch komentar + 3 PR spesifik (#44022, #44023, #44114), bukan sensus semua 83 PR.",
+    "Query label 'help wanted' gagal 403 (rate limit) setelah retry backoff; label-label beginner selain 'Good First Issue' bernilai 0, sehingga sampel efektif = newest 20 closed berlabel Good First Issue.",
+    "Sebagian cross-reference adalah PR di repo lain (huggingface/course, huggingface/notebooks, pytorch) dengan nomor yang sama dengan PR transformers — fetch terhadap repo transformers untuk nomor-nomor itu menghasilkan 404 yang terabaikan secara sadar.",
+    "Sampel berat ke issue lama yang baru di-close pada sweep backlog 2026 (beberapa dibuat 2020-2022), jadi pola assign/PR yang teramati tidak otomatis berlaku untuk issue Good First Issue yang baru dibuka; kasus paling transferable adalah #46015, #42371, #41553, #30579, #36979, #43979.",
+    "Kutipan klaim diverifikasi verbatim (dinormalisasi whitespace) terhadap body komentar dari API; atribusi core/non-core memakai author_association dari API (MEMBER/COLLABORATOR/CONTRIBUTOR/NONE)."
+  ]
+}

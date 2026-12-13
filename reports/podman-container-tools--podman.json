@@ -1,0 +1,197 @@
+{
+  "version": 4,
+  "repo": "podman-container-tools/podman",
+  "sample_scope": "Search API repo:podman-container-tools/podman is:issue is:closed per label (sort updated desc, per_page=100, pace 2.2s + retry 403/429): 'good first issue'=419 closed, 8 label lain (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted)=0. Union labelled=419 sehingga fallback closed-overall tidak terpicu; diambil 20 union terbaru berdasarkan updated_at (2026-10-06 s.d. 2026-12-08). Semua 20 berlabel 'Good First Issue' pada hasil search, mayoritas juga volunteers-wanted/Contribfest. Per issue dibaca seluruh komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees snapshot, dan detail PR cross-referenced di repo ini.",
+  "sampled_issue_numbers": [
+    28193,
+    22966,
+    24004,
+    30275,
+    27501,
+    25362,
+    25165,
+    20775,
+    18332,
+    29885,
+    27674,
+    24318,
+    27423,
+    17743,
+    15376,
+    21398,
+    22258,
+    26450,
+    26428,
+    24537
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan: klaim formal bekerja — komentar '/assign' memicu github-actions[bot] (kadang openshift-ci[bot]) dan event ASSIGNED tercatat — tetapi assignment tidak mengunci penyelesaian dan sering basi. Sukses terminal yang bersih: jiwahn '/assign' lalu PR-nya merged pada #27501 (PR #29159 oleh mheon) dan #24318 (PR #29337 oleh danishprakash); ROKUMATE '/assign' lalu PR #29145 merged pada #18332; chala2001 setelah assignee pertama alokkumardalei-wq tak menghasilkan PR dan di-unassign giuseppe, mengklaim ('i like to work on this') lalu PR #30305 merged pada #24004; Retr0-XD '/assign' pada #26450 tetapi PR #27481 macet Nov 2025–Okt 2026 sebelum merged. Rajkaran-122 pada #29885 tidak pernah ter-assign (assignee umar11b diam) namun PR #30072-nya merged — PR mengalahkan assignment. Sebaliknya assignment basi/superseded berulang: MayorFaj pada #28193 lalu #27674 (PR #28226/#27692 closed unmerged, di-unassign Honny1), Ibrahim2750mi pada #28193 (meminta assign dari MayorFaj, PR #29507 closed unmerged), umar11b pada #29885, robbmanes pada #21398 (di-assign mheon Jan 2024, membahas rencana lalu sakit, tanpa PR hingga shounakpatil mengambil alih 2026 dan PR #29888 merged), ch33hau dan kavix pada #26450 (snapshot tiga assignee sekaligus), serta kavix pada #22966 (meminta assign Agustus 2026 padahal PR Rajkaran-122 #29318 sudah merged Juli 2026). AnanyKoranne pada #27423 langsung dihentikan Luap99 karena PR dcermak #28976 sudah terbuka (kemudian merged). PR langsung tanpa klaim juga penentu pada banyak issue (mdiniz97 #29258 pada #25362, A-RYAN-1 #30278 pada #30275, stefan8 #28980/#28984, i-OmSharma #29230, larrasket #29110, Garvity #29875) dan PR gagal berderet sebelum yang merged (Rajkaran-122 tiga PR closed-unmerged #29317/#29332/#29334 dan wangyusheng1985 #29748 pada #20775, lalu PR docs ParthVitnor #30089 merged sebagai pelengkap; Hashim1999164/anujbolewar/021nirav-blip/manute PR-nya serupa). #28193 adalah kasus core-resolver yang dieksklusi: setelah MayorFaj/Ibrahim2750mi/Rajkaran-122 (di-assign bot Okt 2026 lalu di-unassign Honny1) semua gagal, Honny1 sendiri membuka PR #30449 yang merged oleh Luap99 dan menutup issue. Tidak ada reporter-fix terminal; reporter hanya memberi reproduksi/petunjuk (jamescassell #28193, danishprakash #30275 justru maintainer-reporter yang me-merge PR A-RYAN-1). Bot tidak mengklaim untuk dirinya: github-actions[bot] mengeksekusi /assign dan mengingatkan stale 30 hari, openshift-ci[bot] juga men-assign, openshift-merge-bot me-merge PR docs parsial #26723 pada #26450, BrewTestBot hanya cross-reference release setelah close.",
+  "how_take": {
+    "claim": "Komentar '/assign' adalah klaim resmi Podman dan langsung diproses bot (jiwahn #27501/#24318, ROKUMATE #18332, chala2001 #24004). Alternatif tekstual juga dipakai dan tetap bisa menghasilkan assign: Rajkaran-122 '@mtrmac can you assign this to me.' (#29885), Ibrahim2750mi meminta alih-assign dari MayorFaj (#28193), kavix 'Could you assign it to me?' (#22966/#26450). Banyak penyelesaian justru tanpa klaim sama sekali — PR langsung (mdiniz97, A-RYAN-1, stefan8).",
+    "assign": "Diberikan bot, bukan maintainer manual pada umumnya: actor github-actions[bot] pada MayorFaj/chala2001/jiwahn/ROKUMATE/umar11b, openshift-ci[bot] pada MayorFaj #27674 dan ch33hau/Retr0-XD #26450; pengecualian mheon men-assign robbmanes #21398. Assignment tidak eksklusif dan tidak kedaluwarsa otomatis: #26450 berakhir dengan tiga assignee, Honny1/giuseppe harus men-unassign manual (alokkumardalei-wq #24004, Rajkaran-122 #28193, MayorFaj #27674).",
+    "pr": "Buka PR di repo ini yang merujuk issue; maintainer (mheon, Luap99, Honny1, danishprakash, giuseppe) yang me-merge. PR bisa macet berbulan-bulan sebelum merged (Retr0-XD #27481, dcermak #28976, jiwahn #29337, stefan8 #28980) dan PR pendahulu yang sama-pendekatan ditutup unmerged lalu digantikan (Rajkaran-122 pada #20775). Untuk error transport, solusi kode setidaknya sebagian diminta di containers/common lalu di-vendor (komentar Honny1 #20775), bukan hanya PR docs di podman.",
+    "close": "Umumnya ditutup maintainer seketika setelah PR terminal merged (mheon/Luap99/Honny1/danishprakash/mtrmac sebagai actor CLOSED), kadang tertunda berminggu-minggu setelah merge (Rajkaran-122 merged 2026-07-28 pada #22966, ditutup Honny1 2026-09-02 dengan komentar 'Fixed with:' + tautan PR) atau PR merged tapi issue tetap berlabel locked/volunteers-wanted sampai batch Contribfest."
+  },
+  "successful_claims": [
+    {
+      "author_login": "jiwahn",
+      "quote": "/assign",
+      "issue_number": 27501,
+      "issue_url": "https://github.com/podman-container-tools/podman/issues/27501",
+      "pr_number": 29159,
+      "pr_url": "https://github.com/podman-container-tools/podman/pull/29159"
+    },
+    {
+      "author_login": "jiwahn",
+      "quote": "/assign",
+      "issue_number": 24318,
+      "issue_url": "https://github.com/podman-container-tools/podman/issues/24318",
+      "pr_number": 29337,
+      "pr_url": "https://github.com/podman-container-tools/podman/pull/29337"
+    },
+    {
+      "author_login": "ROKUMATE",
+      "quote": "/assign",
+      "issue_number": 18332,
+      "issue_url": "https://github.com/podman-container-tools/podman/issues/18332",
+      "pr_number": 29145,
+      "pr_url": "https://github.com/podman-container-tools/podman/pull/29145"
+    },
+    {
+      "author_login": "chala2001",
+      "quote": "@alokkumardalei-wq i like to work on this , is it okay to work this",
+      "issue_number": 24004,
+      "issue_url": "https://github.com/podman-container-tools/podman/issues/24004",
+      "pr_number": 30305,
+      "pr_url": "https://github.com/podman-container-tools/podman/pull/30305"
+    },
+    {
+      "author_login": "Retr0-XD",
+      "quote": "/assign",
+      "issue_number": 26450,
+      "issue_url": "https://github.com/podman-container-tools/podman/issues/26450",
+      "pr_number": 27481,
+      "pr_url": "https://github.com/podman-container-tools/podman/pull/27481"
+    },
+    {
+      "author_login": "Rajkaran-122",
+      "quote": "@mtrmac can you assign this to me.",
+      "issue_number": 29885,
+      "issue_url": "https://github.com/podman-container-tools/podman/issues/29885",
+      "pr_number": 30072,
+      "pr_url": "https://github.com/podman-container-tools/podman/pull/30072"
+    },
+    {
+      "author_login": "shounakpatil",
+      "quote": "I would like to help move this forward.",
+      "issue_number": 21398,
+      "issue_url": "https://github.com/podman-container-tools/podman/issues/21398",
+      "pr_number": 29888,
+      "pr_url": "https://github.com/podman-container-tools/podman/pull/29888"
+    },
+    {
+      "author_login": "JJordan0C",
+      "quote": "I’ve opened #29331 with a proposed solution.",
+      "issue_number": 15376,
+      "issue_url": "https://github.com/podman-container-tools/podman/issues/15376",
+      "pr_number": 29331,
+      "pr_url": "https://github.com/podman-container-tools/podman/pull/29331"
+    },
+    {
+      "author_login": "ParthVitnor",
+      "quote": "Hi! I've opened PR #30089 to complement the code-level fixes being discussed.",
+      "issue_number": 20775,
+      "issue_url": "https://github.com/podman-container-tools/podman/issues/20775",
+      "pr_number": 30089,
+      "pr_url": "https://github.com/podman-container-tools/podman/pull/30089"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "MayorFaj",
+      "quote": "/assign",
+      "issue_number": 28193,
+      "issue_url": "https://github.com/podman-container-tools/podman/issues/28193",
+      "outcome": "Ter-assign via bot 2026-03-07; tidak ada PR merged atas namanya (PR #28226 milik ghost closed unmerged), lalu /unassign dan di-unassign Honny1 2026-08-14; issue akhirnya diselesaikan PR core-resolver Honny1 #30449."
+    },
+    {
+      "author_login": "Ibrahim2750mi",
+      "quote": "@MayorFaj can you please assign this issue to me?",
+      "issue_number": 28193,
+      "issue_url": "https://github.com/podman-container-tools/podman/issues/28193",
+      "outcome": "Di-assign Honny1 2026-08-14 dan membuka PR #29507, tetapi PR closed unmerged; pola sama dengan pengklaim lain (DeveshB-1 #28405, PranjalManhgaye #29567) yang juga closed unmerged."
+    },
+    {
+      "author_login": "MayorFaj",
+      "quote": "/assign",
+      "issue_number": 27674,
+      "issue_url": "https://github.com/podman-container-tools/podman/issues/27674",
+      "outcome": "Ter-assign openshift-ci[bot] 2025-12-06, PR #27692 closed unmerged, di-unassign Honny1 2026-06-17; digantikan PR stefan8 #28980 yang merged."
+    },
+    {
+      "author_login": "alokkumardalei-wq",
+      "quote": "/assign",
+      "issue_number": 24004,
+      "issue_url": "https://github.com/podman-container-tools/podman/issues/24004",
+      "outcome": "Ter-assign github-actions[bot] 2026-07-25 tanpa PR; giuseppe men-unassign 2026-11-15 ('last comment was in July, no need to block on that') dan chala2001 mengambil alih sampai PR #30305 merged."
+    },
+    {
+      "author_login": "umar11b",
+      "quote": "/assign",
+      "issue_number": 29885,
+      "issue_url": "https://github.com/podman-container-tools/podman/issues/29885",
+      "outcome": "Ter-assign 2026-10-02 tanpa PR/komentar lanjutan; assignee tetap tercantum di snapshot, tetapi PR merged datang dari Rajkaran-122 #30072 yang tidak pernah ter-assign."
+    },
+    {
+      "author_login": "himanchalkaushale",
+      "quote": "Hi! I took a look at the issue and the UID/GID fields in `DefineCreateFlags` appear to be swapped as described.",
+      "issue_number": 29885,
+      "issue_url": "https://github.com/podman-container-tools/podman/issues/29885",
+      "outcome": "Meminta izin mengerjakan padahal umar11b assignee; tidak ada assign/PR darinya dan issue selesai lewat PR Rajkaran-122 #30072."
+    },
+    {
+      "author_login": "AnanyKoranne",
+      "quote": "/assign",
+      "issue_number": 27423,
+      "issue_url": "https://github.com/podman-container-tools/podman/issues/27423",
+      "outcome": "Ter-assign 2026-07-28, langsung diperingatkan Luap99 bahwa PR dcermak #28976 sudah terbuka ('please do not open another one'); tidak ada PR darinya dan PR dcermak yang merged."
+    },
+    {
+      "author_login": "kavix",
+      "quote": "Hi, I’d like to contribute to this issue. I can work on it if it’s available. Could you assign it to me?",
+      "issue_number": 22966,
+      "issue_url": "https://github.com/podman-container-tools/podman/issues/22966",
+      "outcome": "Meminta assign 2026-08-11 setelah PR Rajkaran-122 #29318 merged 2026-07-28; tidak ada event ASSIGNED untuknya dan Honny1 menutup issue dengan menaut PR tersebut."
+    },
+    {
+      "author_login": "ch33hau",
+      "quote": "hi, may I work on this?",
+      "issue_number": 26450,
+      "issue_url": "https://github.com/podman-container-tools/podman/issues/26450",
+      "outcome": "Ter-assign 2025-10-10 tanpa PR; Retr0-XD kemudian juga ter-assign dan PR #27481-nya merged, manute #27677 closed unmerged, lalu kavix pun ter-assign 2026-08-11 — snapshot tiga assignee."
+    },
+    {
+      "author_login": "robbmanes",
+      "quote": "I'm going to try and rectify the `c/common/filters` package into this",
+      "issue_number": 21398,
+      "issue_url": "https://github.com/podman-container-tools/podman/issues/21398",
+      "outcome": "Di-assign mheon Jan 2024 dan berencana menyatukan filter c/common, lalu menyatakan sakit/terhambat tanpa PR selama ~2,5 tahun; shounakpatil mengambil alih 2026 dan PR #29888 merged meski robbmanes masih assignee snapshot."
+    }
+  ],
+  "steps": [
+    "Sebelum '/assign', baca timeline CROSS_REFERENCED dan assignee: pola gagal berulang adalah mengklaim issue yang sudah punya PR terbuka (AnanyKoranne #27423 diperingatkan Luap99) atau assignee lama yang diam (robbmanes #21398 sejak 2024, umar11b #29885) — tanyakan alih-assign secara eksplisit seperti Ibrahim2750mi #28193, bukan membuka PR duplikat.",
+    "Klaim dengan '/assign' polos (jiwahn, ROKUMATE) atau satu baris permintaan assign yang ditujukan maintainer (Rajkaran-122 ke mtrmac pada #29885); bot github-actions[bot] mencatat ASSIGNED, tetapi anggap assignment non-eksklusif — #26450 berakhir multi-assignee.",
+    "Jangan berhenti di assign: buka PR di podman-container-tools/podman secepatnya dan rujuk issue; PR Rajkaran-122 yang merged pada #29885 membuktikan PR tanpa assignment mengalahkan assignee yang diam, sedangkan PR #29507/#27692 yang tidak merged membuat klaim gugur.",
+    "Siapkan PR untuk review panjang: beberapa PR merged hanya setelah 2–11 bulan (Retr0-XD #27481 Nov 2025–Okt 2026, dcermak #28976, jiwahn #29337); pantau dan respons review maintainer (mheon/Luap99/Honny1/giuseppe/danishprakash), bukan membuka PR tandingan baru.",
+    "Periksa batas repo: untuk pesan error transport seperti #20775, perbaikan kode diminta di containers/common lalu di-vendor ke podman (komentar Honny1), sedangkan PR podman murni bisa hanya pelengkap docs seperti ParthVitnor #30089; untuk cek man-page seperti #26428, jalur yang merged adalah memperluas man-page-checker (Garvity #29875).",
+    "Setelah PR merged, verifikasi penutupan issue: bila merge sudah terjadi tetapi issue belum tertutup (pola #22966 tertunda ~5 minggu), tautkan PR merged dan minta maintainer menutup — actor CLOSED di sampel selalu maintainer, bukan penulis PR."
+  ],
+  "caveats": [
+    "Rate-limit Search API (403 secondary) sempat terjadi pada pencarian label 'good first issue' dan 'starter' dengan retry backoff; total_count akhir terbaca lengkap (419 vs 0 untuk delapan label lain) sehingga sampel labelled valid, tetapi zero-count label berisiko bila limit kambuh pada pencarian ulang.",
+    "Identitas 'core' disimpulkan dari perilaku di sampel (merging/closing/reassign berulang: Luap99, mheon, Honny1, danishprakash, giuseppe, mtrmac), bukan API membership. Honny1 pada #28193 dieksklusi sebagai core-resolver (author PR #30449 merged oleh Luap99) sesuai aturan self/core-merge; ia juga merger pada banyak PR sukses lain tetapi di situ bukan author.",
+    "Beberapa cross-reference bukan PR podman terminal: PR lintas-repo/kuno yang nomornya bertabrakan (#229 wkdev pada #28193, #375 pada #27423, #1253 libimage pada #20775 yang fetch di repo podman mengembalikan PR lama baude), PR release BrewTestBot #324687 sesudah close, dan PR #1367/#661/#324687 yang 404 di repo ini. Angka-angka itu tidak dihitung sebagai klaim sukses/gagal.",
+    "ParthVitnor #20775 dihitung sukses sempit: PR docs-nya merged dan issue ditutup mtrmac hari yang sama, tetapi perbaikan pesan error kode dibahas di containers/common (AnKiT-GaRG2) — bukan satu PR terminal tunggal. Demikian pula #25165 ditutup setelah dua PR chunk (shivaansh0610-LUFFY #29403, shrevid03 #29432) sementara PR assignee GlediLami #29286 baru merged sesudah close dan tidak dijadikan successful_claim terminal.",
+    "Sampel newest-updated miring ke batch penutupan Jul–Des 2026 atas issue lama (banyak berlabel Contribfest/volunteers-wanted/locked), sehingga proporsi '/assign' bot dan PR langsung di sini tidak boleh dibaca sebagai laju tipikal sepanjang sejarah repo.",
+    "Komentar panjang (>1200 char) hanya ditampilkan terpotong di digest kerja, tetapi body penuh disimpan di podman_raw.json dan seluruh kutipan klaim diverifikasi sebagai substring verbatim terhadap komentar mentah tersebut."
+  ]
+}

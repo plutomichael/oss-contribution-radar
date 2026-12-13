@@ -1,0 +1,234 @@
+{
+  "version": 4,
+  "repo": "strapi/strapi",
+  "sample_scope": "beginner-labelled: closed good first issue, newest 20 by updated desc (label counts: good first issue=306 closed, semua label beginner lain dan help wanted=0); sampled_issue_numbers urut updated desc",
+  "sampled_issue_numbers": [
+    13835,
+    19299,
+    22076,
+    22512,
+    23102,
+    4082,
+    22083,
+    5868,
+    22211,
+    22032,
+    21350,
+    22586,
+    22848,
+    17868,
+    22230,
+    22266,
+    22543,
+    16959,
+    21349,
+    7509
+  ],
+  "confidence": "medium",
+  "narrative": "Dari 20 issue closed berlabel good first issue (306 total closed untuk label itu; label beginner lain 0), pola dominan bukan klaim-assign-resmi: issue desain yang dibuat/di-assign staf sendiri (terutama lucasboilly) membuka ruang 'langsung submit PR' setelah klaim singkat di thread, sementara banyak kontributor eksternal yang akhirnya merged justru langsung membuka PR tanpa komentar klaim sama sekali. Assignment eksternal hanya terbukti sekali (Harsha-Vardhan-24 di #21350, yang gagal tanpa PR), sedangkan assignee yang bertahan di sebagian besar issue adalah staf (lucasboilly/markkaylor/Adzouz/kasonde/Eventyret/derrickmehaffy). Sebelas PR eksternal terverifikasi merged oleh orang lain dicatat di successful_claims; yang dikeluarkan adalah perbaikan core/self-merge seperti PR21349 lucasboilly->remidej, PR22586 ditutup lucasboilly dengan menyebut PR22902 markkaylor->markkaylor, PR5868 Marc-Roig->Marc-Roig, dan untuk #22032 fix design-system#1928 Adzouz->Adzouz. Kegagalan khasnya adalah PR kalah oleh PR pesaing yang dibuka berdekatan (#23102 dua PR pada 2025-08-30; #22076 PR lama perryfardella yang diprioritaskan HichamELBSI atas PR24492 Ayushd785; #22848 pilihan lucasboilly melanjutkan PR Satvik-Katochh karena 'less things to change' setelah PR22892/PR22897 ditutup dan dibuat ulang bersih sebagai PR22954; #7509 PR7598 pondpiu ditutup tanpa merge lalu PR7420 gh0stsh0t merged), klaim verbal tanpa PR (#22076 devarsh-mavani-19, #22266 abhilov23/ayushk-1801, #16959 Anurag-modgil), dan permintaan assign yang tidak dijawab dengan assign (#22543 kartik-raj7, #22230 pandeyprafull). PR eksternal juga bisa macet sangat lama sebelum merged: PR22617 dibuka 2025-01-12 dan baru merged 2025-10-30 setelah perryfardella menyanggupi feedback pada 2025-10-15, PR22378 dilshad-knk dibuka 2024-12-09 dan baru merged 2025-06-27, PR23160 ankit7201 dibuka 2025-03-15 dan issue baru ditutup hanpaine 2025-08-22. Reporter yang memperbaiki sendiri hanya jelas pada #13835 (rogix sebagai reporter membuka PR14100 yang merged), dan pada #4082 reporter gregorskii menyelesaikan lewat RFC di repo strapi/rfcs lalu menutup issue sendiri, bukan PR kode di repo ini. Bot berperan sebagai penutup administratif, bukan resolver: github-actions[bot] menutup #19299 pada 2025-11-10 dengan template flag v4-unsupported, dan sebelumnya menutup/membuka ulang #16959 demi template serta memicu assign staf kasonde. Penutupan umumnya oleh staf (markkaylor, Adzouz, remidej, hanpaine, derrickmehaffy), sering retrospektif dengan merujuk PR/version yang sudah lama merged (#16959, #17868 'fixed in v5', #22586 mengutip PR22902).",
+  "how_take": {
+    "claim": "Dua jalur terbukti. Jalur desain: tanya singkat di thread ('Can I take this on?', 'I would like to take this up') lalu staf menjawab eksplisit 'You can directly submit a PR' / 'sure! You can directly submit a PR :)' (lucasboilly pada #22076, #22266, #22848; yanniskadiri pada #21350/#23102). Jalur langsung: banyak PR merged tanpa komentar klaim sebelumnya dari penulis PR (ankit7201 #22512, ahmadalfy #23102, mukulpadwal #22083, dilshad-knk #22211, PapatMayuri #21350, freestingo #16959, gh0stsh0t #7509) sehingga menunggu izin/assignment bukan syarat mutlak, tetapi juga bukan reservasi ketika PR pesaing muncul.",
+    "assign": "Assignment formal ke kontributor eksternal langka dan tidak menentukan: satu-satunya kasus jelas Harsha-Vardhan-24 di-assign yanniskadiri pada #21350 tetapi tidak menghasilkan PR, sementara PR22371 PapatMayuri (tanpa assign) yang merged. Di issue lain assignee adalah staf penilik/pembuat issue (lucasboilly pada #22076/#23102/#22032/#22586/#22848/#22230/#22266, markkaylor #22543, Adzouz gabung #22211, kasonde #16959 via bot, Eventyret+derrickmehaffy #19299), dan lucasboilly mengubah assignee #22076 dari dirinya ke HichamELBSI pada 2025-10-15 tepat saat review PR pesaing dilakukan. Permintaan 'Please assign me' pada #22230/#22543 tidak berujung assign ke peminta.",
+    "pr": "PR eksternal yang merged menautkan issue secara eksplisit di body (templat What does it do/Why is it needed/How to test it + Related/Fixes #N) dan untuk UI menyertakan screenshot before/after. Merge dilakukan engineer lain (ronronscelestes, HichamELBSI, Bassel17, Adzouz, markkaylor, alexandrebodin), bukan penulis PR. Review desain oleh lucasboilly tidak sama dengan merge: ia menyatakan di #22848 bahwa dirinya desainer dan code review dilakukan engineer Strapi setelahnya. PR yang kalah cepat atau PR lama yang penulisnya tidak merespons feedback tertinggal closed tanpa merge (#24492, #24281, #18087, #12889, design-system#1806), sedangkan PR yang sama bisa hidup berbulan-bulan sampai penulisnya merespons (#22617, #22378).",
+    "close": "Issue ditutup manusia staf setelah PR merged atau setelah fix versi lain terkonfirmasi (markkaylor #22083/#22266/#22848, Adzouz #23102/#22211, remidej #21349/#22230, hanpaine retrospektif #16959/#22512, derrickmehaffy 'fixed in v5' #17868), oleh reporter sendiri pada #4082 setelah RFC, oleh penulis PR yang merged via keyword di beberapa kasus, dan oleh github-actions[bot] untuk template/dukungan versi pada #19299. Penutupan tidak selalu berarti PR eksternal merged: #22543 ditutup sebagai bukan bug, #22032 ditutup setelah fix core di repo design-system, #22586 ditutup lucasboilly karena sudah diperbaiki PR core #22902."
+  },
+  "successful_claims": [
+    {
+      "author_login": "rogix",
+      "quote": "I could open a pull request to fix this issue, if it's ok.",
+      "issue_number": 13835,
+      "issue_url": "https://github.com/strapi/strapi/issues/13835",
+      "pr_number": 14100,
+      "pr_url": "https://github.com/strapi/strapi/pull/14100"
+    },
+    {
+      "author_login": "perryfardella",
+      "quote": "Hi @lucasboilly Can I take this on?",
+      "issue_number": 22076,
+      "issue_url": "https://github.com/strapi/strapi/issues/22076",
+      "pr_number": 22617,
+      "pr_url": "https://github.com/strapi/strapi/pull/22617"
+    },
+    {
+      "author_login": "ankit7201",
+      "quote": "Added firstPublishedAt field which sets the datetime when a content is first published.",
+      "issue_number": 22512,
+      "issue_url": "https://github.com/strapi/strapi/issues/22512",
+      "pr_number": 23160,
+      "pr_url": "https://github.com/strapi/strapi/pull/23160"
+    },
+    {
+      "author_login": "ahmadalfy",
+      "quote": "If the media library field is disabled (e.g. the user doesn't have permission to edit the content), it should not display the edit button.",
+      "issue_number": 23102,
+      "issue_url": "https://github.com/strapi/strapi/issues/23102",
+      "pr_number": 24267,
+      "pr_url": "https://github.com/strapi/strapi/pull/24267"
+    },
+    {
+      "author_login": "mukulpadwal",
+      "quote": "I updated the `default value` of the `isSelectable` property in the `AssetCardBase` component to `false`.",
+      "issue_number": 22083,
+      "issue_url": "https://github.com/strapi/strapi/issues/22083",
+      "pr_number": 22093,
+      "pr_url": "https://github.com/strapi/strapi/pull/22093"
+    },
+    {
+      "author_login": "dilshad-knk",
+      "quote": "resolves #22211",
+      "issue_number": 22211,
+      "issue_url": "https://github.com/strapi/strapi/issues/22211",
+      "pr_number": 22378,
+      "pr_url": "https://github.com/strapi/strapi/pull/22378"
+    },
+    {
+      "author_login": "PapatMayuri",
+      "quote": "those relation icons we are getting as rectangle, so fixed that css now we can get the relation of types in square.",
+      "issue_number": 21350,
+      "issue_url": "https://github.com/strapi/strapi/issues/21350",
+      "pr_number": 22371,
+      "pr_url": "https://github.com/strapi/strapi/pull/22371"
+    },
+    {
+      "author_login": "Satvik-Katochh",
+      "quote": "I've been working on implementing the profile menu improvements.",
+      "issue_number": 22848,
+      "issue_url": "https://github.com/strapi/strapi/issues/22848",
+      "pr_number": 22954,
+      "pr_url": "https://github.com/strapi/strapi/pull/22954"
+    },
+    {
+      "author_login": "Dhruv-Maradiya",
+      "quote": "While working on this issue, I encountered a problem.",
+      "issue_number": 22266,
+      "issue_url": "https://github.com/strapi/strapi/issues/22266",
+      "pr_number": 22618,
+      "pr_url": "https://github.com/strapi/strapi/pull/22618"
+    },
+    {
+      "author_login": "freestingo",
+      "quote": "Activating migrations and editing schemas (i.e. adding a new field) will no longer throw an error when starting the application using MariaDB.",
+      "issue_number": 16959,
+      "issue_url": "https://github.com/strapi/strapi/issues/16959",
+      "pr_number": 19351,
+      "pr_url": "https://github.com/strapi/strapi/pull/19351"
+    },
+    {
+      "author_login": "gh0stsh0t",
+      "quote": "Changed the object equality method to use lodash's is equal to avoid unordered properties returning false",
+      "issue_number": 7509,
+      "issue_url": "https://github.com/strapi/strapi/issues/7509",
+      "pr_number": 7420,
+      "pr_url": "https://github.com/strapi/strapi/pull/7420"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Nike682631",
+      "quote": "Is this issue still available to work on?",
+      "issue_number": 13835,
+      "issue_url": "https://github.com/strapi/strapi/issues/13835",
+      "outcome": "Tidak membuka PR; reporter rogix sudah menyatakan akan membuka PR dan PR14100 milik reporter itu yang merged oleh ronronscelestes, issue ditutup staf."
+    },
+    {
+      "author_login": "devarsh-mavani-19",
+      "quote": "I would like to take this up",
+      "issue_number": 22076,
+      "issue_url": "https://github.com/strapi/strapi/issues/22076",
+      "outcome": "Tidak ada PR darinya; lucasboilly kemudian mempersilakan perryfardella dan PR22617 milik perryfardella yang akhirnya merged, PR duplikat Ayushd785 ditutup tanpa merge."
+    },
+    {
+      "author_login": "Ayushd785",
+      "quote": "Hello @lucasboilly, I am working on it and will soon raise a PR",
+      "issue_number": 22076,
+      "issue_url": "https://github.com/strapi/strapi/issues/22076",
+      "outcome": "PR24492 ditutup tanpa merge; HichamELBSI memprioritaskan PR22617 lama milik perryfardella yang diminta memperbaiki feedback, lalu PR itu merged dan issue ditutup."
+    },
+    {
+      "author_login": "GrandSuccess87",
+      "quote": "If this issue hasn't been picked up by anyone already, I'd love to take it on!",
+      "issue_number": 23102,
+      "issue_url": "https://github.com/strapi/strapi/issues/23102",
+      "outcome": "Tidak ada PR darinya; dua PR datang bersamaan pada 2025-08-30, PR24267 ahmadalfy yang merged (body-nya menautkan duplikat #24262) dan Adzouz menutup issue ini sebagai duplicate."
+    },
+    {
+      "author_login": "GauravKumar547",
+      "quote": "Hey @Anukul16, I am working on this issue at the moment.",
+      "issue_number": 23102,
+      "issue_url": "https://github.com/strapi/strapi/issues/23102",
+      "outcome": "PR24281 ditutup tanpa merge pada hari yang sama dengan PR24267 ahmadalfy; hanya PR24267 yang merged oleh Adzouz."
+    },
+    {
+      "author_login": "Harsha-Vardhan-24",
+      "quote": "Please assign this task to me.",
+      "issue_number": 21350,
+      "issue_url": "https://github.com/strapi/strapi/issues/21350",
+      "outcome": "Satu-satunya pengklaim eksternal yang benar-benar di-assign (oleh yanniskadiri), tetapi gagal setup lokal dan tidak membuka PR; PR22371 PapatMayuri yang merged oleh Bassel17."
+    },
+    {
+      "author_login": "abhilov23",
+      "quote": "hey @lucasboilly  I want to work on this.",
+      "issue_number": 22266,
+      "issue_url": "https://github.com/strapi/strapi/issues/22266",
+      "outcome": "lucasboilly mempersilakan submit PR, tetapi tidak ada PR darinya; PR22618 Dhruv-Maradiya yang merged oleh markkaylor."
+    },
+    {
+      "author_login": "Anurag-modgil",
+      "quote": "can i work on this issue ?",
+      "issue_number": 16959,
+      "issue_url": "https://github.com/strapi/strapi/issues/16959",
+      "outcome": "Tidak membuka PR; PR19351 freestingo merged oleh alexandrebodin pada 2024-09-25 dan hanpaine menutup issue secara retrospektif pada 2025-01-08 dengan menyebut fix itu ada di 5.0.2."
+    },
+    {
+      "author_login": "kartik-raj7",
+      "quote": "Could you please assign this issue to me?",
+      "issue_number": 22543,
+      "issue_url": "https://github.com/strapi/strapi/issues/22543",
+      "outcome": "Tidak pernah di-assign; markkaylor justru menutup issue sebagai bukan bug (nilai #000000 adalah placeholder, bukan default) dan menyarankan dibuka ulang sebagai feature request bila mau."
+    },
+    {
+      "author_login": "pandeyprafull",
+      "quote": "Please assign me this issue , I feel grateful to work on it ..",
+      "issue_number": 22230,
+      "issue_url": "https://github.com/strapi/strapi/issues/22230",
+      "outcome": "Tidak di-assign dan tidak ada PR eksternal; issue yang assignee-nya lucasboilly ditutup remidej melalui event referenced tanpa cross-referenced PR eksternal."
+    },
+    {
+      "author_login": "pondpiu",
+      "quote": "i proposed a fix in #7598",
+      "issue_number": 7509,
+      "issue_url": "https://github.com/strapi/strapi/issues/7509",
+      "outcome": "PR7598 ditutup tanpa merge; PR7420 gh0stsh0t yang merged oleh alexandrebodin dan menutup issue."
+    },
+    {
+      "author_login": "awesome-linus",
+      "quote": "Added S3 Bucket ACL setting.",
+      "issue_number": 5868,
+      "issue_url": "https://github.com/strapi/strapi/issues/5868",
+      "outcome": "PR12889 ditutup tanpa merge; issue akhirnya ditutup Marc-Roig setelah PR15773 Private S3 bucket provider miliknya sendiri merged oleh dirinya (core self-merge, dikeluarkan dari successful_claims)."
+    },
+    {
+      "author_login": "Zharkan",
+      "quote": "Simple check for the plugins' config file to avoid having plugin.ts/js instead of plugins.js/ts.",
+      "issue_number": 17868,
+      "issue_url": "https://github.com/strapi/strapi/issues/17868",
+      "outcome": "PR18087 ditutup tanpa merge; derrickmehaffy menutup issue pada 2024-07-23 dengan alasan sudah fixed di v5 karena file config dibuatkan secara default."
+    },
+    {
+      "author_login": "rami-pro",
+      "quote": "I took the initiative to fix it at the following [PR](https://github.com/strapi/design-system/pull/1806)",
+      "issue_number": 22032,
+      "issue_url": "https://github.com/strapi/strapi/issues/22032",
+      "outcome": "PR strapi/design-system#1806 ditutup tanpa merge (terverifikasi API repo tersebut); fix final datang dari PR design-system#1928 Adzouz yang merged oleh dirinya sendiri (core self-merge) lalu di-bump ke strapi lewat PR23752, juga self-merge Adzouz."
+    }
+  ],
+  "steps": [
+    "Untuk issue [Design] buatan lucasboilly, tulis klaim satu kalimat di thread lalu langsung buka PR: sampel menunjukkan jawaban staf standarnya 'You can directly submit a PR' (#22076, #22848), dan jangan menunggu kamu menjadi assignee karena assignee yang tercatat biasanya lucasboilly sendiri atau berubah ke reviewer engineer (mis. #22076 berpindah ke HichamELBSI saat review).",
+    "Sebelum mulai, periksa cross-referenced timeline dan PR terbuka untuk issue yang sama: pada #23102 dua PR eksternal dibuka pada hari yang sama dan hanya satu merged, pada #22076 PR lama yang menunggu feedback diprioritaskan atas PR baru yang lengkap, dan pada #22848 staf memilih PR yang 'less things to change' — jadi koordinasikan di thread bila ada PR pesaing daripada membuka PR duplikat diam-diam.",
+    "Targetkan PR ke branch yang berlaku pada era issue (develop untuk era v5 seperti #22076/#22512/#23102, main untuk era lebih lama seperti #13835/#7509) dengan body templat What does it do/Why is it needed/How to test it dan Related/Fixes #N; untuk perbaikan UI admin sertakan screenshot before/after seperti pola PR22378/#22211 dan PR22093/#22083 (prop isSelectable pada AssetCardBase).",
+    "Verifikasi dependensi repo lain sebelum mengimplementasikan: #22076 mensyaratkan ikon FileCsv/FileXls/FileZip dari design-system/Phosphor sudah tersedia sebelum dipakai di Media Library strapi/strapi, dan #22032 ternyata masalahnya di repo strapi/design-system (PR #1806 rami-pro di sana ditutup tanpa merge) sehingga PR di repo yang salah tidak akan menutup issue ini.",
+    "Ikuti petunjuk file spesifik dari staf bila diberikan (yanniskadiri menunjuk RelationNaturePicker.tsx untuk #21350; lucasboilly memberi lebar tetap 200px untuk profile menu #22848) dan pantau PR sampai engineer (bukan hanya desainer) yang merged — PR22617 dan PR22378 sama-sama macet berbulan-bulan lalu merged setelah penulis merespons/melanjutkan PR yang sama.",
+    "Untuk bug v4 lama, cek dulu relevansinya di v5/develop dan apakah sudah diperbaiki PR lain: #19299 ditutup bot github-actions dengan flag v4-unsupported, #16959 dan #17868 ditutup retrospektif bertahun-tahun setelah fix karena sudah masuk v5, jadi label good first issue di issue lama bukan jaminan issue itu masih terbuka untuk dikerjakan."
+  ],
+  "caveats": "Sampel 20 adalah newest by updated desc dari 306 closed good first issue, sehingga tercampur era (2019-2026, v3-v5, base main/develop) dan issue lama masuk daftar karena komentar/label bump terbaru (#4082, #7509, #5868, #13835), bukan karena baru ditutup. Identifikasi 'core/staf' disimpulkan dari peran di thread, assignee, dan merged_by (self-merge author==merged_by dikeluarkan), tanpa cek permission MEMBER via API, sehingga klasifikasi lucasboilly/markkaylor/Adzouz/HichamELBSI sebagai staf adalah inferensi dari bukti thread. Beberapa cross-reference berasal dari repo lain (strapi/rfcs#5 untuk #4082, strapi/design-system#1806/#1928 untuk #22032, strapi/documentation#2312 untuk #4082, bratislava/konto.bratislava.sk#3010 untuk #19299) dan tidak diperlakukan sebagai PR strapi/strapi; untuk design-system#1806/#1928 status merge diverifikasi langsung ke repo tersebut. PR24267 ahmadalfy menautkan Fixes #24262 (duplikat #23102) bukan #23102 secara langsung. Untuk penulis PR tanpa komentar klaim, kutipan successful_claims diambil dari body PR yang merged. Timeline per_page=100; issue dengan komentar sangat panjang (#5868 30 komentar, #22512 30 komentar) dibaca seluruhnya dari endpoint comments, tetapi event timeline di luar ASSIGNED/CLOSED/CROSS_REFERENCED/REFERENCED tidak dikutip."
+}

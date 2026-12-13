@@ -1,0 +1,164 @@
+{
+  "version": 4,
+  "repo": "nushell/nushell",
+  "sample_scope": "Search API (pace 2.2s, retry 403): query label gabungan 9 label pemula (good first issue, good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted) is:issue is:closed sort:updated-desc total_count=0 (<8), sehingga fallback 20 closed terbaru keseluruhan (total_count~6830). Sampel fallback (urutan fetch): [19828, 17778, 19826, 19831, 19829, 19827, 15807, 17416, 19792, 3378, 11521, 19726, 15487, 19733, 19731, 10618, 16535, 13195, 8965, 13944]. Bukan sampel beginner-labelled; pola take-issue dibaca dari 20 issue closed terbaru ini apa adanya.",
+  "sampled_issue_numbers": [
+    19828,
+    17778,
+    19826,
+    19831,
+    19829,
+    19827,
+    15807,
+    17416,
+    19792,
+    3378,
+    11521,
+    19726,
+    15487,
+    19733,
+    19731,
+    10618,
+    16535,
+    13195,
+    8965,
+    13944
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan: PR-dulu tanpa klaim dan tanpa assignment. Di 20 issue tidak ada satu pun peristiwa ASSIGNED/UNASSIGNED di timeline dan assignees kosong di semua issue; 26 peristiwa CROSS_REFERENCED dan 20 CLOSED. Satu-satunya komentar klaim verbal yang terbaca adalah Yuzu482 di #8965 ('I'd like to take this one. Could a maintainer assign it to me?' — lengkap dengan repro di main dan patch siap), tetapi ia tidak pernah di-assign; PR #19842-nya tetap digabung fdncred. Kontributor eksternal lain (oiupoyt #17416/PR19805, lnuxe #19733/PR19737, woodfishhhh di #10618/#16535/#13195/#13944) juga langsung membuka PR yang digabung fdncred tanpa komentar klaim dan tanpa assignment. Lima dari enam keberhasilan Yuzu482 adalah reporter-fix: ia membuka issue #19828/#19826/#19831/#19829/#19827 lalu PR-nya sendiri (19834/19832/19837/19835/19833, masing-masing 'Fixes #N') digabung fdncred — bukan klaim atas issue orang lain, dan dicatat terpisah sebagai reporter-fix. Core self-merge/resolver dikecualikan dari successful_claims: fdncred mengauthor sekaligus meng-merge PR19834-dkk sebagai merger, dan PR self-merge fdncred #19734 menutup #3378/#11521/#19726 sekaligus serta #19817 menutup #17778; fdncred juga actor penutup di mayoritas issue. Kegagalan/stuck: PR draft noahfraiture #15854 untuk #15807 tidak digabung dan idenya ditolak core; PR IanManske #12537 (hapus stepped ranges) tidak digabung dan isu #11521 diselesaikan lewat arah berbeda oleh #19734; parsial alexshadley #3427 digabung 2021 untuk #3378 tetapi issue bertahan sampai 2026. Penutupan non-PR: #19792 ditutup setelah fix upstream uucore dikonfirmasi reporter di nightly, #15487 ditutup sebagai pertanyaan yang terjawab, #19731 ditutup setelah diskusi mengarahkan ke tree-sitter eksternal. Bot hanya di tepi: github-actions[bot] stale-comment di #3378 dan opensource-fork-sync[bot] muncul sebagai actor referenced pasca-close; komentar repro kronberger-droid di banyak issue memuat badge 'AI:X EXECUTE' (dibaca sebagai konteks triase, bukan klaim).",
+  "how_take": {
+    "claim": "Klaim verbal opsional dan tidak mengikat: satu-satunya contoh (#8965, Yuzu482) meminta assignment secara eksplisit dengan repro+patch siap, tidak diberi ASSIGNED, tetapi PR-nya yang digabung. Di 19 issue lain tidak ada klaim terbaca — kontributor langsung membuka PR yang menautkan issue.",
+    "assign": "Jangan menunggu assignment: 0 peristiwa ASSIGNED dan assignees kosong di 20/20 issue sampel. Absennya assignee adalah keadaan normal repo ini, bukan tanda issue terkunci.",
+    "pr": "Buka PR dari fork dengan template repo yang terlihat di PR tergabung: Description yang menyebut 'Fixes #N' (hanya bila seluruh issue selesai), bagian 'User-facing changes (Release notes)', dan 'Additional notes' berisi tes regresi spesifik (mis. strict_without_symlinks_expands_nonexistent_path di #19805, kasus modul di #19759). Sertakan repro nu persis dari issue yang dijalankan di main.",
+    "close": "Penutupan umumnya oleh core merger (fdncred di hampir semua sampel) sesaat setelah merge; kata kunci Fixes di body menutup issue otomatis. PR yang kalah/tidak digabung (15854, 12537) dibiarkan tertutup tanpa merge dan issue diselesaikan lewat PR lain."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Yuzu482",
+      "quote": "Fixes #19828",
+      "issue_number": 19828,
+      "issue_url": "https://github.com/nushell/nushell/issues/19828",
+      "pr_number": 19834,
+      "pr_url": "https://github.com/nushell/nushell/pull/19834"
+    },
+    {
+      "author_login": "Yuzu482",
+      "quote": "Fixes #19826",
+      "issue_number": 19826,
+      "issue_url": "https://github.com/nushell/nushell/issues/19826",
+      "pr_number": 19832,
+      "pr_url": "https://github.com/nushell/nushell/pull/19832"
+    },
+    {
+      "author_login": "Yuzu482",
+      "quote": "Fixes #19831",
+      "issue_number": 19831,
+      "issue_url": "https://github.com/nushell/nushell/issues/19831",
+      "pr_number": 19837,
+      "pr_url": "https://github.com/nushell/nushell/pull/19837"
+    },
+    {
+      "author_login": "Yuzu482",
+      "quote": "Fixes #19829",
+      "issue_number": 19829,
+      "issue_url": "https://github.com/nushell/nushell/issues/19829",
+      "pr_number": 19835,
+      "pr_url": "https://github.com/nushell/nushell/pull/19835"
+    },
+    {
+      "author_login": "Yuzu482",
+      "quote": "Fixes #19827",
+      "issue_number": 19827,
+      "issue_url": "https://github.com/nushell/nushell/issues/19827",
+      "pr_number": 19833,
+      "pr_url": "https://github.com/nushell/nushell/pull/19833"
+    },
+    {
+      "author_login": "Yuzu482",
+      "quote": "I’d like to take this one. Could a maintainer assign it to me?",
+      "issue_number": 8965,
+      "issue_url": "https://github.com/nushell/nushell/issues/8965",
+      "pr_number": 19842,
+      "pr_url": "https://github.com/nushell/nushell/pull/19842"
+    },
+    {
+      "author_login": "oiupoyt",
+      "quote": "Fixes #17416",
+      "issue_number": 17416,
+      "issue_url": "https://github.com/nushell/nushell/issues/17416",
+      "pr_number": 19805,
+      "pr_url": "https://github.com/nushell/nushell/pull/19805"
+    },
+    {
+      "author_login": "lnuxe",
+      "quote": "`rename` can now be started from a parameter declaration",
+      "issue_number": 19733,
+      "issue_url": "https://github.com/nushell/nushell/issues/19733",
+      "pr_number": 19737,
+      "pr_url": "https://github.com/nushell/nushell/pull/19737"
+    },
+    {
+      "author_login": "woodfishhhh",
+      "quote": "This PR updates `Module::resolve_import_pattern` in `crates/nu-protocol/src/module.rs`",
+      "issue_number": 10618,
+      "issue_url": "https://github.com/nushell/nushell/issues/10618",
+      "pr_number": 19759,
+      "pr_url": "https://github.com/nushell/nushell/pull/19759"
+    },
+    {
+      "author_login": "woodfishhhh",
+      "quote": "`try`/`catch` and `try`/`finally` experience $O(4^n)$ blowup",
+      "issue_number": 16535,
+      "issue_url": "https://github.com/nushell/nushell/issues/16535",
+      "pr_number": 19754,
+      "pr_url": "https://github.com/nushell/nushell/pull/19754"
+    },
+    {
+      "author_login": "woodfishhhh",
+      "quote": "Fixes #13195.",
+      "issue_number": 13195,
+      "issue_url": "https://github.com/nushell/nushell/issues/13195",
+      "pr_number": 19756,
+      "pr_url": "https://github.com/nushell/nushell/pull/19756"
+    },
+    {
+      "author_login": "woodfishhhh",
+      "quote": "This change sets `amt_to_skip = output.len()` when no closing `|` is found",
+      "issue_number": 13944,
+      "issue_url": "https://github.com/nushell/nushell/issues/13944",
+      "pr_number": 19744,
+      "pr_url": "https://github.com/nushell/nushell/pull/19744"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "noahfraiture",
+      "quote": "Should close: https://github.com/nushell/nushell/issues/15807",
+      "issue_number": 15807,
+      "issue_url": "https://github.com/nushell/nushell/issues/15807",
+      "outcome": "PR #15854 draft tidak selesai ('incomplete and remains a draft' di body) dan tidak digabung; issue ditutup kronberger-droid 2026-11-14 dengan alasan tipe set terpisah ditolak di #15854 dan union/intersect/difference sudah ada sejak #18467"
+    },
+    {
+      "author_login": "IanManske",
+      "quote": "This PR removes stepped ranges from the language (e.g., `0..5..20`).",
+      "issue_number": 11521,
+      "issue_url": "https://github.com/nushell/nushell/issues/11521",
+      "outcome": "PR #12537 tidak digabung; issue baru ditutup core fdncred lewat PR self-merge #19734 (ranges count up + slice konsisten) — arah penyelesaian ditentukan core, bukan PR pengklaim"
+    },
+    {
+      "author_login": "alexshadley",
+      "quote": "This PR adds negative indexing for range, per #3378.",
+      "issue_number": 3378,
+      "issue_url": "https://github.com/nushell/nushell/issues/3378",
+      "outcome": "PR #3427 digabung sophiajt 2021 (negative indexing) tetapi issue tetap terbuka ~5 tahun (komentar stale bot, 'still need support for from > to'); sisa descending-range baru selesai lewat PR self-merge core fdncred #19734 pada 2026 — sukses parsial/stuck, bukan penutupan oleh pengklaim"
+    }
+  ],
+  "steps": [
+    "Langsung kerjakan dan buka PR tanpa menunggu assign — sampel menunjukkan 0 ASSIGNED di 20 issue; bila ingin menandai niat, tulis satu komentar pendek berisi repro di main + patch siap seperti Yuzu482 di #8965, lalu tetap buka PR-nya.",
+    "Ikuti anatomi PR tergabung di repo: 'Fixes #N' di Description, seksi 'User-facing changes (Release notes)', dan 'Additional notes' dengan nama tes regresi persis (pola #19805 path expand, #19759 resolve_import_pattern di crates/nu-protocol/src/module.rs, #19737 nu-lsp); untuk isu parser, sertakan benchmark before/after seperti tabel repeat \"$a = { |\" pada PR #19744.",
+    "Periksa timeline CROSS_REFERENCED sebelum mulai: issue lama (#10618, #13195, #13944, #16535) sudah terpotong sebagian oleh PR lain (#11183) dan didefinisikan ulang oleh komentar repro 0.117 kronberger-droid — kerjakan sisa yang masih reproduce, sebutkan di PR.",
+    "Untuk perubahan semantik bahasa yang diperdebatkan (range/slice #3378/#11521/#19726, env case #17778), jangan asumsikan arah dari judul issue: core fdncred akhirnya memutuskan kebijakannya sendiri lewat PR #19734/#19817 — diskusikan aturan persisnya dulu di issue/PR sebelum memperluas perubahan.",
+    "Tanggapi review penyederhanaan secara harfiah dan sebutkan di PR bahwa saran review sudah termasuk (seperti oiupoyt #19805), lalu biarkan core merger menutup issue — hindari 'Closes #N' untuk perbaikan parsial (pelajaran #3378 yang terbuka 5 tahun setelah PR parsialnya digabung)."
+  ],
+  "caveats": "Sampel adalah fallback 20 closed terbaru keseluruhan karena query 9 label pemula menghasilkan total_count=0, sehingga temuan adalah pola repo umum saat ini, bukan pola beginner-labelled. 'Core' ditentukan dari pola author=merged_by dan peran merger/closer berulang (khususnya fdncred; sophiajt sebagai merger historis #3427) — kontributor dengan author!=merged_by dan PR digabung fdncred diperlakukan eksternal. Reporter-fix Yuzu482 (5 issue di mana author issue == author PR) disertakan di successful_claims dengan quote 'Fixes #N' dari body PR tetapi ditandai terpisah di narasi. Cross-reference yang bukan PR repo ini (mis. #14871 di #8965 adalah issue duplikat, bukan PR) tidak dihitung sebagai klaim. Quote diverifikasi verbatim terhadap body komentar/PR hasil fetch, dibatasi <=160 karakter."
+}

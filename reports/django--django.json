@@ -1,0 +1,128 @@
+{
+  "version": 4,
+  "repo": "django/django",
+  "sample_scope": "all_closed_issues",
+  "sampled_issue_numbers": [
+    22443,
+    22442,
+    22424,
+    22431,
+    21973,
+    22436,
+    22435,
+    22409,
+    22404,
+    16681,
+    22419,
+    22437,
+    22040,
+    22350,
+    22434,
+    22433,
+    22421,
+    22258,
+    22430,
+    22427
+  ],
+  "confidence": "medium",
+  "narrative": "Pencarian Search API untuk label pemula (good first issue, beginner, easy, dan label sejenis yang ditentukan) menghasilkan 0 issue tertutup, dan repo menunjukkan has_issues=false sehingga GitHub Issues memang nonaktif untuk django/django. Karena itu sampel fallback all_closed_issues berisi 20 item closed terbaru dari endpoint issues, dan seluruhnya adalah PR yang merujuk nomor tiket Trac (mis. Fixed #37574), bukan issue GitHub. Dari 20 PR itu 9 merged dan 11 closed tanpa merge; setelah mengeluarkan 2 merged dari core/MEMBER (16681 milik charettes MEMBER dan 22421 milik jacobtylerwalls yang self-merge), tersisa 7 merged eksternal yang dapat ditelusuri. Tidak satu pun dari 20 sampel memiliki assignee GitHub atau komentar klaim eksplisit di GitHub, sehingga tahap take hanya terlihat sebagai pembukaan PR terhadap tiket Trac, sedangkan assignment di Trac tidak teramati dari GitHub. Kegagalan didominasi penutupan otomatis github-actions[bot] (batas PR, tiket Trac belum ready, flag Has patch, missing ticket, checklist) di samping beberapa penutupan manual tanpa merge.",
+  "how_take": {
+    "claim": "Tidak ada klaim di GitHub: has_issues=false dan pencarian label pemula menghasilkan 0 issue closed. Sinyal take pertama yang terlihat di GitHub adalah membuka PR berjudul Fixed/Refs #<nomor Trac> dengan body berisi ticket-<nomor> dan branch description; assignment sesungguhnya terjadi di Trac di luar data GitHub ini.",
+    "assign": "Tidak ada assignee GitHub pada ke-20 sampel (semua assignees kosong) dan tidak ada event ASSIGNED di timeline. Bot berulang kali mensyaratkan tiket Trac berstatus Accepted atau Ready for checkin, assigned, tanpa resolution, dan flag Has patch dicentang sebelum PR dapat direview, jadi assignment dicari/dipertahankan di Trac, bukan lewat GitHub.",
+    "pr": "Buka satu PR per tiket Trac yang sudah ready dengan template lengkap (nomor tiket valid, branch description, AI assistance disclosure, checklist dicentang semua). Bot github-actions[bot] menutup PR dalam hitungan jam bila melanggar batas PR (<5 commits di main dan sudah punya PR terbuka <180 hari), tiket Trac belum ready, flag Has patch kosong, nomor tiket tidak diisi, atau checklist tidak lengkap.",
+    "close": "PR dieksekusi sampai merged oleh merger lain (mis. jacobtylerwalls MEMBER untuk PR eksternal 22443, 22040, 22350, 22427; sarahboyce untuk 22409, 22404, 22258) setelah reviewer CONTRIBUTOR/MEMBER meminta perbaikan (squash, menambah kasus uji), atau PR closed tanpa merge oleh bot/member, atau oleh penulisnya sendiri (21973). Tidak ada penutupan issue GitHub terpisah karena tidak ada issue."
+  },
+  "successful_claims": [
+    {
+      "author_login": "annalauraw",
+      "quote": "I pushed the changes as discussed above. Please let me know if I can help with rebasing and squashing.",
+      "issue_number": 22040,
+      "issue_url": "https://github.com/django/django/pull/22040",
+      "pr_number": 22040,
+      "pr_url": "https://github.com/django/django/pull/22040"
+    },
+    {
+      "author_login": "Pranjul-00",
+      "quote": "thanks Konstantinos, i added jan 30 and dec 31 cases in 29bbb348, along with the non leap year case.",
+      "issue_number": 22404,
+      "issue_url": "https://github.com/django/django/pull/22404",
+      "pr_number": 22404,
+      "pr_url": "https://github.com/django/django/pull/22404"
+    },
+    {
+      "author_login": "benbacardi",
+      "quote": "Thanks for the comments, @codingjoe! I've made those changes as discussed, you're right that it's a cleaner patch.",
+      "issue_number": 22258,
+      "issue_url": "https://github.com/django/django/pull/22258",
+      "pr_number": 22258,
+      "pr_url": "https://github.com/django/django/pull/22258"
+    },
+    {
+      "author_login": "HushmKun",
+      "quote": "Thanks for the thorough comparison, @GiannopoulosK , and for checking all four implementations against that many format strings.",
+      "issue_number": 22350,
+      "issue_url": "https://github.com/django/django/pull/22350",
+      "pr_number": 22350,
+      "pr_url": "https://github.com/django/django/pull/22350"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "VCoder101",
+      "quote": "Clarifies in the `SECURE_CSP` docs that a directive set to an empty list, tuple, or set is omitted from the generated header",
+      "issue_number": 22442,
+      "issue_url": "https://github.com/django/django/pull/22442",
+      "outcome": "PR tidak merge: ditutup github-actions[bot] karena batas PR untuk kontributor <5 commits di main (masih punya PR terbuka #22401 yang saat dicek masih open), dan bot juga menandai flag Has patch di Trac belum dicentang."
+    },
+    {
+      "author_login": "archatas",
+      "quote": "filter_horizontal and filter_vertical widgets were unusable on iOS - the choices were not listed. This PR fixes it.",
+      "issue_number": 22431,
+      "issue_url": "https://github.com/django/django/pull/22431",
+      "outcome": "PR tidak merge: ditutup github-actions[bot] setelah bot menyatakan tiket Trac 37594 belum ready untuk PR (bukan Accepted/Ready for checkin dan assigned)."
+    },
+    {
+      "author_login": "Arfey",
+      "quote": "Adjust SynchronousOnlyOperation exception raised on implicit related fetches to point at using select_related/prefech_related.",
+      "issue_number": 21973,
+      "issue_url": "https://github.com/django/django/pull/21973",
+      "outcome": "PR tidak merge: penulis sendiri menutupnya (komentar hanya emoji), sempat dibuka lagi oleh penulis, lalu ditutup sendiri lagi; tidak ada review yang menyelamatkannya di GitHub."
+    },
+    {
+      "author_login": "SabonaWaktole",
+      "quote": "When an index is removed in `_alter_field()`, matching statements still in `deferred_sql` are now discarded too.",
+      "issue_number": 22436,
+      "issue_url": "https://github.com/django/django/pull/22436",
+      "outcome": "PR tidak merge: ditutup oleh codingjoe tanpa komentar penjelasan di GitHub pada hari yang sama; tidak ada jejak merge."
+    },
+    {
+      "author_login": "Navjot-Singh265",
+      "quote": "- Added `DifferentTemplateEngineError` (subclassing `TemplateSyntaxError`) in `django.template.base` and exported it in `django.template`.",
+      "issue_number": 22430,
+      "issue_url": "https://github.com/django/django/pull/22430",
+      "outcome": "PR tidak merge: ditutup github-actions[bot] karena batas PR (masih punya PR terbuka #22396 yang saat dicek masih open) dan checklist belum lengkap."
+    },
+    {
+      "author_login": "444kratos",
+      "quote": "- Reject URL schemes and hosts in `set_script_prefix()` before changing the active prefix.",
+      "issue_number": 22419,
+      "issue_url": "https://github.com/django/django/pull/22419",
+      "outcome": "PR tidak merge: ditutup github-actions[bot] karena tiket Trac 37583 dinyatakan belum ready untuk PR."
+    },
+    {
+      "author_login": "rayyanbaig12",
+      "quote": "ticket-XXXXX",
+      "issue_number": 22437,
+      "issue_url": "https://github.com/django/django/pull/22437",
+      "outcome": "PR tidak merge: template PR tidak diisi (masih ticket-XXXXX), bot menandai Missing Trac Ticket lalu menutupnya karena batas PR (PR terbuka #22435). Pola sama terlihat di PR #22435 dan #22433 miliknya."
+    }
+  ],
+  "steps": [
+    "Selesaikan urusan Trac sebelum membuka PR: pastikan tiket berstatus Accepted/Ready for checkin, assigned kepada Anda, tanpa resolution, lalu centang Has patch; bot menolak PR yang tiketnya belum memenuhi syarat itu (22424, 22431, 22419).",
+    "Hormati batas PR bot: jika Anda <5 commits di main, selesaikan atau tutup dulu PR terbuka Anda dalam 180 hari terakhir sebelum membuka yang baru, karena bot menutup PR baru secara otomatis (22442 karena #22401, 22430 karena #22396, 22427 sempat ditutup karena #21812 lalu dibuka lagi oleh merger).",
+    "Isi template PR secara penuh: ganti ticket-XXXXX dengan nomor Trac yang valid, tulis branch description, isi AI assistance disclosure, dan centang seluruh checklist; PR kosong/missing ticket seperti 22437, 22435, 22434 langsung ditutup bot/member.",
+    "Cek apakah sudah ada PR pesaing untuk tiket Trac yang sama sebelum bekerja: untuk tiket 37352 ada empat implementasi (#21987, #22188, #22229, dan #22350 milik HushmKun yang akhirnya merged), dan untuk timesince ada PR lama #20868/#20870 sebelum #22404 yang merged.",
+    "Tanggapi review dengan cepat dan terlihat: reviewer seperti GiannopoulosK, sarahboyce, dan charettes meminta squash commit dan kasus uji tambahan, dan penulis yang menindaklanjuti (Pranjul-00, annalauraw, benbacardi, HushmKun) adalah yang PR-nya sampai merged; untuk kasus ORM yang kompleks, member bahkan membuka refactor prasyarat sendiri untuk tiket yang sama (22041/22414 untuk 22040)."
+  ],
+  "caveats": "Karena has_issues=false, angka sampel adalah nomor PR GitHub yang merujuk tiket Trac (#<trac>) di judul, sehingga issue_number dan pr_number bernilai sama dan issue_url menunjuk URL PR. Assignment dan klaim di Trac tidak dapat diverifikasi dari GitHub, maka confidence medium: kutipan successful/failed adalah komentar kerja penulis di PR atau isi branch description PR (verbatim, terverifikasi sebagai substring), bukan komentar klaim 'saya ambil' di issue, karena tidak ditemukan komentar klaim semacam itu pada ke-20 sampel. Dua PR merged dikeluarkan dari hitungan eksternal karena core (16681 author_association MEMBER, dan 22421 author==merged_by jacobtylerwalls MEMBER). Association merger tidak dipakai untuk mengeluarkan PR eksternal yang di-merge maintainer, karena itu pola merge normal di repo ini."
+}

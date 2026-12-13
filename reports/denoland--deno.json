@@ -1,0 +1,261 @@
+{
+  "version": 4,
+  "repo": "denoland/deno",
+  "sample_scope": "Search API per label is:issue is:closed sort=updated desc (pace 2.2s, retry 403 rate-limit): 'good first issue'=267, 'help wanted'=77, good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter=0; unik 55. Terambil 20 terbaru berlabel (bukan fallback): [29445,20047,18455,32281,25554,27635,31884,31723,13605,27112,31526,29201,30323,21034,29483,30166,30004,4052,21720,29790]. Label saat search sebagian sudah dilepas di issue kini; timeline menunjukkan label tsb dipasang MEMBER/CONTRIBUTOR (mis. #20047, #25554, #32281).",
+  "sampled_issue_numbers": [
+    29445,
+    20047,
+    18455,
+    32281,
+    25554,
+    27635,
+    31884,
+    31723,
+    13605,
+    27112,
+    31526,
+    29201,
+    30323,
+    21034,
+    29483,
+    30166,
+    30004,
+    4052,
+    21720,
+    29790
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di 20 issue ini adalah PR langsung yang menautkan issue, bukan assignment: hanya 2 peristiwa ASSIGNED di seluruh timeline (#18455 ke littledivy core pada tracking issue buatannya sendiri, dan #21720 ke dsherret core di akhir setelah PR pesaing mati), assignees kosong di 18 issue lain. Klaim verbal memang ada dan dijawab cepat oleh core ('sure, it's still up for grabs' bartlomieju ke HoldUpFjord di #20047, 'Yes please' kt3k ke obafemitayor dan 'for sure!' ke kennysliding di #21720), tetapi izin itu tidak diterjemahkan menjadi ASSIGNED dan nasibnya beragam: PR HoldUpFjord #20224 dan kennysliding #21754 sama-sama ditutup tak digabung 2025-03-21, sedangkan yang berhasil adalah PR yang datang kemudian dari orang lain (shivamtiwari3 #32732; penutupan manual dsherret karena panic hilang). Dua tracking issue (#18455 node:crypto, #25554 FileHandle) bekerja sebagai checklist yang diiris jadi banyak PR satu-metode berlabel 'part of #N' — di #25554 belasan PR eksternal digabung kt3k/bartlomieju/marvin, tetapi PR sync yuxi-ovo, createReadStream nkaradzhov, dan readFile kantrolv mati tak digabung dan digantikan orang lain. Balapan PR duplikat juga terlihat di luar tracking: libffi #32281 (arihant2math menang atas kajukitli), env-watch #29201/#29483 (meetdhanani17 menang atas lifefloating dan edilson258), child-process #27112 (dua PR eksternal ditutup saat core satyarohith self-merge #29193). Core self-merge dan resolver core sengaja dikecualikan dari klaim sukses (bartlomieju #29445, marvinhagemeister #31526, crowlKats #30323, kt3k/littledivy di #18455, satyarohith/di vybot/lunadogbot di #27112); tidak ditemukan reporter-fix eksternal — reporter yang juga fixer hanya core sendiri (marvinhagemeister). Bot hanya di pinggir: denobot (COLLABORATOR) memasang label 'good first issue'/'ai:triage' di #31526, divybot/lunadogbot adalah PR bot cabang denoland: pasca-close #27112, dan pull[bot] hanya tercatat sebagai pembuat commit referensi. Penutupan didominasi manusia core (bartlomieju/dsherret/kt3k), sering otomatis lewat merge PR ber-kata kunci, dengan satu auto-close prematur di #25554 oleh PR tt-a1i #31745 yang memakai 'Closes' lalu dibuka ulang kt3k.",
+  "how_take": {
+    "claim": "Klaim verbal tetap norma sosialnya — satu komentar pendek nama slice yang diambil (contoh terbaca: 'Hey I would love to take this issue on if it's available!', 'Can I pick this up?', 'I will work on this', '@kt3k Can I work on this?') lalu core menjawab izin ('still up for grabs', 'Yes please', 'for sure!'). Tetapi izin ≠ assignment dan ≠ reservasi eksklusif: di sampel ini pengklaim yang PR-nya macet tetap kalah dari PR lain yang digabung lebih dulu, jadi klaim hanya berguna untuk menghindari duplikasi slice, bukan mengunci issue.",
+    "assign": "Jangan menunggu ASSIGNED: nol assignment ke kontributor eksternal di 20 issue ini; dua-satunya ASSIGNED adalah ke core (littledivy ke tracking-nya sendiri #18455, dsherret #21720 di fase akhir). Perlakukan absennya assignee sebagai keadaan normal dan langsung kerjakan PR-nya.",
+    "pr": "Buka PR dari fork ke base main yang menautkan issue secara eksplisit memakai pola repo: 'part of #N' untuk satu slice dari tracking/checklist (#25554, #18455) dan 'Fixes #N' hanya bila PR memang menyelesaikan seluruh issue — kata 'Closes #25554' di #31745 terbukti menutup tracking issue secara prematur dan harus di-reopen. Judul mengikuti template PR repo (mis. fix(ext/node): ..., feat(cli/watch): ...), isi memuat template checklist (cargo test, ./tools/format.js, ./tools/lint.js) seperti terlihat di PR-PR #26719/#27563/#27677.",
+    "close": "Issue umumnya ditutup core yang men-merge (bartlomieju, dsherret, kt3k, lucacasonato/marvin sebagai merger) sesaat setelah merge, kadang dengan komentar manual 'Closed via <PR>' (dsherret di #29201); PR duplikat yang kalah ditutup tak digabung pada momen yang sama. Auto-close GitHub lewat kata kunci merge juga bekerja — jadi hindari 'Closes #<tracking>' untuk PR parsial."
+  },
+  "successful_claims": [
+    {
+      "author_login": "arihant2math",
+      "quote": "Bumps libffi and libffi-sys to latest versions.",
+      "issue_number": 32281,
+      "issue_url": "https://github.com/denoland/deno/issues/32281",
+      "pr_number": 32301,
+      "pr_url": "https://github.com/denoland/deno/pull/32301"
+    },
+    {
+      "author_login": "shivamtiwari3",
+      "quote": "Fixes #20047.",
+      "issue_number": 20047,
+      "issue_url": "https://github.com/denoland/deno/issues/20047",
+      "pr_number": 32732,
+      "pr_url": "https://github.com/denoland/deno/pull/32732"
+    },
+    {
+      "author_login": "filipstev",
+      "quote": "- Implements `FileHandle.truncate`",
+      "issue_number": 25554,
+      "issue_url": "https://github.com/denoland/deno/issues/25554",
+      "pr_number": 27389,
+      "pr_url": "https://github.com/denoland/deno/pull/27389"
+    },
+    {
+      "author_login": "nkaradzhov",
+      "quote": "Add the chmod method",
+      "issue_number": 25554,
+      "issue_url": "https://github.com/denoland/deno/issues/25554",
+      "pr_number": 27522,
+      "pr_url": "https://github.com/denoland/deno/pull/27522"
+    },
+    {
+      "author_login": "aaron-ang",
+      "quote": "Part of #25554",
+      "issue_number": 25554,
+      "issue_url": "https://github.com/denoland/deno/issues/25554",
+      "pr_number": 27563,
+      "pr_url": "https://github.com/denoland/deno/pull/27563"
+    },
+    {
+      "author_login": "siaeyy",
+      "quote": "Added utimes method to the FileHandle class, part of #25554",
+      "issue_number": 25554,
+      "issue_url": "https://github.com/denoland/deno/issues/25554",
+      "pr_number": 27582,
+      "pr_url": "https://github.com/denoland/deno/pull/27582"
+    },
+    {
+      "author_login": "ZYSzys",
+      "quote": "This PR adds sync methods of FileHandle class",
+      "issue_number": 25554,
+      "issue_url": "https://github.com/denoland/deno/issues/25554",
+      "pr_number": 27677,
+      "pr_url": "https://github.com/denoland/deno/pull/27677"
+    },
+    {
+      "author_login": "SebastienGllmt",
+      "quote": "building on top of #27591 which was presumably abandoned",
+      "issue_number": 25554,
+      "issue_url": "https://github.com/denoland/deno/issues/25554",
+      "pr_number": 28700,
+      "pr_url": "https://github.com/denoland/deno/pull/28700"
+    },
+    {
+      "author_login": "AprilNEA",
+      "quote": "This is part of #25554 tracking `FileHandle` missing methods.",
+      "issue_number": 25554,
+      "issue_url": "https://github.com/denoland/deno/issues/25554",
+      "pr_number": 31943,
+      "pr_url": "https://github.com/denoland/deno/pull/31943"
+    },
+    {
+      "author_login": "jawilson",
+      "quote": "Fixes denoland/deno#27635",
+      "issue_number": 27635,
+      "issue_url": "https://github.com/denoland/deno/issues/27635",
+      "pr_number": 32002,
+      "pr_url": "https://github.com/denoland/deno/pull/32002"
+    },
+    {
+      "author_login": "amyssnippet",
+      "quote": "@sigmaSd check the PR #31893 , i have added user feedback in the process of downloading ts_go",
+      "issue_number": 31884,
+      "issue_url": "https://github.com/denoland/deno/issues/31884",
+      "pr_number": 31893,
+      "pr_url": "https://github.com/denoland/deno/pull/31893"
+    },
+    {
+      "author_login": "AndyBodnar",
+      "quote": "Fixes #31723",
+      "issue_number": 31723,
+      "issue_url": "https://github.com/denoland/deno/issues/31723",
+      "pr_number": 31875,
+      "pr_url": "https://github.com/denoland/deno/pull/31875"
+    },
+    {
+      "author_login": "majiayu000",
+      "quote": "- `clearResourceTimings()`: Removes all performance entries",
+      "issue_number": 13605,
+      "issue_url": "https://github.com/denoland/deno/issues/13605",
+      "pr_number": 31603,
+      "pr_url": "https://github.com/denoland/deno/pull/31603"
+    },
+    {
+      "author_login": "meetdhanani17",
+      "quote": "- Added functionality to watch the env file and reload its variables during hot reload execution.",
+      "issue_number": 29201,
+      "issue_url": "https://github.com/denoland/deno/issues/29201",
+      "pr_number": 30197,
+      "pr_url": "https://github.com/denoland/deno/pull/30197"
+    },
+    {
+      "author_login": "lswith",
+      "quote": "Fixes #21034",
+      "issue_number": 21034,
+      "issue_url": "https://github.com/denoland/deno/issues/21034",
+      "pr_number": 30077,
+      "pr_url": "https://github.com/denoland/deno/pull/30077"
+    },
+    {
+      "author_login": "AjayKumbham",
+      "quote": "Fixes #30166",
+      "issue_number": 30166,
+      "issue_url": "https://github.com/denoland/deno/issues/30166",
+      "pr_number": 30183,
+      "pr_url": "https://github.com/denoland/deno/pull/30183"
+    },
+    {
+      "author_login": "DevJoaoLopes",
+      "quote": "remove unused functions from jsdocs for file `06_streams.js`",
+      "issue_number": 30004,
+      "issue_url": "https://github.com/denoland/deno/issues/30004",
+      "pr_number": 30016,
+      "pr_url": "https://github.com/denoland/deno/pull/30016"
+    },
+    {
+      "author_login": "kingsword09",
+      "quote": "closes: #29790",
+      "issue_number": 29790,
+      "issue_url": "https://github.com/denoland/deno/issues/29790",
+      "pr_number": 29796,
+      "pr_url": "https://github.com/denoland/deno/pull/29796"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "HoldUpFjord",
+      "quote": "Hey I would love to take this issue on if it's available! I'm pretty new to deno but I'd love to contribute :)",
+      "issue_number": 20047,
+      "issue_url": "https://github.com/denoland/deno/issues/20047",
+      "outcome": "Klaim verbal diterima bartlomieju MEMBER ('still up for grabs') tanpa ASSIGNED; PR #20224 ditutup tak digabung 2025-03-21, issue baru selesai 2026 via PR eksternal lain #32732 (shivamtiwari3)"
+    },
+    {
+      "author_login": "kajukitli",
+      "quote": "Fixes #32281",
+      "issue_number": 32281,
+      "issue_url": "https://github.com/denoland/deno/issues/32281",
+      "outcome": "PR #32369 ditutup tak digabung 2026-02-28, kalah balapan dari PR #32301 arihant2math yang dibuat lebih awal dan digabung bartlomieju; tanpa komentar klaim"
+    },
+    {
+      "author_login": "yuxi-ovo",
+      "quote": "I only have a try catch package for him, and I don't know what the next steps should be",
+      "issue_number": 27112,
+      "issue_url": "https://github.com/denoland/deno/issues/27112",
+      "outcome": "PR #27124 (dan PR sync #27054/#27089 di #25554) ditutup tak digabung saat PR core satyarohith #29193 digabung dan menutup dua PR itu; untuk FileHandle sync kemudian dikerjakan ZYSzys #27677"
+    },
+    {
+      "author_login": "MohammadSu1",
+      "quote": "This PR fixes #27112",
+      "issue_number": 27112,
+      "issue_url": "https://github.com/denoland/deno/issues/27112",
+      "outcome": "PR #27641 ditutup tak digabung 2025-05-07 bersamaan dengan merge PR core #29193 satyarohith (author=merged_by, branch denoland:) yang menutup #27112"
+    },
+    {
+      "author_login": "lifefloating",
+      "quote": "Fixes #29201",
+      "issue_number": 29201,
+      "issue_url": "https://github.com/denoland/deno/issues/29201",
+      "outcome": "PR #30217 ditutup tak digabung 2025-08-07; issue selesai via PR meetdhanani17 #30197 yang digabung dsherret 2025-09-04"
+    },
+    {
+      "author_login": "edilson258",
+      "quote": "I will work on this",
+      "issue_number": 29483,
+      "issue_url": "https://github.com/denoland/deno/issues/29483",
+      "outcome": "Klaim verbal di #29483 tanpa ASSIGNED; PR #29555 ditutup tak digabung 2025-08-07, digantikan PR meetdhanani17 #30197 untuk issue yang sama"
+    },
+    {
+      "author_login": "kennysliding",
+      "quote": "Can I pick this up?",
+      "issue_number": 21720,
+      "issue_url": "https://github.com/denoland/deno/issues/21720",
+      "outcome": "Izin 'for sure!' dari dsherret tanpa ASSIGNED awal; PR #21754 ditutup tak digabung 2025-03-21; issue akhirnya di-assign ke dsherret (core) 2025-07-01 dan ditutup dsherret dengan alasan tidak lagi panic"
+    },
+    {
+      "author_login": "mehdiakiki",
+      "quote": "I would like to start with the first method `crypto.verify()`",
+      "issue_number": 18455,
+      "issue_url": "https://github.com/denoland/deno/issues/18455",
+      "outcome": "Klaim di tracking issue tanpa PR dari pengklaim; slice tersebut diimplementasikan core/contributor lama kt3k via #18765 (self-merge, dikecualikan dari klaim sukses)"
+    },
+    {
+      "author_login": "obafemitayor",
+      "quote": "@kt3k Can I work on this?",
+      "issue_number": 25554,
+      "issue_url": "https://github.com/denoland/deno/issues/25554",
+      "outcome": "Dijawab 'Yes please' kt3k, tetapi tidak ada PR dari obafemitayor yang ter-cross-reference di timeline; slice FileHandle justru dikerjakan banyak kontributor lain"
+    },
+    {
+      "author_login": "kantrolv",
+      "quote": "Implements the missing filehandle.readFile(options) method in Deno's Node.js compatibility layer.",
+      "issue_number": 25554,
+      "issue_url": "https://github.com/denoland/deno/issues/25554",
+      "outcome": "PR #31390 ditutup tak digabung 2025-11-26; checklist #25554 diselesaikan lewat PR-PR slice lain dan ditutup manual kt3k 2026-02-09"
+    }
+  ],
+  "steps": [
+    "Di tracking/checklist seperti #25554 FileHandle dan #18455 node:crypto, ambil tepat satu metode yang belum tercentang, sebutkan slice itu dalam komentar klaim, dan cerminkan implementasi Node.js (kt3k di #25554 secara eksplisit meminta membaca lib/internal/fs/promises.js Node terlebih dahulu); tulis PR sebagai 'part of #N', jangan 'Closes #N'.",
+    "Untuk node compat, tambahkan metode di handle/polyfill terkait lalu tes di tests/unit_node/_fs/_fs_handle_test.ts (pola PR #27563, #31745, #31943); untuk CLI/env dan test-reporter, ikuti lokasi spesifik dari komentar core (mis. Symbol.for(\"Deno.test.location\") di cli/js/40_test.js untuk #20047, CliOptions::watch_paths() untuk env-watch #29201).",
+    "Sebelum membuka PR, periksa timeline CROSS_REFERENCED issue: beberapa kontributor membuka PR yang sama dalam hitungan hari (#27112 dua PR, #29201 dua PR, #32281 dua PR) dan hanya yang digabung yang menutup issue — pilih slice yang belum ada PR-nya atau bangun di atas PR yang ditinggalkan seperti SebastienGllmt #28700 di atas #27591 nkaradzhov, sambil menyebutkannya.",
+    "Jalankan gerbang repo dari template PR: cargo test, ./tools/format.js, ./tools/lint.js, dan bedah dari source bila perlu (komentar core di #20047 mengarahkan ke cargo test integration::test, bukan WPT runner); buka sebagai draft bila CI penuh belum sanggup.",
+    "Bila core meminta perubahan arah (seperti bartlomieju di #20047 yang mengusulkan helper getTestCaseLocation() dan fallback Symbol), kerjakan persis sketsa itu dan tanyakan balik di issue sebelum memperluas perubahan — PR #32732 yang akhirnya digabung adalah implementasi sketsa 2023 yang sama."
+  ],
+  "caveats": "Core determination: daftar org publik denoland (arnauorriols, bartlomieju, crowlKats, littledivy, magurotuna, nathanwhit, NULLx76, piscisaureus, ry) ditambah kontributor inti de-facto dari association MEMBER/CONTRIBUTOR, topcontributors, dan pola branch denoland:/self-merge (dsherret, kt3k, lucacasonato, marvinhagemeister, satyarohith, divybot, lunadogbot); PR yang author=merged_by (termasuk levex di #18455 yang ambigu) dikecualikan dari sukses eksternal. Label beginner di issue kini sering sudah dilepas — keanggotaan sampel adalah label saat Search API + label di timeline, bukan label kini. Cross-reference lintas-repo (#1 di #27635, #375 di #18455) menghasilkan 404 saat diambil sebagai PR deno dan diabaikan. Komentar pasca-close (#18455, #27112) dibaca sebagai konteks lanjutan, bukan klaim atas issue yang sudah selesai. Quote dibatasi ≤160 karakter dan diverifikasi verbatim terhadap body komentar/PR yang diambil."
+}

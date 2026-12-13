@@ -1,0 +1,84 @@
+{
+  "version": 4,
+  "repo": "juspay/hyperswitch",
+  "sample_scope": "Search API is:issue is:closed untuk 9 label beginner menghasilkan 0; fallback is:issue is:closed keseluruhan juga 0 (repo has_issues=false). Bukti dibaca dari 16 PR closed berlabel 'good first issue' (satu-satunya label beginner yang berisi item), yang merujuk ke nomor issue historis yang kini mengembalikan 410 Gone; sampled_issue_numbers adalah nomor-nomor itu.",
+  "sampled_issue_numbers": [
+    2839,
+    2840,
+    2841,
+    2842,
+    2843,
+    2844,
+    2855,
+    2856,
+    2860,
+    2861,
+    2866,
+    5917,
+    9641,
+    9643
+  ],
+  "confidence": "medium",
+  "narrative": "Dominan bukan claim-di-issue lalu assign, melainkan PR-first lalu assign retroaktif pada PR: maintainer menegur kontributor yang membuka PR sebelum berkomentar di issue, kontributor diminta berkomentar di issue terkait agar bisa di-assign, dan timeline ASSIGNED pada PR terjadi setelah PR dibuka (mis. PR #2875, #2846). Dari 16 PR berlabel good first issue, 15 merged oleh core merger (SanchithHegde, likhinbopanna, Gnanasundari24) dan 1 closed tanpa merge lalu diganti PR pengganti oleh penulis yang sama (#2882 diganti #2919). Penulis berulang mendominasi sampel kecil ini: oscar2d2 membuka 7 PR refactor pesan error connector (NotSupported ke NotImplemented) pada Nov 2023 dan sebagian baru merged Des 2023-Mar 2024 setelah diminta berulang menyelesaikan merge conflict; HeetVekariya membuka 3 PR untuk issue yang sama/bertema sama. Claim yang datang setelah PR orang lain sudah berjalan gagal (naveendhaterwal pada PR #9653). Bot yang muncul hanya pemberi konteks review (semanticdiff-com[bot]), bukan pengambil alih pekerjaan. Saat ini API melaporkan has_issues=false dan nomor issue yang dirujuk PR lama mengembalikan 410, jadi jalur claim issue tidak lagi dapat dibaca sebagai issue tertutup di Search API; pola historis di atas adalah bukti terkuat yang tersedia.",
+  "how_take": {
+    "claim": "Secara historis kontributor diharapkan berkomentar di issue sebelum membuka PR agar tidak terjadi duplikasi; dalam praktik banyak kontributor membuka PR dulu (PR #2846, #2875) dan maintainer menegurnya di komentar PR, lalu kontributor meminta assign atau membenarkan belum assign.",
+    "assign": "Assign dilakukan maintainer/core (swangi-kumari pada klaster 2023, apoorvdixit88 pada klaster 2024-2025) dan tercatat di timeline PR (event ASSIGNED) setelah PR dibuka, bukan di timeline issue yang kini 410/hilang dari Search API.",
+    "pr": "PR memakai template Type of Change, Motivation and Context berisi Resolves/Fixes #nomor issue, checkbox dampak API contract/database/config, dan How did you test it; untuk klaster connector pola isinya perubahan pesan error NotSupported menjadi NotImplemented di file transformers.rs per connector.",
+    "close": "Close mengikuti merge oleh core merger setelah approval dan kontributor menyelesaikan merge conflict/CI wajib; PR yang conflict-nya tidak tertangani lama tertahan berbulan-bulan (#2845, #2848, #2849, #2875), dan satu PR ditutup tanpa merge karena branch ter-reset saat resolve conflict lalu diganti (#2882 ke #2919)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "oscar2d2",
+      "quote": "@SanchithHegde thanks for the advice. Can you assign it to me?",
+      "issue_number": 2839,
+      "issue_url": "https://github.com/juspay/hyperswitch/issues/2839",
+      "pr_number": 2846,
+      "pr_url": "https://github.com/juspay/hyperswitch/pull/2846"
+    },
+    {
+      "author_login": "nain-F49FF806",
+      "quote": "Saw no one seemed assigned, so just went ahead to have a look at the code before making a comment.",
+      "issue_number": 2861,
+      "issue_url": "https://github.com/juspay/hyperswitch/issues/2861",
+      "pr_number": 2875,
+      "pr_url": "https://github.com/juspay/hyperswitch/pull/2875"
+    },
+    {
+      "author_login": "HeetVekariya",
+      "quote": "But i have opened another PR #2919",
+      "issue_number": 2856,
+      "issue_url": "https://github.com/juspay/hyperswitch/issues/2856",
+      "pr_number": 2919,
+      "pr_url": "https://github.com/juspay/hyperswitch/pull/2919"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "naveendhaterwal",
+      "quote": "I’d like to work on this issue as my first contribution for Hacktoberfest.",
+      "issue_number": 9643,
+      "issue_url": "https://github.com/juspay/hyperswitch/issues/9643",
+      "outcome": "Terlambat: klaim ditulis pada PR #9653 yang sudah dikerjakan peter007-cmd; naveendhaterwal tidak pernah menjadi assignee dan tidak membuka PR pengganti, PR berjalan dan merged atas nama peter007-cmd."
+    },
+    {
+      "author_login": "HeetVekariya",
+      "quote": "So while doing this PR got close.",
+      "issue_number": 2856,
+      "issue_url": "https://github.com/juspay/hyperswitch/issues/2856",
+      "outcome": "PR #2882 closed tanpa merge setelah branch di-reset/fast-forward saat menyelesaikan konflik; penulis yang sama membuka PR #2919 untuk issue yang sama dan PR itu merged."
+    }
+  ],
+  "steps": [
+    "Karena Search API is:issue repo ini 0 dan has_issues=false, verifikasi dulu saluran issue aktif sebelum mengasumsikan claim gaya issue; bukti historis menunjukkan nomor issue lama kini 410 Gone.",
+    "Ikuti pola yang ditegakkan maintainer: komentari issue terkait sebelum membuka PR dan minta assign secara eksplisit, jangan andalkan membuka PR lalu berharap assign retroaktif seperti PR #2846/#2875.",
+    "Isi template PR Hyperswitch secara lengkap: Type of Change, Motivation and Context dengan Resolves/Fixes #nomor, checkbox API contract/database/configuration, dan How did you test it termasuk curl/respons bila menyentuh endpoint seperti pada PR #9653.",
+    "Jaga branch tetap mutakhir ke main dan segera rebasi saat maintainer meminta resolve conflicts; penundaan pada klaster Nov 2023 membuat PR merged baru Des 2023-Mar 2024.",
+    "Bedakan CI wajib dari check opsional: reviewer PR #9667 meminta hanya required checks dan perubahan di luar issue harus dipisah ke PR/issue baru; setelah approval, merge dilakukan core merger, bukan penulis."
+  ],
+  "caveats": [
+    "Search API dengan is:issue/is:closed untuk kesembilan label dan untuk fallback keseluruhan mengembalikan total 0, walaupun repo melaporkan has_issues=false dan 9.809 item closed tanpa filter issue (seluruhnya PR); sampled_issue_numbers karena itu berasal dari rujukan nomor issue di badan PR berlabel, bukan dari hit Search API issue.",
+    "Nomor issue yang dirujuk (mis. 2839, 2856, 2861, 9643) kini mengembalikan HTTP 410 pada /issues/{number} dan 404 pada /pulls/{number}, sehingga komentar dan timeline issue aslinya tidak dapat dibaca; urutan claim->assign ditriangulasi dari komentar, review, dan event ASSIGNED/CLOSED pada PR.",
+    "Label 'good first issue' berada pada PR, bukan issue, dalam data saat ini; 16 PR itu hanya 15 merged dan 1 closed tanpa merge, dengan konsentrasi penulis oscar2d2 (7 PR) sehingga sampel tidak mewakili kontributor baru secara merata.",
+    "Core merger/assigner (SanchithHegde, likhinbopanna, Gnanasundari24, swangi-kumari, apoorvdixit88) dikeluarkan dari daftar claimant; bot semanticdiff-com[bot] hanya memberi tautan konteks review."
+  ]
+}

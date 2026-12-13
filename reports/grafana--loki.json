@@ -1,0 +1,112 @@
+{
+  "version": 4,
+  "repo": "grafana/loki",
+  "sample_scope": "Closed beginner-labelled issues via Search API (labels searched: good first issue total 130, help wanted total 177, good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter total 0), distinct merged newest 20 by updated desc; is:issue is:closed | sampled newest 20 by updated desc: [12098, 9394, 20673, 12215, 10711, 10361, 9948, 9989, 8895, 8810, 8422, 7495, 7290, 7043, 5035, 5459, 2670, 7291, 11749, 15528]; per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees saat fetch, dan detail PR cross-reference",
+  "sampled_issue_numbers": [
+    12098,
+    9394,
+    20673,
+    12215,
+    10711,
+    10361,
+    9948,
+    9989,
+    8895,
+    8810,
+    8422,
+    7495,
+    7290,
+    7043,
+    5035,
+    5459,
+    2670,
+    7291,
+    11749,
+    15528
+  ],
+  "confidence": "medium",
+  "narrative": "Berdasarkan 20 issue closed terbaru berlabel beginner/help-wanted (good first issue total 130 dan help wanted total 177; label beginner lain yang dicari 0), pola dominan di grafana/loki bukan klaim->assignment->PR->merge, melainkan assignment berfungsi sebagai visibilitas maintainer docs dan PR eksternal langsung masuk tanpa transfer assignment. JStickler berulang kali menugaskan dirinya sendiri dan menjelaskan maknanya secara eksplisit: di #12098 kepada nileshkr17 ia menulis you can work on issues without them being formally assigned to you dan assignment pada dirinya hanya agar issue tetap di radar docs, lalu menutup issue itu dengan me-merge PR #26979 dari 91FAhmed yang tidak pernah mengklaim; pola yang sama di #7290 ketika AlyHKafoury bertanya ia menjawab absolutely tetapi issue assigned to me for visibility, but anyone can work on it, tanpa pernah menugaskan AlyHKafoury. Sebagian besar sampel adalah backlog dokumentasi lama (type/docs pada #9394, #9948, #9989, #8895, #8422, #7495, #7043, #10361, #5035, #5459, #7291, #11749, #15528) yang dibersihkan September-Desember 2026 oleh JStickler: sebagian ditutup completed tanpa PR pengklaim karena sudah built/already addressed (#8895, #8422, #7495, #7043, #10361, #9948, #5035) atau dijawab sebagai pertanyaan selesai (#10711, #8810), sebagian oleh PR docs eksternal yang di-merge JStickler tanpa klaim di komentar (#9394 PR #26755 Jayanth1308, #11749 PR #22438 Churi12, #7291 PR #22486 MakenRosa sebagai PR ketiga setelah #20569/#22006 closed tidak di-merge, #5459 PR #24300 KKamJi98 sebagai PR kedua setelah #24278 closed tidak di-merge). Klaim eksplisit yang benar-benar berujung PR ter-merge penulis yang sama langka: Suhail98 di #9989 membuka PR #24733 sehari setelah klaim terperinci dan di-merge JStickler, dan Churi12 di #15528 mengumumkan PR #22437-nya dan pengklaim awal emmayusufu secara sukarela defer setelah PR #21410/#22411 dari penulis lain closed tidak di-merge. Sebaliknya banyak klaim gagal atau tertinggal: nileshkr17 (#12098), Utkarsh0uchiha (#11749), pkkulhari dan CODERPP10 (#7291), nidhaahmed/janHildebrandt98/kriyanshii/Aniket1260 (#20673) tidak menghasilkan PR yang di-merge atas nama mereka; pengecualian kode yang paling jelas, #20673 yang berlabel good first issue, justru dibatalkan arahnya oleh maintainer — bboreham dan chaudum menyatakan tidak ada rencana migrasi go.uber.org/atomic ke sync/atomic dan issue ditutup agar tidak memberi false assumption, sehingga PR-PR #20718/#20890/#21950/#23639/#24222/#25026 closed tidak di-merge dan #21937/#23700/#25025 tetap open. Bot yang terlihat adalah stale[bot] (menutup #2670 dan sempat menutup #5035 sebelum dibuka kembali oleh KMiller-Grafana), bukan bot triage yang menugaskan pengklaim; tidak ditemukan reporter-fix yang di-merge dalam sampel ini, reporter hanya menyumbang investigasi/komentar seperti Unactived di #7290 dan mdsgrafana di #9948.",
+  "how_take": {
+    "claim": "Klaim singkat diterima sebagai pemberitahuan, bukan reservasi. Suhail98 di #9989 mengklaim dengan rencana konkret (port 3100/9095/7946, tabel siapa-connect-ke-siapa, port Helm) lalu membuka PR keesokan harinya; emmayusufu di #15528 mengklaim dengan substansi serupa tetapi defer ketika PR tandingan Churi12 terbukti lebih lengkap. Di sisi lain klaim pendek yang berulang ditolak secara struktural: nileshkr17 di #12098 dua kali meminta assignment dan tetap tidak mendapatkannya, AlyHKafoury di #7290 diberi izin siapa-pun-boleh-mengerjakan tanpa assignment, dan banyak PR yang di-merge (91FAhmed, Jayanth1308, MakenRosa, KKamJi98) sama sekali tanpa komentar klaim.",
+    "assign": "Assignment hampir tidak pernah berpindah ke pengklaim. Assignee yang terlihat di timeline/assignees adalah JStickler sendiri, ditugaskan oleh Eve832, GrafanaWriter, atau dirinya sendiri pada issue docs (#12098, #9394, #9948, #8422, #7495, #7043, #10361, #5035, #5459, #7290), dan JStickler menjelaskan assignment itu hanya untuk visibilitas agar issue tetap di radar docs; tidak ada assign ke Suhail98, Churi12, MakenRosa, KKamJi98, atau 91FAhmed pada jalur suksesnya. Meminta assign secara berulang seperti nileshkr17 atau CODERPP10 (#7291, can someone assign it to me?) tidak mengubah assignee dan tidak memprediksi merge.",
+    "pr": "Jalur yang terbukti adalah membuka PR docs/code yang menjawab isi issue tanpa menunggu assignment, sambil memeriksa PR tandingan yang masih open atau baru saja closed: #7291 dan #5459 dan #15528 hanya selesai pada PR kedua/ketiga penulis eksternal setelah PR awal closed tidak di-merge, dan #20673 menunjukkan risiko sebaliknya — sembilan PR migrasi atomic menumpuk karena tidak ada yang memeriksa keputusan maintainer bboreham/chaudum bahwa lint rule go.uber.org/atomic memang dipertahankan. PR yang di-merge JStickler umumnya kecil, ter-scope pada satu halaman/pertanyaan docs (network ports #9989, OTEL trace_id/span_id #12098, Helm schema migration #9394, canary #11749, retention lifecycle #15528) dan menyebut issue-nya di timeline cross-reference.",
+    "close": "Penutupan completed hampir selalu oleh core resolver yang me-merge PR atau menutup backlog: JStickler me-merge lalu menutup #12098/#9394/#9989/#7291/#5459/#11749/#15528 pada menit yang sama dan menutup belasan issue docs lain dengan komentar already built/already addressed/stale tanpa PR (#8895, #8422, #7495, #7043, #10361, #9948, #5035, #10711, #8810), chaudum menutup #20673 sebagai wont-do implisit, dan stale[bot] menutup #2670 (PR #2694 rskrishnar closed tidak di-merge) serta sempat menutup #5035 sebelum di-reopen. Penulis PR eksternal tidak menutup issue sendiri dalam sampel ini; core self-merge seperti KMiller-Grafana pada PR #5015 pengkonteks #5035 dikeluarkan dari hitungan klaim sukses."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Suhail98",
+      "quote": "Hi, I'd like to pick this up.",
+      "issue_number": 9989,
+      "issue_url": "https://github.com/grafana/loki/issues/9989",
+      "pr_number": 24733,
+      "pr_url": "https://github.com/grafana/loki/pull/24733"
+    },
+    {
+      "author_login": "Churi12",
+      "quote": "I saw you were interested in picking this up.",
+      "issue_number": 15528,
+      "issue_url": "https://github.com/grafana/loki/issues/15528",
+      "pr_number": 22437,
+      "pr_url": "https://github.com/grafana/loki/pull/22437"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "nileshkr17",
+      "quote": "Could you please assign this issue to me?",
+      "issue_number": 12098,
+      "issue_url": "https://github.com/grafana/loki/issues/12098",
+      "outcome": "JStickler menolak assignment dan mempertahankan assignment pada dirinya untuk visibilitas; nileshkr17 tidak membuka PR yang terlihat di timeline dan issue ditutup oleh PR #26979 dari 91FAhmed yang di-merge JStickler."
+    },
+    {
+      "author_login": "AlyHKafoury",
+      "quote": "@GrafanaWriter can I work on this issue ?",
+      "issue_number": 7290,
+      "issue_url": "https://github.com/grafana/loki/issues/7290",
+      "outcome": "JStickler menjawab issue ter-assign padanya untuk visibilitas tetapi siapa pun boleh mengerjakan; tidak ada PR AlyHKafoury di timeline, PR #19101/#21706 dari penulis lain tetap open, dan issue ditutup sebagai edge case."
+    },
+    {
+      "author_login": "emmayusufu",
+      "quote": "I'd like to take this.",
+      "issue_number": 15528,
+      "issue_url": "https://github.com/grafana/loki/issues/15528",
+      "outcome": "Mengundurkan diri secara sukarela setelah Churi12 membuka PR #22437 yang lebih lengkap; emmayusufu menyatakan defer ke #22437 dan PR itu di-merge JStickler, setelah PR #21410 dan #22411 dari penulis lain closed tidak di-merge."
+    },
+    {
+      "author_login": "Utkarsh0uchiha",
+      "quote": "Hi, I would like to work on this issue.",
+      "issue_number": 11749,
+      "issue_url": "https://github.com/grafana/loki/issues/11749",
+      "outcome": "Tidak ada PR atas namanya di timeline; issue ditutup oleh PR #22438 dari Churi12 yang di-merge JStickler."
+    },
+    {
+      "author_login": "julioc-p",
+      "quote": "I'd like to help with this migration if that's okay.",
+      "issue_number": 20673,
+      "issue_url": "https://github.com/grafana/loki/issues/20673",
+      "outcome": "PR #21950 closed tidak di-merge; issue berlabel good first issue itu akhirnya ditutup chaudum karena tidak ada rencana mengganti go.uber.org/atomic dengan sync/atomic, sementara PR sejenis lain (#21937, #23700, #25025) tetap open/stuck."
+    },
+    {
+      "author_login": "pkkulhari",
+      "quote": "Hey, @dannykopping I would like to take this issue.",
+      "issue_number": 7291,
+      "issue_url": "https://github.com/grafana/loki/issues/7291",
+      "outcome": "Tidak ada PR atas namanya di timeline; setelah klaim CODERPP10 yang juga tanpa PR, dua PR docs awal closed tidak di-merge dan issue hanya ditutup oleh PR #22486 dari MakenRosa yang di-merge JStickler."
+    }
+  ],
+  "steps": [
+    "Lakukan pekerjaan docs langsung tanpa meminta assignment: di #12098 JStickler menegaskan issue boleh dikerjakan tanpa assignment dan assignment padanya hanya penanda radar docs, jadi cukup klaim singkat berisi rencana halaman lalu buka PR yang me-referensikan issue (pola Suhail98 #9989); jangan menghabiskan putaran komentar meminta assign seperti nileshkr17/CODERPP10.",
+    "Sebelum menulis, baca semua PR cross-reference issue yang sama dan hindari duplikasi/stuck: #15528 punya PR #21410, #22411, #22437; #7291 punya #20569, #22006, #22486; #5459 punya #24278 lalu #24300 — PR yang menang adalah yang scope-nya diperiksa terhadap PR sebelumnya dan, bila ada pengklaim lain, koordinasikan deferral secara terbuka seperti emmayusufu->Churi12 di #15528.",
+    "Untuk halaman referensi jaringan/ports (#9989) dan Helm (#9394, #9989), tulis dari sumber kebenaran repo: port komponen 3100 HTTP, 9095 gRPC, 7946 memberlist TCP-only, gateway 8080/80, Memcached 11211/exporter 9150, canary 3500; pada migrasi Helm tekankan jangan mengubah schema_config (from/store/schema/index prefix) bersamaan dengan migrasi, selesaikan migrasi dulu baru upgrade schema.",
+    "Untuk retention/object-store (#15528) dan OTEL (#12098), bedakan objek yang boleh kedaluwarsa dari yang tidak: scope lifecycle S3/GCS pada prefix chunk per-tenant, jangan expire loki_cluster_seed.json, index/TSDB, dan delete-request store, jelaskan interaksi lifecycle dengan compactor retention; untuk OTEL jelaskan trace_id/span_id sebagai core metadata yang perlu perlakuan indexing/query khusus, bukan label biasa.",
+    "Untuk canary dan remote-write (#11749, #7291), sertakan contoh konfigurasi yang bisa dijalankan dan troubleshooting dari teks issue (error failed to receive entry/timeout tailing/websocket missing entry pada canary; multi-tenancy remote_write Loki->Mimir yang belum tercakup guide rules lama) — PR #22438 dan #22486 yang di-merge adalah yang mengisi celah contoh itu, bukan klaim ulang.",
+    "Jangan kejar label good first issue pada migrasi go.uber.org/atomic->sync/atomic (#20673): chaudum menutupnya karena tidak ada rencana migrasi dan lint rule justru mewajibkan go.uber.org/atomic, setelah bboreham mengoreksi asumsi dari PR Prometheus yang closed; sembilan PR sejenis closed/open menunjukkan label itu tidak menjamin arah diterima maintainer."
+  ],
+  "caveats": [
+    "Sampel adalah 20 closed terbaru menurut updated desc dari 37 issue distinct berlabel good first issue/help wanted, sehingga didominasi gelombang pembersihan backlog docs September-Desember 2026 oleh satu resolver utama JStickler; proporsi close tanpa PR itu lebih mencerminkan cleanup massal atas issue 2022-2024 daripada laju issue beginner baru saat ini.",
+    "Hanya dua klaim eksplisit yang dapat diverifikasi berujung PR ter-merge penulis yang sama (Suhail98 #9989, Churi12 #15528); Churi12 mengumumkan PR-nya dalam komentar yang sama sehingga urutan klaim->PR pada dirinya bersifat simultan, sedangkan emmayusufu adalah pengklaim pertama yang defer. PR eksternal tanpa klaim (91FAhmed, Jayanth1308, MakenRosa, KKamJi98) sengaja tidak masuk successful_claims karena skema menuntut kutipan klaim verbatim.",
+    "Identifikasi core ditentukan dari aksi timeline (label/assign/unassign, review pengarahan, merge PR orang lain, close berdasar komentar kebijakan), bukan author_association GitHub yang menandai banyak maintainer sebagai CONTRIBUTOR; self-assign JStickler dan self-merge KMiller-Grafana pada PR konteks #5015 tidak dihitung sebagai klaim sukses eksternal.",
+    "state_reason GitHub untuk hampir semua issue sampel adalah completed sekalipun penutupannya wont-do/edge-case/already-built oleh komentar manusia (#20673, #7290, #12215), jadi klasifikasi hasil mengikuti isi komentar penutup dan status PR, bukan field state_reason.",
+    "Cross-reference yang bukan PR grafana/loki (misalnya issue codey-AIagent #3 pada #15528) dan PR yang masih open saat fetch (#19101, #21706, #21937, #23700, #25025, #22336) dicatat sebagai stuck/context, bukan keberhasilan; #9948 ditutup restructured oleh JStickler padahal PR #22336 won-seoop masih open."
+  ]
+}

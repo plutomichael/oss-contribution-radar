@@ -1,0 +1,83 @@
+{
+  "version": 4,
+  "repo": "tailwindlabs/tailwindcss",
+  "sample_scope": "Fallback sesuai metode: 0 issue closed dengan label beginner (good first issue, good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted); dipakai 20 issue closed terbaru berdasarkan updated desc (2026-11-09 s.d. 2026-12-08, termasuk #3258 lama yang ter-update). Bukan sampel beginner-labelled.",
+  "sampled_issue_numbers": [
+    3258,
+    20808,
+    17612,
+    20622,
+    20614,
+    20501,
+    20742,
+    20634,
+    20733,
+    20435,
+    20714,
+    20706,
+    20717,
+    20533,
+    20470,
+    20724,
+    20668,
+    20682,
+    20685,
+    20681
+  ],
+  "confidence": "sedang-rendah untuk generalisasi newcomer (tidak ada beginner-labelled), tinggi untuk deskripsi pola PR/merge/close di dalam sampel ini",
+  "narrative": "Dominan bukan pola klaim-assign, melainkan PR eksternal senyap yang langsung cross-reference issue lalu di-merge maintainer. Dari 20 issue, 12 ditutup lewat PR eksternal yang di-merge RobinMalfait (author != mergedBy): #20808 oleh FullStraing (PR #20810), #20622/#20614/#20724 oleh lazerg, #20634 oleh rudy-07, #20435 oleh HuzaifaChaudary, #20714 oleh reporter benface sendiri, #20706 oleh Sudhakar7J, #20717 oleh TanmayNileshShinde, #20470 oleh reporter bompus sendiri, #20668 oleh GautamKumarOffical, dan #20682 oleh Rohan-Dedhia. Hanya #20668 yang punya jejak klaim komentar oleh penulis PR yang sama. Assignment hampir tidak ada: hanya RobinMalfait meng-assign dirinya sendiri pada #20501 dan #20533 menjelang penutupan. Penutupan oleh core umumnya berupa komentar template RobinMalfait yang menyebut PR yang merge dan insiders build, lalu issue ditutup Robin. Pola gagal/stuck terlihat pada klaim tanpa PR sendiri (#20533 akasakariko menemukan sudah fix di main oleh #20408 lalu mundur; #20634 pengklaim berbeda dari penulis PR merged), PR eksternal yang tidak merge dan digantikan core (#20501 lazerg PR #20503 closed unmerged, digantikan PR core-self-merge #20736 oleh RobinMalfait; #20435 benjaminkincses PR #20535 closed unmerged bersamaan dengan PR merged HuzaifaChaudary), reporter-fix (#20714, #20470), self-close reporter tanpa PR (#17612 andymerskin), tutup tanpa fix (#3258 adamwathan no-plans, #20685 intentional oleh RobinMalfait lewat PR changelog core-self-merge #20686), salah tracker (#20681 wongjn menutup, mq1n refile ke oven-sh/bun#48385), dan converted_to_discussion oleh wongjn (#20742, #20733). Bot yang relevan: socratesos-dogfood[bot] sebagai reporter #20634; cross-reference coderabbitai[bot]/dependabot dari repo lain diabaikan secara semantik. PR core self-merge (author==mergedBy, semua RobinMalfait: #20501/#20736, #20470/#20726, #20685/#20686) dikecualikan dari pola newcomer.",
+  "how_take": {
+    "claim": "Umumnya tidak ada klaim komentar. Penulis PR eksternal langsung muncul lewat cross-reference timeline (12 kasus merged). Klaim komentar eksplisit hanya berarti bila diklaim oleh penulis PR yang sama seperti GautamKumarOffical di #20668; klaim oleh orang lain tidak menjamin (#20634).",
+    "assign": "Hampir selalu tanpa assignee. Satu-satunya assigned adalah self-assign core RobinMalfait pada #20501 (2026-11-20) dan #20533 (2026-11-17), bukan assign ke kontributor eksternal.",
+    "pr": "PR kecil terarah ke subsistem terkait (@tailwindcss/vite, oxide, canonicalization, upgrade codemod, @apply) yang cross-reference issue; maintainer RobinMalfait yang merge, bukan penulis. PR eksternal yang stuck dapat ditutup unmerged dan digantikan PR core (#20503 pada #20501) atau kalah dari PR lain (#20535 pada #20435).",
+    "close": "Penutupan didominasi komentar template RobinMalfait menyebut PR merged + insiders build, diikuti closed oleh RobinMalfait. Pengecualian: adamwathan menutup #3258 tanpa fix, wongjn menutup #20681 (salah tracker) dan converted_to_discussion #20742/#20733, reporter menutup sendiri #17612."
+  },
+  "successful_claims": [
+    {
+      "author_login": "GautamKumarOffical",
+      "quote": "There is an open fix in #20671 with all CI checks passing — it's currently waiting on maintainer review/merge.",
+      "issue_number": 20668,
+      "issue_url": "https://github.com/tailwindlabs/tailwindcss/issues/20668",
+      "pr_number": 20671,
+      "pr_url": "https://github.com/tailwindlabs/tailwindcss/pull/20671"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "akasakariko",
+      "quote": "I'd like to work on this",
+      "issue_number": 20533,
+      "issue_url": "https://github.com/tailwindlabs/tailwindcss/issues/20533",
+      "outcome": "Tidak ada PR dari pengklaim; ia menyelidiki dan menemukan sudah fix di main oleh #20408, lalu berkomentar 'Stepping back'; RobinMalfait menutup issue dengan self-assign."
+    },
+    {
+      "author_login": "TheCoderGeekSquadLeader",
+      "quote": "Hi! I'd like to take a look at implementing and testing this optimization.",
+      "issue_number": 20634,
+      "issue_url": "https://github.com/tailwindlabs/tailwindcss/issues/20634",
+      "outcome": "Pengklaim bukan penulis PR yang merged; PR #20698 oleh rudy-07 yang di-merge RobinMalfait, issue ditutup RobinMalfait."
+    },
+    {
+      "author_login": "danon",
+      "quote": "If I fix it, will you add it to the library so other users can benefit from it?",
+      "issue_number": 3258,
+      "issue_url": "https://github.com/tailwindlabs/tailwindcss/issues/3258",
+      "outcome": "Komentar kondisional setelah issue ditutup adamwathan (no plans to spend time); tidak ada PR dari danon di timeline, issue tetap closed tanpa fix."
+    }
+  ],
+  "steps": [
+    "Langsung buat PR kecil yang cross-reference issue spesifik (pola dominan 12 kasus), jangan menunggu label beginner atau assignment — keduanya tidak muncul di sampel (0 closed beginner-labelled, assignee hanya self-assign RobinMalfait).",
+    "Kunci PR ke satu subsistem yang disebut issue (@tailwindcss/vite untuk #20808/#20622, canonicalizeCandidates untuk #20634/#20714, upgrade codemod untuk #20435, oxide untuk #20470) dan sertakan repro terukur seperti pola bompus/YevheniiKotyrlo pada #20470 atau skrip 200.000 file pada #20533.",
+    "Bila menulis klaim, jadilah penulis PR-nya sendiri: GautamKumarOffical (#20668) adalah satu-satunya klaim yang berujung PR merged oleh pengklaim; TheCoderGeekSquadLeader (#20634) mengklaim tetapi rudy-07 yang merged.",
+    "Verifikasi dulu di main dan di struktur proyek sendiri sebelum mengklaim belum fix: #20533 sudah fix oleh #20408 di main, dan #17612 selesai oleh reporter setelah memperbaiki circular @import/@reference di CSS-nya sendiri — bukan lewat PR.",
+    "Siapkan putaran revisi maintainer: RobinMalfait berulang kali referenced pada PR sebelum merge dan menutup dengan komentar template insiders build; PR eksternal yang stuck (#20503, #20535) ditutup unmerged, jadi respons cepat terhadap review menentukan merge atau tergantikan.",
+    "Periksa kepemilikan tracker sebelum membuka PR: bun-plugin-tailwind bukan repo ini (#20681 ditutup wongjn dan di-refile ke oven-sh/bun#48385), dan issue tanpa repro jelas seperti #20733/#20742 di-convert wongjn menjadi discussion."
+  ],
+  "caveats": [
+    "Sampel fallback: 0 issue closed berlabel beginner pada sembilan label yang dicari, sehingga 20 issue terbaru overall dipakai; jangan baca sebagai pola beginner-labelled.",
+    "Urutan updated desc memasukkan issue lama #3258 (2021, ter-update 2026) dan dua issue yang sebenarnya converted_to_discussion oleh wongjn (#20742, #20733) — keduanya closed_at terisi tetapi bukan fix dan tanpa timeline closed biasa.",
+    "Cross-reference dari repo lain dengan nomor PR yang sama (mis. pada #20470, #20668, #20685) diidentifikasi lewat URL timeline dan diabaikan; angka PR tailwindlabs yang diambil mentah dari nomor cross-ref eksternal menyesatkan.",
+    "Kecuali #20668, penulis PR merged yang senyap tidak punya komentar klaim verbatim, sehingga successful_claims hanya memuat satu entri berklaim eksplisit; 11 keberhasilan senyap lain dicatat di narrative, bukan dikarang kutipannya.",
+    "PR core self-merge RobinMalfait (#20736, #20726, #20686) dan penutupan core dikecualikan dari pola newcomer sesuai metode; ketergantungan pada satu maintainer penutup (RobinMalfait mendominasi sampel) adalah temuan sampel, bukan jaminan permanen."
+  ]
+}

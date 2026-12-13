@@ -1,0 +1,164 @@
+{
+  "version": 4,
+  "repo": "opencv/opencv",
+  "sample_scope": "good_first_issue_labelled",
+  "sampled_issue_numbers": [
+    28436,
+    22053,
+    27489,
+    13219,
+    22219,
+    27092,
+    24965,
+    24424,
+    24847,
+    22747,
+    23982,
+    9489,
+    23585,
+    22975,
+    22360,
+    20167,
+    9788,
+    16579,
+    19406,
+    17739
+  ],
+  "confidence": "medium",
+  "narrative": "Dominan bukan assignment formal: dari 20 issue, hanya 4 yang pernah mempunyai event ASSIGNED (22219 kayo09, 24965 dan 23585 dkurt sebagai assignee/resolver core, dan 17739 Frankie-Machine yang kemudian di-unassign), dan hanya 3 issue yang masih berassignee saat diambil. Sebagian besar solusi datang dari PR eksternal yang merged, sering tanpa komentar klaim sama sekali (misalnya krikera pada 27489, paartheee pada 22053, akormous pada 22975, kianelbo pada 22360, NickJackolson pada 20167, Liangda-w pada 19406, dan JayPol559 pada 22219), sehingga klaim verbal tidak mengunci pekerjaan dan banyak pengklaim tersalip. Klaim pra-PR yang jelas dan berujung PR merged dari pengklaim non-core hanya 4 (saskatchewancatch, JavaTypedScript, usyntest, Burnside999), di samping reporter-fix Erellu pada 28436 dan dan-masek pada 13219 serta resolver core dkurt pada 24965/23585 yang dikeluarkan dari successful_claims. Maintainer sesekali memberi restu singkat (dkurt pada 22747, asmorkalov pada 19406/22975) atau menegaskan assignment tidak perlu untuk fix kecil (alalek pada 17739), lalu asmorkalov/alalek/opencv-pushbot me-merge PR dan menutup issue; tidak ditemukan bot penutup otomatis selain opencv-pushbot pada kasus lama. Pola gagal berulang: klaim 'can I take/assign' tanpa PR, PR tandingan yang closed unmerged (officialhemant511 24446, ddiaaz 20348, raaldrid 19438), assignee yang stuck (kayo09 pada 22219 hampir dua tahun sampai PR JayPol559 merged), dan issue yang sudah difix PR lama tetapi baru ditutup bertahun-tahun kemudian (9788).",
+  "how_take": {
+    "claim": "Klaim bersifat informal dan tidak rezervatif: komentar 'Can I take this up?', 'can i start working on this', atau pertanyaan assign (FAIZ1409, sathvik2612, CubixPro) sering tidak dijawab formal dan tetap tersalip PR diam-diam; sebaliknya pola yang berhasil adalah langsung mengerjakan dan membuka PR setelah diskusi singkat di thread, terutama untuk fix kecil.",
+    "assign": "Assignment formal langka (4 dari 20 pernah assigned; 24965/23585 ke dkurt core, 22219 ke kayo09 yang stuck, 17739 ke Frankie-Machine lalu di-unassign). Alalek eksplisit menyatakan pada 17739 'No need to be assigned in case of small fixes'; asmorkalov pada issue dokumentasi cukup meminta PR tanpa assign.",
+    "pr": "PR yang terhubung/cross-reference ke issue adalah penentu: maintainer me-review lalu me-merge sendiri (asmorkalov pada era kini; alalek atau opencv-pushbot pada kasus lama). PR tandingan/duplikat tertinggal closed tanpa merge (24446, 20348, 19438, 23651 versi awal dkurt).",
+    "close": "Issue umumnya ditutup maintainer tepat saat PR merged (asmorkalov menutup 28436, 27489, 24965, 24424, 24847, 22747, 23585, 22975, 22360, 22219), oleh opencv-pushbot pada push lama (9489, 13219), oleh mshabunin karena sudah difix PR lama (9788), atau oleh reporter sendiri setelah masalah dipindah/diagnosis ulang (23982 oleh ukoehler, 24965 sempat ditutup-dibuka lagi oleh reporter)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "saskatchewancatch",
+      "quote": "I can have a PR for this soon. Any feedback is appreciated.",
+      "issue_number": 9489,
+      "issue_url": "https://github.com/opencv/opencv/issues/9489",
+      "pr_number": 9521,
+      "pr_url": "https://github.com/opencv/opencv/pull/9521"
+    },
+    {
+      "author_login": "JavaTypedScript",
+      "quote": "@asmorkalov Can i work on this issue, or is it assigned?",
+      "issue_number": 27092,
+      "issue_url": "https://github.com/opencv/opencv/issues/27092",
+      "pr_number": 27104,
+      "pr_url": "https://github.com/opencv/opencv/pull/27104"
+    },
+    {
+      "author_login": "usyntest",
+      "quote": "I am looking into this issue and have some questions regarding this, if any of the questions sound stupid tell me to do more research.",
+      "issue_number": 24424,
+      "issue_url": "https://github.com/opencv/opencv/issues/24424",
+      "pr_number": 24913,
+      "pr_url": "https://github.com/opencv/opencv/pull/24913"
+    },
+    {
+      "author_login": "Burnside999",
+      "quote": "Would utilizing `getEpsilon()` and `setEpsilon()` be sufficient, treating it like any other parameter?",
+      "issue_number": 24847,
+      "issue_url": "https://github.com/opencv/opencv/issues/24847",
+      "pr_number": 24852,
+      "pr_url": "https://github.com/opencv/opencv/pull/24852"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "FAIZ1409",
+      "quote": "I’d like to work on this issue if it’s still available.",
+      "issue_number": 28436,
+      "issue_url": "https://github.com/opencv/opencv/issues/28436",
+      "outcome": "Tidak membuka PR; reporter Erellu sendiri membuka PR28446 yang merged oleh asmorkalov, issue ditutup asmorkalov (reporter-fix, bukan klaim eksternal)."
+    },
+    {
+      "author_login": "sathvik2612",
+      "quote": "Hi! can i start working on this",
+      "issue_number": 22053,
+      "issue_url": "https://github.com/opencv/opencv/issues/22053",
+      "outcome": "Tidak ada PR dari pengklaim dan beberapa pengklaim lain menyusul; paartheee membuka PR22907 yang merged oleh alalek berbulan-bulan kemudian tanpa komentar klaim."
+    },
+    {
+      "author_login": "kayo09",
+      "quote": "can this issue be assigned to me, https://www.pauldebevec.com/Research/HDR/debevec-siggraph97.pdf",
+      "issue_number": 22219,
+      "issue_url": "https://github.com/opencv/opencv/issues/22219",
+      "outcome": "Di-assign opencv-alalek pada 2023-10-09 tetapi stuck: tidak menghasilkan PR, pada 2025-04-09 ia sendiri membatalkan niat ('not atm'); PR27866 JayPol559 yang merged oleh asmorkalov menutup issue."
+    },
+    {
+      "author_login": "AnuzUniyaal356",
+      "quote": "would you like to assign the issue to me so that i can make required changes?",
+      "issue_number": 27092,
+      "issue_url": "https://github.com/opencv/opencv/issues/27092",
+      "outcome": "Tidak membuka PR; JavaTypedScript mengklaim setelahnya dan PR27104 miliknya merged oleh asmorkalov."
+    },
+    {
+      "author_login": "Garvanand",
+      "quote": "If the issue is still open, kindly assign the issue to me so that I can work upon it an raise a PR and close the issue",
+      "issue_number": 24965,
+      "issue_url": "https://github.com/opencv/opencv/issues/24965",
+      "outcome": "Usulan bypass lewat tflite_convert dan permintaan assign tidak berujung PR; assignee core dkurt menyelesaikan lewat PR25273 yang merged oleh asmorkalov."
+    },
+    {
+      "author_login": "parthasdey2304",
+      "quote": "would you please assign this to me",
+      "issue_number": 24424,
+      "issue_url": "https://github.com/opencv/opencv/issues/24424",
+      "outcome": "Tidak membuka PR; fengyuentau hanya menyarankan kirim PR, PR24446 officialhemant511 closed tanpa merge, lalu PR24913 usyntest merged oleh asmorkalov."
+    },
+    {
+      "author_login": "CubixPro",
+      "quote": "Hi @dkurt, Can I take this up?",
+      "issue_number": 22747,
+      "issue_url": "https://github.com/opencv/opencv/issues/22747",
+      "outcome": "Diberi restu dkurt ('sure! Feel free to propose a pull request') tetapi tidak membuka PR; Dhanwanth1803 membuka PR24384 yang merged oleh asmorkalov."
+    },
+    {
+      "author_login": "akshitadixit",
+      "quote": "Hello may I try and work on this?",
+      "issue_number": 20167,
+      "issue_url": "https://github.com/opencv/opencv/issues/20167",
+      "outcome": "Enam pengklaim lain menyusul tanpa PR merged; PR20348 ddiaaz closed tanpa merge, PR21067 NickJackolson (tanpa klaim) merged oleh opencv-pushbot."
+    },
+    {
+      "author_login": "Frankie-Machine",
+      "quote": "Hello I am really interested in contributing to openCV. Can i be assigned this issue?",
+      "issue_number": 17739,
+      "issue_url": "https://github.com/opencv/opencv/issues/17739",
+      "outcome": "Di-assign alalek lalu di-unassign 8 hari kemudian tanpa PR; Hitansh159 juga meminta assign; raaldrid membuka PR19297 yang merged oleh opencv-pushbot setelah alalek menyatakan assignment tidak perlu."
+    },
+    {
+      "author_login": "KrisKunal27",
+      "quote": "Hey I'm new to Open Source Contribution, Can I fix this issue?",
+      "issue_number": 19406,
+      "issue_url": "https://github.com/opencv/opencv/issues/19406",
+      "outcome": "Mengajukan diri setelah PR19419 Liangda-w sudah terbuka; alalek menunjukkannya dan PR itu merged oleh alalek, pengklaim tidak membuka PR."
+    },
+    {
+      "author_login": "OsamaNabih",
+      "quote": "I've been working on this issue for a few days now.",
+      "issue_number": 16579,
+      "issue_url": "https://github.com/opencv/opencv/issues/16579",
+      "outcome": "Diskusi teknis panjang dengan alalek tetapi tidak membuka PR; raaldrid membuka PR19438 yang closed tanpa merge lalu PR19439 yang merged oleh opencv-pushbot."
+    },
+    {
+      "author_login": "RitikaGupta8734",
+      "quote": "Hi I would like to work upon the issue. Can someone guide me ?",
+      "issue_number": 9788,
+      "issue_url": "https://github.com/opencv/opencv/issues/9788",
+      "outcome": "Tidak membuka PR; issue sebenarnya sudah difix PR9871 fakabbir pada 2017, dan mshabunin menutupnya pada 2021 dengan menyatakan sudah difix (#9871)."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment untuk fix kecil: alalek pada 17739 dan asmorkalov pada 19406/22975 meminta cukup kirim PR yang mereferensikan issue, jadi tulis klaim singkat lalu langsung buka PR sebelum pengklaim lain menyusul.",
+    "Sebelum bekerja cek timeline CROSS_REFERENCED dan PR terbuka di issue yang sama; duplikat diam-diam sering kalah (19438 closed digantikan 19439, 24446 officialhemant511 closed, 20348 ddiaaz closed), dan cek juga PR yang disebut di komentar tetapi tidak muncul di timeline (27104 pada 27092, 9871 pada 9788).",
+    "Ikuti target branch/milestone yang disebut maintainer di thread: pada 28436 Erellu menargetkan 4.x karena milestone 4.14.0, pada 19406 asmorkalov meminta base branch 3.4 agar dipromosikan maintainer, dan pada 22360 fix diminta di 3.4 lalu di-merge ke 4.x.",
+    "Untuk issue dokumentasi, kerjakan file sumber yang ditunjuk maintainer (misalnya py_calib3d/py_calibration/py_calibration.markdown pada 22360 atau windows_install.markdown terkait 22053) dan harapkan merge+close oleh asmorkalov/alalek, bukan oleh pengklaim.",
+    "Untuk sampel/DNN, minta arahan teknis spesifik sebelum PR: pada 24424 dkurt mengarahkan usyntest ke test RAFT di PR24092 dan menuntut sample berjalan end-to-end, dan pada 24847 kesepakatan getEpsilon/setEpsilon dengan CV_WRAP harus jelas sebelum PR dibuka.",
+    "Setelah PR dibuka, pantau sampai maintainer me-merge; penutupan issue hampir selalu dilakukan maintainer yang sama (asmorkalov pada kasus kini, opencv-pushbot pada kasus lama), kecuali issue yang dipindah/didiagnosis ulang oleh reporter seperti 23982."
+  ],
+  "caveats": "Sampel adalah 20 closed issue berlabel 'good first issue' terbaru menurut updated desc Search API (126 total; label beginner/beginner-friendly/easy/help-wanted dkk hasilnya 0, jadi tidak perlu fallback overall). Rentang waktu sangat lebar (2017-2026) karena pengurutan updated sehingga issue lama yang disentuh lagi masuk sampel; praktik assignment dapat berubah antar-era. successful_claims hanya memasukkan klaim eksplisit pra-PR dari non-core non-reporter yang PR-nya sendiri merged: PR merged tanpa komentar klaim (krikera, paartheee, akormous, kianelbo, NickJackolson, Liangda-w, JayPol559, raaldrid) dan reporter-fix/core-resolver (Erellu 28436, dan-masek 13219, dkurt 24965/23585) sengaja dikeluarkan tetapi dicatat di narrative. Dhanwanth1803 pada 22747 membuka PR24384 merged sehari setelah komentar yang lebih berupa pertanyaan cara membuat PR, sehingga tidak dimasukkan sebagai klaim jelas. PR27104 (27092) dan PR9871 (9788) disebut di komentar/diketahui dari penutupan sehingga diverifikasi terpisah karena tidak muncul sebagai cross-reference timeline."
+}

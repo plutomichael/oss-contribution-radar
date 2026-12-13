@@ -1,0 +1,173 @@
+{
+  "version": 4,
+  "repo": "refinedev/refine",
+  "sample_scope": "Search API repo:refinedev/refine is:issue is:closed sort=updated order=desc per label (pace 2.2s, retry 403/429): 'good first issue'=104 closed, 'help wanted'=27 closed, label good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter semuanya 0. Union halaman pertama per label 55 unik (>=8, fallback closed-overall tidak dipakai), diambil 20 terbaru updated_at. Per issue dibaca via REST semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED/REFERENCED/CONNECTED, assignees, dan detail PR cross-reference repo ini (cross-reference repo lain seperti Zipstack/unstract #1949, supabase/realtime #1718, fork demo coderabbitai[bot] disaring sebagai noise); PR #6322 untuk #6316 diverifikasi terpisah karena tidak muncul sebagai PR cross-reference biasa.",
+  "sampled_issue_numbers": [
+    6631,
+    6659,
+    6497,
+    6360,
+    5954,
+    6707,
+    6692,
+    6287,
+    6660,
+    6639,
+    6670,
+    6498,
+    6001,
+    6508,
+    6265,
+    5178,
+    4378,
+    6270,
+    5668,
+    6316
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan adalah transisi era assignment ke balapan PR tanpa assignment. Pada issue lama, core (BatuhanW MEMBER, alicanerdurmaz dan aliemir COLLABORATOR) mengundang/menunjuk satu orang lalu men-assign: alicanerdurmaz mengundang reporter aress31 di #6497/#6498 dan BatuhanW menunjuk wannabecsguy2 pertama di #6508. Tetapi assignee sering hilang sehingga di-unassign dan diganti: #5954 mengalami rantai GANES1998 ke bhargavpshah98, aqir-sapaad, ChevrierDev, abkr08, Ananmayd, erharsh237; #5668 berpindah issa012 ke 0xJaskeerat, paoloLigsay, Anonymous961; #6270 emrecancorapci di-assign lalu di-unassign dan Anonymous961 tanpa komentar klaim membuka PR #6327 yang merged; #6639 sauravk58 di-assign lalu unassigned dan arndom tanpa komentar klaim membuka PR #6658. Sejak Feb-Jun 2025 core eksplisit mengubah aturan di sampel: BatuhanW di #6670 \"we aren't assigning issues anymore. We'll merge first acceptable PR\", di #6360 \"we don't assign issues to people anymore\", dan di #5954 \"We aren't assigning issues anymore, sometimes assignees disappears and other candidates blocked by them\". Dalam pola baru itu pemenang bukan pengklaim terawal melainkan PR yang acceptable dan merged core (alicanerdurmaz/BatuhanW/aliemir): mohit-2003 tidak di-assign di #6631 dan hanya disuruh arndom membuat PR karena label help-wanted lalu #6701 merged; arndom juga menang tanpa klaim di #6707 (#6740) selain klaim singkatnya di #6692 (#6699); jwild2027 menang di #6360 (#7281) setelah 7 PR unmerged. Reporter-fix muncul sebagai jalur sah: emrecancorapci (reporter+assignee) #6287 ke #6299 dan aress31 (reporter) #6497 ke #6503 dan #6498 ke #6502. Sebaliknya klaim ramai tanpa PR adalah noise besar (#6360 puluhan komentar is it still open), PR besar/umbrella macet (#5178 Mantine v7: glebtv #5340 dan alodela #6345 closed unmerged lalu stale[bot] menutup berulang; #5954 PR g-a-ankit #6839 unmerged), dan penutupan tanpa PR newcomer oleh stale[bot]/core mendominasi #6659, #6660, #4378, #5178. Penyelesaian oleh core sendiri dikesampingkan dari klaim sukses, misalnya #6001 di mana alicanerdurmaz membuka dan BatuhanW me-merge PR #6019 setelah mengundang reporter dfang yang tidak mengklaim. Bot refine-bot hanya changeset/version-packages cross-reference, bukan resolver issue.",
+  "how_take": {
+    "claim": "Bentuknya komentar satu-dua kalimat (arndom \"can I work on this?\" #6692; taiseiiiii \"It seems no PR has been created for this issue yet, so I plan to work on it.\" #6265) atau langsung PR tanpa klaim (Anonymous961 #6270, arndom #6639/#6707, Tejas-Gawde #6316). Puluhan klaim \"can I work / is it still open\" di #6360 dan rantai klaim di #5954 tidak menghasilkan PR, jadi klaim saja bukan penanda kemajuan.",
+    "assign": "Historis core men-assign pengklaim pertama/reporter lalu meng-unassign yang hilang (#6508 wannabecsguy2 ke OmkarBansod02; #5668 berpindah tiga kali), tetapi aturan terkini eksplisit menolak assignment: BatuhanW #6670 \"we aren't assigning issues anymore. We'll merge first acceptable PR\", #6360 \"we don't assign issues to people anymore\", #5954 \"sometimes assignees disappears and other candidates blocked by them\" — jangan menunggu assigned.",
+    "pr": "PR non-core yang merged hampir selalu di-merge core berulang alicanerdurmaz/BatuhanW/aliemir setelah spesifikasi file/prop konkret dari core (alicanerdurmaz #6497 menunjuk packages/mui breadcrumb L44 + tipe di ui-types; aliemir #5668 meminta spinner overlay untuk <Create/>/<Edit/>/<Show/> dengan Card relative; alicanerdurmaz #6360 meminta warning multi-filter + override meta.realtimeFilter di packages/supabase/src/liveProvider). PR yang kalah closed unmerged berurutan (#6360 tujuh PR, #5668 #5710/#6131, #5178 #5340/#6345).",
+    "close": "Issue yang selesai oleh PR ditutup core yang me-merge (BatuhanW/alicanerdurmaz/aliemir, sering bertepatan dengan release/changeset refine-bot #6518/#6577 dsb.). Issue tanpa PR acceptable ditutup stale[bot] (#6659, #6660, #4378, #5178) atau core menyatakan sudah selesai/tidak relevan (alicanerdurmaz menutup #6670 karena Remix v7/React Router sudah up-to-date)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "mohit-2003",
+      "quote": "Hey, I would like to work on this issue. Can you please assign it to me.",
+      "issue_number": 6631,
+      "issue_url": "https://github.com/refinedev/refine/issues/6631",
+      "pr_number": 6701,
+      "pr_url": "https://github.com/refinedev/refine/pull/6701"
+    },
+    {
+      "author_login": "aress31",
+      "quote": "Feel free to assign it to me. For the PR, do you create the branch, or should I create it with the issue number?",
+      "issue_number": 6498,
+      "issue_url": "https://github.com/refinedev/refine/issues/6498",
+      "pr_number": 6502,
+      "pr_url": "https://github.com/refinedev/refine/pull/6502"
+    },
+    {
+      "author_login": "OmkarBansod02",
+      "quote": "hey @BatuhanW it's been a while. can you assign me this issue so i can make PR .",
+      "issue_number": 6508,
+      "issue_url": "https://github.com/refinedev/refine/issues/6508",
+      "pr_number": 6527,
+      "pr_url": "https://github.com/refinedev/refine/pull/6527"
+    },
+    {
+      "author_login": "taiseiiiii",
+      "quote": "It seems no PR has been created for this issue yet, so I plan to work on it.",
+      "issue_number": 6265,
+      "issue_url": "https://github.com/refinedev/refine/issues/6265",
+      "pr_number": 6501,
+      "pr_url": "https://github.com/refinedev/refine/pull/6501"
+    },
+    {
+      "author_login": "emrecancorapci",
+      "quote": "@BatuhanW I would like to be assigned to this issue.",
+      "issue_number": 6287,
+      "issue_url": "https://github.com/refinedev/refine/issues/6287",
+      "pr_number": 6299,
+      "pr_url": "https://github.com/refinedev/refine/pull/6299"
+    },
+    {
+      "author_login": "arndom",
+      "quote": "can I work on this?",
+      "issue_number": 6692,
+      "issue_url": "https://github.com/refinedev/refine/issues/6692",
+      "pr_number": 6699,
+      "pr_url": "https://github.com/refinedev/refine/pull/6699"
+    },
+    {
+      "author_login": "Tejas-Gawde",
+      "quote": "I have made the changes and issued a PR at #6322. Do the needful",
+      "issue_number": 6316,
+      "issue_url": "https://github.com/refinedev/refine/issues/6316",
+      "pr_number": 6322,
+      "pr_url": "https://github.com/refinedev/refine/pull/6322"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "GANES1998",
+      "quote": "@Dominic-Preap and @alicanerdurmaz, I am interested in this issue. Can you please assign it to me? Also, can you please guide me on the solution",
+      "issue_number": 5954,
+      "issue_url": "https://github.com/refinedev/refine/issues/5954",
+      "outcome": "Di-assign BatuhanW lalu di-unassign omeraplak tanpa PR; #5954 berganti assignee berantai (bhargavpshah98, aqir-sapaad, ChevrierDev, abkr08, Ananmayd, erharsh237) dan akhirnya ditutup alicanerdurmaz 2025-07-04 tanpa PR newcomer yang merged (PR g-a-ankit #6839 closed unmerged)."
+    },
+    {
+      "author_login": "erharsh237",
+      "quote": "Hey @Dominic-Preap, I came through this issue. Can i work on it, if it is still unsolved?",
+      "issue_number": 5954,
+      "issue_url": "https://github.com/refinedev/refine/issues/5954",
+      "outcome": "Di-assign BatuhanW dan mengaku selesai + tes lulus, tetapi push ke upstream ditolak 403 karena belum fork; tidak ada PR darinya di timeline, dan BatuhanW kemudian mengumumkan tidak assign lagi di #5954."
+    },
+    {
+      "author_login": "wannabecsguy2",
+      "quote": "Hey @BatuhanW, can I work on this?",
+      "issue_number": 6508,
+      "issue_url": "https://github.com/refinedev/refine/issues/6508",
+      "outcome": "Pertama meminta lalu di-assign BatuhanW, kemudian di-unassign; OmkarBansod02 di-assign ulang dan PR #6527 miliknya yang merged oleh BatuhanW."
+    },
+    {
+      "author_login": "sauravk58",
+      "quote": "@BatuhanW Can i work on this",
+      "issue_number": 6639,
+      "issue_url": "https://github.com/refinedev/refine/issues/6639",
+      "outcome": "Di-assign BatuhanW lalu di-unassign tanpa PR; arndom membuka PR #6658 tanpa komentar klaim dan PR itu merged oleh BatuhanW."
+    },
+    {
+      "author_login": "emrecancorapci",
+      "quote": "@aliemir I would like to be assigned to this issue if it's still available.",
+      "issue_number": 6270,
+      "issue_url": "https://github.com/refinedev/refine/issues/6270",
+      "outcome": "Di-assign BatuhanW lalu di-unassign aliemir tanpa PR; Anonymous961 membuka PR #6327 yang merged oleh aliemir."
+    },
+    {
+      "author_login": "issa012",
+      "quote": "I can try, if you assign this to me.",
+      "issue_number": 5668,
+      "issue_url": "https://github.com/refinedev/refine/issues/5668",
+      "outcome": "Di-assign BatuhanW, PR #5710 (spinner di <Show>) closed unmerged; issue di-reopen omeraplak, berganti ke 0xJaskeerat/paoloLigsay, dan baru selesai lewat PR Anonymous961 #6271."
+    },
+    {
+      "author_login": "paoloLigsay",
+      "quote": "I noticed this issue has been stale for a while. I can work on this, could you please assign it to me, @BatuhanW? Thanks!",
+      "issue_number": 5668,
+      "issue_url": "https://github.com/refinedev/refine/issues/5668",
+      "outcome": "Di-assign aliemir setelah 0xJaskeerat, PR #6131 closed unmerged; aliemir lalu menulis spesifikasi spinner untuk <Create/>/<Edit/>/<Show/> dan Anonymous961 #6271 yang merged."
+    },
+    {
+      "author_login": "shaon72",
+      "quote": "Hi @BatuhanW, can you please assign this issue to me?",
+      "issue_number": 6670,
+      "issue_url": "https://github.com/refinedev/refine/issues/6670",
+      "outcome": "BatuhanW menjawab we aren't assigning issues anymore, We'll merge first acceptable PR; shaon72 tidak membuka PR, PR asharonbaltazar #6679 closed unmerged, dan alicanerdurmaz menutup issue sebagai sudah up-to-date (Remix v7/React Router)."
+    },
+    {
+      "author_login": "SharkyBytes",
+      "quote": "Hey @alicanerdurmaz , Can you please assign this to me.",
+      "issue_number": 6360,
+      "issue_url": "https://github.com/refinedev/refine/issues/6360",
+      "outcome": "BatuhanW menjawab you can create a PR, we don't assign issues to people anymore; tidak ada PR darinya. #6360 mengumpulkan 7 PR unmerged (OmkarBansod02 #6573, RITIKMANGAL #6827, divyanshudg-git #6905, ghost #7091, vivekkumarrathour #7131, s3ldc #7219, themavik #7259) sebelum PR jwild2027 #7281 merged oleh alicanerdurmaz."
+    }
+  ],
+  "steps": [
+    "Jangan minta/tunggu assignment untuk issue baru: ikuti aturan BatuhanW di #6670 (\"We'll merge first acceptable PR\"), #6360, dan #5954 — langsung fork lalu buka PR/draft PR; pengklaim yang menunggu seperti erharsh237 di #5954 bahkan macet di push 403 ke upstream karena belum fork.",
+    "Sebelum klaim, baca timeline CROSS_REFERENCED/CONNECTED: di #6360 sudah ada tujuh PR unmerged (6573, 6827, 6905, 7091, 7131, 7219, 7259) dan Aqueuse meminta iterate atas usulan OmkarBansod02 bukan mulai dari nol; pola taiseiiiii di #6265 (cek belum ada PR, baru kerjakan) adalah kebalikannya yang benar.",
+    "Minta/ikuti spesifikasi core per file sebelum coding dan kerjakan irisan sekecil pemenang: rest-props spread di Button untuk ImportButton #6631 (mohit-2003), tambah undefined ke return type success/errorNotification #6270 (Anonymous961), cross-env docs scripts #6287 (emrecancorapci), docs useForm #6316 (Tejas-Gawde) — bukan umbrella seperti Mantine v7 #5178 atau reset useModalForm #5954 yang gagal berantai.",
+    "Hormati struktur monorepo saat preview/build: tipe di packages/ui-types adalah paket terpisah sehingga harus pnpm build --scope @refinedev/ui-types sebelum terlihat di mui/antd (trap OmkarBansod02 #6508 menurut BatuhanW), dan preview MUI memakai arahan di #6497 pnpm run dev --scope @refinedev/mui --scope @examples/base-mui; untuk parity komponen cek paket ui lain seperti antd pada ShowButton #6707.",
+    "Patuhi PR template repo (checklist commit convention + related issue linked terlihat pada body PR #6322/#6839) dan tautkan PR ke issue dengan keyword penutup — PR pemenang #7281 bertanda \"Closes #6360\" — karena core yang menutup issue saat me-merge PR.",
+    "Jika issue sudah pernah di-assign lama dan tidak ada PR, perlakukan sebagai up-for-grabs dan jangan ulangi klaim kosong: rantai unassign di #5954 (7 orang) dan #5668 menunjukkan core akan meng-unassign/menerima PR orang lain, dan untuk topik besar minta dulu keputusan core (warning + meta.realtimeFilter untuk Supabase #6360, spinner overlay absolute di Card untuk MUI #5668) sebelum menulis kode."
+  ],
+  "caveats": [
+    "Sampel 20 terbaru menurut updated_at dari union label beginner (good first issue 104 closed, help wanted 27 closed, tujuh label lain 0) — updated_at terdistorsi komentar 2025-2026 pasca-close dan sapuan stale[bot], jadi urutan sampel bukan urutan penyelesaian kronologis bersih; beberapa issue sangat lama (mis. #4378, #5178) masuk karena updated_at terbaru.",
+    "Core/resolver diidentifikasi dari asosiasi MEMBER/COLLABORATOR dan peran berulang me-merge/menutup/menjawab di timeline sampel (BatuhanW, alicanerdurmaz, aliemir, omeraplak), bukan daftar member resmi; PR core-sendiri (#6001 oleh alicanerdurmaz, release #6518) dan changeset refine-bot dikesampingkan sebagai noise resolver, bukan klaim newcomer.",
+    "Beberapa pemenang membuka PR tanpa komentar klaim sama sekali (Anonymous961 #6270/#5668, arndom #6639/#6707, jwild2027 #6360), sehingga mereka tidak dapat dikutip sebagai successful_claims berkuotasi klaim dan hanya dibahas di narrative/how_take; kutipan successful/failed di atas diverifikasi verbatim terhadap body komentar GitHub.",
+    "Timeline memuat cross-reference dari repo/fork lain (Zipstack/unstract #1949 pada #6631, supabase/realtime #1718 pada #6360, PR demo coderabbitai[bot]) dan nomor PR kecil yang bertabrakan bila diambil tanpa host repo — hanya PR refinedev/refine yang dipakai sebagai bukti; #6316 tidak punya cross-reference PR di timeline sehingga PR #6322 diverifikasi langsung via endpoint pulls.",
+    "Tidak ada bukti bahwa label contributor/newcomer sama dengan pemula: beberapa pemenang berulang (arndom, Anonymous961, OmkarBansod02) sudah CONTRIBUTOR, dan reporter seperti aress31/emrecancorapci me-resolve issue-nya sendiri setelah diundang core."
+  ]
+}

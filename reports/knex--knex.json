@@ -1,0 +1,69 @@
+{
+  "version": 4,
+  "repo": "knex/knex",
+  "sample_scope": "Search API per label (is:issue is:closed, updated desc, per-label first page 30): 'good first issue' total_count=61, 'help wanted' total_count=66, semua label lain yang dicek 0 (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter); union dedup=50 issue. Diambil 20 terbaru berdasarkan updated_at; tidak fallback ke closed umum karena union >=8. Issue terpilih dibuat 2014-2021 dan hampir semua diperbarui/ditutup pada sweep maintainer Aug-Okt 2025 (updated terakhir 2025-10-30, #3548), jadi sampel sangat miring ke penutupan historis, bukan kohor newcomer segar. Untuk setiap issue dibaca semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignee, dan PR cross-reference dalam repo knex/knex.",
+  "sampled_issue_numbers": [3548, 4392, 3778, 2533, 2983, 3850, 4125, 3307, 4556, 4028, 2544, 873, 680, 2925, 1506, 3544, 521, 3987, 1901, 4199],
+  "confidence": "medium",
+  "narrative": "Pola dominan di 20 issue ini bukan claim-assign-PR, melainkan PR-silent dan penutupan sweep oleh maintainer. Tidak ada satu pun event ASSIGNED/UNASSIGNED di timeline sampel dan semua assignees kosong; maintainer seperti kibertoad dan elhigu berulang kali hanya mengundang 'submit a PR'/'PRs most welcome' tanpa assignment atau bot claim. PR eksternal yang merged umumnya muncul tanpa komentar klaim sebelumnya (Saka7 #3307/PR#3400, LucasHFS #2544/PR#4471 hanya mengumumkan PR setelah dibuka, Egor-Koldasov #873/PR#4568 hanya bertanya soal interface lalu membuka PR, timorthi #2983/PR#5541 hanya ping ready-for-review). Satu-satunya rantai klaim-ucapan->PR-sendiri->merged-by-core yang terverifikasi adalah reporter-fix martinmacko47 di #4199 (dia juga pelapor issue, PR#4243 di-merge kibertoad), jadi bukan contoh newcomer eksternal murni. Kegagalan nyata: mohammedbalila menawarkan diri di #3987 tanpa PR lalu issue ditutup sebagai duplikat #6235, PR Fydon #4802 untuk #4028 stuck open tak ter-merge dan issue ditutup menuju #2756, dan PR soumyamishra12 #2991 untuk #1901 ditutup unmerged bersamaan issue ditutup kibertoad. Sebagian besar penutupan terbaru dilakukan mercmobily pada 2025 sebagai completed-as-duplicate/not_planned/already-fixed, sehingga 'closed' di sampel ini sering bukan berarti PR newcomer menutupnya.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim/assign formal yang terlihat. Newcomer menyatakan niat secara informal di komentar (mis. martinmacko47: 'Ok. I'll try to make a PR. It will take a week or so.' pada #4199), tetapi maintainer tidak menindaklanjutinya dengan assignment; contoh lain mohammedbalila 'I'd like to work on this' pada #3987 tidak menghasilkan assignee maupun PR. Klaim lisan tidak mengunci issue.",
+    "assign": "Assignment praktis tidak ada: 0 event ASSIGNED/UNASSIGNED dan assignees kosong di seluruh 20 issue sampel, tanpa bot /assign. Maintainer (kibertoad, elhigu) hanya mengundang lewat komentar seperti 'Would you be open to submitting a PR for that?' (#4199) atau 'PRs most welcome!' (#1506), tanpa batas waktu dan tanpa unassignment.",
+    "pr": "Jalan masuknya adalah aprire PR yang merujuk issue (mis. body 'Implements #4199', 'Fixes issue: #3307'), sering diam-diam tanpa klaim sebelumnya, lalu PR di-merge maintainer (umumnya kibertoad). Banyak PR eksternal merged dengan pola author!=merged_by, tetapi pengumuman sesudah PR dibuka tidak dihitung klaim. Mode gagalnya: PR stuck open tanpa review tindak lanjut (#4802 Fydon untuk #4028) atau ditutup unmerged (#2991 soumyamishra12 untuk #1901).",
+    "close": "Penutupan sering terjadi lama setelah PR merge, atau tanpa PR sama sekali. Pada 2025 mercmobily menutup belasan issue lama sebagai duplikat (mis. #2533->#3871, #3850->#5800, #3987->#6235), sudah fixed/dijelaskan ulang (#3548, #3778, #4392 mengacu PR core lama #4744 milik kibertoad yang author==merged_by sehingga dikecualikan), atau not_planned (#3850, #4125). PR self-merge core (author==mergedBy) dikecualikan dari klaim sukses."
+  },
+  "successful_claims": [
+    {
+      "author_login": "martinmacko47",
+      "quote": "Ok. I'll try to make a PR. It will take a week or so.",
+      "issue_number": 4199,
+      "issue_url": "https://github.com/knex/knex/issues/4199",
+      "pr_number": 4243,
+      "pr_url": "https://github.com/knex/knex/pull/4243"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "mohammedbalila",
+      "quote": "Hello, I'd like to work on this. Any advice or things I should keep in mind?",
+      "issue_number": 3987,
+      "issue_url": "https://github.com/knex/knex/issues/3987",
+      "outcome": "Tidak ada PR dan tidak ada assignment; issue ditutup mercmobily pada 2025 in favour of #6235 dengan undangan berkomentar di issue lain, bukan di-merge sebagai hasil klaimnya."
+    },
+    {
+      "author_login": "Fydon",
+      "quote": "but the developers got busy and so stopped responding. Hopefully they will have time to review it soon.",
+      "issue_number": 4028,
+      "issue_url": "https://github.com/knex/knex/issues/4028",
+      "outcome": "PR#4802 miliknya untuk #4028 berstatus open dan tidak merged (stuck menunggu review); issue-nya ditutup mercmobily in favour of #2756 pada 2025."
+    },
+    {
+      "author_login": "soumyamishra12",
+      "quote": "Is there any new PR for solving this issue.It would be really helpful if it does.",
+      "issue_number": 1901,
+      "issue_url": "https://github.com/knex/knex/issues/1901",
+      "outcome": "PR#2991 miliknya ditutup tanpa merge pada 2019-09-22, bersamaan issue ditutup kibertoad; tidak ada PR pengganti dari dia yang merged."
+    },
+    {
+      "author_login": "jimsimon",
+      "quote": "Excellent, I can take a stab at it tonight.",
+      "issue_number": 2983,
+      "issue_url": "https://github.com/knex/knex/issues/2983",
+      "outcome": "Ia pelapor sekaligus sukarelawan awal, tetapi tidak membuka PR; fitur akhirnya merged lewat PR#5541 timorthi pada 2024 yang di-merge kibertoad, lalu issue ditutup mercmobily 2025."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: nyatakan niat singkat di issue (pola martinmacko47 pada #4199) lalu langsung kerjakan dan buka PR, karena tidak ada bot claim dan assignees sampel selalu kosong.",
+    "Periksa dulu apakah issue lama itu duplikat/meta-issue aktif (kecenderungan sweep 2025 mercmobily menutup ke issue seperti #6235, #2756, #5800); PR yang masuk ke issue yang sudah disatukan berisiko tidak ter-periksa.",
+    "Tautkan PR secara eksplisit ke issue dengan frasa seperti 'Implements #4199'/'Fixes issue: #3307' pada body PR, dan sebut maintainer yang sebelumnya merespons (kibertoad/elhigu) agar review tidak stuck seperti PR#4802.",
+    "Diskusikan desain/API dulu secara singkat di issue bila menyangkut sintaks lintas-dialect (contoh #873 dan #4199: maintainer meminta contoh SQL MySQL/MSSQL), baru implementasikan lintas dialect yang relevan.",
+    "Setelah membuka PR tanpa klaim sebelumnya (pola umum repo ini), ping maintainer dengan komentar singkat berisi link PR; jangan berasumsi komentar pengumuman sesudah PR adalah klaim yang mengunci pekerjaan orang lain.",
+    "Harapkan review lambat dan penutupan issue bisa tertinggal jauh dari merge; pantau PR secara aktif dan responsif karena PR eksternal yang stuck open (mis. #4802) tidak otomatis diselamatkan maintainer."
+  ],
+  "caveats": [
+    "Skew sampel berat: 20 issue terbaru berdasarkan updated_at didominasi issue 2014-2021 yang ditutup pada sweep mercmobily Aug-Okt 2025 (duplikat/not_planned/already-fixed), bukan alur take-issue kontemporer; temuan 'tanpa assignment' dibaca dari timeline historis tersebut.",
+    "Label hanya dari union 'good first issue' (61) dan 'help wanted' (66); label beginner/easy sempat kena 403 secondary rate-limit pada percobaan pertama lalu retry mengembalikan 0, label lain 0 pada percobaan pertama.",
+    "Beberapa timeline CROSS_REFERENCED menunjuk PR di repo lain (dependabot di nodeza/knex-querylab, snyk-bot di fork) dan nomor PR yang kebetulan sama di knex/knex (mis. #9/#10 jblebrun); hanya PR ber-html_url di knex/knex yang dipakai sebagai bukti, sisanya dicatat sebagai bising cross-repo.",
+    "Status core disimpulkan dari authorAssociation MEMBER/COLLABORATOR pada komentar/PR dan pola merged_by (kibertoad, elhigu, mercmobily), bukan dari collaborators endpoint.",
+    "Satu-satunya successful_claim adalah reporter-fix (martinmacko47 = pelapor #4199 sekaligus author PR#4243); dicantumkan sebagai klaim->PR->merge terverifikasi tetapi bukan bukti newcomer eksternal murni. Silent PR winners (Saka7, LucasHFS, Egor-Koldasov, timorthi) sengaja tidak dimasukkan ke successful_claims."
+  ]
+}

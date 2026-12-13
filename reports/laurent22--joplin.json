@@ -1,0 +1,118 @@
+{
+  "version": 4,
+  "repo": "laurent22/joplin",
+  "sample_scope": "11 issue closed terbaru (updated desc) dari Search API label 'good first issue' di laurent22/joplin (total_count=11 saat fetch); label lain yang dicoba — 'good-first-issue', 'beginner-friendly', 'beginner', 'easy', 'easy pickings', 'first-timers-only', 'starter', 'help wanted' — masing-masing total_count=0, sehingga karena label teratas >=8 tidak jatuh ke fallback 20 closed umum. Untuk ke-11 issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED/REFERENCED, assignees payload, dan detail semua PR cross-reference.",
+  "sampled_issue_numbers": [
+    14763,
+    14771,
+    14797,
+    11664,
+    11696,
+    11663,
+    9998,
+    9453,
+    9985,
+    9980,
+    9996
+  ],
+  "confidence": "sedang-tinggi untuk pola take-issue (tidak ada assignment sama sekali, PR-first/silent-PR dominan), sedang untuk tautan klaim->merged: hanya 2 pengklaim berkomentar yang PR-nya merged, 5 resolver merged lain tidak pernah berkomentar klaim di issue, dan 4 issue ditutup commit core laurent22 sendiri sehingga dikeluarkan dari klaim sukses/gagal.",
+  "narrative": "Pola dominan BUKAN claim->assign->PR, melainkan no-assignment + adu cepat membuka PR (race), dan mayoritas PR yang merged justru silent-PR tanpa komentar klaim di issue. Pada ke-11 issue tidak ada satu pun event assigned/unassigned dan assignees payload selalu kosong. Bukti paling ekstrem #14763: dalam 2 hari masuk belasan PR pesaing (14766, 14769, 14773, 14779, 14781, 14784, 14790, lalu 14921, 14965) yang semuanya closed tanpa merge, sementara pengklaim slimuCS yang PR pertamanya (14781) juga closed hanya menang pada PR revisi 'new spec' 14820 yang di-merge laurent22 pada 2026-04-30T14:52:05Z, dua detik sebelum issue closed oleh laurent22. Klaim komentar tanpa PR yang unggul kalah: dipanshurdev dan muditagrawal2007 di #14763, Modi6090 di #14771, dan Bingtagui404 di #14797 (datang 2026-03-19 setelah PR Pixels57 sudah merged 2026-03-18, lalu dijawab mrjo118 'It's already fixed'). Resolver merged yang diam (tanpa komentar klaim): zainAwan9175 #14771/PR14777, Pixels57 #14797/PR14808, Mr-Kanister #9453/PR10026, criticic #9985/PR10014, cagnusmarlsen #9980/PR10003 — semuanya di-merge laurent22 tepat sebelum issue closed. Empat issue lain ditutup langsung oleh commit core laurent22 (event closed ber-commit_id di repo utama): #11664 (19 menit setelah dibuat), #11696, #11663 (sempat locked sebagai 'spam magnet'), dan #9996 ('Indeed it looks like I broke it in a refactoring') — ini core self-fix, dikeluarkan. Bot yang tampak: coderabbitai[bot] membuat cross-reference PR #14790 di #14763, pull[bot] me-referensikan commit penutup, dan ghost menghapus komentar pada #11696/#11663. Reporter-fix parsial: HahaBill (reporter #9998) membuka PR terkait #9983 yang merged untuk issue lain (#7834), tetapi #9998 sendiri diselesaikan RadCod3.",
+  "how_take": {
+    "claim": "Komentar 'Can I take it?'/'assign me' secara eksplisit ditolak sistem: laurent22 di #11696 menulis 'Please do not ask to have this issue assigned to you and do not ping people about it' dengan tautan #11560; Harsh16gupta di #14763: 'In Joplin the issue is not assigned to anyone and you can directly open a PR (follow all the guidelines)' dan 'don't tag maintainers'; Kaushalendra-Marcus di #14771: 'No need to ask, you can directly start working on it and open a PR'. Klaim yang bertahan (RadCod3 #9998, slimuCS #14763) berisi rencana konkret/sudah setup dan langsung diikuti PR, bukan sekadar minta izin.",
+    "assign": "Assignment praktis tidak ada: 0 event assigned pada 11 issue dan assignees selalu []. Permintaan assign eksplisit muditagrawal2007 di #14763 (2026-03-24, setelah 8 PR pesaing) tidak menghasilkan assignment maupun PR. Jadi mengunci issue lewat assign bukan jalur yang tersedia — siapa pun boleh langsung membuka PR, dan klaim lisan tidak menghalangi PR orang lain (silent PR berulang kali menang).",
+    "pr": "Jalur terbukti adalah membuka PR berprefix platform ('Desktop: Resolves #...', 'Mobile: Fixes #...') yang merujuk issue, lalu maintainer laurent22 yang men-merge. Kompetisinya kejam dan berurutan: #14763 menumpuk 10 PR cross-reference (9 closed tanpa merge), #14771/#14797/#9453/#9985 masing-masing punya PR pesaing yang closed sebelum satu PR merged. PR yang stuck/closed tanpa merge harus ditinggalkan; kemenangan slimuCS datang dari merevisi PR-nya ke spec baru (14820), bukan dari PR pertama. Beberapa PR merged menyertakan AI Assistance Disclosure (14777, 14773) dan screenshot before/after untuk isu UI (#10026, #10005).",
+    "close": "Issue yang diselesaikan eksternal selalu closed oleh laurent22 pada detik yang sama dengan merged_at PR pemenang (14763, 14771, 14797, 9998, 9453, 9985, 9980). Sebaliknya 4 issue (#11664, #11696, #11663, #9996) closed lewat commit langsung laurent22 di repo utama tanpa PR eksternal — closed di sini bukan berarti klaim beginner berhasil. #11663 bahkan sempat di-lock laurent22 karena 'another spam magnet'."
+  },
+  "successful_claims": [
+    {
+      "author_login": "slimuCS",
+      "quote": "I'd like to take a look at it. I'm currently exploring how the settings screen is implemented in the desktop app and comparing it with the mobile version.",
+      "issue_number": 14763,
+      "issue_url": "https://github.com/laurent22/joplin/issues/14763",
+      "pr_number": 14820,
+      "pr_url": "https://github.com/laurent22/joplin/pull/14820"
+    },
+    {
+      "author_login": "RadCod3",
+      "quote": "Hello I'm new to this and would love to work on this issue, I managed to setup the development environment successfully",
+      "issue_number": 9998,
+      "issue_url": "https://github.com/laurent22/joplin/issues/9998",
+      "pr_number": 10005,
+      "pr_url": "https://github.com/laurent22/joplin/pull/10005"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "dipanshurdev",
+      "quote": "Can i work on this?",
+      "issue_number": 14763,
+      "issue_url": "https://github.com/laurent22/joplin/issues/14763",
+      "outcome": "Tidak pernah membuka PR atas namanya dan tidak pernah di-assign; belasan PR pesaing dibuka orang lain dan yang merged adalah revisi slimuCS (PR 14820). Saat diberi tahu aturan no-assign ia hanya menjawab 'Yes, working on the PR' tanpa PR yang ter-cross-reference dari akunnya."
+    },
+    {
+      "author_login": "Payel-Manna",
+      "quote": "Hi @laurent22, I'd like to work on this issue.",
+      "issue_number": 14763,
+      "issue_url": "https://github.com/laurent22/joplin/issues/14763",
+      "outcome": "PR-nya 14779 dibuka hari yang sama tetapi closed tanpa merge; pemenangnya PR revisi slimuCS 14820."
+    },
+    {
+      "author_login": "muditagrawal2007",
+      "quote": "Sir Can you please assign this issue to me , I would like to work on this issue",
+      "issue_number": 14763,
+      "issue_url": "https://github.com/laurent22/joplin/issues/14763",
+      "outcome": "Permintaan assign pada 2026-03-24 (setelah 8+ PR pesaing) tidak menghasilkan assignment — konsisten dengan aturan no-assign — dan tidak ada PR darinya; issue di-merge lewat PR slimuCS 14820."
+    },
+    {
+      "author_login": "Modi6090",
+      "quote": "Hi, I would like to work on this issue. Can I take it?",
+      "issue_number": 14771,
+      "issue_url": "https://github.com/laurent22/joplin/issues/14771",
+      "outcome": "Diberi tahu langsung mulai tanpa assign, tetapi tidak ada PR darinya; pemenangnya silent PR zainAwan9175 (14777), PR pesaing qianchongyang (14880) dan VISHNU0906 (14967) closed tanpa merge."
+    },
+    {
+      "author_login": "Bingtagui404",
+      "quote": "Hi, I'd like to work on this.",
+      "issue_number": 14797,
+      "issue_url": "https://github.com/laurent22/joplin/issues/14797",
+      "outcome": "Klaim datang 2026-03-19, sehari setelah PR Pixels57 (14808) merged dan issue closed; mrjo118 menjawab 'It's already fixed'. Klaim terlambat pasca-merge."
+    },
+    {
+      "author_login": "Harshiths1",
+      "quote": "The contrast ratio should be approximately of 3:1 which would be good enough for even some color blind people , do I need to write a test for this too ?",
+      "issue_number": 9453,
+      "issue_url": "https://github.com/laurent22/joplin/issues/9453",
+      "outcome": "PR-nya 9457 closed tanpa merge dan tertinggal berbulan-bulan; label 'good first issue' baru dipasang 2024-02-23 dan pemenangnya silent PR Mr-Kanister (10026) yang merged 2024-03-02."
+    },
+    {
+      "author_login": "Sanket-0510",
+      "quote": "I understood the issue, but I am not able to find where have we defined sync Info schema",
+      "issue_number": 9985,
+      "issue_url": "https://github.com/laurent22/joplin/issues/9985",
+      "outcome": "PR-nya 9994 closed tanpa merge; pemenangnya silent PR criticic (10014). Komentar lain di issue ini hanya klarifikasi spec dari Nainish-Rai dan Gurpreetk9 tanpa PR."
+    },
+    {
+      "author_login": "njmulsqb",
+      "quote": "I am trying to work on it but need a bit assistance in finding where to add the changes.",
+      "issue_number": 9980,
+      "issue_url": "https://github.com/laurent22/joplin/issues/9980",
+      "outcome": "Tidak ada PR darinya; ia masih mencari lokasi perubahan (diarahkan roman-r-m ke CodeMirror 6, bukan Electron accelerator), sedangkan silent PR cagnusmarlsen (10003) merged."
+    }
+  ],
+  "steps": [
+    "Jangan minta assignment dan jangan ping maintainer: ikuti peringatan laurent22 di #11696 (tautan aturan #11560), Harsh16gupta di #14763 ('issue is not assigned to anyone and you can directly open a PR', 'don't tag maintainers'), dan Kaushalendra-Marcus di #14771 ('No need to ask... directly start working on it and open a PR') — langsung kerjakan dan buka PR sesuai pull_request_guidelines di repo joplin/gsoc yang mereka tautkan.",
+    "Sebelum menulis kode, baca seluruh cross-referenced PR di timeline issue: pada #14763 sudah ada 8 PR pesaing dalam 2 hari dan pemenangnya adalah revisi ke spec baru (PR 14820 '(new spec)'); cek juga apakah issue sebenarnya sudah ter-close oleh commit core (pola #11664/#9996) agar tidak mengerjakan PR yang sudah mati, dan apakah PR pesaing barusan merged (kasus Bingtagui404 di #14797).",
+    "Pakai presisi spec-collaborator yang biasanya diberikan di komentar issue: personalizedrefrigerator menautkan file+baris persis (NoteTagsDialog.tsx di #14771, NotePropertiesDialog.tsx di #14797), dan spec #14763 meminta meniru implementasi mobile app — mulai dari file itu dan bandingkan dengan versi mobile-nya.",
+    "Beri judul PR dengan prefix platform dan kata kerja penutup issue, mis. 'Desktop: Resolves #14763: ...' / 'Mobile: Fixes #14771: ...' seperti semua PR merged pada sampel, dan tulis 'Fixes/Resolves #<nomor>' di body; sertakan disclosure bantuan AI bila dipakai (pola pada PR merged 14777 dan 14773).",
+    "Untuk isu visual desktop/mobile, lampirkan screenshot before/after seperti PR merged 10005 (spellcheck wrap) dan 10026 (OLED contrast); untuk isu editor, sebutkan editor spesifiknya (CodeMirror 6 pada #9980, bukan shortcut Electron) sesuai arahan collaborator.",
+    "Siapkan iterasi: PR pertama slimuCS (14781) closed tanpa merge dan ia menang lewat PR revisi 14820 setelah spec diperbarui — bila maintainer meminta perubahan spec, buka/revisi PR yang mengikuti spec baru daripada mempertahankan PR lama, karena di sampel pemenang selalu PR yang direspons terhadap spec/policy terbaru, bukan PR tercepat."
+  ],
+  "caveats": [
+    "Sampel hanya 11 issue karena total_count label 'good first issue' pada repo ini saat fetch memang 11 (bukan 20); label beginner lain semuanya 0, jadi tidak ada fallback ke closed umum.",
+    "Lima resolver merged adalah silent-PR tanpa komentar klaim di issue (zainAwan9175, Pixels57, Mr-Kanister, criticic, cagnusmarlsen pada #9980), sehingga sengaja TIDAK dimasukkan ke successful_claims yang menuntut quote klaim verbatim; mereka dibahas di narrative.",
+    "Empat issue (#11664, #11696, #11663, #9996) ditutup commit langsung laurent22 di repo utama (event closed ber-commit_id) — core self-fix, dikeluarkan dari klaim sukses/gagal sesuai aturan eksklusi core resolver.",
+    "Komentar yang sudah terhapus (event comment_deleted oleh ghost pada #11696 dan #11663, yang di-lock laurent22 sebagai spam magnet) tidak dapat dibaca isinya; klaim yang mungkin ada di komentar terhapus itu tidak terhitung.",
+    "Cross-reference PR #10085 (cagnusmarlsen, merged) muncul di #9996 setelah issue closed dan body-nya menutup issue lain (#10077), sehingga tidak dihitung sebagai resolver #9996.",
+    "Klaim yang gagal dihitung dari komentar klaim di issue yang terverifikasi verbatim; belasan PR pesaing tanpa komentar klaim pada #14763 (mis. 14766, 14769, 14773, 14784, 14921, 14965) closed tanpa merge tetapi tidak dimasukkan ke failed_claims karena tidak ada quote klaimnya."
+  ]
+}

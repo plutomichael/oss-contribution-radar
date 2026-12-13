@@ -1,0 +1,301 @@
+{
+  "version": 4,
+  "repo": "argoproj/argo-cd",
+  "sample_scope": "Labelled (bukan fallback): Search API `repo:argoproj/argo-cd is:issue is:closed label:\"<label>\"` sort=updated order=desc per_page=20, pace 2.2s + retry 403. total_count: 'good first issue'=332; 'good-first-issue'/'beginner-friendly'/'beginner'/'easy' (sempat 403 empat kali lalu 0)/'easy pickings'/'first-timers-only'/'starter'/'help wanted' (diverifikasi ulang sekali, satu kali 403 lalu 0)=0. Union berlabel = 20 issue 'good first issue' terbaru (>=8, tanpa fallback); ke-20 terpilih dibaca penuh. Untuk tiap issue dibaca issue, semua komentar (per_page=100), timeline (per_page=100; ASSIGNED/CLOSED/CROSS_REFERENCED/reopened/referenced yang relevan), assignees, dan detail tiap PR cross-reference (pulls API repo yang sama).",
+  "sampled_issue_numbers": [
+    18280,
+    21059,
+    29335,
+    9822,
+    21052,
+    3040,
+    29252,
+    29395,
+    25684,
+    21895,
+    29310,
+    29249,
+    29172,
+    11068,
+    17922,
+    28357,
+    14705,
+    19982,
+    18853,
+    14148
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan: klaim tekstual di komentar tidak mengunci, assign formal ke eksternal langka dan rapuh, dan yang menentukan adalah siapa yang PR-nya pertama merged — seringkali bukan pengklaim pertama, melainkan pendatang yang membuka PR paralel atau core yang mengambil alih. Bukti assign: husnialhamdani pada #9822 di-assign crenshaw-dev (2022) lalu di-unassign tiga bulan kemudian tanpa PR; ashish111333 pada #21895 di-assign agaudreault hari yang sama lalu mengundurkan diri sebulan kemudian; ali-hamza-noor pada #14148 di-assign rumstead (2024) tanpa PR selama ~16 bulan sampai dilepas; yaten2302 pada #21895 di-assign nitishfy (2025) dengan PR #22780 yang stuck sampai akhirnya closed tanpa merge dan digantikan Retr0-XD #29428 (2026), meski snapshot akhir masih mencantumkan yaten2302 sebagai assignee. Sebaliknya jsoref pada #14148 secara eksplisit meremehkan assign ('please just make a PR, don't worry about the assigning'), dan beberapa terminal eksternal (thecloudsavvy/bhowmickkrishnendu #9822, pncloud #21052/#14705, amarkdotdev #11068, morning-verlu #19982, Karthik-Chowdary #29395) tidak pernah berkomentar klaim sama sekali — mereka langsung membuka PR. Balap PR adalah mode kegagalan utama: pada #29252 tiga PR (sandaruwijewardhana landed; SoumaCloud #29257 dan KR-Ravindra #29603 closed), pada #29395 britsync07-prog mengumumkan investigasi tetapi Karthik-Chowdary #29397 yang landed, pada #25684 Suven-p mengunggah dua PR dan yang kedua landed sementara sashetov/magic-peach closed, pada #21052 rantai slashexx (stuck, merelakan) → naseyro (--path #24834 landed, --file #24925 closed) → pncloud (--file #28213 landed) dengan firasmosbehi/Prayasvadlakonda/srijavuppala closed di tengah. Klaim terlambat tanpa cek cross-reference berulang kali sia-sia: upworkzero3-cyber #29335 (PR reporter sudah open sebulan), gnanirahulnutakki #21059 (mundur setelah diberi tahu work in progress), shhivakr pada #25684 diarahkan reporter untuk mendorong PR yang ada. Pengambilalihan core yang dikeluarkan dari hitungan: agaudreault menggantikan Harsh4902 pada #21059 (self-merge #27469), nitishfy menggantikan tanayarun dkk pada #28357 (self-assign + PR #28389 merged), crenshaw-dev reporter sekaligus author pada #29310 (self-merge #29311). Reporter-fix eksternal yang sah: rasschaert memperbaiki bug badge-nya sendiri #29335 lewat #29336 (merged crenshaw-dev), dan kayneb adalah counter-example — PR reporter #11084 (2022) stuck empat tahun sampai amarkdotdev #28285 yang menyelesaikan. Dua issue tidak selesai lewat PR eksternal yang merged: #3040 ditutup wontfix oleh crenshaw-dev setelah konsensus kontributor menolak field description (PR Bryandero98 #29586 closed), dan #18853 ditutup blakepettersson sebagai 'no longer seems to be relevant' setelah tiga PR (mateenali66, firasmosbehi, MD-Mushfiqur123) semuanya closed tanpa merge. #17922 diselesaikan lintas-repo (argoproj/argoproj-deployments, PR HariniMuruganantham) dan ditutup manual agaudreault dengan keterangan dashboard sudah live, bukan lewat PR repo ini. Bot tidak pernah claim/assign: github-actions[bot] memasang label + laporan triage (2026) yang menunjuk file akar masalah (#29335 server/badge/badge.go, #29252 pod-logs-highlight-button.tsx, #29395 health.lua GrafanaFolder), argo-cd-cherry-pick-bot[bot] membuat cherry-pick ke branch rilis setelah PR asal merged (#30580–30583, #29522–29524), dan stale-bot pernah menandai #25684. Penutup issue hampir selalu maintainer yang mengklik merge PR terminal (nitishfy, crenshaw-dev, ppapapetrou76, pasha-codefresh, blakepettersson) pada detik yang sama dengan merged_at, bukan sistem otomatis.",
+  "how_take": {
+    "claim": "Komentar 'can I work on this' adalah undangan, bukan kunci: ia dijawab sopan ('Be my guest' jsoref #29249; 'go for it!' rouke-broersma #25684; 'feel free to try it out' agaudreault #21059) tetapi tidak mencegah orang lain membuka PR yang sama, dan mayoritas PR terminal sampel justru tanpa klaim. Klaim yang berhasil selalu diikuti PR dalam hari yang sama (KHARSHAVARDHAN-eng #29249, DresdenGman #29172, sandaruwijewardhana #29252); klaim tanpa PR (husnialhamdani, gerceboss, VEERASELVAN05) menguap. Jangan mengklaim sebelum membaca timeline CROSS_REFERENCED — kegagalan paling berulang adalah membuka PR duplikat (SoumaCloud, britsync07-prog, firasmosbehi di empat issue).",
+    "assign": "Assign ke eksternal ada tetapi tidak dapat diandalkan dan tidak melindungi: empat kasus terassign eksternal di sampel (husnialhamdani #9822, ashish111333 #21895, ali-hamza-noor #14148, yaten2302 #21895) semuanya berakhir tanpa PR merged dari nama yang terassign, dan jsoref #14148 secara eksplisit bilang jangan khawatir soal assigning, langsung buat PR saja. Assignee snapshot akhir bahkan bisa menyesatkan (#21895 masih yaten2302 padahal Retr0-XD yang menyelesaikan; #29335 rasschaert adalah reporter-fix). Self-assign justru pola core (nitishfy #28357, agaudreault/crenshaw-dev sebagai reporter-author).",
+    "pr": "Buka PR langsung ke argoproj/argo-cd terhadap master; landed ditandai merged=True oleh maintainer (bukan self-merge untuk eksternal: merged_by adalah nitishfy/crenshaw-dev/ppapapetrou76/pasha-codefresh/blakepettersson/agaudreault). Ikuti template PR repo termasuk catatan DCO/sign-off yang muncul di body PR sampel. Setelah merged, argo-cd-cherry-pick-bot[bot] membuka cherry-pick ke branch rilis (3.3–3.6) — itu lanjutan otomatis, jangan dibuka duplikat oleh kontributor. PR yang closed tanpa merge di sampel umumnya dibiarkan menggantung berbulan-bulan/tahun lalu ditutup senyap, bukan ditolak dengan komentar panjang; sinyal stuck adalah tidak adanya review maintainer, bukan label.",
+    "close": "Issue ditutup maintainer pada momen PR terminal merged (commit/mergers sama), atau manual dengan alasan eksplisit: wontfix berdasar konsensus (#3040 crenshaw-dev), sudah tidak relevan (#18853 blakepettersson), atau sudah live di tempat lain (#17922 agaudreault). Stack bertingkat bisa reopened di tengah (#18280 dibuka lagi dudinea demi screenshot docs, lalu ditutup lagi setelah PR lanjutan #31658) — penutupan pertama bukan kata akhir bila ada follow-up yang dijanjikan."
+  },
+  "successful_claims": [
+    {
+      "author_login": "sahil-MK2",
+      "quote": "Hi! I'd like to work on this.",
+      "issue_number": 18280,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/18280",
+      "pr_number": 30167,
+      "pr_url": "https://github.com/argoproj/argo-cd/pull/30167"
+    },
+    {
+      "author_login": "rasschaert",
+      "quote": "The width of badges with short revisions was 400px instead of 192px as documented.",
+      "issue_number": 29335,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/29335",
+      "pr_number": 29336,
+      "pr_url": "https://github.com/argoproj/argo-cd/pull/29336"
+    },
+    {
+      "author_login": "thecloudsavvy",
+      "quote": "Adds a **Worked examples** section to the Helm user guide covering the same `ingress-nginx` Application in three forms:",
+      "issue_number": 9822,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/9822",
+      "pr_number": 29676,
+      "pr_url": "https://github.com/argoproj/argo-cd/pull/29676"
+    },
+    {
+      "author_login": "bhowmickkrishnendu",
+      "quote": "The Helm guide already shows chart defaults, inline values, and an external values repository, but the external-values example does not show the files themselve",
+      "issue_number": 9822,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/9822",
+      "pr_number": 30491,
+      "pr_url": "https://github.com/argoproj/argo-cd/pull/30491"
+    },
+    {
+      "author_login": "naseyro",
+      "quote": "Hi @agaudreault 👋🏻 I'd like to pick this issue and start working on it, I see that the linked PR is not active anymore. can I proceed with a new one?",
+      "issue_number": 21052,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/21052",
+      "pr_number": 24834,
+      "pr_url": "https://github.com/argoproj/argo-cd/pull/24834"
+    },
+    {
+      "author_login": "pncloud",
+      "quote": "Adds a new `--file`/`-f` flag to the `argocd app list` command that filters applications affected by a given list of changed files.",
+      "issue_number": 21052,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/21052",
+      "pr_number": 28213,
+      "pr_url": "https://github.com/argoproj/argo-cd/pull/28213"
+    },
+    {
+      "author_login": "sandaruwijewardhana",
+      "quote": "I'd like to take this as my first contribution.",
+      "issue_number": 29252,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/29252",
+      "pr_number": 29255,
+      "pr_url": "https://github.com/argoproj/argo-cd/pull/29255"
+    },
+    {
+      "author_login": "Karthik-Chowdary",
+      "quote": "Grafana Operator v5.25.0 adds a `FolderUIDMismatch` condition with negative polarity: `False` with reason `ConsistentUID` means the folder is healthy, while `Tr",
+      "issue_number": 29395,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/29395",
+      "pr_number": 29397,
+      "pr_url": "https://github.com/argoproj/argo-cd/pull/29397"
+    },
+    {
+      "author_login": "Suven-p",
+      "quote": "Hi! I'd like to work on this.",
+      "issue_number": 25684,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/25684",
+      "pr_number": 27678,
+      "pr_url": "https://github.com/argoproj/argo-cd/pull/27678"
+    },
+    {
+      "author_login": "Retr0-XD",
+      "quote": "I've raised a PR for this issue",
+      "issue_number": 21895,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/21895",
+      "pr_number": 29428,
+      "pr_url": "https://github.com/argoproj/argo-cd/pull/29428"
+    },
+    {
+      "author_login": "KHARSHAVARDHAN-eng",
+      "quote": "@jsoref , i would like to work on this issue, if it is free, i can go through the issue and tell my approach to fix this issue!!!",
+      "issue_number": 29249,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/29249",
+      "pr_number": 29254,
+      "pr_url": "https://github.com/argoproj/argo-cd/pull/29254"
+    },
+    {
+      "author_login": "DresdenGman",
+      "quote": "I’d like to take this.",
+      "issue_number": 29172,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/29172",
+      "pr_number": 29173,
+      "pr_url": "https://github.com/argoproj/argo-cd/pull/29173"
+    },
+    {
+      "author_login": "amarkdotdev",
+      "quote": "The `/terminal` websocket endpoint extracts the auth token only from the auth cookie, so clients authenticating with a **bearer token** get a 401 instead of com",
+      "issue_number": 11068,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/11068",
+      "pr_number": 28285,
+      "pr_url": "https://github.com/argoproj/argo-cd/pull/28285"
+    },
+    {
+      "author_login": "morning-verlu",
+      "quote": "- include the Git generator repository URL when a files generator cannot parse a YAML or JSON file",
+      "issue_number": 19982,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/19982",
+      "pr_number": 28075,
+      "pr_url": "https://github.com/argoproj/argo-cd/pull/28075"
+    },
+    {
+      "author_login": "pncloud",
+      "quote": "When `argocd app wait --timeout N` exceeds its limit, a context cancellation propagates through the gRPC stream and can surface as:",
+      "issue_number": 14705,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/14705",
+      "pr_number": 28274,
+      "pr_url": "https://github.com/argoproj/argo-cd/pull/28274"
+    },
+    {
+      "author_login": "rafaelmfried",
+      "quote": "picking this one up today, will open a PR this weekend.",
+      "issue_number": 14148,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/14148",
+      "pr_number": 27769,
+      "pr_url": "https://github.com/argoproj/argo-cd/pull/27769"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Harsh4902",
+      "quote": "@agaudreault Can I work on this issue?",
+      "issue_number": 21059,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/21059",
+      "outcome": "Diizinkan reporter/core agaudreault ('feel free to try it out and open a draft PR'), tetapi PR #21097 dan #23509 keduanya closed tanpa merge (23509 closed 20 Apr 2026 persis saat PR core agaudreault #27469 merged). Terminal adalah self-merge core (dikeluarkan): eksternal digantikan, bukan di-merge."
+    },
+    {
+      "author_login": "gnanirahulnutakki",
+      "quote": "I’m planning to work on this, and my first pass would be the `--compare-desired` flag on `argocd app diff` rather than a new top-level command.",
+      "issue_number": 21059,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/21059",
+      "outcome": "Mengundurkan diri eksplisit pada hari yang sama setelah agaudreault menjawab 'Work is already in progress': 'I’m stepping back from #21059'. Tidak ada PR darinya; pola klaim tanpa cek cross-reference lebih dulu."
+    },
+    {
+      "author_login": "upworkzero3-cyber",
+      "quote": "Hi! I'd like to work on this issue.",
+      "issue_number": 29335,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/29335",
+      "outcome": "Klaim terlambat 30 Sep 2026, sebulan setelah PR reporter rasschaert #29336 dibuka (23 Agu); dibalas reporter 'There is already an open PR with a fix'. PR reporter-fix itu yang merged."
+    },
+    {
+      "author_login": "husnialhamdani",
+      "quote": "Could I take this up?",
+      "issue_number": 9822,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/9822",
+      "outcome": "Di-assign crenshaw-dev 7 Jul 2022, di-unassign 7 Okt 2022 tanpa satu pun PR. Klaim-klaim berikutnya (Abhishek-569, shivangshandilya, favour-daniel-deimos) juga tidak berujung PR; terminal 2026 oleh thecloudsavvy #29676 lalu bhowmickkrishnendu #30491."
+    },
+    {
+      "author_login": "slashexx",
+      "quote": "currently working on this and wanted to confirm the functions I wrote for Filtering based on path and Files look fine",
+      "issue_number": 21052,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/21052",
+      "outcome": "PR #21126 closed tanpa merge dan basi; setahun kemudian slashexx sendiri merelakan ke naseyro ('Please go ahead @onasser1 , it's been a while and my PR must be outdated!'). naseyro mewarisi secara eksplisit, bukan merebut."
+    },
+    {
+      "author_login": "bhuvan-somisetty",
+      "quote": "Hi, I'd like to pick this up if it's still open.",
+      "issue_number": 3040,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/3040",
+      "outcome": "Usulan field `description` dibahas serius (cap 64 char server-side, tooltip/subtitle) lalu ditolak pada forum kontributor: crenshaw-dev menutup 10 Sep 2026 'Consensus among maintainers was that this would not be worth the implementation/maintenance cost.' Tidak ada merge; ini kegagalan gerbang desain, bukan kegagalan teknis."
+    },
+    {
+      "author_login": "Bryandero98",
+      "quote": "I'd like to pick this up.",
+      "issue_number": 3040,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/3040",
+      "outcome": "Klaim kedua atas usulan yang sama; PR #29586 closed tanpa merge setelah crenshaw-dev menyatakan keraguan soal UI ('I'm on the fence') dan sebelum konsensus menolak fitur"
+    },
+    {
+      "author_login": "SoumaCloud",
+      "quote": "Thought about this more from the page-rendering side, not just the tooltip text.",
+      "issue_number": 29252,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/29252",
+      "outcome": "Mengajukan pendekatan tandingan (disable in place, hindari layout shift) dan membuka PR #29257, tetapi PR sandaruwijewardhana #29255 yang merged (oleh nitishfy); #29257 closed tanpa merge. KR-Ravindra yang mengklaim 7 Sep (PR #29603) juga closed tanpa merge — tiga upaya, satu landed."
+    },
+    {
+      "author_login": "britsync07-prog",
+      "quote": "Hi! I'd like to investigate this regression.",
+      "issue_number": 29395,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/29395",
+      "outcome": "Mengumumkan investigasi dan membuka PR #29402 pada hari yang sama dengan PR Karthik-Chowdary #29397; #29397 yang merged oleh crenshaw-dev (2 Sep), #29402 closed tanpa merge. Balap PR tanpa koordinasi di issue."
+    },
+    {
+      "author_login": "VEERASELVAN05",
+      "quote": "I’m new to contributing to Argo CD, and this problem resonates with me as well.",
+      "issue_number": 25684,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/25684",
+      "outcome": "Dipersilakan reporter rouke-broersma ('go for it!') tetapi tidak ada PR darinya; issue sempat stale lalu dikerjakan Suven-p (dua PR, #27678 merged) sementara PR sashetov #27797 dan magic-peach #28666 closed tanpa merge. Reporter kemudian secara eksplisit mengarahkan pengklaim lain (shhivakr) untuk mendorong PR yang sudah ada alih-alih membuat PR ketiga."
+    },
+    {
+      "author_login": "ashish111333",
+      "quote": "Can I work on this ? @agaudreault",
+      "issue_number": 21895,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/21895",
+      "outcome": "Di-assign agaudreault hari yang sama (17 Feb 2025), lalu mengundurkan diri sebulan kemudian ('can't take this one rn. You can assign it to someone else.'); nitishfy mengambil alih (core, dikeluarkan) untuk paruh export. Ini satu-satunya assign eksternal cepat yang terdokumentasi di sampel selain husnialhamdani, dan keduanya gagal."
+    },
+    {
+      "author_login": "yaten2302",
+      "quote": "@nitishfy , could you please assign this issue to me?",
+      "issue_number": 21895,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/21895",
+      "outcome": "Di-assign nitishfy 16 Apr 2025, PR import #22780 dibuka lalu stuck berbulan-bulan (sampai 1Shubham7/NawafSwe bertanya apakah boleh melanjutkan, dijawab yaten2302 bahwa PR 'ready for review'); akhirnya closed tanpa merge dan terminal oleh Retr0-XD #29428 pada Agu 2026. Assignee akhir snapshot masih yaten2302 meski bukan dia yang menyelesaikan."
+    },
+    {
+      "author_login": "tanayarun",
+      "quote": "I'd like to work on this. I noticed #28321 (merged) already implements the tombstone handling for appcontroller.go, secrets.go, and settings.go",
+      "issue_number": 28357,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/28357",
+      "outcome": "Pertanyaan scope bagus dan berniat mulai dari helper bersama, tetapi nitishfy (core) self-assign 23 Jun 2026 dan PR #28389-nya merged keesokan hari; tidak ada PR tanayarun. bikraj2 dan MakenRosa yang ikut berkomentar juga tidak berujung PR."
+    },
+    {
+      "author_login": "harsiddhdave44",
+      "quote": "@crenshaw-dev Hey, I've made a PR fixing this issue. Can you please review it?",
+      "issue_number": 14705,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/14705",
+      "outcome": "PR #14765 (Jul 2023) closed tanpa merge dan issue didiamkan bertahun-tahun dengan klaim-klaim tanpa PR (adist98, Pranav014); terminal oleh pncloud #28274 (2026), sementara PR paralel firasmosbehi #27448 closed tanpa merge dan umut-polat #26651 masih open."
+    },
+    {
+      "author_login": "ali-hamza-noor",
+      "quote": "@jsoref Can I pick this one up?",
+      "issue_number": 14148,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/14148",
+      "outcome": "Di-assign rumstead 17 Des 2024 ('Sure. Just make a PR' dari jsoref) tetapi tidak menghasilkan PR; baru dilepas Apr 2026 setelah colecschmidt bertanya. colecschmidt pun meminta assign ('@rumstead could you please assign this to me?') yang dijawab jsoref 'please just make a PR, don't worry about the assigning', membuka PR #27581 yang sampai fetch masih open; terminal oleh rafaelmfried #27769."
+    },
+    {
+      "author_login": "gerceboss",
+      "quote": "can I take up this issue?",
+      "issue_number": 11068,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/11068",
+      "outcome": "Klaim 28 Des 2024 tanpa PR dan tanpa respons lanjutan di sampel. PR reporter kayneb asal 2022 (#11084) juga closed tanpa merge; terminal amarkdotdev #28285 pada 2026. Issue 2022→2026 menunjukkan klaim teks tanpa PR tidak mengunci apa pun."
+    },
+    {
+      "author_login": "rohansood10",
+      "quote": "fix(appset): include repository URL in generator error messages",
+      "issue_number": 19982,
+      "issue_url": "https://github.com/argoproj/argo-cd/issues/19982",
+      "outcome": "PR #26923 masih open saat fetch sebagai upaya paralel yang tertinggal; PR morning-verlu #28075 lebih dulu merged (3 Jun 2026) dan menutup issue. Pola sama dengan firasmosbehi pada #18853/#14705/#21052/#21895: PR berturut-turut closed tanpa merge di banyak issue sampel."
+    }
+  ],
+  "steps": [
+    "Sebelum berkomentar klaim, buka timeline issue dan inventaris semua PR CROSS_REFERENCED yang masih open/baru closed: sampel menunjukkan klaim terlambat (upworkzero3-cyber #29335, gnanirahulnutakki #21059, KR-Ravindra #29252) dan PR duplikat (firasmosbehi di #21052/#14705/#18853/#21895) selalu kalah dari PR yang sudah ada. Bila pengklaim terdahulu tidak aktif, minta relawan sebelumnya secara eksplisit seperti naseyro→slashexx pada #21052, atau dorong PR yang ada seperti diarahkan rouke-broersma pada #25684.",
+    "Jangan menunggu assign: setelah izin reporter/maintainer (pola 'Be my guest'/'go for it'), langsung buka draft PR hari itu juga — semua klaim sukses yang ber-PR (KHARSHAVARDHAN-eng #29249→#29254, DresdenGman #29172→#29173) bergerak dalam 24 jam, sedangkan empat assignee eksternal sampel tidak satu pun yang lands. Persingkat dengan laporan triage github-actions[bot] pada issue 2026 yang sudah menunjuk file akar masalah (mis. server/badge/badge.go pada #29335, resource_customizations/grafana.integreatly.org/GrafanaFolder/health.lua pada #29395).",
+    "Untuk pekerjaan CLI yang sudah punya pola internal, pakai ulang bukan tulis baru: agaudreault pada #21052 mengarahkan ke annotasi manifest-generate-paths webhook/controller sebagai satu-satunya sumber kebenaran, dan pncloud #28213 / srijavuppala #28962 sama-sama membangun di atas GetSourceRefreshPaths + AppFilesHaveChanged. Pecah scope per flag seperti #21052 (--path oleh naseyro #24834, --file oleh pncloud #28213) agar satu PR tidak menanggung dua fitur.",
+    "Untuk perubahan spec/UI yang menyentuh Application CRD atau tampilan aplikasi, selesaikan gerbang desain dulu dengan maintainer sebelum coding: #3040 gugur bukan karena kode buruk melainkan konsensus kontributor menilai field description tidak sepadan biaya maintenance UI-nya; crenshaw-dev meminta rencana konkret (posisi UI, cap karakter server-side seperti 64 yang diusulkan bhuvan-somisetty) dan membawa ke meeting sebelum memberi lampu hijau.",
+    "Tandatangani commit sesuai catatan DCO di template PR repo ini (sign-off) dan antisipasi cherry-pick bot: setelah PR asal merged, argo-cd-cherry-pick-bot[bot] akan membuka PR cherry-pick ke release-3.3 s.d. 3.6 (mis. #30580–30583 untuk #29336) — jangan membuka PR backport sendiri untuk branch yang sama, dan jangan mengira PR asal yang closed menggantung itu penolakan bila merged_at terisi oleh maintainer."
+  ],
+  "caveats": [
+    "Search API berbagi kuota PAT yang sama dengan subagent lain: label 'easy' mendapat 403 empat kali berturut-turut (retry backoff) sebelum 0; 'help wanted' diverifikasi ulang terpisah (satu kali 403 lalu total_count 0). Nol pada label langka selain 'good first issue' (=332) karenanya kurang kokoh, tetapi union berlabel sah (>=8) sehingga fallback tidak terpakai dan sampel murni 20 'good first issue' terbaru menurut updated_at.",
+    "Sampel newest-updated miring dua arah: gelombang issue 2026 yang dilabeli otomatis github-actions[bot] (7 dari 20, triage report menunjuk file) dan issue tua yang baru tertutup 2026 setelah bertahun-tahun menggantung (#3040 sejak 2019, #9822/#11068/#14148/#14705 sejak 2022–2023). Pola 'klaim tidak mengunci' sebagian adalah artefak retrospeksi issue dormant; laju PR-mainstream saat ini bisa lebih responsif daripada yang ditunjukkan median sampel.",
+    "Core dikeluarkan berdasarkan pola berulang merged_by/closed_by/self-merge/self-assign, bukan API membership: agaudreault, crenshaw-dev, nitishfy, ppapapetrou76, pasha-codefresh, blakepettersson, alexmt, jessesuen, reggie-k dikeluarkan sebagai core/resolver. Karena itu self-merge agaudreault #27469 pada #21059, crenshaw-dev #29311 pada #29310, dan nitishfy #28389 pada #28357 tidak dihitung sebagai klaim sukses eksternal, hanya dicatat sebagai pengambilalihan. jsoref dan rouke-broersma diperlakukan sebagai reporter/triager pemberi izin, bukan resolver, kecuali bukti merged_by sebaliknya.",
+    "Lintas-repo dikeluarkan dari successful_claims: PR/PR-issue argoproj/argoproj-deployments pada #17922 (HariniMuruganantham; nomor cross-reference 58/59/66 bertabrakan dengan nomor PR lama repo ini sehingga fetch pulls untuk #58/#59/#411/#412/#2780 mengembalikan PR tak terkait 2018 — semuanya diabaikan, hanya dicatat di narasi), serta PR fork yang hanya ter-referenced lewat commit (mis. sahanajc4/bhowmickkrishnendu pada #9822 sebelum PR resminya). Cherry-pick argo-cd-cherry-pick-bot[bot] tidak dihitung sebagai klaim terpisah.",
+    "Dua PR terminal pada #9822 (thecloudsavvy #29676 dan bhowmickkrishnendu #30491) sama-sama merged setahun terpisah sebagian sebelum issue ditutup; keduanya dicantumkan karena keduanya landed sebagai bagian dari penyelesaian, dengan penutupan akhir oleh #30491. Pada #18280 PR revitalbarletz #21572 merged 2025 tetapi issue tetap terbuka sampai rangkaian sahil-MK2 #30167 + dudinea #31658 (2026), sehingga yang dihitung sebagai klaim terminal adalah sahil-MK2.",
+    "Timeline dan komentar diambil per_page=100 tanpa paginasi; komentar terbanyak dalam sampel adalah 16 (#21895) dan timeline terpanjang 59 event, jadi tidak ada issue sampel yang menembus batas itu. Quote dibatasi <=160 karakter dan diverifikasi verbatim terhadap body issue/komentar/PR dalam sampel sebelum ditulis."
+  ]
+}

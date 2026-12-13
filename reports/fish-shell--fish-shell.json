@@ -1,0 +1,187 @@
+{
+  "version": 4,
+  "repo": "fish-shell/fish-shell",
+  "sample_scope": "Search API is:issue is:closed label per label, sort updated desc: 'good first issue'=96 closed, 8 label lain (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted)=0; newest 20 dari union label tersebut (fallback closed-overall tidak terpicu karena labelled >=8). Kelabelan dibaca di hasil search; pada saat fetch beberapa issue sudah tidak menampilkan 'good first issue' (label tampaknya dilepas saat/sesudah close).",
+  "sampled_issue_numbers": [
+    12891,
+    12654,
+    12662,
+    12537,
+    11516,
+    10268,
+    7172,
+    6981,
+    12505,
+    10394,
+    10813,
+    11307,
+    11758,
+    12214,
+    11984,
+    11657,
+    2016,
+    406,
+    7856,
+    7661
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan (20 issue dibaca penuh: komentar, timeline assigned/closed/cross-referenced, assignee, PR terkait): tidak ada penugasan formal sama sekali — assignees kosong dan tidak ada event ASSIGNED di sampel. Jalur umum adalah langsung membuka PR tanpa klaim eksplisit, lalu maintainer core me-rebase/cherry-pick secara manual: landed commit ber-author penulis PR tetapi committer core (mis. #12891 commit 8612f4f author Guflly/committer krobelus 'Closes #12896'; #12537 author Vishrut2403; #12505 author Janmesh23; #11307 author jackpickle) sehingga API menampilkan PR merged=false padahal landing. Issue lalu ditutup core, kadang manual beberapa hari kemudian bila pesan commit tidak memuat 'Fixes #issue' (ghost #11516 PR landed 2026-03-25, issue ditutup faho 2026-03-27; takeokunn #11758 landed 2026-01-04, reporter menutup 2026-01-22). Klaim eksplisit jarang dan tidak wajib: sukses di ghost ('I'm taking this issue.'), denyszhak ('May I work on this one?' lalu dua PR manual-merge #12144/#12270, core menegaskan #12144 'merged manually'), iksuddle (bertanya 'I'd like to work on this but I am a bit confused.' lalu PR #12285 landing), T19700 di umbrella #6981; gagal di mattmars3 #2016 dan KiranWells #406 (klaim/detail tanpa PR, core yang menyelesaikan). Reporter-fix ada: Shizcow #7661 dan IlanCosman #7856 membuka PR atas issue-nya sendiri dan maintainer menulis 'Merged as <sha>'; ammgws (reporter umbrella #6981) mengerjakan chunk awal. PR stuck yang akhirnya landing: jadijadi #7172/#10307 (17 Feb -> 27 Apr 2024, menunggu saran share __fish_complete_magick). Core self-merge/self-resolve yang dieksklusi: mqudsi #10268 (merged_by dirinya sendiri pada #10398), krobelus #12654/#12662/#10813 dan faho #406 ditutup dengan commit core tanpa PR penulis. Bot hanya muncul sebagai referenced (pull[bot]) sesudah landing; tidak ada bot yang mengklaim/memberi tugas. Umbrella #6981 adalah pengecualian penting: 33+ PR chunk per file completions selama 2020-2024, dan kata 'Fixes #6981' sempat menutupnya prematur dua kali (reopen 2020-06-21 dan 2021-03-09) sehingga kontributor memakai 'Work on/Partially fixes #6981'.",
+  "how_take": {
+    "claim": "Opsional dan jarang: komentar singkat 'I'm taking this issue.' / 'May I work on this one?' / 'I'd like to work on this but I am a bit confused.'; mayoritas kontributor non-core di sampel langsung membuka PR tanpa klaim tertulis.",
+    "assign": "Tidak ada: tidak ditemukan event ASSIGNED maupun assignee pada 20 issue sampel; maintainer tidak menugaskan lewat UI.",
+    "pr": "Buka PR yang merujuk issue ('Fixes #<n>', atau 'Work on #6981' khusus umbrella); core mereview lalu sering merge manual (commit landed tetap berauthor penulis PR, committer core, pesan 'Closes #<PR>'), sehingga merged=false di API bukan bukti gagal.",
+    "close": "Core (krobelus/faho/ridiculousfish/mqudsi) menutup issue, biasanya bersamaan dengan push manual-merge; bila commit tidak memuat Fixes issue, penutupan manual bisa tertunda beberapa hari/minggu."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Guflly",
+      "quote": "Detect `/bin/ps` on Darwin separately and register the options documented by macOS, including `-A`, `-E`, and `-g`",
+      "issue_number": 12891,
+      "issue_url": "https://github.com/fish-shell/fish-shell/issues/12891",
+      "pr_number": 12896,
+      "pr_url": "https://github.com/fish-shell/fish-shell/pull/12896"
+    },
+    {
+      "author_login": "Vishrut2403",
+      "quote": "This change prioritizes recent commits in the completion list when the interactive flag is detected, while still keeping branches and tags available below.",
+      "issue_number": 12537,
+      "issue_url": "https://github.com/fish-shell/fish-shell/issues/12537",
+      "pr_number": 12619,
+      "pr_url": "https://github.com/fish-shell/fish-shell/pull/12619"
+    },
+    {
+      "author_login": "ghost",
+      "quote": "I'm taking this issue.",
+      "issue_number": 11516,
+      "issue_url": "https://github.com/fish-shell/fish-shell/issues/11516",
+      "pr_number": 12565,
+      "pr_url": "https://github.com/fish-shell/fish-shell/pull/12565"
+    },
+    {
+      "author_login": "jadijadi",
+      "quote": "Here a new file is added for the magick command.",
+      "issue_number": 7172,
+      "issue_url": "https://github.com/fish-shell/fish-shell/issues/7172",
+      "pr_number": 10307,
+      "pr_url": "https://github.com/fish-shell/fish-shell/pull/10307"
+    },
+    {
+      "author_login": "T19700",
+      "quote": "Is the checklist at the top up to date? I would like to do one if that's okay!",
+      "issue_number": 6981,
+      "issue_url": "https://github.com/fish-shell/fish-shell/issues/6981",
+      "pr_number": 8667,
+      "pr_url": "https://github.com/fish-shell/fish-shell/pull/8667"
+    },
+    {
+      "author_login": "Janmesh23",
+      "quote": "the issue is resolved , can you please review it",
+      "issue_number": 12505,
+      "issue_url": "https://github.com/fish-shell/fish-shell/issues/12505",
+      "pr_number": 12523,
+      "pr_url": "https://github.com/fish-shell/fish-shell/pull/12523"
+    },
+    {
+      "author_login": "iseldacyn",
+      "quote": "I'm not sure how to document this change, help would be appreciated!",
+      "issue_number": 10394,
+      "issue_url": "https://github.com/fish-shell/fish-shell/issues/10394",
+      "pr_number": 10565,
+      "pr_url": "https://github.com/fish-shell/fish-shell/pull/10565"
+    },
+    {
+      "author_login": "jackpickle",
+      "quote": "update __fish_git_stash_not_using_subcommand to check for actual subcommands instead of treating any word after 'stash' as a subcommand.",
+      "issue_number": 11307,
+      "issue_url": "https://github.com/fish-shell/fish-shell/issues/11307",
+      "pr_number": 12421,
+      "pr_url": "https://github.com/fish-shell/fish-shell/pull/12421"
+    },
+    {
+      "author_login": "takeokunn",
+      "quote": "Add missing options and completions for various git subcommands.",
+      "issue_number": 11758,
+      "issue_url": "https://github.com/fish-shell/fish-shell/issues/11758",
+      "pr_number": 12263,
+      "pr_url": "https://github.com/fish-shell/fish-shell/pull/12263"
+    },
+    {
+      "author_login": "iksuddle",
+      "quote": "Hello, I'd like to work on this but I am a bit confused.",
+      "issue_number": 12214,
+      "issue_url": "https://github.com/fish-shell/fish-shell/issues/12214",
+      "pr_number": 12285,
+      "pr_url": "https://github.com/fish-shell/fish-shell/pull/12285"
+    },
+    {
+      "author_login": "denyszhak",
+      "quote": "May I work on this one?",
+      "issue_number": 11984,
+      "issue_url": "https://github.com/fish-shell/fish-shell/issues/11984",
+      "pr_number": 12144,
+      "pr_url": "https://github.com/fish-shell/fish-shell/pull/12144"
+    },
+    {
+      "author_login": "IlanCosman",
+      "quote": "I'd like to spare him the trouble of fixing my terrible C++",
+      "issue_number": 7856,
+      "issue_url": "https://github.com/fish-shell/fish-shell/issues/7856",
+      "pr_number": 7860,
+      "pr_url": "https://github.com/fish-shell/fish-shell/pull/7860"
+    },
+    {
+      "author_login": "Shizcow",
+      "quote": "I'd be happy to try my hand at fixing -- assuming this is indeed a bug and someone doesn't beat me to it!",
+      "issue_number": 7661,
+      "issue_url": "https://github.com/fish-shell/fish-shell/issues/7661",
+      "pr_number": 7670,
+      "pr_url": "https://github.com/fish-shell/fish-shell/pull/7670"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "mattmars3",
+      "quote": "I will start working on it and keep you guys posted on my progress.",
+      "issue_number": 2016,
+      "issue_url": "https://github.com/fish-shell/fish-shell/issues/2016",
+      "outcome": "Klaim Okt 2025, update Des 2025 masih perencanaan, tidak ada PR cross-referenced; issue ditutup krobelus (core) dengan commit sendiri 2025-12-16 (author krobelus). Klaim gagal/stalled, bukan merge PR penulis."
+    },
+    {
+      "author_login": "KiranWells",
+      "quote": "Wanted to make sure before I start working on this.",
+      "issue_number": 406,
+      "issue_url": "https://github.com/fish-shell/fish-shell/issues/406",
+      "outcome": "Bertanya sebelum mulai Jan 2021, tidak ada PR; faho (core) menutup Jul 2021 menyatakan tema kini sudah punya fish_color_operator/escape/redirection. Klaim tanpa PR, tersalip core."
+    },
+    {
+      "author_login": "scarf005",
+      "quote": "was using outdated fish and completion",
+      "issue_number": 11657,
+      "issue_url": "https://github.com/fish-shell/fish-shell/issues/11657",
+      "outcome": "Reporter membuka PR #12264 lalu menutupnya sendiri 2026-01-03 dengan komentar ini; tidak ditemukan landed commit berauthor scarf005 (cek author Dec 2025-Feb 2026); krobelus menutup issue 2026-01-04 'probably fixed, see PR #12264'. Outcome ambigu/gagal sebagai klaim PR, tidak dihitung sukses."
+    },
+    {
+      "author_login": "dundargoc",
+      "quote": "Work on https://github.com/fish-shell/fish-shell/issues/6981",
+      "issue_number": 6981,
+      "issue_url": "https://github.com/fish-shell/fish-shell/issues/6981",
+      "outcome": "Sub-klaim umbrella: PR #8648 ditutup unmerged 2022-01-17 tanpa diskusi, sementara PR dundargoc lain (#8647/#8655/#8656/#8654/#8658) merged/manual-merged minggu yang sama. Satu PR gagal/tersuperseded di dalam umbrella yang akhirnya sukses."
+    }
+  ],
+  "steps": [
+    "Untuk umbrella #6981 kerjakan satu file share/completions/<cmd>.fish per PR dan pakai wording 'Work on #6981'/'Partially fixes issue #6981', jangan 'Fixes #6981' — kata itu terbukti menutup umbrella prematur (reopen 2020-06-21 dan 2021-03-09 oleh faho).",
+    "Boleh klaim satu baris seperti denyszhak/ghost, tetapi bila scope ambigu tanya dulu di issue (pola iksuddle #12214: faho/krobelus menjawab contoh konkret sebelum PR) — klaim tanpa jawaban maintainer berisiko tersalip core seperti #406/#2016.",
+    "Isi template PR fish apa adanya: rujuk 'Fixes #<issue>', centang perubahan docs/tes/CHANGELOG sesuai relevansi (CHANGELOG.rst/tes biasanya dilewati untuk perubahan completions, wajib untuk fish_indent/reader seperti pola Janmesh23 #12505 dan iseldacyn #10394) dan siapkan commit siap cherry-pick satu commit.",
+    "Jangan menafsirkan PR closed unmerged sebagai gagal: pola landing fish adalah core push commit berauthor kamu (committer krobelus/faho/ridiculousfish) dengan 'Closes #<PR>'; pantau landed commit/author di timeline issue, bukan hanya merge button.",
+    "Setelah review, respons cepat terhadap saran konkret maintainer (mis. jadijadi diminta membuat __fish_complete_magick bersama untuk magick/convert) dan ping dengan ringkasan perubahan sejak review terakhir — PR diam berbulan-bulan tetap bisa landing seperti #10307.",
+    "Verifikasi penutupan: bila PR-mu landing manual tetapi issue belum tertutup dalam beberapa hari (pola ghost #11516, takeokunn #11758), minta maintainer/reporter menutup manual dengan menautkan sha landed commit."
+  ],
+  "caveats": [
+    "Label 'good first issue' tidak lagi tampil pada sebagian issue saat dibaca (mis. #11516/#10268/#7172/#6981 hanya enhancement/completions/question) — sampel diambil dari hasil Search API per label, bukan label yang terlihat di akhir.",
+    "Urutan newest berdasarkan updated desc, bukan closed_at, sehingga issue tua yang teraktivasi ulang (#2016 dari 2015, #406 dari 2012) masuk sampel.",
+    "Status merged=false pada banyak PR awalnya ambigu; untuk PR sunyi (tanpa komentar/reviewer) status sukses diverifikasi lewat landed commit yang authornya penulis PR dan committer core, serta komentar eksplisit 'Merged as/Merged manually' bila ada; satu kasus tetap ambigu dan tidak dihitung sukses: scarf005 #12264.",
+    "Umbrella #6981 memiliki 33+ PR cross-referenced; successful_claims hanya memuat representasi T19700 (#8667) untuk pola chunking, bukan enumerasi seluruh PR umbrella.",
+    "Identitas 'core' disimpulkan dari perilaku konsisten menutup issue/merging commit di sampel (krobelus, faho, ridiculousfish, mqudsi, zanchey, floam); mqudsi #10268 dieksklusi sebagai core self-merge sesuai aturan tugas.",
+    "Rate limit Search API (30/menit, token berbagi) sempat memblokir pencarian label terakhir; pencarian diulang setelah reset dengan pace 2.2s dan terbaca lengkap (96 vs 0 untuk semua label)."
+  ]
+}

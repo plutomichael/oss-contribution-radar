@@ -1,0 +1,91 @@
+{
+  "version": 4,
+  "repo": "NativeScript/NativeScript",
+  "sample_scope": "20 issue closed unik hasil union pencarian label beginner-labelled (label 'good first issue' total_count=39 dan 'help wanted' total_count=119; label good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter semuanya 0), diurut updated desc, dibaca penuh komentar+timeline ASSIGNED/CLOSED/CROSS_REFERENCED+PR cross-reference NativeScript/NativeScript. Karena >=8, tidak memakai fallback closed umum. Catatan penting: seluruh 20 issue di sampel ini terlihat ter-update/tertutup pada 2026-10-23 oleh NathanWalker (bulk closure), sehingga urutan updated desc didominasi penutupan massal retroaktif, bukan penyelesaian organik pada tanggal tersebut.",
+  "sampled_issue_numbers": [
+    9079,
+    8413,
+    8410,
+    6429,
+    8134,
+    7461,
+    7332,
+    7272,
+    7173,
+    7073,
+    6712,
+    6582,
+    6305,
+    6160,
+    6123,
+    5820,
+    5819,
+    5484,
+    5268,
+    5240
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan adalah tanpa klaim newcomer yang bekerja dan tanpa assignment: dari 20 issue, hanya 3 PR CONTRIBUTOR yang merged dan merujuk issue (tarunama #8495 untuk #8410, m-abs #8909 untuk #6123, tralves #8991 untuk umbrella #5268), dan ketiganya di-merge maintainer lain (vtrifonov/NathanWalker), bukan self-merge. Tidak ada komentar 'assign me' yang berujung assignment; satu-satunya ASSIGNED adalah triage internal core yang lepas lagi (#6123 NickIliev di-unassign keesokan hari, #6305 tsonevn lalu vakrilov lalu keduanya unassigned, #6160 tsonevn tetap assignee tanpa PR). Sisanya ditutup tahun 2018-2021 lewat workaround upstream/varian versi (#6429 diklaim fixed oleh #8181 tanpa cross-reference timeline di issue ini, #6160 fixed di NS 5.0 menurut reporter), atau ditutup massal 2026-10-23 oleh NathanWalker sebagai not_planned/completed retroaktif dengan merujuk plugin, workaround view-model, atau perbaikan Apple/iOS (#9079). Usulan fitur newcomer tanpa PR mandek: webleaf #6712 dijawab core dengan undangan membuat PR tetapi tidak pernah menjadi PR dan ditutup not_planned, dan #6582 ditolak sebagai kompleksitas ListView yang tidak perlu. Tidak ditemukan bot take-issue atau klaim bot di sampel; komentar sesudah merge di #8410 adalah spam/pertanyaan basi 2021-2025, bukan aktivitas klaim.",
+  "how_take": {
+    "claim": "Tidak ada ritual 'assign me' yang terbukti berhasil di sampel: klaim yang bekerja adalah komentar niat spesifik yang diikuti PR, mis. tarunama 'I want to enhance in simulator DX.' di #8410 lalu membuka #8495, dan m-abs reporter #6123 yang menyatakan akan mulai dari dialogs lalu memposting branch eksperimennya beserta hambatannya. Sebaliknya usulan tanpa PR (webleaf #6712, #6582) mandek dan akhirnya ditutup not_planned.",
+    "assign": "Assignment bukan jalur newcomer: 17 dari 20 issue tidak pernah/ tidak lagi ber-assignee saat dibaca; event ASSIGNED yang ada adalah rotasi internal core (NickIliev, tsonevn, vakrilov) dan dua di antaranya berakhir unassigned tanpa PR. Jangan menunggu assignment; bukti #6305 yang di-assign dua core bergantian lalu dilepas dan ditutup 8 tahun kemudian tanpa PR.",
+    "pr": "Buka PR langsung yang merujuk issue secara eksplisit: #8495 menulis 'Implements #8410' di body dan memakai checklist template repo (judul mengikuti CONTRIBUTING, CLA ditandatangani); #8991 mempersempit umbrella CSS #5268 menjadi satu properti ('Adds `text-shadow` css property') dengan sitasi (#3597, #5268); #8909 merged setelah m-abs memposting branch dan kegagalan awal `accessibilityPerformEscape()` di komentar issue. Ketiga PR berstatus CONTRIBUTOR dan di-merge maintainer lain.",
+    "close": "Close tidak otomatis mengikuti PR di sampel ini: #8410 yang PR-nya merged 2020-04-03 baru ditutup 2026-10-23 oleh NathanWalker dengan komentar 'Fixed in #8495 (merged April 2020)'; #6123 dan #5268 yang PR-nya merged 2021-01-29 juga baru ditutup pada bulk closure 2026-10-23. Jalur penutupan lain: maintainer/reporter menyatakan fixed di versi lain atau upstream (Apple iOS 14.4 untuk #9079, NS 5.0 untuk #6160), atau closure not_planned yang mengarahkan ke plugin (mis. @nativescript-community/https untuk #5484/#5819). Closure 2026 konsisten meminta issue baru dengan repro di @nativescript/core terkini bila masih gagal."
+  },
+  "successful_claims": [
+    {
+      "author_login": "tarunama",
+      "quote": "I want to enhance in simulator DX.",
+      "issue_number": 8410,
+      "issue_url": "https://github.com/NativeScript/NativeScript/issues/8410",
+      "pr_number": 8495,
+      "pr_url": "https://github.com/NativeScript/NativeScript/pull/8495"
+    },
+    {
+      "author_login": "m-abs",
+      "quote": "I thought it would be easy to add the functionality to the dialogs, so I decided to start with that.",
+      "issue_number": 6123,
+      "issue_url": "https://github.com/NativeScript/NativeScript/issues/6123",
+      "pr_number": 8909,
+      "pr_url": "https://github.com/NativeScript/NativeScript/pull/8909"
+    },
+    {
+      "author_login": "tralves",
+      "quote": "NativeScript does not support `text-shadow`. This has been a requested feature (#3597, #5268).",
+      "issue_number": 5268,
+      "issue_url": "https://github.com/NativeScript/NativeScript/issues/5268",
+      "pr_number": 8991,
+      "pr_url": "https://github.com/NativeScript/NativeScript/pull/8991"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "webleaf",
+      "quote": "I think Repeater and ListView should have property (or function) like `order` to define in which order it should be displayed.",
+      "issue_number": 6582,
+      "issue_url": "https://github.com/NativeScript/NativeScript/issues/6582",
+      "outcome": "Tidak ada PR yang dibuka; maintainer menyatakan reordering sumber cukup dan ListView tambahan dihindari karena nativescript-ui-listview sudah ada; ditutup not_planned pada bulk closure 2026-10-23 dengan arahan memakai view-model (sorted/reversed copy atau unshift)."
+    },
+    {
+      "author_login": "webleaf",
+      "quote": "In current implementation of `Observable.fromObject()` new instance of `Observable` is created, and methods of original object are lost.",
+      "issue_number": 6712,
+      "issue_url": "https://github.com/NativeScript/NativeScript/issues/6712",
+      "outcome": "tsonevn mengundang PR ('creating a PR with the needed changes'), tetapi tidak ada PR newcomer yang muncul; edusperoni/komentar thread menunjukkan mixin mematahkan instanceof Observable; ditutup not_planned pada bulk closure 2026-10-23."
+    }
+  ],
+  "steps": [
+    "Untuk label 'good first issue' tipe utilitas seperti utils.openFile (#8410): minta kode pemakaian minimal dari reporter seperti tarunama lakukan, lalu buka PR berisi 'Implements #8410' dengan checklist template repo tercentang (judul sesuai CONTRIBUTING.md dan CLA) — PR #8495 merged oleh vtrifonov tanpa assignment apa pun.",
+    "Untuk umbrella feature CSS (#5268): jangan kerjakan seluruh umbrella; persempit menjadi satu properti terukur seperti tralves pada #8991 (text-shadow saja, body menyitasi #3597 dan #5268) agar bisa di-review dan di-merge NathanWalker sebagai CONTRIBUTOR.",
+    "Untuk perbaikan sebagai reporter (pola m-abs #6123): posting branch eksperimen dan hambatan konkretnya di issue (accessibilityPerformEscape() tidak pernah terpanggil) sebelum PR final; diskusi itu yang menjadi jembatan menuju PR #8909 yang merged 2021-01-29.",
+    "Periksa label penutupnya sebelum menulis kode core: bila kebutuhan adalah SSL pinning/proxy/HTTP tingkat lanjut (#5819, #5484) atau CarPlay/Android Auto (#8413), closure mengarahkan ke plugin (@nativescript-community/https, nativescript-ssl-pinning) — buat PR di repo plugin tersebut, bukan memaksa fitur core yang akan ditutup not_planned.",
+    "Sertakan repro Playground/versi terkini di PR maupun komentar: closure-closure sampel berulang kali membedakan fixed-di-versi-lain (#6160 NS 5.0, #6429 via #8181) dari belum-fixed, dan closure 2026 meminta issue baru dengan repro di @nativescript/core terkini bila masih gagal."
+  ],
+  "caveats": [
+    "Sampel sangat bias oleh sorting updated desc: ke-20 issue tertutup pada 2026-10-23 oleh NathanWalker (bulk closure retroaktif), sehingga tanggal closed_at tidak mencerminkan tanggal penyelesaian sebenarnya (#8410 PR merged 2020, #6123/#5268 PR merged 2021).",
+    "Label 'help wanted' mendominasi union (119) dibanding 'good first issue' (39) dan banyak isinya adalah feature request lama 2018-2020 yang tidak pernah dimaksudkan sebagai tugas pertama yang terkurasi; tujuh label beginner lain semuanya 0.",
+    "Klaim 'fixed by #8181' untuk #6429 dan 'fixed in NS 5.0' untuk #6160 tidak muncul sebagai cross-referenced PR pada timeline kedua issue tersebut dalam data yang dibaca; keduanya hanya dinyatakan dalam komentar penutup NathanWalker/reporter, jadi tautan sebab-akibatnya lebih lemah daripada tiga PR yang ter-cross-reference eksplisit.",
+    "#5268 adalah umbrella request besar; #8991 hanya mengimplementasikan subset text-shadow, sehingga status 'successful' di sini berarti PR subset diterima maintainer, bukan umbrella selesai oleh satu klaim.",
+    "Tidak ada bukti bot assignment/claim maupun core self-merge di antara tiga keberhasilan yang dicatat (semuanya CONTRIBUTOR, merged_by maintainer lain); core resolvers (tsonevn, NickIliev, vakrilov, NathanWalker) dikeluarkan dari daftar klaim sesuai cakupan analisis."
+  ]
+}

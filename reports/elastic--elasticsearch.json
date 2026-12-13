@@ -1,0 +1,223 @@
+{
+  "version": 4,
+  "repo": "elastic/elasticsearch",
+  "sample_scope": "GitHub Search API via terminal python3 (token dari env, tidak dicetak), repo:elastic/elasticsearch is:issue is:closed sort=updated order=desc per_page=20, pace 2.2s dengan retry 403 (label 'beginner-friendly' sempat HTTP 403 lima kali lalu berhasil). Sembilan label dicari satu per satu: 'good first issue' total_count=710 closed, 'help wanted'=1362, tujuh label lain (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter) semuanya 0. Unik berlabel dari dua label non-nol = 38, jauh di atas 8 sehingga diambil 20 terbaru menurut updated desc, bukan fallback overall. Akibat pengurutan updated desc, sampel mencampur issue 2025-2026 yang selesai cepat dengan issue 2015-2021 yang baru ditutup manual pada 2026 (#14094 ditutup 2024, #34459/#26294/#36642/#46225 ditutup massal 2026-07-02). Untuk tiap issue dibaca semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees akhir, dan detail tiap PR cross-reference (merged dibaca dari field merged=true).",
+  "sampled_issue_numbers": [
+    109797,
+    136302,
+    32467,
+    141887,
+    134529,
+    52189,
+    121349,
+    46225,
+    36642,
+    26294,
+    34459,
+    61489,
+    67528,
+    37855,
+    48432,
+    137042,
+    142861,
+    27376,
+    139929,
+    14094
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan BUKAN claim-assign-PR yang rapi, melainkan PR langsung dan balapan PR berulang tanpa reservasi. Hanya 4 dari 20 issue berakhir dengan assignee (cimequinox #134529, breskeby #34459, michaeljmarshall #137042, mromaios #139929) dan semuanya adalah orang dalam/core, bukan kontributor eksternal yang mengklaim: di #137042 0xShubhamSolanki justru di-assign benwtrent lalu di-unassign lima pekan kemudian tanpa PR, dan michaeljmarshall (MEMBER) mengambil alih dengan self-assign dan self-merge; di #134529 cimequinox di-assign julian-elastic tetapi yang menyelesaikan adalah reporter-nya sendiri ioanatia (MEMBER) lewat PR self-merge #150193 setelah PR eksternal xxbeann #138500 closed tanpa merged. Pemenang eksternal terbanyak tidak pernah mengklaim sama sekali di issue: vjymisal0 mengalahkan lima PR pendahulu di #109797 (harsh00789 dua kali, luizgpsantos, natea, SaadAhmed7 masih open), Abhinav0905 #156238 mengalahkan daguimu #144908 yang masih open di #136302, Rajkaran-122 #156849 mengalahkan byteforge38 yang sudah diizinkan masseyke di #141887, majiayu000 #140005 menang atas klaim nadavramon di #139929, dan daguimu #148648 menutup laporan original-brownbear #61489 delapan tahun kemudian. Klaim komentar yang berhasil adalah yang spesifik secara teknis, bukan sekadar 'can I work': lh0156 menyebut filter di SearchPhaseController.mergeSuggest (#32467, PR #155033 merged), sachinnn99 menyebut validasi di ReindexRequest.validate() dan document ID pada x_content_parse_exception (#37855/#48432, dua-duanya merged oleh szybia), dan lxrbox mengklarifikasi semantik keep_alive sebagai retention efektif sebelum membuka PR (#142861). Sebaliknya klaim generik dan templated menguap massal: LeonxLJX mengirim klaim nyaris identik tiga kali dalam hitungan menit di #109797, #136302, dan #141887 pada 2026-09-01 tanpa membuka satu pun PR (pola spam/bot 'claiming via @LeonxLJX'); di #67528 sedikitnya enam orang bertanya bergantian selama lima tahun sementara enam PR berbeda closed tanpa merged sebelum rohit-satya #140143 menang. PR macet jangka panjang adalah pola kedua: Hohol #44579 masih WIP open sejak 2019 untuk #36642, timothy-choi #95307 masih open sejak 2023 untuk #46225, byteforge38 #141969 dan daguimu #144908 masih open, dan kvanerum #130645 untuk #121349 closed tanpa merged dengan issue ditutup javanna mengklaim 'fixed by #148260' yang tidak muncul sebagai cross-reference. Issue umbrella #34459 adalah pengecualian yang bekerja: klaim per-slice kelas build-tools (cdschneider ForbiddenPatternsTask, akki ConcatFilesTask, Megamiun UpdateShasTask pada percobaan kedua) merged berurutan oleh alpar-t, membuktikan slice kecil yang diumumkan spesifik lebih aman daripada klaim satu issue penuh. Reporter-fix/core-resolver terlihat di #134529 (ioanatia), #137042 (michaeljmarshall), dan #14094 (DaveCTurner MEMBER menutup isu 2015 itu demi issue #104735 tanpa PR komunitas); ketiganya dikeluarkan dari bukti sukses. Penutupan sering tertunda bertahun-tahun setelah PR merged (#52189 PR merged 2023 baru ditutup prwhelan 2026 dengan 'Done in #96515') atau ditutup massal sebagai stale won't-do oleh wchaparro pada 2026-07-02 (#46225, #36642, #26294); bot elasticsearchmachine hanya melakukan ping tim (@elastic/es-...) dan tidak pernah menjadi gerbang assignment.",
+  "how_take": {
+    "claim": "Klaim yang bekerja berbentuk satu-dua kalimat teknis yang menyebut lokasi/perilaku fix, lalu segera diikuti PR: lh0156 mengusulkan filter saat mergeSuggest di #32467, sachinnn99 menamai ReindexRequest.validate() di #37855 dan document-ID pada exception reindex di #48432, lxrbox mengajukan interpretasi keep_alive='currently effective retention period' di #142861 dan mendapat persetujuan stefnestor (MEMBER). Klaim generik ('can I work on this?', 'May I work on this issue?') berulang kali tidak menghasilkan PR maupun assign: salsabiilashifa11 #136302, iyiola-dev #142861, undermyumbrella1 #48432, serta rentetan penanya di #67528. Klaim templated massal LeonxLJX (tiga komentar 'claiming via @LeonxLJX' per issue di tiga issue pada hari yang sama) tidak pernah membuka PR. Even klaim yang disambut core tidak memberi reservasi: byteforge38 diizinkan masseyke di #141887 ('Feel free to') tetapi PR-nya tetap open dan kalah dari Rajkaran-122; Kiriakos1998 disuruh hendrikmuhs 'Feel free to grab this issue' di #52189 dan kali ini benar-benar membuka PR yang merged. Kesimpulan semantiknya: anggap klaim sebagai pengumuman anti-duplikasi slice, bukan hak, dan buka PR secepatnya.",
+    "assign": "Assignment hampir tidak berfungsi untuk kontributor eksternal: 16 dari 20 issue sampel berakhir tanpa assignee, dan tidak ada satu pun pemenang eksternal yang menjadi assignee sebelum PR-nya merged. Satu-satunya assign eksternal yang terdokumentasi adalah 0xShubhamSolanki di #137042, yang dicabut benwtrent setelah lima pekan tanpa PR; setelah itu michaeljmarshall (MEMBER) self-assign dan menyelesaikan sendiri. Empat assignee akhir adalah orang dalam: cimequinox (#134529, di-assign julian-elastic, hanya menyambut xxbeann), breskeby (#34459, COLLABORATOR, tracker umbrella sejak 2022), michaeljmarshall (#137042), mromaios (#139929, juga merger PR pemenang). Assign lama di #46225 ke tmgordeeva (2023) dan #26294 ke colings86 (2018, di-unassign sendiri sehari kemudian) sama-sama berakhir tanpa PR. Permintaan assign (nadavramon dan lxrbox sama-sama bertanya 'Could you please assign it to me?') tidak menentukan hasil: nadavramon kalah oleh direct PR majiayu000, lxrbox menang karena PR-nya merged, bukan karena di-assign.",
+    "pr": "Jalur menang adalah PR langsung ke elastic/elasticsearch yang menautkan nomor issue sehingga CROSS_REFERENCED terbentuk, sering tanpa komentar klaim pendahuluan sama sekali (vjymisal0 #157063 untuk #109797, Abhinav0905 #156238 untuk #136302, Rajkaran-122 #156849 untuk #141887, majiayu000 #140005 untuk #139929, daguimu #148648 untuk #61489, rohit-satya #140143 untuk #67528 sebagai PR keenam). Balapan adalah norma: #109797 melahirkan enam PR (hanya #157063 merged), #67528 enam PR, #141887 empat PR di mana dua masih open, #137042 tiga PR eksternal yang semuanya closed tanpa merged sebelum core mengambil alih. Landing dibaca dari field merged=true, bukan merge_commit_sha. PR yang macet bertahun-tahun (Hohol #44579 sejak 2019, timothy-choi #95307 sejak 2023, byteforge38 #141969) tidak pernah diselamatkan oleh klaim awalnya; kontributor yang berhasil membuka PR baru yang lebih sempit yang meniru pola yang sudah ada (sachinnn99 meniru validasi IndexRequest, Megamiun membuka ulang #41921 setelah #35231 closed, Kiriakos1998 meniru PR #71850 yang ditunjuk hendrikmuhs untuk Transform boxplot). Untuk umbrella #34459, PR per-kelas leaf tanpa dependensi Groovy adalah unit yang merged, di-merge berurutan oleh alpar-t.",
+    "close": "Penutupan dilakukan manual oleh maintainer/core bertahun-tahun setelah merged atau sebagai stale, bukan otomatis dari merge PR komunitas: prwhelan menutup #52189 pada 2026 dengan 'Done in #96515' padahal PR itu merged 2023; chrisparrinello menutup #109797 dan #67528 detik setelah PR pemenang merged; masseyke menutup #141887 sendiri sebagai MEMBER/reporter setelah PR Rajkaran-122 merged; szybia menutup #37855 dan #48432 dan sekalian mencatat #37855 sebenarnya sudah fixed sejak v7.9.0. Tiga issue ditutup serentak oleh wchaparro (MEMBER) pada 2026-07-02 dengan templat 'Stale issue, not going to address. Closing as won't do.' (#46225, #36642, #26294), menandakan label lama bukan sinyal ketersediaan. Issue lama juga bisa ditutup demi issue lain (#14094 oleh DaveCTurner MEMBER demi #104735) atau karena sudah tidak reproducible (#27376 oleh chrisparrinello, PR tiwari91 #144264 closed tanpa merged di hari yang sama). Bot elasticsearchmachine hanya mem-ping tim di awal dan tidak menutup apa pun."
+  },
+  "successful_claims": [
+    {
+      "author_login": "lh0156",
+      "quote": "I'd like to take this on. The current reduce/fetch merge leaves completion options in the response when their fetch result is missing",
+      "issue_number": 32467,
+      "issue_url": "https://github.com/elastic/elasticsearch/issues/32467",
+      "pr_number": 155033,
+      "pr_url": "https://github.com/elastic/elasticsearch/pull/155033"
+    },
+    {
+      "author_login": "Kiriakos1998",
+      "quote": "Hello @hendrikmuhs, may I work on this issue if it's still open?",
+      "issue_number": 52189,
+      "issue_url": "https://github.com/elastic/elasticsearch/issues/52189",
+      "pr_number": 96515,
+      "pr_url": "https://github.com/elastic/elasticsearch/pull/96515"
+    },
+    {
+      "author_login": "cdschneider",
+      "quote": "Going to give `ForbiddenPatternsTask` a shot, FYI",
+      "issue_number": 34459,
+      "issue_url": "https://github.com/elastic/elasticsearch/issues/34459",
+      "pr_number": 36194,
+      "pr_url": "https://github.com/elastic/elasticsearch/pull/36194"
+    },
+    {
+      "author_login": "akki",
+      "quote": "Due to long inactivity on #34476 I am picking up `ConcatFilesTask`.",
+      "issue_number": 34459,
+      "issue_url": "https://github.com/elastic/elasticsearch/issues/34459",
+      "pr_number": 37497,
+      "pr_url": "https://github.com/elastic/elasticsearch/pull/37497"
+    },
+    {
+      "author_login": "Megamiun",
+      "quote": "Doing UpdateShasTask, probably will make a PR tonight.",
+      "issue_number": 34459,
+      "issue_url": "https://github.com/elastic/elasticsearch/issues/34459",
+      "pr_number": 41921,
+      "pr_url": "https://github.com/elastic/elasticsearch/pull/41921"
+    },
+    {
+      "author_login": "sachinnn99",
+      "quote": "I'd like to work on this issue. The fix would be to add validation in `ReindexRequest.validate()` to reject `op_type: create` with non-internal `version_type`",
+      "issue_number": 37855,
+      "issue_url": "https://github.com/elastic/elasticsearch/issues/37855",
+      "pr_number": 145290,
+      "pr_url": "https://github.com/elastic/elasticsearch/pull/145290"
+    },
+    {
+      "author_login": "sachinnn99",
+      "quote": "Hi, I'd like to work on this issue. I'll submit a PR that includes the document ID in the `x_content_parse_exception` error details during reindex",
+      "issue_number": 48432,
+      "issue_url": "https://github.com/elastic/elasticsearch/issues/48432",
+      "pr_number": 145146,
+      "pr_url": "https://github.com/elastic/elasticsearch/pull/145146"
+    },
+    {
+      "author_login": "rohit-satya",
+      "quote": "@javanna Could you please review my PR?",
+      "issue_number": 67528,
+      "issue_url": "https://github.com/elastic/elasticsearch/issues/67528",
+      "pr_number": 140143,
+      "pr_url": "https://github.com/elastic/elasticsearch/pull/140143"
+    },
+    {
+      "author_login": "lxrbox",
+      "quote": "Hi, I would like to work on this issue.",
+      "issue_number": 142861,
+      "issue_url": "https://github.com/elastic/elasticsearch/issues/142861",
+      "pr_number": 144010,
+      "pr_url": "https://github.com/elastic/elasticsearch/pull/144010"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "harsh00789",
+      "quote": "@piergm Could you please review my PR related to issue #109797?",
+      "issue_number": 109797,
+      "issue_url": "https://github.com/elastic/elasticsearch/issues/109797",
+      "outcome": "PR #117846 closed tanpa merged; PR keduanya #146105 masih open (stuck) saat sampel dibaca. Issue akhirnya ditutup oleh PR langsung vjymisal0 #157063 (merged 2026-12-11) tanpa komentar klaim di issue; luizgpsantos #123148 dan natea #132986 juga closed tanpa merged."
+    },
+    {
+      "author_login": "LeonxLJX",
+      "quote": "I'd like to take this one (`Source filtering fails for nested fields under backslash-nam`). I'll look into the root cause and follow up with a PR.",
+      "issue_number": 136302,
+      "issue_url": "https://github.com/elastic/elasticsearch/issues/136302",
+      "outcome": "Klaim templated/ganda dalam hitungan menit di #136302, #109797, dan #141887 (masing-masing tiga komentar nyaris identik pada 2026-09-01) tanpa PR apa pun dari LeonxLJX; pola spam/bot yang diabaikan. Pemenang #136302 adalah PR langsung Abhinav0905 #156238."
+    },
+    {
+      "author_login": "byteforge38",
+      "quote": "@masseyke May I work on this issue?",
+      "issue_number": 141887,
+      "issue_url": "https://github.com/elastic/elasticsearch/issues/141887",
+      "outcome": "Diizinkan masseyke (MEMBER): 'Feel free to' dan belakangan disebut PR-nya tinggal sedikit lagi, tetapi PR #141969 tetap open/stuck tidak merged; Dipanshusinghh dan blaspat (#145565 closed) serta 29shivam (#152712 open) ikut balapan. Pemenang Rajkaran-122 #156849 merged 2026-09-04 tanpa klaim komentar."
+    },
+    {
+      "author_login": "xxbeann",
+      "quote": "I would like to work on this",
+      "issue_number": 134529,
+      "issue_url": "https://github.com/elastic/elasticsearch/issues/134529",
+      "outcome": "PR #138500 closed tanpa merged pada 2026-07-20. Assignee cimequinox menyambutnya, tetapi penyelesaian adalah PR core ioanatia #150193 (MEMBER, juga reporter) yang self-merged; jalur core sehingga dikeluarkan dari bukti sukses eksternal."
+    },
+    {
+      "author_login": "timothy-choi",
+      "quote": "Hello is this still open? I would like to work on this.",
+      "issue_number": 67528,
+      "issue_url": "https://github.com/elastic/elasticsearch/issues/67528",
+      "outcome": "Salah satu dari deretan klaim/PR tanpa hasil di #67528: oraliahdz diizinkan javanna tetapi mengakui 'without much progress', PR-nya #93950 dan PR firstprayer #68255, jackpan123 #94972, kwnna15 #116138, natea #132963 semuanya closed tanpa merged; baru rohit-satya #140143 yang merged setelah lima tahun."
+    },
+    {
+      "author_login": "timothy-choi",
+      "quote": "Hi @Alex3k , is this issue still open? I would like to work on it.",
+      "issue_number": 46225,
+      "issue_url": "https://github.com/elastic/elasticsearch/issues/46225",
+      "outcome": "PR #95199 closed tanpa merged dan retries #95307 masih open/stuck sejak 2023. Issue ditutup wchaparro (MEMBER) 2026-07-02 sebagai stale won't-do, bukan karena PR komunitas."
+    },
+    {
+      "author_login": "Hohol",
+      "quote": "I'd like to work on this.",
+      "issue_number": 36642,
+      "issue_url": "https://github.com/elastic/elasticsearch/issues/36642",
+      "outcome": "PR WIP #44579 dibuka 2019 dan masih open tidak pernah merged; polyfractal memperingatkan pipeline framework masih hardcoded ke doubles. Issue ditutup wchaparro 2026-07-02 sebagai stale won't-do pada hari yang sama dengan #46225 dan #26294."
+    },
+    {
+      "author_login": "ivange94",
+      "quote": "Working on the issue.",
+      "issue_number": 37855,
+      "issue_url": "https://github.com/elastic/elasticsearch/issues/37855",
+      "outcome": "PR #37900 closed tanpa merged (2019); ywelsch #38504 juga closed tanpa merged. Tujuh tahun kemudian sachinnn99 #145290 yang merged, dengan catatan szybia bahwa perilaku inti sebenarnya sudah fixed sejak v7.9.0/PR #57870."
+    },
+    {
+      "author_login": "undermyumbrella1",
+      "quote": "Can I try taking this issue? It's my first time trying oss contributions",
+      "issue_number": 48432,
+      "issue_url": "https://github.com/elastic/elasticsearch/issues/48432",
+      "outcome": "Tidak ada PR dari undermyumbrella1 (komentar lanjutannya hanya format respons usulan); klaim berikutnya Kiriakos1998, Utsavk, jonny5203, dan UtkarshSinghChauhan juga tanpa PR. Pemenang sachinnn99 #145146 merged 2026-05-13."
+    },
+    {
+      "author_login": "0xShubhamSolanki",
+      "quote": "I'd like to work on this issue. I've reviewed the description and understand that the goal is to replace the eager BitSet-based filter evaluation",
+      "issue_number": 137042,
+      "issue_url": "https://github.com/elastic/elasticsearch/issues/137042",
+      "outcome": "Direspons benwtrent 'Your plan seems good to me' lalu benar-benar di-assign, tetapi di-unassign lima pekan kemudian tanpa PR darinya. bartmanmr #139145 dan Nawaf-TBE #139858 closed tanpa merged; michaeljmarshall (MEMBER) self-assign lalu self-merge #145835/#147504 sebagai resolver core."
+    },
+    {
+      "author_login": "nadavramon",
+      "quote": "I'm a student interested in contributing to Elasticsearch. I'd like to work on this 'good first issue.' Could you please assign it to me?",
+      "issue_number": 139929,
+      "issue_url": "https://github.com/elastic/elasticsearch/issues/139929",
+      "outcome": "Tidak pernah di-assign dan tidak membuka PR; RohanRaviKumar juga hanya bertanya. PR langsung majiayu000 #140005 merged 2026-03-11 (di-merge assignee mromaios) sebelum timeline assign ke mromaios muncul."
+    },
+    {
+      "author_login": "salsabiilashifa11",
+      "quote": "Hi @javanna @iverase, can I work on this task?",
+      "issue_number": 136302,
+      "issue_url": "https://github.com/elastic/elasticsearch/issues/136302",
+      "outcome": "Tidak ada PR darinya; daguimu membuka #144908 yang masih open/stuck, pemenang Abhinav0905 #156238 merged tanpa klaim pendahuluan."
+    },
+    {
+      "author_login": "Kiriakos1998",
+      "quote": "Hello @rjernst @jaymode @original-brownbear , can I work on this issue?",
+      "issue_number": 61489,
+      "issue_url": "https://github.com/elastic/elasticsearch/issues/61489",
+      "outcome": "Tidak ada PR darinya di issue ini (kontras dengan keberhasilannya di #52189). Issue adalah laporan original-brownbear sendiri; delapan tahun kemudian daguimu #148648 yang merged."
+    },
+    {
+      "author_login": "iyiola-dev",
+      "quote": "hi @smalyshev can i open a pr on this?",
+      "issue_number": 142861,
+      "issue_url": "https://github.com/elastic/elasticsearch/issues/142861",
+      "outcome": "Tidak ada PR darinya dan tidak direspons; lxrbox yang mengajukan pertanyaan semantik keep_alive, disetujui stefnestor (MEMBER), lalu PR-nya #144010 merged."
+    }
+  ],
+  "steps": [
+    "Audit PR tetangga dan pola existing yang ditunjuk maintainer sebelum menulis kode: di #141887 masseyke mengarahkan untuk meniru ILMHistoryStore yang memakai BulkProcessor2 dengan retry agar SnapshotHistoryStore (SLM) tidak single-attempt pada EsRejectedExecutionException; di #52189 hendrikmuhs menunjuk PR #71850 sebagai cetakan menambah tipe agregasi baru ke Transform; di #37855 sachinnn99 meniru cek di IndexRequest.validate() ke ReindexRequest.validate(). Mengklaim tanpa audit itu terbukti kalah balapan dari empat sampai enam PR di #109797, #67528, dan #141887.",
+    "Tulis klaim spesifik satu-dua kalimat yang menyebut file/metode dan perilaku yang akan diubah (lh0156: filter opsi completion parsial di SearchPhaseController.mergeSuggest; lxrbox: keep_alive dilaporkan sebagai retention efektif, bukan remaining time), lalu langsung buka PR yang menautkan nomor issue; janji 'I'll follow up with a PR' tanpa PR (LeonxLJX tiga kali per issue, 0xShubhamSolanki yang sempat di-assign) tidak melindungi dari PR langsung orang lain seperti vjymisal0 #157063 dan majiayu000 #140005.",
+    "Pilih slice sekecil kelas/leaf bila issue-nya umbrella: pada #34459 alpar-t menegaskan Java tidak boleh mereferensikan kelas Groovy sehingga harus mulai dari leaf dependensi, dan pola yang merged adalah pengumuman per kelas ('Going to give ForbiddenPatternsTask a shot', 'picking up ConcatFilesTask', percobaan kedua Megamiun untuk UpdateShasTask #41921 setelah #35231 closed), bukan klaim atas issue 2018 itu secara keseluruhan.",
+    "Verifikasi di main bahwa perilaku yang diminta belum ada sebelum menginvestasikan waktu: szybia mencatat #37855 sebenarnya sudah fixed sejak v7.9.0 ketika op_type mulai dicopy saat reindex (PR #57870) sehingga PR sachinnn99 hanya validasi early yang nice-to-have; javanna menutup #121349 dengan klaim fixed by #148260; dan tiga issue sampel ditutup serentak sebagai stale won't-do oleh wchaparro pada 2026-07-02, jadi label 'good first issue'/'help wanted' lama bukan bukti issue masih terbuka untuk dikerjakan.",
+    "Minta review secara eksplisit kepada orang yang benar-benar engage di issue/PR itu (rohit-satya memanggil @javanna sebagai reviewer #67528; sachinnn99 membuka dua PR yang akhirnya di-merge szybia di tim Distributed/Reindex), bukan menunggu assign, karena 16 dari 20 issue sampel berakhir tanpa assignee dan permintaan assign tidak menentukan hasil (#139929, #142861)."
+  ],
+  "caveats": [
+    "Landing PR dibaca hanya dari field merged=true pada detail PR cross-reference; merge_commit_sha tidak dipakai sebagai bukti. Satu cross-reference palsu di #67528 (PR #1 dari fork natea, 404 di repo elastic/elasticsearch) dikeluarkan dan tidak dihitung sebagai PR balapan.",
+    "Label 'help wanted' (1362 closed) ikut dicari tetapi sampel 20 terbaru gabungan didominasi issue berlabel 'good first issue' (710 closed); sampel ini tidak mewakili issue 'help wanted' murni, dan pengurutan updated desc mencampur penutupan massal stale 2026 dengan penyelesaian cepat sehingga tidak mewakili issue yang sedang dibuka hari ini.",
+    "Penulis dengan author_association CONTRIBUTOR tidak otomatis berarti eksternal di semua kasus (sebagian kontributor lama Elasticsearch juga berasosiasi demikian); pengecualian core di laporan ini hanya untuk author berasosiasi MEMBER/COLLABORATOR atau PR self-merge/self-resolve yang eksplisit (ioanatia #150193, michaeljmarshall #145835/#147504, breskeby di #34459), dan pemenang berpengaruh seperti daguimu dan majiayu000 diklasifikasikan dari isi PR/timeline timeline, bukan dari afiliasi pekerjaan yang tidak terverifikasi dari API.",
+    "Issue #121349 ditutup javanna dengan klaim 'fixed by #148260' tetapi PR tersebut tidak muncul sebagai CROSS_REFERENCED di timeline yang dibaca, sehingga tidak diverifikasi detail merged-nya; hal yang sama berlaku untuk PR #66241 yang disebut abdulazizali77 di komentar #46225 dan PR #71850 yang disebut sebagai cetakan di #52189, yang hanya dipakai sebagai konteks semantik komentar, bukan bukti merged.",
+    "Kutipan sukses/gagal adalah kutipan verbatim dari komentar issue (terverifikasi substring, <=160 karakter); pemenang direct-PR tanpa komentar klaim (vjymisal0, Abhinav0905, Rajkaran-122, majiayu000, daguimu untuk #61489) sengaja tidak dimasukkan ke successful_claims karena tidak ada kutipan klaim, tetapi dicatat di narrative sebagai pola dominan."
+  ]
+}

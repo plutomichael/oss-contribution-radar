@@ -1,0 +1,148 @@
+{
+  "version": 4,
+  "repo": "slimtoolkit/slim",
+  "sample_scope": "Search API repo:slimtoolkit/slim is:issue is:closed sort updated desc per label beginner: 'good first issue' total=12, 'help wanted' total=22, 'good-first-issue'/'beginner-friendly'/'beginner'/'easy'/'easy pickings'/'first-timers-only'/'starter' total=0. Gabungan unik labelled=24 (>=8 sehingga tidak fallback ke 20 closed umum); 20 terbaru diperiksa penuh: semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference.",
+  "sampled_issue_numbers": [375, 560, 587, 372, 376, 253, 268, 269, 264, 254, 262, 252, 77, 155, 6, 60, 67, 63, 57, 61],
+  "confidence": "sedang-tinggi untuk pola claim->PR->merge->close pada isu good-first-issue buatan core; rendah bila digeneralisasi ke semua isu help-wanted karena 8 dari 20 sampel adalah isu lama yang ditutup ke WISHLIST.md tanpa PR",
+  "narrative": "Bukti dari 20 isu: pola dominan adalah klaim informal di komentar dengan menyebut maintainer inti kcq, lalu persetujuan lisan dari kcq, lalu PR dari kontributor eksternal yang di-merge oleh kcq, lalu penutupan manual oleh kcq. Pada seluruh 20 sampel assignees kosong dan tidak ada satu pun event assigned/unassigned pada timeline, jadi 'assignment' bersifat sosial/verbal, bukan penetapan GitHub. Klaim-klaim sukses yang tercatat: reetasingh pada #560 (PR #578 merged), vash-knives pada #587 yang diarahkan kcq dari thread #560 (PR #588 merged), Omkar0114 pada #372 (PR #535 merged), sreeo pada #268 dan #269 (PR #288 dan #287 merged), rikez pada #254 (PR #261 merged), dan mritunjaysharma394 pada #252/#262/#264 (PR #256/#263/#280 merged; kontributor berulang yang mendominasi klaster Desember 2021). kadern0 pada #155 adalah kasus khusus: pelapor samip5 tidak memperbaiki sendiri; setelah kcq mengundang bantuan syscall table ARM64 dan pengujian, kadern0 mengirim PR #156 dan #157 yang keduanya merged — jadi ini bukan reporter-fix, melainkan pihak ketiga yang dimobilisasi maintainer. Ada juga jalur tanpa klaim sama sekali: erkanzileli langsung membuka PR #418 untuk #376 dan merged di hari yang sama, sarveshraj langsung membuka PR #625 untuk #375 dan merged, dan mritunjaysharma394 menutup #253 lewat PR #367 tanpa komentar klaim di thread tersebut. Kegagalan nyata ada dan polanya konsisten: klaim yang tidak berujung PR — shadowshot-x pada #372 (Oktober 2022, tanpa PR, digantikan Omkar0114 pada Juni 2023), Zachvice pada #268 (diarahkan ke Tour of Go/video/code diagram, tanpa PR, digantikan sreeo), loganshamberger lalu akankshakumari393 pada #253 (persetujuan dan panduan ExecutionContext/log-format dari kcq, keduanya tanpa PR; isu akhirnya diselesaikan orang lain), dan utibeabasi6 pada #560 yang dialihkan kcq ke isu lain sementara reetasingh yang menyelesaikan #560. PR yang stuck juga tercatat: PR #415 milik shikharvashistha untuk #375 dibuka Oktober 2022 dan ditutup tanpa merge pada Juli 2023, baru selesai lewat PR #625 pada Januari 2024; PR draft pertama reetasingh #569 untuk #560 ditutup tanpa merge lalu digantikan PR #578 oleh penulis yang sama pada hari pembukaan. Sepuluh isu label help-wanted lain (#77,#57,#61,#60,#67,#63,#6 dan sejenisnya) tidak pernah menjadi tugas yang diambil: ditutup manual oleh kcq dengan teks 'Moving this to WISHLIST.md' atau 'Moving ARM support to the Wishlist', tanpa PR sama sekali. Tidak ditemukan bot sebagai resolver (cross-reference dependabot pada #253 adalah noise lintas-repo); semua merge dilakukan kcq sebagai satu-satunya maintainer yang terlihat. Penutupan isu sering tidak sinkron dengan merge: beberapa ditutup pada timestamp yang sama dengan merge (#252,#254,#262), tetapi #269 merged 14 Februari 2022 baru ditutup 1 Maret 2022 setelah mritunjaysharma394 bertanya 'can we close this', #560 merged 12 September 2023 baru ditutup kcq 20 Oktober 2023 dengan 'Closing... we are all done with this one :)', dan #375 merged 4 Januari 2024 baru ditutup 25 Januari 2024.",
+  "how_take": {
+    "claim": "Komentar klaim singkat yang menyebut @kcq di thread isu, misalnya menanyakan validasi yang diharapkan atau meminta izin membuka PR; perebutan terlihat nyata pada #560 (tiga orang menyatakan minat dalam hitungan menit pada 21 Agustus 2023) dan #253 (klaim berganti tiga kali dari 2021 sampai 2022).",
+    "assign": "Tidak ada assign formal dalam sampel: assignees kosong pada ke-20 isu dan timeline tanpa event assigned. 'Assign' terjadi lewat komentar persetujuan kcq seperti 'Go for it', 'go for it :-)', atau 'That'll be great', kadang disertai pengarahan ke file/isu lain.",
+    "pr": "PR eksternal dengan header [Fixes-###], bagian What/Why/How Tested, dan Signed-off-by; contoh konkret reetasingh mem-ping '@kcq PTAL https://github.com/slimtoolkit/slim/pull/578' pada #560. PR final yang berhasil biasanya merged dalam 0-4 hari setelah dibuka (#578 <1 hari, #588 sekitar 3 hari, #535 sekitar 2 hari, #418 di hari yang sama).",
+    "close": "Penutupan manual oleh kcq (actor closed pada timeline), kadang persis saat merge, kadang berminggu-minggu kemudian atau setelah kontributor meminta penutupan; untuk isu wishlist teksnya 'Moving this to WISHLIST.md'."
+  },
+  "successful_claims": [
+    {
+      "author_login": "reetasingh",
+      "quote": "@kcq I am interested in working on this issue. is there any validation we expect to do on the env-file?",
+      "issue_number": 560,
+      "issue_url": "https://github.com/slimtoolkit/slim/issues/560",
+      "pr_number": 578,
+      "pr_url": "https://github.com/slimtoolkit/slim/pull/578"
+    },
+    {
+      "author_login": "vash-knives",
+      "quote": "@kcq , will create a PR for you to review, it's a WIP as there are some that might need some clarification.",
+      "issue_number": 587,
+      "issue_url": "https://github.com/slimtoolkit/slim/issues/587",
+      "pr_number": 588,
+      "pr_url": "https://github.com/slimtoolkit/slim/pull/588"
+    },
+    {
+      "author_login": "Omkar0114",
+      "quote": "Can you assign it to me, I'll start working. Thank you!",
+      "issue_number": 372,
+      "issue_url": "https://github.com/slimtoolkit/slim/issues/372",
+      "pr_number": 535,
+      "pr_url": "https://github.com/slimtoolkit/slim/pull/535"
+    },
+    {
+      "author_login": "sreeo",
+      "quote": "Hey, if anybody isn't looking into this, is it okay if I pick this up?",
+      "issue_number": 268,
+      "issue_url": "https://github.com/slimtoolkit/slim/issues/268",
+      "pr_number": 288,
+      "pr_url": "https://github.com/slimtoolkit/slim/pull/288"
+    },
+    {
+      "author_login": "sreeo",
+      "quote": "Can I pick this up?",
+      "issue_number": 269,
+      "issue_url": "https://github.com/slimtoolkit/slim/issues/269",
+      "pr_number": 287,
+      "pr_url": "https://github.com/slimtoolkit/slim/pull/287"
+    },
+    {
+      "author_login": "rikez",
+      "quote": "Hey @kcq, I'd love to work on it. May I put a PR?",
+      "issue_number": 254,
+      "issue_url": "https://github.com/slimtoolkit/slim/issues/254",
+      "pr_number": 261,
+      "pr_url": "https://github.com/slimtoolkit/slim/pull/261"
+    },
+    {
+      "author_login": "mritunjaysharma394",
+      "quote": "I think I can work on this @kcq :-)",
+      "issue_number": 264,
+      "issue_url": "https://github.com/slimtoolkit/slim/issues/264",
+      "pr_number": 280,
+      "pr_url": "https://github.com/slimtoolkit/slim/pull/280"
+    },
+    {
+      "author_login": "mritunjaysharma394",
+      "quote": "Hey @kcq , I would like to work on this issue :)",
+      "issue_number": 262,
+      "issue_url": "https://github.com/slimtoolkit/slim/issues/262",
+      "pr_number": 263,
+      "pr_url": "https://github.com/slimtoolkit/slim/pull/263"
+    },
+    {
+      "author_login": "mritunjaysharma394",
+      "quote": "Hi @kcq , would love to work on this issue! Thanks!",
+      "issue_number": 252,
+      "issue_url": "https://github.com/slimtoolkit/slim/issues/252",
+      "pr_number": 256,
+      "pr_url": "https://github.com/slimtoolkit/slim/pull/256"
+    },
+    {
+      "author_login": "kadern0",
+      "quote": "@kcq I'll have a look later this afternoon to both things. I'll ping you if I find any problems.",
+      "issue_number": 155,
+      "issue_url": "https://github.com/slimtoolkit/slim/issues/155",
+      "pr_number": 157,
+      "pr_url": "https://github.com/slimtoolkit/slim/pull/157"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "shadowshot-x",
+      "quote": "Hi @kcq . I would like to contribute to this. Can you assign me this issue?",
+      "issue_number": 372,
+      "issue_url": "https://github.com/slimtoolkit/slim/issues/372",
+      "outcome": "Klaim Oktober 2022 tanpa PR dan tanpa tindak lanjut tercatat; isu diambil alih Omkar0114 pada Juni 2023 yang menyelesaikan lewat PR #535."
+    },
+    {
+      "author_login": "loganshamberger",
+      "quote": "@kcq Could I take a stab at this?",
+      "issue_number": 253,
+      "issue_url": "https://github.com/slimtoolkit/slim/issues/253",
+      "outcome": "Disetujui kcq ('Go for it @loganshamberger') tetapi tidak pernah membuka PR; empat bulan kemudian pihak lain menanyakan statusnya."
+    },
+    {
+      "author_login": "akankshakumari393",
+      "quote": "@kcq yeah I am interested.",
+      "issue_number": 253,
+      "issue_url": "https://github.com/slimtoolkit/slim/issues/253",
+      "outcome": "Mendapat panduan konkret dari kcq soal ExecutionContext dan perbedaan log-format vs json-output serta rencana sesi online, tetapi tidak pernah membuka PR; isu diselesaikan lewat PR #367 milik mritunjaysharma394."
+    },
+    {
+      "author_login": "Zachvice",
+      "quote": "Hey @kcq I'd like to tackle this issue. I'm somewhat new to GO and docker-slim, could I get pointed in the right direction?",
+      "issue_number": 268,
+      "issue_url": "https://github.com/slimtoolkit/slim/issues/268",
+      "outcome": "Diarahkan kcq ke Tour of Go, video walkthrough, dan code diagram tanpa PR; enam minggu kemudian sreeo mengambil alih dan merged lewat PR #288."
+    },
+    {
+      "author_login": "utibeabasi6",
+      "quote": "i would like to work on this if its still open",
+      "issue_number": 560,
+      "issue_url": "https://github.com/slimtoolkit/slim/issues/560",
+      "outcome": "Klaimnya tidak berujung pada PR untuk #560; kcq mengalihkannya ke isu lain (#561/#373) sementara #560 diselesaikan reetasingh lewat PR #578."
+    }
+  ],
+  "steps": [
+    "Pilih isu 'good first issue' yang ditulis kcq sendiri dan masih segar aktivitasnya (pola sukses #560/#587/#372/#252/#254/#262/#264); hindari isu 'help wanted' lama seputar Windows/ARM/Debian package karena sampel menunjukkan isu-isu itu hanya ditutup ke WISHLIST.md tanpa PR.",
+    "Sebelum klaim, baca seluruh thread: perebutan klaim nyata terjadi (#560 tiga orang dalam hitungan menit, #253 berganti tiga kali pengklaim selama 2021-2022), jadi nyatakan minat secara eksplisit kepada @kcq dan tanyakan satu hal validasi spesifik — kcq menjawab dengan pointer file konkret, misalnya ParseHTTPProbeExecFile untuk flag *-file pada #560 atau ExecutionContext.Output.* pada #253.",
+    "Kerjakan di permukaan yang memang diarahkan maintainer: validasi flag CLI dan UX input di pkg/app/master/commands (kasus #587 lahir langsung dari saran kcq di thread #560), propagasi log-level dari main app ke sensor (#254), reverse-engineering Dockerfile (#264), atau dokumentasi command di README (#372 debug, #376 registry) yang diuji dengan menjalankan command sungguhan seperti slim debug terhadap container dengan --ipc shareable.",
+    "Buka PR dengan template repo: header [Fixes-###], bagian What/Why/How Tested, dan Signed-off-by; setelah membuka, ping @kcq dengan PTAL berisi URL PR seperti yang dilakukan reetasingh pada #560, karena maintainer adalah satu-satunya merger dalam sampel dan PR final biasanya merged dalam 0-4 hari.",
+    "Jangan bergantung pada auto-close: setelah PR merged, isu bisa tetap terbuka berminggu-minggu (#560 tiga minggu lebih, #269 sekitar dua minggu, #375 tiga minggu), jadi minta penutupan secara eksplisit kepada kcq di thread isu seperti yang dilakukan Omkar0114 ('we can close this issue now as it resolved') dan mritunjaysharma394 pada #269."
+  ],
+  "caveats": [
+    "Sampel 20 terbaru menurut updated_at tetap menyeret isu closed 2019-2021 lewat label help-wanted (#6,#57,#60,#61,#63,#67,#77) yang kebanyakan hanya ditutup ke WISHLIST.md; pola claim->PR->merge hanya terbukti kuat pada subset good-first-issue buatan kcq.",
+    "kcq adalah penulis 12 dari 20 isu sampel, satu-satunya merger, dan aktor penutup hampir semua isu; klaim oleh atau merge oleh core sendiri dikeluarkan dari successful_claims, sehingga gambarannya adalah jalur kontributor eksternal menuju maintainer tunggal.",
+    "mritunjaysharma394 menyumbang tiga klaim sukses dalam klaster Desember 2021-Januari 2022 (#252,#262,#264) sehingga frekuensi pola sukses agak terdistorsi oleh kontributor berulang yang sudah dikenal maintainer.",
+    "Tidak ada event assigned pada satu pun timeline sampel dan assignees selalu kosong, jadi istilah 'assign' di repo ini berarti persetujuan verbal kcq, bukan penugasan GitHub; klaim yang tidak diakui secara formal mudah kedaluwarsa tanpa jejak selain komentar.",
+    "Timeline memuat cross-reference noise lintas-repo (mis. PR #712 dependabot dan PR DeepSource #359 yang kebetulan cocok nomor pada #253/#252); nomor PR lintas repo tidak diverifikasi sebagai resolver kecuali PR tersebut benar-benar dari repo slimtoolkit/slim dan merged.",
+    "Kutipan klaim dipangkas sebagai substring verbatim dari komentar asli (≤160 karakter); pada #587 klaim vash-knives berasal dari thread #560 ketika kcq menunjukkannya ke isu #587, dan komentar di #587 sendiri adalah komitmen 'will create a PR' yang dikutip di sini."
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "version": 4,
+  "repo": "responsively-org/responsively-app",
+  "sample_scope": "20 issue closed terbaru (sort=updated desc) dari Search API untuk label beginner yang tersedia di repo ini: 'good first issue' (total_count 12 saat pencarian) dan 'help wanted' (total_count 20 saat pencarian) digabung dan diurutkan ulang menurut updated_at; label good-first-issue, beginner-friendly, beginner, easy pickings, first-timers-only, starter menghasilkan 0, dan pencarian label 'easy' sempat 403 rate-limit lalu berhasil dengan 0 setelah retry. Karena sampel berlabel mencapai 20 (>=8), fallback 20 closed keseluruhan tidak dipakai.",
+  "sampled_issue_numbers": [
+    1226,
+    677,
+    1273,
+    767,
+    1184,
+    1272,
+    1234,
+    667,
+    984,
+    1185,
+    309,
+    749,
+    922,
+    1064,
+    1017,
+    1003,
+    970,
+    883,
+    621,
+    365
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan adalah klaim informal lewat komentar tanpa assignment formal, lalu PR yang di-merge core — tetapi pengklaim pertama sering tersalip penulis PR langsung. Dari 20 issue hanya #1184 dan #365 yang berakhir dengan assignees terisi: #1184 violetadev men-assign dirinya sendiri setelah membuka PR #1295 (resolver core, dikeluarkan dari successful_claims), dan #365 jjavierdguezas adalah assignee lama yang PR #586-nya di-merge manojVivek (juga core, dikeluarkan). manojVivek berulang kali menegaskan tidak ada assignment: pada #1234 'we don't assign issues' kepada Shashan17J dan pada #1226 'don't assign issues to people any more' kepada saram-aman; pada #1273 happymvp bahkan menjelaskan kepada mini96 bahwa assignment kemungkinan tidak terjadi dan orang akan tahu dari thread/Discord. Klaim sukses yang terdokumentasi mengikuti urutan komentar niat yang disambut manojVivek/komentar pengumuman PR, PR ter-cross-reference, merge oleh core (manojVivek/violetadev), dan penutupan issue pada detik yang sama oleh core yang me-merge: happymvp #767→PR #1334, pulkitxm #1272→PR #1275, itsjayway #970→PR #972, themohammadsa #883→PR #944, ParamBirje #1064→PR #1077 setelah mock-up, dan lyncasterc #922→PR #1081 yang sekaligus menutup #749. Kegagalan paling sering bukan PR ditolak melainkan klaim tanpa PR atau PR saingan yang closed tidak di-merge: Sathvik902, Sukrit-Prakash, Shashan17J, ReshadSadik, ThomasHoooo, dan WayneRocha semuanya disambut/diperbolehkan core tetapi issue akhirnya diselesaikan PR orang lain (meezumi #1423 untuk #677, sagarhedaoo #1244 untuk #1234, Danial-Gharib #1019 untuk #1017, afermon #1007 untuk #1003, lyncasterc #1081 untuk #922/#749). Kompetisi PR langsung juga terlihat pada #1272 (PR wp043 #1274 closed tidak di-merge sehari sebelum PR pulkitxm #1275 di-merge), #1185 (PR pelapor johnt1838 #1189 tidak di-merge, PR surajbobade #1187 yang di-merge), #1226 (PR danielalanbates #1471 stuck/closed tidak di-merge, diteruskan PR manojVivek #1474 yang self-merge sebagai satu-satunya penyelesaian), dan #667 yang merupakan issue payung perangkat dengan banyak PR sebagian: #688/#792/#846/#868/#888 di-merge, sedangkan #729/#750/#830/#845 closed tidak di-merge. Sejumlah issue selesai tanpa jalur newcomer sama sekali: #309 ditutup manojVivek sebagai 'already resolved, not an issue any more' setelah klaim-klaim tanpa PR, #621 ditutup manojVivek dengan menyatakan sudah fixed di v1 beta, #1273 ditutup violetadev lewat commit langsung mohamed1408 f305210 bukan PR, dan #1184 diselesaikan PR core violetadev #1295. Bot hanya muncul sebagai sapaan open-collective-bot[bot] di beberapa issue lama dan tidak berperan dalam klaim, assignment, merge, atau penutupan.",
+  "how_take": {
+    "claim": "Komentar niat singkat yang men-tag manojVivek, sering berbentuk permintaan assign ('could you please assign it to me?', 'Please assign this issue to me') atau pernyataan langsung ('I'll take this one', 'I want to work on this issue', 'on it!'). Persetujuan core bersifat informal ('Go for it!', 'Please go ahead!') dan dapat diberikan ke pengklaim pertama (ThomasHoooo pada #1003), tetapi tidak mengunci issue. Banyak penyelesaian justru datang dari penulis PR langsung tanpa komentar klaim di issue (meezumi #677, sagarhedaoo #1234, surajbobade #984/#1185, Danial-Gharib #1017, afermon #1003).",
+    "assign": "Assignment formal bukan norma: manojVivek eksplisit menolak assign pada #1234 ('we don't assign issues') dan #1226 ('don't assign issues to people any more'). Dari sampel, assignees hanya terisi pada #1184 (violetadev, di-assign dirinya setelah PR #1295) dan #365 (jjavierdguezas, assignee lama/core). Ketiadaan assignee tidak berarti issue tidak dikerjakan; sinyal pengerjaan adalah komentar dan PR ter-cross-reference di timeline.",
+    "pr": "PR dibuka dan ter-cross-reference ke issue dari timeline (sering dengan 'Fixes #<nomor>' atau 'Partly addresses' untuk #667), lalu di-merge oleh core manojVivek atau violetadev — bukan self-merge pada kasus sukses newcomer. Beberapa issue menarik beberapa PR saingan dan hanya satu yang di-merge (#1274 vs #1275, #1187 vs #1189, dan deretan PR perangkat pada #667); PR yang kalah umumnya closed tanpa merge, bukan ditolak dengan komentar penolakan di issue. Untuk fitur UI, mock-up/arah desain di komentar issue mendahului PR (ParamBirje #1064; arahan ikon address-bar manojVivek pada #677).",
+    "close": "Issue hampir selalu ditutup oleh core yang me-merge PR, sering pada timestamp yang sama dengan merged_at PR (mis. #767, #1272, #970, #883, #1064, #922+#749 oleh PR #1081 yang sama). Pengecualian yang terdokumentasi: #1273 ditutup violetadev dengan commit_id commit langsung, #309/#621 ditutup manojVivek sebagai sudah resolved/fixed di v1 tanpa PR penghubung, dan #1226 ditutup lewat self-merge core manojVivek #1474 setelah PR eksternal #1471 stuck."
+  },
+  "successful_claims": [
+    {
+      "author_login": "happymvp",
+      "quote": "I'll take this one, and update you after a few days in case of any problems",
+      "issue_number": 767,
+      "issue_url": "https://github.com/responsively-org/responsively-app/issues/767",
+      "pr_number": 1334,
+      "pr_url": "https://github.com/responsively-org/responsively-app/pull/1334"
+    },
+    {
+      "author_login": "pulkitxm",
+      "quote": "I want to work on this issue",
+      "issue_number": 1272,
+      "issue_url": "https://github.com/responsively-org/responsively-app/issues/1272",
+      "pr_number": 1275,
+      "pr_url": "https://github.com/responsively-org/responsively-app/pull/1275"
+    },
+    {
+      "author_login": "itsjayway",
+      "quote": "on it! i just got it working on my end, I'll open a PR and tag this issue",
+      "issue_number": 970,
+      "issue_url": "https://github.com/responsively-org/responsively-app/issues/970",
+      "pr_number": 972,
+      "pr_url": "https://github.com/responsively-org/responsively-app/pull/972"
+    },
+    {
+      "author_login": "themohammadsa",
+      "quote": "I would like to pick up this issue. This would be my first FOSS attempt",
+      "issue_number": 883,
+      "issue_url": "https://github.com/responsively-org/responsively-app/issues/883",
+      "pr_number": 944,
+      "pr_url": "https://github.com/responsively-org/responsively-app/pull/944"
+    },
+    {
+      "author_login": "ParamBirje",
+      "quote": "here's a quick mock-up of how the solution would look like.",
+      "issue_number": 1064,
+      "issue_url": "https://github.com/responsively-org/responsively-app/issues/1064",
+      "pr_number": 1077,
+      "pr_url": "https://github.com/responsively-org/responsively-app/pull/1077"
+    },
+    {
+      "author_login": "lyncasterc",
+      "quote": "I saw that this doesn't seem to have been addressed yet so I went ahead and created a PR for it: #1081",
+      "issue_number": 922,
+      "issue_url": "https://github.com/responsively-org/responsively-app/issues/922",
+      "pr_number": 1081,
+      "pr_url": "https://github.com/responsively-org/responsively-app/pull/1081"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "saram-aman",
+      "quote": "@manojVivek could you please assign it to me?",
+      "issue_number": 1226,
+      "issue_url": "https://github.com/responsively-org/responsively-app/issues/1226",
+      "outcome": "Diminta proceed tanpa assign ('don't assign issues to people any more' dari manojVivek); tidak ada PR dari saram-aman. PR danielalanbates #1471 closed tidak di-merge, lalu issue ditutup lewat PR manojVivek #1474 (self-merge core, dikeluarkan dari successful_claims)."
+    },
+    {
+      "author_login": "Sathvik902",
+      "quote": "I can I work on the issue?",
+      "issue_number": 677,
+      "issue_url": "https://github.com/responsively-org/responsively-app/issues/677",
+      "outcome": "Dijawab 'Go for it!' oleh manojVivek, tetapi tidak ada PR dari Sathvik902; setahun kemudian manojVivek menagih ('Are you on this?'). Klaim-klaim berikutnya juga tidak menghasilkan PR dari pengklaim; yang di-merge akhirnya PR meezumi #1423 pada 2025-10-11."
+    },
+    {
+      "author_login": "Sukrit-Prakash",
+      "quote": "Please assign this issue to me. I think no one is working on it...",
+      "issue_number": 677,
+      "issue_url": "https://github.com/responsively-org/responsively-app/issues/677",
+      "outcome": "Disetujui manojVivek ('Please go ahead!') dan berjanji menambahkan ke address bar, tetapi tidak ada PR Sukrit-Prakash di timeline; PR meezumi #1423 yang di-merge setahun lebih kemudian."
+    },
+    {
+      "author_login": "Shashan17J",
+      "quote": "Hi, I would like to work on this issue. Could you please assign it to me?",
+      "issue_number": 1234,
+      "issue_url": "https://github.com/responsively-org/responsively-app/issues/1234",
+      "outcome": "manojVivek: 'Please proceed with the implementation, we don't assign issues.' Tidak ada PR dari Shashan17J; PR sagarhedaoo #1244 yang di-merge manojVivek."
+    },
+    {
+      "author_login": "ReshadSadik",
+      "quote": "@manojVivek  can I work on this ?",
+      "issue_number": 1017,
+      "issue_url": "https://github.com/responsively-org/responsively-app/issues/1017",
+      "outcome": "Disetujui 'Please go ahead!', tetapi tidak membuka PR; PR Danial-Gharib #1019 yang di-merge (oleh themohammadsa) dan issue ditutup."
+    },
+    {
+      "author_login": "ThomasHoooo",
+      "quote": "Hi @manojVivek, I would like to work on this issue :)",
+      "issue_number": 1003,
+      "issue_url": "https://github.com/responsively-org/responsively-app/issues/1003",
+      "outcome": "Dijadikan pengklaim pertama ('go ahead, since you're here first') mengalahkan itsajay1029, tetapi tidak ada PR darinya; PR afermon #1007 yang di-merge manojVivek."
+    },
+    {
+      "author_login": "WayneRocha",
+      "quote": "@manojVivek Can I handle with that Issue this week?",
+      "issue_number": 922,
+      "issue_url": "https://github.com/responsively-org/responsively-app/issues/922",
+      "outcome": "Disambut manojVivek dan disebut ke pengklaim lain sebagai pihak yang akan menangani, tetapi tidak ada PR WayneRocha; PR lyncasterc #1081 yang di-merge dan menutup juga #749."
+    },
+    {
+      "author_login": "mini96",
+      "quote": "I will just start working on it now.",
+      "issue_number": 1273,
+      "issue_url": "https://github.com/responsively-org/responsively-app/issues/1273",
+      "outcome": "Mulai mengerjakan setelah happymvp menyarankan Discord dan menjelaskan assignment mungkin tidak terjadi, tetapi tidak ada PR mini96; issue ditutup violetadev dengan referensi commit langsung mohamed1408 f305210, bukan PR ter-cross-reference."
+    },
+    {
+      "author_login": "123upasana",
+      "quote": "Hi @manojVivek, I would like to work on this issue. Please assign it to me.",
+      "issue_number": 1185,
+      "issue_url": "https://github.com/responsively-org/responsively-app/issues/1185",
+      "outcome": "Pengklaim ketiga setelah 2div dan ketansahugit yang juga hanya berkomentar; ketiganya tidak membuka PR yang menang. PR surajbobade #1187 di-merge, PR pelapor johnt1838 #1189 closed tidak di-merge."
+    }
+  ],
+  "steps": [
+    "Tulis komentar klaim singkat di issue dengan hasil kerja yang bisa diverifikasi segera (mulai mengerjakan / mock-up / 'I'll open a PR'), dan jangan menunggu assign: manojVivek menolak assign pada #1234 dan #1226, sehingga PR-lah sinyalnya, bukan status assignee.",
+    "Untuk perubahan UI di repo ini, validasi posisi/penempatan di komentar issue terlebih dulu sebelum membuka PR — ParamBirje #1064 mengirim mock-up refresh satu view dan manojVivek mengarahkan tombol refresh sebagai opsi pertama toolbar; pola yang sama muncul pada arahan address-bar untuk site permissions #677.",
+    "Kerjakan di aplikasi v1 pada folder desktop-app, bukan app legacy: manojVivek pada #677 menegaskan app lama sudah di-rename menjadi legacy dan pengembangan baru harus di desktop-app.",
+    "Buka satu PR yang ter-cross-reference dengan jelas ke issue ('Fixes #<nomor>', atau 'Partly addresses #667' khusus untuk tambahan perangkat pada #667 dengan acuan spesifikasi seperti pada PR #688/#846), karena beberapa issue menarik PR saingan yang closed tidak di-merge (#1274, #1189, #1471).",
+    "Perbarui thread issue (atau Discord, sebagaimana disarankan happymvp pada #1273) sampai PR di-merge core dan issue ditutup core pada merge yang sama; klaim yang dibiarkan tanpa PR/update tersalip penulis PR langsung pada #677, #1003, #1017, dan #1234."
+  ],
+  "caveats": "Sampel adalah 20 closed berlabel 'good first issue'/'help wanted' terbaru menurut updated_at, bukan seluruh closed; label beginner lain kosong dan label 'easy' sempat terkena 403 rate-limit sebelum retry berhasil 0, jadi issue berlabel langka di luar good first issue/help wanted bisa terlewat. Identifikasi 'core' disimpulkan secara semantik dari peran yang terlihat di data (manojVivek sebagai founder/penutup/merge berulang, violetadev sebagai penutup/penge-merge dan penulis PR #1295, jjavierdguezas sebagai assignee lama dan kontributor teratas) — bukan dari daftar anggota resmi repo — sehingga successful_claims mengeluarkan self-merge manojVivek #1226, PR core violetadev #1184, dan PR core jjavierdguezas #365. Penyelesaian langsung tanpa PR ter-cross-reference (#1273 via commit f305210, #309 dan #621 via pernyataan sudah resolved/fixed) tidak dapat dibuktikan sebagai klaim newcomer dan hanya dicatat di narasi. Kutipan successful/failed_claims adalah substring verbatim dari komentar issue penulis klaim (<=160 karakter); penulis PR langsung tanpa komentar klaim tidak dimasukkan ke daftar tersebut meski PR-nya di-merge, dan dirujuk di narasi sebagai bukti pola PR-langsung."
+}

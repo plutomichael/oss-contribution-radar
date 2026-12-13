@@ -1,0 +1,106 @@
+{
+  "version": 4,
+  "repo": "neovim/neovim",
+  "sample_scope": "Fallback: 9 label beginner (good first issue, good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted) masing-masing total_count=0 pada Search API closed issues; <8 sehingga diambil 20 issue closed terbaru (sort updated desc) per instruksi. Bukan sampel beginner-labelled.",
+  "sampled_issue_numbers": [
+    4997,
+    27561,
+    28121,
+    33155,
+    37800,
+    37104,
+    43015,
+    43091,
+    43180,
+    41449,
+    42754,
+    42298,
+    40199,
+    41910,
+    43136,
+    43106,
+    38628,
+    42271,
+    43104,
+    42876
+  ],
+  "confidence": "medium-low",
+  "narrative": "Bukti sampel fallback (20 closed terbaru) menunjukkan tidak ada ritual claim/assign untuk pemula: hanya #4997 (2016, mhinz) yang pernah ada event assigned pada timeline yang terambil, 19 issue lain tanpa assignee. Pola dominan adalah penutupan oleh maintainer: justinmk menutup belasan issue, termasuk enam issue terminal (#4997, #27561, #28121, #33155, #37800, #37104) melalui mega-PR core self-merge #43184 libghostty-vt; itu dikeluarkan dari klaim sukses. CONTRIBUTING.md repo secara eksplisit: 'Don’t ask to be assigned to an issue, just send a (reasonably complete) PR'. Kontributor non-core yang terverifikasi meraih merge antara lain barrettruth (#42271 via #42462) dan glepnir (#40199 via #43132, #43015 via vim-patch #43175; glepnir juga berperan triage, jadi status core-nya borderline). Kegagalan/superseded: ethanstoner #42039 tidak merge untuk #41910 (issue ditutup reporter karena sudah diperbaiki #40495), TheLeoP reporter-fix #43126 tidak merge dan digantikan justinmk #43135 (self-merge) untuk #43106, santhiprakash #42877 tidak merge dan digantikan vim-patch zeertzjq #43095 untuk #42876, noib3 #39773 tidak merge dan dilanjutkan justinmk #43184. Sisanya ditutup sebagai duplikat/pertanyaan/eksternal (#43180, #43136, #43104, #42754) atau checklist rilis core (#41449). Tidak ditemukan bot claim; github-actions[bot] hanya melabeli (#41910, #38628).",
+  "how_take": {
+    "claim": "Jangan klaim/minta assign. CONTRIBUTING.md: kirim PR yang reasonably complete; mulai sebagai Draft PR. Tidak ada contoh 'claim' tekstual pada 20 issue sampel fallback.",
+    "assign": "Hampir tidak dipakai: 1 event assigned dari 20 issue (#4997 ke mhinz pada 2016 oleh jszakmeister); 19 sampel lain tanpa assignee pada snapshot dan timeline terambil.",
+    "pr": "Buka PR dengan conventional commit type(scope), body Problem:/Solution:, sertakan test coverage; mark ready hanya setelah review sendiri (terutama kerja berbantuan AI). Untuk bug Vim, jalur vim-patch ke vim/vim didahulukan (contoh #43015, #42876).",
+    "close": "Issue umumnya ditutup maintainer yang merge (sering justinmk) setelah PR merged, atau ditutup sebagai duplicate/question/external tanpa PR. Reporter terkadang menutup sendiri setelah perbaikan dari PR lain (#41910 oleh levtoji)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "barrettruth",
+      "quote": "Closes #42271",
+      "issue_number": 42271,
+      "issue_url": "https://github.com/neovim/neovim/issues/42271",
+      "pr_number": 42462,
+      "pr_url": "https://github.com/neovim/neovim/pull/42462"
+    },
+    {
+      "author_login": "glepnir",
+      "quote": "Seems like after a `c` operation enters insert mode, typing a character triggers `ins_compl_addleader`, which calls `ins_compl_newleader`.",
+      "issue_number": 40199,
+      "issue_url": "https://github.com/neovim/neovim/issues/40199",
+      "pr_number": 43132,
+      "pr_url": "https://github.com/neovim/neovim/pull/43132"
+    },
+    {
+      "author_login": "glepnir",
+      "quote": "Crash when a DiffUpdated autocommand calls win_findbuf() while",
+      "issue_number": 43015,
+      "issue_url": "https://github.com/neovim/neovim/issues/43015",
+      "pr_number": 43175,
+      "pr_url": "https://github.com/neovim/neovim/pull/43175"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "ethanstoner",
+      "quote": "LSP requires Markdown to follow the [GFM spec](https://github.github.com/gfm/#backslash-escapes), where any ASCII punctuation character may be backslash-escaped",
+      "issue_number": 41910,
+      "issue_url": "https://github.com/neovim/neovim/issues/41910",
+      "outcome": "PR #42039 closed tanpa merge; issue ditutup oleh reporter levtoji dengan menyatakan sudah diperbaiki #40495 di master."
+    },
+    {
+      "author_login": "TheLeoP",
+      "quote": "I bisected the bug back to 400f247397 , when `autoread.lua` was introduced",
+      "issue_number": 43106,
+      "issue_url": "https://github.com/neovim/neovim/issues/43106",
+      "outcome": "Reporter-fix PR #43126 closed tanpa merge; digantikan PR core justinmk #43135 (self-merged) yang menutup issue."
+    },
+    {
+      "author_login": "santhiprakash",
+      "quote": "Fixes #42876",
+      "issue_number": 42876,
+      "issue_url": "https://github.com/neovim/neovim/issues/42876",
+      "outcome": "PR #42877 closed tanpa merge; digantikan vim-patch core zeertzjq #43095 (self-merged) yang menutup issue."
+    },
+    {
+      "author_login": "noib3",
+      "quote": "This PR transitions the embedded terminal's underlying library from libvterm to libghostty-vt",
+      "issue_number": 33155,
+      "issue_url": "https://github.com/neovim/neovim/issues/33155",
+      "outcome": "PR #39773 closed tanpa merge; dilanjutkan/digantikan rebase core justinmk #43184 (self-merged) yang juga menutup klaster issue terminal terkait."
+    }
+  ],
+  "steps": [
+    "Pilih issue berlabel complexity:low (jalur pemula yang tertulis di CONTRIBUTING.md) atau porting vim-patch; label good-first-issue dkk. tidak ditemukan pada repo ini (total_count=0 untuk 9 label yang dicari).",
+    "Reproduksi dengan nvim --clean (factory defaults) / contrib/minimal.lua bila perlu plugin, dan bisect (config maupun git bisect) untuk regresi — pola yang dipakai reporter pada #43106.",
+    "Langsung buka Draft PR (jangan minta assignment), dengan title conventional type(scope): subject dan body Problem:/Solution: ala make lintcommit; jangan pakai awalan [RFC]/[WIP] di title.",
+    "Sertakan test coverage dan jalankan test terkait (TEST_FILE pada test.yml / make test) serta make lint/format sesuai jenis file; set Ready for review hanya setelah kamu sendiri me-review hasil (kerja AI-assisted one-shot ditolak menurut CONTRIBUTING.md).",
+    "Bila bug bersifat Vim/upstream (label bug-vim, file runtime Vimscript), kirim/perbaiki di vim/vim dulu lalu port sebagai vim-patch:9.x ke Neovim — contoh gagalnya jalur langsung: #42877 digantikan #43095."
+  ],
+  "caveats": [
+    "Sampel adalah fallback 20 closed terbaru, bukan beginner-labelled, karena kesembilan label beginner yang dicari total_count=0; generalisasi ke jalur pemula hanya ditopang teks CONTRIBUTING.md, bukan contoh claim pemula di sampel.",
+    "Search API sempat 403 secondary rate-limit; retry 2.2s+backoff akhirnya setiap label mengembalikan total_count=0 sebelum fallback diambil.",
+    "Timeline diambil per_page=100 tanpa paginasi lanjutan; issue dengan 99-100 event (#4997, #33155) berpotensi terpotong, sehingga event assigned/closed awal bisa tidak lengkap.",
+    "Cross-reference lintas-repo dengan nomor sama (mis. yazi.nvim #1693, viai #541 pada #27561/#43015) dikeluarkan; hanya PR yang URL-nya neovim/neovim/pull/* yang dipakai.",
+    "Status core tidak dari API collaborators (403, butuh push access); core disimpulkan dari aksi self-merge/close/label berulang (justinmk, zeertzjq). glepnir borderline (prolifik PR merged by justinmk, tetapi juga menutup #43180 sebagai duplikat); tanpa glepnir, barrettruth adalah satu-satunya sukses non-core yang tidak ambigu dari merger pihak ketiga.",
+    "PR #43184, #43135, #42335, #43185/#43189, #43095 adalah self-merge/kerja core dan dikeluarkan dari successful_claims sesuai instruksi."
+  ]
+}

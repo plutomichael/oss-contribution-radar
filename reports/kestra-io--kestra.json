@@ -1,0 +1,256 @@
+{
+  "version": 4,
+  "repo": "kestra-io/kestra",
+  "sample_scope": "Closed beginner-labelled issues via Search API (labels: 'good first issue' total 1486; 'good-first-issue', 'beginner-friendly', 'beginner', 'easy', 'easy pickings', 'first-timers-only', 'starter', 'help wanted' masing-masing total 0), distinct newest 20 by updated desc; is:issue is:closed | sampled newest 20 by updated desc: [14056, 23584, 23452, 23245, 22711, 22724, 23411, 21699, 22959, 19447, 19905, 21197, 22885, 22939, 21098, 21609, 22487, 21598, 18091, 21483]; per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees saat fetch, dan detail PR cross-reference (author, merged, merged_by)",
+  "sampled_issue_numbers": [
+    14056,
+    23584,
+    23452,
+    23245,
+    22711,
+    22724,
+    23411,
+    21699,
+    22959,
+    19447,
+    19905,
+    21197,
+    22885,
+    22939,
+    21098,
+    21609,
+    22487,
+    21598,
+    18091,
+    21483
+  ],
+  "confidence": "medium",
+  "narrative": "Berdasarkan 20 issue closed terbaru berlabel 'good first issue' (label beginner lain yang dicari total 0; 'good first issue' total 1.486 di kestra-io/kestra), pola dominan adalah klaim komentar pendek -> maintainer meng-assign -> PR dari pengklaim di-merge maintainer lain -> issue ditutup pada saat merge, dengan assignment yang benar-benar dijaga satu-per-kontributor-baru dan assignee yang stuck tanpa PR di-unassign lalu issue diambil orang lain. Contoh sukses eksternal murni: Dev-Varshith di #23584 mengklaim dengan rencana meniru repository MySQL, PR #23627 dibuka bahkan sebelum assignment timeline tercatat (2026-12-09 01:12 vs assigned 06:48 oleh MilosPaunovic) lalu di-merge loicmathieu; kishanpatelp1 di #23452 langsung di-assign marco-comi dan PR #23472 di-merge elevatebart; Triyaambak di #22724 sempat ditanya fdelbrayelle 'Are you still interested?' hampir tiga minggu setelah klaim, menjawab ya, di-assign, lalu PR #23522 di-merge Malaydewangan09; Asymtode712 tiga kali berhasil (#22487 PR #22511 di-merge Piyush-r-bhaskar setelah sempat ditolak sesaat karena dugaan masih punya issue lain, #22885 PR #22909 di-merge elevatebart, dan #21609 PR #21720 di-merge elevatebart); Pranay623 di #21098 menunggu issue #21007-nya merge dulu sesuai aturan satu issue, baru di-assign Coding-with-Adam dan PR #21766 di-merge elevatebart; mahesh-desu di #21197 membuka PR #22698 sebelum assignment tercatat malamnya, lalu di-assign MilosPaunovic dan di-merge flcarre; Rithik-93 di #18091 mengambil alih setelah mukeshr06 di-unassign, PR #22916 di-merge elevatebart; badhope di #22711 mengambil alih dari reporter Chanuth412-pixel yang PR #22858-nya closed tidak di-merge karena fork rusak menurut komentarnya sendiri, lalu PR #23016 badhope di-merge AcevedoR. Reporter-fix adalah jalur nyata dan sering menang: NimeshXTV reporter #23411 secara eksplisit menunggu triage lalu di-assign marco-comi dan PR #23464 di-merge loicmathieu; Chanuth412-pixel reporter #23245 menagih follow-up dua kali sampai di-assign marco-comi dan PR #23516 di-merge loicmathieu; Ankith-m1006 reporter #21483 menyatakan ingin memperbaiki laporannya sendiri, Coding-with-Adam meng-assign, CodewithJha yang sudah menawarkan diri dengan rencana terperinci memilih mundur ('I'll step back'), dan PR #21867 di-merge MilosPaunovic. Reporter NotAditya01 juga menang dua kali tanpa komentar klaim dari dirinya (#22959 PR #23187 di-merge Piyush-r-bhaskar mengalahkan PR SankalpPandey-56 #23103 yang closed tidak di-merge, dan #21598 PR #21826 di-merge Piyush-r-bhaskar setelah belasan pengklaim lain), sehingga keduanya dicatat sebagai reporter-fix di narasi tetapi tidak dimasukkan ke successful_claims karena tidak ada quote klaim dari penulisnya. Kegagalan klaim sangat ramai terutama saat Hacktoberfest: di #23584 nisarg0606 dan Harshitranjan07 mengklaim hanya hitungan jam setelah Dev-Varshith dan kalah, PR pesaing kartikbhai23 #23670 juga closed tidak di-merge; di #22959 thesauravpoddar, SankalpPandey-56, dan marianoInsa (dengan analisis cleanBackfill/FlowTriggers.vue yang terperinci) kalah dari reporter; di #22939 CodewithJha dan Anurag-S1ngh kalah dari SwapnilKachare7 yang membuka PR #22998 tanpa klaim sama sekali; di #19905 nashdev97 yang sudah di-assign di-unassign marco-comi setelah tanpa PR, PR GauravPatil2515 #22470 closed tidak di-merge, dan amalsaidov #22524 menang tanpa klaim komentar. Assignee stuck adalah mekanisme kegagalan kedua: sameerstudiess-tech di #19447 di-assign lalu di-unassign setelah hampir sebulan tanpa PR, dan klaim awal NimeshXTV di issue yang sama ditunda MilosPaunovic karena aturan satu issue untuk kontributor baru; mukeshr06 di #18091 sempat PR #18167 di-merge tetapi hanya berisi test, issue dibuka kembali setelah QA menemukan bug masih ada, lalu ia di-unassign; Abhishek-B-R reporter #21197 di-assign marco-comi lalu di-unassign karena tidak ada PR, PR awal Purab-Negi #21200 closed tidak di-merge, dan mahesh-desu yang menang. Core self-merge dan resolver core dikeluarkan dari hitungan sukses eksternal: fhussonnois meng-assign dirinya sendiri dan me-merge PR #23281-nya sendiri di #21699 mengalahkan klaim reporter maltheshhh dan belasan pengklaim lain; di #19447 tchiotludo (core) membuka PR #23048 yang di-merge AcevedoR dan maxwo me-merge PR #23066-nya sendiri setelah belasan klaim kontributor eksternal. Yash-2003P di #14056 adalah pola stuck lain: di-assign, PR #19846 closed tidak di-merge, dan issue ditutup nkwiatkowski dengan alasan sudah fixed di versi supported/versi tidak didukung, bukan karena PR-nya. Penutup issue hampir selalu orang yang me-merge (loicmathieu, elevatebart, Piyush-r-bhaskar, AcevedoR, flcarre, MilosPaunovic) pada timestamp yang sama dengan merge, bukan pengklaim; komentar QA 'Working as expected' oleh zwaneldmz/Pradumnasaraf umumnya muncul belakangan (mis. 2 Desember untuk issue yang ditutup November) dan bersifat verifikasi pasca-merge, bukan penentu close. Bot github-actions hanya muncul sebagai cross-reference digest 'Good first issues digest' di #22711, bukan sebagai pengklaim/assigner dalam sampel ini.",
+  "how_take": {
+    "claim": "Klaim komentar pendek yang menyebut mau mengerjakan dan meminta assignment adalah norma, sering ditag ke maintainer tertentu (marco-comi untuk reproduksi backend/frontend, fdelbrayelle, MilosPaunovic/Coding-with-Adam untuk board assignment). Kontestan yang kalah biasanya mengklaim berjam-jam/berhari-hari setelah pemenang, tetapi klaim paling awal tidak selalu menang bila pengklaim sudah punya issue aktif lain: MilosPaunovic dan Coding-with-Adam berulang kali menunda assignment dengan aturan satu issue sekaligus untuk kontributor baru (#19447, #18091, #22487, #21098). Klaim juga tidak wajib: SwapnilKachare7 (#22939) dan amalsaidov (#19905) menang dengan PR langsung tanpa klaim komentar.",
+    "assign": "Assignment dilakukan manual oleh maintainer (marco-comi, MilosPaunovic, Coding-with-Adam, fdelbrayelle), sering segera setelah komentar reproduksi marco-comi atau setelah pengklaim menyatakan akan menunggu sampai triaged/backlog ('I'll wait until it is triaged and moved to the backlog' NimeshXTV #23411; 'once a maintainer confirms it' Ankith-m1006 #21483). Assignment tidak stabil: marco-comi/Fdelbrayelle/MilosPaunovic meng-unassign assignee yang tidak membuka PR setelah beberapa minggu (#21197 Abhishek-B-R, #19905 nashdev97, #19447 sameerstudiess-tech, #18091 mukeshr06) dan issue dibuka untuk pengklaim lain. Urutan assign dan PR bisa terbalik: PR Dev-Varshith #23627 dan mahesh-desu #22698 tercatat sebelum assignment di timeline, tetapi tetap di-merge setelah assignment tercatat.",
+    "pr": "PR dari assignee/pengklaim yang mengikuti spesifikasi komentar reproduksi maintainer adalah jalur menang (mis. evaluasi concurrencyLimit sekali per Loop run termasuk nested Loop di #19447, emit hari bukan minggu di TaskDuration.vue #21197, normalisasi input DATE/TIME untuk backfill #22959); PR pesaing yang kalah closed tidak di-merge tanpa merge oleh maintainer (#21200, #22470, #22858, #23103, #23670). PR reporter yang menunggu assignment tercatat menang di #23245, #23411, #21483, #21598, #22959.",
+    "close": "Issue completed ditutup oleh merger pada timestamp merge (loicmathieu, elevatebart, Piyush-r-bhaskar, AcevedoR, flcarre, MilosPaunovic, Malaydewangan09), bukan oleh pengklaim yang menekan close manual. Pengecualian: #14056 ditutup nkwiatkowski sebagai sudah fixed di versi supported dengan PR assignee tidak di-merge; #21699 ditutup fhussonnois sendiri setelah self-merge PR-nya. Komentar QA pasca-merge oleh zwaneldmz/Pradumnasaraf tidak menutup issue."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Dev-Varshith",
+      "quote": "Hi team, I would like to work on this issue.",
+      "issue_number": 23584,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/23584",
+      "pr_number": 23627,
+      "pr_url": "https://github.com/kestra-io/kestra/pull/23627"
+    },
+    {
+      "author_login": "kishanpatelp1",
+      "quote": "I'm interested in working on this issue .",
+      "issue_number": 23452,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/23452",
+      "pr_number": 23472,
+      "pr_url": "https://github.com/kestra-io/kestra/pull/23472"
+    },
+    {
+      "author_login": "NimeshXTV",
+      "quote": "I’d be happy to work on this issue.",
+      "issue_number": 23411,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/23411",
+      "pr_number": 23464,
+      "pr_url": "https://github.com/kestra-io/kestra/pull/23464"
+    },
+    {
+      "author_login": "Chanuth412-pixel",
+      "quote": "I'd like to work on a fix for this. Could I be assigned?",
+      "issue_number": 23245,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/23245",
+      "pr_number": 23516,
+      "pr_url": "https://github.com/kestra-io/kestra/pull/23516"
+    },
+    {
+      "author_login": "Triyaambak",
+      "quote": "Hi , is it possible for me to work on this issue ? Thank you",
+      "issue_number": 22724,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/22724",
+      "pr_number": 23522,
+      "pr_url": "https://github.com/kestra-io/kestra/pull/23522"
+    },
+    {
+      "author_login": "badhope",
+      "quote": "I'd like to take this one.",
+      "issue_number": 22711,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/22711",
+      "pr_number": 23016,
+      "pr_url": "https://github.com/kestra-io/kestra/pull/23016"
+    },
+    {
+      "author_login": "Asymtode712",
+      "quote": "@loicmathieu @MilosPaunovic i would like to work on this, could you please assign it to me",
+      "issue_number": 22487,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/22487",
+      "pr_number": 22511,
+      "pr_url": "https://github.com/kestra-io/kestra/pull/22511"
+    },
+    {
+      "author_login": "Asymtode712",
+      "quote": "@marco-comi @loicmathieu I would like to fix this, could you please assign me this issue",
+      "issue_number": 22885,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/22885",
+      "pr_number": 22909,
+      "pr_url": "https://github.com/kestra-io/kestra/pull/22909"
+    },
+    {
+      "author_login": "Asymtode712",
+      "quote": "@Todo-bai I would like to fix this, can you please assign me this issue",
+      "issue_number": 21609,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/21609",
+      "pr_number": 21720,
+      "pr_url": "https://github.com/kestra-io/kestra/pull/21720"
+    },
+    {
+      "author_login": "Ankith-m1006",
+      "quote": "This is my own report, and I'd like to fix it myself once a maintainer confirms it.",
+      "issue_number": 21483,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/21483",
+      "pr_number": 21867,
+      "pr_url": "https://github.com/kestra-io/kestra/pull/21867"
+    },
+    {
+      "author_login": "mahesh-desu",
+      "quote": "Hi @marco-comi, I'd like to work on this one.",
+      "issue_number": 21197,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/21197",
+      "pr_number": 22698,
+      "pr_url": "https://github.com/kestra-io/kestra/pull/22698"
+    },
+    {
+      "author_login": "Pranay623",
+      "quote": "@flcarre can you assign this issue to me !",
+      "issue_number": 21098,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/21098",
+      "pr_number": 21766,
+      "pr_url": "https://github.com/kestra-io/kestra/pull/21766"
+    },
+    {
+      "author_login": "Rithik-93",
+      "quote": "@MilosPaunovic  I reproduced this on `develop`, found the cause, and have a fix ready locally.",
+      "issue_number": 18091,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/18091",
+      "pr_number": 22916,
+      "pr_url": "https://github.com/kestra-io/kestra/pull/22916"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "nisarg0606",
+      "quote": "Hi! I'd like to work on this one. I'm planning to fix how the total count is calculated when the requested page is past the end. Could you assign it to me?",
+      "issue_number": 23584,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/23584",
+      "outcome": "Kalah klaim: Dev-Varshith di-assign MilosPaunovic pada 2026-12-09 dan PR #23627 di-merge loicmathieu; tidak ada PR cross-reference dari nisarg0606 di timeline."
+    },
+    {
+      "author_login": "Harshitranjan07",
+      "quote": "Could you assign this to me? I’d like to preserve the filtered total on out-of-range pages in H2 and PostgreSQL and add regression tests for both.",
+      "issue_number": 23584,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/23584",
+      "outcome": "Kalah klaim pada hari yang sama dengan nisarg0606; Dev-Varshith yang di-assign dan PR-nya di-merge, PR pesaing kartikbhai23 #23670 closed tidak di-merge."
+    },
+    {
+      "author_login": "maltheshhh",
+      "quote": "Hey @fdelbrayelle Assign me once it's avaialable after review thnks !!",
+      "issue_number": 21699,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/21699",
+      "outcome": "Reporter meminta assign setelah review, tetapi issue akhirnya di-assign ke fhussonnois oleh fhussonnois sendiri pada 2026-11-30 dan PR #23281 di-merge fhussonnois sendiri (resolver core/self-merge, dikeluarkan dari sukses eksternal)."
+    },
+    {
+      "author_login": "ANAMASGARD",
+      "quote": "please i want to work on it can it be assigned to me",
+      "issue_number": 22711,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/22711",
+      "outcome": "Di-assign marco-comi pada 2026-11-16 lalu di-unassign pada menit yang sama; assignment berpindah ke Chanuth412-pixel, dan akhirnya badhope yang PR-nya di-merge."
+    },
+    {
+      "author_login": "Chanuth412-pixel",
+      "quote": "I found and reported this issue because I wanted to fix it myself. I'd like to be assigned once the maintainers approve it.",
+      "issue_number": 22711,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/22711",
+      "outcome": "Reporter-fix gagal: PR #22858 closed tidak di-merge (penulis menyatakan fork-nya rusak), lalu badhope mengambil alih dan PR #23016 di-merge AcevedoR."
+    },
+    {
+      "author_login": "thesauravpoddar",
+      "quote": "can you please assign this to me",
+      "issue_number": 22959,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/22959",
+      "outcome": "Kalah klaim: Coding-with-Adam meng-assign reporter NotAditya01 pada 2026-11-26 dan PR #23187 milik reporter di-merge Piyush-r-bhaskar."
+    },
+    {
+      "author_login": "SankalpPandey-56",
+      "quote": "hi maintainers, could you please assign this issue to me? would like to work on fixing the date and time input normalization for backfills",
+      "issue_number": 22959,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/22959",
+      "outcome": "PR #23103 closed tidak di-merge; reporter NotAditya01 yang di-assign dan PR #23187-nya di-merge."
+    },
+    {
+      "author_login": "CodewithJha",
+      "quote": "Hi @marco-comi, thanks for reproducing it. I'd like to take this one.",
+      "issue_number": 22939,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/22939",
+      "outcome": "Kalah klaim tanpa pernah di-assign: SwapnilKachare7 membuka PR #22998 tanpa klaim di komentar dan di-merge elevatebart."
+    },
+    {
+      "author_login": "victrvondoom",
+      "quote": "Hi @Pradumnasaraf — I’d add a regression case for a STRING approval input with a default and `commentRequired: ALWAYS`",
+      "issue_number": 22885,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/22885",
+      "outcome": "Kalah klaim: marco-comi meng-assign Asymtode712 (pengklaim lebih awal) dan PR #22909 di-merge elevatebart; victrvondoom tidak punya PR cross-reference."
+    },
+    {
+      "author_login": "Yash-2003P",
+      "quote": "Hi , @fdelbrayelle  Can I be assigned this issue if not assigned to anyone , I would like to work and get it done if applicable.",
+      "issue_number": 14056,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/14056",
+      "outcome": "Di-assign fdelbrayelle pada 2026-09-23, PR #19846 closed tidak di-merge pada 2026-12-11; nkwiatkowski menutup issue sebagai versi tidak didukung yang sudah fixed di versi supported, bukan via merge PR-nya."
+    },
+    {
+      "author_login": "NimeshXTV",
+      "quote": "Hi! I’d like to work on this issue. Would you mind assigning it to me?",
+      "issue_number": 19447,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/19447",
+      "outcome": "Ditunda MilosPaunovic karena sudah punya issue lain (aturan satu issue sekaligus untuk kontributor baru); setelah assignee berikutnya stuck dan di-unassign, issue diselesaikan PR core tchiotludo #23048 (di-merge AcevedoR) dan maxwo #23066 self-merge, bukan PR-nya."
+    },
+    {
+      "author_login": "sameerstudiess-tech",
+      "quote": "Hi! I'd like to work on this issue. Could you please assign it to me?",
+      "issue_number": 19447,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/19447",
+      "outcome": "Di-assign Coding-with-Adam pada 2026-10-13, lalu di-unassign marco-comi pada 2026-11-09 karena tidak ada update/PR; tidak ada PR cross-reference darinya."
+    },
+    {
+      "author_login": "nashdev97",
+      "quote": "Kindly assign me this, i will be ready with PR in ETA 48 Hours.",
+      "issue_number": 19905,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/19905",
+      "outcome": "Di-assign Coding-with-Adam pada 2026-09-30, di-unassign marco-comi pada 2026-11-04 karena tidak ada PR terbuka; PR pesaing GauravPatil2515 #22470 juga closed tidak di-merge, amalsaidov #22524 yang di-merge tanpa klaim komentar."
+    },
+    {
+      "author_login": "mukeshr06",
+      "quote": "Hi! I'd like to work on this issue.",
+      "issue_number": 18091,
+      "issue_url": "https://github.com/kestra-io/kestra/issues/18091",
+      "outcome": "Di-assign MilosPaunovic pada 2026-08-13; PR #18167 memang di-merge elevatebart tetapi hanya test dan issue dibuka lagi setelah QA Pradumnasaraf menunjukkan bug masih ada, lalu mukeshr06 di-unassign 2026-11-16 dan Rithik-93 menyelesaikan via PR #22916."
+    }
+  ],
+  "steps": [
+    "Sebelum mengklaim, cek apakah kamu sudah punya satu issue Kestra yang masih di-assign ke kamu: maintainer board (MilosPaunovic, Coding-with-Adam) menolakmu secara eksplisit bila ya (#19447, #18091, #21098) dan menyuruh menyelesaikan yang lama dulu.",
+    "Klaim dengan satu komentar pendek yang menyebut issue-nya dan meminta assignment, tag maintainer yang aktif di issue itu (di sampel: marco-comi untuk reproduksi, fdelbrayelle/MilosPaunovic/Coding-with-Adam untuk assignment); klaim berbondong-bondong berjam-jam setelah orang lain di Hacktoberfest hampir selalu kalah (#23584, #22959, #22939).",
+    "Tunggu assignment (atau konfirmasi maintainer bahwa issue sudah triaged/ready for contribution) sebelum membuka PR bila kamu reporter atau diminta menunggu secara eksplisit; pola menunggu itu yang menang di #23411 dan #21483, sedangkan PR yang dibuka assignee stuck tanpa update berujung unassign massal oleh marco-comi/MilosPaunovic.",
+    "Ikuti spesifikasi di komentar reproduksi maintainer secara harfiah, termasuk file dan edge case yang disebut (TaskDuration.vue P2W→P14D #21197; FlowTriggers.vue/TriggersManage.vue cleanBackfill vs normalizeInputValues #22959; evaluasi sekali per Loop termasuk nested #19447) dan sebutkan file test regresi yang akan ditambah seperti contoh mahesh-desu (TaskDuration.spec.ts).",
+    "Bila sudah terlanjur membuka PR sebelum assignment tercatat, tetap minta assignment di komentar PR/issue dan jangan buka PR kedua yang bersaing: PR pesaing yang kalah (#23103, #23670, #21200, #22470) semuanya closed tidak di-merge ketika PR pemenang di-merge, dan issue ditutup oleh merger, bukan oleh penulis PR."
+  ],
+  "caveats": [
+    "Sampel adalah 20 issue closed terbaru berlabel 'good first issue' by updated desc (Okt-Des 2026), semuanya completed; tidak ada issue not_planned/stale di sampel terbaru ini sehingga pola stale-bot tidak teramati di jendela ini.",
+    "Status 'core' kontributor disimpulkan dari peran yang terlihat di timeline (self-assign/self-merge, aktor assignment/merging berulang, komentar reproduksi maintainer) bukan dari daftar member resmi; fhussonnois, tchiotludo, dan maxwo dikeluarkan dari sukses eksternal karena self-merge/resolver core.",
+    "Dua reporter-fix menang tanpa komentar klaim (NotAditya01 di #21598 dan #22959) sehingga tidak mempunyai quote klaim verbatim dan sengaja tidak dimasukkan ke successful_claims; amalsaidov (#19905) dan SwapnilKachare7 (#22939) juga menang tanpa klaim komentar sehingga tidak masuk daftar sukses.",
+    "Urutan waktu PR vs assignment berdasarkan timestamp timeline GitHub; pada #23584 dan #21197 PR cross-reference tercatat sebelum event assigned, kemungkinan assignment verbal di komentar mendahului event atau PR dibuka antisipatif.",
+    "Kasus #19447 mempunyai dua PR merged (tchiotludo #23048 di-merge AcevedoR dan maxwo #23066 self-merge) untuk spec yang sama, sehingga pemenangnya bersifat core bukan klaim eksternal mana pun.",
+    "Search API sempat mengembalikan 403 rate-limit sekunder pada beberapa label saat fetch awal; recount terpisah dengan jeda mengonfirmasi label-label tersebut total 0, dan hanya 'good first issue' (1486) yang berisi sampel."
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "version": 4,
+  "repo": "tensorflow/tfjs",
+  "sample_scope": "Search API per label (repo:tensorflow/tfjs is:issue is:closed, sort updated desc, per_page 20, pace 2.2s, retry 403 backoff): 'good first issue' total=23 fetched=20; 'beginner-friendly'=0; 'beginner'=0; 'easy'=0; 'easy pickings'=0; 'first-timers-only'=0; 'starter'=0; 'help wanted'=0; 'good-first-issue' 403 exhausted on paced retries then verified total=0 on later retry. Union labelled=20, no fallback (<8 tidak tercapai). Sample newest 20 by updated_at: [322,1165,1238,822,1085,1100,1697,1969,5134,59,1222,1262,117,1393,1326,1070,1083,311,442,538]. Per issue dibaca semua comment, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan PR cross-ref di tensorflow/tfjs; PR yang hanya disebut di komentar dan PR era repo terpisah (tfjs-core/tfjs-layers/tfjs-data/tfjs-models) juga di-fetch untuk klasifikasi tetapi tidak dihitung sebagai successful_claims in-repo.",
+  "sampled_issue_numbers": [
+    322,
+    1165,
+    1238,
+    822,
+    1085,
+    1100,
+    1697,
+    1969,
+    5134,
+    59,
+    1222,
+    1262,
+    117,
+    1393,
+    1326,
+    1070,
+    1083,
+    311,
+    442,
+    538
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel adalah klaim verbal di komentar, bukan assignment GitHub kepada pengklaim eksternal: newcomer bertanya 'is this open / can I take this' lalu maintainer/pelapor membalas lisan seperti 'go for it', 'Please go ahead', atau 'It's all yours', dan newcomer langsung membuka PR. Assignee pada timeline justru berotasi di kalangan core (mis. #1100 caisq->bileschi->jinjingforever, #1165 caisq lalu gaikwadrahul8, #1085 nkreeger->kangyizhang->pyu10055) sementara pengklaim luar seperti Suhasnama, sourabh112, duhaime, atau dhirensr tidak pernah di-assign. Gerbang nyatanya adalah izin/ulasan maintainer yang disebut di thread dan merger core/assignee, bukan label claim. Takeover terjadi bila pengklaim pertama diam: di #1326 caisq secara eksplisit mengalihkan dari arp95 ke WenheLI setelah 2 hari tanpa balasan, di #5134 himanshu007-creator yang pertama menyatakan sedang bekerja digantikan raffizulvian yang PR-nya merged, dan di #1969 PR Kriyszig tertutup unmerged lalu PR portingan DirkToewe yang merged. Sebagian sampel lama ditutup tanpa resolusi dari pengklaim luar: #1165 dan #1238 ditutup github-actions[bot] sebagai stale meski ada PR eksternal yang stuck, #59 dan #822 ditutup maintainer sebagai sudah usang/sudah diimplementasikan di tempat lain, dan beberapa fix adalah core self-merge atau reporter-fix tanpa klaim sehingga tidak dihitung sebagai keberhasilan eksternal.",
+  "how_take": {
+    "claim": "Klaim dilakukan lewat komentar langsung di issue, biasanya bertanya apakah issue masih terbuka dan menyebut maintainer terkait, lalu menunggu balasan lisan. Contoh berhasil: DCtheTall di #1262 dan sourabh112 di #1100; contoh izin eksplisit: annxingyuan 'Fantastic! It's all yours :)' kepada Kriyszig di #1969 dan caisq 'Please go ahead' kepada Sreejan100 di #1238. Tidak ditemukan perintah /assign atau bot claim; balasan maintainer-lah yang berfungsi sebagai izin.",
+    "assign": "Assignment GitHub tidak diberikan kepada pengklaim eksternal dalam sampel ini. Timeline menunjukkan assignee core yang dipegang/dioper maintainer: #1262 annxingyuan/tafsiri, #1100 caisq->bileschi->jinjingforever (jinjingforever kemudian me-merge PR sourabh112), #1238 caisq lalu di-unassign saat Sreejan100 diberi izin lisan, kemudian gaikwadrahul8 di 2023. Artinya assignee adalah reviewer/penanggung jawab core, bukan bukti newcomer memegang issue.",
+    "pr": "PR dibuka setelah izin lisan dan merged oleh core/assignee, bukan oleh pengklaim: #2140 DCtheTall merged annxingyuan, #5524 sourabh112 merged jinjingforever, #5308 raffizulvian merged lina128 (pelapor), #2226 DirkToewe merged annxingyuan. Kegagalan tipikal adalah PR stuck/closed unmerged lalu superseded (#2155 Kriyszig, #5547/#5549 Sreejan100, #2848 dhirensr) atau pengklaim pertama tidak menghasilkan PR sehingga diambil alih (#5134, #1326). Beberapa PR pemenang tidak punya klaim sama sekali (mis. Lewuathe #1222/tfjs-core#1612, jgartman #1070/tfjs-core#1484) sehingga tidak dicatat sebagai successful_claims.",
+    "close": "Penutupan tidak selalu berarti merged karena klaim newcomer. Pola penutup: maintainer/assignee menutup setelah PR terkait merged (annxingyuan di #1262, lina128 di #5134, rthadur di #1969/#1100), maintainer menutup sebagai usang/tidak diperlukan/sudah ada di tempat lain (#59, #822, #1085), atau github-actions[bot] menutup sebagai stale setelah 7 hari tanpa aktivitas (#1165, #1238 pada 2023). Core self-merge yang dikeluarkan dari hitungan berhasil: #1393 kangyizhang author=merged_by di tfjs-data#191, #1083 nkreeger self-merge di tfjs-core#1493, dan PR resolusi #1697 tfjs#3238 oleh tafsiri author=merged_by. Reporter-fix #538 justadudewhohacks (issue author = PR author, tfjs-core#1186, tanpa komentar klaim) juga tidak dihitung sebagai klaim eksternal."
+  },
+  "successful_claims": [
+    {
+      "author_login": "DCtheTall",
+      "quote": "Hey all, is this issue still open? Are you accepting contributions for this?",
+      "issue_number": 1262,
+      "issue_url": "https://github.com/tensorflow/tfjs/issues/1262",
+      "pr_number": 2140,
+      "pr_url": "https://github.com/tensorflow/tfjs/pull/2140"
+    },
+    {
+      "author_login": "sourabh112",
+      "quote": "Hi @bileschi, If no one else is working on it. Can I take this issue?",
+      "issue_number": 1100,
+      "issue_url": "https://github.com/tensorflow/tfjs/issues/1100",
+      "pr_number": 5524,
+      "pr_url": "https://github.com/tensorflow/tfjs/pull/5524"
+    },
+    {
+      "author_login": "raffizulvian",
+      "quote": "Hi everyone! Is anyone working on this issue? If not, can I work on this issue? I would be very happy if I could help. @lina128",
+      "issue_number": 5134,
+      "issue_url": "https://github.com/tensorflow/tfjs/issues/5134",
+      "pr_number": 5308,
+      "pr_url": "https://github.com/tensorflow/tfjs/pull/5308"
+    },
+    {
+      "author_login": "DirkToewe",
+      "quote": "Okay, will do as soon as I can.",
+      "issue_number": 1969,
+      "issue_url": "https://github.com/tensorflow/tfjs/issues/1969",
+      "pr_number": 2226,
+      "pr_url": "https://github.com/tensorflow/tfjs/pull/2226"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "himanshu007-creator",
+      "quote": "Hi ! i would like to work on this issue",
+      "issue_number": 5134,
+      "issue_url": "https://github.com/tensorflow/tfjs/issues/5134",
+      "outcome": "Klaim pertama dibalas lina128 dan ia menyatakan sedang mengerjakan, tetapi tidak ada PR darinya di thread; raffizulvian mengambil alih dan PR #5308 miliknya yang merged (digabung lina128). Stall tanpa PR berujung superseded."
+    },
+    {
+      "author_login": "Kriyszig",
+      "quote": "Is this issue taken?",
+      "issue_number": 1969,
+      "issue_url": "https://github.com/tensorflow/tfjs/issues/1969",
+      "outcome": "annxingyuan menjawab 'It's all yours', PR #2155 milik Kriyszig closed unmerged; DirkToewe memporting pendekatan lain menjadi PR #2226 yang merged (annxingyuan), issue baru ditutup rthadur 2021 sebagai related PR merged."
+    },
+    {
+      "author_login": "arp95",
+      "quote": "@caisq interested in this. Can you tell the starting point where I can start working on it?",
+      "issue_number": 1326,
+      "issue_url": "https://github.com/tensorflow/tfjs/issues/1326",
+      "outcome": "caisq memberi panduan file noise.ts, lalu WenheLI 'take over' setelah arp95 tidak membalas 2 hari (komentar caisq eksplisit); PR #498 WenheLI di repo lama tfjs-layers merged oleh caisq."
+    },
+    {
+      "author_login": "Sreejan100",
+      "quote": "@caisq @davidsoergel  I want to contribute in this. It would be my first open source contribution. Can I start working?",
+      "issue_number": 1238,
+      "issue_url": "https://github.com/tensorflow/tfjs/issues/1238",
+      "outcome": "caisq menyetujui ('Please go ahead'), PR #5547 closed unmerged dan #5549 tetap open unmerged; issue kemudian ditutup github-actions[bot] sebagai stale (2023-09-21), bukan karena merged."
+    },
+    {
+      "author_login": "dhirensr",
+      "quote": "@nsthorat @duhaime : i have sent a PR for this issue https://github.com/tensorflow/tfjs/pull/2848 Please review and let me know",
+      "issue_number": 1165,
+      "issue_url": "https://github.com/tensorflow/tfjs/issues/1165",
+      "outcome": "PR #2848 tidak merged (masih open saat fetch) dan issue ditutup github-actions[bot] sebagai stale pada 2023-09-27 setelah komentar 2023 menyebut error sudah diperbaiki di versi lain; tidak ada claim->merged chain."
+    }
+  ],
+  "steps": [
+    "Tanya izin secara eksplisit di thread issue dengan menyebut maintainer/pelapor yang aktif di issue itu (pola berhasil: DCtheTall ke maintainer #1262, sourabh112 ke bileschi #1100), lalu tunggu balasan 'go ahead' sebelum membuka PR; jangan mengandalkan tombol assign, karena assignee di repo ini adalah core reviewer.",
+    "Ikuti pointer file/repo yang diberikan maintainer di thread (mis. CONTRIBUTING_MISSING_OP.md untuk missing op #5134, tfjs-layers/src/engine/training.ts untuk error-message #1100/#1165) dan cantumkan PR di komentar issue agar cross-reference timeline terbentuk.",
+    "Jaga momentum setelah klaim pertama: di #1326 takeover diizinkan hanya setelah 2 hari diam dan di #5134 pengklaim pertama yang tidak membuka PR digantikan; posting update/P PR segera dan balas review merger (sering assignee seperti annxingyuan/jinjingforever/lina128), bukan sekadar menyatakan niat.",
+    "Periksa repo asal PR dari html_url cross-reference: banyak fix era lama berada di repo terpisah tensorflow/tfjs-core, tfjs-layers, tfjs-data, atau tfjs-models (mis. #1326, #442, #1222), jadi verifikasi merged di repo yang benar sebelum mengklaim issue tensorflow/tfjs selesai.",
+    "Jangan biarkan thread diam sampai stale-bot bertindak: #1165 dan #1238 ditutup github-actions[bot] setelah label stale 7 hari meski sudah ada PR eksternal stuck (#2848, #5549); bila PR tertahan, ping reviewer/assignee core di issue dan sebutkan blocker-nya."
+  ],
+  "caveats": [
+    "Skew waktu besar: sampel 'newest by updated' didominasi issue lama (dibuat 2018-2021) yang terangkat oleh label staf, rotasi assignee core 2019/2021, dan stale-bot sweep 2023 (#1165, #1238); bukan kohort newcomer terkini.",
+    "Label 'good-first-issue' sempat 403 exhaust pada retry berjenjang lalu terverifikasi total=0 pada retry berikutnya; label lain 0 dari Search API. Hanya label 'good first issue' (total 23) yang terisi.",
+    "Status core disimpulkan secara perilaku dari authorAssociation, peran assigner/merger/closer, dan pola self-assign/self-merge; endpoint collaborators tidak dipakai.",
+    "PR era monorepo terpisah di tensorflow/tfjs-core, tfjs-layers, tfjs-data, dan tfjs-models di-fetch untuk klasifikasi (mis. tfjs-core#1343 VariableVasasMT merged, tfjs-core#1180 zbouldyga merged setelah #1155 closed unmerged, tfjs-models#23 FenrirWillow closed unmerged) tetapi successful_claims hanya memuat chain klaim->PR merged di tensorflow/tfjs itu sendiri.",
+    "Contoh reporter-fix tanpa klaim (#538 justadudewhohacks, issue author=PR author di tfjs-core#1186) dan silent PR winners tanpa komentar klaim (#1070, #1222) sengaja tidak dihitung sebagai successful_claims; mereka hanya konteks di narrative/how_take.",
+    "Bot berperan sebagai penutup, bukan penyelesai: github-actions[bot] menutup #1165/#1238 sebagai stale; 'closed' pada issue-issue itu bukan bukti fix merged."
+  ]
+}

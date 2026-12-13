@@ -1,0 +1,207 @@
+{
+  "version": 4,
+  "repo": "yewstack/yew",
+  "sample_scope": "20 isu closed berlabel good first issue (terbaru berdasarkan updated desc per label yang dicari: good first issue, good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted); semua yang ditemukan berlabel 'good first issue'. Bukan fallback overall karena hasil labelled >= 8. Tiap isu dibaca penuh: semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference (digabung/di-merge oleh siapa).",
+  "sampled_issue_numbers": [
+    3213,
+    3517,
+    2197,
+    3212,
+    3225,
+    3124,
+    2758,
+    1843,
+    2572,
+    2602,
+    2531,
+    2144,
+    2358,
+    2323,
+    1122,
+    1263,
+    2176,
+    1346,
+    1421,
+    885
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan berbasis bukti: assignment formal hampir tidak dipakai untuk kontributor eksternal yang PR-nya digabung. Pada 19 dari 20 isu, assignees kosong di hasil akhir; satu-satunya assignee akhir adalah core voidpumpkin pada #1263 yang menyelesaikan sendiri. Maintainer eksplisit menyatakan assignment tidak diperlukan pada #3213 ('you can go ahead and pick it up, no worries about assigning it' dari ranile), dan kontributor yang berhasil umumnya langsung membuka PR kecil yang dibahas/digabung core: jellllly420 pada #3212 (PR #3255 digabung ranile setelah futur solo menyetujui usulan field is_breaking_change), lameferret pada #2358 (PR #2372 digabung voidpumpkin), mibes pada #2197 (PR #2856 digabung futursolo), dan andreasatle pada #2531, nicholasguyett pada #3124, serta tnyjhnsn pada #2323 yang semuanya tanpa klaim/assign di isu tetapi PR-nya digabung core. Ada juga reporter-fix: kulicuu melaporkan #2758 lalu PR #2759-nya digabung ranile, dan zahash melaporkan #2602 lalu PR #2603-nya digabung ranile. Klaim eksplisit justru sering gagal atau menghilang: captain-yossarian di-assign pada #1263 lalu mundur, tuckerthomas tidak menghasilkan PR selama ~15 bulan pada #1263, mkawalec mengklaim #1122 tanpa PR, thedanvail mengklaim #1346 lalu mundur karena di luar kemampuannya dan isu ditutup sebagai redirect ke gloo, dan nwneisen menyatakan ingin mengerjakan #1421 tanpa PR (PR parsial dari orang lain yang digabung). Penutup isu sering manual oleh core dan kadang jauh sesudah PR digabung (#3213 PR #3470/#3471 dari 2023 tetapi isu ditutup Madoshakalaka pada 2026; #3517 ditutup 2026 sebagai expected behavior). Isu yang diselesaikan core sendiri (mis. ranile #1843/#2817, WorldSEnder #2572/#2668, futursolo #2144/#2478, voidpumpkin #1263/#2178 dan #2176 ditutup sebagai sudah terdokumentasi) dikeluarkan dari successful_claims sesuai instruksi, demikian pula self-merge cecton #2563 pada #1843. Bot hanya muncul sebagai issuehunt-oss[bot] pada #1122/#1263 untuk funding, bukan sebagai pengambil klaim. PR stuck yang terlihat: IohannRabeson #2402 pada #1843 closed tanpa merge, serta cross-reference awal astraw #2984 pada #3212/#3213 closed tanpa merge sebelum PR lain berhasil.",
+  "how_take": {
+    "claim": "Komentar singkat opsional di isu, bukan gate. Sebagian kontributor berhasil tanpa klaim sama sekali (langsung PR); yang mengklaim biasanya menulis niat/pendekatan dalam 1-2 kalimat dan maintainer menjawab searah (contoh jellllly420 #3212, astrocephale #3213). Pelapor boleh langsung PR (reporter-fix kulicuu #2758, zahash #2602).",
+    "assign": "Assignment formal jarang dipakai dan secara eksplisit dinyatakan tidak perlu pada #3213. Satu-satunya jalur assign yang terlihat adalah #1263 era lama (captain-yossarian di-assign jstarry lalu mundur dan di-unassign; voidpumpkin core men-assign diri sendiri di akhir). Asumsi aman: jangan menunggu assign untuk membuka PR.",
+    "pr": "PR kecil dan spesifik yang menautkan isu (Fixes/Closes #) dan digabung (merge) oleh core: ranile, futursolo, siku2, voidpumpkin, Madoshakalaka, WorldSEnder. Topik yang terbukti digabung eksternal: changelog tool (#3255), examples komunikasi (#2856) dan counter fungsional (#2603), tutorial pin versi 0.19 (#2542), example todomvc (#3281), link pub_sub (#2332), dan ekspor prelude satu baris (#2372).",
+    "close": "Isu umumnya ditutup manual oleh core setelah PR digabung (ranile/futursolo/siku2/Madoshakalaka), kadang lama sesudahnya; penutupan tidak selalu otomatis dari kata kunci PR. Beberapa isu ditutup tanpa PR sama sekali sebagai already-documented/not-a-bug/redirect upstream (#2176, #3225, #3517, #1346)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "astrocephale",
+      "quote": "I'm quite new to rust, but having explored the code a little, I'm fairly confident I can resolve this.",
+      "issue_number": 3213,
+      "issue_url": "https://github.com/yewstack/yew/issues/3213",
+      "pr_number": 3471,
+      "pr_url": "https://github.com/yewstack/yew/pull/3471"
+    },
+    {
+      "author_login": "Gauravpadam",
+      "quote": "For now, I'll link a migrate from 0.20.0 to 0.21.0",
+      "issue_number": 3213,
+      "issue_url": "https://github.com/yewstack/yew/issues/3213",
+      "pr_number": 3470,
+      "pr_url": "https://github.com/yewstack/yew/pull/3470"
+    },
+    {
+      "author_login": "jellllly420",
+      "quote": "Hello, I'm new to Yew and I'd like to work on this issue.",
+      "issue_number": 3212,
+      "issue_url": "https://github.com/yewstack/yew/issues/3212",
+      "pr_number": 3255,
+      "pr_url": "https://github.com/yewstack/yew/pull/3255"
+    },
+    {
+      "author_login": "mibes",
+      "quote": "I've added some examples to demonstrate various ways of communicating between components in #2856.",
+      "issue_number": 2197,
+      "issue_url": "https://github.com/yewstack/yew/issues/2197",
+      "pr_number": 2856,
+      "pr_url": "https://github.com/yewstack/yew/pull/2856"
+    },
+    {
+      "author_login": "kulicuu",
+      "quote": "Before this change, the entire `render_gl` function was called every frame, calling redundant operations, hence inefficient.",
+      "issue_number": 2758,
+      "issue_url": "https://github.com/yewstack/yew/issues/2758",
+      "pr_number": 2759,
+      "pr_url": "https://github.com/yewstack/yew/pull/2759"
+    },
+    {
+      "author_login": "zahash",
+      "quote": "created a pr 2603",
+      "issue_number": 2602,
+      "issue_url": "https://github.com/yewstack/yew/issues/2602",
+      "pr_number": 2603,
+      "pr_url": "https://github.com/yewstack/yew/pull/2603"
+    },
+    {
+      "author_login": "andreasatle",
+      "quote": "The task was to fix the dependency in the tutorial to \"0.19\" to avoid compilation errors.",
+      "issue_number": 2531,
+      "issue_url": "https://github.com/yewstack/yew/issues/2531",
+      "pr_number": 2542,
+      "pr_url": "https://github.com/yewstack/yew/pull/2542"
+    },
+    {
+      "author_login": "nicholasguyett",
+      "quote": "Adds a wrapper for the `onedit` callback in the `entry` component function so that `edit_toggle`  is toggled when finalizing an edit.",
+      "issue_number": 3124,
+      "issue_url": "https://github.com/yewstack/yew/issues/3124",
+      "pr_number": 3281,
+      "pr_url": "https://github.com/yewstack/yew/pull/3281"
+    },
+    {
+      "author_login": "lameferret",
+      "quote": "the thing supposed to be done is `pub use crate::context::{ContextProvider, ContextHandle};` in `yew/src/lib.rs;379` ?",
+      "issue_number": 2358,
+      "issue_url": "https://github.com/yewstack/yew/issues/2358",
+      "pr_number": 2372,
+      "pr_url": "https://github.com/yewstack/yew/pull/2372"
+    },
+    {
+      "author_login": "tnyjhnsn",
+      "quote": "This new link points to the pub_sub example for Version 0.19.3",
+      "issue_number": 2323,
+      "issue_url": "https://github.com/yewstack/yew/issues/2323",
+      "pr_number": 2332,
+      "pr_url": "https://github.com/yewstack/yew/pull/2332"
+    },
+    {
+      "author_login": "vishalsodani",
+      "quote": "Fixes one of the tasks mentioned in #1421",
+      "issue_number": 1421,
+      "issue_url": "https://github.com/yewstack/yew/issues/1421",
+      "pr_number": 1437,
+      "pr_url": "https://github.com/yewstack/yew/pull/1437"
+    },
+    {
+      "author_login": "mc1098",
+      "quote": "Only covers part of #1421;",
+      "issue_number": 1421,
+      "issue_url": "https://github.com/yewstack/yew/issues/1421",
+      "pr_number": 1916,
+      "pr_url": "https://github.com/yewstack/yew/pull/1916"
+    },
+    {
+      "author_login": "Foo-x",
+      "quote": "Fixed broken links in README.",
+      "issue_number": 1421,
+      "issue_url": "https://github.com/yewstack/yew/issues/1421",
+      "pr_number": 1926,
+      "pr_url": "https://github.com/yewstack/yew/pull/1926"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "captain-yossarian",
+      "quote": "I will take it if you don't mind",
+      "issue_number": 1263,
+      "issue_url": "https://github.com/yewstack/yew/issues/1263",
+      "outcome": "Di-assign jstarry, lalu mundur sendiri ('Sorry guys, but I can't work on this issue.'); di-unassign 2020-05-30, tanpa PR."
+    },
+    {
+      "author_login": "tuckerthomas",
+      "quote": "Any chance I can take a look at this?",
+      "issue_number": 1263,
+      "issue_url": "https://github.com/yewstack/yew/issues/1263",
+      "outcome": "Disetujui jstarry dan menjawab 'Sounds good, I'll see what I can do', tanpa PR; activity berhenti ~15 bulan sampai core mengambil alih (voidpumpkin, PR #2178)."
+    },
+    {
+      "author_login": "mkawalec",
+      "quote": "claiming this as well",
+      "issue_number": 1122,
+      "issue_url": "https://github.com/yewstack/yew/issues/1122",
+      "outcome": "Tanpa PR dari mkawalec di timeline; isu kemudian diselesaikan PR core futursolo #2318."
+    },
+    {
+      "author_login": "thedanvail",
+      "quote": "I'm going to start taking a look at this",
+      "issue_number": 1346,
+      "issue_url": "https://github.com/yewstack/yew/issues/1346",
+      "outcome": "Mengundurkan diri: 'just beyond my skill level right now'; isu ditutup core sebagai redirect ke gloo, tanpa PR yew yang digabung."
+    },
+    {
+      "author_login": "nwneisen",
+      "quote": "I'd like to work on this as a way to start getting familiar with the project.",
+      "issue_number": 1421,
+      "issue_url": "https://github.com/yewstack/yew/issues/1421",
+      "outcome": "Tanpa PR dari nwneisen; PR yang digabung datang dari kontributor lain (vishalsodani #1437, mc1098 #1916, Foo-x #1926)."
+    },
+    {
+      "author_login": "spanishpear",
+      "quote": "I'll make a PR to update the pub_sub example to target an",
+      "issue_number": 2323,
+      "issue_url": "https://github.com/yewstack/yew/issues/2323",
+      "outcome": "PR yang digabung bukan dari pelapor, melainkan tnyjhnsn #2332."
+    },
+    {
+      "author_login": "IohannRabeson",
+      "quote": "Allow to pass `Cow<'static, str>` as attribute value.",
+      "issue_number": 1843,
+      "issue_url": "https://github.com/yewstack/yew/issues/1843",
+      "outcome": "PR #2402 closed tanpa merge (stuck/abandoned); isu 1843 akhirnya diselesaikan PR core ranile #2817."
+    }
+  ],
+  "steps": [
+    "Langsung kerjakan dan buka PR kecil tanpa menunggu assignment: maintainer menyatakan assignment tidak diperlukan pada #3213, dan hampir semua PR eksternal yang digabung (mis. #3281, #2542, #2332) berangkat dari isu tanpa assignee.",
+    "Pilih permukaan yang terbukti dimerge untuk kontributor eksternal: tools/changelog (tambah kategori breaking-changes, #3212/#3255), examples/ (komunikasi komponen #2197/#2856, counter fungsional #2602/#2603, perbaikan entry callback di function_todomvc #3124/#3281), dan dokumen website/tutorial (pin versi 0.19 #2531/#2542, link pub_sub berversi #2323/#2332).",
+    "Tulis komentar klaim super-singkat berisi pendekatan teknis, bukan sekadar 'saya ambil': pola yang disetujui core adalah jellllly420 mengusulkan field is_breaking_change pada LogLine di #3212 lalu futursolo membalas 'I think your implementation looks good' sebelum PR.",
+    "Cantumkan Fixes/Closes #nomor secara eksplisit di body PR dan sebut perubahan file/fungsi yang disentuh; penutupan isu di repo ini sering manual oleh core (bahkan #3213 baru ditutup 2026), jadi tautan PR-ke-isu adalah bukti utama penyelesaian.",
+    "Periksa dulu apakah tiket benar-benar milik Yew, bukan upstream: #3225 berakhir sebagai bug rustc, #3517 sebagai perilaku Trunk/server, dan #1346 dialihkan ke gloo. Menghabiskan PR pada tiket salah-repo terlihat sia-sia di sampel ini.",
+    "Jika sudah klaim/assign, beri update atau lepas dengan jelas bila mandek: captain-yossarian mundur eksplisit dan di-unassign di #1263, sedangkan klaim senyap tuckerthomas pada isu yang sama dibiarkan ~15 bulan sampai core mengambil alih."
+  ],
+  "caveats": [
+    "Sampel terurut updated desc sehingga berat ke isu lama yang baru disentuh core pada 2026 (#3213, #3517); label 'good first issue' pada #3517 baru ditambahkan Madoshakalaka tepat saat penutupan 2026, sehingga label bukan bukti tiket pemula yang aktif.",
+    "Banyak isu labelled diselesaikan core sendiri atau ditutup tanpa PR; successful_claims sengaja mengecualikan core resolvers (ranile, voidpumpkin, futursolo, WorldSEnder, siku2, Madoshakalaka) dan self-merge (cecton #2563), sehingga jumlah successful bukan tingkat keberhasilan keseluruhan repo.",
+    "Untuk kontributor PR-only (nicholasguyett, andreasatle, tnyjhnsn, vishalsodani, mc1098, Foo-x, kulicuu), tidak ada komentar klaim di isu; quote diambil verbatim dari body PR mereka masing-masing dan pola 'tanpa klaim' itu sendiri adalah temuan dominannya.",
+    "Kutipan Gauravpadam dan astrocephale sama-sama digabung core untuk isu yang sama (#3213, PR #3470 dan #3471); ranile bahkan berkomentar tanpa assign dan menyebut nama lain ('@paul-ohl, you can go ahead and pick it up'), jadi atribusi klaim per orang pada isu itu tidak rapi.",
+    "Timeline dibaca dari API timeline per_page=100 untuk tiap isu; tidak ada indikasi halaman tambahan yang terlewat pada isu-isu ini, tetapi jumlah komentar besar pada isu lama (#1263: 19 komentar) tetap dibaca penuh dari field comments."
+  ]
+}

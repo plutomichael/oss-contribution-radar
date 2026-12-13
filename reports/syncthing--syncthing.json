@@ -1,0 +1,138 @@
+{
+  "version": 4,
+  "repo": "syncthing/syncthing",
+  "sample_scope": "GitHub Search API via terminal python3 (PAT_GITHUB, pace 2.2s, retry 403/429; dua label sempat 403 lalu selesai, label lain 0 hasil): repo:syncthing/syncthing is:issue is:closed label beginner/helper (good first issue, good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted), sort=updated order=desc, per_page=20. Hanya 'good first issue' menghasilkan hasil (20 unik), label lain 0, sehingga 20 isu berlabel itu yang terbaru berdasarkan updated menjadi sampel (bukan fallback closed overall karena labelled >=8). Per isu dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference dalam repo ini (PR dari fork luar repo tidak dihitung).",
+  "sampled_issue_numbers": [
+    10099,
+    1248,
+    7115,
+    8972,
+    8103,
+    7787,
+    4824,
+    6527,
+    6807,
+    6565,
+    3620,
+    4703,
+    6679,
+    6564,
+    4935,
+    5162,
+    6530,
+    5979,
+    6190,
+    4819
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan BUKAN claim->assignment, melainkan 'klaim komentar opsional tanpa assignment, PR pertama yang merged menang'. Di 20 isu sampel tidak ada satu pun event ASSIGNED dan semua assignees selalu kosong, termasuk setelah klaim eksplisit: AudriusButkevicius menjawab klaim rjpruitt16 di #4824 dengan 'We don't assign tickets per-se. First PR to close it wins :)' dan imsodin/calmh menjawab klaim di #4703/#5979 dengan 'no permission required'. Klaim berhasil hanya bila pengklaim menindaklanjuti dengan PR yang merged oleh MEMBER (rjpruitt16 #4824/#6527, jedrzej-kula #4703 setelah PR pertamanya gagal, kroppt #5979 sebagai pengambil alih). Banyak penyelesaian justru tanpa klaim sama sekali: PR senyap Jaspitta #8972, steadytao #1248, jccroft1 #6807, artback #6679, marcusleg #6190. Sebaliknya klaim tanpa PR/stuck adalah kegagalan terbanyak (Paul-Stern, ahmedaabouzied, Kropekk, p0larstern, ruslanye). Penutupan oleh commit langsung MEMBER tanpa PR eksternal (mis. #10099, #7115, #8103, #6565) dan self-merge MEMBER (#6871 imsodin di #6807) dikeluarkan dari klaim berhasil. Bot hanya melabeli (st-review memberi frozen-due-to-age), bukan menyelesaikan; satu-satunya reporter yang juga mengklaim dan membuka PR adalah datasyncer di #7787 dan PR-nya tidak di-merge.",
+  "how_take": {
+    "claim": "Komentar singkat menyatakan minat/minta izin ('can I work on this?', 'I want to work on this. Assign it to me.') bersifat opsional dan tidak mengunci isu; maintainer biasanya membalas izin singkat ('no permission required') plus pointer file/fungsi spesifik, bukan assignment (bukti: #4824, #4703, #5979).",
+    "assign": "Tidak ada assignment di sampel: nol event ASSIGNED pada 20 isu dan assignees selalu kosong; aturan eksplisit maintainer di #4824 'We don't assign tickets per-se. First PR to close it wins :)'.",
+    "pr": "Jalur penyelesaian eksternal adalah PR yang di-merge MEMBER; pengambil bisa tanpa klaim pendahuluan (Jaspitta #8972, steadytao #1248) dan PR pertama yang gagal tidak menghalangi pengambil lain (urutan PR tak-merge lalu merged terlihat di #4703, #6807, #1248). PR memakai bantalan template Purpose/Testing/Screenshots dan commit berformat '(fixes #NNNN)'.",
+    "close": "Issue ditutup setelah PR merged (sering oleh MEMBER yang me-merge, kadang tertunda berminggu-minggu seperti #6527) atau ditutup langsung oleh MEMBER sebagai tidak dikerjakan; klaim saja tidak menutup dan tidak mencegah orang lain menyelesaikan."
+  },
+  "successful_claims": [
+    {
+      "author_login": "rjpruitt16",
+      "quote": "I want to work on this. Assign it to me.",
+      "issue_number": 4824,
+      "issue_url": "https://github.com/syncthing/syncthing/issues/4824",
+      "pr_number": 7017,
+      "pr_url": "https://github.com/syncthing/syncthing/pull/7017",
+      "outcome": "PR di-merge imsodin (MEMBER) 2020-11-10; klaim tidak menghasilkan assignment (tidak ada event ASSIGNED), maintainer menegaskan PR pertama yang menutup menang."
+    },
+    {
+      "author_login": "rjpruitt16",
+      "quote": "I would like to give it a shot",
+      "issue_number": 6527,
+      "issue_url": "https://github.com/syncthing/syncthing/issues/6527",
+      "pr_number": 6884,
+      "pr_url": "https://github.com/syncthing/syncthing/pull/6884",
+      "outcome": "PR di-merge AudriusButkevicius (MEMBER) 2020-08-24; issue ditutup imsodin tiga bulan kemudian dengan rujukan PR tersebut."
+    },
+    {
+      "author_login": "jedrzej-kula",
+      "quote": "Is this issue still open? And if so, can I work on it? I might need some help, since I'm new to the project",
+      "issue_number": 4703,
+      "issue_url": "https://github.com/syncthing/syncthing/issues/4703",
+      "pr_number": 6536,
+      "pr_url": "https://github.com/syncthing/syncthing/pull/6536",
+      "outcome": "PR pertamanya 6444 tertutup tanpa merge, lalu PR 6536 di-merge imsodin 2020-06-02 setelah imsodin menjawab 'no permission required'."
+    },
+    {
+      "author_login": "kroppt",
+      "quote": "Never contributed before, but I also took a look and was stumped.",
+      "issue_number": 5979,
+      "issue_url": "https://github.com/syncthing/syncthing/issues/5979",
+      "pr_number": 6310,
+      "pr_url": "https://github.com/syncthing/syncthing/pull/6310",
+      "outcome": "Mengambil alih setelah pengklaim sebelumnya menyerah; calmh memberi pointer lib/api/api.go, PR di-merge imsodin 2020-02-18 dan reporter andreymal menyetujui."
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Paul-Stern",
+      "quote": "If it is present and approved, I could try to fix it.",
+      "issue_number": 8972,
+      "issue_url": "https://github.com/syncthing/syncthing/issues/8972",
+      "outcome": "Mencoba branch dan dibimbing maintainer, lalu ditanya masih berencana atau tidak; tidak ada PR darinya di timeline, issue akhirnya ditutup PR 9472 oleh Jaspitta (pengambil tanpa komentar klaim)."
+    },
+    {
+      "author_login": "ahmedaabouzied",
+      "quote": "@calmh  Hey can I work on this ?",
+      "issue_number": 5979,
+      "issue_url": "https://github.com/syncthing/syncthing/issues/5979",
+      "outcome": "Mengaku tidak bisa menyelesaikan ('couldn't really figure it out') dan tidak membuka PR; diambil alih kroppt yang PR-nya di-merge."
+    },
+    {
+      "author_login": "datasyncer",
+      "quote": "I would like to tackle this, if possible.",
+      "issue_number": 7787,
+      "issue_url": "https://github.com/syncthing/syncthing/issues/7787",
+      "outcome": "PR 7799 miliknya tertutup tanpa merge dan issue (ia juga reporternya) ditutup calmh 'Closed per discussion in the PR'."
+    },
+    {
+      "author_login": "Kropekk",
+      "quote": "I'll try to fix it in the following days.",
+      "issue_number": 4935,
+      "issue_url": "https://github.com/syncthing/syncthing/issues/4935",
+      "outcome": "Tidak ada PR darinya di timeline; issue ditutup calmh 2020-05-12 sebagai tidak akan diimplementasikan karena atribut Windows tidak bisa disimpan lintas platform."
+    },
+    {
+      "author_login": "p0larstern",
+      "quote": "I would like to work on this issue if this is still open, but I am new to this community and I may need help.",
+      "issue_number": 5162,
+      "issue_url": "https://github.com/syncthing/syncthing/issues/5162",
+      "outcome": "Tidak ada PR darinya; tiga PR dari orang lain (5154, 6280, 6535) semuanya tertutup tanpa merge dan calmh menutup issue sebagai fitur yang tidak diinginkan berdasarkan diskusi PR."
+    },
+    {
+      "author_login": "ruslanye",
+      "quote": "Hello. I'd like to work on this issue. But I don't really understand how to recreate it. Can someone help me with it?",
+      "issue_number": 4819,
+      "issue_url": "https://github.com/syncthing/syncthing/issues/4819",
+      "outcome": "Tidak ada PR darinya; calmh menutup issue pada hari yang sama dengan penilaian perilaku saat ini sudah benar."
+    },
+    {
+      "author_login": "neevets",
+      "quote": "I’d like to explore handling the disconnect caused by a known upgrade restart differently from real network errors.",
+      "issue_number": 1248,
+      "issue_url": "https://github.com/syncthing/syncthing/issues/1248",
+      "outcome": "Tidak ada PR darinya di timeline; PR pendahulu 10511 (majiayu000) tertutup tanpa merge pada hari yang sama, lalu PR 10566 steadytao di-merge calmh."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: tulis klaim singkat di isu lalu langsung kerjakan; bila maintainer membalas pointer spesifik (mis. bagian listening di lib/api/api.go untuk #5979, controller+index AngularJS untuk #8972, cmd/ursrv untuk #7787), ikuti pointer itu sebagai arahan review.",
+    "Minta klarifikasi scope GUI sejak awal pada isu 'good first issue' lama (banyak berlabel frozen-due-to-age): di #8972 maintainer mengoreksi asumsi fungsi dan tab yang harus dibuka, di #4824 calmh/Audrius membatasi solusi agar tidak menambah field protokol — kesepakatan scope di komentar menentukan diterima/tidaknya PR.",
+    "Kirim PR dengan template repo: Purpose mengaitkan/(fixes #NNNN), Testing menjelaskan uji manual atau test yang ditiru dari fitur sejenis (rjpruitt16 meniru test trash-can untuk #6527), dan Screenshots untuk perubahan GUI. Untuk perubahan frontend, backend test tidak selalu diharapkan (#4824).",
+    "Perlakukan PR pertama sebagai bisa gagal/stuck: jedrzej-kula membuka PR 6444 yang gagal lalu PR 6536 yang merged untuk isu yang sama (#4703), jccroft1 mengganti 6811 dengan 6821 (#6807); bila PR tertutup tanpa merge, maintainer masih bisa menutup isu sebagai tidak diinginkan (#5162, #7787).",
+    "Pantau isu setelah merge: penutupan kadang manual/terlambat dan maintainer bisa membuka koreksi lanjutan (#6807 ditutup lalu tomasz1986 melaporkan sisa masalah GUI dan ditangani PR MEMBER), jadi jangan anggap merge pertama menutup semua jalur perbaikan."
+  ],
+  "caveats": [
+    "Sampel 'newest ~20' menurut updated didominasi isu lama 2018-2021 berlabel good first issue + frozen-due-to-age (hanya #10099 dan #1248 yang penutupannya 2025-2026); isu baru berlabel serupa bila ada berada di luar jendela 20 pertama hasil Search API per_page=20.",
+    "Label beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter/help wanted menghasilkan 0 pada pencarian ini (sempat 403 dengan retry 2.2s pada dua label); generalisasi hanya berlaku untuk 'good first issue' yang teramati, bukan program pemula lain.",
+    "Tidak ada daftar collaborator yang bisa diakses (endpoint 403 tanpa push access), sehingga 'core/MEMBER' diidentifikasi dari author_association MEMBER pada komentar/penutup; self-merge dan commit langsung MEMBER dikeluarkan dari successful_claims.",
+    "Klaim yang berhasil mensyaratkan kutipan klaim eksplisit di komentar isu; penyelesaian tanpa komentar klaim (Jaspitta, steadytao, jccroft1, artback, marcusleg) dicatat di narasi saja agar tidak mengarang kutipan.",
+    "Timeline tidak memuat body komentar PR; penilaian PR stuck hanya dari status merged/tidak dan komentar isu, bukan dari seluruh diskusi review PR."
+  ]
+}

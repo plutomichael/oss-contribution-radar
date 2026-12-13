@@ -1,0 +1,186 @@
+{
+  "version": 4,
+  "repo": "dbeaver/dbeaver",
+  "sample_scope": "20 closed issue terbaru (sort updated desc, per_page 20 per label, pace 2.2s, retry 403) dari union label beginner: 'good first issue' total_count=62, 'help wanted' total_count=44; tujuh label lain (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter) masing-masing total_count=0. Union labelled=40 issue unik, diambil 20 teratas menurut updated_at; fallback 20 closed overall tidak dipakai karena labelled_unique=20 (>=8).",
+  "sampled_issue_numbers": [
+    21384,
+    42184,
+    35071,
+    38531,
+    18597,
+    41142,
+    40889,
+    40833,
+    40144,
+    39432,
+    39266,
+    39264,
+    39234,
+    37723,
+    37192,
+    36812,
+    36650,
+    36233,
+    35824,
+    35815
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan: klaim eksternal berbentuk komentar pendek 'bekerja pada ini / assign saya' yang dibalas izin verbal, bukan assignment formal — kebijakan itu dinyatakan eksplisit oleh MEMBER: E1izabeth pada #18597 ('We usually don't assign issues to non-team members. It's enough to say in a comment that you're working on it') dan Destrolaric pada #40889 (assign hanya untuk team member, PR komunitas direview). Event assigned pada sampel justru didominasi self-assign MEMBER (Matvey16/uslss/mariiachugunova) di sekitar penutupan, dengan pengecualian eksternal: JackyLin0123 pada #38531 di-assign davestokes, shAn-kor pada #39266 di-assign ShadelessFox, dahyeong-yun dan jhjalison01 masing-masing di-assign ShadelessFox pada #40144/#39264. Kemenangan dicatat ketika PR fork penulis klaim yang sama merged ke base devel dan issue ditutup MEMBER (serge-rider pada mayoritas sampel; ShadelessFox pada #18597/#38531): dahyeong-yun #40144→PR40193, shAn-kor #39266→PR40078, jhjalison01 #39264→PR40175 (terhubung via timeline 'connected', merged 2026-04-14), JackyLin0123 #38531→PR41565 setelah PR pertamanya #41549 closed tanpa merged, mkdev5 #36650→PR40433, anantgupta001 #18597→PR41337, HMertly #21384→PR42830 (klaim parsial per paket), paulaajwm #36812→PR36841. Banyak pemenang trivial/i18n justru tanpa klaim komentar: anton-erofeev #39234→PR39247, mikiubo #37192→PR37203, sogladev #36233→PR38157, tlm365 #35815→PR35869, akshar27 #42184→PR42189 (mengalahkan PR dlwhdgus0810 #42187 yang closed tanpa merged pada hari yang sama), a3894281 #40833→PR40876. Kegagalan dominan adalah klaim yang kalah lomba PR dan PR tak terjawab review: #41142 membengkak menjadi lima PR dan hanya #41154 Jashan66 (reporter yang me-fix sendiri) merged; #21384 adalah umbrella localization sejak 2023 dengan belasan pengklaim berurutan (chinmaym07, Ameerjafar, paridhisharma24, abhay-singhal, altholin, pochopsp, xxiaoxiong, Divahar2507 yang di-assign lalu di-unassign, STROKE-MODS) dan hanya selesai ketika dipecah per-bagian (PR ysp199 #42028, amalsaidov #42826, HMertly #42830, webglobepl #42977/#42978 merged Nov–Des 2026, ditutup serge-rider); KartikeyTripathi469 kalah di #39264 (PR40582 closed) dan #35071 (PR40578 closed, lalu PR akmalsyrf #41569 yang merged); klaim tanpa PR pada #35824 (Malith-19, gagan-bhullar-tech) berakhir issue ditutup 'supposed solved' tanpa PR. Resolver core dikeluarkan: SolovevAnton #39432→PR40408 dari branch internal dbeaver/dbeaver dan E1izabeth sebagai author issue #36650 (MEMBER) — keduanya bukan klaim eksternal yang dihitung sukses. Satu-satunya pola repo-eksternal yang terlihat adalah cross-reference nyasar lukman48/dbeaver#1 (PR terbuka di repo fork-nya sendiri untuk #21384) sementara PR upstream-nya #41024 closed tanpa merged; semua PR merged pada sampel adalah fork→dbeaver/devel, tidak ada bukti PR merged dari repo eksternal non-fork. Reporter umumnya tidak me-fix sendiri (doerwalter #18597 hanya mengonfirmasi masih repro; KarelWintersky #35071 hanya berdiskusi), kecuali Jashan66 #41142 dan a3894281 pada issue buatan MashaKorax #40833 yang langsung mengirim PR.",
+  "how_take": {
+    "claim": "Satu komentar pendek bermaksud izin/assign yang ditujukan ke MEMBER pemilik area (E1izabeth untuk i18n/dark-theme/new-driver, ShadelessFox untuk ERD/hashcode, SolovevAnton/Destrolaric untuk Hive/generic driver). Balasan MEMBER bersifat verbal ('sure', 'go ahead!', 'You’re welcome to take this ticket') dan tidak mengunci kepemilikan; pada issue trivial banyak pemenang tidak berkomentar sama sekali dan langsung membuka PR (anton-erofeev #39234, mikiubo #37192, tlm365 #35815).",
+    "assign": "GitHub assignee formal jarang diberikan ke non-team secara eksplisit sebagai kebijakan (E1izabeth #18597, Destrolaric #40889); bila diberikan (JackyLin0123 oleh davestokes, shAn-kor/dahyeong-yun/jhjalison01 oleh ShadelessFox) itu tidak menjamin menang — Divahar2507 di-assign lalu di-unassign pada #21384, dan assignee akhir sampel didominasi MEMBER (Matvey16, uslss, mariiachugunova, E1izabeth) untuk verifikasi/penutupan.",
+    "pr": "PR dibuka dari fork menuju base devel dengan nomor issue di judul ('#40144 Fix...', 'dbeaver/dbeaver#39266 ...'); pemenang yang berkonsultasi dulu menanyakan keputusan desain spesifik di komentar klaim — placeholder nama kosong pada #40144 (dahyeong-yun), penempatan preferensi ERD pada #39264 (jhjalison01), lokasi kode ObjectCompilerLogViewer::log pada #18597 (anantgupta001), dan pembagian per-paket pada umbrella #21384 (HMertly). Pola retry nyata: JackyLin0123 PR41549 closed lalu PR41565 merged; kegagalan review tak-terjawab membuat PR stale dan membuka jalan bagi pengklaim berikutnya (KartikeyTripathi469 pada #35071).",
+    "close": "Penutupan dilakukan MEMBER (serge-rider pada mayoritas, ShadelessFox pada #18597/#38531, E1izabeth pada #35824), kerap pada timestamp merged PR pemenang (#39264/#40175, #38531/#41565, #42184/#42189), kadang ditutup tanpa PR merged karena dinilai sudah fixed/tidak repro (#35824 ditutup E1izabeth 'I suppose the issue is solved')."
+  },
+  "successful_claims": [
+    {
+      "author_login": "dahyeong-yun",
+      "quote": "@ShadelessFox Hi, I would like to work on this issue.",
+      "issue_number": 40144,
+      "issue_url": "https://github.com/dbeaver/dbeaver/issues/40144",
+      "pr_number": 40193,
+      "pr_url": "https://github.com/dbeaver/dbeaver/pull/40193"
+    },
+    {
+      "author_login": "shAn-kor",
+      "quote": "Hello! I wanted to check if this issue is still active and hasn't been resolved yet. If it's still open, I'd be interested in working on it.",
+      "issue_number": 39266,
+      "issue_url": "https://github.com/dbeaver/dbeaver/issues/39266",
+      "pr_number": 40078,
+      "pr_url": "https://github.com/dbeaver/dbeaver/pull/40078"
+    },
+    {
+      "author_login": "jhjalison01",
+      "quote": "@ShadelessFox Hi I would like to work on this issue. Could you please assign it to me?",
+      "issue_number": 39264,
+      "issue_url": "https://github.com/dbeaver/dbeaver/issues/39264",
+      "pr_number": 40175,
+      "pr_url": "https://github.com/dbeaver/dbeaver/pull/40175"
+    },
+    {
+      "author_login": "JackyLin0123",
+      "quote": "Hi, I would like to work on this issue. Please assign it to me.",
+      "issue_number": 38531,
+      "issue_url": "https://github.com/dbeaver/dbeaver/issues/38531",
+      "pr_number": 41565,
+      "pr_url": "https://github.com/dbeaver/dbeaver/pull/41565"
+    },
+    {
+      "author_login": "mkdev5",
+      "quote": "Is this issue still valid? Can I work on the issue?",
+      "issue_number": 36650,
+      "issue_url": "https://github.com/dbeaver/dbeaver/issues/36650",
+      "pr_number": 40433,
+      "pr_url": "https://github.com/dbeaver/dbeaver/pull/40433"
+    },
+    {
+      "author_login": "anantgupta001",
+      "quote": "I'm working on a fix.",
+      "issue_number": 18597,
+      "issue_url": "https://github.com/dbeaver/dbeaver/issues/18597",
+      "pr_number": 41337,
+      "pr_url": "https://github.com/dbeaver/dbeaver/pull/41337"
+    },
+    {
+      "author_login": "HMertly",
+      "quote": "Hi @E1izabeth! I'd like to take the data editor part of this list (`org.jkiss.dbeaver.ui.editors.data`).",
+      "issue_number": 21384,
+      "issue_url": "https://github.com/dbeaver/dbeaver/issues/21384",
+      "pr_number": 42830,
+      "pr_url": "https://github.com/dbeaver/dbeaver/pull/42830"
+    },
+    {
+      "author_login": "Jashan66",
+      "quote": "Thank you! I'll submit a PR for this.",
+      "issue_number": 41142,
+      "issue_url": "https://github.com/dbeaver/dbeaver/issues/41142",
+      "pr_number": 41154,
+      "pr_url": "https://github.com/dbeaver/dbeaver/pull/41154"
+    },
+    {
+      "author_login": "paulaajwm",
+      "quote": "I’ll try to dig into the code and see if I can figure out why the order changed or if there’s a way to adjust it.",
+      "issue_number": 36812,
+      "issue_url": "https://github.com/dbeaver/dbeaver/issues/36812",
+      "pr_number": 36841,
+      "pr_url": "https://github.com/dbeaver/dbeaver/pull/36841"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "pochopsp",
+      "quote": "Hello @E1izabeth ! I'd like to contribute to this issue, but I'm very new to open source contributions so I could need some help or advice.",
+      "issue_number": 21384,
+      "issue_url": "https://github.com/dbeaver/dbeaver/issues/21384",
+      "outcome": "PR #36123 miliknya closed tanpa merged (2024-10-31); ia hanya menandai konstanta //$NON-NLS-1$ sesuai arahan E1izabeth dan tidak ada PR lanjutan darinya yang merged — penyelesaian akhir #21384 datang dari PR-PR parsial lain pada 2026-11-26 dan penutupan serge-rider 2026-12-03."
+    },
+    {
+      "author_login": "Divahar2507",
+      "quote": "hey e1izabeth assign to me",
+      "issue_number": 21384,
+      "issue_url": "https://github.com/dbeaver/dbeaver/issues/21384",
+      "outcome": "Di-assign E1izabeth (2026-09-30) lalu di-unassign E1izabeth sebulan kemudian (2026-10-27) tanpa PR atas namanya; pada #35071 ia juga ditolak dengan alasan issue sudah punya PR terbuka."
+    },
+    {
+      "author_login": "KartikeyTripathi469",
+      "quote": "Hello, I would like to work on this issue.",
+      "issue_number": 39264,
+      "issue_url": "https://github.com/dbeaver/dbeaver/issues/39264",
+      "outcome": "ShadelessFox menjawab 'another person has already submitted a PR, sorry'; PR #40582 miliknya closed tanpa merged, sedangkan PR #40175 jhjalison01 yang merged (2026-04-14). Di #35071 pola sama berulang: PR #40578 miliknya closed tanpa merged."
+    },
+    {
+      "author_login": "HousniAbdellatife",
+      "quote": "@E1izabeth could you assign this to me pls?",
+      "issue_number": 18597,
+      "issue_url": "https://github.com/dbeaver/dbeaver/issues/18597",
+      "outcome": "Ditolak secara kebijakan: E1izabeth menjawab 'We usually don't assign issues to non-team members. It's enough to say in a comment that you're working on it'; tidak ada PR darinya, PR #41337 anantgupta001 yang merged."
+    },
+    {
+      "author_login": "corevibe555",
+      "quote": "Would you assign this to me please?",
+      "issue_number": 40889,
+      "issue_url": "https://github.com/dbeaver/dbeaver/issues/40889",
+      "outcome": "Destrolaric (MEMBER) menjawab assignment hanya untuk team member dan PR komunitas diterima untuk direview; patch yang merged adalah PR #41084 popsiclelmlm tanpa klaim komentar, bukan PR dari corevibe555."
+    },
+    {
+      "author_login": "HarshMehta112",
+      "quote": "@SolovevAnton Can I work on this?",
+      "issue_number": 39432,
+      "issue_url": "https://github.com/dbeaver/dbeaver/issues/39432",
+      "outcome": "Disambut SolovevAnton, tetapi tidak ada PR darinya; PR #40408 SolovevAnton sendiri (branch internal dbeaver/dbeaver, MEMBER) yang merged 2026-02-23 — resolver core dikeluarkan dari successful_claims."
+    },
+    {
+      "author_login": "Malith-19",
+      "quote": "Hi I would like to work on this issue.",
+      "issue_number": 35824,
+      "issue_url": "https://github.com/dbeaver/dbeaver/issues/35824",
+      "outcome": "Tidak ada PR darinya; E1izabeth kemudian menanyakan kelanjutannya dan memberi izin kepada gagan-bhullar-tech, lalu issue ditutup E1izabeth (2025-02-07) dengan dugaan 'the issue is solved' tanpa PR merged di timeline."
+    },
+    {
+      "author_login": "AkshatRaj00",
+      "quote": "Hi! I'd like to work on this fix.",
+      "issue_number": 41142,
+      "issue_url": "https://github.com/dbeaver/dbeaver/issues/41142",
+      "outcome": "PR #41157 miliknya closed tanpa merged; dari lima PR yang bersaing pada #41142 (termasuk #41151 awaissaeed530, #41199 algojogacor, #41216 Saatake — semuanya closed tanpa merged) hanya PR #41154 Jashan66 yang merged."
+    },
+    {
+      "author_login": "ShadowWalker98",
+      "quote": "Can I work on this? I'm new though",
+      "issue_number": 35815,
+      "issue_url": "https://github.com/dbeaver/dbeaver/issues/35815",
+      "outcome": "E1izabeth menjawab '@tlm365 already provided Pull Request'; PR #35869 tlm365 yang merged, dan ShadowWalker98 tidak membuka PR."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignee: MEMBER menyatakan eksternal tidak di-assign (E1izabeth #18597, Destrolaric #40889) — cukup komentar 'sedang mengerjakan' lalu langsung buka PR; pengecualian sukses yang sempat di-assign ShadelessFox (dahyeong-yun #40144, jhjalison01 #39264, shAn-kor #39266) tetap harus membuktikan lewat PR, karena Divahar2507 yang di-assign pada #21384 lalu di-unassign tanpa PR.",
+    "Untuk umbrella besar seperti #21384 (localization) atau new-driver seperti #35071/#36650, ambil satu irisan yang dapat diverifikasi: HMertly menang dengan paket org.jkiss.dbeaver.ui.editors.data saja (ResultSetMessages + NLS.bind) setelah memeriksa devel terkini dan menyebut PR parsial lain yang terbuka; untuk driver baru ikuti arahan E1izabeth membaca PR merged pada issue closed berlabel 'new driver' karena tidak ada panduan umum.",
+    "Dalam komentar klaim, ajukan satu pertanyaan keputusan spesifik ke MEMBER pemilik area sebelum coding (placeholder nama kosong #40144, grup Advanced preferensi ERD #39264, lokasi ObjectCompilerLogViewer::log #18597, SQLQueryJob::fetchExecutionResult #36812) — jawaban MEMBER atas pertanyaan itulah yang membedakan PR yang merged dari PR yang closed tanpa merged.",
+    "Kirim PR fork→devel dengan nomor issue di judul secepatnya dan periksa PR pesaing yang sudah terbuka lebih dulu: pada #41142 lima PR bersaing dan hanya #41154 merged; klaim yang datang setelah PR lain terbuka (ShadowWalker98 #35815, KartikeyTripathi469 #39264) berujung ditolak/diabaikan.",
+    "Bila PR pertama closed tanpa merged, kirim PR kedua yang diperbaiki seperti JackyLin0123 (#41549→#41565 merged pada #38531), dan jawab review komentar sampai tuntas — PR KartikeyTripathi469 #40578 pada #35071 yang tidak menanggapi review dinyatakan stale oleh E1izabeth dan digantikan PR akmalsyrf #41569."
+  ],
+  "caveats": [
+    "Sampel hanya tentang dua label yang hidup ('good first issue' 62 dan 'help wanted' 44 closed); tujuh label beginner lain kosong, dan 'help wanted' pada sampel hanya menyumbang #38531/#36650/#35824 di antara 20 teratas menurut updated_at — temuan tidak berlaku untuk label beginner lain di repo ini.",
+    "Sebagian issue sampel dibuat MEMBER (LonwoLonwo MEMBER #42184, E1izabeth MEMBER #36650, MashaKorax #40833/#39432) dan resolver MEMBER (serge-rider, ShadelessFox, SolovevAnton internal-branch #40408) dikeluarkan dari successful_claims; pemenang tanpa klaim komentar (anton-erofeev, mikiubo, sogladev, tlm365, akshar27, a3894281) sengaja tidak dimasukkan ke successful_claims karena tidak ada kutipan klaim.",
+    "Dua PR pemenang/gagal tidak muncul sebagai CROSS_REFERENCED melainkan event 'connected'/'referenced' (#40175 jhjalison01, #40578 KartikeyTripathi469) — keduanya diverifikasi langsung via endpoint pulls; PR di repo eksternal lukman48/dbeaver#1 yang masih terbuka adalah cross-reference pada fork-nya sendiri, bukan jalur merge yang terbukti."
+  ]
+}

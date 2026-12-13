@@ -1,0 +1,174 @@
+{
+  "version": 4,
+  "repo": "GoogleChrome/lighthouse",
+  "sample_scope": "20 issue tertutup berlabel pemula dari Search API (label good first issue / help wanted; label lain yang dicoba: good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter = 0), sort updated desc, per_page 20 per label; bukan fallback karena label >=8. Dibaca per issue: semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference.",
+  "sampled_issue_numbers": [
+    11883,
+    14718,
+    9934,
+    12000,
+    12748,
+    2591,
+    12008,
+    14986,
+    16085,
+    14521,
+    14947,
+    13817,
+    11123,
+    9803,
+    9578,
+    15799,
+    10300,
+    328,
+    15390,
+    15093
+  ],
+  "confidence": "medium-high",
+  "narrative": "Pola dominan: klaim bersifat informal lewat komentar singkat (\"Can I work on this issue?\", \"I'd like to have a take on this issue\"), dan assign di GitHub tidak menentukan kepemilikan. Timeline berulang menunjukkan github-actions[bot] me-assign nama core (adamraine/brendankenny/connorjclark) lalu core itu meng-unassign, misalnya #14521, #13817, #14986, #15799. Connor Clark menegaskan di #9934: \"the answer is always yes. We don't like to assign specific people... So please just comment here to \\\"stake a claim\\\" and send a PR.\" Jadi reservasi yang sesungguhnya adalah komentar klaim yang diikuti PR yang menautkan nomor issue. Kegagalan lazimnya bukan penolakan klaim, melainkan PR pertama yang stuck/ditutup tanpa merge (feedback review tak ditindaklanjuti #15571, PR duplikat kalah balapan #16831 dan #17119, PR hilang karena kontributor menghapus akun di #16085) lalu digantikan PR outsider lain atau PR core sendiri yang akhirnya merge dan menutup issue bertahun-tahun kemudian. Beberapa issue lama ditutup pada sapuan batch 2025-2026 oleh connorjclark tanpa PR baru (#9578, #9803, #2591, #12000), sehingga tanggal tutup tidak selalu berarti PR pemula baru.",
+  "how_take": {
+    "claim": "Komentar singkat di issue bahwa bersedia/berminat mengerjakan (mis. \"Can I work on this issue? If no one is working on this.\" #14947, \"I'd like to have a take on this issue\" #13817); tidak perlu menunggu assign, bahkan maintainer #9934 menyatakan jawaban untuk \"may I work on this\" selalu ya dan meminta langsung stake a claim lalu kirim PR.",
+    "assign": "Assign tidak andal dan sering noise: github-actions[bot] meng-assign core lalu di-unassign (adamraine di #13817/#14986, connorjclark di #14521), atau outsider yang di-assign lalu tidak menghasilkan PR (#15799 An-Yay) sementara orang lain yang merge.",
+    "pr": "Buka PR yang secara eksplisit menautkan issue (fixes/Closes #nomor) dengan test untuk audit/renderer terkait; PR pertama yang stuck dapat diambil alih kontributor lain yang menangani review feedback lama (#14521: with-shrey #15571 -> uthem150 #16627).",
+    "close": "Issue tertutup ketika PR tertaut merge (sering merge dan close pada menit yang sama oleh maintainer), atau ditutup manual core bertahun-tahun kemudian setelah menyebut PR lama yang sudah merge (#14986 -> #15118, #11883 -> #14977) atau menyatakan sudah fixed/dihapus (#9578, #12748)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "bolu-tife",
+      "quote": "I'd like to have a take on this issue",
+      "issue_number": 13817,
+      "issue_url": "https://github.com/GoogleChrome/lighthouse/issues/13817",
+      "pr_number": 16619,
+      "pr_url": "https://github.com/GoogleChrome/lighthouse/pull/16619"
+    },
+    {
+      "author_login": "bolu-tife",
+      "quote": "Hello, I'd like to have a take on this issue. Are the requirements still up-to-date?",
+      "issue_number": 11123,
+      "issue_url": "https://github.com/GoogleChrome/lighthouse/issues/11123",
+      "pr_number": 16605,
+      "pr_url": "https://github.com/GoogleChrome/lighthouse/pull/16605"
+    },
+    {
+      "author_login": "uthem150",
+      "quote": "I'd like to contribute to this issue.",
+      "issue_number": 14521,
+      "issue_url": "https://github.com/GoogleChrome/lighthouse/issues/14521",
+      "pr_number": 16627,
+      "pr_url": "https://github.com/GoogleChrome/lighthouse/pull/16627"
+    },
+    {
+      "author_login": "nirav-gondaliya",
+      "quote": "Can I work on this issue? If no one is working on this.",
+      "issue_number": 14947,
+      "issue_url": "https://github.com/GoogleChrome/lighthouse/issues/14947",
+      "pr_number": 16618,
+      "pr_url": "https://github.com/GoogleChrome/lighthouse/pull/16618"
+    },
+    {
+      "author_login": "OronW",
+      "quote": "Could you please assign this issue to me?",
+      "issue_number": 14986,
+      "issue_url": "https://github.com/GoogleChrome/lighthouse/issues/14986",
+      "pr_number": 15118,
+      "pr_url": "https://github.com/GoogleChrome/lighthouse/pull/15118"
+    },
+    {
+      "author_login": "angad-sethi",
+      "quote": "I've raised a PR [here](https://github.com/GoogleChrome/lighthouse/pull/16006) for this fix.",
+      "issue_number": 15799,
+      "issue_url": "https://github.com/GoogleChrome/lighthouse/issues/15799",
+      "pr_number": 16006,
+      "pr_url": "https://github.com/GoogleChrome/lighthouse/pull/16006"
+    },
+    {
+      "author_login": "emazack",
+      "quote": "there is already a PR open about this :)",
+      "issue_number": 12008,
+      "issue_url": "https://github.com/GoogleChrome/lighthouse/issues/12008",
+      "pr_number": 16765,
+      "pr_url": "https://github.com/GoogleChrome/lighthouse/pull/16765"
+    },
+    {
+      "author_login": "NickNojiri",
+      "quote": "Adds the plugins used during a run to the report footer's meta block.",
+      "issue_number": 9934,
+      "issue_url": "https://github.com/GoogleChrome/lighthouse/issues/9934",
+      "pr_number": 17125,
+      "pr_url": "https://github.com/GoogleChrome/lighthouse/pull/17125"
+    },
+    {
+      "author_login": "robatron",
+      "quote": "My intention is to address issue https://github.com/GoogleChrome/lighthouse/issues/11883.",
+      "issue_number": 11883,
+      "issue_url": "https://github.com/GoogleChrome/lighthouse/issues/11883",
+      "pr_number": 14977,
+      "pr_url": "https://github.com/GoogleChrome/lighthouse/pull/14977"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Develop-KIM",
+      "quote": "I'd like to work on this.",
+      "issue_number": 9934,
+      "issue_url": "https://github.com/GoogleChrome/lighthouse/issues/9934",
+      "outcome": "PR #17119 ditutup tanpa merge; digantikan PR #17125 NickNojiri yang merge dan menutup issue."
+    },
+    {
+      "author_login": "with-shrey",
+      "quote": "can you please assign this to me ?",
+      "issue_number": 14521,
+      "issue_url": "https://github.com/GoogleChrome/lighthouse/issues/14521",
+      "outcome": "PR #15571 terbuka sejak Oct 2023 tanpa menindaklanjuti review feedback lebih dari setahun; ditutup tanpa merge dan digantikan uthem150 #16627."
+    },
+    {
+      "author_login": "harshgupta372",
+      "quote": "I'd like to work on this issue.",
+      "issue_number": 16085,
+      "issue_url": "https://github.com/GoogleChrome/lighthouse/issues/16085",
+      "outcome": "PR #16612 ditutup tanpa merge setelah kontributor pertama (FakeFountain548) menghapus akun/PR; core connorjclark kemudian merge PR-nya sendiri #16720."
+    },
+    {
+      "author_login": "NickNojiri",
+      "quote": "fixes https://github.com/GoogleChrome/lighthouse/issues/14718",
+      "issue_number": 14718,
+      "issue_url": "https://github.com/GoogleChrome/lighthouse/issues/14718",
+      "outcome": "PR #17127 dan #17131 ditutup tanpa merge; core connorjclark merge #17412 sendiri dan menutup issue."
+    },
+    {
+      "author_login": "omwanere",
+      "quote": "work on this issue and submit a fix",
+      "issue_number": 12008,
+      "issue_url": "https://github.com/GoogleChrome/lighthouse/issues/12008",
+      "outcome": "PR #16831 ditutup tanpa merge; PR emazack #16765 yang merge dan menutup issue."
+    },
+    {
+      "author_login": "An-Yay",
+      "quote": "I'd like to have a take on this issue.",
+      "issue_number": 15799,
+      "issue_url": "https://github.com/GoogleChrome/lighthouse/issues/15799",
+      "outcome": "Sempat di-assign adamraine (timeline 2024-03-05) tetapi tidak ada PR darinya di timeline; angad-sethi #16006 yang merge."
+    },
+    {
+      "author_login": "KirtiRamchandani",
+      "quote": "Restore a trace minifier in the current ESM layout.",
+      "issue_number": 12748,
+      "issue_url": "https://github.com/GoogleChrome/lighthouse/issues/12748",
+      "outcome": "PR #17054 ditutup tanpa merge; connorjclark menutup issue dengan menyatakan #14287 telah menghapus trace minifier."
+    }
+  ],
+  "steps": [
+    "Baca seluruh thread lama, bukan hanya body: spesifikasi final sering hanya muncul di komentar core terbaru, mis. #13817 connorjclark menetapkan limit description 10 kb via Util.truncate dan maksimum 1000 console errors, #16085 ia mengarahkan rename warnOnUnknownOnlyCategories menjadi throwOnUnknownOnlyCategories di core/config/filters.js, dan #9934 ia memindahkan target ke tooltip footer di report/renderer/report-renderer.js.",
+    "Langsung komentari klaim singkat di issue; jangan menunggu di-assign. Bukti kebijakan di #9934: \"To people asking \\\"may I work on this\\\": the answer is always yes. We don't like to assign specific people... So please just comment here to \\\"stake a claim\\\" and send a PR.\"",
+    "Sebelum mulai, periksa PR terbuka dan cross-reference timeline: duplikat sering tidak muncul sebagai assign: di #12008 emazack menunjukkan PR #16765 sudah terbuka ketika omwanere berniat membuat PR, dan di #16085 PR FakeFountain548 tidak terhubung karena tidak menandai nomor issue.",
+    "Tautkan PR secara eksplisit ke issue (fixes/Closes #nomor) dan sertakan test spesifik area yang disentuh; untuk perubahan report footer/plugin di #9934, PR yang merge menyertakan UIString runtimeSettingsPlugins, locale/sample fixture yang diregenerasi, dan unit test kasus plugin maupun tanpa plugin.",
+    "Tindaklanjuti review dengan cepat dan spesifik: pola gagal yang dominan adalah PR dibiarkan stuck menunggu feedback (#15571 lebih dari setahun), akhirnya digantikan kontributor lain (#16627) atau versi core sendiri (#17412 untuk #14718, #16720 untuk #16085)."
+  ],
+  "caveats": [
+    "Sampel adalah 20 closed labelled dengan sort updated desc, bukan closed_at desc; karena itu memuat issue sangat lama yang baru diperbarui/ditutup pada sapuan batch (#328 dari 2017, #2591, #9578, #9803).",
+    "Self-merge dan resolver core dikeluarkan dari successful_claims: connorjclark (#16720, #17412, #17232), paulirish (#9913), dan benschwarz sebagai reporter sekaligus fixer #15093 tidak dihitung sebagai take outsider.",
+    "Cross-reference timeline memuat false positive antar-repo (mis. PR #1 atau #110/54 dari repo/lingkungan lain); hanya PR di GoogleChrome/lighthouse yang dibaca detailnya dan dipakai secara semantik.",
+    "Sebagian klaim tanpa komentar di issue (mis. robatron memilih dari label good first issue langsung lewat PR #14977) hanya terbukti dari body PR, bukan dari komentar klaim.",
+    "Bot yang tampak di timeline terutama github-actions[bot] pada assign/unassign; tidak ditemukan bot yang mengklaim atau me-merge PR outsider dalam sampel ini."
+  ]
+}

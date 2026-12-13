@@ -1,0 +1,100 @@
+{
+  "version": 4,
+  "repo": "refined-github/refined-github",
+  "sample_scope": "20 newest closed issues labelled 'help wanted' (sort updated desc); the other searched beginner-family labels (good first issue, good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter) returned 0 closed hits, so the <8 labelled fallback was not triggered",
+  "sampled_issue_numbers": [
+    9722,
+    8616,
+    8796,
+    9123,
+    883,
+    9223,
+    9204,
+    7293,
+    8947,
+    9291,
+    6342,
+    7758,
+    5812,
+    8155,
+    7148,
+    7205,
+    8466,
+    4086,
+    6741,
+    5780
+  ],
+  "confidence": "medium-low",
+  "narrative": "Sampel 20 issue tertutup berlabel help wanted (14 completed, 6 not_planned) tidak menunjukkan jalur klaim-assign formal untuk kontributor luar. Pada ketiga keberhasilan eksternal yang bersih (LitoMore #9722/PR9779, shraw06 #7148/PR9094, FloEdelmann #883/PR3149), tidak ada komentar klaim dan tidak ada assignee: PR langsung menautkan Fixes/Closes ke issue, lalu fregante me-merge. Assignment hanya muncul pada #6342, #7758, #8155, #5780 dan selalu fregante plus bot Copilot, bukan untuk pengklaim manusia eksternal. Pola dominan adalah resolusi oleh core: fregante menulis sekaligus me-merge PR penutup pada #8796, #7293, #9291, #7205, #7758 dan PR lanjutan pada #883/#9204/#8947; kontributor berulang SunsetTechuila menyelesaikan banyak kasus lain (#9123, #9204, #8947 sebagai penulis yang di-merge fregante, serta self-merge #8155/#8466/#6741) sehingga dikeluarkan dari daftar successful_claims sebagai resolver berulang non-MEMBER. Satu klaim eksplisit pemula ditolak halus: kvho2004 pada #8466 menyatakan ingin memperbaiki bug, lalu fregante menjawab isu itu terlalu kompleks untuk PR pertama dan mengarahkan ke label small. Bot Copilot berhasil pada #6342 dan #5780 (di-merge fregante) tetapi PR-nya pada #8155 ditutup tidak ter-merge dan digantikan SunsetTechuila. Kegagalan lain bersifat PR macet: cheap-glitch PR7160 untuk #4086 ditutup tidak ter-merge dan issue akhirnya not_planned karena sudah diimplementasikan GitHub. Maintainer juga kerap menutup issue sebagai not_planned/duplikat/fitur sudah ada di GitHub (#8616, #9223, #5812, #6741, #4086), bukan menyerahkannya ke pemula.",
+  "how_take": {
+    "claim": "Tidak ada klaim formal yang terbukti pada keberhasilan eksternal; kontributor langsung membuka PR yang menautkan issue. Komentar minat boleh muncul (kvho2004 #8466), tetapi fregante dapat mengalihkannya bila dinilai terlalu kompleks untuk PR pertama.",
+    "assign": "Hampir tidak ada assignment eksternal. Satu-satunya assignee pada sampel adalah fregante dan Copilot (#6342, #7758, #8155, #5780); issue eksternal yang berhasil tetap tanpa assignee sampai ditutup oleh PR yang di-merge fregante.",
+    "pr": "PR eksternal harus memakai template repo: Fixes/Closes #nomor di body, Test URLs nyata, screenshot before/after bila relevan, dan judul berformat `nama-fitur` - Ringkasan. Cross-reference PR inilah yang terlihat sebagai pemicu penutupan, bukan komentar klaim.",
+    "close": "Merge oleh fregante menutup issue sebagai completed. Jalur lain yang sering terlihat adalah penutupan manual not_planned oleh fregante/SunsetTechuila ketika fitur sudah ada di GitHub, duplikat, tidak cukup berguna, atau digantikan PR lanjutan core; beberapa issue sempat reopened lalu ditutup lagi oleh PR core (#8796, #8947)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "LitoMore",
+      "quote": "`reactions-avatars` - Restore support for some GitHub Apps",
+      "issue_number": 9722,
+      "issue_url": "https://github.com/refined-github/refined-github/issues/9722",
+      "pr_number": 9779,
+      "pr_url": "https://github.com/refined-github/refined-github/pull/9779"
+    },
+    {
+      "author_login": "FloEdelmann",
+      "quote": "Add `faster-reviews` feature",
+      "issue_number": 883,
+      "issue_url": "https://github.com/refined-github/refined-github/issues/883",
+      "pr_number": 3149,
+      "pr_url": "https://github.com/refined-github/refined-github/pull/3149"
+    },
+    {
+      "author_login": "shraw06",
+      "quote": "`repo-age` - Link to last Commits page",
+      "issue_number": 7148,
+      "issue_url": "https://github.com/refined-github/refined-github/issues/7148",
+      "pr_number": 9094,
+      "pr_url": "https://github.com/refined-github/refined-github/pull/9094"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "kvho2004",
+      "quote": "Hello, I'm a student assigned to contribute to an open source project and I'd like to work on fixing this bug.",
+      "issue_number": 8466,
+      "issue_url": "https://github.com/refined-github/refined-github/issues/8466",
+      "outcome": "Dialihkan fregante: issue dinilai terlalu kompleks untuk PR pertama dan pemula diarahkan ke issue berlabel small; issue kemudian diselesaikan SunsetTechuila lewat PR8924 yang di-self-merge."
+    },
+    {
+      "author_login": "cheap-glitch",
+      "quote": "`pr-checks-header` - New feature",
+      "issue_number": 4086,
+      "issue_url": "https://github.com/refined-github/refined-github/issues/4086",
+      "outcome": "PR7160 ditutup tidak ter-merge (stuck/abandoned); issue berumur panjang itu akhirnya ditutup not_planned pada 2026-03-08 setelah GitHub mengimplementasikan fitur serupa."
+    },
+    {
+      "author_login": "Copilot",
+      "quote": "Fix hotfixes being downloaded on every page load",
+      "issue_number": 8155,
+      "issue_url": "https://github.com/refined-github/refined-github/issues/8155",
+      "outcome": "Bot: PR8861 ditutup tidak ter-merge dan digantikan PR9073 SunsetTechuila yang di-self-merge; issue ditutup oleh SunsetTechuila."
+    }
+  ],
+  "steps": [
+    "Cari issue berlabel help wanted + accepted + small, bukan label good first issue: label beginner-friendly sejenis mengembalikan 0 issue tertutup pada pencarian sampel, dan fregante secara eksplisit mengarahkan pemula ke label small pada #8466.",
+    "Sebelum mulai, tanyakan kesiapan di issue secara singkat; bila core menilai terlalu kompleks (seperti kvho2004 pada #8466), terima pengalihan ke issue small daripada membuka PR besar.",
+    "Langsung buka PR dengan body berisi Fixes/Closes #nomor, Test URLs halaman GitHub nyata tempat fitur diuji, dan screenshot before/after; contoh pola ini terlihat pada PR9779 (LitoMore), PR9094 (shraw06), dan PR9754.",
+    "Tulis judul PR dalam format `nama-fitur` - Ringkasan perubahan dan jangan mengharapkan assignment: pada sampel assignee hanya fregante/Copilot untuk issue internal/meta.",
+    "Awasi review fregante sebagai merger: penyelesaian eksternal yang bersih di-merge oleh fregante dan otomatis menutup issue, sedangkan PR tanpa tindak lanjut review dapat macet seperti PR7160 pada #4086.",
+    "Untuk bug akibat perubahan UI GitHub, periksa mekanisme hotfix repo ini (label disabled via hotfix dan broken-features.csv pada refined-github/yolo, terlihat pada #9291) sebelum membangun perbaikan kode yang rapuh."
+  ],
+  "caveats": [
+    "Sampel adalah proxy help wanted, bukan good first issue: kedelapan label beginner lain menghasilkan 0 closed hits, sehingga kepercayaan untuk jalur pemula khusus rendah-sedang.",
+    "Sort updated desc menarik kembali issue tua (#883 dari 2017, #4086 dari 2021, #5780 dari 2022), jadi sampel bukan kohort issue baru yang homogen.",
+    "Quotes untuk LitoMore, FloEdelmann, shraw06, cheap-glitch, dan Copilot diambil verbatim dari judul PR masing-masing karena issue terkait tidak memiliki komentar klaim dari penulis tersebut; hanya kvho2004 yang quote klaimnya berasal dari komentar issue.",
+    "SunsetTechuila diklasifikasikan sebagai kontributor berulang (author_association CONTRIBUTOR), bukan MEMBER; PR-PRnya yang berhasil dikeluarkan dari successful_claims agar tidak mencemari daftar dengan resolver berulang/core-adjacent, bersama self-merge fregante yang memang dikecualikan.",
+    "Cross-reference timeline berisi noise (mis. PR229 jacobbearden pada #8466) yang dibaca secara semantik dan tidak dihitung sebagai jalur penyelesaian kecuali PR tersebut benar-benar menutup issue.",
+    "Status maintainer fregante sebagai satu-satunya merger untuk PR eksternal pada sampel membuat generalisasi 'siapa pun dapat di-merge' terbatas pada filter review core ini."
+  ]
+}

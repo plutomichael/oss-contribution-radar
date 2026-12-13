@@ -1,0 +1,190 @@
+{
+  "version": 4,
+  "repo": "go-gitea/gitea",
+  "sample_scope": "GitHub Search API via terminal python3 (PAT_GITHUB dari env, tidak pernah dicetak), repo:go-gitea/gitea is:issue is:closed, sort=updated order=desc, pace 2.2s dengan retry 403. Sembilan label dicari satu per satu: 'good first issue' total_count=87 closed, delapan label lain (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted) semuanya 0 setelah retry 403 pada 'beginner-friendly' dan 'help wanted'. Karena label berlabel >=8, diambil 20 issue 'good first issue' terbaru menurut updated desc; tidak ada fallback overall. Per issue diambil semua komentar (paginate), timeline (ASSIGNED/CLOSED/CROSS_REFERENCED termasuk unassigned/referenced), assignees saat fetch, dan detail semua PR cross-reference; PR yang hanya disebut di komentar (#34537, #35773, #35053) diambil terpisah berdasarkan nomor dan diverifikasi merged.",
+  "sampled_issue_numbers": [
+    34482,
+    35015,
+    36732,
+    35330,
+    35763,
+    35651,
+    35195,
+    35197,
+    34738,
+    34210,
+    34674,
+    28193,
+    34177,
+    34027,
+    29365,
+    26289,
+    31968,
+    31108,
+    23826,
+    31784
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan BUKAN satu jalur claim-assign-PR yang seragam, melainkan campuran tiga pola. (1) Claim singkat lalu di-assign maintainer lalu PR merged, untuk perbaikan UI kecil yang terarah: WinterCabbage di #36732 ('Hi! I'd like to work on this. Could you please assign it to me?' lalu di-assign silverwind dan PR #36741 merged oleh silverwind), khs-alt di #34177 (di-assign lunny, PR #34216 merged wxiaoguang), SunnyWan59 di #31108 (di-assign lunny, PR #31562 merged 6543), fabiobarkoski di #23826 (di-assign lunny, PR #31126 merged lafriks). (2) Direct PR tanpa klaim/assign di issue, dan ini jalur terbanyak di sampel: satnam72 #35195/#35197 (tanpa komentar klaim di #35195, merged hari yang sama), yshyuk #35330, Mopcho #34027, PineBale #37245 di #34482 yang menggantikan tiga PR gagal sebelumnya dan menyatakan 'Replaces #36602'/'Replaces #37084', serta deretan PR sub-tugas di umbrella #35015. Umbrella #35015 secara eksplisit menulis 'just do it, no need to ask', sehingga assign memang tidak diharapkan di sana; issue itu ditutup wxiaoguang pada 2026-03-26 setelah banyak PR parsial merged, bukan oleh satu PR penutup. (3) Core resolver mengambil alih atau menyelesaikan sendiri: wxiaoguang meng-author sekaligus men-merge #34863 untuk #34738 padahal assigneenya ozzyozbourne tidak membuka PR, PR outsider Snehith-706 #35683 untuk #35651 ditutup tanpa merged lalu PR bundel core wxiaoguang #35684 'Fix various bugs' yang merged, dan wolfogre di #31784 meng-assign dirinya sendiri lalu self-merge #31788. Reporter-fix juga ada: itzonban (reporter #31968) membuka #31983, menerimanya harus WARNING bukan ERROR, lalu PR pengganti #32016 merged; splitt3r (reporter #26289) dan sahinakkaya (reporter #29365) membuka PR sendiri tetapi PR mereka macet/tidak merged dan issue akhirnya diselesaikan/diambil alih pihak lain. Bot GiteaBot hanya membuat PR backport setelah merge utama dan bukan pengambil issue.",
+  "how_take": {
+    "claim": "Dua budaya hidup berdampingan. Untuk issue biasa, klaim satu-dua kalimat yang spesifik ('I'd like to work on this. Could you please assign it to me?' WinterCabbage #36732; 'Can I work on this issue, or it was solved?' fabiobarkoski #23826) dijawab maintainer (silverwind/lunny) dengan assign dalam hitungan menit-jam. Namun jalur yang paling sering landing adalah langsung membuka PR tanpa klaim (satnam72 #35195/#35197, yshyuk #35330, Mopcho #34027, PineBale #37245), dan untuk umbrella #35015 maintainer justru menulis 'just do it, no need to ask' saat Youssef-joe bertanya bolehkah berkontribusi. Klaim generik tanpa tindak lanjut (tysoncung di #34482) atau sekadar bertanya 'is this Issue still open?' tidak menghasilkan apa-apa.",
+    "assign": "Assign tidak wajib dan bukan reservasi yang aman. Banyak PR merged tanpa pernah ada event assigned (#35195, #35197, #35330, #34027, sub-PR #35015). Sebaliknya yang di-assign pun bisa gagal: ZUOLI11111111 di-assign lunny lalu di-unassign wxiaoguang dan digantikan PR nnyannya-tech #34537; lunagcezar di-assign di #34482 selama sekitar 10 bulan tanpa PR lalu issue ditutup lewat PR PineBale; ozzyozbourne tetap assignee #34738 sementara wxiaoguang yang menulis dan men-merge PR perbaikannya sendiri. Assign yang berhasil selalu diikuti PR dalam 1-4 hari (WinterCabbage, khs-alt, fabiobarkoski).",
+    "pr": "PR yang landing berukuran kecil dan mengikuti pola existing yang disebut maintainer di thread: untuk sidebar issue #36732 WinterCabbage memakai pola 'flex-items-menu' + 'gt-ellipsis' yang sudah dipakai reviewer list; untuk quote-reply #34177 maintainer menunjuk baris persis di web_src/js/features/repo-issue-edit.ts; untuk org teams #34482 PR yang menang (PineBale) adalah iterasi keempat setelah tiga PR (majiayu000, kmranimesh, majorissuerep) closed tanpa merged, dengan pernyataan eksplisit 'Replaces #36602'/'Replaces #37084'. Mengambil alih PR macet dilakukan secara terbuka: changchaishi menulis 'inherit PR #29429' di #29365 karena fork lama tidak tersinkron. PR backport oleh GiteaBot dibuat otomatis setelah merge ke branch utama, bukan tugas penulis PR pertama.",
+    "close": "Umumnya issue ditutup core pada detik yang sama dengan merge PR (merged_by dan closed_by sama-sama maintainer, misalnya silverwind/lunny/wxiaoguang). Pengecualian nyata: #31108 PR SunnyWan59 merged 2024-07-11 tetapi issue baru ditutup 6543 pada 2024-08-31 setelah kemzeb bertanya 'Does #31562 close this issue?' dan dijawab 'Yes' — tautan 'Related issue' di badan PR tidak menutup otomatis. #29365 ditutup reporter sahinakkaya setelah PR pewaris changchaishi merged. #26289 ditutup wxiaoguang enam hari setelah satu-satunya PR di timeline closed tanpa merged, tanpa PR merged yang terlihat di timeline."
+  },
+  "successful_claims": [
+    {
+      "author_login": "WinterCabbage",
+      "quote": "Hi! I'd like to work on this. Could you please assign it to me?",
+      "issue_number": 36732,
+      "issue_url": "https://github.com/go-gitea/gitea/issues/36732",
+      "pr_number": 36741,
+      "pr_url": "https://github.com/go-gitea/gitea/pull/36741"
+    },
+    {
+      "author_login": "khs-alt",
+      "quote": "Hi! I’d love to work on this issue. Would it be okay if I gave it a try? @wxiaoguang",
+      "issue_number": 34177,
+      "issue_url": "https://github.com/go-gitea/gitea/issues/34177",
+      "pr_number": 34216,
+      "pr_url": "https://github.com/go-gitea/gitea/pull/34216"
+    },
+    {
+      "author_login": "SunnyWan59",
+      "quote": "Is it possible for me to work on this?",
+      "issue_number": 31108,
+      "issue_url": "https://github.com/go-gitea/gitea/issues/31108",
+      "pr_number": 31562,
+      "pr_url": "https://github.com/go-gitea/gitea/pull/31562"
+    },
+    {
+      "author_login": "fabiobarkoski",
+      "quote": "Can I work on this issue, or it was solved?",
+      "issue_number": 23826,
+      "issue_url": "https://github.com/go-gitea/gitea/issues/23826",
+      "pr_number": 31126,
+      "pr_url": "https://github.com/go-gitea/gitea/pull/31126"
+    },
+    {
+      "author_login": "mithileshgupta12",
+      "quote": "I'd like to work on this. Should I follow the format `<project-name> - <app-name>` as @silverwind  suggested?",
+      "issue_number": 35763,
+      "issue_url": "https://github.com/go-gitea/gitea/issues/35763",
+      "pr_number": 35773,
+      "pr_url": "https://github.com/go-gitea/gitea/pull/35773"
+    },
+    {
+      "author_login": "nnyannya-tech",
+      "quote": "Please let me know if it's alright for me to open a PR",
+      "issue_number": 34210,
+      "issue_url": "https://github.com/go-gitea/gitea/issues/34210",
+      "pr_number": 34537,
+      "pr_url": "https://github.com/go-gitea/gitea/pull/34537"
+    },
+    {
+      "author_login": "satnam72",
+      "quote": "It has been addressed in PR #35199.",
+      "issue_number": 35197,
+      "issue_url": "https://github.com/go-gitea/gitea/issues/35197",
+      "pr_number": 35199,
+      "pr_url": "https://github.com/go-gitea/gitea/pull/35199"
+    },
+    {
+      "author_login": "Joshdike",
+      "quote": "Found it. working on it",
+      "issue_number": 35015,
+      "issue_url": "https://github.com/go-gitea/gitea/issues/35015",
+      "pr_number": 35053,
+      "pr_url": "https://github.com/go-gitea/gitea/pull/35053"
+    },
+    {
+      "author_login": "itzonban",
+      "quote": "I just did",
+      "issue_number": 31968,
+      "issue_url": "https://github.com/go-gitea/gitea/issues/31968",
+      "pr_number": 32016,
+      "pr_url": "https://github.com/go-gitea/gitea/pull/32016"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "lunagcezar",
+      "quote": "I can implement this feature, but I need some time to study the web technologies used in the project.",
+      "issue_number": 34482,
+      "issue_url": "https://github.com/go-gitea/gitea/issues/34482",
+      "outcome": "Di-assign lunny pada hari yang sama (2025-06-17) dan dibalas 'I personally like the first solution' oleh lunny, tetapi tidak pernah membuka PR di timeline; issue menggantung sekitar 10 bulan, PR dari majiayu000/kmranimesh/majorissuerep semuanya closed tanpa merged, dan yang akhirnya merged adalah PR direct PineBale #37245 (2026-04-17) yang menutup issue lewat silverwind."
+    },
+    {
+      "author_login": "ZUOLI11111111",
+      "quote": "please assign me",
+      "issue_number": 34210,
+      "issue_url": "https://github.com/go-gitea/gitea/issues/34210",
+      "outcome": "Di-assign lunny (2025-05-08) setelah memposting potongan kode compare.go di komentar, lalu di-unassign wxiaoguang (2025-06-17) tanpa PR darinya di timeline; di hari yang sama PR nnyannya-tech #34537 merged oleh lunny dan issue ditutup."
+    },
+    {
+      "author_login": "ozzyozbourne",
+      "quote": "I would like to work on this issue",
+      "issue_number": 34738,
+      "issue_url": "https://github.com/go-gitea/gitea/issues/34738",
+      "outcome": "Di-assign lunny (2025-06-16), tetapi tidak membuka PR; perbaikan berasal dari PR core wxiaoguang #34863 yang di-author dan di-merge sendiri oleh wxiaoguang (self-merge, dikeluarkan dari successful_claims) dan menutup issue."
+    },
+    {
+      "author_login": "sahinakkaya",
+      "quote": "I am starting working on this. A PR should be ready in couple of hours.",
+      "issue_number": 29365,
+      "issue_url": "https://github.com/go-gitea/gitea/issues/29365",
+      "outcome": "Reporter mengambil sendiri; PR-nya #29429 hanya closed tanpa merged sekitar 10 bulan kemudian (2024-12-12). Pengambilalihan oleh changchaishi lewat PR baru #32799 yang menyatakan inherit PR #29429 lalu merged, dan issue ditutup reporter."
+    },
+    {
+      "author_login": "splitt3r",
+      "quote": "I'll try to implement the fix for this myself and create a PR for it.",
+      "issue_number": 26289,
+      "issue_url": "https://github.com/go-gitea/gitea/issues/26289",
+      "outcome": "Reporter membuka PR #26596, kemudian menyatakan PR itu abandoned dan tidak punya waktu; joshuanazareth97 disuruh memakai PR lama itu sebagai starting point tetapi tidak menghasilkan PR, CalK16 juga hanya bertanya. PR #26596 closed tanpa merged (2024-11-03) dan issue ditutup wxiaoguang enam hari kemudian tanpa PR merged yang terlihat di timeline."
+    },
+    {
+      "author_login": "metal3d",
+      "quote": "I Will take a look tomorow",
+      "issue_number": 35330,
+      "issue_url": "https://github.com/go-gitea/gitea/issues/35330",
+      "outcome": "Reporter diajak lunny membuat PR ('submit a pull request to add the new command for dnf5') dan menjawab akan melihat besok, tetapi tidak ada PR darinya; PR direct yshyuk #36527 yang merged (ditutup techknowlogick) menyelesaikan issue."
+    },
+    {
+      "author_login": "theSC0RP",
+      "quote": "Is this still open? I could take up some tasks like the refactoring work.",
+      "issue_number": 35015,
+      "issue_url": "https://github.com/go-gitea/gitea/issues/35015",
+      "outcome": "Tidak ada assign atau PR dari theSC0RP di timeline umbrella ini; diskusi beralih ke dleandro/yamirghofran soal fungsi raksasa tanpa PR dari mereka, sementara sub-tugas yang benar-benar merged datang dari penulis direct lain (nehaaprasad, dr-1, bimakw, xiaox315, dan lain-lain)."
+    },
+    {
+      "author_login": "tysoncung",
+      "quote": "I'm interested in working on this issue.",
+      "issue_number": 34482,
+      "issue_url": "https://github.com/go-gitea/gitea/issues/34482",
+      "outcome": "Komentar minat generik (2025-10-09) tanpa assign dan tanpa PR lanjutan di #34482; nama yang sama juga muncul dengan komentar generik di #35015 tanpa tindak lanjut di kedua issue tersebut."
+    },
+    {
+      "author_login": "joshuanazareth97",
+      "quote": "Hi, I'd like to contribute. Is this issue open to PRs?",
+      "issue_number": 26289,
+      "issue_url": "https://github.com/go-gitea/gitea/issues/26289",
+      "outcome": "Dijawab reporter 'You can use the existing PR as a starting point', tetapi tidak ada PR darinya di timeline; PR lama splitt3r #26596 akhirnya closed tanpa merged."
+    }
+  ],
+  "steps": [
+    "Bedakan umbrella dari issue satuan: untuk #35015 (body: 'just do it, no need to ask') pilih tepat satu bullet sub-tugas — locale_en-US.ini, app.example.ini/docs, refactor delete-button ke link-action+confirm, pecah fungsi 200+ baris, atau tw-flex ke flex-text-block/inline — lalu jadikan referensi #35015 di PR; jangan minta assign untuk umbrella ini.",
+    "Untuk issue UI/template, pakai pola existing yang sudah jadi di repo dan sebutkan di PR: pagination/filter org teams #34482 memakai SearchTeam + MembersPagingNum + layout flex-list konsisten dengan members page; overflow sidebar #36732 memakai flex-items-menu + gt-ellipsis + tw-shrink-0 pada ikon; quote reply #34177 cukup satu '\\n' tambahan di repo-issue-edit.ts seperti baris yang ditunjuk wxiaoguang.",
+    "Locale hanya diubah di sumber Inggrisnya: PR yang merged (#35195, #35197, sub-PR #35015 oleh Joshdike/nehaaprasad/dr-1/yshyuk) hanya menyentuh options/locale/locale_en-US.ini (terbaru locale_en-US.json) karena locale lain dikelola Crowdin; perhatikan ';' di dalam string .ini mengakhiri nilai sebagai komentar (#35197), dan rename key wajib menyertakan semua referensi Go-nya.",
+    "Jika PR orang lain macet, ambil alih secara eksplisit di badan PR: tulis 'Replaces #36602'/'Replaces #37084' (PineBale, #34482) atau 'inherit PR #29429' dengan alasan fork tidak sinkron (changchaishi, #29365), jangan membuka PR diam-diam yang bersaing.",
+    "Jangan urus backport sendiri: setelah PR utama merged, GiteaBot membuka PR backport terpisah ke branch release (mis. #36572 untuk #35330, #34124 untuk #34027, #34868 untuk #34738); kontributor berhenti di merge utama.",
+    "Bertindak cepat setelah di-assign: pola yang landing membuka PR dalam 1-4 hari dan memposting screenshot before/after untuk UI (WinterCabbage #36741, khs-alt #34216, fabiobarkoski #31126); assign yang dibiarkan menggantung berakhir di-unassign (ZUOLI11111111 #34210) atau diambil alih core (ozzyozbourne #34738), dan deskripsi PR sebaiknya memakai 'Fixes #...' yang benar agar issue tertutup otomatis saat merge — pelajaran dari #31108 yang PR-nya hanya menulis 'Related issue'."
+  ],
+  "caveats": [
+    "Search API mengalami 403 secondary rate-limit berulang pada label 'beginner-friendly' dan 'help wanted' (pace 2.2s + retry); keduanya akhirnya berhasil dengan total_count=0, tetapi angka 0 untuk 'help wanted' sebaiknya dibaca sebagai hasil retry tersebut, bukan bukti label itu tidak pernah dipakai di luar sampel closed ini.",
+    "Contoh #35015 adalah umbrella multi-tugas: satu issue menampung belasan PR sub-tugas dari banyak penulis selama sembilan bulan, sehingga hitungan claim/PR per issue tidak sebanding dengan issue satuan lain di sampel.",
+    "Tiga PR yang merged (#34537 untuk #34210, #35773 untuk #35763, #35053 untuk #35015) hanya disebut di badan komentar dan tidak muncul sebagai CROSS_REFERENCED di timeline issue; ketiganya diambil berdasarkan nomor yang disebut dan diverifikasi state/merged/author-nya melalui API PR.",
+    "Penyelesaian #26289 tidak transparan dari timeline: satu-satunya PR cross-reference (#26596) closed tanpa merged, lalu issue ditutup wxiaoguang enam hari kemudian; tidak ada PR merged yang terlihat menghubungkan keduanya di data yang diambil.",
+    "Status 'core' disimpulkan dari perilaku timeline (self-author + self-merge, aksi assign/close berulang, backport) untuk wxiaoguang, lunny, silverwind, wolfogre, techknowlogick, lafriks, dan 6543; klasifikasi maintainer borderline bisa meleset, dan self-merge core tersebut dikeluarkan dari successful_claims sesuai instruksi.",
+    "Urutan sort=updated desc mencampur issue lama yang terangkat oleh backport/komentar belakangan (#28193 dari 2023, #23826 dari 2023, #31784 dari 2024) dengan issue baru; sampel ini adalah 20 closed 'good first issue' yang paling baru ter-update, bukan 20 yang paling baru dibuat."
+  ]
+}

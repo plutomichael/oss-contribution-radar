@@ -1,0 +1,148 @@
+{
+  "version": 4,
+  "repo": "apache/dubbo",
+  "sample_scope": "Labelled (bukan fallback): Search API `repo:apache/dubbo is:issue is:closed` per label, sort updated desc, pace 2.2s + retry 403. Total_count: good first issue=25, help wanted=413, good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter=0 (easy sempat 403 beberapa kali sebelum retry kosong). Union labelled=53 sehingga diambil 20 union terbaru; closed berkisar 2026-04-22 s.d. 2026-11-19. Hanya 3/20 berlabel good first issue (#12414, #16308, #13799), sisanya dominan help wanted.",
+  "sampled_issue_numbers": [
+    12414,
+    8539,
+    11028,
+    11929,
+    16392,
+    15737,
+    16414,
+    16130,
+    16389,
+    16201,
+    14939,
+    16293,
+    16268,
+    16308,
+    16152,
+    16117,
+    13799,
+    16194,
+    14964,
+    16109
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan: PR langsung tanpa assign. Pada 20 issue hanya 4 yang berakhir dengan assignee pada snapshot (#11028 conghuhu+lan-dian, #11929 mytang0, #13799 ShauryaChauhan1411, #14964 songxiaosheng) dan hanya 3 klaim tekstual non-reporter yang benar-benar menjadi PR merged pihak ketiga: ghost pada #15737 (komentar volunteer/assign, event assigned di timeline ber-assignee null dan snapshot kosong, PR #15740 merged RainYuY), Anon2Tokyo pada #16414 ('hi, I can take this issue.', PR #16416 merged zrlw setelah klaim LI123456mo menyerahkan), dan chensishang pada #16293 (komentar '我来试试', PR #16299 merged zrlw; PR joaohmalves #16298 closed unmerged). Assign justru menandai kegagalan pada sampel proposal lama: conghuhu tanpa PR, lan-dian #11504 dan mytang0 #12021 masih open bertahun-tahun, dan #13799 PR ShauryaChauhan1411 #15958 closed unmerged/#15962 open, lalu digantikan jay666mnj #16282; ketiga issue (#11028, #11929) ditutup EarthChen pada batch 2026-10-16. Klaim tekstual generik berulang pada #12414 (vedansh-5, RishiMenpara, nishanthfx98, PrakarshSrivastav meminta assign) tidak menghasilkan assigned/PR terminal dan issue ditutup reporter chaoyoung sebagai not_planned; zrlw hanya memberi langkah fork/checkout branch 3.3/buat PR. Kompetisi PR paralel normal: #16109 tiga PR kalah (du-mozzie #16110, utafrali #16128, barry3406 #16205) melawan reporter SavitarC #16132; #16308 Ayasaz #16310 kalah dari reporter yin-bo-Final #16309; #16152 Archonic944 reporter #16153 dan Senrian #16154 masih open, terminal yuzhiyang1 #16300; #16194 Senrian #16217 closed unmerged melawan reporter eddieran #16195; #16117 reporter iamsanjaymalakar #16118 closed unmerged melawan skt-shinyruo #16305. Reporter-fix yang menonjol dan dikeluarkan dari successful_claims: hnpkso #16392/#16393, uuuyuqi #16201/#16202, yin-bo-Final #16308/#16309 (label good first issue baru ditambah zrlw setelah PR reporter), eddieran #16194/#16195, dan SavitarC #16109/#16132 yang sekaligus menutup #14964. Tidak ada self-merge pada klaim sukses yang dicatat (merged_by selalu RainYuY/zrlw/EarthChen/oxsean, berbeda dari author); PR chaoyoung #16583 untuk area #11929 merged setelah issue closed dikeluarkan sebagai kerja resolver/core terkait, bukan klaim mytang0. Bot tidak claim/assign: pull[bot] hanya muncul sebagai referenced commit setelah close (#15737) dan cross-reference issue kualitas kimmking #16676 pada Dec 2026 tidak terminal. Penutupan umumnya oleh EarthChen/zrlw/RainYuY/oxsean pada timestamp merge PR terminal, kecuali batch close proposal lama 2026-10-16 (#8539, #11028, #11929 oleh EarthChen).",
+  "how_take": {
+    "claim": "Klaim tekstual/assign tidak mengunci dan sering diabaikan: #12414 vedansh-5/RishiMenpara/nishanthfx98 meminta assign tanpa assigned/PR; #16392 LeonxLJX tiga kali claim tanpa hasil. Klaim hanya terbukti berguna bila langsung diikuti PR dalam 1-2 hari (ghost #15737, Anon2Tokyo #16414, chensishang #16293).",
+    "assign": "Jarang dan tidak prediktif: hanya 4/20 snapshot ber-assignee. Pada #11028/#11929 assignee membuka PR yang masih open bertahun-tahun lalu issue di-batch-close; pada #13799 assignee digantikan kontributor lain. Jangan menunggu assign, apalagi untuk issue help wanted baru yang labelnya ditambah maintainer setelah issue/PR muncul (mis. #16308 label good first issue 2026-06-05, dua hari setelah PR reporter).",
+    "pr": "Jalur dominan adalah fork apache/dubbo, checkout branch 3.3 (instruksi eksplisit zrlw pada #12414), perbaiki + regression test modul terkait, lalu buka PR upstream dengan 'Fixes #...' di body (pola #16393 base 3.3, #16305 mvn -pl dubbo-remoting/dubbo-remoting-http12, #16325 mvn -pl dubbo-rpc/dubbo-rpc-triple). PR ke fork sendiri tidak terminal (fork cross-ref skt-shinyruo/dubbo#1 pada #14939 hanya pendahulu dari PR upstream #16325).",
+    "close": "Issue terminal ditutup maintainer/merger (EarthChen, zrlw, RainYuY, oxsean) bersamaan dengan merged PR pihak ketiga. PR yang hanya closed unmerged tidak menutup apa pun dan sering digantikan PR paralel (#16298→#16299, #16118→#16305, #15958/#15962→#16282)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "ghost",
+      "quote": "I’d like to volunteer to work on this issue (#15737). I’m a new contributor and will follow the contribution guidelines. Please assign it to me if possible.",
+      "issue_number": 15737,
+      "issue_url": "https://github.com/apache/dubbo/issues/15737",
+      "pr_number": 15740,
+      "pr_url": "https://github.com/apache/dubbo/pull/15740"
+    },
+    {
+      "author_login": "Anon2Tokyo",
+      "quote": "hi, I can take this issue.",
+      "issue_number": 16414,
+      "issue_url": "https://github.com/apache/dubbo/issues/16414",
+      "pr_number": 16416,
+      "pr_url": "https://github.com/apache/dubbo/pull/16416"
+    },
+    {
+      "author_login": "chensishang",
+      "quote": "我来试试",
+      "issue_number": 16293,
+      "issue_url": "https://github.com/apache/dubbo/issues/16293",
+      "pr_number": 16299,
+      "pr_url": "https://github.com/apache/dubbo/pull/16299"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "vedansh-5",
+      "quote": "Hey, I'm fairly new to open source, I'd like to contribute, I want to work on this issue, can you please assign it to me.",
+      "issue_number": 12414,
+      "issue_url": "https://github.com/apache/dubbo/issues/12414",
+      "outcome": "Klaim assign tanpa event assigned dan tanpa PR darinya; klaim serupa yuvashreenarayanan3, RishiMenpara, nishanthfx98, PrakarshSrivastav juga tidak berlanjut. Issue ditutup chaoyoung (reporter) 2026-11-19 sebagai not_planned setelah retest menyebut timeout menempel pada seluruh RPC; zrlw sebelumnya hanya memberi langkah fork/PR umum."
+    },
+    {
+      "author_login": "conghuhu",
+      "quote": "assign to me. Thanks",
+      "issue_number": 11028,
+      "issue_url": "https://github.com/apache/dubbo/issues/11028",
+      "outcome": "Diberi assigned oleh EarthChen 2022-12-02 tetapi tidak ada PR darinya di timeline; lan-dian kemudian juga di-assign dan PR-nya #11504 masih open. Issue proposal ditutup EarthChen 2026-10-16 dalam batch completed tanpa PR merged."
+    },
+    {
+      "author_login": "lan-dian",
+      "quote": "assign to me. Thanks.",
+      "issue_number": 11028,
+      "issue_url": "https://github.com/apache/dubbo/issues/11028",
+      "outcome": "Di-assign EarthChen 2023-02-07 dan membuka PR #11504 'Connection pool', tetapi PR itu masih open/unmerged saat fetch; issue ditutup EarthChen 2026-10-16. Assign tidak melindungi/menyelesaikan proposal."
+    },
+    {
+      "author_login": "mytang0",
+      "quote": "Assign me.",
+      "issue_number": 11929,
+      "issue_url": "https://github.com/apache/dubbo/issues/11929",
+      "outcome": "Di-assign EarthChen 2023-03-27 dan membuka PR #12021, tetapi PR masih open/unmerged; issue ditutup EarthChen 2026-10-16. PR terkait kemudian dari chaoyoung #16583 merged EarthChen 2026-11-18 setelah issue closed, bukan PR mytang0."
+    },
+    {
+      "author_login": "LeonxLJX",
+      "quote": "I'd like to take this one (`[Bug] Instance push loss during initial subscribe in Service`). I'll look into the root cause and follow up with a PR.",
+      "issue_number": 16392,
+      "issue_url": "https://github.com/apache/dubbo/issues/16392",
+      "outcome": "Tiga komentar klaim berulang 2026-09-01 tanpa assigned/PR darinya; yang merged adalah PR reporter hnpkso #16393 (dibuka menit-menit setelah issue dibuat, merged EarthChen 2026-10-09)."
+    },
+    {
+      "author_login": "LI123456mo",
+      "quote": "let me work on this",
+      "issue_number": 16414,
+      "issue_url": "https://github.com/apache/dubbo/issues/16414",
+      "outcome": "Klaim pertama pada #16414, lalu menyerahkan ke Anon2Tokyo ('You can work on it') dan hanya berdiskusi soal repro; tidak ada PR darinya. Terminal adalah Anon2Tokyo #16416 merged zrlw."
+    },
+    {
+      "author_login": "ismailnyza",
+      "quote": "Hey, I’d like to take this up.",
+      "issue_number": 16201,
+      "issue_url": "https://github.com/apache/dubbo/issues/16201",
+      "outcome": "Klaim tanpa assigned/PR darinya; PR merged adalah milik reporter uuuyuqi #16202 (merged zrlw 2026-07-09)."
+    },
+    {
+      "author_login": "hqqw2h-lgtm",
+      "quote": "I'd like to work on this. Will fix CompositeInputStream.close() to properly close all underlying streams and collect suppressed exceptions.",
+      "issue_number": 16117,
+      "issue_url": "https://github.com/apache/dubbo/issues/16117",
+      "outcome": "Klaim spesifik tanpa assigned/PR darinya; reporter iamsanjaymalakar #16118 closed unmerged, dan skt-shinyruo #16305 yang merged RainYuY 2026-06-03 menutup issue."
+    },
+    {
+      "author_login": "ShauryaChauhan1411",
+      "quote": "May I be assigned to this task? I'd like to handle the implementation and add the necessary unit tests.",
+      "issue_number": 13799,
+      "issue_url": "https://github.com/apache/dubbo/issues/13799",
+      "outcome": "Di-assign oxsean 2026-01-04; PR #15958 closed unmerged dan PR pengganti #15962 masih open/stuck saat fetch. Terminal adalah jay666mnj #16282 merged oxsean 2026-06-01 (reporter oxsean menutup). Klaim CAICAIIs/RishiMenpara sebelumnya juga tanpa PR."
+    },
+    {
+      "author_login": "barry3406",
+      "quote": "Going to take this.",
+      "issue_number": 16109,
+      "issue_url": "https://github.com/apache/dubbo/issues/16109",
+      "outcome": "Klaim dengan rencana test untuk MetricsSupportUtil, tetapi PR #16205 closed unmerged hanya ~35 menit kemudian; PR paralel du-mozzie #16110 dan utafrali #16128 juga closed unmerged. Yang merged adalah reporter SavitarC #16132 (merged zrlw)."
+    }
+  ],
+  "steps": [
+    "Pilih issue help wanted/good first issue pada branch 3.3 yang body-nya sudah menunjuk kelas/test konkret (mis. NetUtils pada #16308, CompositeInputStream pada #16117, ServiceDiscoveryRegistry pada #16392), lalu cek timeline CROSS_REFERENCED dulu: jangan klaim assign, langsung buat PR karena pada #16109/#16308/#16152 ada 2-3 PR paralel dan yang merged adalah yang paling siap direview, bukan yang paling dulu komentar.",
+    "Fork apache/dubbo, git clone fork sendiri, checkout branch 3.3 dan buat branch PR baru dari 3.3 (langkah 1-7 zrlw pada #12414; hnpkso #16393 juga secara eksplisit menyebut base apache/dubbo:3.3). Sertakan 'Fixes #<issue>' dan verification command modul persis seperti pola merged PR: mvn -pl dubbo-remoting/dubbo-remoting-http12 -Dtest=<Test> (YamlCodecTest #16282, CompositeInputStream #16305) atau mvn -pl dubbo-rpc/dubbo-rpc-triple -Dtest=DescriptorUtilsTest,ReflectionPackableMethodTest (#16325).",
+    "Bila menulis komentar, buat klaim singkat yang langsung diikuti PR (model ghost #15737, Anon2Tokyo #16414, chensishang #16293), jangan pola LeonxLJX #16392 atau vedansh-5 #12414 yang meminta assign berulang tanpa PR. Jika sudah ada PR competitor yang open (mis. #16153/#16154 pada #16152 atau #11504 pada #11028), PR baru harus membawa pendekatan/test yang jelas berbeda atau issue yang sama kemungkinan ditutup batch tanpa merge.",
+    "Siapkan PR untuk di-merge maintainer pihak ketiga EarthChen/zrlw/RainYuY/oxsean dan jaga tetap bisa direbase ke 3.3 selama berbulan-bulan: sampel merged tidak selalu cepat (#16202 dibuat Apr, merged Jul; #16393 dibuat Jul, merged Oct), sedangkan PR stuck yang dibiarkan open (#11504 sejak 2023, #12021 sejak 2023, #15962) tidak menyelamatkan issue dari batch-close.",
+    "Bedakan reporter-fix dari jalur eksternal: bila reporter sudah membuka PR dalam menit-menit pertama (#16392, #16201, #16194, #16308), issue itu praktis sudah dikerjakan; ambil issue help wanted tanpa cross-referenced PR reporter, seperti #15737/#16414/#16293 sebelum PR terminal muncul."
+  ],
+  "caveats": [
+    "Search API kena 403 secondary rate-limit terutama pada label easy (retry dengan backoff 2.2s+; akhirnya dilaporkan 0) dan sempat pada help wanted sebelum berhasil. Angka good first issue=25 dan help wanted=413 diperoleh bersih, tetapi label yang dilaporkan 0 bisa terpengaruh rate-limit; karena union labelled=53 (>8) fallback overall tidak dipakai.",
+    "Sampel sangat miring help wanted (hanya 3/20 good first issue) dan closed Apr-Nov 2026, termasuk batch penutupan EarthChen 2026-10-16; pola ini adalah pola sample-scope tersebut, bukan klaim bahwa semua issue Dubbo diperlakukan sama.",
+    "Status core disimpulkan dari peran berulang sebagai merged_by/closer/labeler (EarthChen, zrlw, RainYuY, oxsean, dan chaoyoung dalam konteks terkait #11929/#12414), bukan membership API. PR chaoyoung #16583 dan reporter-fix SavitarC/hnpkso/uuuyuqi/yin-bo-Final/eddieran dikeluarkan dari successful_claims; bila salah satu ternyata non-core, mereka tetap reporter/resolver pada issue-nya sehingga tidak mengubah pola claim->PR eksternal.",
+    "Cross-reference lintas-repo/fork dikeluarkan berdasarkan URL source timeline: PR skt-shinyruo/dubbo#1 pada #14939 dan oneby-wang/dubbo#1 pada #16268 bukan apache/dubbo PR #1 (yang lama dan tidak relevan); hanya PR apache/dubbo/pull/* yang dihitung. PR #16154 dan #16300 untuk #16152 diambil dengan fetch susulan karena tidak ter-fetch pada putaran pertama.",
+    "Event assigned pada #15737 tercatat dengan assignee null di timeline dan assignees snapshot kosong, sehingga diperlakukan sebagai tidak ada assignee efektif; kesimpulan assign-rare tidak bergantung pada satu event ini karena 16 issue lain juga tanpa assigned event yang efektif.",
+    "Bot pull[bot] hanya terlihat sebagai referenced commit setelah merge (#15737) dan tidak ditemukan bot yang claim, assign, atau membuka PR terminal pada sampel; cross-reference kimmking #16676 (project quality analysis Dec 2026) muncul setelah close pada beberapa issue dan tidak dihitung sebagai penyelesaian."
+  ]
+}

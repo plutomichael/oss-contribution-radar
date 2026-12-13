@@ -1,0 +1,202 @@
+{
+  "version": 4,
+  "repo": "grafana/grafana",
+  "sample_scope": "20 issue tertutup terbaru (diperbarui) berlabel good first issue (total pencarian 396, 20 teratas) dicampur help wanted (total 1196, 20 teratas), dideduplikasi lalu diambil 20 terbaru lintas label; label lain yang dicoba (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter) masing-masing 0 hasil. Jadi sampel didominasi label 'good first issue'/'help wanted' dan banyak issue bertanda internal, bukan label beginner murni.",
+  "sampled_issue_numbers": [
+    97303,
+    139763,
+    139273,
+    140005,
+    139551,
+    139355,
+    138783,
+    139254,
+    139335,
+    111383,
+    65701,
+    72806,
+    137608,
+    139339,
+    115015,
+    81391,
+    138266,
+    136910,
+    138287,
+    116379
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan: klaim formal hampir tidak menjadi gerbang. Dari 20 issue, hanya dua peristiwa ASSIGNED di timeline: aSh-dev-io pada #72806 (di-unassign di hari yang sama) dan VanshajPoonia pada #139335 (setelah diskusi pendekatan). Sebaliknya, kontributor eksternal yang berhasil umumnya langsung membuka PR, kadang dengan komentar klaim singkat berisi rencana, kadang tanpa klaim sama sekali, lalu PR-nya di-merge oleh maintainer lain (gelicia, fastfrwrd, joshhunt, Clarity-89) dan issue ditutup pada menit yang sama. 15 dari 20 issue diselesaikan PR eksternal yang ter-merge cross-reference di timeline; satu lagi (#137608) diselesaikan PR self-merge maintainer fastfrwrd (#138004/#138005) sehingga dikeluarkan dari hitungan klaim eksternal sesuai aturan; sisanya ditutup sebagai duplikat (#111383 ke #69836, #65701 digantikan #98963), ditutup fixed by PR yang tidak ter-cross-reference (#72806 oleh #122133 menurut komentar yaelleC), atau ditinggalkan karena arah produk berubah (#115015). Dua komentar maintainer menegaskan norma ini secara eksplisit: taleena pada #72806 ('We typically don't assign community members to issues directly') dan hskl18 pada #116379 yang mengutip CONTRIBUTING bahwa langkahnya langsung dari memilih issue ke membuka PR, assignment hanya muncul di panduan triage maintainer. Kegagalan klaim terutama bukan karena ditolak, melainkan karena PR menjadi stale/ditutup tanpa merge (#115015 berulang kali, #72806, #138783 percobaan pertama), kalah cepat oleh PR tanpa klaim pada issue yang sama (#139355, #139254, #139763), atau pengklaim tidak pernah membuka PR (#111383, #139254 klaim rrawat10). Banyak sampel adalah issue internal yang ditulis maintainer (terutama fastfrwrd) dengan diagnosis dan spesifikasi sangat rinci di badan issue, sehingga jalur realistisnya adalah membaca spesifikasi itu dan mengimplementasikannya di PR, bukan menegosiasikan ownership. Bot terlihat sebagai github-actions[bot] yang menandai stale dan grafana-issues-bot yang meminta label; keduanya tidak menentukan assign/merge. Satu pengecualian nada: ub3dqy pada #137608 meminta bayaran 65 USDC untuk patch, tanpa PR yang di-merge dan tanpa tanggapan maintainer di komentar.",
+  "how_take": {
+    "claim": "Komentar klaim bersifat opsional dan tidak mengunci issue; bila berkomentar, pola yang berhasil adalah pernyataan singkat berisi rencana teknis konkret (mis. aaas72, ADAMAMZAR, VanshajPoonia), bukan sekadar 'can I work on this'. Maintainer tidak menjanjikan assignment kepada komunitas (#72806).",
+    "assign": "Assignment jarang dan tidak diperlukan untuk membuka PR; CONTRIBUTING yang dikutip di #116379 menempatkan assignment hanya di triage maintainer. Satu-satunya assignment yang bertahan di sampel adalah VanshajPoonia pada #139335 setelah ia memvalidasi pendekatan dengan maintainer.",
+    "pr": "Buka PR langsung dari fork dengan template What/Why/Who dan Fixes #nomor; periksa dulu timeline/cross-reference apakah PR lain sudah terbuka untuk issue yang sama (#139355, #116379) atau apakah maintainer sudah menulis diagnosis/spesifikasi di badan issue, karena PR yang menyimpang dari spesifikasi itu rawan tidak di-merge (#137608 percobaan eksternal) sedangkan PR yang mengikuti spesifikasi badan issue cepat di-merge.",
+    "close": "Penutupan normal terjadi karena merge oleh maintainer (bukan oleh autor PR eksternal) pada menit yang sama; penutupan lain adalah duplikat, stale oleh bot github-actions, atau abandon karena perubahan arah produk (#115015)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "aaas72",
+      "quote": "Hi, I'd like to work on this. I'll replace the loop with store.all() and store.delete(), remove the suppression entry, and add a unit test as described.",
+      "issue_number": 138266,
+      "issue_url": "https://github.com/grafana/grafana/issues/138266",
+      "pr_number": 138277,
+      "pr_url": "https://github.com/grafana/grafana/pull/138277"
+    },
+    {
+      "author_login": "ADAMAMZAR",
+      "quote": "I'd like to take this. The fix I have is to allow `overflow`, `overflow-x`, `overflow-y`, `table-layout` and `white-space` in the `sanitizeTextPanelContent()`",
+      "issue_number": 139273,
+      "issue_url": "https://github.com/grafana/grafana/issues/139273",
+      "pr_number": 139278,
+      "pr_url": "https://github.com/grafana/grafana/pull/139278"
+    },
+    {
+      "author_login": "souvik-biswas-dev",
+      "quote": "Hi... I'd like to take this if it's still open. I'll reproduce it on main (Panel Tests → Table → Sparklines, search \"Cell type\") and look at why the Table",
+      "issue_number": 136910,
+      "issue_url": "https://github.com/grafana/grafana/issues/136910",
+      "pr_number": 136939,
+      "pr_url": "https://github.com/grafana/grafana/pull/136939"
+    },
+    {
+      "author_login": "VanshajPoonia",
+      "quote": "I'd like to work on this, following the resolver approach above. One field reference would use the display name as the tie-breaker when name and labels",
+      "issue_number": 139335,
+      "issue_url": "https://github.com/grafana/grafana/issues/139335",
+      "pr_number": 139371,
+      "pr_url": "https://github.com/grafana/grafana/pull/139371"
+    },
+    {
+      "author_login": "VanshajPoonia",
+      "quote": "I'd like to work on this. The plan is to have `FilterPopup` look at `field.config.mappings` and open the value-selection filter when any mapping yields",
+      "issue_number": 139339,
+      "issue_url": "https://github.com/grafana/grafana/issues/139339",
+      "pr_number": 139351,
+      "pr_url": "https://github.com/grafana/grafana/pull/139351"
+    },
+    {
+      "author_login": "Kamide",
+      "quote": "Hi! I noticed that #138812 was closed, and I'd be interested in picking this issue up.",
+      "issue_number": 138783,
+      "issue_url": "https://github.com/grafana/grafana/issues/138783",
+      "pr_number": 139284,
+      "pr_url": "https://github.com/grafana/grafana/pull/139284"
+    },
+    {
+      "author_login": "jackeddisciple",
+      "quote": "Hey @fastfrwrd , I picked this one up and opened #139562. Basically It maps initialSortBy to sortBy with sortByBehavior=\"initial\" inside TableNG. If both are",
+      "issue_number": 139551,
+      "issue_url": "https://github.com/grafana/grafana/issues/139551",
+      "pr_number": 139562,
+      "pr_url": "https://github.com/grafana/grafana/pull/139562"
+    },
+    {
+      "author_login": "jackeddisciple",
+      "quote": "Hey @fastfrwrd , I Ran your reproducer in a browser and it's real. The sidebar works off source names like customer_id while the table keys columns by display",
+      "issue_number": 138287,
+      "issue_url": "https://github.com/grafana/grafana/issues/138287",
+      "pr_number": 138302,
+      "pr_url": "https://github.com/grafana/grafana/pull/138302"
+    },
+    {
+      "author_login": "hskl18",
+      "quote": "I have a PR open for this: #136956. It is waiting on a re-review after the last round of changes.",
+      "issue_number": 116379,
+      "issue_url": "https://github.com/grafana/grafana/issues/116379",
+      "pr_number": 136956,
+      "pr_url": "https://github.com/grafana/grafana/pull/136956"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "paridhii10",
+      "quote": "If the issue hasn't closed yet, can I get assigned to it?",
+      "issue_number": 72806,
+      "issue_url": "https://github.com/grafana/grafana/issues/72806",
+      "outcome": "Tidak ada PR dari pengklaim; maintainer taleena menjawab bahwa kontributor komunitas biasanya tidak di-assign, dan issue kemudian ditutup sebagai fixed by #122133 menurut komentar yaelleC, bukan oleh PR pengklaim."
+    },
+    {
+      "author_login": "aSh-dev-io",
+      "quote": "could u assign me this issue if avaliable..",
+      "issue_number": 72806,
+      "issue_url": "https://github.com/grafana/grafana/issues/72806",
+      "outcome": "PR #112237 ditutup tanpa merge beberapa jam setelah dibuka; timeline menunjukkan aSh-dev-io sempat di-assign lalu di-unassign di hari yang sama (2025-10-10)."
+    },
+    {
+      "author_login": "AryanBagade",
+      "quote": "@soniaAguilarPeiron if this is open for external contributors, can i work on it?",
+      "issue_number": 115015,
+      "issue_url": "https://github.com/grafana/grafana/issues/115015",
+      "outcome": "PR #115059 berlabel stale dan ditutup tanpa merge; issue akhirnya ditutup maintainer karena toggle alertingDisableDMAlerts tidak ada dan arah DMA sedang dikerjakan ulang."
+    },
+    {
+      "author_login": "derinbarutcu17",
+      "quote": "Hey! I'd like to implement this. My plan: find the two UI elements that should be hidden (New Data source recording rule in More dropdown, and Data",
+      "issue_number": 115015,
+      "issue_url": "https://github.com/grafana/grafana/issues/115015",
+      "outcome": "PR #125932 berlabel stale dan ditutup tanpa merge; tidak ada assign, dan issue ditutup tanpa merge karena perubahan arah tim."
+    },
+    {
+      "author_login": "whitmore12",
+      "quote": "Hi, I'd like to take this one. The fix is to replace the linear `Array.includes` membership checks in `FilterList.tsx` with `Set` lookups, so select-all /",
+      "issue_number": 139355,
+      "issue_url": "https://github.com/grafana/grafana/issues/139355",
+      "outcome": "PR #139366 ditutup tanpa merge; PR lazerg #139365 yang dibuka sekitar 12 menit lebih awal yang di-merge maintainer untuk issue yang sama."
+    },
+    {
+      "author_login": "whitmore12",
+      "quote": "Hi, I would like to work on this. I traced the regression to #136960: that change moved the glow arc to sit 10° past the bar tip (over the empty track), where",
+      "issue_number": 138783,
+      "issue_url": "https://github.com/grafana/grafana/issues/138783",
+      "outcome": "PR #138812 ditutup tanpa merge; Kamide kemudian mengambil alih dan PR #139284-nya yang di-merge."
+    },
+    {
+      "author_login": "Wali05",
+      "quote": "Hi @fastfrwrd, I'd like to take this one. I worked on TableNG render cost in #137886, so I know this code fairly well. Plan: one accessor, e.g.",
+      "issue_number": 139763,
+      "issue_url": "https://github.com/grafana/grafana/issues/139763",
+      "outcome": "Klaim berisi rencana teknis rinci, tetapi tidak ada PR dari Wali05 di timeline; PR NkAntony777 #139780 tanpa komentar klaim yang di-merge fastfrwrd."
+    },
+    {
+      "author_login": "rrawat10",
+      "quote": "Hi @fastfrwrd, I’d like to take this up. Since the rendering logic already handles VisibilityMode.Never, I’ll investigate how showValue is propagated when",
+      "issue_number": 139254,
+      "issue_url": "https://github.com/grafana/grafana/issues/139254",
+      "outcome": "Tidak ada PR dari pengklaim; lazerg membuka PR #139283 tanpa komentar klaim sebelumnya dan PR itu di-merge gelicia."
+    },
+    {
+      "author_login": "addu2612",
+      "quote": "Hi can I take this up?",
+      "issue_number": 116379,
+      "issue_url": "https://github.com/grafana/grafana/issues/116379",
+      "outcome": "Klaim datang setelah hskl18 sudah membuka PR #136956; hskl18 menjelaskan CONTRIBUTING tidak meminta assignment terlebih dahulu, dan PR hskl18 yang di-merge."
+    },
+    {
+      "author_login": "maishivamhoo123",
+      "quote": "@team can i work on this issue?",
+      "issue_number": 111383,
+      "issue_url": "https://github.com/grafana/grafana/issues/111383",
+      "outcome": "Izin untuk mengerjakan baru dibalas sekitar 10 bulan kemudian; tidak ada PR, dan issue ditutup sebagai duplikat #69836."
+    },
+    {
+      "author_login": "abrahamperz",
+      "quote": "I'd like to work on this, creating a PR now.",
+      "issue_number": 137608,
+      "issue_url": "https://github.com/grafana/grafana/issues/137608",
+      "outcome": "PR #137743 ditutup tanpa merge; resolusi datang dari PR self-merge maintainer fastfrwrd (#138004, #138005) yang dikeluarkan dari hitungan klaim eksternal, lalu issue ditutup."
+    }
+  ],
+  "steps": [
+    "Baca badan issue sampai habis untuk issue internal bertanda 'internal'/'help wanted' (dominan di sampel): maintainer seperti fastfrwrd sering sudah menulis diagnosis file/komponen, toggle yang relevan (mis. table.refreshNewFeatures untuk #97303/#81391, MultiCombobox untuk #136910), dan kriteria uji di badan issue; implementasikan persis spesifikasi itu daripada mendesain ulang.",
+    "Sebelum menulis kode, periksa timeline ASSIGNED/CROSS_REFERENCED dan PR terkait: beberapa issue sudah memiliki PR terbuka atau PR yang baru ditutup (#116379, #138783, #139355), dan race seperti #139355 menunjukkan PR tanpa klaim yang dibuka lebih dulu tetap bisa memenangkan merge.",
+    "Jangan menunggu assign: setelah reproduksi lokal (panel-tests dashboard/dev-dashboards yang dirujuk issue, mis. gauge_tests_new.json untuk #138783, Panel Tests Table Sparklines untuk #136910), langsung buka PR 'pr/external' dengan bagian What/Why/Who, Fixes #nomor, dan catatan pengujian spesifik (perintah jest/eslint yang ditulis di badan issue, mis. pencarian localStorage #138266).",
+    "Sebutkan risiko/limit pendekatan di PR atau komentar sebelum maintainer menemukan sendiri: pola VanshajPoonia pada #139335/#139339 (validasi reproduksi unit test dan diskusi limit positional display-name) menghasilkan merge cepat, sedangkan PR tanpa validasi pada #115015 #129376 sendiri mencatat Jest tidak dapat dijalankan dan akhirnya stale.",
+    "Bila PR pertama ditutup tanpa merge, periksa alasan cross-reference/close berikutnya sebelum meneruskan: pada #138783, Kamide berhasil setelah membaca penutupan PR whitmore12; pada #115015, lima PR eksternal berturut-turut stale tanpa merge karena toggle yang diacu ternyata tidak jadi dipakai tim, jadi konfirmasi arah maintainer lebih dulu lebih penting daripada membuka PR keenam."
+  ],
+  "caveats": [
+    "Sampel sangat miring ke waktu: 13 dari 20 issue dibuat pada November-Desember 2026 dan 19 dari 20 ditutup pada November-Desember 2026 dan banyak yang berlabel internal+help wanted dari tim Table/frontend (fastfrwrd, gelicia), jadi pola ini belum tentu mewakili area backend, docs, atau issue good first issue lama (total 396) di luar jendela terbaru.",
+    "Label beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, dan good-first-issue menghasilkan 0 hasil pada pencarian ini; tidak ada bukti jalur khusus beginner di repo ini pada sampel terbaru.",
+    "Penentuan 'core' memakai author_association dan kesamaan autor/merged_by dari payload GitHub; kontributor dengan association CONTRIBUTOR yang rutin di-merge maintainer (mis. jackeddisciple, hskl18) dihitung eksternal, sedangkan self-merge fastfrwrd/codeincarnate/domasx2 dikeluarkan dari successful_claims.",
+    "Dua cross-reference dari repo lain (#72806 PR aSh-dev-io/grafana#1, #139551 logs-drilldown#2214) tidak dapat diambil sebagai PR grafana/grafana dan dicatat apa adanya; PR #122133 yang disebut menutup #72806 tidak muncul sebagai CROSS_REFERENCED sehingga autornya tidak diverifikasi dari timeline.",
+    "Seluruh komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignee, dan detail PR cross-reference dibaca dari GitHub API per issue (bukan dari report/pack lain); kutipan klaim dipotong maksimal 160 karakter dari komentar verbatim pengklaim (spasi dinormalisasi)."
+  ]
+}

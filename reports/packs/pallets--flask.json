@@ -1,0 +1,686 @@
+{
+ "repo": "pallets/flask",
+ "generated_at": "2026-12-13T11:44:31.315036+00:00",
+ "sample_scope": "good_first_issue_labelled",
+ "sample_counts": {
+  "gfi_labelled_closed_fetched": 30,
+  "all_closed_fetched": 49
+ },
+ "issues": [
+  {
+   "number": 4333,
+   "title": "`after_this_request` fails with a meaningless error when used outside request context",
+   "url": "https://github.com/pallets/flask/issues/4333",
+   "labels": [
+    "good first issue"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "ThiefMaster",
+   "author_association": "MEMBER",
+   "created_at": "2021-11-10T09:32:40Z",
+   "closed_at": "2021-12-23T01:49:46Z",
+   "comments": [
+    {
+     "author": "afzal442",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2021-11-16T01:42:13Z",
+     "body": "hi @ThiefMaster, I'd like to contribute here. Do you mean to add an error message that you shared above in `copy_current_request_context` in the function `after_this_request` itself ?https://github.com/pallets/flask/blob/9039534eee6a87da98a1dee9e4338d1b73e861f8/src/flask/ctx.py#L112 Thanks."
+    },
+    {
+     "author": "darshang99",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2021-12-21T13:20:37Z",
+     "body": "hey, is this still open I'm a beginner I would like to work on it."
+    }
+   ],
+   "timeline": [
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2021-11-11T11:53:23Z",
+     "pr": {
+      "number": 4334,
+      "url": "https://github.com/pallets/flask/pull/4334",
+      "title": "Fix after_this_request fails with a meaningless error when used outside request context",
+      "state": "CLOSED",
+      "merged": false,
+      "author": "Rohan-Salwan",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": null,
+      "created_at": "2021-11-11T11:53:23Z",
+      "merged_at": null
+     }
+    },
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2021-11-19T20:11:22Z",
+     "pr": {
+      "number": 4348,
+      "url": "https://github.com/pallets/flask/pull/4348",
+      "title": "Fix error message for `after_this_request` when used outside request context",
+      "state": "MERGED",
+      "merged": true,
+      "author": "Yourun-proger",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": "davidism",
+      "created_at": "2021-11-19T20:11:22Z",
+      "merged_at": "2021-12-23T01:49:30Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2021-12-23T01:49:46Z",
+     "actor": "davidism",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 3227,
+   "title": "suspicious unexplained `except: raise`",
+   "url": "https://github.com/pallets/flask/issues/3227",
+   "labels": [
+    "good first issue",
+    "save-for-sprint"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "jab",
+   "author_association": "CONTRIBUTOR",
+   "created_at": "2019-05-30T14:44:42Z",
+   "closed_at": "2019-05-31T16:56:44Z",
+   "comments": [
+    {
+     "author": "ThiefMaster",
+     "author_type": "User",
+     "author_association": "MEMBER",
+     "created_at": "2019-05-31T07:01:05Z",
+     "body": "`try: ... except: raise` looks like a no-op to me, but it may be targetting something pypy-specific so I would not touch this without first checking with the original author or someone familiar with the pypi issue mentioned in the comments about there.\r\n\r\nIn any case, a bare `except:` can be perfectly fine as long as the block contains a `raise` to …[truncated]"
+    },
+    {
+     "author": "gokcegrbl",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2019-05-31T11:53:40Z",
+     "body": "I will work on this issue as part of the @twosigma sprint."
+    },
+    {
+     "author": "gokcegrbl",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2019-05-31T12:17:53Z",
+     "body": "Makes sense, will check as suggested."
+    }
+   ],
+   "timeline": [
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2019-05-31T16:36:23Z",
+     "pr": {
+      "number": 3239,
+      "url": "https://github.com/pallets/flask/pull/3239",
+      "title": "Comment on bare except usage in _compat.py",
+      "state": "MERGED",
+      "merged": true,
+      "author": "gokcegrbl",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": "davidism",
+      "created_at": "2019-05-31T16:36:23Z",
+      "merged_at": "2019-05-31T16:56:44Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2019-05-31T16:56:44Z",
+     "actor": "davidism",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 3035,
+   "title": "yum install virtualenv instead of python-virtualenv on Fedora",
+   "url": "https://github.com/pallets/flask/issues/3035",
+   "labels": [
+    "docs",
+    "good first issue"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "rht",
+   "author_association": "NONE",
+   "created_at": "2018-12-17T20:23:14Z",
+   "closed_at": "2019-01-06T18:37:17Z",
+   "comments": [
+    {
+     "author": "davidism",
+     "author_type": "User",
+     "author_association": "MEMBER",
+     "created_at": "2018-12-17T20:48:03Z",
+     "body": "Would you be able to make a PR to change this? Be sure to branch from 1.x-maintenance, not master."
+    },
+    {
+     "author": "rht",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2018-12-18T12:53:35Z",
+     "body": "Will do after checking that it is better off to install `virtualenv` instead of `python-virtualenv` on CentOS as well."
+    }
+   ],
+   "timeline": [
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2018-12-21T14:22:04Z",
+     "pr": {
+      "number": 3040,
+      "url": "https://github.com/pallets/flask/pull/3040",
+      "title": "docs: Update virtualenv creation process for Fedora",
+      "state": "CLOSED",
+      "merged": false,
+      "author": "rht",
+      "author_association": "NONE",
+      "merged_by": null,
+      "created_at": "2018-12-21T14:22:04Z",
+      "merged_at": null
+     }
+    },
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2019-01-06T18:27:26Z",
+     "pr": {
+      "number": 3065,
+      "url": "https://github.com/pallets/flask/pull/3065",
+      "title": "use \"-m virtualenv\" in installation doc",
+      "state": "MERGED",
+      "merged": true,
+      "author": "davidism",
+      "author_association": "MEMBER",
+      "merged_by": "davidism",
+      "created_at": "2019-01-06T18:27:26Z",
+      "merged_at": "2019-01-06T18:34:53Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2019-01-06T18:37:17Z",
+     "actor": "davidism",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 2523,
+   "title": "Missing import statement in \"Uploading Files\" doc section",
+   "url": "https://github.com/pallets/flask/issues/2523",
+   "labels": [
+    "docs",
+    "good first issue"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "wrznr",
+   "author_association": "NONE",
+   "created_at": "2017-11-17T17:14:36Z",
+   "closed_at": "2017-11-17T20:05:35Z",
+   "comments": [
+    {
+     "author": "davidism",
+     "author_type": "User",
+     "author_association": "MEMBER",
+     "created_at": "2017-11-17T17:47:56Z",
+     "body": "PRs welcome"
+    },
+    {
+     "author": "raynae",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2017-11-17T20:04:11Z",
+     "body": "I was planning to make this edit, but it looks like this may have been fixed in #2230"
+    },
+    {
+     "author": "davidism",
+     "author_type": "User",
+     "author_association": "MEMBER",
+     "created_at": "2017-11-17T20:05:35Z",
+     "body": "Thanks for checking @raynae, didn't notice that the link wasn't to the dev version."
+    }
+   ],
+   "timeline": [
+    {
+     "type": "CLOSED",
+     "at": "2017-11-17T20:05:35Z",
+     "actor": "davidism",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 2372,
+   "title": "JSONEncoder encodes aware datetime objects in non-UTC timezone incorrectly as being in GMT.",
+   "url": "https://github.com/pallets/flask/issues/2372",
+   "labels": [
+    "good first issue",
+    "json"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "astralblue",
+   "author_association": "NONE",
+   "created_at": "2017-06-14T18:11:04Z",
+   "closed_at": "2017-06-15T01:42:15Z",
+   "comments": [],
+   "timeline": [
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2017-06-14T19:39:26Z",
+     "pr": {
+      "number": 2374,
+      "url": "https://github.com/pallets/flask/pull/2374",
+      "title": "Correctly JSON-encode datetimes aware of non-UTC timezones",
+      "state": "MERGED",
+      "merged": true,
+      "author": "astralblue",
+      "author_association": "NONE",
+      "merged_by": "davidism",
+      "created_at": "2017-06-14T19:39:26Z",
+      "merged_at": "2017-06-15T01:42:15Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2017-06-15T01:42:15Z",
+     "actor": "davidism",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 2285,
+   "title": "Review HTTP security",
+   "url": "https://github.com/pallets/flask/issues/2285",
+   "labels": [
+    "docs",
+    "good first issue"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "davidism",
+   "author_association": "MEMBER",
+   "created_at": "2017-05-16T02:10:01Z",
+   "closed_at": "2017-05-27T17:08:18Z",
+   "comments": [
+    {
+     "author": "davidism",
+     "author_type": "User",
+     "author_association": "MEMBER",
+     "created_at": "2017-05-22T16:52:24Z",
+     "body": "Setting HSTS and redirecting HTTP to HTTPS might be interesting, cc @kennethreitz"
+    },
+    {
+     "author": "aqt01",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2017-05-22T21:31:07Z",
+     "body": "@davidism \r\n\r\n\r\n- [x] [Cross-Site Scripting](http://flask.pocoo.org/docs/0.12/security/#cross-site-scripting-xss) (XSS) \r\n- [x] [Cross-Site Request Forgery](http://flask.pocoo.org/docs/0.12/security/#cross-site-request-forgery-csrf)  (CSRF)\r\n- [x] [JSON Security](http://flask.pocoo.org/docs/0.12/security/#json-security)\r\n\r\n- [x] SSL/HTTPS\r\n* [flask …[truncated]"
+    }
+   ],
+   "timeline": [
+    {
+     "type": "CLOSED",
+     "at": "2017-05-27T17:08:18Z",
+     "actor": "davidism",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 2313,
+   "title": "Organize the gevent tests into a single class",
+   "url": "https://github.com/pallets/flask/issues/2313",
+   "labels": [
+    "good first issue",
+    "testing"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "jeffwidman",
+   "author_association": "CONTRIBUTOR",
+   "created_at": "2017-05-23T17:25:24Z",
+   "closed_at": "2017-05-24T00:53:22Z",
+   "comments": [
+    {
+     "author": "RonnyPfannschmidt",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2017-05-23T17:59:03Z",
+     "body": "a potential alternative is to declare `greenlet_required = pytest.mark.skipif(greenlet is None, reason='greenlet is missing'`\r\n\r\nand use that decorator multiple times\r\n\r\nit comes down to a style fit"
+    },
+    {
+     "author": "Tafkas",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2017-05-23T18:57:58Z",
+     "body": "I looked into it. Right now there are only two functions. Does this justify it to bundle them into a class? I would say, once there are three it makes sense."
+    },
+    {
+     "author": "rzelayafavila",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2017-05-23T22:52:17Z",
+     "body": "Ok, I am tackling this, about to open a PR where I create a class containing these two functions."
+    },
+    {
+     "author": "rzelayafavila",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2017-05-23T23:58:22Z",
+     "body": "Submitted PR #2324 to address this."
+    }
+   ],
+   "timeline": [
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2017-05-23T00:32:30Z",
+     "pr": {
+      "number": 2306,
+      "url": "https://github.com/pallets/flask/pull/2306",
+      "title": "DRYing up the test suite using pytest fixtures",
+      "state": "MERGED",
+      "merged": true,
+      "author": "Tafkas",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": "davidism",
+      "created_at": "2017-05-23T00:32:30Z",
+      "merged_at": "2017-05-23T22:18:40Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2017-05-24T00:53:22Z",
+     "actor": "davidism",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 2281,
+   "title": "Document how to set env vars for PowerShell",
+   "url": "https://github.com/pallets/flask/issues/2281",
+   "labels": [
+    "docs",
+    "good first issue"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "davidism",
+   "author_association": "MEMBER",
+   "created_at": "2017-05-12T14:14:26Z",
+   "closed_at": "2017-05-24T00:21:45Z",
+   "comments": [],
+   "timeline": [
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2017-05-23T18:35:43Z",
+     "pr": {
+      "number": 2315,
+      "url": "https://github.com/pallets/flask/pull/2315",
+      "title": "Added documentation for PowerShell environment variables",
+      "state": "MERGED",
+      "merged": true,
+      "author": "leviroth",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": "davidism",
+      "created_at": "2017-05-23T18:35:43Z",
+      "merged_at": "2017-05-23T22:33:59Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2017-05-24T00:21:45Z",
+     "actor": "davidism",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 2287,
+   "title": "DRY up the test suite using pytest fixtures",
+   "url": "https://github.com/pallets/flask/issues/2287",
+   "labels": [
+    "good first issue",
+    "testing"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "jeffwidman",
+   "author_association": "CONTRIBUTOR",
+   "created_at": "2017-05-19T19:14:12Z",
+   "closed_at": "2017-05-23T22:18:40Z",
+   "comments": [],
+   "timeline": [
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2017-05-23T00:32:30Z",
+     "pr": {
+      "number": 2306,
+      "url": "https://github.com/pallets/flask/pull/2306",
+      "title": "DRYing up the test suite using pytest fixtures",
+      "state": "MERGED",
+      "merged": true,
+      "author": "Tafkas",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": "davidism",
+      "created_at": "2017-05-23T00:32:30Z",
+      "merged_at": "2017-05-23T22:18:40Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2017-05-23T22:18:40Z",
+     "actor": "davidism",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 2251,
+   "title": "Class-based View should set provide_automatic_options attr in as_view",
+   "url": "https://github.com/pallets/flask/issues/2251",
+   "labels": [
+    "good first issue"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "davidism",
+   "author_association": "MEMBER",
+   "created_at": "2017-04-21T15:33:37Z",
+   "closed_at": "2017-05-23T19:46:44Z",
+   "comments": [
+    {
+     "author": "davidism",
+     "author_type": "User",
+     "author_association": "MEMBER",
+     "created_at": "2017-04-21T16:53:33Z",
+     "body": "Ah, maybe it was for supporting `View` classes, like `View.methods`, although the `View` class doesn't set this in `as_view` right now."
+    }
+   ],
+   "timeline": [
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2017-05-23T18:52:53Z",
+     "pr": {
+      "number": 2316,
+      "url": "https://github.com/pallets/flask/pull/2316",
+      "title": "Adds provide_automatic_options to Class-based Views",
+      "state": "MERGED",
+      "merged": true,
+      "author": "ka7eh",
+      "author_association": "NONE",
+      "merged_by": "davidism",
+      "created_at": "2017-05-23T18:52:53Z",
+      "merged_at": "2017-05-23T19:46:31Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2017-05-23T19:46:44Z",
+     "actor": "davidism",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 2265,
+   "title": "Detect `create_app` when FLASK_APP doesn't specify app object",
+   "url": "https://github.com/pallets/flask/issues/2265",
+   "labels": [
+    "good first issue",
+    "cli"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "davidism",
+   "author_association": "MEMBER",
+   "created_at": "2017-05-01T14:09:54Z",
+   "closed_at": "2017-05-22T23:16:28Z",
+   "comments": [
+    {
+     "author": "greyli",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2017-05-03T12:27:58Z",
+     "body": "In this case, how to use `@app.cli.command`?  Since blueprint doesn't support `cli.command`, we need to import `app` from the place where the application instance was created (e.g. `wsgi.py`) ."
+    },
+    {
+     "author": "davidism",
+     "author_type": "User",
+     "author_association": "MEMBER",
+     "created_at": "2017-05-03T12:47:01Z",
+     "body": "`app.cli.add_command` in the factory, like any of the other non-decorator methods to register things."
+    },
+    {
+     "author": "greyli",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2017-05-03T13:00:55Z",
+     "body": "I have many commands, now I put it in a separate file named `commands.py` (without factory). Is it possible to make it work outside the factory? By the way, what's the best place for the factory, `app/__init__.py` or `app/application.py`? Thanks!"
+    }
+   ],
+   "timeline": [
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2017-05-22T18:57:20Z",
+     "pr": {
+      "number": 2294,
+      "url": "https://github.com/pallets/flask/pull/2294",
+      "title": "Auto-detect create_app() in find_best_app() #2265",
+      "state": "CLOSED",
+      "merged": false,
+      "author": "hendrikmakait",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": null,
+      "created_at": "2017-05-22T18:57:20Z",
+      "merged_at": null
+     }
+    },
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2017-05-22T19:35:25Z",
+     "pr": {
+      "number": 2297,
+      "url": "https://github.com/pallets/flask/pull/2297",
+      "title": "Auto-detect create_app() in find_best_app() #2265",
+      "state": "MERGED",
+      "merged": true,
+      "author": "hendrikmakait",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": "davidism",
+      "created_at": "2017-05-22T19:35:25Z",
+      "merged_at": "2017-05-22T23:13:28Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2017-05-22T23:16:28Z",
+     "actor": "davidism",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 532,
+   "title": "Mention Extensions in the Docs more",
+   "url": "https://github.com/pallets/flask/issues/532",
+   "labels": [
+    "docs",
+    "good first issue"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "kennethreitz",
+   "author_association": "CONTRIBUTOR",
+   "created_at": "2012-06-25T17:46:38Z",
+   "closed_at": "2017-05-22T22:58:49Z",
+   "comments": [
+    {
+     "author": "KWinston",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2015-03-11T02:46:08Z",
+     "body": "Hi, I'm a new contributor and would like to work on this issue. Where in the documentation are you referring to within the quickstart?"
+    },
+    {
+     "author": "untitaker",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2015-03-12T08:36:46Z",
+     "body": "There's already some work done in #1376, but I'll leave this open because there are surely more places where we can include extension hints."
+    },
+    {
+     "author": "davidism",
+     "author_type": "User",
+     "author_association": "MEMBER",
+     "created_at": "2017-05-22T22:58:49Z",
+     "body": "Looks like we link to them more now, so closing this."
+    },
+    {
+     "author": "kennethreitz",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2017-05-25T20:18:48Z",
+     "body": "✨🍰✨"
+    }
+   ],
+   "timeline": [
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2015-03-12T04:14:56Z",
+     "pr": {
+      "number": 1376,
+      "url": "https://github.com/pallets/flask/pull/1376",
+      "title": "Update quickstart.rst doc for awareness of Flask extensions",
+      "state": "MERGED",
+      "merged": true,
+      "author": "KWinston",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": "untitaker",
+      "created_at": "2015-03-12T04:14:56Z",
+      "merged_at": "2015-03-12T08:36:07Z"
+     }
+    },
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2016-06-02T23:40:12Z",
+     "pr": {
+      "number": 1875,
+      "url": "https://github.com/pallets/flask/pull/1875",
+      "title": "Add a link to Extension Development",
+      "state": "MERGED",
+      "merged": true,
+      "author": "hyunchel",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": "untitaker",
+      "created_at": "2016-06-02T23:40:12Z",
+      "merged_at": "2016-06-03T05:15:00Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2017-05-22T22:58:49Z",
+     "actor": "davidism",
+     "actor_type": "User"
+    }
+   ]
+  }
+ ]
+}

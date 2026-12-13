@@ -1,0 +1,184 @@
+{
+  "version": 4,
+  "repo": "files-community/Files",
+  "sample_scope": "Search API repo:files-community/Files is:issue is:closed sort=updated desc per label (good first issue total 314; help wanted total 128; good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter total 0), first page per label digabung lalu 20 terbaru berdasarkan updated_at; bukan fallback overall closed karena labelled >=8. Per isu dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference.",
+  "sampled_issue_numbers": [
+    16029,
+    14953,
+    14777,
+    8251,
+    18973,
+    14164,
+    18932,
+    12181,
+    12078,
+    11842,
+    11759,
+    4214,
+    10234,
+    11737,
+    10823,
+    8856,
+    9563,
+    9926,
+    7573,
+    9832
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di 20 isu tertutup berlabel pemula ini BUKAN claim->assign->PR->merge yang rapi untuk pendatang baru, melainkan klaim informal di komentar yang sangat sering tidak menghasilkan PR, sementara penyelesaian datang dari core-member atau kontributor berulang tanpa klaim publik. Bukti klaim informal yang gagal berantai terlihat jelas pada #10234 (Deekshithrathod di-assign formal lalu mundur karena tidak ada waktu, digantikan anandv07 tanpa assign/PR, lalu Spid3rrr yang menyatakan tugas terlalu sulit untuk isu pertama; penutupnya PR core yair100 #13642) dan #4214 (Spid3rrr membuka PR #12034 yang closed tanpa merge dan pada 2024 mengaku tidak bisa melanjutkan; ditutup 2026 oleh PR core yair100 #18662). Pada #14953 dua klaim teks identik berturut-turut (om2805 Des 2025, disetujui yair100; Shamveel-Khan Sep 2026) tidak menghasilkan PR, sedangkan theworker02 yang mengumumkan mulai mengerjakan menutupnya lewat PR #19023 — namun isu sempat dibuka lagi dan PR finalnya adalah PR core yair100 #19308. Balapan klaim dengan perbaikan yang sudah berjalan juga berulang: amansingh179 pada #11842 disetujui Josh65-2201 tetapi PR self-merge core yair100 #11899 menutup isu 3 hari kemudian sebelum ia selesai meminta panduan; GabrieleMessina pada #8856 mengonfirmasi 'yes, thanks' pada 2023-02-02 dan hari yang sama PR core yair100 #11388 merged; jujisxd pada #14777 diberitahu sudah teratasi di Preview sehingga mundur. PR non-core yang stuck/superseded tercatat pada 6801318d8d #8251 (PR #19021 closed tanpa merge, digantikan PR core-member hez2010 #19092), #9563 (PR hecksmosis #11039 closed tanpa merge lalu #11040 merged), dan jvestell pada #11737 (PR #13397 closed tanpa merge, isu akhirnya ditutup yair100 dengan alasan tidak lagi terlihat masalahnya). Sebaliknya, keberhasilan non-core dengan klaim eksplisit hanya 4 kasus di sampel: theworker02 #14953/PR19023, ferrariofilippo #9926/PR9973 (di-assign yair100 setelah '@yair100 may I work on this?', tetapi isu dibuka lagi karena regresi selalu-di-atas dan penutupan akhir 2023-01-19 justru dinyatakan tidak bisa direproduksi), ferrariofilippo #11759/PR16740 (setelah PR parsial #11909 tahun 2023 hanya memperbaiki separuh penyebab grouping-by-tags), dan hecksmosis #9832/PR10890 (setelah assignee Akshat977 stale ~3 bulan dan di-unassign). Banyak resolver non-core justru bekerja tanpa komentar klaim sama sekali (Krytan #12181/PR12229, nietus #14777/PR19014, dan PR-PR ferrariofilippo #7573/#11737), sehingga 'klaim di isu' bukan syarat de facto. Core self-merge/self-fix mendominasi penutupan: yair100 menutup/mengerjakan #16029 (umbrella Omnibar dengan 42 PR cross-reference, mayoritas darinya dan 0x5bfa sesama MEMBER), #18973 ('I pushed a fix to main', tanpa PR), #18932, #12078 (PR hishitetsu MEMBER #12089), #14164 (ditutup dengan asumsi teratasi setelah reporter menyatakan tidak lagi memakai aplikasi), #10823 (ditutup karena WASDK 1.4), dan #8856/#10234/#11842/#4214 di atas. Tidak ditemukan pola bot yang mengambil/menyelesaikan isu pada komentar/timeline sampel ini; aktor yang berulang adalah manusia core (yair100, Josh65-2201, 0x5bfa, hishitetsu, gave92) dan kontributor berulang ferrariofilippo/hecksmosis. Reporter yang memperbaiki sendiri juga tidak menjadi pola: satu-satunya reporter-fix semu adalah reporter #9832 sherlocknieh yang menutup lalu isunya dibuka lagi oleh yair100, dan reporter #14164 Stanzilla hanya memberi reproduksi/log berulang tanpa PR.",
+  "how_take": {
+    "claim": "Komentar klaim publik bebas (mis. '@yair100 may I work on this?' ferrariofilippo #9926; 'I'm starting on this' theworker02 #14953) dijawab singkat maintainer (yair100/Josh65-2201) dengan 'Yes'/'It's avaliable'; tidak ada template klaim, dan banyak resolver tidak berkomentar klaim sama sekali.",
+    "assign": "ASSIGNED bersifat opsional dan tidak konsisten: hanya Deekshithrathod #10234, Akshat977 #9832, dan ferrariofilippo #9926 yang terbukti di-assign dari klaim non-core, sedangkan Hark64 #7573 justru disuruh Josh65-2201 langsung membuka PR dengan `#7573` tanpa assign; assign basi dicabut maintainer (yair100 unassign Akshat977 setelah bertanya status; Deekshithrathod melepas sendiri).",
+    "pr": "PR dibuka langsung menautkan isu (judul berpola 'Fix:/Feature:/Code Quality: ...' dan merged oleh yair100), tetapi PR pertama non-core lazim closed tanpa merge (xinyuzjj #18558, 6801318d8d #19021, Spid3rrr #12034, hecksmosis #11039, jvestell #13397) dan isu dapat dibuka lagi setelah merged (regresi #9926, FTP #14953) sehingga penutupan akhir sering PR core kedua.",
+    "close": "Penutupan dilakukan maintainer (kebanyakan yair100, kadang Josh65-2201/reporter) dengan komentar 'will be resolved in next release/preview'; tidak jarang isu ditutup tanpa PR penutup sama sekali (fix langsung ke main #18973, perbaikan WASDK #10823, asumsi-sudah-teratasi #14164/#11737)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "theworker02",
+      "quote": "I’m starting on this. I’ll trace the existing FTP URI parsing and connection flow, use URI credentials only when both are present, preserve the current dialog",
+      "issue_number": 14953,
+      "issue_url": "https://github.com/files-community/Files/issues/14953",
+      "pr_number": 19023,
+      "pr_url": "https://github.com/files-community/Files/pull/19023"
+    },
+    {
+      "author_login": "ferrariofilippo",
+      "quote": "@yair100 may I work on this?",
+      "issue_number": 9926,
+      "issue_url": "https://github.com/files-community/Files/issues/9926",
+      "pr_number": 9973,
+      "pr_url": "https://github.com/files-community/Files/pull/9973"
+    },
+    {
+      "author_login": "ferrariofilippo",
+      "quote": "I'm trying to address this one, but there are a couple of things I'd like to discuss.\n1. I see two ways of solving the issue:\n   - Load tags and items at the",
+      "issue_number": 11759,
+      "issue_url": "https://github.com/files-community/Files/issues/11759",
+      "pr_number": 16740,
+      "pr_url": "https://github.com/files-community/Files/pull/16740"
+    },
+    {
+      "author_login": "hecksmosis",
+      "quote": "Can I open a pull request for this? @yair100",
+      "issue_number": 9832,
+      "issue_url": "https://github.com/files-community/Files/issues/9832",
+      "pr_number": 10890,
+      "pr_url": "https://github.com/files-community/Files/pull/10890"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "om2805",
+      "quote": "Hi, I’d like to take this issue if it’s still open. I plan to extract credentials from the FTP URL and reuse the existing authentication flow without showing",
+      "issue_number": 14953,
+      "issue_url": "https://github.com/files-community/Files/issues/14953",
+      "outcome": "Disetujui maintainer (yair100: masuk akal, minta ide lain), tetapi tidak ada ASSIGNED, PR, atau tindak lanjut dari om2805 di timeline; digantikan klaim Shamveel-Khan lalu theworker02 dan PR core #19308."
+    },
+    {
+      "author_login": "Shamveel-Khan",
+      "quote": "I'd like to work on this issue. I plan to extract the credentials from the FTP URL and reuse the existing authentication flow, so the username and password are",
+      "issue_number": 14953,
+      "issue_url": "https://github.com/files-community/Files/issues/14953",
+      "outcome": "Mengumumkan rencana yang sama persis dengan om2805, tanpa ASSIGNED/PR; beberapa hari kemudian theworker02 membuka PR #19023 yang merged."
+    },
+    {
+      "author_login": "Brandyn-Amado",
+      "quote": "Hi there, anyone mind if I give this issue a go?",
+      "issue_number": 14777,
+      "issue_url": "https://github.com/files-community/Files/issues/14777",
+      "outcome": "Dijawab Josh65-2201 'It's avaliable', tetapi tidak ada PR darinya; isu ditutup setelah PR #19014 oleh nietus (tanpa komentar klaim publik) merged."
+    },
+    {
+      "author_login": "jujisxd",
+      "quote": "Hey, Can I take this issue?",
+      "issue_number": 14777,
+      "issue_url": "https://github.com/files-community/Files/issues/14777",
+      "outcome": "Terlambat: maintainer menjawab sudah akan teratasi di Preview update berikutnya; jujisxd mengundurkan diri secara eksplisit ('I'll keep an eye out for another issue')."
+    },
+    {
+      "author_login": "6801318d8d",
+      "quote": "I have a working prototype of this and would like to open a PR if the approach is acceptable.\n\n**Approach.** Instead of trying to get the Windows 11 items from",
+      "issue_number": 8251,
+      "issue_url": "https://github.com/files-community/Files/issues/8251",
+      "outcome": "PR #19021 (pendekatan enumerasi windows.fileExplorerContextMenus) ditutup tanpa merge; isu akhirnya ditutup oleh PR core-member hez2010 #19092, bukan PR-nya."
+    },
+    {
+      "author_login": "amansingh179",
+      "quote": "can i work on this issue ?",
+      "issue_number": 11842,
+      "issue_url": "https://github.com/files-community/Files/issues/11842",
+      "outcome": "Disetujui Josh65-2201, lalu meminta panduan mulai; tanpa PR, isu sudah teratasi 3 hari kemudian lewat PR self-merge core yair100 #11899 sebelum amansingh179 menyadarinya."
+    },
+    {
+      "author_login": "Spid3rrr",
+      "quote": "I can start working on this @yair100 .",
+      "issue_number": 4214,
+      "issue_url": "https://github.com/files-community/Files/issues/4214",
+      "outcome": "PR #12034 dibuka tetapi closed tanpa merge; setelah ditanya yair100 pada 2024-01-17, Spid3rrr mengaku tidak bisa mengerjakan dan menyarankan orang lain mengambil alih. Ditutup 2026 oleh PR core yair100 #18662."
+    },
+    {
+      "author_login": "Deekshithrathod",
+      "quote": "Can you assign this issue to me?",
+      "issue_number": 10234,
+      "issue_url": "https://github.com/files-community/Files/issues/10234",
+      "outcome": "Benar-benar di-ASSIGN oleh yair100 (satu-satunya pola assign formal pada klaim non-core di sampel ini), lalu dilepas 2023-01-25 karena 'couldn't find time' dan diarahkan ke anandv07."
+    },
+    {
+      "author_login": "anandv07",
+      "quote": "I'll work on it",
+      "issue_number": 10234,
+      "issue_url": "https://github.com/files-community/Files/issues/10234",
+      "outcome": "Mengambil alih secara informal setelah Deekshithrathod mundur, tanpa ASSIGNED/PR; rantai klaim berlanjut ke Spid3rrr dan akhirnya PR core yair100 #13642 yang merged."
+    },
+    {
+      "author_login": "Spid3rrr",
+      "quote": "I can take it @yair100",
+      "issue_number": 10234,
+      "issue_url": "https://github.com/files-community/Files/issues/10234",
+      "outcome": "Klaim kedua Spid3rrr (setelah #4214): menyatakan tugas terlalu menantang untuk isu pertama dan meminta re-assign; ditutup kemudian oleh PR core yair100 #13642."
+    },
+    {
+      "author_login": "GabrieleMessina",
+      "quote": "Hi, can i try to fix this?",
+      "issue_number": 8856,
+      "issue_url": "https://github.com/files-community/Files/issues/8856",
+      "outcome": "Dikonfirmasi yair100 pada 2023-02-02 masih ingin mengerjakan ('yes, thanks'), tetapi hari yang sama PR core yair100 #11388 merged dan menutup isu; tidak ada PR dari GabrieleMessina."
+    },
+    {
+      "author_login": "andrewruales",
+      "quote": "Is this still an issue? I am new to open source but I would like to try and tackle this issue!",
+      "issue_number": 9563,
+      "issue_url": "https://github.com/files-community/Files/issues/9563",
+      "outcome": "Bertanya file yang harus diubah dan mendapat petunjuk lokasi dari Antony-Jia/yair100, tetapi tidak membuka PR; hecksmosis menutup isu lewat PR #11040 setelah PR pendahulunya #11039 closed tanpa merge."
+    },
+    {
+      "author_login": "Hark64",
+      "quote": "Could you assign this issue to me?",
+      "issue_number": 7573,
+      "issue_url": "https://github.com/files-community/Files/issues/7573",
+      "outcome": "Dijawab Josh65-2201 agar langsung membuka PR dengan `#7573` (tanpa ASSIGNED); tidak ada PR dari Hark64, isu ditutup oleh PR ferrariofilippo #11777 tanpa komentar klaim publik darinya."
+    },
+    {
+      "author_login": "Akshat977",
+      "quote": "Can you please assign this to me?",
+      "issue_number": 9832,
+      "issue_url": "https://github.com/files-community/Files/issues/9832",
+      "outcome": "Di-ASSIGN oleh Josh65-2201 dan isu sempat ditutup reporter lalu dibuka lagi; setelah ~3 bulan tanpa PR, yair100 menanyakan status dan melakukan unassign pada 2022-12-08, lalu hecksmosis menutup lewat PR #10890."
+    }
+  ],
+  "steps": [
+    "Sebelum klaim, baca seluruh komentar isu berlabel 'good first issue'/'help wanted' untuk meniru pendekatan yang sudah disetujui maintainer di area spesifiknya — mis. urai jalur FTP di 'Map network drive' untuk #14953, atau cek apakah untuk #14777/#14164 isu jaringan/WSL masih repro di build Preview karena maintainer berulang menutup dengan 'sudah teratasi di Preview'.",
+    "Tulis klaim pendek yang menyebut pendekatan teknis konkret dan ping maintainer yang aktif di repo (yair100/Josh65-2201), bukan sekadar 'can I take it' — klaim yang berhasil di sampel selalu berisi rencana ('trace the existing FTP URI parsing...' theworker02) atau pertanyaan izin membuka PR (hecksmosis #9832, ferrariofilippo #9926).",
+    "Jangan menunggu assign: buka PR yang menautkan nomor isu dengan judul berpola 'Fix:/Feature:/Code Quality:' seperti PR merged di repo; Josh65-2201 pada #7573 eksplisit mengatakan cukup membuka PR dengan `#7573`, dan mayoritas resolver sukses (Krytan, nietus) tidak pernah di-assign.",
+    "Balas check-in maintainer dengan progres nyata sebelum di-unassign — yair100 mencabut assign Akshat977 #9832 setelah ~3 bulan diam dan menyalurkan isu #10234 berantai setelah Deekshithrathod, anandv07, lalu Spid3rrr mundur tanpa PR.",
+    "Uji pada build Preview/debug yang disebut maintainer (kasus shell/context-menu #12078 hanya repro di debug Windows 11; #10823 bergantung WASDK) dan laporkan hasil repro di PR, karena beberapa isu ditutup hanya berdasarkan 'sudah teratasi di Preview/main' tanpa PR penutup."
+  ],
+  "caveats": [
+    "Sampel tergabung dari halaman pertama per label (20/label) lalu diambil 20 updated_at terbaru, sehingga bukan 20 isu berlabel terbaru secara global yang sempurna dan mencampur isu 2022-2023 yang ter-update/terbuka-lagi pada 2026 dengan isu 2026.",
+    "#16029 adalah umbrella Omnibar dengan 42 PR cross-reference dan #8251 adalah isu payung context-menu bertahun-tahun dengan puluhan cross-reference isu lain; keduanya mendistorsi pola 'satu isu kecil pemula' dan sengaja tidak menghasilkan entri successful_claims karena resolvernya core-member.",
+    "Timeline diambil per_page=100; untuk isu payung berumur panjang peristiwa ASSIGNED/CLOSED yang sangat awal dapat terpotong halaman, tetapi peristiwa penutup yang dikutip terverifikasi dari timeline dan detail PR-nya.",
+    "Klaim yang tidak pernah ditulis di komentar isu (resolver tanpa klaim seperti Krytan #12181 dan nietus #14777) tidak dapat dimasukkan ke structured successful_claims karena skema mensyaratkan quote verbatim, meskipun disebut di narrative.",
+    "Status 'core' ditentukan dari author_association MEMBER pada komentar/PR sampel (yair100, Josh65-2201, 0x5bfa, hishitetsu, gave92, hez2010); kontributor berulang ferrariofilippo dan hecksmosis diperlakukan non-core sesuai asosiasi CONTRIBUTOR, meski frekuensi kemunculannya menyerupai jalur resolver tetap.",
+    "Jumlah search total (good first issue 314, help wanted 128) adalah total_count API saat pengambilan; delapan label pemula lain mengembalikan 0 untuk repo ini."
+  ]
+}

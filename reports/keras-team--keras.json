@@ -1,0 +1,267 @@
+{
+  "version": 4,
+  "repo": "keras-team/keras",
+  "sample_scope": "closed 'good first issue' terbaru 20 by updated_at (Search API; total_count 52; labels lain yang diperiksa: good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter/help wanted semuanya 0)",
+  "sampled_issue_numbers": [
+    23712,
+    23718,
+    23849,
+    23735,
+    23764,
+    23742,
+    23741,
+    23740,
+    23733,
+    23730,
+    23725,
+    23657,
+    23609,
+    23617,
+    23485,
+    23528,
+    23413,
+    22701,
+    20910,
+    22720
+  ],
+  "confidence": "medium — state PR/comment/timeline diambil langsung dari GitHub API untuk 20 issue dan dibaca semantik per issue; 'core' disimpulkan dari author_association COLLABORATOR/MEMBER dan pola auto-assign bot ke orang yang sama, bukan dari daftar member resmi; riwayat review inline PR tidak diambil, jadi alasan penolakan PR tandingan sebagian disimpulkan dari urutan waktu dan status merged/closed.",
+  "narrative": "Pola dominan BUKAN claim->assign->PR yang rapi, melainkan PR-first dengan assign core sebagai placeholder. Pada pembuatan issue, github-actions[bot] hampir selalu meng-assign seorang COLLABORATOR (maitry63, dhantule, mrinalghoshh, sachinprasadhs bergiliran) — itu penanda triase, bukan pemilik pengerjaan. Dari 17 issue yang punya PR merged dari non-core, hanya 4 yang fix-nya pernah di-assign ke fix-er: aswanth-07 di #23718 (baru di-assign 12 Okt setelah PR pertama orang lain stale-ditutup), ahlag di #23849, ILCSFNO di #23764, dan GargiGupta-io di #23657 (di-assign 5 hari SETELAH PR-nya dibuka). Sisanya 13 merged tanpa fix-er pernah di-assign: VimalN2005 di #23735, buildwithsuhana di enam issue ops simbolik #23742/#23741/#23740/#23733/#23730/#23725 (membuka PR dalam hitungan menit setelah membuat issue sendiri, nol komentar klaim), GargiGupta-io lagi di #23609, samudraneel05 di #23617, KaiOnCode di #23528, madhanalagarsamy di #23413, 2HParaa di #22701, ShaunakDas88 di #22720 (issue ini assignee-nya kosong sama sekali). Reporter-fixer sangat dominan: buildwithsuhana membuat lalu memperbaiki enam issue-nya sendiri, GargiGupta-io dua issue, madhanalagarsamy, ILCSFNO, samudraneel05 masing-masing memperbaiki laporannya sendiri — dan PR reporter justru kalah balapan di kasus di mana orang lain lebih dulu merged (#23528, #22720). Komentar 'please assign me so PR checks pass' (#23849 Noxtimo, #23764 sumitsaraswat362) justru berujung PR closed-unmerged, sementara ahlag yang di-assign maintainer dan membalas cepat yang menang. Duplikasi adalah mode gagal utama: hampir tiap issue punya PR tandingan closed-unmerged (#23719, #23831, #23883, #23529/#23530, #23473/#23492, #22741/#22744), dan satu PR bundling dua issue (#23680 mayuriphad) ikut gagal merge. Pengecualian penting: #23712 ditutup oleh PR core gaga1313 #24262 setelah dua PR non-core (#23729, #23971) stuck open — resolver core, jadi dikeluarkan dari successful_claims; #23485 ditutup maintainer dengan 'we don't want PRs for this' meski tiga PR masuk; #20910 adalah umbrella OpenVINO yang ditutup karena sub-issue selesai, bukan satu PR. Hampir semua penutupan dilakukan hertschuh sesaat setelah PR merged, termasuk untuk PR yang author-nya tidak pernah di-assign.",
+  "how_take": {
+    "claim": "Komentar klaim singkat ('I'd like to work on this one' + rencana file/test) membantu hanya bila dibalas maintainer yang meng-assign; klaim tanpa balasan balapan dengan PR lain. Bukti terkuat justru PR-first: banyak fix merged tanpa komentar klaim sama sekali, dibuka menit setelah issue dibuat (pola buildwithsuhana), atau reporter langsung membuka PR lalu meminta assign belakangan (GargiGupta-io #23657).",
+    "assign": "Assign awal oleh github-actions[bot] ke COLLABORATOR (maitry63/dhantule/mrinalghoshh/sachinprasadhs) adalah rotasi triase, bukan kunci kepemilikan — jangan menunggu orang itu. Assign ke kontributor nyata terjadi selektif dan sering setelah PR ada: ahlag di-assign JyotinderSingh pada hari yang sama setelah ia membuka draft PR, ILCSFNO di-assign JyotinderSingh setelah PR-nya menunggu sejak 25 Sep, aswanth-07 di-assign maitry63 hanya setelah PR pendahulu stale-ditutup dan ia bertanya lagi.",
+    "pr": "Satu PR satu issue dengan 'Fixes #…' dan centang Contributor Agreement di template terbukti cukup untuk merged tanpa assign (#23745, #23738 dst.), tetapi bila issue sudah punya PR terbuka, PR duplikat hampir selalu closed-unmerged (#23883, #23831, #23473). PR yang stuck open (#23729, #23971 di #23712) akhirnya digantikan PR core — jadi respons review dan menyelesaikan komentar maintainer menentukan dibanding sekadar membuka PR lebih dulu.",
+    "close": "Penutupan hampir selalu dilakukan hertschuh begitu PR fix merged (beberapa dalam hitungan detik dari merged_at). Issue juga bisa ditutup tanpa PR merged: ditolak eksplisit (#23485 'we don't want PRs for this') atau umbrella dinyatakan selesai karena sub-issue tuntas (#20910, diminta tutup oleh goyaladitya05)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "aswanth-07",
+      "quote": "may I open a focused PR for this issue?",
+      "issue_number": 23718,
+      "issue_url": "https://github.com/keras-team/keras/issues/23718",
+      "pr_number": 23922,
+      "pr_url": "https://github.com/keras-team/keras/pull/23922"
+    },
+    {
+      "author_login": "ahlag",
+      "quote": "I'd like to work on this one.",
+      "issue_number": 23849,
+      "issue_url": "https://github.com/keras-team/keras/issues/23849",
+      "pr_number": 23866,
+      "pr_url": "https://github.com/keras-team/keras/pull/23866"
+    },
+    {
+      "author_login": "VimalN2005",
+      "quote": "I have submitted a fix for both NumPy and JAX backends along with regression tests in PR #23745.",
+      "issue_number": 23735,
+      "issue_url": "https://github.com/keras-team/keras/issues/23735",
+      "pr_number": 23745,
+      "pr_url": "https://github.com/keras-team/keras/pull/23745"
+    },
+    {
+      "author_login": "ILCSFNO",
+      "quote": "Could you please assign this to me? I have the fix ready in https://github.com/keras-team/keras/pull/23765.",
+      "issue_number": 23764,
+      "issue_url": "https://github.com/keras-team/keras/issues/23764",
+      "pr_number": 23765,
+      "pr_url": "https://github.com/keras-team/keras/pull/23765"
+    },
+    {
+      "author_login": "buildwithsuhana",
+      "quote": "Fix MultiHot.compute_output_spec to use self.dtype instead of inputs.dtype",
+      "issue_number": 23742,
+      "issue_url": "https://github.com/keras-team/keras/issues/23742",
+      "pr_number": 23738,
+      "pr_url": "https://github.com/keras-team/keras/pull/23738"
+    },
+    {
+      "author_login": "buildwithsuhana",
+      "quote": "Fixes a typo in BatchNorm.compute_output_spec",
+      "issue_number": 23741,
+      "issue_url": "https://github.com/keras-team/keras/issues/23741",
+      "pr_number": 23739,
+      "pr_url": "https://github.com/keras-team/keras/pull/23739"
+    },
+    {
+      "author_login": "buildwithsuhana",
+      "quote": "Fix CategoricalCrossentropy.compute_output_spec to respect axis argument",
+      "issue_number": 23740,
+      "issue_url": "https://github.com/keras-team/keras/issues/23740",
+      "pr_number": 23737,
+      "pr_url": "https://github.com/keras-team/keras/pull/23737"
+    },
+    {
+      "author_login": "buildwithsuhana",
+      "quote": "Fix negative `axis` handling in `one_hot` across PyTorch, TensorFlow, and symbolic mode",
+      "issue_number": 23733,
+      "issue_url": "https://github.com/keras-team/keras/issues/23733",
+      "pr_number": 23734,
+      "pr_url": "https://github.com/keras-team/keras/pull/23734"
+    },
+    {
+      "author_login": "buildwithsuhana",
+      "quote": "Fix symbolic output shape of sign in Slogdet.compute_output_spec for batched matrices",
+      "issue_number": 23730,
+      "issue_url": "https://github.com/keras-team/keras/issues/23730",
+      "pr_number": 23731,
+      "pr_url": "https://github.com/keras-team/keras/pull/23731"
+    },
+    {
+      "author_login": "buildwithsuhana",
+      "quote": "Fixes symbolic output shape inference in AdaptiveMaxPool and AdaptiveAveragePool",
+      "issue_number": 23725,
+      "issue_url": "https://github.com/keras-team/keras/issues/23725",
+      "pr_number": 23714,
+      "pr_url": "https://github.com/keras-team/keras/pull/23714"
+    },
+    {
+      "author_login": "GargiGupta-io",
+      "quote": "Opened #23658 for this. Could you assign the issue to me?",
+      "issue_number": 23657,
+      "issue_url": "https://github.com/keras-team/keras/issues/23657",
+      "pr_number": 23658,
+      "pr_url": "https://github.com/keras-team/keras/pull/23658"
+    },
+    {
+      "author_login": "GargiGupta-io",
+      "quote": "Warn when OrbaxCheckpoint fails to finalize checkpoints",
+      "issue_number": 23609,
+      "issue_url": "https://github.com/keras-team/keras/issues/23609",
+      "pr_number": 23610,
+      "pr_url": "https://github.com/keras-team/keras/pull/23610"
+    },
+    {
+      "author_login": "samudraneel05",
+      "quote": "Fixed the broken link in PR Template",
+      "issue_number": 23617,
+      "issue_url": "https://github.com/keras-team/keras/issues/23617",
+      "pr_number": 23618,
+      "pr_url": "https://github.com/keras-team/keras/pull/23618"
+    },
+    {
+      "author_login": "KaiOnCode",
+      "quote": "Fix ops.gelu integer input handling in NumPy backend (#23528)",
+      "issue_number": 23528,
+      "issue_url": "https://github.com/keras-team/keras/issues/23528",
+      "pr_number": 23558,
+      "pr_url": "https://github.com/keras-team/keras/pull/23558"
+    },
+    {
+      "author_login": "madhanalagarsamy",
+      "quote": "Fixes #23413 by safeguarding the division step in gptq_quantize_matrix with a small epsilon.",
+      "issue_number": 23413,
+      "issue_url": "https://github.com/keras-team/keras/issues/23413",
+      "pr_number": 23415,
+      "pr_url": "https://github.com/keras-team/keras/pull/23415"
+    },
+    {
+      "author_login": "2HParaa",
+      "quote": "fix: added type validation for inner_config in deserialize_keras_object",
+      "issue_number": 22701,
+      "issue_url": "https://github.com/keras-team/keras/issues/22701",
+      "pr_number": 22974,
+      "pr_url": "https://github.com/keras-team/keras/pull/22974"
+    },
+    {
+      "author_login": "ShaunakDas88",
+      "quote": "more informative error-handling of missing keys during deserialization of sequential model",
+      "issue_number": 22720,
+      "issue_url": "https://github.com/keras-team/keras/issues/22720",
+      "pr_number": 22728,
+      "pr_url": "https://github.com/keras-team/keras/pull/22728"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "TensorDevLJ",
+      "quote": "Hi, I’d like to work on this issue. I noticed it is currently assigned in the activity, so I wanted to check if it is still available.",
+      "issue_number": 23712,
+      "issue_url": "https://github.com/keras-team/keras/issues/23712",
+      "outcome": "Tidak pernah di-assign; PR non-core #23729 dan #23971 masih open/unmerged, issue ditutup lewat PR core #24262 oleh gaga1313 (COLLABORATOR), bukan oleh pengklaim ini."
+    },
+    {
+      "author_login": "bernalalexis-try",
+      "quote": "Working on it",
+      "issue_number": 23718,
+      "issue_url": "https://github.com/keras-team/keras/issues/23718",
+      "outcome": "PR #23719 ditutup tanpa merge (stale, menurut komentar reporter); setelah itu maintainer meng-assign reporter aswanth-07 yang PR-nya #23922 merged."
+    },
+    {
+      "author_login": "Noxtimo",
+      "quote": "Could you please assign this issue to me so the PR policy check passes?",
+      "issue_number": 23849,
+      "issue_url": "https://github.com/keras-team/keras/issues/23849",
+      "outcome": "PR #23883 ditutup tanpa merge; ahlag sudah di-assign 7 Okt dan #23866-nya merged. Komentar Noxtimo ditujukan ke dhantule, bukan maintainer yang meng-assign ahlag."
+    },
+    {
+      "author_login": "samudraneel05",
+      "quote": "would love to be assigned this issue and take it up!",
+      "issue_number": 23735,
+      "issue_url": "https://github.com/keras-team/keras/issues/23735",
+      "outcome": "Tidak di-assign (assignee tetap dhantule/COLLABORATOR); yang merged adalah PR #23745 milik VimalN2005. Orang yang sama berhasil di issue lain #23617 sebagai reporter-fixer."
+    },
+    {
+      "author_login": "sumitsaraswat362",
+      "quote": "Could you please assign this issue to me so the PR checks can pass?",
+      "issue_number": 23764,
+      "issue_url": "https://github.com/keras-team/keras/issues/23764",
+      "outcome": "PR #23831 ditutup tanpa merge; maintainer justru meng-assign reporter ILCSFNO pada 6 Okt dan PR #23765-nya merged."
+    },
+    {
+      "author_login": "meetgudlani7",
+      "quote": "Could you please assign this issue to me?",
+      "issue_number": 23413,
+      "issue_url": "https://github.com/keras-team/keras/issues/23413",
+      "outcome": "Klaim 25 Agu tanpa assign dan tanpa PR yang merged; yang merged adalah PR reporter #23415. Klaim serupa di #23485 juga tidak berujung assign/PR merged."
+    },
+    {
+      "author_login": "Sid-5137",
+      "quote": "I reported this one, happy to send the PR if that works.",
+      "issue_number": 23528,
+      "issue_url": "https://github.com/keras-team/keras/issues/23528",
+      "outcome": "Reporter-fixer: PR-nya #23530 ditutup tanpa merge setelah #23558 (KaiOnCode) lebih dulu merged untuk backend NumPy; ia sendiri mencatat sisa pekerjaan, bukan penggabungan utuh."
+    },
+    {
+      "author_login": "Darshanjajoria18",
+      "quote": "Is there still any part of this issue that needs work, or any edge cases that are not yet covered?",
+      "issue_number": 22701,
+      "issue_url": "https://github.com/keras-team/keras/issues/22701",
+      "outcome": "Tidak di-assign dan tidak ada PR darinya yang merged; yang merged #22974 oleh 2HParaa (juga tanpa assign). Klaim lain dari Hbakri144 dan rashmi-g28 juga tanpa hasil merged."
+    },
+    {
+      "author_login": "AbhishekAce",
+      "quote": "I’d love to work on this issue if it’s still available.",
+      "issue_number": 20910,
+      "issue_url": "https://github.com/keras-team/keras/issues/20910",
+      "outcome": "Umbrella issue OpenVINO: tidak pernah ada assign ulang ke pengklaim (assignee awal mehtamansi29 dari bot), klaim serupa berulang 2025-2026 tanpa tindak lanjut; issue akhirnya ditutup core sebagai selesai via sub-issue, bukan via satu PR pengklaim."
+    },
+    {
+      "author_login": "amadhan882",
+      "quote": "Adds validation for entries in the `layers` list during Sequential deserialization.",
+      "issue_number": 22720,
+      "issue_url": "https://github.com/keras-team/keras/issues/22720",
+      "outcome": "Reporter-fixer: PR #22721 miliknya ditutup tanpa merge, ia sempat menutup lalu membuka kembali issue; yang merged #22728 oleh ShaunakDas88."
+    },
+    {
+      "author_login": "Neilblaze",
+      "quote": "backend.ops.is_tensor`, but that namespace is not on master after the pluggable backend rewind",
+      "issue_number": 23485,
+      "issue_url": "https://github.com/keras-team/keras/issues/23485",
+      "outcome": "PR #23491 ditutup tanpa merge; issue ditutup hertschuh dengan komentar 'Closing, we don't want PRs for this.' PR lain #23578 juga closed unmerged."
+    }
+  ],
+  "steps": [
+    "Sebelum mengklaim, baca cross-reference timeline: bila sudah ada PR terbuka untuk issue itu, jangan buka PR duplikat — di sampel ini PR tandingan di #23718/#23849/#23764/#23528/#23413 semuanya closed-unmerged; minta assign eksplisit ke maintainer yang aktif di issue (bukan sekadar menyebut COLLABORATOR yang di-tag orang lain, seperti Noxtimo ke dhantule padahal ahlag sudah di-assign JyotinderSingh).",
+    "Jangan terpaku pada assignee awal: github-actions[bot] meng-assign COLLABORATOR bergiliran (maitry63, dhantule, mrinalghoshh) di menit pertama; 13 dari 17 fix non-core merged justru oleh orang yang tidak pernah di-assign. Bila tidak ada PR lain, membuka PR rapi dengan 'Fixes #…' + Contributor Agreement template adalah jalur terbukti, lalu minta assign menyusul seperti GargiGupta-io di #23657.",
+    "Untuk bug keras.ops, reproduksi wajib membandingkan mode eager vs simbolik (compute_output_spec/KerasTensor) dan antar-backend (NumPy/JAX/Torch/TF): klaster GFI tersukses di sampel adalah mismatch dtype/shape simbolik di keras/src/ops/nn.py dan numpy.py (#23742, #23741, #23740, #23730, #23725) — tambahkan test simbolik di nn_test.py/NNOpsDtypeTest, bukan hanya test eager.",
+    "Satu PR untuk satu issue: PR bundling dua issue (#23680 untuk #23657+#23667) closed-unmerged, dan PR reporter yang disalip PR lain (#23530 Sid-5137, #22721 amadhan882) ikut tertutup — bila PR orang lain stale/ditutup, tawarkan takeover secara eksplisit seperti aswanth-07 di #23718 sebelum push PR pengganti.",
+    "Tangani PR sampai merged: dua PR non-core di #23712 (#23729, #23971) masih open berbulan-bulan lalu issue ditutup PR core #24262; komentar maintainer JyotinderSingh merinci perubahan wajib (cast di numpy log/i0, aturan floatx) — PR yang tidak menindaklanjuti arahan semacam itu kalah dari resolver core."
+  ],
+  "caveats": [
+    "Sampel adalah 20 closed 'good first issue' terbaru (dari total_count 52; label beginner lain yang dicantumkan tugas semuanya 0 di Search API), sehingga sangat miring ke klaster ops dtype/simbolik September–November 2026 karya buildwithsuhana dan issue eng-team-created JyotinderSingh — pola ini belum tentu berlaku untuk GFI di area lain (docs, applications, saving).",
+    "Tanggal di repo ini berada di masa depan relatif terhadap data umum (issue 2026) karena API yang diakses mengembalikan state tersebut; semua klaim didasarkan pada respons API itu apa adanya.",
+    "Core vs non-core disimpulkan dari author_association (COLLABORATOR/MEMBER) pada issue/PR/komentar; kontributor dengan asosiasi CONTRIBUTOR/NONE yang berulang merged (mis. buildwithsuhana) diperlakukan sebagai non-core. PR core gaga1313 #24262 untuk #23712 dikeluarkan dari successful_claims sesuai instruksi.",
+    "Riwayat review inline dan checks CI per PR tidak diambil; status 'stuck' untuk PR open (#23729, #23971) berarti masih open/unmerged saat pengambilan data, bukan vonis kualitas.",
+    "#20910 adalah umbrella meta-issue OpenVINO dengan banyak sub-PR; tidak ada satu PR penutup, jadi tidak dimasukkan ke successful_claims meski ada PR merged yang menunjuknya (#21739).",
+    "Bot yang tercatat: github-actions[bot] (auto-assign triase, komentar sambutan di #22701/#22720, dan menurut reporter #23718 stale-bot menutup PR #23719) — tidak ada bot yang mengklaim atau mengerjakan issue sebagai author sukses."
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "version": 4,
+  "repo": "vuejs/core",
+  "sample_scope": "FALLBACK newest 20 closed overall (beginner-labelled <8: good first issue closed=4 [#827,#1067,#1001,#6313] + help wanted closed=1 [#748] via core labels check; combined-label search syntax returned 0) — sampled 19 closed issues sorted updated desc [#16305,#16467,#16473,#16476,#16663,#16275,#16388,#16655,#16420,#16427,#16421,#16390,#16422,#16411,#16202,#9579,#13784,#16626,#16628]; beginner-labelled closed were <8 so this is NOT a beginner-only sample",
+  "sampled_issue_numbers": [
+    16305,
+    16467,
+    16473,
+    16476,
+    16663,
+    16275,
+    16388,
+    16655,
+    16420,
+    16427,
+    16421,
+    16390,
+    16422,
+    16411,
+    16202,
+    9579,
+    13784,
+    16626,
+    16628
+  ],
+  "confidence": "medium",
+  "narrative": "Di 19 issue tertutup terbaru (fallback karena issue berlabel pemula hanya 5), tidak ada satu pun peristiwa ASSIGNED dan assignees selalu kosong, sehingga pola dominannya bukan klaim-verbal-melalu-assignment melainkan PR langsung yang menautkan issue. Enam PR eksternal non-core benar-benar digabung MEMBER edison1105 (termasuk reporter-fix jrandolf di #16411), tetapi banyak PR eksternal lain ditutup tak digabung dan digantikan PR milik edison1105 sendiri yang self-merge (#16348, #16450, #16451, #16658). Klaim eksplisit yang terbaca justru gagal atau ditolak secara desain: DaZuiZui (#16467) ditutup sebagai usage error, leo7martins (#16421) ditolak karena key harus eksplisit, dan glhrmoura (#13784) ditolak karena perilaku lama dipertahankan. Penutupan hampir selalu dilakukan MEMBER edison1105, dengan bot github-actions[bot] hanya menutup sementara lalu dibuka ulang oleh member pada #9579 dan #13784.",
+  "how_take": {
+    "claim": "Tidak ada ritual klaim/assignment: di sampel ini nol ASSIGNED, assignees kosong di semua issue; satu-satunya klaim verbal ('i work it' DaZuiZui, rencana leo7martins, 'I'd like to work on this...' glhrmoura) tidak menghasilkan assignment dan berakhir ditolak/superseded, sedangkan yang berhasil langsung membuka PR penaut (mis. 'close #16427', 'Fixes #16202').",
+    "assign": "Jangan menunggu assignment — tidak ditemukan pola assign-to-newcomer sama sekali; member tidak meng-assign siapa pun di 19 issue ini, dan label juga sering baru dipasang member menjelang merge/close (mis. #16427, #16628).",
+    "pr": "Buka PR dari fork yang secara eksplisit menautkan issue (judul/body 'fix ... (fix #N)' atau 'close #N'), targetkan base sesuai area seperti pola di sampel (minor untuk Vapor/reactivity minor, main untuk compat/hydration/types), dan sertakan repro regresi spesifik area. PR tanpa penautan arah desain yang jelas berisiko ditutup tak digabung lalu ditulis ulang member.",
+    "close": "Issue hampir selalu ditutup manusia MEMBER edison1105 — dengan komentar 'fixed via <PR>' bila PR member/eksternal digabung, atau penjelasan wontfix/design bila ditolak; pengecualian bot github-actions[bot] menutup #9579/#13784 pada 2026-09-18 lalu edison1105 membuka ulang dan menutup final secara manual."
+  },
+  "successful_claims": [
+    {
+      "author_login": "ValentinYoushkevich",
+      "quote": "I let a cached element still go through that branch when it has transition hooks and the SSR node is a `<template>`.",
+      "issue_number": 16427,
+      "issue_url": "https://github.com/vuejs/core/issues/16427",
+      "pr_number": 16428,
+      "pr_url": "https://github.com/vuejs/core/pull/16428"
+    },
+    {
+      "author_login": "ValentinYoushkevich",
+      "quote": "A computed created in `setup()` and read only outside of effects, e.g. in an event handler, stays subscribed to what it reads",
+      "issue_number": 16390,
+      "issue_url": "https://github.com/vuejs/core/issues/16390",
+      "pr_number": 16429,
+      "pr_url": "https://github.com/vuejs/core/pull/16429"
+    },
+    {
+      "author_login": "jrandolf",
+      "quote": "`ssrRenderSlot` calls a compiled slot without clearing its `_d` flag, so `withCtx` turns block tracking off for the whole slot.",
+      "issue_number": 16411,
+      "issue_url": "https://github.com/vuejs/core/issues/16411",
+      "pr_number": 16412,
+      "pr_url": "https://github.com/vuejs/core/pull/16412"
+    },
+    {
+      "author_login": "Ultroncn",
+      "quote": "mounting goes through `setFullProps`, which keeps undeclared `on*` listener keys out of both `props` and `attrs`",
+      "issue_number": 16202,
+      "issue_url": "https://github.com/vuejs/core/issues/16202",
+      "pr_number": 16351,
+      "pr_url": "https://github.com/vuejs/core/pull/16351"
+    },
+    {
+      "author_login": "abdul-karim-mia",
+      "quote": "Guard `B` (`RawBindings`) with `IfAny<B, ...>` in `ComponentPublicInstance`",
+      "issue_number": 16626,
+      "issue_url": "https://github.com/vuejs/core/issues/16626",
+      "pr_number": 16627,
+      "pr_url": "https://github.com/vuejs/core/pull/16627"
+    },
+    {
+      "author_login": "kgaries-hue",
+      "quote": "Remove the obsolete `__COMPAT__` `PRIVATE_APIS` branch in `resolveMergedOptions`",
+      "issue_number": 16628,
+      "issue_url": "https://github.com/vuejs/core/issues/16628",
+      "pr_number": 16629,
+      "pr_url": "https://github.com/vuejs/core/pull/16629"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "DaZuiZui",
+      "quote": "i work it",
+      "issue_number": 16467,
+      "issue_url": "https://github.com/vuejs/core/issues/16467",
+      "outcome": "PR #16470 closed unmerged; MEMBER edison1105 closed issue as caller usage error (fix belongs in host code, stale teardown callback must be dropped)"
+    },
+    {
+      "author_login": "leo7martins",
+      "quote": "I'd like to work on this. I plan to target `minor`, forward object-form `v-bind` keys through Vapor's keyed reconciliation",
+      "issue_number": 16421,
+      "issue_url": "https://github.com/vuejs/core/issues/16421",
+      "outcome": "Plan got no assignment; related PR #16431 by modos closed unmerged; MEMBER edison1105 rejected implicit object-v-bind key and required explicitly declared :key in Vapor"
+    },
+    {
+      "author_login": "zhengdaodeguL",
+      "quote": "I reproduced this and opened a fix in #16657.",
+      "issue_number": 16655,
+      "issue_url": "https://github.com/vuejs/core/issues/16655",
+      "outcome": "PR #16657 closed unmerged; superseded by MEMBER PR #16658 authored and self-merged by edison1105 (author==mergedBy, excluded from newcomer success)"
+    },
+    {
+      "author_login": "glhrmoura",
+      "quote": "I'd like to work on this and want to check the direction first.",
+      "issue_number": 13784,
+      "issue_url": "https://github.com/vuejs/core/issues/13784",
+      "outcome": "PR #16637 closed unmerged; MEMBER edison1105 closed preserving current VDOM-consistent behavior (evaluate once would change update semantics; use setup/v-once)"
+    }
+  ],
+  "steps": [
+    "Langsung buka PR yang menautkan issue ('close #N'/'Fixes #N') — jangan menunggu klaim/assignment, karena di 19 issue sampel tidak ada peristiwa ASSIGNED dan assignees selalu kosong.",
+    "Pilih base sesuai pola area yang terlihat: PR Vapor/reactivity-3.6 ke branch 'minor' (#16412, #16429), PR compat/hydration/types ke 'main' (#16351, #16629, #16627).",
+    "Sertakan repro+tes regresi se-area spesifik (mis. interopSlots/ssrSlot untuk SSR Vapor #16412, defineComponent dts-test untuk #16627, tes hydration produksi untuk #16428) dan jelaskan akar penyebab di body PR seperti pola PR yang digabung.",
+    "Untuk perubahan semantik/desain, konfirmasi arah ke MEMBER dulu sebelum implementasi penuh: usulan glhrmoura (#13784) dan object-v-bind key (#16421) ditolak meski/PR sudah ada, sedangkan jalur sukses yang digabung adalah perbaikan sempit atas perilaku yang sudah disepakati.",
+    "Antisipasi PR eksternal dapat ditutup tak digabung dan digantikan PR MEMBER (self-merged oleh edison1105, mis. #16657→#16658, #16423→#16450, #16425/#16432→#16451) — jaga PR tetap sempit dan mudah diporting, bukan mengandalkan assignment."
+  ],
+  "caveats": [
+    "Sample_scope fallback: label pemula tidak mencapai 8 — 'good first issue' closed=4 [#827,#1067,#1001,#6313] dan 'help wanted' closed=1 [#748] (label beginner lain tidak ada di repo); Search API combined-label dengan OR berkurang ke 0 dan kuota Search bersama sempat habis (403) sehingga angka per-label diverifikasi via core labels/issues API. Sampel 19 adalah newest closed overall, bukan beginner-only, jadi temuan tidak boleh digeneralisasi sebagai jalur khusus pemula.",
+    "Core self-merge dikeluarkan dari pola newcomer: PR MEMBER edison1105 yang author==mergedBy (#16348→#16305, #16450→#16420, #16451→#16422, #16658→#16655) dicatat sebagai pengganti PR eksternal, bukan keberhasilan claimant eksternal.",
+    "Reporter-fix gagal tidak dihitung sebagai klaim verbal: zhengdaodeguL membuka PR #16474/#16477 atas issue-nya sendiri (#16473/#16476) dan keduanya ditutup tak digabung tanpa komentar klaim; araishi (#16388→PR #16389) menutup sendiri setelah workaround member. Keduanya tak muncul di successful/failed_claims karena tidak ada kutipan klaim verbal.",
+    "Cross-reference lintas-repo (mis. vase-ui #611/#672 pada #16305) menghasilkan 404 saat diminta sebagai PR vuejs/core dan dikeluarkan; hanya PR vuejs/core yang diverifikasi state/author_association/merged/mergedBy.",
+    "Tanggal API bertahun 2026 mengikuti data GitHub saat pengambilan; confidence medium karena sampel fallback kecil (19) dan didominasi satu MEMBER penutup (edison1105)."
+  ]
+}

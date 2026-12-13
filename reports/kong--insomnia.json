@@ -1,0 +1,75 @@
+{
+  "version": 4,
+  "repo": "Kong/insomnia",
+  "sample_scope": "GitHub Search API via terminal python3 (PAT_GITHUB dari env, tidak dicetak), repo:Kong/insomnia is:issue is:closed sort=updated order=desc per label beginner: 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0 (diverifikasi ulang setelah 403), 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0; pace 2.2s dengan retry 403 pada search dan endpoint. Union berlabel=0 (<8), sehingga fallback 20 closed issue terbaru secara keseluruhan sesuai instruksi; sampel ini bukan kohort beginner-labelled.",
+  "sampled_issue_numbers": [
+    10567,
+    10544,
+    10511,
+    10652,
+    10622,
+    9879,
+    9746,
+    10573,
+    6454,
+    10389,
+    10454,
+    10492,
+    10512,
+    10338,
+    10393,
+    10485,
+    1907,
+    9706,
+    10248,
+    10295
+  ],
+  "confidence": "medium",
+  "narrative": "Dari 20 issue tertutup terbaru (fallback karena 0 label beginner di semua label yang dicari), pola dominan adalah penutupan oleh core/merger internal, bukan claim eksternal->assign->PR->merge->close: PR merged yang tercatat sebagian besar core self-merge yang dikeluarkan dari hitungan berhasil eksternal (ZxBing0066 pada #10522 untuk #10492 dan #10525 untuk #10512, CurryYangxx pada #10546 untuk #10454), ditambah cwangsmv #10659 untuk #10652 dengan author==mergedBy. Eksternal yang benar-benar merged adalah PR-first tanpa assigned formal: brbousnguar #10572 untuk #10567 merged oleh ZxBing0066, Tyagiquamar #10505 untuk #10389 merged oleh ZxBing0066, dan symtalha14 #10743 untuk #10544 merged oleh CurryYangxx. Klaim komentar eksternal yang terbaca justru gagal: symtalha14 meminta assign di #9879 tetapi assignee menjadi notjaywu dan Copilot, PR Copilot #10160 closed tanpa merge, dan vedant-nage menawarkan rencana stderr EPIPE di #10544 tetapi PR yang merged milik symtalha14. Reporter-fix lslvxy #9747 untuk #9746 sendiri closed tanpa merge pada hari issue ditutup olehnya sendiri; sisanya banyak ditutup core sebagai fixed-in-release/duplikat/not_planned tanpa PR terhubung (mis. #10338, #10393, #10485 menyebut #10445, #10622 duplikat #10512, #10573 not_planned, #1907 stale[bot] lalu kreosus).",
+  "how_take": {
+    "claim": "Klaim eksternal yang ada berupa komentar ajakan/permintaan assign atau rencana teknis, bukan penguncian: symtalha14 di #9879 'Would love to work on this. Any maintainer who could assign this to me?' tidak memperoleh assign, sedangkan vedant-nage di #10544 mengajukan rencana spesifik meniru handler stdout PR #9984 untuk stderr plus unit test; keduanya tidak berujung PR merged atas nama pengklaim. Sebaliknya brbousnguar (#10567, 0 komentar issue) dan Tyagiquamar (#10389, 0 komentar issue) merged lewat PR langsung tanpa komentar klaim yang bisa dikutip.",
+    "assign": "Assign formal jarang dan cenderung ke core/bot, bukan pengklaim eksternal: timeline ASSIGNED tercatat untuk kreosus pada #1907 (core, self-assign lalu self-close), kwburns-kong pada #10295, CurryYangxx pada #10454, ZxBing0066 pada #10492/#10512, dan notjaywu+Copilot pada #9879 — bukan symtalha14 yang meminta assign di sana. Issue eksternal yang merged (#10567, #10389, #10544) assigneenya kosong di data issue dan tidak ada ASSIGNED ke autor PR.",
+    "pr": "PR merged dinilai dari cross-reference timeline dan di-merge orang lain untuk eksternal: #10572 (brbousnguar, merged ZxBing0066), #10505 (Tyagiquamar, merged ZxBing0066), #10743 (symtalha14, merged CurryYangxx, berisi 'Closes #10544' dan catatan menguji di Windows 11). PR tidak merged yang stuck/closed: #10160 oleh Copilot untuk #9879 closed 2026-07-16 tanpa merge walau issue kemudian ditutup notjaywu sebagai fixed di v13.2.0, #9747 oleh reporter lslvxy untuk #9746 closed tanpa merge, dan #10568 oleh Swapnil0717 yang menempelkan kembali banyak fix setelah #10454 sudah ditutup. Core self-merge #10522, #10525, #10546, #10659 dikeluarkan dari successful_claims sesuai aturan author==mergedBy.",
+    "close": "Penutupan dilakukan merger/core yang menyebut rilis atau PR lain: ZxBing0066 menutup #10567 setelah #10572 merged, #10389 setelah #10505, #10485 dengan merujuk #10445 untuk 13.3.0, #10338/#10393 dengan 'fixed in v13.2'; CurryYangxx menutup #10544 setelah #10743 merged; notjaywu menutup #10511 setelah menyarankan --disable-gpu dan #9879 sebagai fixed di v13.2.0 walau #10160 tidak merged; pengecualian reporter menutup sendiri #9746 bersamaan PR-nya yang tidak merged, dan kreosus menutup #1907 lama setelah stale[bot] tanpa PR terhubung. Tidak ada penutupan stale[bot] sebagai aktor CLOSED di sampel fallback terbaru ini selain komentar stale pada #1907."
+  },
+  "successful_claims": [
+    {
+      "author_login": "symtalha14",
+      "quote": "Fixed in #10743",
+      "issue_number": 10544,
+      "issue_url": "https://github.com/Kong/insomnia/issues/10544",
+      "pr_number": 10743,
+      "pr_url": "https://github.com/Kong/insomnia/pull/10743"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "symtalha14",
+      "quote": "Would love to work on this. Any maintainer who could assign this to me?",
+      "issue_number": 9879,
+      "issue_url": "https://github.com/Kong/insomnia/issues/9879",
+      "outcome": "Tidak memperoleh assign; assignee akhir notjaywu dan Copilot, PR Copilot #10160 closed tanpa merge (2026-07-16), lalu issue ditutup notjaywu sebagai fixed di v13.2.0 tanpa PR merged atas nama symtalha14."
+    },
+    {
+      "author_login": "vedant-nage",
+      "quote": "Hi, I'd like to work on this issue.\nI looked at PR #9984, which is linked in the description and added an EPIPE handler for process.stdout.",
+      "issue_number": 10544,
+      "issue_url": "https://github.com/Kong/insomnia/issues/10544",
+      "outcome": "Rencana stderr EPIPE yang dirinci tidak berujung PR atas namanya; PR #10743 milik symtalha14 yang merged oleh CurryYangxx dan issue ditutup CurryYangxx, tanpa ASSIGNED ke vedant-nage."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu label beginner (semua sembilan label yang dicari =0) atau assign untuk eksternal: contoh merged brbousnguar #10572 untuk #10567 dan Tyagiquamar #10505 untuk #10389 tercapai lewat PR langsung dengan 'Closes #...' tanpa komentar klaim/assign di issue.",
+    "Sebelum klaim/PR, periksa cross-reference dan PR tetangga yang sudah dirujuk core untuk menghindari duplikasi seperti #10622 yang ditutup sebagai duplikat #10512, #10485 yang sudah dirujuk ke #10445, dan #10248 yang core sebut ditangani #10249.",
+    "Bila berkomentar klaim, sertakan reproduksi nyata dan rencana file-spesifik seperti vedant-nage pada #10544 (handler process.stderr meniru #9984 untuk process.stdout) atau bukti reproduksi ala symtalha14 pada #10544, bukan permintaan assign satu baris seperti symtalha14 pada #9879 yang tidak digubris assign.",
+    "Tulis PR dengan 'Closes #<issue>', jelaskan reproduksi dan pengujian di lingkungan yang relevan (mis. #10743: disimulasikan EPIPE di stderr, diuji Windows 11, file logging tidak terpengaruh) dan kaitkan test/smoke harness yang ada di repo agar merger core seperti ZxBing0066/CurryYangxx mudah memverifikasi.",
+    "Harapkan merger≠autor untuk PR eksternal dan penutupan oleh core dengan penyebutan versi rilis (mis. ZxBing0066/CurryYangxx/notjaywu), serta waspada PR bot/stuck: Copilot #10160 untuk #9879 closed tanpa merge walau issue akhirnya ditutup sebagai fixed, jadi pastikan PR Anda sendiri benar-benar state merged sebelum menganggap issue selesai."
+  ],
+  "caveats": [
+    "Sampel adalah fallback 20 closed terbaru secara updated_at karena union berlabel beginner =0 (<8); sampel didominasi B-bug/S-unverified dan cleanup oleh core (ZxBing0066, CurryYangxx, notjaywu), termasuk issue lama #1907 (2020, ditutup 2022) dan #6454 (2023, ditutup 2025), sehingga tidak mewakili jalur beginner yang dilabeli resmi.",
+    "Hanya satu successful_claim eksternal dengan quote komentar verbatim (symtalha14 #10544, yang ikutannya berupa pengumuman 'Fixed in #10743' menyertai tangkapan reproduksi, bukan klaim pra-PR); dua PR eksternal merged lain (#10572 brbousnguar, #10505 Tyagiquamar) tidak memiliki komentar issue sehingga tidak dimasukkan ke successful_claims yang mensyaratkan quote, tetapi membuktikan PR-first tanpa klaim/assign bisa merged.",
+    "PR core self-merge dikeluarkan (author==mergedBy): ZxBing0066 #10522/#10525, CurryYangxx #10546, cwangsmv #10659; jackkav #10346 untuk #10295 merged oleh kwburns-kong juga tidak dimasukkan karena tidak ada quote klaim eksternal dan penutupannya memakai catatan Claude Code oleh jackkav.",
+    "Reporter-fix yang gagal lslvxy #9747 untuk #9746 (closed tanpa merge, issue ditutup lslvxy sendiri) tidak masuk failed_claims karena issue-nya 0 komentar sehingga tidak ada quote klaim verbatim; PR #6597 yang muncul di timeline #10295 mengembalikan 404 pada endpoint pulls dan tidak diandalkan.",
+    "Sebagian penutupan menyebut fix di versi/PR lain tanpa cross-reference PR terhubung di timeline sampel (mis. #10485 -> #10445, #10248 -> #10249, #9879 fixed di v13.2.0 setelah #10160 Copilot tidak merged), jadi status 'fixed' di komentar tidak selalu berarti PR cross-ref itu yang merged."
+  ]
+}

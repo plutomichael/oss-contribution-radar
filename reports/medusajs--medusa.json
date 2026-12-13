@@ -1,0 +1,151 @@
+{
+  "version": 4,
+  "repo": "medusajs/medusa",
+  "sample_scope": "Labelled (bukan fallback): Search API `repo:medusajs/medusa is:issue is:closed label:<label>` per label, sort updated desc, per_page=20, pace 2.2s + retry 403 dengan backoff lebih panjang. Total_count: good first issue=312; good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted=0 semua. Union labelled >=8 sehingga diambil 20 union terbaru (updated 2026-10-23 s.d. 2026-11-30): 17346, 17221, 16976, 17755, 17322, 17213, 17379, 17182, 17249, 16974, 16969, 17296, 16989, 17159, 17381, 17059, 17272, 17127, 17172, 17231. Sepuluh di antaranya berlabel requires-team.",
+  "sampled_issue_numbers": [
+    17346,
+    17221,
+    16976,
+    17755,
+    17322,
+    17213,
+    17379,
+    17182,
+    17249,
+    16974,
+    16969,
+    17296,
+    16989,
+    17159,
+    17381,
+    17059,
+    17272,
+    17127,
+    17172,
+    17231
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan sangat berbeda dari jalur claim manusia biasa: 0 event ASSIGNED dan 0 assignee pada seluruh 20 timeline sampel, meskipun komentar klaim/assign berulang (mis. Vijay431 dengan marker <!-- gfi --> di #17346/#17221, Pranaygrover di #17346, shivamcoderrrr/ius-sharma/dipsubhro/sujal-io/Shivam-processing/47arsh di #17059). Reporter tolakang pada #17059 menegaskan batas itu: ia tidak bisa assign karena bukan maintainer, tetapi tidak melarang siapa pun membuka PR. Bukti terkuat dari sisi sebaliknya datang dari Kamaldeep-singh0 pada #17346: PR buatannya #17348 'auto-closed since I wasn't assigned'; Pranaygrover mengonfirmasi pembacaan yang sama. Secara temporal, 23 PR manusia pada sampel ditutup tanpa merge dalam jendela sempit 2026-10-22T15:00-15:13Z (di antaranya #17348, #17223, #16982, #17135, #17273, #17323, #17342), lalu medusa-os-bot[bot] berkomentar 'we're attempting one automatically' dan membuka seri PR #17437-#17458 pada sore yang sama; 17 PR bot itu merged 2026-10-23 (umumnya merged_by kodiakhq[bot], sebagian shahednasser/NicolasGorga) dan menutup issue-nya masing-masing. Dua issue berlabel requires-team yang bot-eskalasi ke tim (#17346, #17221) tidak diselesaikan bot-PR melainkan ditutup manual shahednasser pada 2026-11-30 dengan merujuk PR dependency core miliknya sendiri #17568/#17567 (keduanya merged_by shahednasser). Satu-satunya penutupan lain adalah reporter-close: gokhanozdemir menutup #17322 sendiri setelah bot menyatakan key terjemahan Turki sudah ada di codebase, padahal PR reporter #17323 dan PR pengeklaim lain #17342 sama-sama closed tanpa merge. Reporter-fix lain yang gagal: kristianjakschnltg #17272 (PR #17273 lengkap dengan test gagal-di-develop), GeorgeS311578 #16974/#16989 (PR #16975/#16991), prairiewriter #17249 (PR #17254 nightcityblade yang relevan closed tanpa merge; tujuh PR typo-docs prairiewriter yang merged shahednasser pada issue itu adalah pekerjaan docs terpisah, bukan fix edited-dates terminal). Karena terminal didominasi bot dan self-merge core, tidak ada successful_claims manusia non-core yang dapat dikutip tanpa memalsukan pola; klaim sukses semu seperti Ishita-Singh-12 di #17322 justru ditarik sukarela ('dropping my claim here'). Bot yang berperan bukan claim-bot biasa: medusa-os-bot[bot] melabeli, mendiagnosis sampai file:line, mencoba fix otomatis (kadang gagal eksplisit: 'couldn't produce one that is small and safe enough'), membuka PR, dan kodiakhq[bot] menutup issue saat merge. github-actions[bot] hanya memberi stale warning 15 hari (#17059, #17127, #17172).",
+  "how_take": {
+    "claim": "Komentar klaim tidak mengunci apa pun di sampel: 0 ASSIGNED dari 20 issue. Komentar 'I'd like to work on this / please assign' (Vijay431, Pranaygrover, belasan pengeklaim di #17059) tidak menghasilkan assignment, dan reporter #17059 (tolakang, non-maintainer) hanya bisa bilang tidak bisa assign. Pernyataan berlawanan dari bukti lapangan: Kamaldeep-singh0 di #17346 menyebut PR-nya ter-auto-close karena tidak di-assign — jadi membuka PR pun tidak aman dari sweep unassigned bila tidak ada sinyal maintainer.",
+    "assign": "Praktis tidak dipakai untuk kontributor eksternal pada sampel ini (assignees kosong di snapshot dan timeline). Dua jalur eskalasi terlihat: (a) issue kecil: bot medusa-os-bot mencoba fix otomatis lalu membuka PR sendiri; (b) issue berlabel requires-team (10/20 sampel, mis. #17346/#17221): bot melabeli 'passed on to the team' 2026-10-22 dan penutupan menunggu PR core besar berikutnya. Jangan menunggu assign dari bot.",
+    "pr": "Perlombaan dengan bot adalah fakta lapangan: setelah bot berkomentar attempting automatically (22 Oct 16:xx), PR bot #17437-#17458 biasanya merged keesokan harinya oleh kodiakhq[bot]/shahednasser/NicolasGorga. PR manusia yang masih terbuka pada sweep 22 Oct 15:00-15:13Z ikut tertutup tanpa merge (23 PR). PR yang berpeluang hanya PR lengkap sekali jalan — fix satu area spesifik + regression test + patch changeset (pola yang dicoba manusia pada #17273 promotion, #17173 dashboard, #17323 dashboard i18n) — dan dibuka sebelum sweep/bot supersede; PR parsial yang hanya-tinggal-bump versi (#17348 Radix, #17223 get-port) tetap kalah dari PR core dependency #17567/#17568.",
+    "close": "Penutupan terminal pada sampel: 14 issue oleh kodiakhq[bot] bersamaan dengan merge PR medusa-os-bot, 3 oleh shahednasser (salah satunya bersama merge bot #17456 untuk #17213; dua lainnya manual untuk #17346/#17221 dengan rujukan PR core self-merge), 2 oleh NicolasGorga bersama merge bot (#16976, #17755), dan 1 oleh reporter sendiri (#17322 gokhanozdemir) setelah bot menyatakan fix sudah ada di codebase. Tidak ada penutupan yang disebabkan oleh merge PR klaim manusia eksternal."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "Kamaldeep-singh0",
+      "quote": "I already opened PR #17348 with the fix (bumping the Radix packages to resolve the React 19 crash), but it was auto-closed since I wasn't assigned.",
+      "issue_number": 17346,
+      "issue_url": "https://github.com/medusajs/medusa/issues/17346",
+      "outcome": "PR #17348 closed tanpa merge; Kamaldeep menyatakan PR ter-auto-close karena ia tidak di-assign dan memohon assign agar PR dapat dibuka ulang, tetapi tidak ada ASSIGNED event sesudahnya. Issue ditutup shahednasser 2026-11-30 sebagai fixed by PR core #17568 (Radix update, self-merge shahednasser)."
+    },
+    {
+      "author_login": "Pranaygrover",
+      "quote": "could a maintainer please assign this issue to me? My approach: bump the pinned Radix packages in `@medusajs/ui` so the composed refs stay stable under React 19",
+      "issue_number": 17346,
+      "issue_url": "https://github.com/medusajs/medusa/issues/17346",
+      "outcome": "Klaim assign tanpa PR lanjutan; ia sendiri mencatat PR #17348 auto-closed sebagai unassigned dan menawarkan re-raise setelah di-assign, tetapi assign tidak pernah terjadi dan penutupan terminal tetap PR core #17568."
+    },
+    {
+      "author_login": "miteshanshu",
+      "quote": "fix(test-utils): listen on port 0 instead of using get-port",
+      "issue_number": 17221,
+      "issue_url": "https://github.com/medusajs/medusa/issues/17221",
+      "outcome": "PR fix(test-utils) listen(0) pengganti get-port closed tanpa merge pada sweep 2026-10-22. Terminal: core PR #17567 milik shahednasser (self-merge) yang menutup issue 2026-11-30; klaim teks miteshanshu di issue lain (#17127) juga tanpa PR darinya."
+    },
+    {
+      "author_login": "benjaminkincses",
+      "quote": "fix(product): run creation queries sequentially inside transactions",
+      "issue_number": 16976,
+      "issue_url": "https://github.com/medusajs/medusa/issues/16976",
+      "outcome": "PR sequential-query di dalam transaksi product module closed tanpa merge 2026-10-22. Terminal: PR medusa-os-bot[bot] #17453 merged NicolasGorga 2026-11-10, yang sekaligus menutup issue."
+    },
+    {
+      "author_login": "gokhanozdemir",
+      "quote": "I already created a PR my friend https://github.com/medusajs/medusa/pull/17323",
+      "issue_number": 17322,
+      "issue_url": "https://github.com/medusajs/medusa/issues/17322",
+      "outcome": "Reporter-fix: PR #17323 (dan PR Ishita/rudrakshagarwal #17342) closed tanpa merge. Bot kemudian menyatakan 10 key customers.export sudah ada di tr.json terkini; issue ditutup oleh reporter sendiri (gokhanozdemir) 2026-10-27, bukan oleh merge PR tersebut."
+    },
+    {
+      "author_login": "Ishita-Singh-12",
+      "quote": "dropping my claim here.",
+      "issue_number": 17322,
+      "issue_url": "https://github.com/medusajs/medusa/issues/17322",
+      "outcome": "Klaim ditarik secara sukarela setelah reporter menunjukkan PR #17323 sudah ada ('all yours'); tidak ada PR darinya dan PR reporter pun tidak merged."
+    },
+    {
+      "author_login": "Hrushikesh-ramilla",
+      "quote": "fix(ui): respect dismissable prop in toast.loading()",
+      "issue_number": 17213,
+      "issue_url": "https://github.com/medusajs/medusa/issues/17213",
+      "outcome": "Satu dari lima PR manusia paralel untuk toast.loading() dismissable (#17218, #17224, #17244, #17330, #17333), semuanya closed tanpa merge. Terminal: PR medusa-os-bot[bot] #17456 merged shahednasser 2026-10-23."
+    },
+    {
+      "author_login": "nightcityblade",
+      "quote": "fix(docs): make edited-date detection cross-platform",
+      "issue_number": 17249,
+      "issue_url": "https://github.com/medusajs/medusa/issues/17249",
+      "outcome": "PR cross-platform edited-dates closed tanpa merge dalam sweep 2026-10-22. Klaim tekstualnya di #17172 juga berujung sama (PR #17173 closed tanpa merge). Terminal #17249: PR medusa-os-bot[bot] #17455 merged kodiakhq[bot]."
+    },
+    {
+      "author_login": "GeorgeS311578",
+      "quote": "fix: use maximumFractionDigits for currency precision",
+      "issue_number": 16974,
+      "issue_url": "https://github.com/medusajs/medusa/issues/16974",
+      "outcome": "Reporter-fix pada roundToCurrencyPrecision closed tanpa merge. Terminal: PR medusa-os-bot[bot] #17452 merged kodiakhq[bot] 2026-10-23. Pola reporter-fix yang sama terulang pada PR #16991 untuk issue-nya sendiri #16989 (juga closed tanpa merge, terminal bot #17448)."
+    },
+    {
+      "author_login": "kristianjakschnltg",
+      "quote": "fix(promotion): rank buy-get items by unit price instead of line subtotal",
+      "issue_number": 17272,
+      "issue_url": "https://github.com/medusajs/medusa/issues/17272",
+      "outcome": "Reporter-fix buy-get sortByPrice (unit price) lengkap dengan test yang semula gagal di develop, tetap closed tanpa merge 2026-10-22. Terminal: PR medusa-os-bot[bot] #17444 merged kodiakhq[bot] berikutnya."
+    },
+    {
+      "author_login": "AbhinavY0318",
+      "quote": "hello maintainers I have worked with code and created PR where you can check how i approached the problem in the commit description.",
+      "issue_number": 17059,
+      "issue_url": "https://github.com/medusajs/medusa/issues/17059",
+      "outcome": "PR #17135 untuk product-media failed-upload closed tanpa merge. Terminal: PR medusa-os-bot[bot] #17445 merged kodiakhq[bot] 2026-10-23, menutup issue di tengah belasan klaim teks lain."
+    },
+    {
+      "author_login": "shivamcoderrrr",
+      "quote": "i would like to take this issue , could you please assign this to me ?",
+      "issue_number": 17059,
+      "issue_url": "https://github.com/medusajs/medusa/issues/17059",
+      "outcome": "Klaim assign pertama di thread #17059 tanpa PR darinya; reporter tolakang membalas ia tidak bisa assign karena bukan maintainer. Issue akhirnya diselesaikan bot #17445, bukan salah satu pengeklaim manusia."
+    },
+    {
+      "author_login": "XinySu8",
+      "quote": "fix(search-postgres): apply min_score to keyword facet counts",
+      "issue_number": 17231,
+      "issue_url": "https://github.com/medusajs/medusa/issues/17231",
+      "outcome": "PR min_score facet counts closed tanpa merge; PR paralel costajohnt #17234 bernasib sama. Terminal: PR medusa-os-bot[bot] #17437 merged kodiakhq[bot] 2026-10-23."
+    },
+    {
+      "author_login": "ump45nose",
+      "quote": "fix(admin): end the 404 response when the index module is not configured",
+      "issue_number": 17127,
+      "issue_url": "https://github.com/medusajs/medusa/issues/17127",
+      "outcome": "PR 404-response middleware closed tanpa merge. Terminal: PR medusa-os-bot[bot] #17442 merged kodiakhq[bot] 2026-10-23."
+    }
+  ],
+  "steps": [
+    "Pilih good first issue yang diagnosis bot pertamanya sudah menunjuk file:line dan fix kecil (pola toast.tsx:139 pada #17213, isIndexEnabledMiddleware middlewares.ts:38 pada #17127, sortByPrice di promotion buy-get.ts pada #17272), lalu cek timeline CROSS_REFERENCED sebelum mulai: #17213, #17231, dan #17059 menunjukkan banyak PR manusia paralel untuk fix yang sama — yang menang bukan yang pertama klaim, melainkan yang merged duluan.",
+    "Jangan investasi di komentar claim/assign (0 ASSIGNED di 20 sampel; Vijay431/Pranaygrover di #17346 hanya berujung menunggu). Perlakukan sweep 2026-10-22T15:00-15:13Z sebagai risiko nyata: 23 PR manusia closed tanpa merge dalam 13 menit, dan Kamaldeep-singh0 secara eksplisit mengaitkan penutupan PR #17348 dengan status unassigned — buka PR dalam keadaan lengkap (bukan draft setengah jadi) atau jangan buka sama sekali.",
+    "Bersaing dengan medusa-os-bot secara sadar: bot membuka PR terminal #17437-#17458 hanya beberapa jam setelah komentar attempting-the-fix dan merged hari berikutnya oleh kodiakhq[bot]. Bila bot sudah menulis gagal/eskalasi ke tim ('couldn't produce one that is small and safe enough', 'passed on to the team' — pola #17346/#17221 yang berlabel requires-team), issue itu kemungkinan baru tertutup lewat PR core besar (#17567/#17568 shahednasser); prioritaskan issue tanpa requires-team yang bot-nya belum mencoba fix.",
+    "Ikuti pola paket Medusa yang terlihat pada PR manusia di sampel: satu paket spesifik (@medusajs/ui, @medusajs/promotion, @medusajs/test-utils, dashboard keybound-form), regression test yang gagal-di-develop/passing-setelah-fix (compute-actions.spec.ts pada #17272, --throw-deprecation pada jalur transaksi product #16976), dan patch changeset untuk paket terdampak (dicoba pada #17273, #17173, #17323).",
+    "Labeli PR dengan Fixes #<issue> secara eksplisit dan sebut file:line yang sama dengan diagnosis bot, karena cross-reference timeline adalah satu-satunya sinyal keterkaitan yang dipakai penutup (kodiakhq[bot]/shahednasser/NicolasGorga) — PR #17445/#17444 menunjukkan penutupan terjadi saat merge PR terminal, bukan saat klaim atau assign."
+  ],
+  "caveats": [
+    "Search API sempat 403 secondary rate-limit pada label kedua (good-first-issue) di run pertama; retry dengan backoff 12s+ berhasil memperoleh total_count 0 untuk delapan label non-'good first issue' dan 312 untuk 'good first issue'. Angka 0 untuk help wanted terasa janggal untuk repo sebesar ini, tetapi diperoleh dari respons sukses, bukan kegagalan fetch.",
+    "Alasan penutupan 23 PR manusia pada 2026-10-22T15:00-15:13Z disimpulkan dari clustering waktu penutupan + pernyataan Kamaldeep-singh0 di #17346 ('auto-closed since I wasn't assigned') + komentar bot 'attempting one automatically' sesudahnya; komentar penutup per-PR tidak diambil, jadi mekanisme sweep persisnya (assign-based vs batch supersede oleh bot) tidak dapat dibedakan dari data ini — yang pasti, tidak satu pun dari PR itu merged.",
+    "Status core disimpulkan dari merged_by/closed_by dan asosiasi MEMBER, bukan API membership: shahednasser dan NicolasGorga diperlakukan sebagai core/resolver (keduanya self-merge pada #17567/#17568 untuk shahednasser; NicolasGorga me-merge PR bot, bukan PR manusia). medusa-os-bot[bot] dan kodiakhq[bot] diperlakukan sebagai bot, sehingga 17 PR terminal bot sengaja tidak dicantumkan sebagai successful_claims manusia.",
+    "Tujuh PR merged prairiewriter pada #17249 (typo/grammar docs, merged_by shahednasser) dikeluarkan dari klaim sukses issue ini karena body-nya tidak menyentuh edited-dates/yarn-prep sama sekali dan terminal issue tetap PR bot #17455; bila penilaian itu keliru, ia adalah satu-satunya kontributor manusia dengan PR merged yang terhubung ke sampel.",
+    "#17322 ditutup reporter sendiri berdasarkan pernyataan bot bahwa key customers.export sudah ada di tr.json terkini; tidak ada PR terminal yang teridentifikasi pada timeline, sehingga issue ini dicatat sebagai reporter-close tanpa merge, bukan sebagai kesuksesan PR #17323 reporter.",
+    "Sampel newest-updated ini sangat terkonsentrasi pada peristiwa 22-23 Oct 2026 (sweep PR manusia, seri PR bot #17437-#17458, merge kodiakhq[bot]) plus penutupan manual 30 Nov 2026; pola bot-terminal ini membuktikan jalur yang berlaku pada periode itu, tetapi tidak membuktikan bahwa pola yang sama berlaku sepanjang sejarah repo atau untuk issue di luar good first issue."
+  ]
+}

@@ -1,0 +1,190 @@
+{
+ "version": 4,
+ "repo": "appwrite/appwrite",
+ "sample_scope": "Search API is:issue is:closed sort=updated order=desc per label (pace 2.2s, retry 403): 'good first issue' total_count=862, 'help wanted' total_count=56, label good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter menghasilkan 0. Union labelled unik 34 issue, lalu diambil 20 terbaru berdasarkan updated_at (bukan fallback closed umum) pada 2026-12-13; sampel didominasi issue lama yang baru-baru ini ditutup/dibersihkan massal Feb-Mar 2026 dan Des 2026.",
+ "sampled_issue_numbers": [
+  8201,
+  6307,
+  7234,
+  8174,
+  8250,
+  8000,
+  8785,
+  8659,
+  5897,
+  24,
+  7721,
+  4114,
+  4492,
+  5650,
+  3392,
+  3980,
+  1390,
+  491,
+  6039,
+  4952
+ ],
+ "confidence": "medium",
+ "narrative": "Pola dominan bukan klaim pemula yang berujung merge eksternal, melainkan rantai assign formal (umumnya oleh stnguyen90, kadang tessamero/Haimantika/DH-555) yang sering dicabut karena inactivity, diikuti banjir PR eksternal duplikat yang ditutup tanpa merge, lalu resolusi oleh core/member atau penutupan stale. Contoh: #7234 nick2432 di-assign 2023-12-05 oleh stnguyen90 dan membuka PR #7264 yang tidak di-merge, puluhan klaim 2026 tidak diberi assign baru, delapan PR eksternal berikutnya semua closed unmerged, issue ditutup HarshMN2345 dengan komentar 'Fixed in #13076' (PR Meldiron, merged_by dirinya sendiri sehingga dikeluarkan dari successful_claims). Pola sama pada #8000 (rantai assignee IshmeetSingh06→ShivanshCharak→Suvrajit69→afrinxnahar→Souptik2001→Copilot, PR #8313/#10269/#11327/#11606/#12269/#12435/#12844 semua unmerged, ditutup setelah PR member eldadfux #13125 di-merge HarshMN2345) dan #8785 (vaifai→toukirkhan di-assign tanpa PR merged, lebih dari 30 PR eksternal closed unmerged termasuk bot greptile-apps #11686, issue ditutup ChiragAgg5k merujuk PR member eldadfux #11413 self-merge). Hanya dua keberhasilan eksternal yang memenuhi kriteria di repo ini: FerRubioMorales pada #8659 (PR #12189 merged oleh loks0n, mengungguli belasan PR lokalisasi lain termasuk PR DH-555 #9072 yang di-assign sendiri) dan jaysomani pada #8174 (PR #13900 merged oleh Meldiron tanpa komentar klaim di issue, setelah nicklm0 mengundurkan diri dan Souptik2001 berhenti di PR #8313 unmerged). Issue fungsi contoh #4114/#4492 dan adapter #3980 dikerjakan di repo lain: PR open-runtimes/examples #178 (shizhanl) dan #179 (darkcheftar) serta utopia-php/database #333 WIP (ajwad-shaikh) masih terbuka saat data diambil, sedangkan issue Appwrite-nya ditutup 'no longer relevant'/'no plans' oleh eldadfux Feb 2026. Penutupan massal stale oleh eldadfux (mis. #6039, #4952, #5650 'fixed in latest', #3392) dan oleh HarshMN2345/ChiragAgg5k pada 2026 akhir menandai banyak issue berlabel good first issue/help wanted yang dibiarkan bertahun-tahun. Reporter yang mencoba memperbaiki sendiri (nexel-dev #6039 PR #6046, kodumbeats #1390 PR #1644/#1660) PR-nya tidak di-merge. Bot bukan pengklaim yang berhasil: github-actions[bot] hanya triage/komentar agentic, Copilot sempat di-assign di #8000 dengan PR #10269 unmerged, greptile-apps[bot] membuat PR #11685/#11686 unmerged; komentar 'Sovereign AI Solution Suggestion/Autonomous Solution Proposal' berulang oleh harishn1408 di #7234/#8000/#8785/#8659 adalah spam pola AI, bukan klaim yang ditindaklanjuti maintainer.",
+ "how_take": {
+  "claim": "Klaim dilakukan lewat komentar singkat ('can i work on this?', 'please assign'), tetapi komentar klaim saja sering tidak berujung assign: pada #8201, #6307, #7234 (2026), dan #8785 puluhan klaim bertumpuk tanpa event ASSIGNED baru, dan maintainer secara eksplisit melarang non-assignee ikut bekerja agar tidak terjadi kerja duplikat (#8000, 2024-06-07 oleh stnguyen90).",
+  "assign": "Assign eksplisit diberikan maintainer (paling sering stnguyen90) dan bersifat eksklusif sementara: dicabut bila inactivity (mis. #4492 caramelmelmel dan sajdakabir, #8000 beberapa kali, #4952 mustansirgodhrawala→DevilsAutumn→Abhinav163→Divyanshu7001). Menjadi assignee tidak menjamin merge; beberapa assignee mengundurkan diri sendiri (#8174 nicklm0) atau digantikan diam-diam bertahun-tahun kemudian (#8785 vaifai dicabut 2025, toukirkhan di-assign tanpa PR di timeline).",
+  "pr": "PR eksternal yang berhasil adalah PR yang terfokus dan terbukti: FerRubioMorales #12189 hanya menambah kunci terjemahan Spanyol sessionAlert yang hilang untuk #8659 dan di-merge loks0n, sedangkan PR 'semua bahasa' DH-555 #9072 dan belasan PR sejenis ditolak/dibiarkan. jaysomani #13900 untuk #8174 menyertakan tabel E2E yang gagal di main dan lulus dengan PR. Sebaliknya PR duplikat beruntun ditutup tanpa merge (#8785, #8000, #7234, #6039) dan PR di repo samping (open-runtimes/examples #178/#179, utopia-php/database #333) dapat menganggur terbuka bertahun-tahun.",
+  "close": "Penutupan sering bukan oleh merge PR pengklaim: issue ditutup member setelah fix core di PR lain yang kadang tidak muncul sebagai cross-reference timeline (#8785→#11413 eldadfux self-merge, #7234→#13076 Meldiron self-merge, #8174→#13900), ditutup duplicate (#6307→#6978 oleh HarshMN2345), dinyatakan 'no plans/no longer relevant' (eldadfux Feb 2026 untuk #3980/#4114/#4492), atau ditutup stale massal (eldadfux untuk #1390/#5650/#6039/#4952). PR terkait yang sudah closed unmerged tidak otomatis dibuka kembali."
+ },
+ "successful_claims": [
+  {
+   "author_login": "FerRubioMorales",
+   "quote": "Hi! I've opened a PR to fix this issue: #12189 🙂",
+   "issue_number": 8659,
+   "issue_url": "https://github.com/appwrite/appwrite/issues/8659",
+   "pr_number": 12189,
+   "pr_url": "https://github.com/appwrite/appwrite/pull/12189"
+  },
+  {
+   "author_login": "jaysomani",
+   "quote": "Resolves the current session under JWT auth.",
+   "issue_number": 8174,
+   "issue_url": "https://github.com/appwrite/appwrite/issues/8174",
+   "pr_number": 13900,
+   "pr_url": "https://github.com/appwrite/appwrite/pull/13900"
+  }
+ ],
+ "failed_claims": [
+  {
+   "author_login": "nick2432",
+   "quote": "can i work on this?",
+   "issue_number": 7234,
+   "issue_url": "https://github.com/appwrite/appwrite/issues/7234",
+   "outcome": "Di-assign stnguyen90 2023-12-05, membuka PR #7264 yang closed tanpa merge; issue akhirnya ditutup HarshMN2345 'Fixed in #13076' (PR Meldiron self-merge, dikeluarkan dari keberhasilan eksternal)."
+  },
+  {
+   "author_login": "xuelink",
+   "quote": "If you decide to do that, you can feel free to assign this issue to me.",
+   "issue_number": 8201,
+   "issue_url": "https://github.com/appwrite/appwrite/issues/8201",
+   "outcome": "Reporter menawarkan diri di komentar pertama 2024, tidak pernah ASSIGNED; enam PR eksternal closed unmerged (#11548 masih open), issue ditutup setelah PR member HarshMN2345 #16781 self-merge 2026-12-08."
+  },
+  {
+   "author_login": "bhardwajparth51",
+   "quote": "@stnguyen90  is this issue still available to work on? I'd like to take it up — happy to start with the adapter in utopia-php/messaging and go from there.",
+   "issue_number": 6307,
+   "issue_url": "https://github.com/appwrite/appwrite/issues/6307",
+   "outcome": "Mengklaim Mar 2026 tanpa ASSIGNED/PR; sehgalaayu juga mengklaim, issue ditutup HarshMN2345 sebagai duplicate #6978."
+  },
+  {
+   "author_login": "nicklm0",
+   "quote": "Hi @stnguyen90  I'm interested in working on this issue. Can I work on it?",
+   "issue_number": 8174,
+   "issue_url": "https://github.com/appwrite/appwrite/issues/8174",
+   "outcome": "Di-assign 2024-06-05, kesulitan reproduksi sebagai first-timer, mengundurkan diri 2024-06-18 tanpa PR; digantikan Souptik2001."
+  },
+  {
+   "author_login": "Souptik2001",
+   "quote": "Hey @stnguyen90 , I can take this up.!",
+   "issue_number": 8174,
+   "issue_url": "https://github.com/appwrite/appwrite/issues/8174",
+   "outcome": "Di-assign setelah nicklm0, PR #8313 closed unmerged; pola sama berulang di #8000 (di-assign 2024-06-26, PR yang sama tidak di-merge) dan #8250 (PR #8400 unmerged, issue ditutup HarshMN2345 'This works on main now')."
+  },
+  {
+   "author_login": "vaifai",
+   "quote": "Hey, I am new to open source would really like to contribute to this issue.",
+   "issue_number": 8785,
+   "issue_url": "https://github.com/appwrite/appwrite/issues/8785",
+   "outcome": "Di-assign stnguyen90 2024-11-07, tidak ada PR darinya di timeline, dicabut 2025-06-14; issue ditutup 2026 merujuk PR core #11413."
+  },
+  {
+   "author_login": "toukirkhan",
+   "quote": "Hi, I am working on this!",
+   "issue_number": 8785,
+   "issue_url": "https://github.com/appwrite/appwrite/issues/8785",
+   "outcome": "Di-assign tessamero 2025-07-23, tidak ada PR darinya di timeline issue; pola klaim tanpa PR juga terlihat di #3392 (di-assign 2025-07-23, issue ditutup eldadfux Feb 2026 karena sedikit minat)."
+  },
+  {
+   "author_login": "DH-555",
+   "quote": "From what I understand, It's only needed to add those lines translated into the other language files:",
+   "issue_number": 8659,
+   "issue_url": "https://github.com/appwrite/appwrite/issues/8659",
+   "outcome": "Self-assign dan PR #9072 'generated for all languages with AI' closed unmerged, kemudian di-unassign sendiri; PR Spanyol terfokus FerRubioMorales #12189 yang di-merge loks0n adalah yang menutup issue."
+  },
+  {
+   "author_login": "yatendra2001",
+   "quote": "Hey @joeyouss, I would like to start working on this issue. Can you assign this to me??",
+   "issue_number": 5897,
+   "issue_url": "https://github.com/appwrite/appwrite/issues/5897",
+   "outcome": "Di-assign joeyouss 2023-06-30, dicabut stnguyen90 2024-04-19 karena inactivity tanpa PR; klaim susulan 2025-2026 tidak ditindaklanjuti dan issue ditutup Mar 2026."
+  },
+  {
+   "author_login": "mostafahussein",
+   "quote": "Any updates on this? If no updates happens during this week I might take over it so I can work it by the next weekend :D",
+   "issue_number": 24,
+   "issue_url": "https://github.com/appwrite/appwrite/issues/24",
+   "outcome": "Meneruskan assign dari mbtamuli 2019 (setelah distributedlock juga dicabut), tidak ada PR Helm chart yang di-merge di repo ini; PR fpoussin #5276 closed unmerged, eldadfux menutup 2026 dan merekomendasikan opsi community-driven."
+  },
+  {
+   "author_login": "shizhanl",
+   "quote": "Hello Eldadfux, I am a codeday Lab intern for this summer, I have implemented 95% percent of this function. I think I can submit the PR shortly. Could you",
+   "issue_number": 4114,
+   "issue_url": "https://github.com/appwrite/appwrite/issues/4114",
+   "outcome": "Di-assign setelah issue dibuka kembali 2023, PR buatannya ada di open-runtimes/examples #178 dan masih open; issue Appwrite ditutup eldadfux 2026 'This issue is no longer relevant'. Pengklaim awal anushagupta1312 juga dicabut karena inactivity 2022."
+  },
+  {
+   "author_login": "darkcheftar",
+   "quote": "Hey, @stnguyen90 Can I work on this?",
+   "issue_number": 4492,
+   "issue_url": "https://github.com/appwrite/appwrite/issues/4492",
+   "outcome": "Di-assign 2023-08-02, PR open-runtimes/examples #179 masih open; issue Appwrite ditutup eldadfux 2026 'This issue in no longer relevant'. Assignee sebelumnya caramelmelmel dan sajdakabir dicabut karena inactivity."
+  },
+  {
+   "author_login": "ajwad-shaikh",
+   "quote": "Hey @christyjacob4 - would love to work on this, please assign - thanks!",
+   "issue_number": 3980,
+   "issue_url": "https://github.com/appwrite/appwrite/issues/3980",
+   "outcome": "Di-assign 2023-10-02 dan aktif melaporkan progres, tetapi PR utopia-php/database #333 '[WIP] Adds DynamoDB Adapter' masih open; issue Appwrite ditutup eldadfux Feb 2026 karena tidak ada rencana/minat."
+  },
+  {
+   "author_login": "Strangerfied",
+   "quote": "Can I please work on this issue?",
+   "issue_number": 1390,
+   "issue_url": "https://github.com/appwrite/appwrite/issues/1390",
+   "outcome": "Di-assign stnguyen90 2025-12-11 (menggantikan arjad) dengan requirement command debug smtp terpisah, tidak ada PR darinya di timeline; eldadfux menutup stale Feb 2026. Reporter kodumbeats sendiri membuka PR #1644/#1660 yang tidak di-merge."
+  },
+  {
+   "author_login": "mustansirgodhrawala",
+   "quote": "Hey there @stnguyen90, can I handle this issue?",
+   "issue_number": 4952,
+   "issue_url": "https://github.com/appwrite/appwrite/issues/4952",
+   "outcome": "Di-assign 2023-08-17, PR #6014 closed unmerged dan maintainer meminta alamat komentar/merge conflict; dicabut karena inactivity Okt 2023, rantai assign berlanjut ke DevilsAutumn/Abhinav163/Divyanshu7001 tanpa merge, issue ditutup stale eldadfux Feb 2026."
+  },
+  {
+   "author_login": "nexel-dev",
+   "quote": "I would like to work on this issue.",
+   "issue_number": 6039,
+   "issue_url": "https://github.com/appwrite/appwrite/issues/6039",
+   "outcome": "Reporter sendiri membuka PR dokumentasi #6046 yang closed unmerged; assignee joeyouss/gewenyu99 dicabut 2024, PR dokumentasi susulan #10327/#10671/#11008 juga unmerged, issue ditutup stale eldadfux Feb 2026."
+  },
+  {
+   "author_login": "Crystora",
+   "quote": "@stnguyen90 Can I pick this up? I can do it perfectly. please assign me.",
+   "issue_number": 7721,
+   "issue_url": "https://github.com/appwrite/appwrite/issues/7721",
+   "outcome": "Mengklaim Feb 2026 tanpa ASSIGNED/PR; issue ditutup ChiragAgg5k Mar 2026 tanpa PR terkait di timeline (maintainer sejak 2024 mengarahkan Resend lewat custom SMTP)."
+  }
+ ],
+ "steps": [
+  "Baca timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED sebelum berkomentar: assign di Appwrite bersifat eksklusif dan maintainer (stnguyen90) menolak pengerjaan paralel oleh non-assignee pada #8000, jadi minta assign eksplisit atau minta pengalihan resmi bila assignee lama inactive (pola TechGenius-Karan pada #7234) alih-alih langsung membuka PR duplikat.",
+  "Cek cross-reference PR yang sudah ada untuk issue yang sama dan bedakan ruang lingkupnya: #8785, #8000, dan #7234 masing-masing memiliki banyak PR eksternal closed-unmerged, sedangkan yang di-merge pada #8659 adalah PR Spanyol terfokus (#12189), bukan PR semua-locale; pada #8174 PR yang berhasil (#13900) membuktikan kegagalan di main lewat test E2E baru.",
+  "Periksa repo tempat pekerjaan sebenarnya berada sebelum mengambil issue berlabel good first issue: #4114/#4492 dikerjakan di open-runtimes/examples (PR #178/#179 masih open), #3980 di utopia-php/database (PR #333 WIP masih open), dan provider messaging seperti #6307/#7721 mensyaratkan adapter utopia-php/messaging terlebih dahulu menurut komentar maintainer.",
+  "Sertakan root cause berbasis file/fungsi dan rencana uji yang dapat diverifikasi dari pola PR yang terbukti: sebutkan file (mis. app/config/locale/translations/es.json untuk #8659, app/init/resources/request.php untuk #8174), tuliskan Fixes #<issue>, dan jalankan/ laporkan test terkait (docker compose exec appwrite test <path> seperti pada PR #11620/#13900) bukan sekadar klaim 'sudah dites'.",
+  "Kirim update progres berkala di issue untuk menghindari pencabutan inactive yang terjadi berulang pada #4492, #8000, #4952, dan #8785, dan bila PR direview maintainer, tindaklanjuti komentar review/merge conflict dengan cepat (kegagalan menindaklanjuti adalah alasan eksplisit pada PR #6014 di #4952).",
+  "Verifikasi status fix di main/release sebelum mengklaim: banyak issue sampel ditutup karena 'fixed in latest/main' oleh PR core yang tidak terlihat sebagai cross-reference (#5650, #8250, #8785→#11413, #7234→#13076), jadi komentar konfirmasi/reproduksi di issue lebih berguna daripada membuka PR duplikat ketujuh."
+ ],
+ "caveats": [
+  "Sampel adalah union terbaru dari label 'good first issue' (862 total) dan 'help wanted' (56 total); tujuh label beginner lain menghasilkan 0, sehingga sebagian issue sampel adalah issue lama help-wanted yang sangat tua (#24 sejak 2019, #491 sejak 2020) bukan issue beginner baru.",
+  "successful_claims mengeluarkan self-merge dan resolver core/member: PR member/self-merge yang menutup sampel seperti HarshMN2345 #16781/#13169/#13647, eldadfux #13125/#11413, Meldiron #13076 (author==merged_by), dan ChiragAgg5k #14268 tidak dihitung, meskipun association Meldiron/jaysomani di API adalah CONTRIBUTOR bukan MEMBER.",
+  "Keberhasilan jaysomani #8174/#13900 tidak memiliki komentar klaim di issue; kutipan diambil dari kalimat pertama badan PR-nya, dan PR tersebut tidak muncul sebagai cross-referenced di timeline issue melainkan dirujuk komentar penutup HarshMN2345 'Fixed in #13900'.",
+  "Status PR di repo samping diverifikasi pada pengambilan data 2026-12-13: open-runtimes/examples #178/#179 dan utopia-php/database #333 masih open/unmerged, sedangkan sdk-generator #740 (abnegate, MEMBER) merged tetapi dikeluarkan sebagai core.",
+  "Komentar spam AI berulang oleh harishn1408 dan komentar triage github-actions[bot] pada beberapa issue tidak diperlakukan sebagai klaim manusia; bot Copilot/greptile-apps sempat membuat PR tetapi semuanya closed tanpa merge dalam sampel.",
+  "Penilaian didasarkan pada komentar, timeline, dan metadata PR dari Search/REST API; review mendalam per-PR (perubahan baris, komentar review) tidak dibaca untuk PR yang jelas closed-unmerged, sehingga alasan teknis penolakan tiap PR duplikat tidak diatribusikan."
+ ]
+}

@@ -1,0 +1,138 @@
+{
+  "version": 4,
+  "repo": "bokeh/bokeh",
+  "sample_scope": "Search API per label is:issue is:closed sort updated desc, pace 2.2s retry 403: good first issue=172, good-first-issue=0, beginner-friendly=0, beginner=0, easy pickings=0, first-timers-only=0, help wanted=0; easy dan starter 403 setelah retry berulang sehingga total 0 tidak terverifikasi penuh. Union terverifikasi 30 dari good first issue, diambil 20 terbaru: 8741,1450,10482,10522,13736,13162,13108,12752,12150,11845,11723,11565,11444,11415,11282,11276,11071,11007,10934,10912. Tidak fallback karena union >=8. Per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-referenced di repo ini.",
+  "sampled_issue_numbers": [
+    8741,
+    1450,
+    10482,
+    10522,
+    13736,
+    13162,
+    13108,
+    12752,
+    12150,
+    11845,
+    11723,
+    11565,
+    11444,
+    11415,
+    11282,
+    11276,
+    11071,
+    11007,
+    10934,
+    10912
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel adalah klaim informal tanpa assignment: kontributor luar berkomentar tertarik atau bertanya apakah ada yang mengerjakan, maintainer (terutama bryevdv) membalas singkat dengan file/target dan dorongan untuk membuka PR, lalu PR pertama yang dapat di-merge menang. Assignment hampir tidak muncul pada klaim eksternal; dua kasus ber-assignee adalah pekerjaan core lama/member (8741 ke pavithraes dan 1450 ke birdsarah) yang dikeluarkan dari klaim sukses. Gerbang nyatanya adalah kecepatan dan transparansi PR: pada 11845 empat orang menyatakan tertarik, bryevdv menegaskan hanya satu PR yang diterima dan meminta WIP PR bila sudah ada pekerjaan lokal, dan PR cuevasm1/woocy50 yang lebih dulu jadi kemudian di-merge. Pada 10482 klaim not-so-rabh dialihkan karena PR member tcmetzger sudah mencakup isu itu, sedangkan pada 11415 PR unnumsykar ditutup tanpa merge dan PR kir0ul yang menang. Banyak pemenang diam tanpa komentar klaim (10522, 13736, 13162, 12150, 13108, 11415 untuk kir0ul) hanya dicatat di narasi. Tiga penyelesaian adalah reporter-fix (11565 TheoMathurin, 11276 Suicoleiro, 10912 mosc9575) dan tidak dihitung sebagai klaim eksternal. Penutupan umumnya oleh maintainer yang me-merge (bryevdv/mattpap/tcmetzger/pavithraes), bukan bot stale; github-actions[bot] hanya mengunci isu lama pada 2024.",
+  "how_take": {
+    "claim": "Klaim berupa komentar informal: 'Interested...', 'on it', atau menanyakan apakah ada yang mengerjakan. Contoh sukses afzal442 di 11282, TheLaw1337 di 11723, dan inwaves di 11071 yang dijawab 'please go ahead!'. Pada lomba 11845 beberapa klaim bersaing dan maintainer meminta transparansi/WIP PR, bukan reservasi eksklusif.",
+    "assign": "Tidak ada assignment untuk kontributor luar dalam sampel eksternal. Timeline ASSIGNED hanya terlihat pada 8741 (pavithraes, MEMBER, meng-assign diri sendiri) dan 1450 (birdsarah, MEMBER, 2015). Untuk good-first-issue eksternal tidak ada bot assign, tidak ada deadline/unassign yang teramati, dan maintainer tidak me-assign pengklaim.",
+    "pr": "PR yang menutup isu biasanya dibuka sendiri oleh pengklaim/pemenang diam dengan 'fixes #N', sering dalam 1-2 hari setelah klaim dan dibantu arahan file dari maintainer (mis. 12752, 11071, 10934). Kegagalan nyata: PR11416 unnumsykar ditutup tanpa merge lalu digantikan PR11426 kir0ul; pada 10912 reporter-fix mosc9575 sempat punya PR10916 tak ter-merge sebelum PR10917/10988 ter-merge. PR author != merged_by dipakai untuk menyingkirkan self-merge core.",
+    "close": "Issue ditutup oleh maintainer yang me-merge PR (bryevdv, mattpap, tcmetzger, pavithraes) segera setelah merge, terutama pola merged_by yang sama dengan closer. 'Closed/completed' dalam sampel ini umumnya berarti ada PR ter-merge, bukan sweep stale; github-actions[bot] pada 2024 hanya menambahkan lock notice setelah penutupan lama."
+  },
+  "successful_claims": [
+    {
+      "author_login": "DerTimonius",
+      "quote": "I'm interested in contributing to this issue. First time for me with this repo 👍",
+      "issue_number": 12752,
+      "issue_url": "https://github.com/bokeh/bokeh/issues/12752",
+      "pr_number": 12765,
+      "pr_url": "https://github.com/bokeh/bokeh/pull/12765"
+    },
+    {
+      "author_login": "cuevasm1",
+      "quote": "I’ve already fixed the issue and just doing the final unit test. Will be pushing shortly",
+      "issue_number": 11845,
+      "issue_url": "https://github.com/bokeh/bokeh/issues/11845",
+      "pr_number": 11865,
+      "pr_url": "https://github.com/bokeh/bokeh/pull/11865"
+    },
+    {
+      "author_login": "TheLaw1337",
+      "quote": "on it",
+      "issue_number": 11723,
+      "issue_url": "https://github.com/bokeh/bokeh/issues/11723",
+      "pr_number": 11725,
+      "pr_url": "https://github.com/bokeh/bokeh/pull/11725"
+    },
+    {
+      "author_login": "inwaves",
+      "quote": "Hey @ianthomas23 / @bryevdv, anyone doing work on this? If not, I can pick it up.",
+      "issue_number": 11071,
+      "issue_url": "https://github.com/bokeh/bokeh/issues/11071",
+      "pr_number": 11118,
+      "pr_url": "https://github.com/bokeh/bokeh/pull/11118"
+    },
+    {
+      "author_login": "afzal442",
+      "quote": "Interested. Could you help me through this?",
+      "issue_number": 11282,
+      "issue_url": "https://github.com/bokeh/bokeh/issues/11282",
+      "pr_number": 11293,
+      "pr_url": "https://github.com/bokeh/bokeh/pull/11293"
+    },
+    {
+      "author_login": "enkeyz",
+      "quote": "Would like to work on this one, if nobody else.",
+      "issue_number": 10934,
+      "issue_url": "https://github.com/bokeh/bokeh/issues/10934",
+      "pr_number": 10965,
+      "pr_url": "https://github.com/bokeh/bokeh/pull/10965"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "not-so-rabh",
+      "quote": "@pavithraes I am working on this. Any lead on the windows part would be helpful. Thanks",
+      "issue_number": 10482,
+      "issue_url": "https://github.com/bokeh/bokeh/issues/10482",
+      "outcome": "Dialihkan maintainer: PR member #10500 tcmetzger sudah mencakup isu, disarankan ambil isu good-first lain (mis. #10467); tidak ada PR dari not-so-rabh untuk isu ini. Ia kemudian menang diam pada isu lain #10522."
+    },
+    {
+      "author_login": "sabbirtkdr",
+      "quote": "@pavithraes Hi, if @carlosgmartin isn't available can I work on this issue? It would potentially help me start my journey to opensource contribution.",
+      "issue_number": 13108,
+      "issue_url": "https://github.com/bokeh/bokeh/issues/13108",
+      "outcome": "Tanpa balasan teramati di thread; hari yang sama PR diam kshitiz305 #13109 dibuka dan di-merge mattpap, isu ditutup."
+    },
+    {
+      "author_login": "unnumsykar",
+      "quote": "So how can I begin with this bug ??",
+      "issue_number": 11415,
+      "issue_url": "https://github.com/bokeh/bokeh/issues/11415",
+      "outcome": "PR sendiri #11416 closed tanpa merge; PR kir0ul #11426 yang di-merge bryevdv dan menutup isu."
+    },
+    {
+      "author_login": "yanchenm",
+      "quote": "Hi I'd like to take a crack at this :)",
+      "issue_number": 11845,
+      "issue_url": "https://github.com/bokeh/bokeh/issues/11845",
+      "outcome": "Kalah lomba klaim: bryevdv menegaskan hanya satu PR diterima; hasil cuevasm1/woocy50 #11865 yang di-merge, bukan PR yanchenm."
+    },
+    {
+      "author_login": "inwaves",
+      "quote": "@bryevdv I can take a look.",
+      "issue_number": 11007,
+      "issue_url": "https://github.com/bokeh/bokeh/issues/11007",
+      "outcome": "Tidak ada PR inwaves di timeline isu ini; mosc9575 yang bertanya implementasi lalu membuka PR #11185 yang ter-merge."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: berkomentar singkat menyatakan tertarik / bertanya apakah ada yang mengerjakan, lalu langsung kerjakan; maintainer biasanya membalas dengan tautan file dan target branch-2.x/3.x (pola 12752 dan 11071).",
+    "Jika lebih dari satu orang klaim, nyatakan status WIP secara transparan di isu atau buka WIP PR segera — bryevdv di #11845 menegaskan hanya satu PR yang diterima dan pekerjaan lokal yang tak terlihat tidak dianggap reservasi.",
+    "Buka PR yang terhubung eksplisit (fixes #N) dan sebutkan sudah mencoba solusi lokal; pada #11007 dan #11276 bantuan maintainer datang setelah pelapor menunjukkan percobaan kode, bukan klaim kosong.",
+    "Untuk perubahan BokehJS, bangun JS lokal (mis. BOKEH_RESOURCES=inline / build-js) karena CDN dapat menyembunyikan perubahanmu saat manual testing, seperti diperingatkan bryevdv di #11007.",
+    "Jika maintainer bilang PR lain sudah mencakup isu atau sudah ada PR terbuka (pola #10482 dan #10912), pivot segera ke label good first issue lain yang ditawarkan maintainer daripada membuka PR duplikat.",
+    "Harapkan maintainer yang sama yang mengarahkan file sering menjadi merger/penutup (bryevdv/mattpap); tanggapilah review file spesifik mereka dan jangan anggap komentar klaim sebagai kunci eksklusif."
+  ],
+  "caveats": [
+    "Sampel updated-desc terdistorsi isu lama yang terangkat kembali: #1450 (2014, core birdsarah) dan #8741 (2019, core pavithraes) masuk 20 terbaru karena aktivitas/lock bot belakangan; keduanya dikeluarkan dari klaim sukses eksternal.",
+    "Label easy dan starter terkena 403 sekunder setelah retry paced sehingga tercatat 0 tidak terverifikasi penuh; union tetap 30 dari good first issue (172 closed) sehingga sampling label tidak bergantung padanya.",
+    "Status core disimpulkan dari author_association (MEMBER/CONTRIBUTOR) dan pola merger/closer/assigner di thread, bukan endpoint collaborators terpisah.",
+    "Quote cuevasm1 pada #11845 dipasangkan ke PR woocy50 #11865 karena body PR menyatakan dikembangkan bersama cuevasm1 dan komentar woocy50 menegaskan tandem tersebut; ini bukan PR solo pengklaim.",
+    "Reporter-fix tidak dihitung sukses eksternal: TheoMathurin #11565/PR11572, Suicoleiro #11276/PR11519, mosc9575 #10912/PR10917+10988 (dengan PR10916 tak ter-merge).",
+    "Pemenang diam tanpa klaim (not-so-rabh #10522, Mr-Spikes #13736, RajatShenoi #13162, gattaa #12150, kshitiz305 #13108, kir0ul #11415) dicatat di narasi saja, bukan successful_claims."
+  ]
+}

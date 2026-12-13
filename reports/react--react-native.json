@@ -1,0 +1,166 @@
+{
+  "version": 4,
+  "repo": "react/react-native",
+  "sample_scope": "GitHub Search API, repo:react/react-native is:issue is:closed, diurutkan updated desc. Sembilan label dicari satu per satu (good first issue, good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted); hanya label 'Good first issue' yang menghasilkan hasil (283 total), delapan label lain 0. Diambil 20 issue berlabel terbaru menurut updated desc. Karena pengurutan updated desc, sampel didominasi issue lama/umbrella yang baru disentuh bot atau ditutup maintainer (2016-2025), bukan issue beginner terbaru yang masih terbuka.",
+  "sampled_issue_numbers": [30870, 50513, 46757, 15059, 45285, 45596, 45085, 27887, 9195, 38825, 23313, 39015, 36118, 34872, 27914, 37708, 33104, 33014, 30891, 30944],
+  "confidence": "medium",
+  "narrative": "Dari 20 issue, 7 adalah umbrella berblabel ':open_umbrella: Umbrella' (#50513 Kotlin-ify Round 3, #46757 E2E Tests, #45596 AssertJ, #38825 Kotlin-ify tests Round 2, #37708 Kotlin-ify tests Round 1, #34872 Improving Codegen, #23313 Lean Core) dan pola dominan di sampel adalah umbrella ronde migrasi: kontributor mengklaim satu file .java atau kode tugas di komentar, maintainer meng-assign lewat balasan prosa (bukan assignee GitHub), lalu satu PR per file masuk. Di luar umbrella, klaim formal jarang: hanya #39015 yang punya assigned timeline (cortinico meng-assign MjMoshiri setelah komentar klaimnya, PR #39024 landed). Bug tunggal lebih sering selesai lewat direct PR tanpa komentar klaim sama sekali (#45085 oleh robik setelah thejamesgore membuka PR pesaing, #36118 oleh jpdriver, #9195 oleh matpaul PR #34556, #15059 oleh ascorbic PR #26170) atau klaim yang menguap bertahun-tahun (#30870 diklaim joeycs, vincentmegia, muhammadashfaqdev, JIGsaw133, bernardinaquintas, krishnendu-2003 tanpa PR; akhirnya direct PR oddlyspaced #47341 yang landed dan issue ditutup cortinico 2025 setelah digerakkan atulgpt17). Kegagalan klaim berulang: klaim duplikat atas file yang sama (#38825 RNTesterReactHostDelegate diklaim morgan4080 dan KhatriSahil2799 padahal sudah diambil fabiansolheim; #46757 ME2E0008 diklaim kunalchavhan padahal l2hyunwoo lebih dulu), klaim lalu mundur (chirag-singhal di #27887 karena layar Mac rusak; migueldaipre selaku COLLABORATOR melepaskan BaseJavaModule di #50513), dan klaim tanpa PR lanjutan (utkarsh-dixit di #27914, inatonix di #30891, wertlop di #30944 yang jawabannya disambut amarlette). PR macet terlihat sebagai PR pertama closed tanpa merge_commit_sha lalu dibuka ulang (#50513: yasir6jan #50710 gagal, #50754 landed; l2hyunwoo #51207 gagal, #54504 landed setelah umbrella ditutup; #30944: fabOnReact menutup sendiri PR #31199 karena menurutnya merusak prop disabled, lalu landed lewat #33070). Bot menonjol di penutupan: facebook-github-bot menutup issue dengan commit (#45085, #36118, #9195, #27887, #30891, #30944) dan muncul sebagai referenced pada hampir setiap PR umbrella; stale[bot] dan react-native-bot beberapa kali menutup lalu issue dibuka lagi (#15059, #9195); github-actions[bot] mengingatkan reproducer dan version info. Reporter-fixes terbatas: ospfranco menutup sendiri #33104 setelah menyimpulkan fungsinya sudah dihapus, lunaleaps menutup #33014 dengan merujuk PR website Megatron4537, sedangkan demchenkoalex (#27887) menyerah dan membuat library eksternal. Pemecahan oleh core/collaborator tidak dihitung sebagai klaim sukses: cpojer me-assign dirinya sendiri di #23313, dan PR-PR migueldaipre (COLLABORATOR) di #45596 dan gabrieldonadel (COLLABORATOR) di #34872 dikeluarkan dari daftar sukses.",
+  "how_take": {
+    "claim": "Di umbrella: komentar klaim menyebut satu file .java persis atau kode tugas (mis. [ME2E0008], [Codegen 91], path ReactAndroid/...Test.java) sambil men-tag maintainer umbrella (cortinico, mateoguzmana, cipolleschi, mdvacca). Ada plafon klaim per orang: maks 2 file di Kotlin-ify tests Round 1 (#37708), aturan 2 tugas sekaligus di #46757, dan 5 file di AssertJ (#45596). Di issue tunggal: komentar 'I'd like to work on this' kadang tidak direspons berbulan-bulan, dan direct PR tanpa klaim sama-sama lazim.",
+    "assign": "Assign hampir selalu lewat prosa maintainer di komentar ('Done', 'I've assigned it to you', 'All the files have been assigned now'), bukan assignee GitHub; assignees kosong di semua umbrella sampel. Pengecualian: #39015, assigned timeline oleh cortinico kepada MjMoshiri beberapa menit setelah klaim. Maintainer juga me-release file dari kontributor yang tidak responsif dan me-reassign (rozkminiacz/jasokolowska ke stanwolverine di #37708; JatinDream11/yasir6jan ditegur mateoguzmana di #50513; BogiKay/Tony-MK di-ping cortinico dengan tenggat EOD di #45596).",
+    "pr": "Satu PR per file/tugas yang mengacu ke umbrella; timeline CROSS_REFERENCED memicu event 'referenced' oleh facebook-github-bot saat PR masuk. Banyak PR landed menunjukkan merged=false di API tetapi memiliki merge_commit_sha (dan issue ditutup bot dengan commit), jadi landing dibaca dari merge_commit_sha/closed-commit, bukan field merged. PR yang closed tanpa merge_commit_sha adalah PR macet/gagal dan kontributor membuka PR baru untuk file yang sama.",
+    "close": "Umbrella ditutup manual oleh maintainer penulis umbrella saat ronde selesai (mateoguzmana #50513, mdvacca #37708, cipolleschi #46757, cortinico #45596/#38825), kadang lama setelah PR terakhir landed. Issue tunggal ditutup facebook-github-bot dengan commit setelah PR landed, atau ditutup manual berbulan-bulan kemudian setelah ada yang mem-prompt (atulgpt17 di #30870, maxphillipsdev di #27914). Issue bug lama mengalami siklus closed-stale/reopened oleh bot (#15059, #9195)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "MjMoshiri",
+      "quote": "Hi, I would like to work on this if it's possible",
+      "issue_number": 39015,
+      "issue_url": "https://github.com/react/react-native/issues/39015",
+      "pr_number": 39024,
+      "pr_url": "https://github.com/react/react-native/pull/39024"
+    },
+    {
+      "author_login": "artus9033",
+      "quote": "Hello, I'd like to migrate `react/bridge/DynamicFromMap.java`",
+      "issue_number": 50513,
+      "issue_url": "https://github.com/react/react-native/issues/50513",
+      "pr_number": 50597,
+      "pr_url": "https://github.com/react/react-native/pull/50597"
+    },
+    {
+      "author_login": "ahmedbilal008",
+      "quote": "I would like to claim the following tasks:",
+      "issue_number": 46757,
+      "issue_url": "https://github.com/react/react-native/issues/46757",
+      "pr_number": 46796,
+      "pr_url": "https://github.com/react/react-native/pull/46796"
+    },
+    {
+      "author_login": "retyui",
+      "quote": "Please assign me  `ClipboardModuleTest.kt`",
+      "issue_number": 45596,
+      "issue_url": "https://github.com/react/react-native/issues/45596",
+      "pr_number": 45600,
+      "pr_url": "https://github.com/react/react-native/pull/45600"
+    },
+    {
+      "author_login": "tarunrajput",
+      "quote": "Hey @cipolleschi I'd like to work on following task:",
+      "issue_number": 34872,
+      "issue_url": "https://github.com/react/react-native/issues/34872",
+      "pr_number": 34879,
+      "pr_url": "https://github.com/react/react-native/pull/34879"
+    },
+    {
+      "author_login": "ankit-tailor",
+      "quote": "Hey @cortinico, Please assign me",
+      "issue_number": 37708,
+      "issue_url": "https://github.com/react/react-native/issues/37708",
+      "pr_number": 37960,
+      "pr_url": "https://github.com/react/react-native/pull/37960"
+    },
+    {
+      "author_login": "Megatron4537",
+      "quote": "Gotcha! I can do this one 😄",
+      "issue_number": 33014,
+      "issue_url": "https://github.com/react/react-native/issues/33014",
+      "pr_number": 2961,
+      "pr_url": "https://github.com/react/react-native-website/pull/2961"
+    },
+    {
+      "author_login": "fabOnReact",
+      "quote": "I have a pull request ready for this issue.",
+      "issue_number": 30944,
+      "issue_url": "https://github.com/react/react-native/issues/30944",
+      "pr_number": 33070,
+      "pr_url": "https://github.com/react/react-native/pull/33070"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "joeycs",
+      "quote": "Hi, I'd like to work on this issue.",
+      "issue_number": 30870,
+      "issue_url": "https://github.com/react/react-native/issues/30870",
+      "outcome": "Mundur: menjawab MSzalowski bahwa ia belum mulai dan mempersilakan PR MSzalowski; tidak ada PR landed darinya. Issue akhirnya selesai lewat direct PR oddlyspaced #47341 pada 2024 tanpa klaim pendahuluan, dan ditutup cortinico pada 2025."
+    },
+    {
+      "author_login": "chirag-singhal",
+      "quote": "Is this a good issue to get started on? I'd love to take a stab at it.",
+      "issue_number": 27887,
+      "issue_url": "https://github.com/react/react-native/issues/27887",
+      "outcome": "Mundur: menyatakan layarnya rusak dan 'Anybody can take this issue'. PR Naturalclar #29185 macet dan closed 2023 tanpa landed; issue ditutup bot dengan commit setelah PR mauriciomeirelles #43303 pada 2024."
+    },
+    {
+      "author_login": "shubhamguptadream11",
+      "quote": "I am working on fixing this.",
+      "issue_number": 45285,
+      "issue_url": "https://github.com/react/react-native/issues/45285",
+      "outcome": "Tanpa PR: temuan teknisnya dibahas panjang, tetapi PR yang dikaitkan adalah milik meetdhanani17 (#45299, #45342, #45932, ketiganya closed tanpa merge_commit_sha) dan javache; cortinico menutup issue dengan menyatakan PR tertaut sudah merged. Klaimnya tidak berujung PR atas namanya."
+    },
+    {
+      "author_login": "utkarsh-dixit",
+      "quote": "@hramos I'm working on a PR for this issue.",
+      "issue_number": 27914,
+      "issue_url": "https://github.com/react/react-native/issues/27914",
+      "outcome": "Tanpa PR yang muncul di timeline; ross39 juga menyatakan akan mencoba. Selesai lewat direct PR therealadum #28364 dan kwkr #30573; kwkr menulis asumsinya issue tidak sedang dikerjakan. Issue ditutup cortinico pada 2023 setelah di-prompt maxphillipsdev."
+    },
+    {
+      "author_login": "inatonix",
+      "quote": "I'd like to tackle on this issue as the first contribution to this repo!",
+      "issue_number": 30891,
+      "issue_url": "https://github.com/react/react-native/issues/30891",
+      "outcome": "Tanpa PR; grgr-dkrk menyusul lalu mundur saat katimoth bertanya. dgopsq mengimplementasikan di branch pribadi lalu membuka PR #33090 yang landed; issue ditutup bot dengan commit."
+    },
+    {
+      "author_login": "wertlop",
+      "quote": "Can I take this issue?",
+      "issue_number": 30944,
+      "issue_url": "https://github.com/react/react-native/issues/30944",
+      "outcome": "Disambut amarlette dengan instruksi menyebut nomor issue di PR, tetapi tidak ada PR darinya; smash-96 dan megs-p juga mengklaim tanpa PR. fabOnReact menutup sendiri PR pertamanya #31199 lalu landed lewat retry #33070."
+    },
+    {
+      "author_login": "morgan4080",
+      "quote": "Hey can I work on RNTesterReactHostDelegate.java",
+      "issue_number": 38825,
+      "issue_url": "https://github.com/react/react-native/issues/38825",
+      "outcome": "Klaim duplikat: mdvacca menjawab file itu sudah diminta sebelumnya (fabiansolheim, #38877/#38978 landed) dan menawarkan file yang belum ter-assign. KhatriSahil2799 mengklaim file yang sama dengan nasib sama."
+    },
+    {
+      "author_login": "jasokolowska",
+      "quote": "Hey @cortinico, please assign me",
+      "issue_number": 37708,
+      "issue_url": "https://github.com/react/react-native/issues/37708",
+      "outcome": "Diberi InteropEventEmitterTest.java tetapi tidak kunjung membuka PR; mdvacca menanyakan status lalu me-reassign file itu (dan JavaScriptModuleRegistryTest milik rozkminiacz) ke stanwolverine, yang PR #38143/#38144 landed sebelum umbrella ditutup."
+    },
+    {
+      "author_login": "MobinAkhter",
+      "quote": "I’d like to take up task [ME2E0005]",
+      "issue_number": 46757,
+      "issue_url": "https://github.com/react/react-native/issues/46757",
+      "outcome": "Klaim atas tugas yang sudah diambil poonamjain96; cipolleschi sebelumnya memberi ME2E0004/ME2E0005 kepada poonamjain96 yang PR #47020 landed. MobinAkhter tidak membuka PR untuk tugas itu."
+    },
+    {
+      "author_login": "yslDevelop",
+      "quote": "if it's still need help, can I jump on it?",
+      "issue_number": 33104,
+      "issue_url": "https://github.com/react/react-native/issues/33104",
+      "outcome": "Terlambat/tidak relevan: reporter ospfranco menutup issue sehari sebelum komentar itu (dan menegaskan penutupan sesudahnya) karena fungsionalitas android_hyphenationFrequency sudah dihapus di changelog, bukan karena PR. Tidak ada PR di repo ini."
+    }
+  ],
+  "steps": [
+    "Mulai dari umbrella migrasi berlabel 'Good first issue' + ':open_umbrella: Umbrella' (Kotlin-ify, AssertJ, Codegen, E2E Maestro): daftar file .java atau kode tugas (ME2E#### / nomor Codegen) ada di badan issue, dan file yang sudah diklaim terlihat dari komentar klaim dan PR yang ter-cross-reference.",
+    "Klaim tepat satu file/tugas per komentar sambil men-tag maintainer umbrella yang sedang bertugas (cortinico untuk AssertJ/Kotlin-ify tests, mateoguzmana untuk Kotlin-ify Round 3, cipolleschi untuk Codegen/E2E, mdvacca untuk Kotlin-ify tests) dan minta assign secara eksplisit; patuhi plafonnya (maks 2 file di #37708, 2 tugas di #46757, 5 file di #45596) dan jangan klaim tugas kedua sebelum PR untuk tugas pertama dibuka, sesuai teguran cipolleschi kepada mohitcharkha di #34872.",
+    "Tunggu assign dari maintainer di komentar (bukan assignee GitHub), lalu buka satu PR per file yang menyebut umbrella di summary; untuk tugas test, PR-nya berupa konversi satu kelas test ke Kotlin/AssertJ atau satu file .yml Maestro, jadi diff tetap kecil dan mudah di-review.",
+    "Jaga PR tetap hidup: maintainer aktif mem-ping kontributor yang belum mengunggah PR (bahkan dengan tenggat EOD di #45596) dan me-release file dari kontributor tak responsif; bila tidak bisa melanjutkan, lepas file secara eksplisit di komentar seperti migueldaipre di #50513 agar bisa di-reassign, bukan menghilang.",
+    "Untuk bug tunggal non-umbrella, klaim komentar saja tidak mengikat siapa pun (banyak klaim di #30870/#30944 menguap): sebut nomor issue di PR pertama yang dibuka (instruksi amarlette di #30944) karena direct PR tanpa klaim pendahuluan adalah jalur yang terbukti landed di repo ini, misalnya #45085, #36118, #33070."
+  ],
+  "caveats": [
+    "API PR react/react-native untuk sampel ini hampir selalu melaporkan merged=false dan merged_at=null meskipun PR landed; landing diverifikasi dari merge_commit_sha pada objek PR, event referenced oleh facebook-github-bot, atau event closed oleh bot dengan commit_url. PR dengan merge_commit_sha null diperlakukan sebagai tidak landed/macet.",
+    "Sebagian cross-reference berasal dari repo lain (website, expo, repo komunitas, fork lama facebook/react-native sebelum migrasi organisasi); PR seperti itu ter-fetch sebagai nomor yang salah di react/react-native (404) dan dikeluarkan dari bukti, kecuali #33014 yang penutupannya secara eksplisit merujuk PR react-native-website #2961 di komentar reporter. Satu-satunya PR lintas-repo di successful_claims adalah pengecualian tersebut.",
+    "Pengurutan updated desc membuat sampel bias ke issue lama yang baru saja ditutup/di-bot-touch, sehingga 7 dari 20 adalah umbrella migrasi; pola ini menggambarkan jalur 'ambil bagian kecil dari ronde migrasi', bukan pengalaman mengambil bug beginner baru yang masih terbuka.",
+    "Assign di umbrella hidup di komentar prosa, bukan di assignees/timeline assigned, sehingga tidak ada expected assignee untuk issue umbrella; klaim yang tidak berbalas maintainer tidak dapat dibedakan dari klaim yang diabaikan hanya dari timeline.",
+    "Kutipan klaim dipotong sebagai substring verbatim dari komentar (<=160 karakter); beberapa komentar klaim asli jauh lebih panjang karena memuat URL file lengkap."
+  ]
+}

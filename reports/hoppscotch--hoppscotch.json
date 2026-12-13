@@ -1,0 +1,116 @@
+{
+  "version": 4,
+  "repo": "hoppscotch/hoppscotch",
+  "sample_scope": "Fallback: pencarian label beginner (good first issue, good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted) untuk is:issue is:closed menghasilkan 0 issue untuk semua label, sehingga diambil 20 issue closed terbaru berdasarkan updated desc (sampel 2026-12-13).",
+  "sampled_issue_numbers": [
+    6830,
+    6749,
+    6480,
+    5379,
+    6753,
+    6780,
+    6767,
+    6606,
+    2409,
+    4962,
+    6558,
+    4563,
+    2893,
+    6140,
+    6701,
+    6624,
+    6655,
+    6661,
+    6631,
+    3563
+  ],
+  "confidence": "medium",
+  "narrative": "Dominan bukan jalur klaim pemula: dari 20 issue closed terbaru tidak ada label beginner dan tidak ada assigned external yang berujung merged, kecuali satu PR eksternal tanpa komentar klaim/assign sebelumnya. Sebagian besar penutupan oleh reporter setelah rilis memperbaiki masalah, oleh maintainer/member (liyasthomas, nivedin), atau oleh PR desktop besar dari member CuriousCorrelation yang di-merge mirarifhasan/jamesgeorge007 (antara lain #6828 menutup #6480 dan #6749, #6768 menutup #6767, #6729 menutup #4962). Klaim eksternal berulang (#6480 oleh priyanshuvishwakarma273403, RounakKumarAgarwal, namangoyal176-10; #6631 oleh thanujaa9; #6624 oleh royalpinto007) tidak menghasilkan ASSIGNED maupun PR di repo ini. Berlawanan dengan itu, ayam04 langsung membuka PR #6608 untuk #6606 tanpa klaim tertulis dan PR itu di-merge nivedin, sedangkan PR pesaing vaibhavmashal #6616 ditutup tanpa merge dan PR aayushbaluni #6143 untuk #6140 masih terbuka walau issue sudah ditutup reporter. Pola #2409 menunjukkan assign eksplisit oleh member liyasthomas kepada mihastele pada 2023 tetap tidak menghasilkan PR di repo ini dan issue baru ditutup 2026 setelah kolaborator menyatakan impor HAR telah didukung. PR eslteacher902010 #5438 untuk #5379 juga menganggur terbuka sejak 2025 dan issue ditutup not_planned oleh reporter pada 2026. Tidak ditemukan bot sebagai pengklaim/resolver dalam sampel; cross-reference #6830 ke truenas/apps pull tidak relevan dengan perbaikan di repo ini.",
+  "how_take": {
+    "claim": "Komentar klaim bersifat opsional dan sering tidak dibalas dengan assign: contoh klaim di #6480, #6631, #6624 tidak diikuti event ASSIGNED, sedangkan ayam04 tidak berkomentar klaim sama sekali sebelum PR #6608 di #6606.",
+    "assign": "Assign jarang dan tidak menjamin penyelesaian: satu-satunya assign eksternal eksplisit yang terbaca jelas adalah mihastele pada #2409 oleh liyasthomas (2023-02-15), tetapi tidak ada PR hoppscotch darinya dalam timeline; issue desktop lain di-assign ke member CuriousCorrelation.",
+    "pr": "Jalur yang terbukti berhasil bagi eksternal adalah langsung membuka PR terkait dengan Fixes #issue (ayam04 #6608 untuk #6606, di-merge nivedin 2026-10-20); PR tanpa tindak lanjut maintainer dapat menganggur terbuka bertahun-tahun (#5438 untuk #5379, #6143 untuk #6140).",
+    "close": "Issue sering ditutup reporter setelah verifikasi rilis (mis. #6830, #6780, #6655) atau ditutup member setelah perbaikan rilis/bundel desktop, bukan otomatis saat PR eksternal di-merge; #6140 bahkan ditutup reporter saat PR #6143 masih terbuka."
+  },
+  "successful_claims": [
+    {
+      "author_login": "ayam04",
+      "quote": "Importing an Insomnia v5 collection whose environment maps carry non-string values crashed with `TypeError: e.replaceAll is not a function`",
+      "issue_number": 6606,
+      "issue_url": "https://github.com/hoppscotch/hoppscotch/issues/6606",
+      "pr_number": 6608,
+      "pr_url": "https://github.com/hoppscotch/hoppscotch/pull/6608"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "priyanshuvishwakarma273403",
+      "quote": "Hi, I would like to work on this issue.\nCan you assign it to me?",
+      "issue_number": 6480,
+      "issue_url": "https://github.com/hoppscotch/hoppscotch/issues/6480",
+      "outcome": "Mengklaim pada 2026-07-20 tanpa ASSIGNED dan tanpa PR; issue kemudian ditutup melalui PR member CuriousCorrelation #6828 yang di-merge mirarifhasan."
+    },
+    {
+      "author_login": "RounakKumarAgarwal",
+      "quote": "Hi, is this still open? @priyanshuvishwakarma273403 are you still working on this? Happy to help or pick up a related issue if not.",
+      "issue_number": 6480,
+      "issue_url": "https://github.com/hoppscotch/hoppscotch/issues/6480",
+      "outcome": "Menanyakan status dan menawarkan mengambil alih pada 2026-08-02, meminta assign pada 2026-08-03, tetapi tidak ada ASSIGNED/PR darinya; reporter menjawab tidak memiliki izin assign."
+    },
+    {
+      "author_login": "eslteacher902010",
+      "quote": "Hi.... I’d like to work on this as part of Hacktoberfest plus as good practice in general. \nI’ll create a GitHub Actions workflow for manual version bumps",
+      "issue_number": 5379,
+      "issue_url": "https://github.com/hoppscotch/hoppscotch/issues/5379",
+      "outcome": "Mengklaim untuk Hacktoberfest dan membuka PR #5438 yang masih terbuka/tidak di-merge; issue ditutup not_planned oleh reporter taj54 pada 2026-11-29 dengan komentar 'not interested'."
+    },
+    {
+      "author_login": "mihastele",
+      "quote": "@liyasthomas, is it possible to assign this feature to me? I would like to challenge myself and contribute to open source?",
+      "issue_number": 2409,
+      "issue_url": "https://github.com/hoppscotch/hoppscotch/issues/2409",
+      "outcome": "Di-assign liyasthomas pada 2023-02-15 setelah meminta assign, tetapi tidak ada PR hoppscotch darinya dalam timeline; issue ditutup reporter pada 2026 setelah jamesgeorge007 menyatakan impor HAR kini didukung."
+    },
+    {
+      "author_login": "thanujaa9",
+      "quote": "Hi! I’d like to work on this issue. I’ll investigate why the Properties option is missing from the parent folder menu and submit a fix.",
+      "issue_number": 6631,
+      "issue_url": "https://github.com/hoppscotch/hoppscotch/issues/6631",
+      "outcome": "Mengklaim akan menyelidiki dan mengirim fix, tetapi tidak ada ASSIGNED/PR; issue ditutup member nivedin setelah reporter menyadari opsi Properties ada di dalam popup yang bisa di-scroll."
+    },
+    {
+      "author_login": "royalpinto007",
+      "quote": "Can I take this? Suspect: Rust refresh_token is optional but Login.vue Zod requires it. Also Login stays on spinner on auth failure. Plan: make refresh",
+      "issue_number": 6624,
+      "issue_url": "https://github.com/hoppscotch/hoppscotch/issues/6624",
+      "outcome": "Mengusulkan mengambil issue dan reporter broscr menyatakan hipotesisnya cocok, tetapi tidak ada ASSIGNED/PR darinya; reporter kemudian menemukan root cause cookie kosong dan menutup issue dengan merujuk commit/PR member #6502."
+    },
+    {
+      "author_login": "vaibhavmashal",
+      "quote": "fix(import): handle non-string environment values in Insomnia import (#6606)",
+      "issue_number": 6606,
+      "issue_url": "https://github.com/hoppscotch/hoppscotch/issues/6606",
+      "outcome": "PR pesaing #6616 untuk akar masalah yang sama ditutup tanpa merge pada 2026-10-19; PR ayam04 #6608 yang di-merge adalah yang menyelesaikan issue."
+    },
+    {
+      "author_login": "aayushbaluni",
+      "quote": "Submitted a fix in #6143. The root cause is that the Postman SDK's `Url.toString()` URL-encodes path segments, converting `{{var}}` to `%7B%7Bvar%7D%7D` before",
+      "issue_number": 6140,
+      "issue_url": "https://github.com/hoppscotch/hoppscotch/issues/6140",
+      "outcome": "Mengirim PR #6143 pada 2026-04-15, reporter menutup issue pada 2026-04-16, tetapi PR #6143 masih terbuka/tidak di-merge saat pengambilan data; assign ke aayushbaluni tercatat jauh kemudian (2026-10-24)."
+    }
+  ],
+  "steps": [
+    "Saring issue closed terbaru berlabel bug/need testing, bukan label pemula, lalu baca timeline ASSIGNED/CLOSED/CROSS_REFERENCED untuk melihat apakah issue desktop biasanya sudah ditangani member CuriousCorrelation sebelum klaim eksternal ditanggapi.",
+    "Jangan berhenti pada komentar 'ingin mengerjakan': pada #6480 reporter menegaskan tidak punya izin assign, jadi minta assign eksplisit dari maintainer dan tautkan PR, atau langsung buka PR seperti ayam04 pada #6606.",
+    "Sebelum membuka PR, periksa cross-reference untuk PR duplikat/pesaing dan PR menganggur (#6606 memiliki #6608 dan #6616; #5379 dan #6140 memiliki PR terbuka lama) agar tidak mengulang fix yang sama.",
+    "Tulis Fixes #<issue> secara eksplisit di badan PR dan jelaskan root cause file/fungsi seperti pada PR #6608 (insomniaEnv.ts/insomniaColl.ts) atau #6143 (postman.ts), karena issue yang ditutup dini oleh reporter tidak otomatis menutup PR.",
+    "Verifikasi pada rilis yang disebut di issue/komentar penutup dan beri komentar konfirmasi di issue; banyak issue sampel (#6830, #6655, #6606) hanya ditutup reporter setelah versi perbaikan terkonfirmasi, bukan setelah PR pertama dibuka."
+  ],
+  "caveats": [
+    "Semua label beginner yang dicari menghasilkan 0 closed issue, sehingga sampel adalah fallback 20 closed terbaru secara umum dan bukan sampel pemula murni; jalur beginner tidak dapat diamati langsung dari label.",
+    "Cross-reference #6749 memuat PR eksternal di repo lain (CuriousCorrelation/relay pull #1) dengan nomor yang sama dengan PR lama di hoppscotch; PR hoppscotch yang benar-benar menutup #6749 adalah #6828 oleh member CuriousCorrelation, sehingga tidak dihitung sebagai keberhasilan eksternal.",
+    "Status PR #5438 dan #6143 adalah terbuka/tidak di-merge pada saat pengambilan data 2026-12-13; status dapat berubah setelahnya.",
+    "Author association dipakai hanya sebagai konteks (MEMBER/COLLABORATOR/CONTRIBUTOR/NONE dari API); resolver member dan self-merge/core tidak dimasukkan sebagai successful_claims eksternal."
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "version": 4,
+  "repo": "coder/code-server",
+  "sample_scope": "closed_overall_fallback_labelled_lt8",
+  "sampled_issue_numbers": [
+    4212,
+    8193,
+    8145,
+    8060,
+    7962,
+    7976,
+    8142,
+    8182,
+    7053,
+    7301,
+    5969,
+    6977,
+    8165,
+    8164,
+    8158,
+    8148,
+    8089,
+    8114,
+    8119,
+    8108
+  ],
+  "confidence": "medium",
+  "narrative": "Dari 20 issue tertutup terbaru (fallback karena kesembilan label pemula bernilai 0), pola dominan adalah PR langsung tanpa assignment: 8 issue ditutup oleh merge PR kontributor non-core (Daywin67 #4212/PR7914, Companion #7053/PR8155, simonepri #8145/PR8168, harshbhx #7301/PR8147, b84330808 #5969/#6977/#8089, velsa #8114/PR8118), semuanya digabung MEMBER code-asher dan issue ditutup pada menit yang sama. Assignment praktis tidak ada di sampel: tidak ada event assigned yang bermakna selama issue terbuka, satu-satunya adalah #8060 yang di-assign ke matifali SETELAH ditutup chanelleXcoder lalu di-unassign code-asher. Klaim eksplisit hanya jelas pada harshbhx di #7301 ('Hi, I''d like to take this one.', proposal flag lalu persetujuan code-asher 'That approach looks good to me!' sebelum PR dibuka); Boulea7 menguji prototipe --app-icon di #8145 dan menawarkan ke reporter simonepri yang akhirnya membuka PR8168. Sisanya cross-referenced PR muncul tanpa komentar klaim di issue (mis. b84330808 tiga kali, Companion). 12 issue lain ditutup tanpa PR: bulk-close chanelleXcoder/code-asher pada 2-7 Des 2026 untuk laporan tidak lengkap/salah tempat/di luar cakupan (mis. #8193 lab pihak ketiga, #8108 folder terhapus, #8164/#8165 template docs kosong, #7976/#7962 diarahkan ke upstream VS Code, #8060 proposal keamanan dinyatakan out of scope). Bot linear-code[bot] hanya menautkan Linear di hampir semua issue baru dan stale[bot] pernah menandai #4212; keduanya tidak menugaskan siapa pun. Reporter-fix terjadi pada velsa (#8114, menawarkan PR sendiri dan scope diganti maintainer) dan simonepri (#8145).",
+  "how_take": {
+    "claim": "Klaim formal bukan gerbang: cukup satu proposal konkret di issue untuk fitur berisiko (harshbhx #7301 menyebut nama flag, perilaku default, dan kesiapan branch+test, lalu menunggu jawaban code-asher). Untuk bug/docs kecil, kontributor langsung membuka PR yang di-cross-reference ke issue; niat saja tidak cukup, seperti pellaeon di #4212 yang mengumumkan rencana PR pada Des 2025 tetapi PR yang akhirnya merge adalah milik Daywin67 pada 2026.",
+    "assign": "Jangan menunggu assignment. Di 20 issue ini tidak ada assignee selama issue hidup; label/assignee awal selalu kosong dan penutupan tidak bergantung pada assignment. Satu-satunya assign adalah anomali pasca-tutup di #8060 (chanelleXcoder menugaskan matifali setelah menutup, lalu code-asher meng-unassign).",
+    "pr": "Buka PR dari fork dengan baris pertama body 'Fixes #<issue>' (kedelapan PR yang merge memakai pola itu dan ter-cross-reference otomatis), jelaskan akar masalah dan test. PR7327 jonathandunne untuk #7301 ditutup tanpa merge dan digantikan PR8147 harshbhx, jadi PR pertama yang belum disetujui bentuknya bisa kalah oleh PR belakangan yang proposalnya disetujui maintainer.",
+    "close": "Issue yang terhubung PR ditutup code-asher di detik yang sama dengan merge (timestamp closed_at menyamai merged_at). Issue tanpa PR ditutup manual oleh code-asher atau chanelleXcoder, sering dalam gelombang triage Desember 2026, dengan alasan bukan bug code-server, perlu info reproduksi, atau di luar cakupan/upstream."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Daywin67",
+      "quote": "Fixes #4212",
+      "issue_number": 4212,
+      "issue_url": "https://github.com/coder/code-server/issues/4212",
+      "pr_number": 7914,
+      "pr_url": "https://github.com/coder/code-server/pull/7914"
+    },
+    {
+      "author_login": "Companion",
+      "quote": "fixes #7053",
+      "issue_number": 7053,
+      "issue_url": "https://github.com/coder/code-server/issues/7053",
+      "pr_number": 8155,
+      "pr_url": "https://github.com/coder/code-server/pull/8155"
+    },
+    {
+      "author_login": "simonepri",
+      "quote": "Fixes #8145",
+      "issue_number": 8145,
+      "issue_url": "https://github.com/coder/code-server/issues/8145",
+      "pr_number": 8168,
+      "pr_url": "https://github.com/coder/code-server/pull/8168"
+    },
+    {
+      "author_login": "harshbhx",
+      "quote": "Hi, I'd like to take this one.",
+      "issue_number": 7301,
+      "issue_url": "https://github.com/coder/code-server/issues/7301",
+      "pr_number": 8147,
+      "pr_url": "https://github.com/coder/code-server/pull/8147"
+    },
+    {
+      "author_login": "b84330808",
+      "quote": "Fixes #5969",
+      "issue_number": 5969,
+      "issue_url": "https://github.com/coder/code-server/issues/5969",
+      "pr_number": 8141,
+      "pr_url": "https://github.com/coder/code-server/pull/8141"
+    },
+    {
+      "author_login": "b84330808",
+      "quote": "Fixes #6977",
+      "issue_number": 6977,
+      "issue_url": "https://github.com/coder/code-server/issues/6977",
+      "pr_number": 8130,
+      "pr_url": "https://github.com/coder/code-server/pull/8130"
+    },
+    {
+      "author_login": "b84330808",
+      "quote": "Fixes #8089",
+      "issue_number": 8089,
+      "issue_url": "https://github.com/coder/code-server/issues/8089",
+      "pr_number": 8117,
+      "pr_url": "https://github.com/coder/code-server/pull/8117"
+    },
+    {
+      "author_login": "velsa",
+      "quote": "I'd be glad to open a PR with that list and one line for Podway.",
+      "issue_number": 8114,
+      "issue_url": "https://github.com/coder/code-server/issues/8114",
+      "pr_number": 8118,
+      "pr_url": "https://github.com/coder/code-server/pull/8118"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "jonathandunne",
+      "quote": "Fixes #7301",
+      "issue_number": 7301,
+      "issue_url": "https://github.com/coder/code-server/issues/7301",
+      "outcome": "PR7327 closed without merge; superseded by harshbhx PR8147 merged by code-asher"
+    },
+    {
+      "author_login": "pellaeon",
+      "quote": "@code-asher I'm looking into the code to make a PR implementing this.",
+      "issue_number": 4212,
+      "issue_url": "https://github.com/coder/code-server/issues/4212",
+      "outcome": "No PR by pellaeon in this repo followed; issue eventually resolved by Daywin67 PR7914"
+    },
+    {
+      "author_login": "hefanbo",
+      "quote": "Please try [my fork](https://github.com/hefanbo/code-server/tree/feat/remote-storage) @echuber2 @oransterf",
+      "issue_number": 4212,
+      "issue_url": "https://github.com/coder/code-server/issues/4212",
+      "outcome": "Patch/fork only, no PR to coder/code-server; commenters reported patch did not apply cleanly"
+    },
+    {
+      "author_login": "chr-wei",
+      "quote": "Yes. I would like the team to estimate whether an integration is technically possible and to know which main knobs need to be turned.",
+      "issue_number": 7962,
+      "issue_url": "https://github.com/coder/code-server/issues/7962",
+      "outcome": "No PR; code-asher steered to upstream VS Code/small patch only and chanelleXcoder closed the issue"
+    },
+    {
+      "author_login": "rennf93",
+      "quote": "Disclosure: I maintain the Guard Core libraries used in this proposal.",
+      "issue_number": 8060,
+      "issue_url": "https://github.com/coder/code-server/issues/8060",
+      "outcome": "No PR; code-asher said a comprehensive solution is out of scope and recommended proxies, then issue closed"
+    },
+    {
+      "author_login": "nida",
+      "quote": "happy to open the small PR myself in whatever style fits the table. Disclosure: I'm the founder of Nife.",
+      "issue_number": 8158,
+      "issue_url": "https://github.com/coder/code-server/issues/8158",
+      "outcome": "No PR; code-asher declined linking such platforms and closed the issue"
+    },
+    {
+      "author_login": "Boulea7",
+      "quote": "Would the maintainers welcome this option, and is `--app-icon` the right name?",
+      "issue_number": 8145,
+      "issue_url": "https://github.com/coder/code-server/issues/8145",
+      "outcome": "Prototype/tester only, did not open the merged PR himself; reporter simonepri opened PR8168 (Boulea7 was credited for the tested prototype, Codex-assisted)"
+    }
+  ],
+  "steps": [
+    "Uji dulu apakah perbaikan milik coder/code-server atau upstream VS Code: code-asher di #7962/#4212 berulang kali mengarahkan ke patch kecil di repo ini (mis. patches/proxy-uri.diff) atau ke PR upstream microsoft/vscode, dan fitur yang hanya bisa upstream ditutup tanpa PR.",
+    "Untuk flag/fitur baru ikuti pola #7301: posting nama flag, default tanpa perubahan, file yang disentuh (mis. src/node/routes/login.ts) dan test yang sudah siap, lalu tunggu persetujuan code-asher sebelum membuka PR; nama di PR8147 bahkan berubah menjadi --cookie-max-age-seconds mengikuti diskusi.",
+    "Tulis 'Fixes #<nomor>' sebagai baris pertama body PR dan jelaskan mekanisme bugnya spesifik code-server, misalnya PR8130 tentang entry.workspace.folders yang undefined pada window tanpa folder atau PR8141 tentang timer heartbeat yang fire lebih awal dari jam Date.now().",
+    "Bedakan dua binary code-server saat reproduksi (#8089/#6977): launcher root milik code-server vs lib/vscode/bin/remote-cli/code-server bawaan VS Code, sertakan which code-server, variabel VSCODE_IPC_HOOK_CLI/socket, dan versi persis; laporan samar ditutup maintainer saat triage.",
+    "Untuk deployment ter-host sertakan bukti flag proses seperti ps -eo pid,args pada #8182 (--disable-proxy menjelaskan 403 pada /proxy/); tanpa bukti itu issue ramai berakhir ditutup sebagai bukan bug code-server.",
+    "Jangan jual link platform satu-klik: tawaran tombol Deploy di #8158 ditolak, dan pada #8114 maintainer justru meminta penghapusan seksi Cloud providers yang menaut ke repo terarsip, bukan daftar komunitas/promosi baru."
+  ],
+  "caveats": "Label beginner tidak ada: kesembilan label yang diminta (good first issue, good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted) semuanya total_count 0 untuk closed issue pada pencarian yang berhasil tanpa 403, sehingga sampel adalah 20 closed overall terbaru berdasarkan updated desc (diperbarui 2026-11-03 s.d. 2026-12-09, tetapi isi issue lama sejak 2021). Sampel berat ke gelombang tutup massal 2-7 Des 2026 oleh code-asher/chanelleXcoder, jadi proporsi 8 PR-merge vs 12 tutup-tanpa-PR bukan estimasi universal keterbukaan repo. Evidence untuk klaim sebagian hanya berupa baris 'Fixes #N' di body PR karena kontributor membuka PR tanpa komentar klaim di issue; atribusi prototipe #8145 ambigu antara Boulea7 (penguji prototipe) dan simonepri (author PR8168) sehingga hanya simonepri yang tercatat sebagai author PR. Cross-reference #4212 ke PR11633 mengembalikan 404 dan diabaikan. Association CONTRIBUTOR dari API dipakai sebagai penanda non-core bersama merged_by MEMBER code-asher; tidak ada self-merge core di successful_claims."
+}

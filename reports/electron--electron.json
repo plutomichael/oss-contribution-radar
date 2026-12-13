@@ -1,0 +1,81 @@
+{
+  "version": 4,
+  "repo": "electron/electron",
+  "sample_scope": "Fallback overall_closed: 0 closed issue unik untuk 9 label pemula yang dicari (good first issue, good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted; semuanya total_count=0). Karena <8, dipakai 20 closed issue terbaru berdasarkan updated desc dari Search API (total_count keseluruhan 21500). Sampel didominasi penutupan massal Desember 2026 oleh maintainer/bot.",
+  "sampled_issue_numbers": [
+    23863,
+    33931,
+    34342,
+    54200,
+    56221,
+    51633,
+    55369,
+    56072,
+    48933,
+    46323,
+    56243,
+    44186,
+    48820,
+    34494,
+    56220,
+    42291,
+    30722,
+    38358,
+    56238,
+    55929
+  ],
+  "confidence": "low-medium",
+  "narrative": "Bukti dari 20 issue: tidak ada satu pun pola claim pemula->assign ke kontributor luar->PR luar merged yang teramati. Satu-satunya assign adalah #56072 kepada jkleinsc (MEMBER) pada 2026-12-07, diikuti PR #56254 oleh jkleinsc sendiri dan merged oleh jkleinsc sendiri pada 2026-12-08; ini core self-assign/self-merge dan dikeluarkan. #48820 ditutup sebagai resolved via PR #48642, tetapi PR itu adalah bump Chromium oleh electron-roller[bot] yang merged oleh jkleinsc, bukan klaim kontributor luar. Upaya luar yang terlihat gagal/mentok: sakibmahmud bertanya cara memulai di #23863 tanpa assign/PR lanjutan; BenjaminPosselt (reporter #33931) menyatakan gagal mengimplementasikan rotasi BrowserView; talshalti membuka PR #54457 lalu #54486 untuk setIgnoreMouseEvents WebContentsView terkait #23863, keduanya closed tanpa merged; RohithPariki membuka PR #55617 untuk #55369, closed tanpa merged pada hari issue ditutup karena BrowserView deprecated. Sisanya tidak ada klaim sama sekali: komentar bump, permintaan info/repro dari maintainer, label blocked/need-repro dan stale/EOL dari electron-issue-triage[bot]/github-actions[bot], penutupan sebagai duplikat (#56220->#34762, #42291->#43531, #30722->#8374), upstream/not planned/out-of-scope, atau deprecation BrowserView (penghapusan di #56271) oleh jkleinsc. Pola dominan: triase maintainer/bot menutup/mengalihkan issue, bukan reservasi tugas untuk pemula.",
+  "how_take": {
+    "claim": "Klaim lisan tidak terlihat menjadi reservasi: sakibmahmud di #23863 hanya diberi tautan CONTRIBUTING dan tidak ada assign/PR darinya; PR luar talshalti (#54457/#54486) dan RohithPariki (#55617) dibuka tanpa assign dan tetap closed unmerged.",
+    "assign": "Assign hampir tidak dipakai untuk kontributor luar dalam sampel; satu-satunya assign (#56072 ke jkleinsc) adalah maintainer yang kemudian menjadi author dan merger PR-nya sendiri (#56254).",
+    "pr": "PR luar yang cross-referenced ada (#54457, #54486, #55617) tetapi semuanya closed tanpa merged; PR sukses dalam sampel berasal dari core (#56254 oleh jkleinsc) atau bot Chromium (#48642 oleh electron-roller[bot], merged jkleinsc).",
+    "close": "Penutupan didominasi maintainer/bot: deprecation BrowserView dan pengalihan ke issue WebContentsView (#23863, #33931, #34342, #55369), EOL/need-repro/stale (#51633, #44186, #56238), duplikat/upstream/not planned (#56220, #42291, #48933, #30722, #55929, #54200)."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "sakibmahmud",
+      "quote": "I would like to contribute in this project. I am new in opensource. Can you please tell me how do I start?",
+      "issue_number": 23863,
+      "issue_url": "https://github.com/electron/electron/issues/23863",
+      "outcome": "Tidak ada assign dan tidak ada PR dari sakibmahmud dalam timeline/komentar; hanya diarahkan ke CONTRIBUTING, lalu thread bertahun-tahun hanya berisi bump sampai ditutup 2026-12-11 oleh jkleinsc karena BrowserView deprecated/dihapus di #56271 dan permintaan yang sama dilacak di #49039."
+    },
+    {
+      "author_login": "BenjaminPosselt",
+      "quote": "I had an in-depth look into it, but I failed to implement the changes because I am/was missing a profound knowledge of the electron project.",
+      "issue_number": 33931,
+      "issue_url": "https://github.com/electron/electron/issues/33931",
+      "outcome": "Reporter menyelidiki sendiri lalu gagal mengimplementasikan rotasi BrowserView; tidak ada PR, tidak ada assign, issue ditutup 2026-12-11 oleh jkleinsc karena BrowserView deprecated sejak Electron 30 dan dihapus di #56271."
+    },
+    {
+      "author_login": "talshalti",
+      "quote": "Add `WebContentsView.setIgnoreMouseEvents(ignore)` so a visible view can let mouse hit testing reach a sibling view beneath it in the same window.",
+      "issue_number": 23863,
+      "issue_url": "https://github.com/electron/electron/issues/23863",
+      "outcome": "PR #54457 dan PR penggantinya #54486 oleh talshalti (CONTRIBUTOR) keduanya closed tanpa merged (merged_at null); #54486 menyatakan supersedes #54457 yang ditutup sebelum Windows native build dan verifikasi end-to-end tersedia; tidak ada assign kepada talshalti."
+    },
+    {
+      "author_login": "RohithPariki",
+      "quote": "This change iterates over a snapshot `[...this._browserViews]`, ensuring all existing views are cleanly removed.",
+      "issue_number": 55369,
+      "issue_url": "https://github.com/electron/electron/issues/55369",
+      "outcome": "PR #55617 oleh RohithPariki (CONTRIBUTOR) closed tanpa merged; issue yang labelnya blocked/need-info dan blocked/need-repro ditutup 2026-12-09 oleh jkleinsc karena BrowserView deprecated dan segera dihapus, pada hari yang sama PR ditutup."
+    }
+  ],
+  "steps": [
+    "Jangan ambil issue BrowserView lama dari sampel ini: #23863, #33931, #34342, dan #55369 ditutup karena BrowserView deprecated di Electron 30 dan dihapus di #56271; ikuti issue penerus WebContentsView yang disebut maintainer, misalnya #49039 untuk setIgnoreMouseEvents dan #43802 untuk setAutoResize.",
+    "Sediakan repro Electron Fiddle/gist yang standalone dan versi yang masih didukung sebelum berharap ditanggapi: bot electron-issue-triage[bot] berulang kali memasang blocked/need-repro, blocked/need-info, stale, dan EOL lalu menutup issue seperti #51633, #55369, #56220, dan #56238.",
+    "Jangan mengandalkan komentar 'saya mau mengerjakan' sebagai reservasi: dalam sampel assign hanya terlihat untuk maintainer jkleinsc di #56072, sedangkan PR luar talshalti dan RohithPariki dibuka tanpa assign dan tetap closed unmerged.",
+    "Kalau membuka PR native seperti setIgnoreMouseEvents untuk WebContentsView, selesaikan dulu build native dan pengujian end-to-end: PR pertama talshalti #54457 ditutup sebelum Windows native build tersedia dan digantikan #54486, yang juga tidak merged.",
+    "Periksa issue pelacak/duplikat penerus sebelum mengklaim: #42291 diarahkan ke #43531, #56220 ke #34762, #30722 ke #8374, dan #48933 dinyatakan upstream Chromium; penutupan duplikat/upstream adalah pola berulang, bukan assign baru.",
+    "Bedakan penyelesaian oleh bot/core dari jalur kontributor: #48820 selesai lewat bump Chromium #48642 oleh electron-roller[bot] yang merged jkleinsc, dan #56072 selesai lewat self-merge core #56254, jadi keduanya bukan bukti jalur claim luar dilaporkan berhasil."
+  ],
+  "caveats": [
+    "Sampel bukan sampel beginner-labelled: kesembilan label pemula menghasilkan total_count 0 pada Search API saat pengambilan data (pace 2.2s, retry 403 sesuai instruksi), sehingga dipakai fallback 20 closed terbaru berdasarkan updated desc; kesimpulan hanya berlaku untuk scope fallback ini.",
+    "20 issue teratas berdasarkan updated didominasi penutupan massal Desember 2026 oleh jkleinsc terkait deprecation BrowserView/EOL/duplikat, sehingga pola claim->assign->PR luar->merge tidak terwakili oleh issue pemula yang sebenarnya.",
+    "Timeline #46323 melebihi 100 event (terpotong pada halaman pertama per_page=100) sehingga event closed-nya tidak terlihat di timeline yang diambil, meskipun seluruh komentar dan closed_at dari Search API terbaca; banyak cross-reference di #46323 berasal dari repo lain (mis. PR di nightly-labs/openbot) dan sengaja tidak dihitung sebagai PR electron/electron.",
+    "Tidak ada successful_claims luar yang memenuhi kriteria non-core/non-bot dalam sampel; daftar kosong ini disengaja, bukan bukti bahwa repo tidak pernah menerima PR luar di luar sampel.",
+    "Quote talshalti dan RohithPariki diambil verbatim dari body PR #54457/#55617 yang di-fetch terpisah, sedangkan dua quote lain verbatim dari komentar issue; semua quote ≤160 karakter."
+  ]
+}

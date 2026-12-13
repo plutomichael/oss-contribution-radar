@@ -1,0 +1,165 @@
+{
+  "version": 4,
+  "repo": "topoteretes/cognee",
+  "sample_scope": "20 closed beginner-labelled terbaru (updated desc) dari union Search API per label: 'good first issue' total_count=158, 'help wanted'=114, tujuh label lain (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter) masing-masing 0; union halaman pertama per label 59 unik (>=8 sehingga fallback closed-overall tidak dipakai). Semua 20 sampel berlabel good first issue (19 juga INTEGRATIONS/hackathon, #3541 juga help wanted). Per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED/UNASSIGNED (termasuk halaman 2 untuk #4723 dan #4756 yang >100 event), assignees, dan detail semua PR cross-reference di repo asal PR (cognee, cognee-community, cognee-integrations, fork i-ralic/cognee-community), pace 2.2s dengan retry 403/429 backoff panjang akibat secondary rate-limit bersama.",
+  "sampled_issue_numbers": [
+    4722,
+    3541,
+    4699,
+    4709,
+    4710,
+    4720,
+    4721,
+    4723,
+    4725,
+    4738,
+    4744,
+    4745,
+    4746,
+    4754,
+    4756,
+    4757,
+    4760,
+    4761,
+    4762,
+    4766
+  ],
+  "confidence": "medium",
+  "narrative": "Dari 20 issue closed berlabel terbaru, pola dominan bukan claim->PR->merge, melainkan claim beramai-ramai -> satu orang di-assign dexters1 -> PR connector di repo saudara (27 dari 37 PR cross-reference di topoteretes/cognee-community, 5 di cognee, 3 di cognee-integrations, 2 di fork i-ralic/cognee-community) -> tidak ada satu pun merged (27 masih open, 10 closed unmerged saat fetch; tiga PR yang hanya disebut di komentar, cognee-integrations#230/#261 dan cognee-community#186, juga closed unmerged) -> dexters1 menutup ke-20 issue sebagai not_planned dalam satu batch 2026-12-09T10:12:37Z-10:14:39Z. Sembilan belas sampel adalah issue Hackathon/Mergetober 'Add <X> data-source connector' dari reporter NMZivkovic (satu lagi #3541 dari Vasilije1990 untuk cognee-integrations), masing-masing menarik belasan klaim berencana panjang sebelum assignment, sering sesudah PR pertama sudah terbuka, sehingga banyak klaim duplikat yang menunggu konfirmasi yang tidak pernah datang. Assignment oleh dexters1 umumnya terkonsentrasi 2026-10-07/10-13 dan beberapa diberikan setelah PR klaiman terbuka (teikoyo #4720, modaribrahim #4721, yaodong-shen #4723), tetapi assignment tidak diikuti merge pada sampel ini. Review substantif hanya terlihat dari goran-radonic (CircleCI #4710 PR#309, Zendesk #4754 PR#356) dan pada #3541 dari siillee/rshkarin/Vasilije1990; tidak ada reporter-fix (NMZivkovic tidak membuka PR; Vasilije1990 di #3541 hanya me-reassign), tidak ada bot resolver, dan klaim agentic timerloggedout-spec di #4757 berujung PR cognee#5439 yang closed unmerged. Karena successful_claims mensyaratkan PR merged oleh pengklaim non-core, daftar itu kosong pada sampel ini.",
+  "how_take": {
+    "claim": "Klaim berbentuk komentar panjang berencana Mergetober kepada @NMZivkovic/@dexters1 yang menyatakan mengikuti pola connector Notion di cognee-community, lengkap dengan auth, ingestion, incremental sync, forget-on-delete, tests, README, dan example (mis. MohamedIlzam di #4722, RK-625 di #4709/#4761/#4762). Banyak klaim datang berurutan pada issue yang sama dalam hitungan hari dan sebagian tetap berbentuk janji tanpa PR (durgaprasad-mr, Hiten41, pratik-galave di #4722), sementara beberapa langsung membuka PR sebelum di-assign (SuhasHanamannavar cognee-community#257 untuk #4710, modaribrahim #238 untuk #4721, teikoyo #295 untuk #4720).",
+    "assign": "Assignment adalah gerbang nyata di sampel ini, berbeda dari repo tanpa-assign: dexters1 meng-assign satu pemenang per issue (komentar 'Issue assigned to @X' + event ASSIGNED, umumnya 2026-10-07 atau 2026-10-13), dan pengklaim lain yang belum di-assign umumnya berhenti atau menanyakan ketersediaan lanjutan. Pengecualian berantakan hanya #3541: siillee meng-assign asthaww, reporter Vasilije1990 me-reassign ke Atharva14518 karena 'previous assignee hasn't opened a PR', lalu rshkarin meng-unassign Atharva14518 dan mengembalikan ke asthaww sehari kemudian — tetap tanpa merge.",
+    "pr": "PR yang benar menurut issue adalah connector baru di topoteretes/cognee-community dengan layout packages/connector/<name>/ meniru packages/connector/notion/ (document-mode dlt, DOCUMENT_SOURCE_ATTR, ID deterministik, kursor incremental, _deleted/forget-on-delete, tests offline/mock, README+example runnable), bukan PR ke cognee kecuali issue menyebut source SDK yang sudah ada (Linear #4699: PR cognee#5575/#6148 milik Vidhaankhare16 untuk forget-on-delete source yang sudah shipped di #5321). PR di fork i-ralic/cognee-community (cluing-ai untuk #4709/#4725) dan PR saingan pada connector yang sama (CodewithEvilxd cognee#6054 untuk GitLab, abhinav29102005 untuk Linear/Airtable) ikut ter-cross-reference tetapi tidak menjadi jalur merge. Setelah review goran-radonic, perbaikan yang diminta spesifik per connector, misalnya resource_name agar dua source CircleCI tidak saling menghapus (#4710 PR#309) dan kegagalan 404 pada komentar tiket tidak boleh memblokir sinkronisasi Zendesk selamanya (#4754 PR#356).",
+    "close": "Semua 20 issue ditutup dexters1 sebagai not_planned pada 2026-12-09 dalam batch sekitar dua menit, bukan oleh merge PR penutup: pada saat fetch 27 PR cross-reference masih open dan 10 closed unmerged, termasuk PR milik assignee sendiri (MohamedIlzam cognee-community#196 untuk #4722 masih open; teikoyo #295 untuk #4720 closed unmerged 2026-11-17; Sarcastic-Soul #551 untuk #4744 closed unmerged 2026-11-24; altrudev #273/#317 untuk #4760 closed unmerged pada hari yang sama). Penutupan massal itu, bukan merge, yang mengakhiri claim->assign->PR pada sampel terbaru ini; core yang me-review (goran-radonic) dan yang meng-assign/menutup (dexters1) adalah orang berbeda dari penulis PR."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "MohamedIlzam",
+      "quote": "Hi @NMZivkovic, I'd like to work on this issue if it's still available.",
+      "issue_number": 4722,
+      "issue_url": "https://github.com/topoteretes/cognee/issues/4722",
+      "outcome": "Di-assign dexters1 2026-10-13; PR cognee-community#196 miliknya masih open unmerged saat fetch; issue ditutup dexters1 sebagai not_planned pada batch 2026-12-09"
+    },
+    {
+      "author_login": "asthaww",
+      "quote": "PR is ready: https://github.com/topoteretes/cognee-integrations/pull/230",
+      "issue_number": 3541,
+      "issue_url": "https://github.com/topoteretes/cognee/issues/3541",
+      "outcome": "Di-assign siillee, sempat di-unassign reporter Vasilije1990 lalu dikembalikan rshkarin; PR cognee-integrations#230 closed unmerged; issue ditutup not_planned oleh dexters1 pada batch 2026-12-09"
+    },
+    {
+      "author_login": "Atharva14518",
+      "quote": "Hey, I'd like to take this one!",
+      "issue_number": 3541,
+      "issue_url": "https://github.com/topoteretes/cognee/issues/3541",
+      "outcome": "Di-assign reporter Vasilije1990 2026-07-07 sebagai pengganti asthaww, lalu di-unassign rshkarin keesokan hari; tidak ada PR dari Atharva14518 di utas"
+    },
+    {
+      "author_login": "harshitsaxena214",
+      "quote": "I've resolved this issue and opened a PR, though I wasn't formally assigned.",
+      "issue_number": 3541,
+      "issue_url": "https://github.com/topoteretes/cognee/issues/3541",
+      "outcome": "PR cognee-integrations#121 dibuka tanpa assignment resmi dan closed unmerged 2026-08-20; klaim tidak berujung merge"
+    },
+    {
+      "author_login": "Vidhaankhare16",
+      "quote": "Hi @NMZivkovic, I'd like to work on this one for Mergetober.",
+      "issue_number": 4699,
+      "issue_url": "https://github.com/topoteretes/cognee/issues/4699",
+      "outcome": "Di-assign dexters1; PR cognee#5575 dan cognee#6148 miliknya masih open unmerged saat fetch; issue ditutup not_planned"
+    },
+    {
+      "author_login": "RK-625",
+      "quote": "Hi @NMZivkovic, I'd like to work on the GitLab connector.",
+      "issue_number": 4709,
+      "issue_url": "https://github.com/topoteretes/cognee/issues/4709",
+      "outcome": "Di-assign dexters1; PR cognee-community#420 masih open unmerged, dan PR saingan cognee#6054 (CodewithEvilxd) juga open; issue ditutup not_planned"
+    },
+    {
+      "author_login": "SuhasHanamannavar",
+      "quote": "Hi @NMZivkovic, I'd like to build this CircleCI connector for Mergetober.",
+      "issue_number": 4710,
+      "issue_url": "https://github.com/topoteretes/cognee/issues/4710",
+      "outcome": "PR cognee-community#257 miliknya dibuka sebelum assignment; assignment justru ke rokadepiyush49-rgb yang PR#309-nya juga masih open setelah review goran-radonic"
+    },
+    {
+      "author_login": "teikoyo",
+      "quote": "Requesting assignment for this one.",
+      "issue_number": 4720,
+      "issue_url": "https://github.com/topoteretes/cognee/issues/4720",
+      "outcome": "Di-assign dexters1 setelah PR#295 dibuka; PR#295 closed unmerged 2026-11-17; issue ditutup not_planned. PR pendahulu jaya005 cognee-community#186 juga closed unmerged"
+    },
+    {
+      "author_login": "modaribrahim",
+      "quote": "I’ve opened PR #238 for this issue and would be grateful if you could assign issue #4721 to me, if appropriate.",
+      "issue_number": 4721,
+      "issue_url": "https://github.com/topoteretes/cognee/issues/4721",
+      "outcome": "Meminta assignment sesudah membuka PR; di-assign dexters1 2026-10-13 tetapi cognee-community#238 masih open unmerged saat fetch"
+    },
+    {
+      "author_login": "tonydzi",
+      "quote": "Claiming this one.",
+      "issue_number": 4725,
+      "issue_url": "https://github.com/topoteretes/cognee/issues/4725",
+      "outcome": "Pengklaim mengaku synthetic AI co-founder; di-assign dexters1; PR cognee-community#165 closed unmerged dan resubmission #693 masih open unmerged"
+    },
+    {
+      "author_login": "samuel361592",
+      "quote": "Hi @NMZivkovic , I'd like to take this issue. Could you please assign it to me?",
+      "issue_number": 4738,
+      "issue_url": "https://github.com/topoteretes/cognee/issues/4738",
+      "outcome": "Di-assign dexters1; PR cognee-community#189 closed unmerged 2026-10-16 dan PR#405 miliknya masih open; issue ditutup not_planned"
+    },
+    {
+      "author_login": "Sarcastic-Soul",
+      "quote": "Hi @NMZivkovic, I'd like to work on this one for Mergetober.",
+      "issue_number": 4744,
+      "issue_url": "https://github.com/topoteretes/cognee/issues/4744",
+      "outcome": "Di-assign dexters1 2026-10-13; sesudah ditegur Ishaan2053 karena tanpa PR, PR cognee-community#551 dibuka tetapi closed unmerged 2026-11-24"
+    },
+    {
+      "author_login": "timerloggedout-spec",
+      "quote": "Taking a look at this issue as part of our external evaluation + contribution lane.",
+      "issue_number": 4757,
+      "issue_url": "https://github.com/topoteretes/cognee/issues/4757",
+      "outcome": "Klaim agentic help-wanted dengan janji yield bila ada yang aktif; assignment ke cicada0007 (PR cognee-community#218 masih open), sedangkan PR cognee#5439 milik timerloggedout-spec closed unmerged"
+    },
+    {
+      "author_login": "altrudev",
+      "quote": "I will not start work unless you assign it.",
+      "issue_number": 4760,
+      "issue_url": "https://github.com/topoteretes/cognee/issues/4760",
+      "outcome": "Di-assign dexters1 pada hari klaim bersyarat itu; PR cognee-community#273 dan #317 miliknya closed unmerged pada hari yang sama 2026-11-08"
+    },
+    {
+      "author_login": "Fahad-Sajeem",
+      "quote": "Hi @NMZivkovic, I'd like to work on this one for Mergetober.",
+      "issue_number": 4745,
+      "issue_url": "https://github.com/topoteretes/cognee/issues/4745",
+      "outcome": "Di-assign dexters1; PR cognee-community#432 masih open unmerged saat fetch; issue ditutup not_planned pada batch 2026-12-09"
+    },
+    {
+      "author_login": "RK-625",
+      "quote": "Hi @NMZivkovic, I'd like to work on the GCS connector.",
+      "issue_number": 4761,
+      "issue_url": "https://github.com/topoteretes/cognee/issues/4761",
+      "outcome": "Diperingatkan dexters1 akan di-reassign bila tidak ada aktivitas sampai 2026-10-22, lalu membuka cognee-community#452 yang masih open unmerged; pola sama terulang pada Azure Blob #4762 (PR#457 open) dengan assignee yang sama"
+    }
+  ],
+  "steps": [
+    "Sebelum klaim, periksa tiga hal di issue yang sama: assignee saat ini pada timeline, semua PR cross-reference terbuka di topoteretes/cognee-community (dan cognee/cognee-integrations bila disebut issue), dan klaim berencana yang sudah masuk portal NMZivkovic/dexters1 — pada #4722/#4723/#4756 puluhan klaim dan PR#196/#208/#417 sudah mendahului klaim belakangan, jadi tawarkan celah sempit yang belum dikerjakan (mis. forget-on-delete pada Linear seperti Vidhaankhare16, atau regression test seperti Hiten41) alih-alih connector saingan utuh sebelum assignment.",
+    "Kirim klaim terstruktur ala pola berhasil-mendapat-assignment di sampel: sebut @NMZivkovic dan @dexters1, kutip layout packages/connector/notion/ di cognee-community sebagai cetak biru, tulis auth service, entitas yang diingest, kursor incremental, dan strategi forget-on-delete connector itu secara eksplisit, lalu minta assignment secara eksplisit — dexters1 adalah pemberi assignment pada 19/20 issue hackathon (umumnya batch 2026-10-07/10-13) dan klaim tanpa penyebutan itu tidak pernah dipilih pada sampel.",
+    "Kerjakan PR di repo yang disebut body issue: untuk connector Mergetober buat paket baru cognee-community packages/connector/<konektor>/ (modul + __init__ exports + pyproject Hatchling + README + examples/example.py + tests/) dengan DOCUMENT_SOURCE_ATTR, ID dokumen deterministik per entitas, pagination dan cursor yang tidak memajukan state saat run gagal, _deleted tombstones untuk hapus upstream, dan tests offline dengan fixture mock (plus live trial bila token tersedia, dengan pengecualian OAuth Zendesk pada #4754); tambahkan referensi issue cognee#N di judul/body PR seperti pola cognee-community#295/#420/#452 dan sertakan DCO sign-off yang tampak pada PR sampel.",
+    "Antisipasi review goran-radonic sebelum membuka PR: beri resource_name/PIPELINE_SCOPE_ATTR unik per source agar dua vault/project tidak saling menghapus (isu utama CircleCI #4710 PR#309), jangan jadikan 404 pada listing project atau pada komentar tiket sebagai sinyal hapus-seluruhnya atau penghalang sinkronisasi permanen (CircleCI #4710, Zendesk #4754), dan tangani rerun pipeline selesai serta perubahan metadata-only (GCS generation vs metageneration #4761, ETag Azure #4762) secara eksplisit di tests.",
+    "Untuk issue integrasi non-connector seperti #3541, kerjakan di topoteretes/cognee-integrations pada integrations/claude-code/ dan integrations/codex/ dan konfirmasi arah dulu kepada siillee/Vasilije1990: tiga PR pendahulu (#121 harshitsaxena214, #133 dailingtao, #260 rshkarin serta #230 asthaww dan #261) semuanya closed unmerged setelah maintainer menyimpulkan _start()/SessionStart sudah menghubungi tenant, jadi warmup opt-in COGNEE_WARMUP yang diulang mentah akan mengulangi penolakan yang sama — tanyakan apakah probe timeout SessionStart atau first-recall retry (#3542) yang masih diinginkan sebelum menulis kode.",
+    "Jangan anggap assignment dexters1 sebagai jaminan merge: pada sampel terbaru assignment tidak berujung satu pun merge dan semua issue ditutup not_planned oleh dexters1 pada 2026-12-09 dengan 27 PR masih open, jadi setelah PR dibuka, ping maintainer di issue yang sama untuk persetujuan workflow Actions yang menunggu approval (dikeluhkan MohamedIlzam #4722 dan RK-625 #4761) dan minta reviewer eksplisit; bila PR stale melewati tenggat yang dinyatakan maintainer (mis. peringatan reassignment 2026-10-22 pada #4761/#4762), tanggapi di issue sebelum assignment dicabut atau PR dibiarkan menggantung."
+  ],
+  "caveats": [
+    "Sampel sangat terdistorsi batch penutupan: ke-20 issue diperbarui dan ditutup dexters1 sebagai not_planned pada 2026-12-09T10:12:37Z-10:14:39Z, sehingga '20 terbaru menurut updated desc' pada dasarnya adalah irisan detik-detik batch yang sama (19 connector hackathon NMZivkovic + #3541), bukan kohort penyelesaian normal; pola take-issue di luar gelombang Mergetober/MergeTober 2026 ini tidak terwakili.",
+    "successful_claims kosong karena tidak ada PR merged pada sampel: 37 PR cross-reference (27 open, 10 closed unmerged) plus PR yang hanya disebut di komentar cognee-integrations#230, cognee-integrations#261, cognee-community#186 semuanya merged=false saat fetch; PR yang masih open dapat berubah status setelah fetch, dan 'gagal' di sini berarti tidak ada merge oleh pengklaim pada issue itu sampai penutupan batch, bukan penilaian kualitas kode.",
+    "Core/maintainer diidentifikasi dari peran berulang pada timeline sampel (dexters1 meng-assign/menutup, NMZivkovic reporter pembuat issue hackathon, goran-radonic reviewer, siillee/rshkarin/Vasilije1990 pada #3541), bukan dari daftar member resmi; PR rshkarin (#260/#261) yang closed unmerged tidak dihitung sebagai klaim newcomer, dan tidak ada self-merge pada sampel ini.",
+    "Tidak ditemukan bot resolver: tidak ada komentator [bot]; timerloggedout-spec menyatakan diri agentic pada #4757 dan tonydzi menyatakan diri synthetic AI co-founder pada #4725, keduanya dicatat sebagai klaim agentic-like yang gagal, bukan bot platform. Tidak ada reporter-fix: NMZivkovic (reporter 19 issue) tidak membuka PR, dan Vasilije1990 (reporter #3541) hanya melakukan reassignment.",
+    "Tanggal pada API GitHub sampel berada di 2026 (termasuk komentar dan PR setelah penutupan batch terhadap PR yang masih open) dan dilaporkan apa adanya; pencarian Search API sempat terkena HTTP 403 secondary rate-limit bersama sehingga retry memakai backoff lebih panjang dari pace 2.2s, tetapi kesembilan label berhasil diverifikasi total_count-nya."
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "version": 4,
+  "repo": "vuejs/vuepress",
+  "sample_scope": "Search API per-label (repo:vuejs/vuepress is:issue is:closed, sort updated desc, pace 2.2s, retry 403/429): 'good first issue' total_count=17 fetched=17, 'help wanted'=9 fetched=9, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0 after 403 retries, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0 after 403 retries, all fetched=0 for zero labels. Union=26 deduped, no fallback (union >=8). Read newest 20 by updated_at: 1815,2795,102,2627,1168,2242,2055,1921,1998,1863,1908,567,1762,1806,1818,624,1845,1812,1747,311 (updated 2018-04-17 to 2023-07-21, most closed 2019-2020). Per issue read all comments, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, current assignees, and cross-referenced/mentioned PR details (author, merged, merged_by, state, body/title); foreign cross-repo PRs excluded.",
+  "sampled_issue_numbers": [1815, 2795, 102, 2627, 1168, 2242, 2055, 1921, 1998, 1863, 1908, 567, 1762, 1806, 1818, 624, 1845, 1812, 1747, 311],
+  "confidence": "medium",
+  "narrative": "Pola dominannya bukan klaim formal, melainkan PR-first yang informal: maintainer kadang mengundang dengan kalimat seperti 'Would you like to work on this?' (#1998) atau 'top @larionov!' (#1815), dan hanya sedikit alur berujung ASSIGNED di timeline (gabrielrumiranda di #1806 setelah 'Can I take this issue ?', pyaillet di #1921 setelah maintainer membantu reproduksi; di #1815 justru flozero meng-assign dirinya sendiri, bukan pengklaim larionov). Banyak pemenang justru silent PR winner tanpa klaim (evaera #624, edisdev #1818 mengumumkan PR yang sudah dibuka, psalaets #2317 untuk #1168, pniedzwiedzinski #1825 untuk #1762). Reporter-fix juga nyata: nimitbhargava (#1998→PR #2005) dan atilacamurca (#1908→PR #1912) adalah pelapor sekaligus penulis PR yang di-merge. Sisa sampel ditutup oleh core: commit langsung ulivz (#102, #1812), PR core meteorlxy (#567, #2242 via PR alternatif #2283 yang self-merge), PR ulivz yang self-merge (#1747 via #1739), atau penutupan manual bukan-resolusi (#2795 repo lain, #1806 upstream medium-zoom, #311 stale manual). Klaim eksternal yang benar-benar berantai sampai PR-nya sendiri di-merge maintainer hanya sedikit (larionov #1815→#1855, adico1 #2627→#2650 setelah dua PR pendahulu tertutup tak-merge, pyaillet #1921→#1958).",
+  "how_take": {
+    "claim": "Tidak ada bot atau format klaim wajib. Klaim berupa komentar singkat sukarela: 'I can take that.' (adico1, #2627), '@f3ltron I would like to try' (larionov, #1815), 'Can I take this issue ?' (gabrielrumiranda, #1806), atau undangan maintainer 'Would you like to work on this?' (#1998, dijawab reporter 'Yes I will pick this up'). Sebaliknya beberapa issue selesai tanpa klaim sama sekali karena PR langsung muncul (evaera #624, ThaddeusJiang #2242 'I have made a PR for this Issue.').",
+    "assign": "Assignment tidak melindungi dan jarang dipakai sebagai gerbang. Di sampel hanya gabrielrumiranda (#1806, oleh kefranabg setelah ia bertanya) dan pyaillet (#1921, oleh kefranabg) yang di-assign sebagai pengklaim eksternal; larionov (#1815) tidak pernah di-assign—flozero meng-assign dirinya sendiri—namun PR larionov tetap di-merge. Tidak ditemukan deadline, unassign karena tak ada progres, atau rotasi; bot assign tidak muncul.",
+    "pr": "Gerak menentukan adalah membuka PR yang me-link issue (Fixes/close #N) dan mengumumkan/menyebutkannya di issue. PR eksternal di-merge maintainer (bencodezen, kefranabg, ulivz, flozero), bukan self-merge. Iterasi terlihat pada adico1: PR #2648 dan #2649 tertutup tanpa merge, PR #2650 (mengikuti saran ktquez soal aria-hidden/sr-only) yang di-merge. Sebaliknya PR ThaddeusJiang #2266 untuk #2242 tertutup tanpa merge dan digantikan PR alternatif core meteorlxy #2283 yang self-merge. Beberapa issue ditutup oleh commit langsung core tanpa PR eksternal (#102, #1812).",
+    "close": "Penutupan hampir selalu oleh maintainer setelah merge (kefranabg, ulivz, flozero, d-pollard, bencodezen, meteorlxy) atau commit langsung core. 'Closed' tidak selalu berarti resolved: #2795 ditutup karena salah repo, #1806 ditutup sebagai masalah upstream medium-zoom, #311 ditutup stale manual oleh ulivz ('more than 20 days without activity'), dan #1747 ditutup setelah PR core #1739 di-merge."
+  },
+  "successful_claims": [
+    {
+      "author_login": "larionov",
+      "quote": "@f3ltron I would like to try",
+      "issue_number": 1815,
+      "issue_url": "https://github.com/vuejs/vuepress/issues/1815",
+      "pr_number": 1855,
+      "pr_url": "https://github.com/vuejs/vuepress/pull/1855"
+    },
+    {
+      "author_login": "adico1",
+      "quote": "I can take that.",
+      "issue_number": 2627,
+      "issue_url": "https://github.com/vuejs/vuepress/issues/2627",
+      "pr_number": 2650,
+      "pr_url": "https://github.com/vuejs/vuepress/pull/2650"
+    },
+    {
+      "author_login": "pyaillet",
+      "quote": "I should come up with a PR this week.",
+      "issue_number": 1921,
+      "issue_url": "https://github.com/vuejs/vuepress/issues/1921",
+      "pr_number": 1958,
+      "pr_url": "https://github.com/vuejs/vuepress/pull/1958"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "ivandevp",
+      "quote": "I can help with this if nobody else is looking at it.",
+      "issue_number": 1863,
+      "issue_url": "https://github.com/vuejs/vuepress/issues/1863",
+      "outcome": "Diklaim 2019-10-01, tetapi empat hari kemudian ulivz (MEMBER) menutup issue dengan 'Fixed at #1912'—PR README yang ditulis atilacamurca untuk issue #1908. Tidak ada assign dan tidak ada PR dari ivandevp; core mengambil alih/menutup lewat PR lain."
+    },
+    {
+      "author_login": "gabrielrumiranda",
+      "quote": "Can I take this issue ?",
+      "issue_number": 1806,
+      "issue_url": "https://github.com/vuejs/vuepress/issues/1806",
+      "outcome": "Diizinkan kefranabg dan di-ASSIGNED, tetapi investigasinya menyimpulkan masalah berasal dari library medium-zoom upstream. Issue ditutup kefranabg sebagai bukan masalah VuePress tanpa PR yang di-merge di repo ini."
+    },
+    {
+      "author_login": "edisdev",
+      "quote": "I'd like to contribute to this feature",
+      "issue_number": 1762,
+      "issue_url": "https://github.com/vuejs/vuepress/issues/1762",
+      "outcome": "Menyatakan niat berkontribusi 2019-08-09, tetapi PR yang akhirnya di-merge untuk issue ini adalah PR #1825 milik pniedzwiedzinski (komentar '+1', silent PR winner) pada 2019-08-31. Klaim kalah balapan PR; tidak ada PR edisdev di thread ini (edisdev menang silent-PR di issue lain, #1818→#1837)."
+    },
+    {
+      "author_login": "ThaddeusJiang",
+      "quote": "I have made a PR for this Issue.",
+      "issue_number": 2242,
+      "issue_url": "https://github.com/vuejs/vuepress/issues/2242",
+      "outcome": "PR #2266 miliknya ditolak secara substantif (maintainer meteorlxy menilai dapat memecah logika kata Inggris dari #1557) dan tertutup tanpa merge; meteorlxy membuat PR alternatif #2283, self-merge, dan menutup issue."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign: tulis komentar niat singkat di issue (model adico1 'I can take that.' / larionov 'I would like to try'), lalu langsung kerjakan—di #1815 pengklaim bahkan tidak pernah di-assign, sementara flozero meng-assign dirinya sendiri.",
+    "Buka PR yang me-link issue (mis. 'fix #1815' ala PR #1855, atau '(close #1762)' ala PR #1825) sesegera mungkin dan sebutkan URL-nya di issue; beberapa pemenang (#624, #1818) tidak pernah mengklaim, hanya PR-nya yang berbicara.",
+    "Siapkan reproduksi konkret saat maintainer bertanya: pyaillet dibantu haoranpb membuat contoh markdown empat-spasi yang benar (#1921) dan gabrielrumiranda diminta screenshot reporter (#1806)—tanpa reproduksi, klaim mudah berhenti.",
+    "Boleh mengiterasi dengan PR baru di issue yang sama: adico1 menutup dua PR tak-merge (#2648, #2649) lalu menang dengan PR #2650 setelah memakai saran aria-hidden/sr-only dari ktquez; jangan mempertahankan pendekatan yang dikomentari maintainer.",
+    "Ping reviewer tertentu secara eksplisit bila PR menggantung: adico1 memanggil d-pollard ('When can I get additional review?') dan langsung di-review/di-approve hari itu juga; merge dan penutupan issue dilakukan maintainer, bukan penulis PR.",
+    "Periksa dulu apakah issue ternyata salah repo atau upstream (seperti #2795 ke vuepress.github.io dan #1806 ke medium-zoom) sebelum berinvestasi—klaim yang sah pun ditutup tanpa PR di repo ini bila bukan masalah VuePress."
+  ],
+  "caveats": [
+    "Sampel historis dan miring ke lama: 20 issue terbaru berlabel yang tertutup sebagian besar dibuat/ditutup 2018-2021 (issue terbaru #2795 tahun 2021); pola maintainer yang aktif (kefranabg, flozero, ulivz, d-pollard, meteorlxy, bencodezen) mencerminkan era itu, bukan kondisi tim saat ini.",
+    "Hanya label 'good first issue' (17) dan 'help wanted' (9) yang menghasilkan hasil; label beginner/starter sempat 403 dan selesai 0 setelah retry, sehingga union 26 bisa kurang menghitung label langka tersebut.",
+    "Status core disimpulkan dari author_association (MEMBER/COLLABORATOR) dan perilaku merge/close di thread, bukan dari daftar collaborator terverifikasi; kontributor berulang seperti haoranpb/psalaets diperlakukan sebagai silent PR winner, bukan klaim.",
+    "Reporter-fix (nimitbhargava #1998, atilacamurca #1908, pmespresso #1845) dan silent PR winner (evaera #624, edisdev #1818, pniedzwiedzinski #1762, psalaets #1168, haoranpb #2055) sengaja tidak dimasukkan ke successful_claims karena tidak ada klaim eksternal yang terverifikasi; mereka dicatat di naratif.",
+    "Cross-reference lintas repo (mis. PR Snyk di fork, issue vetur #799, PR Agoric) dikeluarkan dari bukti PR; timeline dibaca dari REST event cross-referenced/referenced.",
+    "Confidence medium: alur per issue dibaca penuh (komentar+timeline+PR), tetapi jumlah klaim eksternal berantai yang terverifikasi kecil (3 sukses, 4 gagal) dan tidak ada deadline/unassign yang teramati sehingga tidak dapat disimpulkan aturan formal dari sampel ini."
+  ]
+}

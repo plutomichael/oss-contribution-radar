@@ -1,0 +1,171 @@
+{
+  "version": 4,
+  "repo": "matplotlib/matplotlib",
+  "sample_scope": "20 issue closed berlabel beginner dari Search API (label 'good first issue' total 36; label lain dalam daftar starter/help wanted/beginner/easy/dll 0 hasil), sort updated desc, per_page dibaca per-label lalu digabung dan diurutkan updated desc; bukan fallback 20 closed umum. Semua label aktual di sampel adalah '🌱 Good first issue' (sering ditambah Difficulty: Medium). Isi dibaca langsung: issue, semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference.",
+  "sampled_issue_numbers": [
+    9970,
+    4822,
+    13044,
+    2488,
+    18985,
+    13919,
+    13930,
+    2270,
+    17786,
+    17914,
+    11129,
+    7946,
+    7679,
+    22011,
+    26244,
+    19409,
+    7199,
+    8965,
+    4390,
+    7190
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan evidence-only: TIDAK ADA assignment di seluruh sampel — semua assignees kosong dan tidak ada event ASSIGNED, sesuai template bot 'We do not assign issues'. Klaim komentar bersifat opsional dan tidak mengunci issue: maintainer menjawab beragam ('anyone is welcome', 'please go ahead', 'absolutely') tetapi tidak pernah assign/memproteksi. Jalur sukses terbanyak justru silent PR-first: dkludwig #9970/#32069, Cemonix #4822/#31183, FazeelUsmani #2488/#30746, alphanoobie #18985/#30052, konmenel #13919/#29481, Tahaabdul #11129/#27021, dan wemi3 #26244/#26930 membuka PR yang merged tanpa komentar klaim sebelumnya (terdeteksi hanya lewat CROSS_REFERENCED). Sebaliknya klaim komentar eksplisit sering gagal/stuck: saumyacoder1709, safdarzareef, MrZaurik, dan wmandla membuat PR yang ditutup tidak merged lalu digantikan orang lain; henry4ni, evelyn-lo, sahil-11116, NikosNikolaidis02, Yen-yen, dan gauravsawant tidak menghasilkan PR yang merged (sebagian diberitahu maintainer bahwa PR orang lain sudah akan memperbaiki). Kompetisi PR nyata: #9970 memiliki 6 PR tidak merged, #18985 memiliki 5 PR tidak merged yang ditutup berurutan pada hari PR pemenang merged. Reporter-fix: cgadal (reporter #22011) berhasil dengan PR #26926 setelah klaim eksplisit; brunobeltran (reporter #17914) ikut memperbaiki lewat PR reporter #17982 di samping r3kste #28478, tanpa klaim komentar. Core self-merge/resolver dikeluarkan dari klaim sukses: anntzer #4822/#16203, timhoffm #17786/#27909, tacaswell #7190/#7176, backport meeseeksmachine, dan penutupan manual oleh QuLogic/timhoffm/tacaswell. Bot github-actions berperan besar: menempelkan catatan Good first issue, menandai inactive, dan menutup issue tanpa PR merged (#13930, #2270, #7946, #7679, #4390) — pada #13930 PR draft attempt-2 ebubekir-pulat #30024 bahkan masih open saat issue ditutup bot.",
+  "how_take": {
+    "claim": "Komentar klaim opsional, bukan reservasi. Bot Good first issue menulis: 'We do not assign issues. Check the Development section in the sidebar for linked pull requests (PRs). If there are none, feel free to start working on it. If there is an open PR, please collaborate on the work by reviewing it rather than duplicating it in a competing PR.' Di sampel, klaim seperti 'Can I pick up this issue?' (gauravsawant) atau 'I will work on it.' (haojunsong-08) dijawab ramah tetapi tidak diikuti assignment.",
+    "assign": "Tidak ada. Seluruh 20 issue assignees=[] dan nol event ASSIGNED/UNASSIGNED di timeline. Satu-satunya 'klaim' de facto adalah PR pertama yang ter-link (CROSS_REFERENCED) — itulah sinyal yang membuat orang lain menahan diri atau maintainer berkata issue sudah ada patch-nya.",
+    "pr": "Buka PR yang menautkan issue di judul/body (mis. 'Fixes #2488', 'Closes #4822', 'fixes #18985'); timeline langsung mencatat CROSS_REFERENCED. PR tandingan adalah risiko utama: pada #9970 dan #18985 banyak PR terbuka paralel lalu ditutup tidak merged. Ikuti template PR matplotlib (PR summary + checklist) dan, untuk perubahan perilaku publik, tambahkan what's-new/API-change note seperti yang diminta tacaswell pada PR cgadal #26926; untuk bug visual tambahkan regression test seperti alphanoobie #30052.",
+    "close": "Issue tertutup terutama dengan dua cara: (1) PR merged yang menautkannya, kadang ditutup manual core belakangan (QuLogic menutup #4822/#13044/#13919 setelah PR/branch merged, timhoffm menutup #18985); (2) penutupan bot github-actions sebagai inactive setelah ~365 hari tanpa komentar bermakna bila tidak ada PR yang maju (#13930, #2270, #7946, #7679, #4390). Issue juga bisa di-reopen maintainer setelah ditutup bot bila masih relevan (#9970, #2488)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "cgadal",
+      "quote": "If there is no rush, I'd like to get started on this as my first contribution to `matplotlib`. It will also give me the opportunity to dive deeper into how",
+      "issue_number": 22011,
+      "issue_url": "https://github.com/matplotlib/matplotlib/issues/22011",
+      "pr_number": 26926,
+      "pr_url": "https://github.com/matplotlib/matplotlib/pull/26926"
+    },
+    {
+      "author_login": "haojunsong-08",
+      "quote": "Thanks for the clear explanation. I will work on it.",
+      "issue_number": 7199,
+      "issue_url": "https://github.com/matplotlib/matplotlib/issues/7199",
+      "pr_number": 25623,
+      "pr_url": "https://github.com/matplotlib/matplotlib/pull/25623"
+    },
+    {
+      "author_login": "madeira-dev",
+      "quote": "I was thinking about starting to contribute to this repository and found this good first issue which does not seems too difficult, although I also noticed",
+      "issue_number": 8965,
+      "issue_url": "https://github.com/matplotlib/matplotlib/issues/8965",
+      "pr_number": 26003,
+      "pr_url": "https://github.com/matplotlib/matplotlib/pull/26003"
+    },
+    {
+      "author_login": "kidkoder432",
+      "quote": "Where are these defined? Maybe changing the default cap style would help.",
+      "issue_number": 19409,
+      "issue_url": "https://github.com/matplotlib/matplotlib/issues/19409",
+      "pr_number": 26462,
+      "pr_url": "https://github.com/matplotlib/matplotlib/pull/26462"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "pinradaThan",
+      "quote": "My friend and I are first-time contributors and would like to take a jab at this.",
+      "issue_number": 9970,
+      "issue_url": "https://github.com/matplotlib/matplotlib/issues/9970",
+      "outcome": "Tidak ada PR dari pengklaim; issue akhirnya ditutup oleh PR #32069 (dkludwig, tanpa komentar klaim), merged 2026-07-22"
+    },
+    {
+      "author_login": "saumyacoder1709",
+      "quote": "I would like to work on this issue.",
+      "issue_number": 9970,
+      "issue_url": "https://github.com/matplotlib/matplotlib/issues/9970",
+      "outcome": "PR #30826/#30843 ditutup tidak merged; tacaswell menilai #30843 partial fix dengan perubahan tidak benar, lalu dkludwig #32069 merged 'building on #30843'"
+    },
+    {
+      "author_login": "safdarzareef",
+      "quote": "I was wondering if me and my friend could contribute to this issue for a class at my university.",
+      "issue_number": 13044,
+      "issue_url": "https://github.com/matplotlib/matplotlib/issues/13044",
+      "outcome": "PR #20057 ditutup tidak merged (2024); timhoffm sudah mengingatkan ada patch #19114; akhirnya WPurre #29199 merged dan text-overhaul branch menyelesaikan issue"
+    },
+    {
+      "author_login": "evelyn-lo",
+      "quote": "Can me and my friends work on this issue?",
+      "issue_number": 13044,
+      "issue_url": "https://github.com/matplotlib/matplotlib/issues/13044",
+      "outcome": "Tidak ada PR dari pengklaim; QuLogic menjawab #29199 akan memperbaiki sehingga tidak perlu dikerjakan"
+    },
+    {
+      "author_login": "sahil-11116",
+      "quote": "I’d like to investigate it and try implementing a fix.",
+      "issue_number": 13044,
+      "issue_url": "https://github.com/matplotlib/matplotlib/issues/13044",
+      "outcome": "Tidak ada PR dari pengklaim; QuLogic menjawab tidak perlu bekerja karena #29199"
+    },
+    {
+      "author_login": "henry4ni",
+      "quote": "I’m interested in contributing to this issue as my first open-source contribution.",
+      "issue_number": 2488,
+      "issue_url": "https://github.com/matplotlib/matplotlib/issues/2488",
+      "outcome": "Tidak ada PR dari pengklaim; rcomer mengingatkan Difficulty: Medium bukan untuk pemula coding; FazeelUsmani #30746 merged tanpa klaim komentar"
+    },
+    {
+      "author_login": "MrZaurik",
+      "quote": "Perfect. I'll be work on this.",
+      "issue_number": 26244,
+      "issue_url": "https://github.com/matplotlib/matplotlib/issues/26244",
+      "outcome": "PR #26357 ditutup tidak merged; wemi3 #26930 merged untuk issue yang sama"
+    },
+    {
+      "author_login": "wmandla",
+      "quote": "I would like to make a small contribution in order to fix this issue.",
+      "issue_number": 19409,
+      "issue_url": "https://github.com/matplotlib/matplotlib/issues/19409",
+      "outcome": "PR #23335 ditutup tidak merged; kidkoder432 #26462 merged"
+    },
+    {
+      "author_login": "gauravsawant",
+      "quote": "Can I pick up this issue?",
+      "issue_number": 17786,
+      "issue_url": "https://github.com/matplotlib/matplotlib/issues/17786",
+      "outcome": "Tidak ada PR dari pengklaim; issue diselesaikan PR core timhoffm #27909"
+    },
+    {
+      "author_login": "NikosNikolaidis02",
+      "quote": "I would like to contribute on this issue.",
+      "issue_number": 2270,
+      "issue_url": "https://github.com/matplotlib/matplotlib/issues/2270",
+      "outcome": "Tidak ada PR terkait; Yen-yen juga mencoba tanpa PR; issue ditutup github-actions[bot] sebagai inactive 2025-03-05"
+    },
+    {
+      "author_login": "Yen-yen",
+      "quote": "I am trying to make my first contribution.",
+      "issue_number": 2270,
+      "issue_url": "https://github.com/matplotlib/matplotlib/issues/2270",
+      "outcome": "Hanya pertanyaan/contoh plot, tidak ada PR; issue ditutup bot inactive"
+    },
+    {
+      "author_login": "Zaharid",
+      "quote": "Yes I am. Will do.",
+      "issue_number": 4390,
+      "issue_url": "https://github.com/matplotlib/matplotlib/issues/4390",
+      "outcome": "Reporter berjanji membuat PR setelah diminta petehuang, tetapi tidak ada PR di timeline; issue ditutup bot inactive 2023-04-12 (reporter-claim gagal)"
+    }
+  ],
+  "steps": [
+    "Sebelum klaim, cek sidebar Development dan timeline CROSS_REFERENCED issue: bila sudah ada PR terbuka, review PR itu alih-alih membuka PR tandingan — pola gagal terbanyak di sampel adalah PR paralel (#9970: 6 PR tidak merged; #18985: 5 PR tidak merged).",
+    "Perlakukan label '🌱 Good first issue' + 'Difficulty: Medium' secara harfiah: maintainer berulang kali menegaskan good-first-issue berarti baru di Matplotlib, bukan baru di coding (kasus henry4ni #2488, safdarzareef #13044 yang diingatkan kapasitas mentoring terbatas).",
+    "Komentar klaim singkat boleh, tetapi jangan menunggu assignment — tidak akan ada. Langsung kerjakan dan tautkan PR dengan 'Fixes/Closes #nomor' di body agar CROSS_REFERENCED tercatat; mayoritas PR merged di sampel datang lewat jalur silent PR-first ini.",
+    "Isi template PR matplotlib secara lengkap (ringkasan masalah/solusi dan checklist), sertakan regression test untuk bug perilaku dan what's-new/API-change note untuk perubahan publik — kekurangan ini yang diminta reviewers pada PR cgadal #26926 dan menjadi kekuatan PR pemenang alphanoobie #30052.",
+    "Jaga PR tetap hidup: bales review core dan ping bila stuck. PR draft yang dibiarkan (#13930 ebubekir-pulat #30024, masih open) berakhir dengan issue ditutup bot inactive dan PR tertinggal open; PR MrAlexanderHwang #7946 dan PR-PR #18985 ditutup tidak merged saat PR lain menang."
+  ],
+  "caveats": [
+    "Sampel adalah 20 issue closed teratas menurut updated desc dari 36 issue berlabel good first issue; banyak issue sangat tua (2013-2020) yang baru di-label retroaktif dan ditutup 2023-2026, jadi pola mencerminkan issue lama yang dihidupkan kembali, bukan issue baru.",
+    "Tidak ada satu pun event ASSIGNED di sampel, sehingga 'assign' kosong adalah temuan, bukan data hilang; assignees akhir semua kosong.",
+    "Sebagian PR merged ditemukan hanya lewat CROSS_REFERENCED tanpa komentar klaim (silent PR-first) sehingga quote klaim tidak tersedia; untuk kasus itu tidak dibuat-buat kutipan — hanya empat klaim komentar eksplisit/implicit yang berujung merged yang dimasukkan ke successful_claims, sisanya dijelaskan di narrative.",
+    "kidkoder432 #19409 tidak menulis klaim formal 'saya kerjakan'; kutipannya adalah pertanyaan niat yang diikuti penemuan lokasi kode dan PR merged #26462 — judulnya implicit claim.",
+    "cgadal adalah reporter #22011 sendiri (reporter-fix sukses) dan brunobeltran reporter #17914 juga membuat PR merged; keduanya dicatat sebagai reporter-fix, bukan kontributor pihak ketiga murni.",
+    "Author 'ghost' pada PR #21491 (#7190, akun terhapus) dan PR backport meeseeksmachine diperlakukan sebagai tidak dapat diatribusikan sebagai klaim kontributor baru, sehingga tidak dimasukkan ke successful_claims.",
+    "Label aktual di repo adalah '🌱 Good first issue' (dengan emoji), bukan string 'good first issue' polos; pencarian per-label lain pada daftar tugas menghasilkan 0 untuk matplotlib/matplotlib."
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "version": 4,
+  "repo": "nukeop/nuclear",
+  "sample_scope": "Search API per-label (repo:nukeop/nuclear is:issue is:closed label:<x>, sort updated desc, paced 2.2s, 403 retry/backoff): 'good first issue'=142 (first page 100 fetched), 'good-first-issue'=0, 'beginner-friendly'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0; 'beginner' dan 'help wanted' gagal 403 setelah retry berjenjang sehingga tidak terverifikasi. Union dari label terverifikasi=100 (halaman pertama label utama), >=8 sehingga tanpa fallback; diambil 20 terbarui teratas dari union itu. Dibaca penuh per issue: semua komentar (termasuk #345 90 komentar), timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-referenced di repo ini plus PR yang hanya disebut di komentar (#1323, #1599, #1626, #410). Rentang issue sampel 2017-2026; mayoritas ditutup 2026-02-28 dalam sweep rewrite not_planned oleh nukeop, sehingga 'newest updated' sangat miring ke penutupan massal legacy, bukan kohor penyelesaian baru.",
+  "sampled_issue_numbers": [
+    18,
+    1534,
+    1484,
+    1434,
+    1367,
+    1345,
+    1215,
+    1200,
+    1134,
+    316,
+    1076,
+    1012,
+    858,
+    824,
+    817,
+    634,
+    345,
+    318,
+    1422,
+    51
+  ],
+  "confidence": "medium-low",
+  "narrative": "Pola dominan di sampel adalah klaim informal lewat komentar ('saya mau mengerjakan ini') yang dijawab maintainer dengan lampu hijau lisan, bukan assign formal yang stabil: pada era awal nukeop atau kolaborator haidang666 memang me-assign orang yang meminta (#1200 aeum1016, #1012 TomasHvisc, #1076 dasanchez981, #1345 rutviklhase), tetapi pada thread yang lebih akhir maintainer secara eksplisit menolak assign — 'I don’t assign issues, but you’re free to open a pull request' di #1484 dan 'We don’t assign contributors to issues' di #1367 — sehingga gerbang sesungguhnya adalah berani membuka PR lebih awal, dalam bentuk apa pun, dan mengiterasinya. Klaim tanpa PR berulang kali berhenti: peminta assignannya diputar/dicabut setelah diam (#1434 sameer-haider di-unassign setelah nukeop menyebut ini penugasan kelima, #1367 ChiamakaUI di-unassign 16 bulan kemudian, rantai di #817), klaim yang menyerah karena dev environment (#1534 thathva), dan PR eksternal yang ditutup tanpa merge (#1626 di #1484 ditutup atas keputusan maintainer, #1596/#1662 Kiduzk di #1534, #1599 alicemmartinez di #1367, #1601 di #1434). Sebaliknya jalur sukses yang terverifikasi selalu berbentuk komentar klaim yang disambut maintainer lalu PR sendiri dari pengklaim yang di-merge oleh nukeop (#417 YudiR, #1323 aeum1016, #1480 thewindsofwinter, dan deretan PR terjemahan di umbrella #345). Penutupan issue tidak dapat dibaca sebagai keberhasilan: sebagian besar sampel ditutup 2026-02-28 sebagai not_planned dalam sweep rewrite (kode lama dipindah ke legacy/electron), dan beberapa PR merged (#1323, #1480) tidak menutup issue-nya sama sekali — keduanya baru ditutup bertahun-tahun kemudian. Tidak ada bot assign/stale yang terlihat; aktor penentu hampir selalu nukeop (OWNER) sendiri, baik sebagai pemberi lampu hijau, assigner, penolak assign, merger, maupun penutup massal.",
+  "how_take": {
+    "claim": "Klaim berbentuk komentar niat biasa, sering ditujukan ke @nukeop, dan respons maintainer adalah gerbangnya: 'Sure, go ahead!' di #1534 untuk thathva, 'Okay, go ahead, let me know how it goes' di #1367 untuk ChiamakaUI, dan pada isu yang sudah diklaim orang lain maintainer menahan pendatang baru ('No, someone is working on it' di #1434, 'There's an open pull request on this'). Pengakuan klaim juga bisa dinegosiasi ulang antar-kontributor tanpa maintainer, seperti kristenmartino yang menyerahkan #316 kepada YudiR ('so it's yours if you want it') yang kemudian menghasilkan PR merged. Klaim yang hanya menanyakan ketersediaan tanpa rencana/PR tampak tidak menghasilkan apa-apa (#1534 Tweniee beralih ke pertanyaan detail lalu hilang).",
+    "assign": "Dua rezim bertabrakan. Rezim lama: maintainer me-assign atas permintaan — nukeop me-assign aeum1016 di #1200, TomasHvisc di #1012, rutviklhase di #1345, nekonee di #858, ChiamakaUI di #1367, dan haidang666 (COLLABORATOR) menulis 'I assigned to you' untuk dasanchez981 di #1076. Rezim kemudian: nukeop menolak secara eksplisit — 'I don't assign issues, but you're free to open a pull request' (#1484, kepada dhananjay-Byte) dan 'We don't assign contributors to issues. You can open a MR at any time' (#1367, kepada ParagGhatage). Assign yang terjadi pun tidak stabil: dicabut setelah diam (#1434, #1367) atau berantai antar orang (#817: mariuscernescu → c-jm yang mengundurkan diri → Andres-Ventura). Tidak ada bot assign yang terlihat di sampel.",
+    "pr": "PR dibuka oleh pengklaim sendiri dan maintainer mendorong PR awal sebagai mekanisme koordinasi, bukan sesudah assign: 'All that's needed is a pull request, in any shape - we can iterate the solution' (#1534), 'Feel free to open a PR whenever you want' dan 'Please just open a pull request for context' (#1200, yang menghasilkan #1323 merged meski disebut hanya di komentar, bukan cross-reference timeline). Kegagalan lazimnya adalah PR dibiarkan lalu ditutup tanpa merge: #1626 ditutup maintainer dengan 'I decided to close that PR' (#1484), #1596 dan #1662 (Kiduzk, #1534) serta #1599 (alicemmartinez, #1367) closed-unmerged, dan #1601 (#1434) baru ditutup 2026 saat sweep. Template PR menuntut tes dan cakupan tidak turun. PR merged terverifikasi di sampel selalu di-merge oleh nukeop, bukan self-merge (mis. #417, #352, #1480, #1323).",
+    "close": "Penutupan tidak setara penyelesaian. Pola penutup dominan adalah sweep 2026-02-28 oleh nukeop dengan pesan identik bahwa issue berasal dari versi lama yang digantikan rewrite (kode lama di legacy/electron) — belasan dari 20 issue sampel berakhir sebagai not_planned lewat sweep ini, termasuk yang PR-nya sudah merged bertahun-tahun sebelumnya (#1200 via #1323 merged 2022, #1422 via #1480 merged 2023 tetapi issue baru ditutup 2025 setelah moustafashadi melaporkan sudah solved). Issue yang benar-benar selesai oleh PR (#316 via #417 merged lalu closed menit kemudian oleh nukeop) adalah pengecualian, dan #345 umbrella terjemahan berulang kali ditutup/dibuka sebelum akhirnya ikut sweep. Tidak ditemukan penutupan oleh bot stale di sampel; penutup nyaris selalu nukeop."
+  },
+  "successful_claims": [
+    {
+      "author_login": "YudiR",
+      "quote": "Hey! Is this issue available?",
+      "issue_number": 316,
+      "issue_url": "https://github.com/nukeop/nuclear/issues/316",
+      "pr_number": 417,
+      "pr_url": "https://github.com/nukeop/nuclear/pull/417"
+    },
+    {
+      "author_login": "aeum1016",
+      "quote": "If this has yet to be completed, would I be able to work on it? @nukeop",
+      "issue_number": 1200,
+      "issue_url": "https://github.com/nukeop/nuclear/issues/1200",
+      "pr_number": 1323,
+      "pr_url": "https://github.com/nukeop/nuclear/pull/1323"
+    },
+    {
+      "author_login": "thewindsofwinter",
+      "quote": "Hi, would love to contribute. Will try to hack a PR for this tonight, if I don't finish it I will do so next week.",
+      "issue_number": 1422,
+      "issue_url": "https://github.com/nukeop/nuclear/issues/1422",
+      "pr_number": 1480,
+      "pr_url": "https://github.com/nukeop/nuclear/pull/1480"
+    },
+    {
+      "author_login": "Hansen1992",
+      "quote": "Hey @nukeop, I would like to help you translate Nuclear from English to Danish if this has any interest?",
+      "issue_number": 345,
+      "issue_url": "https://github.com/nukeop/nuclear/issues/345",
+      "pr_number": 352,
+      "pr_url": "https://github.com/nukeop/nuclear/pull/352"
+    },
+    {
+      "author_login": "ramstore07",
+      "quote": "Hey there! I would like to translate it to Russian! Let me know what you think!",
+      "issue_number": 345,
+      "issue_url": "https://github.com/nukeop/nuclear/issues/345",
+      "pr_number": 363,
+      "pr_url": "https://github.com/nukeop/nuclear/pull/363"
+    },
+    {
+      "author_login": "cjola002-xamk",
+      "quote": "Hello! I would like to start working on the Finnish translation if nobody haven't started it yet?",
+      "issue_number": 345,
+      "issue_url": "https://github.com/nukeop/nuclear/issues/345",
+      "pr_number": 835,
+      "pr_url": "https://github.com/nukeop/nuclear/pull/835"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "dhananjay-Byte",
+      "quote": "@nukeop i would like to work on this issue. can you assign me this?",
+      "issue_number": 1484,
+      "issue_url": "https://github.com/nukeop/nuclear/issues/1484",
+      "outcome": "Assign ditolak eksplisit oleh nukeop ('I don't assign issues, but you're free to open a pull request'); tidak ada PR darinya, issue ditutup not_planned pada sweep rewrite 2026."
+    },
+    {
+      "author_login": "Krishcode264",
+      "quote": "@nukeop  I've submitted a pull request #1626 that addresses the issue where Nuclear doesn't download verified streams.",
+      "issue_number": 1484,
+      "issue_url": "https://github.com/nukeop/nuclear/issues/1484",
+      "outcome": "PR #1626 ditutup maintainer tanpa merge ('I decided to close that PR'); diskusi pendekatan selectedStreamId tidak berlanjut, issue ikut sweep not_planned 2026."
+    },
+    {
+      "author_login": "thathva",
+      "quote": "Can I work on this if it is not resolved yet? Looks like there has been no activity since a while",
+      "issue_number": 1534,
+      "issue_url": "https://github.com/nukeop/nuclear/issues/1534",
+      "outcome": "Mendapat lampu hijau dan mendiskusikan rotating-file-stream, lalu menyerah karena dev environment di PC low-end dan mempersilakan orang lain mengambil alih; tidak membuka PR."
+    },
+    {
+      "author_login": "Kiduzk",
+      "quote": "Hey @nukeop, I am new here and would like to work on this issue if it is still available.",
+      "issue_number": 1534,
+      "issue_url": "https://github.com/nukeop/nuclear/issues/1534",
+      "outcome": "Dua PR darinya (#1596 dan #1662, implementasi rotating log) sama-sama closed tanpa merge; maintainer kemudian menyatakan tidak yakin ada pekerjaan yang masuk akal tersisa di issue ini."
+    },
+    {
+      "author_login": "ChiamakaUI",
+      "quote": "Hi @nukeop, I would love to work on this issue. Can it be assigned to me ?",
+      "issue_number": 1367,
+      "issue_url": "https://github.com/nukeop/nuclear/issues/1367",
+      "outcome": "Di-assign nukeop pada 2022-12, lalu di-unassign pada 2024-04 tanpa PR; alicemmartinez mengambil alih dan PR-nya #1599 juga closed tanpa merge."
+    },
+    {
+      "author_login": "alicemmartinez",
+      "quote": "Hi! Was wondering if this was ever resolved and if not, I would love to work on it!",
+      "issue_number": 1367,
+      "issue_url": "https://github.com/nukeop/nuclear/issues/1367",
+      "outcome": "Menyampaikan rencana chart terperinci dan membuka PR #1599, tetapi PR itu closed tanpa merge pada 2025-03; maintainer kemudian menegaskan tidak meng-assign kontributor di issue yang sama."
+    },
+    {
+      "author_login": "rutviklhase",
+      "quote": "Hey sounds like a great enhancement. Would love to work on it. Is someone else working on this?",
+      "issue_number": 1345,
+      "issue_url": "https://github.com/nukeop/nuclear/issues/1345",
+      "outcome": "Di-assign nukeop sesaat kemudian, tetapi tidak ada PR cross-referenced dari siapa pun; marquezjorge kemudian menulis 'Working on this' (2023-03) tanpa hasil, issue ditutup sweep 2026."
+    },
+    {
+      "author_login": "Siddhant-Kashyap",
+      "quote": "is this issue still open",
+      "issue_number": 1422,
+      "issue_url": "https://github.com/nukeop/nuclear/issues/1422",
+      "outcome": "Klaimnya ditolak maintainer yang menuduhnya bot AI ('I don't accept contributions from AI bots', menunjuk foto profil dari thispersondoesnotexist.com); ia membantah sebagai mahasiswa, tetapi tidak ada PR darinya — issue justru sudah solved lewat PR #1480 orang lain."
+    }
+  ],
+  "steps": [
+    "Ajak bicara @nukeop dengan rencana konkret, bukan sekadar 'boleh saya ambil?': yang berhasil menyebut pendekatan (mis. thewindsofwinter menjanjikan PR malam itu di #1422; alicemmartinez memvalidasi rencana chart dulu di #1367), sedangkan klaim generik berulang kali menguap tanpa PR.",
+    "Jangan menuntut assign di thread-thread baru: nukeop menjawab 'I don't assign issues' (#1484) dan 'We don't assign contributors to issues' (#1367) — langsung buka PR dalam bentuk awal apa pun dan minta arahan di sana, seperti pola aeum1016 di #1200 ('Please just open a pull request for context' → PR #1323 di-merge).",
+    "Tuliskan progres di issue secara berkala: assign/klaim yang diam dicabut dan diputar ke orang lain (#1434 di-unassign setelah sebulan dan disebut penugasan kelima; #1367 ChiamakaUI di-unassign setelah 16 bulan; rantai #817) — diam adalah alasan utama kehilangan issue, bukan penolakan.",
+    "Cek komentar dan PR terbuka sebelum mengklaim: maintainer menahan pendatang baru dengan 'No, someone is working on it' / 'There's an open pull request' (#1434), dan klaim yang tumpang tindih dengan PR yang sedang berjalan tidak menghasilkan apa-apa.",
+    "Untuk pekerjaan paralel seperti terjemahan (#345), satu issue umbrella menampung banyak kontributor sekaligus tanpa assign: sebut bahasa targetmu, tunggu penambahan locale/Crowdin oleh maintainer, lalu kirim PR per-bahasa — pola ini menghasilkan belasan PR merged berurutan.",
+    "Tampil sebagai manusia yang dapat dipercaya dan penuhi syarat template PR (tes, cakupan tidak turun): maintainer menolak kontributor yang dicurigai bot AI di #1422 berdasarkan foto profil, dan PR tanpa tes/arah yang jelas (#1626, #1599) berakhir closed-unmerged."
+  ],
+  "caveats": [
+    "Label 'beginner' dan 'help wanted' tidak terverifikasi: Search API mengembalikan 403 (secondary rate limit token bersama) setelah retry berjenjang 5/10/15 detik, meskipun label lain terverifikasi 0; union sampel praktis berasal dari 'good first issue' (142 closed) saja.",
+    "Sampel 'newest ~20 updated' sangat miring: belasan issue ditutup serentak 2026-02-28 oleh nukeop sebagai not_planned dalam sweep migrasi ke rewrite (pesan identik, kode lama di branch legacy/electron), sehingga sampel adalah issue legacy yang mostly tidak selesai, bukan representasi alur penyelesaian terkini di codebase baru.",
+    "Dua cross-reference timeline adalah PR di luar repo ini dan dikeluarkan sebagai bukti: PR #51 headsetapp/headset-electron di #18 dan PR #5 di fork jeffmartson/nuclear di #1215 (fetch lokal kami untuk nomor itu adalah PR nukeop yang tidak terkait).",
+    "Status core disimpulkan dari author_association (OWNER/COLLABORATOR) dan perilaku (assigner/merger/penutup), bukan dari endpoint collaborators; PR dengan author==merged_by di luar jalur eksternal (mis. pekerjaan nukeop sendiri di #18/#1215) dikeluarkan dari klaim sukses.",
+    "Beberapa PR resolusi hanya disebut di komentar tanpa event cross-reference (#1323 di #1200, #1599 di #1367, #1626 di #1484, #410 di #345); PR-PR itu diambil manual dari teks komentar dan diverifikasi langsung — hedyhli/#410 adalah pemenang PR yang tidak pernah mengklaim sebelumnya, sehingga tidak dihitung sebagai successful claim.",
+    "Merged tidak berarti issue tertutup di repo ini: #1323 dan #1480 merged tetapi issue-nya tetap terbuka bertahun-tahun sampai sweep, jadi tanggal close tidak dipakai sebagai bukti keberhasilan."
+  ]
+}

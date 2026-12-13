@@ -1,0 +1,137 @@
+{
+  "version": 4,
+  "repo": "grafana/k6",
+  "sample_scope": "Closed beginner-labelled issues via Search API (labels: good first issue total 113, help wanted total 92, other listed labels 0), distinct newest 20 by updated desc; is:issue is:closed | sampled newest 20 by updated desc: [1210, 921, 903, 238, 4260, 3552, 4265, 4423, 425, 1185, 902, 1722, 4291, 6022, 2161, 4432, 4363, 2823, 4429, 1154]; per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees saat fetch, dan detail PR cross-reference",
+  "sampled_issue_numbers": [
+    1210,
+    921,
+    903,
+    238,
+    4260,
+    3552,
+    4265,
+    4423,
+    425,
+    1185,
+    902,
+    1722,
+    4291,
+    6022,
+    2161,
+    4432,
+    4363,
+    2823,
+    4429,
+    1154
+  ],
+  "confidence": "medium",
+  "narrative": "Berdasarkan 20 issue closed terbaru berlabel beginner/help-wanted (good first issue total 113 dan help wanted total 92 di Search API; label lain yang dicari 0), pola dominan di grafana/k6 adalah PR langsung tanpa klaim dan tanpa assignment: maintainer mstoykov menegaskan di #903 bahwa assignment tidak diperlukan untuk membuka PR, terutama PR kecil, dan pola itu terlihat pada PR ter-merge dari kontributor eksternal yang tidak pernah mengklaim di komentar issue, misalnya djedi-knight di #3552 (PR #6249, di-merge janHildebrandt98) dan #1185 (PR #6238, di-merge inancgumus), hyuraku di #4260 (PR #6489, di-merge mstoykov), rohan-patnaik di #2161 (PR #6002), nightt5879 di #4432 (PR #5924), lohitkolluri di #1722 (PR #6032), adarshsm di #902 (PR #6235), dan Nishant891 di #1154 (PR #4984, hanya Related to sehingga issue baru benar-benar ditutup bertahun-tahun kemudian). Klaim eksplisit tetap ada dan kadang berhasil bila diikuti PR yang sesuai arahan maintainer dan di-merge oleh core: vincentandreas di #4265 (PR pertamanya #4659 closed tidak di-merge setelah arah diubah dari warning menjadi throw exception, lalu PR #5132 di-merge AgnesToulet), o6ivp di #425 (PR #5949 di-merge oleiade), Anuragp22 di #6022 (PR #6023 di-merge inancgumus setelah ankur22 menjawab go ahead), chrismooreproductions di #4429 (PR #5574 di-merge joanlopez), dan moko-poi di #2823 (PR #5815 di-merge codebien). Namun klaim/assignment tidak melindungi dari kegagalan maupun duplikasi: bot github-actions saat triage biasanya menugaskan core (misalnya ankur22, mstoykov, joanlopez, szkiba) lalu core itu unassign diri sendiri, bukan menugaskan pengklaim; assignment manual ke pengklaim hanya terjadi sesekali (vanshaj di #903, vincentandreas di #4265, chrismooreproductions di #4429). Banyak issue completed justru ditutup oleh PR kedua/ketiga/keempat setelah PR-PR awal closed tidak di-merge: #2823, #3552 (paulnegz #4981/#5121), #4423 (Ashish050488 #5243 dan morning-verlu #6024), #4260 (puneetdixit200 #6048), #1185 (kausthubhk #6257 kalah dari #6238), dan #1722 (mwimpelberg28 #6010 kalah dari #6032). Core self-merge dan resolver core dikeluarkan dari hitungan sukses eksternal sesuai metode: #4291 diselesaikan ankur22 lewat PR #5631 yang ia merge sendiri, #902 antara lain diselesaikan PR core na--/imiric yang self-merge, dan #4363 ditutup ankur22 setelah pekerjaan selesai di repo eksternal DefinitelyTyped PR #73791 oleh Juneezee, dengan komentar penjelas dari alliasgher. Empat issue tertua (#1210, #921, #903, #238) berakhir not_planned karena stale bot pada Oktober-November 2026, termasuk #921 yang PR eksternal #6206 dari djedi-knight closed tidak di-merge dan #903 yang pengklaimnya sempat di-assign. Tidak ditemukan pola reporter eksternal yang memperbaiki issue-nya sendiri di sampel ini; reporter yang juga core/maintainer (mstoykov, ankur22, olegbespalov) umumnya hanya membuka issue, memberi arahan, me-review, atau menutup issue. Penutup issue hampir selalu maintainer atau bot stale, bukan pengklaim.",
+  "how_take": {
+    "claim": "Klaim bersifat opsional dan tidak mengikat. Komentar pendek untuk mengambil issue diterima (Anuragp22 di #6022 dijawab go ahead oleh ankur22; chrismooreproductions di #4429 dijawab please do), tetapi mstoykov di #903 secara eksplisit menyatakan assignment tidak diperlukan untuk membuka PR terutama PR kecil, dan untuk PR besar cukup sebutkan di issue bahwa sedang dikerjakan. Banyak PR eksternal yang ter-merge sama sekali tanpa komentar klaim.",
+    "assign": "Assignment tidak mengikuti pengklaim secara konsisten. github-actions[bot] saat label triage menugaskan anggota core (ankur22, mstoykov, joanlopez, szkiba, olegbespalov) yang kemudian unassign diri sendiri; assignment manual ke kontributor eksternal jarang dan terjadi setelah maintainer menyetujui klaim, misalnya vincentandreas di #4265 oleh mstoykov dan chrismooreproductions di #4429 oleh joanlopez setelah bot menugaskan joanlopez.",
+    "pr": "Jalur yang bekerja adalah membuka PR yang menyebut issue-nya dan mengikuti arahan thread, bukan menunggu assignment. PR pertama sering closed tidak di-merge bila arahnya meleset dari keputusan maintainer (peringatan vs throw exception di #4265) atau bila PR lain yang sejenis sudah berjalan (#3552, #1185, #1722, #4260); membaca feedback pada PR-PR closed sebelumnya di issue yang sama adalah penentu, seperti yang dilakukan moko-poi di #2823 dengan merujuk #3974.",
+    "close": "Issue completed umumnya ditutup oleh maintainer yang me-merge PR (commit penutup atau komentar Fixed in/Closed by), bukan oleh penulis PR. Issue yang tidak terselesaikan dalam waktu lama ditutup not_planned oleh github-actions[bot] stale (#1210, #921, #903, #238 pada 2026), dan sebagian issue lama hanya ditutup setelah pekerjaan selesai di repo pendamping (#4363 di DefinitelyTyped, #425 yang docs-nya di k6-docs)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "vincentandreas",
+      "quote": "hi @olegbespalov I'm interested to contribute this, but, I need time to understanding and implement this. is it okay? maybe around 2 weeks",
+      "issue_number": 4265,
+      "issue_url": "https://github.com/grafana/k6/issues/4265",
+      "pr_number": 5132,
+      "pr_url": "https://github.com/grafana/k6/pull/5132"
+    },
+    {
+      "author_login": "o6ivp",
+      "quote": "Is this still something you'd accept a PR for? I'd like to pick it up if so.",
+      "issue_number": 425,
+      "issue_url": "https://github.com/grafana/k6/issues/425",
+      "pr_number": 5949,
+      "pr_url": "https://github.com/grafana/k6/pull/5949"
+    },
+    {
+      "author_login": "Anuragp22",
+      "quote": "Hello, I'd like to work on this issue",
+      "issue_number": 6022,
+      "issue_url": "https://github.com/grafana/k6/issues/6022",
+      "pr_number": 6023,
+      "pr_url": "https://github.com/grafana/k6/pull/6023"
+    },
+    {
+      "author_login": "chrismooreproductions",
+      "quote": "Please could I grab this one?",
+      "issue_number": 4429,
+      "issue_url": "https://github.com/grafana/k6/issues/4429",
+      "pr_number": 5574,
+      "pr_url": "https://github.com/grafana/k6/pull/5574"
+    },
+    {
+      "author_login": "moko-poi",
+      "quote": "/assign",
+      "issue_number": 2823,
+      "issue_url": "https://github.com/grafana/k6/issues/2823",
+      "pr_number": 5815,
+      "pr_url": "https://github.com/grafana/k6/pull/5815"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "vanshaj",
+      "quote": "kindly update me on the fix which you think is optimal and assign the issue so that I can start working on the same.",
+      "issue_number": 903,
+      "issue_url": "https://github.com/grafana/k6/issues/903",
+      "outcome": "Di-assign oleh mstoykov, tetapi PR #2595 closed tidak di-merge dan issue ditutup not_planned oleh stale bot (2026-11-23)."
+    },
+    {
+      "author_login": "Ashish050488",
+      "quote": "@inancgumus  i would like to contribute to it",
+      "issue_number": 4423,
+      "issue_url": "https://github.com/grafana/k6/issues/4423",
+      "outcome": "PR #5243 closed tidak di-merge; klaim lain (morning-verlu #6024) juga tidak di-merge dan issue akhirnya ditutup completed dengan rujukan PR #6023 untuk locator.isInViewport."
+    },
+    {
+      "author_login": "juliaokmenezes",
+      "quote": "Hi does this issue still make sense? I'd like to work on it if possible",
+      "issue_number": 2823,
+      "issue_url": "https://github.com/grafana/k6/issues/2823",
+      "outcome": "PR #3560 closed tidak di-merge; tiga PR lain (#3974, #5690, #5812) juga closed tidak di-merge sebelum PR #5815 dari moko-poi yang di-merge."
+    },
+    {
+      "author_login": "nguyenvanlinh14",
+      "quote": "Hi! I'd like to pick this up if it's still wanted.",
+      "issue_number": 4260,
+      "issue_url": "https://github.com/grafana/k6/issues/4260",
+      "outcome": "Tidak muncul PR k6 atas namanya di timeline; issue ditutup completed oleh PR #6489 dari hyuraku, setelah PR #6048 dari puneetdixit200 juga closed tidak di-merge."
+    },
+    {
+      "author_login": "moko-poi",
+      "quote": "Hi, I'd like to work on this issue.",
+      "issue_number": 1154,
+      "issue_url": "https://github.com/grafana/k6/issues/1154",
+      "outcome": "Ditolak secara halus oleh maintainer: issue langsung ditutup oleh inancgumus dengan alasan penambahan URL membingungkan agen AI dan k6 x docs sudah ada di help output."
+    },
+    {
+      "author_login": "JasonColapietro",
+      "quote": "stand down to avoid duplicating @djedi-knight’s work and follow #6249.",
+      "issue_number": 3552,
+      "issue_url": "https://github.com/grafana/k6/issues/3552",
+      "outcome": "Mengundurkan diri secara sukarela setelah maintainer menunjuk PR #6249 dari djedi-knight yang sudah ada; PR #6249 kemudian di-merge."
+    }
+  ],
+  "steps": [
+    "Baca seluruh timeline issue, termasuk PR closed-tidak-di-merge sebelumnya dan komentar maintainer terakhir, sebelum menulis kode: di #2823 feedback #3974 menentukan isi PR #5815 yang berhasil, di #4265 keputusan maintainer mengubah warning menjadi throw exception, dan di #3552 feedback pada #4981/#5121 melarang menambah service gRPC baru atau memindahkan internal package.",
+    "Untuk area browser (issue hasil migrasi xk6-browser seperti #4423, #4291, #4432, #6022), ikuti pola Playwright yang disebut issue dan jangan menghitung geometri BoundingBox+ViewportSize yang dinyatakan salah di #6022; pakai jalur evalWithScript/checkElementState/waitForElementStates atau IntersectionObserver, dan cek apakah API yang diminta sudah tersedia sebagai locator sebelum mengimplementasikan versi ElementHandle.",
+    "Untuk area webcrypto (misalnya #4265, #4260), selaraskan tipe error dengan ekspektasi WPT dan perbarui wpt-patches bila perilaku test diubah, lalu jalankan test webcrypto menjadi sasaran (go test ./internal/js/modules/k6/webcrypto) karena test suite penuh dapat menelan exception di dalam harness seperti yang membingungkan pengklaim #4265 selama berminggu-minggu.",
+    "Untuk HTTP dan URL parsing, pertahankan keputusan lama yang tercatat di thread: form body tetap application/x-www-form-urlencoded bukan JSON (#1185, penjelasan na--), dan ParseURL InfluxDB harus memisahkan prefix path dari nama database sebagai segmen terakhir (#425).",
+    "Bila issue menyebut repo pendamping, kerjakan dan rujuk tautan itu secara eksplisit: k6-docs untuk dokumentasi browser/InfluxDB, k6-jslib-testing untuk assertion locator (#6022), dan DefinitelyTyped untuk type definitions (#4363); issue #1154 justru ditutup karena maintainer menilai k6 x docs sudah menggantikan URL di help output.",
+    "Untuk issue CI/tests lintas platform (#902, #903, #3552), buktikan perbaikan di workflow yang relevan: proses server dan k6 biner sebagai proses OS terpisah untuk loading proto (#3552), toleransi timing khusus Windows, dan jangan bergantung pada assignment karena bot triage akan menugaskan core, bukan pengklaim."
+  ],
+  "caveats": [
+    "Sampel adalah 20 closed terbaru menurut updated desc, sehingga empat issue tertua yang ditutup massal oleh stale bot pada Oktober-November 2026 (#1210, #921, #903, #238) membuat proporsi not_planned terlihat lebih besar daripada laju penyelesaian normal.",
+    "Banyak PR eksternal yang ter-merge tanpa komentar klaim sama sekali (djedi-knight, hyuraku, rohan-patnaik, nightt5879, lohitkolluri, adarshsm, Nishant891); mereka sengaja tidak dimasukkan ke successful_claims karena skema menuntut kutipan klaim verbatim, tetapi mereka adalah bukti utama pola PR-langsung-tanpa-klaim di narrative.",
+    "Identifikasi core tidak bersumber dari author_association GitHub yang tidak konsisten (banyak maintainer berasosiasi CONTRIBUTOR); core ditentukan dari aksi maintainer di timeline: memberi label triage, menugaskan/men-unassign, me-review mengarahkan, me-merge PR orang lain, menutup issue, atau self-merge.",
+    "Cross-reference ke repo lain (xk6-webcrypto/xk6-browser lama di grafana-cold-storage, k6-docs, DefinitelyTyped, repo pribadi kontributor) tidak diperlakukan sebagai PR k6; nomor PR yang 404 di grafana/k6 dikeluarkan, misalnya rujukan xk6-webcrypto #79/#83 pada #4260 dan DefinitelyTyped #73791 pada #4363 hanya dicatat sebagai konteks.",
+    "Penutupan #4423 ambigu secara semantik: issue meminta ElementHandle.isInViewport() tetapi ditutup completed oleh AgnesToulet dengan komentar Fixed in PR #6023 yang judulnya locator.isInViewport(); kedua PR ElementHandle dari pengklaim (#5243, #6024) closed tidak di-merge.",
+    "Sebagian besar issue sampel berasal dari 2017-2024 dan baru selesai pada 2026, sebagian setelah migrasi xk6-browser/xk6-webcrypto ke dalam monorepo k6; pola take-issue yang diamati dapat lebih mencerminkan backlog lama yang dibersihkan pada 2026 daripada issue baru berlabel good first issue saat ini."
+  ]
+}

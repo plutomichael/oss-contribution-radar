@@ -1,0 +1,184 @@
+{
+  "version": 4,
+  "repo": "kubernetes/minikube",
+  "sample_scope": "Search API repo:kubernetes/minikube is:issue is:closed sort=updated order=desc per label (pace 2.2s, retry 403/429): 'good first issue'=333 closed, 'help wanted'=769 closed, label good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter masing-masing 0. Union halaman pertama per label 31 unik (>=8, fallback closed-overall tidak dipakai), diambil 20 terbaru updated_at. Per issue dibaca via REST semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED/REFERENCED, assignees, dan detail PR cross-reference repo ini; PR kubernetes/test-infra #38038 untuk #23848 dan PR #24065 untuk #24025 diverifikasi khusus karena penutupnya lintas-repo/anak-uji.",
+  "sampled_issue_numbers": [
+    24161,
+    24162,
+    24025,
+    24002,
+    23942,
+    23905,
+    23724,
+    23919,
+    23850,
+    23851,
+    23848,
+    23746,
+    23742,
+    4151,
+    23583,
+    23584,
+    11409,
+    18347,
+    7879,
+    20628
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan adalah klaim pendek yang langsung diikuti PR sempit pada issue CI/docs yang dibuat maintainer (terutama nirs), bukan klaim panjang: /assign saja cukup pada #23583 (locker95) dan #23584 (Samrridh), bahkan PR mereka ter-cross-reference sebelum event ASSIGNED tercatat; kalimat informal tanpa /assign pun di-assign manual oleh nirs pada #23850 (HeythisisSud), #23851 (souvik-biswas-dev), #23742 (sh011), dan #23848 (Roslaan001). Klaim yang berhasil biasanya menyebut rencana/akar masalah spesifik sebelum PR (anakafeel menduga GOTOOLCHAIN pada #23942; mk24x7 memaparkan rencana matrix pada #23746) dan PR-nya merged oleh nirs atau kubernetes-prow[bot] yang sekaligus menutup issue. Jalur tanpa klaim juga nyata: sshnox menang di #24161 dan florianaltendorfer menang di #23905 serta #23919 tanpa komentar klaim di issue, sehingga assignment bukan gerbang wajib. Balapan PR adalah mode kegagalan utama: pada #23724 dua PR langsung (ayyYoSam #23732 closed unmerged, TanimowoObaloluwaDavid #23786 masih open unmerged) kalah oleh ayushkrsingh946 yang terlambat /assign lalu PR #23934 merged; pada #23919 PR Hrushikesh-ramilla #23920 closed unmerged dan PR kedua florianaltendorfer #23921 yang merged; pada #23583/#23584 PR nityanand123gupta #23588 closed unmerged pada hari yang sama. Reporter-fix muncul dua kali: Victorthedev membuat issue #24002 sendiri dengan /good-first-issue lalu diundang nirs dan mengerjakan PR #24004, dan wonby1n reporter #24025 menelusuri riwayat, mengusulkan PR, lalu PR uji #24065 merged (issue sudah ditutup prow pada 2026-11-16, sebelum merged_at PR uji 2026-11-18; PR #24058 yang disebut body #24065 tidak dapat diambil via API saat verifikasi). Sisa sampel adalah ekor panjang yang ditutup bukan oleh claimant: #4151 ditutup reporter jonenst sendiri setelah memverifikasi tidak lagi terduplikasi di v1.38.1, #18347 ditutup nirs karena reporter tidak responsif, #20628 ditutup nirs not_planned karena hyperkit dihapus, dan #11409 ditutup prow setelah PR locker95 #23506 merged meski issue-nya sendiri mempertanyakan relevansi minikube atas halaman kubernetes.io. Bot bukan resolver substantif: kubernetes-prow[bot]/k8s-ci-robot mengeksekusi /assign dan auto-close saat PR merged, k8s-triage-robot/fejta-bot hanya lifecycle stale/rotten pada issue lama #7879/#4151/#11409. Tidak ada core self-merge di daftar sukses; nirs berulang sebagai pembuat issue, peng-assign manual, reviewer, dan merged_by/penutup, sehingga PR yang ia merge untuk orang lain dihitung, sedangkan penutupan oleh nirs tanpa PR newcomer dikesampingkan.",
+  "how_take": {
+    "claim": "Bentuk dominan adalah komentar satu baris: /assign saja (#24162, #23583, #23584, #20628), '/assign' plus rencana (mk24x7 #23746), atau permintaan informal yang kemudian di-assign manual nirs ('@nirs I would like to work on this!!' #23850; '@nirs , I would love to work on this' #23848). Klaim dengan dugaan akar masalah (anakafeel #23942) atau pertanyaan follow-up terstruktur (mk24x7 #23746) dijawab nirs dengan arahan scope. Tanpa klaim sama sekali pun PR bisa menang bila acceptable (sshnox #24161, florianaltendorfer #23905/#23919).",
+    "assign": "Prow (kubernetes-prow[bot], dulu k8s-ci-robot) mengubah /assign menjadi event ASSIGNED dalam hitungan detik (#24162, #23942, #24002). Jalur kedua adalah assign manual oleh nirs sebagai actor, bukan bot, pada #23850/#23851/#23742/#23848 setelah komentar informal. Assignment terlihat tidak melindungi dari balapan: pada #23583/#23584 PR locker95/Samrridh ter-cross-reference sebelum ASSIGNED, dan pada #23724 pengklaim awal divyajain30011-eng serta searaaman tidak pernah di-assign sama sekali. Tidak ada UNASSIGNED di sampel 20 ini; assignee yang gagal (#20628 cmallikarjunah) tetap tercatat sampai issue ditutup not_planned oleh nirs.",
+    "pr": "PR pemenang umumnya membawa Fixes/Closes #issue sehingga prow menutup issue pada timestamp merge (#24163->#24161, #23947->#23942, #24004->#24002), atau di-merge manual nirs dengan penutupan manual menyusul (#23856->#23850, #23761->#23746, #23907->#23905, #23585->#23584). Scope-nya sempit dan mengikuti file yang disebut issue: satu file driver Darwin, satu workflow, matrix lint per os/arch, satu halaman docs. Pengecualian penting: penyelesaian #23848 terjadi lewat PR di repo lain kubernetes/test-infra #38038 berlabel 'Fixes kubernetes/minikube#23848' karena file yang diubah adalah presubmit Prow test-infra, bukan file minikube.",
+    "close": "Penutupan mengikuti merge (prow auto-close atau nirs menutup manual seperti #23905, #23850, #23746), tetapi tiga penutupan non-PR membuktikan close tidak selalu berarti claimant menang: reporter menutup sendiri setelah verifikasi ulang (#4151 oleh jonenst), maintainer menutup karena reporter tidak responsif (#18347) atau karena usulan obsolete (#20628 not_planned), dan issue frozen lama #7879 tertutup prow hanya setelah PR docs ketiga dalam sampel yang ter-cross-reference (#23409 a4abdul7) merged setelah dua PR pendahulu closed unmerged."
+  },
+  "successful_claims": [
+    {
+      "author_login": "yashwanthkumarsuruneni",
+      "quote": "/assign",
+      "issue_number": 24162,
+      "issue_url": "https://github.com/kubernetes/minikube/issues/24162",
+      "pr_number": 24165,
+      "pr_url": "https://github.com/kubernetes/minikube/pull/24165"
+    },
+    {
+      "author_login": "Victorthedev",
+      "quote": "@nirs on it",
+      "issue_number": 24002,
+      "issue_url": "https://github.com/kubernetes/minikube/issues/24002",
+      "pr_number": 24004,
+      "pr_url": "https://github.com/kubernetes/minikube/pull/24004"
+    },
+    {
+      "author_login": "anakafeel",
+      "quote": "Hi, I'd like to work on this one.",
+      "issue_number": 23942,
+      "issue_url": "https://github.com/kubernetes/minikube/issues/23942",
+      "pr_number": 23947,
+      "pr_url": "https://github.com/kubernetes/minikube/pull/23947"
+    },
+    {
+      "author_login": "ayushkrsingh946",
+      "quote": "/assign",
+      "issue_number": 23724,
+      "issue_url": "https://github.com/kubernetes/minikube/issues/23724",
+      "pr_number": 23934,
+      "pr_url": "https://github.com/kubernetes/minikube/pull/23934"
+    },
+    {
+      "author_login": "HeythisisSud",
+      "quote": "@nirs I would like to work on this!!",
+      "issue_number": 23850,
+      "issue_url": "https://github.com/kubernetes/minikube/issues/23850",
+      "pr_number": 23856,
+      "pr_url": "https://github.com/kubernetes/minikube/pull/23856"
+    },
+    {
+      "author_login": "souvik-biswas-dev",
+      "quote": "Hello @nirs, I would be happy to take this task!",
+      "issue_number": 23851,
+      "issue_url": "https://github.com/kubernetes/minikube/issues/23851",
+      "pr_number": 23860,
+      "pr_url": "https://github.com/kubernetes/minikube/pull/23860"
+    },
+    {
+      "author_login": "mk24x7",
+      "quote": "I would like to work on this.",
+      "issue_number": 23746,
+      "issue_url": "https://github.com/kubernetes/minikube/issues/23746",
+      "pr_number": 23761,
+      "pr_url": "https://github.com/kubernetes/minikube/pull/23761"
+    },
+    {
+      "author_login": "sh011",
+      "quote": "Hi @nirs I would like to work on this issue. Can you please assign it to me",
+      "issue_number": 23742,
+      "issue_url": "https://github.com/kubernetes/minikube/issues/23742",
+      "pr_number": 23744,
+      "pr_url": "https://github.com/kubernetes/minikube/pull/23744"
+    },
+    {
+      "author_login": "Roslaan001",
+      "quote": "@nirs , I would love to work on this",
+      "issue_number": 23848,
+      "issue_url": "https://github.com/kubernetes/minikube/issues/23848",
+      "pr_number": 38038,
+      "pr_url": "https://github.com/kubernetes/test-infra/pull/38038"
+    },
+    {
+      "author_login": "locker95",
+      "quote": "/assign",
+      "issue_number": 23583,
+      "issue_url": "https://github.com/kubernetes/minikube/issues/23583",
+      "pr_number": 23586,
+      "pr_url": "https://github.com/kubernetes/minikube/pull/23586"
+    },
+    {
+      "author_login": "Samrridh",
+      "quote": "/assign",
+      "issue_number": 23584,
+      "issue_url": "https://github.com/kubernetes/minikube/issues/23584",
+      "pr_number": 23585,
+      "pr_url": "https://github.com/kubernetes/minikube/pull/23585"
+    },
+    {
+      "author_login": "wonby1n",
+      "quote": "Does that sound good? I can send a PR.",
+      "issue_number": 24025,
+      "issue_url": "https://github.com/kubernetes/minikube/issues/24025",
+      "pr_number": 24065,
+      "pr_url": "https://github.com/kubernetes/minikube/pull/24065"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "divyajain30011-eng",
+      "quote": "Hi! I'd like to work on this as my first contribution to the Kubernetes community.",
+      "issue_number": 23724,
+      "issue_url": "https://github.com/kubernetes/minikube/issues/23724",
+      "outcome": "Tidak di-assign dan tidak membuka PR yang terdaftar; dua PR langsung pesaing #23732 (ayyYoSam) dan #23786 (TanimowoObaloluwaDavid) juga closed/open tanpa merge, lalu ayushkrsingh946 di-assign dan PR #23934 miliknya merged oleh kubernetes-prow[bot]."
+    },
+    {
+      "author_login": "searaaman",
+      "quote": "Hi! I'd like to work on this",
+      "issue_number": 23724,
+      "issue_url": "https://github.com/kubernetes/minikube/issues/23724",
+      "outcome": "Tidak di-assign; urutan claim kalah dari ayushkrsingh946 yang memakai /assign pada 2026-10-24 dan PR #23934-nya merged."
+    },
+    {
+      "author_login": "mk24x7",
+      "quote": "happy to pick it up.",
+      "issue_number": 23851,
+      "issue_url": "https://github.com/kubernetes/minikube/issues/23851",
+      "outcome": "Terlambat merespons tag nirs; nirs meng-assign souvik-biswas-dev yang PR #23860-nya merged. mk24x7 sendiri adalah resolver sukses pada issue induk #23746 lewat #23761, jadi kegagalan ini khusus balapan claim di issue turunan, bukan ketidakaktifan umum."
+    },
+    {
+      "author_login": "cmallikarjunah",
+      "quote": "/assign",
+      "issue_number": 20628,
+      "issue_url": "https://github.com/kubernetes/minikube/issues/20628",
+      "outcome": "Di-assign k8s-ci-robot pada 2025-04-16 dan berjanji mencoba di macOS x86, tetapi tidak ada PR; issue ditutup nirs sebagai not_planned pada 2026-07-09 setelah diskusi hyperkit akan dihapus (#21601, #23320)."
+    },
+    {
+      "author_login": "gsowjanya97",
+      "quote": "Is there still a need to add documention for this issue?",
+      "issue_number": 7879,
+      "issue_url": "https://github.com/kubernetes/minikube/issues/7879",
+      "outcome": "Bertanya sebagai pendatang baru tanpa assign/PR; issue lama lifecycle/frozen itu akhirnya ditutup lewat PR #23409 oleh a4abdul7 yang merged pada 2026-08-03, setelah PR Claudio-code #17455 dan iacker #22810 closed tanpa merge."
+    }
+  ],
+  "steps": [
+    "Kirim klaim satu baris dengan kata kerja eksplisit ('/assign' atau '@nirs I would like to work on this') — pola ini langsung di-ASSIGNED prow pada #23583/#23584/#24162 atau di-assign manual nirs pada #23850/#23742/#23848; klaim ramai tanpa kata kerja seperti divyajain30011-eng dan searaaman di #23724 tidak pernah di-assign.",
+    "Tambahkan satu kalimat dugaan akar masalah/file persis yang akan disentuh seperti anakafeel (#23942, GOTOOLCHAIN) dan mk24x7 (#23746, rencana matrix build.yml) — nirs menjawab klaim semacam itu dengan arahan commit/scope, bukan sekadar assign.",
+    "Sebelum membuka PR, periksa CROSS_REFERENCED di timeline: #23724 sudah punya dua PR pendahulu yang mati, #23919 dua PR pada hari yang sama, dan #23583/#23584 PR nityanand123gupta #23588 closed unmerged — PR pertama yang acceptable dan merged yang menang, bukan klaim pertama.",
+    "Tulis 'Fixes #<issue>' (atau 'Closes #<issue>') di body PR dengan title yang akan masuk release notes, sesuai template minikube yang terlihat pada PR pemenang (#24163, #23907); untuk perubahan di file presubmit lintas-repo sebut repo+nomor penuh seperti test-infra #38038 'Fixes kubernetes/minikube#23848'.",
+    "Kerjakan irisan sekecil file yang disebut body issue (satu branch driver #24002, satu workflow #23942, satu sel matrix lint #23850/#23851) dan pecah turunan seperti yang dilakukan nirs dari #23746 menjadi issue windows-amd64 dan linux-arm64 terpisah; issue induk umbrella cenderung melahirkan follow-up, bukan satu PR raksasa.",
+    "Untuk issue backlog/frozen lama (label lifecycle/frozen, priority/backlog seperti #7879, #11409, #4151), verifikasi dulu di versi sekarang dan posting hasil reproduksinya — #4151 selesai karena reporter sendiri membuktikan sudah tidak terduplikasi di v1.38.1, sedangkan #18347 ditutup karena reporter tidak responsif; jangan revive dengan PR docs tanpa bukti versi terkini."
+  ],
+  "caveats": [
+    "Sampel 20 terbaru menurut updated_at dari union dua label aktif (good first issue 333 closed, help wanted 769 closed; tujuh label beginner lain 0 termasuk easy setelah retry 403) — komposisinya berat ke issue Sep-Des 2026 buatan nirs di area testing/build/docs, ditambah issue 2019-2021 (#4151, #7879, #11409) yang hidup lagi karena disentuh pada 2026; generalisasi ke issue pemula di area driver/runtime yang lebih tua lemah.",
+    "Core/resolver diidentifikasi dari peran berulang di sampel (nirs sebagai pembuat issue, peng-assign manual, merged_by, dan penutup; afbjorklund/medyagh sebagai komentator triage lama), bukan daftar member resmi; bot kubernetes-prow[bot]/k8s-ci-robot/k8s-triage-robot/fejta-bot diperlakukan sebagai infrastruktur assign/close/lifecycle, bukan claimant.",
+    "Dua anomali verifikasi: body PR #24065 menyebut #24058 sebagai PR pemulih perilaku ssh-host, tetapi #24058 mengembalikan 404 via REST saat diambil sehingga tidak dikutip sebagai PR sukses; dan cross-reference lintas-repo (kubernetes/test-infra #38038, kubernetes/website #28141/#31186, kubernetes/org #6862) disaring berdasarkan URL repo penuh agar nomor PR minikube tidak tertukar — hanya #38038 yang diverifikasi merged dengan 'Fixes kubernetes/minikube#23848' dan dimasukkan.",
+    "Klaim sukses hanya mencantumkan claimant dengan komentar klaim verbatim di issue; pemenang tanpa komentar klaim (sshnox #24161, florianaltendorfer #23905/#23919, locker95 untuk #11409, a4abdul7 untuk #7879 yang komentarnya berupa path '/assign' yang salah tempel) sengaja tidak dipaksa masuk daftar agar kutipan tetap berupa klaim, dan dibahas di narrative."
+  ]
+}

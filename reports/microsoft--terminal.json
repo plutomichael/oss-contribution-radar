@@ -1,0 +1,188 @@
+{
+  "version": 4,
+  "repo": "microsoft/terminal",
+  "sample_scope": "20 issue closed terbaru (sort updated desc) dari Search API repo:microsoft/terminal is:issue is:closed dengan label beginner dari daftar yang diminta; yang terisi hanya 'good first issue' (170 total) dan 'help wanted' (846 total), label beginner lain 0. Karena gabungan labelled >=8, tidak dipakai fallback 20 closed umum. Untuk tiap issue diambil semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference.",
+  "sampled_issue_numbers": [
+    1989,
+    15726,
+    11735,
+    8264,
+    16354,
+    17114,
+    14861,
+    12597,
+    1379,
+    153,
+    10215,
+    1772,
+    20694,
+    11457,
+    16404,
+    6820,
+    20754,
+    18120,
+    19337,
+    20355
+  ],
+  "confidence": "sedang",
+  "narrative": "Dominan: tidak ada klaim formal yang mengunci issue untuk kontributor luar. Maintainer zadjii-msft menegaskan di #11457 bahwa issue umumnya tidak di-assign ke komunitas ('We do not typically assign out issues, unless it's to a core team member' dan 'Code Wins. Just write it, and we'll merge it if it works'), sehingga pola yang berhasil adalah langsung membuka PR yang teruji tanpa menunggu assign (#17114 dan #15726 oleh KevinWiblin tanpa komentar klaim sama sekali; #18120 oleh TheJesper tanpa komentar klaim). Klaim komentar tetap muncul dan kadang mendahului PR yang merged (#20694 oleh nakultt setelah maintainer lhecker menjawab batasan desain; #20355 oleh OmarMashal0 setelah zadjii-msft mengonfirmasi pemahaman), tetapi klaim semacam itu sering bertumpuk dan gagal: #11457 menumpuk klaim SufyaanKhateeb, MaximilianMeiler, minigithubo, AJCobraa dan akshaydubey05 lalu ditutup not_planned; #6820 menumpuk klaim JEDIZECH10 sampai charishma2k06 lalu ditutup not_planned karena di luar roadmap; #8264 klaim Adesh4477 menghasilkan PR yang tidak merged dan issue ditutup not_planned. Sebagian besar penutupan completed di sampel bukan kemenangan kontributor luar melainkan core self-merge/core resolver yang dikeluarkan dari hitungan klaim berhasil: #1989 dan #11735 oleh lhecker (MEMBER, merged_by dirinya sendiri), #1379 oleh zadjii-msft (MEMBER), #1772 diselesaikan fitur core, #16354 ditutup setelah KevinWiblin hanya memverifikasi sudah tidak repro (perbaikan asal PR #16876 oleh DHowett, MEMBER), #16404 ditutup dengan merujuk perubahan core #20812, #19337 assigned ke lhecker lalu ditutup duplicate karena sudah diperbaiki #20627. Ada juga penutupan bot: #20754 ditutup microsoft-github-policy-service[bot] sebagai duplicate #9708 saat PR kontributor #20790 masih open. Reporter-fix murni tidak ditemukan; kasus terdekat adalah reporter #18120 (o-sdn-o) yang mendiagnosis lokasi dan solusi di komentar, tetapi perbaikan dikirim TheJesper. Satu pengecualian penting soal AI: PR #20939 adamgauthier (#12597/#14861) dan #20619 TheJesper menyatakan dibantu AI di badan PR namun merged karena disertai bukti build/test lokal, sedangkan maintainer menolak PR/issue yang dipersepsikan sebagai spam AI mentah di #8264 ('AI combatants need not apply'), #11457 ('This seems to be AI's latest hobby') dan #6820 (larangan eksplisit kontribusi LLM/agentic), serta memperingatkan di #1379 'Please don't send untested LLM changes'. PR #19864 unagi (#153) merged tetapi badannya mencantumkan co-author core lhecker, jadi dikeluarkan dari successful_claims sebagai kasus core-coauthored, bukan kemenangan komunitas bersih.",
+  "how_take": {
+    "claim": "Tidak wajib dan tidak mengunci. Komentar minat ('I'd like to work on this') bersifat opsional dan tidak mencegah orang lain membuka PR untuk issue yang sama, terbukti dari tumpukan klaim tanpa assign di #11457/#6820 dan dari PR berhasil tanpa komentar klaim di #15726/#17114/#18120. Di #11457 maintainer menyatakan assign hanya untuk core team dan komunitas memakai Code Wins.",
+    "assign": "Assign di timeline hanya terlihat untuk core/kolaborator lama: #10215 di-assign ke PankajBhojwani (tidak menghasilkan PR, issue akhirnya ditutup not_planned oleh reporter) dan #19337 di-assign ke lhecker (MEMBER) lalu ditutup duplicate. Tidak ada assign ke pengklaim luar di sampel ini.",
+    "pr": "Kontributor luar membuka PR langsung ke main dengan 'Closes #issue' dan validation steps eksplisit (build CascadiaPackage Debug x64 dan uji manual sesuai repro issue), lalu PR merged oleh maintainer (mis. DHowett untuk #21007, #20985, #20939, #20861, #20565). Pola gagalnya adalah PR tanpa merge yang ditutup (#20247, #20787, #2892, #20428, #20569) atau PR yang digantikan PR lain (#20618 digantikan #20619 oleh penulis yang sama).",
+    "close": "Issue completed umumnya tertutup otomatis/saat PR maintainer-merge dan commit terakhir oleh maintainer; completed juga dipakai untuk penutupan core (sudah diperbaiki di PR core lain) seperti #16354 dan #16404. Penutupan not_planned dipakai maintainer untuk issue yang tidak lagi dikerjakan/di luar roadmap (#8264, #11457, #6820), bukan penolakan PR semata."
+  },
+  "successful_claims": [
+    {
+      "author_login": "KevinWiblin",
+      "quote": "The Settings entry that Terminal adds to the window's system menu (Alt+Space) had no access key, and pressing S picks the built-in Size entry instead.",
+      "issue_number": 15726,
+      "issue_url": "https://github.com/microsoft/terminal/issues/15726",
+      "pr_number": 21007,
+      "pr_url": "https://github.com/microsoft/terminal/pull/21007"
+    },
+    {
+      "author_login": "KevinWiblin",
+      "quote": "Picking the command-line mode variant of the Toggle Command Palette action from inside the command palette previously closed the palette.",
+      "issue_number": 17114,
+      "issue_url": "https://github.com/microsoft/terminal/issues/17114",
+      "pr_number": 20985,
+      "pr_url": "https://github.com/microsoft/terminal/pull/20985"
+    },
+    {
+      "author_login": "adamgauthier",
+      "quote": "I used an AI agent (Copilot CLI + Claude Opus 5.5) to help investigate and write this change. I reviewed, built, and tested it myself.",
+      "issue_number": 12597,
+      "issue_url": "https://github.com/microsoft/terminal/issues/12597",
+      "pr_number": 20939,
+      "pr_url": "https://github.com/microsoft/terminal/pull/20939"
+    },
+    {
+      "author_login": "adamgauthier",
+      "quote": "Thanks, agreed, this issue is resolved by my PR",
+      "issue_number": 14861,
+      "issue_url": "https://github.com/microsoft/terminal/issues/14861",
+      "pr_number": 20939,
+      "pr_url": "https://github.com/microsoft/terminal/pull/20939"
+    },
+    {
+      "author_login": "nakultt",
+      "quote": "Hi, I'd like to implement this myself.",
+      "issue_number": 20694,
+      "issue_url": "https://github.com/microsoft/terminal/issues/20694",
+      "pr_number": 20861,
+      "pr_url": "https://github.com/microsoft/terminal/pull/20861"
+    },
+    {
+      "author_login": "OmarMashal0",
+      "quote": "I’d like to work on this.",
+      "issue_number": 20355,
+      "issue_url": "https://github.com/microsoft/terminal/issues/20355",
+      "pr_number": 20565,
+      "pr_url": "https://github.com/microsoft/terminal/pull/20565"
+    },
+    {
+      "author_login": "TheJesper",
+      "quote": "Our window message intercepts Alt key-up (and F7 key-down) to handle",
+      "issue_number": 18120,
+      "issue_url": "https://github.com/microsoft/terminal/issues/18120",
+      "pr_number": 20619,
+      "pr_url": "https://github.com/microsoft/terminal/pull/20619"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Sarah-Mahmoud-29",
+      "quote": "I'd like to work on this issue. I'll start looking into it.",
+      "issue_number": 20754,
+      "issue_url": "https://github.com/microsoft/terminal/issues/20754",
+      "outcome": "Klaim di komentar tanpa PR dari penulis klaim; PR yang muncul adalah milik Criseda (#20790, masih open), lalu issue ditutup sebagai duplikat #9708 oleh bot microsoft-github-policy-service[bot]."
+    },
+    {
+      "author_login": "Criseda",
+      "quote": "I opened #20790, I used @lhecker's tip with the AtlasEngine and testing with `useDx`.",
+      "issue_number": 20754,
+      "issue_url": "https://github.com/microsoft/terminal/issues/20754",
+      "outcome": "PR #20790 masih open (belum merged) saat data diambil; issue-nya ditutup sebagai duplikat #9708, jadi PR menggantung tanpa issue tujuan yang aktif."
+    },
+    {
+      "author_login": "Adesh4477",
+      "quote": "I'll like to work on this issue #8264",
+      "issue_number": 8264,
+      "issue_url": "https://github.com/microsoft/terminal/issues/8264",
+      "outcome": "PR #20247 ditutup tanpa merge; issue akhirnya ditutup not_planned oleh DHowett (MEMBER) dengan pernyataan tidak lagi memperluas dukungan deteksi PowerShell/Scoop."
+    },
+    {
+      "author_login": "SufyaanKhateeb",
+      "quote": "If no one is assigned, maybe I look into this.",
+      "issue_number": 11457,
+      "issue_url": "https://github.com/microsoft/terminal/issues/11457",
+      "outcome": "Tidak menghasilkan PR; terhenti pada kegagalan build (compiler out of heap space), lalu menyerahkan ke MaximilianMeiler di komentar berikutnya. Issue ditutup not_planned."
+    },
+    {
+      "author_login": "MaximilianMeiler",
+      "quote": "First-time contributor here - I'm interested in working on this issue.",
+      "issue_number": 11457,
+      "issue_url": "https://github.com/microsoft/terminal/issues/11457",
+      "outcome": "Tidak menghasilkan PR yang merged; komentar lanjutan hanya melaporkan error build/SDK/NuGet. Issue ditutup not_planned."
+    },
+    {
+      "author_login": "AJCobraa",
+      "quote": "Hi @zadjii-msft , I'd like to work on this issue. Could I get assigned?",
+      "issue_number": 11457,
+      "issue_url": "https://github.com/microsoft/terminal/issues/11457",
+      "outcome": "Tidak ada assign ke kontributor luar; maintainer menjawab komunitas memakai prinsip Code Wins. PR terkait hanya ter-cross-reference dari fork penulis dan tidak merged di repo ini; issue ditutup not_planned."
+    },
+    {
+      "author_login": "skyline75489",
+      "quote": "Added cursor blinking style. Mainly for solid cursor blinking style which simply disables binking.",
+      "issue_number": 1379,
+      "issue_url": "https://github.com/microsoft/terminal/issues/1379",
+      "outcome": "PR #2892 ditutup tanpa merge pada 2020; fitur kemudian diimplementasikan core sendiri (#20928/#20929 oleh zadjii-msft, MEMBER) pada 2026."
+    },
+    {
+      "author_login": "Daniel599",
+      "quote": "I think I`ll try to implement #10073",
+      "issue_number": 1772,
+      "issue_url": "https://github.com/microsoft/terminal/issues/1772",
+      "outcome": "Baru tahap investigasi/pertanyaan desain (keamanan pathConversionCmd), lalu beralih ke #10073; tidak ada PR untuk #1772 darinya. Issue ditutup completed oleh core setelah fitur path-translation dirilis core."
+    },
+    {
+      "author_login": "huong8373tt-beep",
+      "quote": "Escapes embedded quotes in `NewTerminalArgs::ToCommandline()`",
+      "issue_number": 14861,
+      "issue_url": "https://github.com/microsoft/terminal/issues/14861",
+      "outcome": "PR #20787 ditutup tanpa merge sehari setelah dibuka; digantikan PR #20939 milik adamgauthier yang merged dan menutup #12597 serta menyelesaikan #14861."
+    },
+    {
+      "author_login": "AzazelSensei",
+      "quote": "I'd like to work on this — planning an optional minimum window size setting (pixels)",
+      "issue_number": 6820,
+      "issue_url": "https://github.com/microsoft/terminal/issues/6820",
+      "outcome": "Hanya rencana di komentar; maintainer membalas larangan kontribusi LLM/agentic untuk issue ini, lalu issue ditutup not_planned ('no longer on our roadmap')."
+    },
+    {
+      "author_login": "Rajkaran-122",
+      "quote": "Fixes handling of incomplete color schemes so they are accepted instead of being treated as nonexistent.",
+      "issue_number": 11457,
+      "issue_url": "https://github.com/microsoft/terminal/issues/11457",
+      "outcome": "PR #20569 ditutup tanpa merge pada hari yang sama dengan penutupan issue not_planned oleh DHowett."
+    }
+  ],
+  "steps": [
+    "Siapkan build Windows lokal karena repo ini aplikasi C++/XAML Windows: bukti kegagalan kontributor di #11457 adalah error compiler out of heap space dan NETSDK1004 saat SDK/NuGet belum beres, dan maintainer menyebut kebutuhan minimal sekitar 4GB untuk PCH XAML; PR yang merged (#20985, #21007, #20861) semuanya melaporkan build/deploy CascadiaPackage Debug x64.",
+    "Jangan menunggu assign: buka PR langsung dengan Closes #nomor-issue dan validation steps yang mereproduksi langkah issue (mis. #21007 menguji Alt+Space lalu T membuka Settings; #20985 menguji memilih varian commandLine dari dalam command palette), karena maintainer menyatakan Code Wins di #11457.",
+    "Untuk fitur setting baru, ikuti lapisan repo ini secara utuh seperti #20861: settings model, control settings, halaman Settings UI, dan profiles.schema.json; di #20694 batasan desain (global, on/off, default on, toggle Settings UI) diperoleh dengan bertanya dulu ke lhecker sebelum coding.",
+    "Selaraskan interpretasi dengan maintainer di issue sebelum mengimplementasikan perilaku yang ambigu, seperti konfirmasi zadjii-msft di #20355 (duplicate tab selalu setelah tab sumber, bukan opsi posisi tab baru), karena PR yang menyempitkan ruang lingkup sesuai arahan (#20861, #20565) adalah yang merged.",
+    "Sertakan bukti uji yang spesifik per area: unit test yang ada (mis. TabTests::DuplicateTabAlwaysOpensAfterCurrent di #20565, round-trip TestElevatedCommandlineRoundTrip di #20939) plus uji manual pada build Canary/dev dibandingkan Stable seperti verifikasi KevinWiblin untuk #14861; untuk perubahan renderer/DirectWrite ikuti petunjuk pengujian lhecker memakai Host.EXE dengan UseDx=1 di HKCU:\\Console (#20754).",
+    "Jika memakai bantuan AI, nyatakan secara terbuka di badan PR dan sertakan bukti build/test sendiri seperti #20939 dan #20619; sampel menunjukkan maintainer menutup issue/PR yang dipersepsikan sebagai spam AI tanpa nilai (#8264, #11457, #6820) dan lhecker meminta tidak mengirim 'untested LLM changes' di #1379."
+  ],
+  "caveats": [
+    "Sampel hanya 20 issue closed terbaru berlabel beginner/help-wanted per updated desc; label 'help wanted' mendominasi (846 total) sehingga sampel bukan khusus 'good first issue' murni (hanya sebagian issue sampel berlabel itu, mis. #8264, #11457, #6820).",
+    "Sebagian penutupan completed adalah perbaikan core atau issue yang sudah tidak repro/deduplikasi, sehingga tidak dihitung sebagai klaim berhasil kontributor luar: #1989, #11735, #1379, #1772, #16354, #16404, #19337 dikeluarkan dari successful_claims.",
+    "Tidak ada reporter-fix murni; #18120 reporter memberi diagnosis teknis tetapi PR dikirim TheJesper, dan #10215 reporter menutup sendiri issue yang ter-assign namun tidak kunjung diperbaiki (not_planned).",
+    "PR #19864 (unagi, #153) merged tetapi mencantumkan co-authored-by member core lhecker di badannya; karena itu PR ini dikeluarkan dari successful_claims.",
+    "Kutipan klaim untuk kontributor yang tidak berkomentar klaim di issue (KevinWiblin, adamgauthier untuk #12597, TheJesper) diambil verbatim dari badan PR pendukungnya, bukan komentar klaim, karena di issue mereka memang tidak ada komentar klaim.",
+    "Status PR #20790 (#20754) masih open saat pengambilan data; penilaiannya sebagai 'stuck' dapat berubah jika kemudian merged atau ditutup."
+  ]
+}

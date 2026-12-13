@@ -1,0 +1,92 @@
+{
+  "version": 4,
+  "repo": "cockroachdb/cockroach",
+  "sample_scope": "Search API repo:cockroachdb/cockroach is:issue is:closed sort=updated order=desc per label beginner (pace 2.2s, retry 403 dengan backoff): 'good first issue' total_count=309, 'help wanted' total_count=219; 'good-first-issue','beginner-friendly','beginner','easy','easy pickings','first-timers-only','starter' semuanya 0 pada pencarian ini (label 'beginner' dan 'easy pickings' sempat 403 berulang sebelum tercatat 0). Union halaman pertama per label = 40 issue unik (>=8 sehingga fallback 20 closed umum tidak dipakai), diambil 20 terbaru menurut updated_at pada 2026-12-13. Per issue dibaca semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED/REFERENCED, assignees akhir, dan detail PR cross-reference (11 PR) ditambah PR yang disebut di komentar tetapi tidak muncul sebagai cross-reference timeline (#18148, #16557, #20797).",
+  "sampled_issue_numbers": [
+    18947,
+    126604,
+    18442,
+    15854,
+    18068,
+    17803,
+    17670,
+    17664,
+    16947,
+    16833,
+    16559,
+    16519,
+    16452,
+    16232,
+    15989,
+    15840,
+    14884,
+    14269,
+    14140,
+    14148
+  ],
+  "confidence": "medium",
+  "narrative": "Dominan bukan pola klaim terbuka ala newcomer, melainkan issue lama berlabel pemula yang dipegang core/stale: dari 20 sampel hanya 3 klaim eksternal yang berujung PR merged oleh reviewer lain (#18068 bsnyder788 -> PR #18148 merged petermattis; #16452 asitm9 -> PR #16557 merged justinj; #15989 a6802739 -> PR #16299 merged tbg), semuanya didahului arahan/penunjukan mentor core di thread (#15989 petermattis menunjuk a6802739, lalu tbg memberi threshold 256kb untuk gc_queue.go). Satu PR-first eksternal tanpa komentar klaim di isu (#14140 rampage644 -> PR #16849 merged RaduBerinde) sengaja tidak dimasukkan ke successful_claims karena tidak ada quote klaim di isu. Sisanya: core self-assign/self-merge (mis. #16232 RaduBerinde MEMBER, #16833 knz, #16947 bdarnell self-merge), reporter menutup sendiri (#18947 couchand: 'taken care of by #20797'), assignee bukan resolver (#14148 piyush-singh di-assign 2018-06-27 tetapi yang merged vilterp via PR #26731/#29380 lalu ditutup craig[bot]; #17670 piyush-singh self-assign tetapi PR #26328 closed unmerged dan isu ditutup github-actions[bot] stale 2021), dan penutupan stale/bot tanpa PR (#16559, #15840, #17670). Kegagalan klaim eksternal yang bersih ada 2: mohitsethia pada #126604 (PR #127135 closed unmerged, lalu rafiss menutup dengan alasan spesifikasi melarang titik) dan a6802739 pada #14884 (tidak ada PR, di-unassign, ditutup dt 2021 tanpa rencana). Urutan updated_at sangat terdistorsi: 19 dari 20 isu dibuat 2017 dan updated_at 2026-nya terutama berasal dari label/sweep bot, bukan penyelesaian baru; hanya #126604 dibuat 2024.",
+  "how_take": {
+    "claim": "Tidak ada protokol klaim/command khusus: klaim berupa komentar yang menandai reporter/owner kode (bsnyder788 menandai @tschottdorf/#18068, asitm9 'I will try to fix it.' pada #16452, mohitsethia bertanya 'can I contribute to this?' menandai @rimadeodhar/@MagicalTux pada #126604) atau balasan atas penunjukan core (petermattis menunjuk a6802739 pada #15989: '@a6802739 this might be something good for you to tackle'). Komentar klaim saja tidak otomatis meng-assign.",
+    "assign": "Assignment dilakukan manual oleh core (cuongdo pada #17803, tbg pada #16947/#16232) atau self-assign lewat tombol GitHub; yang berhasil justru sering tidak pernah di-assign (bsnyder788 pada #18068 dan asitm9 pada #16452 assignees-nya kosong), sebaliknya assignee tidak menjamin resolver (piyush-singh pada #14148/#17670). Mentor core memberi batasan implementasi di thread sebelum/sesudah assign (tbg: chunk gcqueue per ~256kb key bytes pada #15989).",
+    "pr": "PR dibuka dengan body/link 'Fixes #<issue>' (PR #16299 body: 'Fixes #15989. @tschottdorf') dan pada dua keberhasilan awal PR ditautkan manual lewat komentar penulis di isu karena tidak muncul rapi di cross-reference (#18068: 'link to PR: .../pull/18148'; #16452: 'I have created a pull request [16557]... This is my very first commit'). Scope yang lolos sempit dan mengikuti file/hint yang ditunjuk reviewer (#16452 diarahkan ke pkg/sql/vars.go mencontoh standard_conforming_strings/client_encoding; #15989 ke gc_queue.go).",
+    "close": "Merge dilakukan reviewer core lain (petermattis, justinj, tbg) atau craig[bot] untuk PR core, tetapi merge tidak selalu menutup isu: #18068 merged 2017-09-28 baru ditutup tbg 2018-01-23 setelah bsnyder788 mengingatkan 'this one was merged awhile back', dan #16452 merged 2017-06-19 baru ditutup knz 2017-08-22 setelah ditanya mattnenterprise. Penutupan lain yang dominan: self-merge core (bdarnell #16947, RaduBerinde #16232), reporter-close (#18947), dan stale-close github-actions[bot] setelah 18 bulan tanpa aktivitas (#16559, #15840, #17670)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "bsnyder788",
+      "quote": "@tschottdorf  I would love to take a stab at this one.",
+      "issue_number": 18068,
+      "issue_url": "https://github.com/cockroachdb/cockroach/issues/18068",
+      "pr_number": 18148,
+      "pr_url": "https://github.com/cockroachdb/cockroach/pull/18148"
+    },
+    {
+      "author_login": "asitm9",
+      "quote": "I will try to fix it.",
+      "issue_number": 16452,
+      "issue_url": "https://github.com/cockroachdb/cockroach/issues/16452",
+      "pr_number": 16557,
+      "pr_url": "https://github.com/cockroachdb/cockroach/pull/16557"
+    },
+    {
+      "author_login": "a6802739",
+      "quote": "@petermattis, okay, I could try to tackle this.",
+      "issue_number": 15989,
+      "issue_url": "https://github.com/cockroachdb/cockroach/issues/15989",
+      "pr_number": 16299,
+      "pr_url": "https://github.com/cockroachdb/cockroach/pull/16299"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "mohitsethia",
+      "quote": "Hi @rimadeodhar @MagicalTux , can I contribute to this?",
+      "issue_number": 126604,
+      "issue_url": "https://github.com/cockroachdb/cockroach/issues/126604",
+      "outcome": "PR #127135 (fix: allow dots in cluster name) closed tanpa merge; isu akhirnya ditutup rafiss (COLLABORATOR) pada 2024-12-19 dengan alasan spesifikasi CC serverless justru melarang titik pada cluster name, sehingga arah PR tidak dipakai."
+    },
+    {
+      "author_login": "a6802739",
+      "quote": "Okay, so I will try to use httpfs first to support `backup to hadoop`. Thank you for your reference.",
+      "issue_number": 14884,
+      "issue_url": "https://github.com/cockroachdb/cockroach/issues/14884",
+      "outcome": "Tidak ada PR yang dirujuk; a6802739 meng-unassign dirinya sendiri pada 2017-06-06 lalu di-unassign knz pada 2019-01-13, dan isu ditutup dt pada 2021-06-14 dengan alasan tidak ada rencana menambah dukungan HDFS karena minat komunitas kecil."
+    }
+  ],
+  "steps": [
+    "Sebelum klaim, cek apakah isu E-easy/good first issue itu masih hidup: 19/20 sampel adalah isu 2017 yang belum dikerjakan eksternal, jadi tanyakan ke reporter/owner di thread apakah masih relevan dan minta file/hint spesifik (contoh tbg pada #15989 menunjuk gc_queue.go dan threshold 256kb; jordanlewis pada #16452 menunjuk pkg/sql/vars.go dan contoh standard_conforming_strings).",
+    "Klaim lewat komentar yang menandai orang yang tepat (reporter atau reviewer area: storage tbg/petermattis, SQL justinj/knz), bukan sekadar self-assign di GitHub; bsnyder788 dan asitm9 tidak pernah menjadi assignee tetapi PR mereka merged, sedangkan self-assign piyush-singh pada #17670 tidak menghasilkan merge.",
+    "Kunci arah teknis dengan maintainer SEBELUM menulis kode bila spesifikasi ambigu: mohitsethia membuka PR #127135 untuk mengizinkan titik pada cluster name (#126604) tanpa konfirmasi spec, PR-nya dibiarkan menggantung ~5 bulan lalu ditolak secara substansi oleh rafiss yang mengutip RFC; satu komentar konfirmasi dari registry/cluster-name owner akan menghemat siklus itu.",
+    "Buka PR sempit dengan body 'Fixes #<issue>' mengikuti hint file reviewer, lalu tautkan URL PR itu secara eksplisit di komentar isu (pola yang benar-benar terjadi pada #18068 -> PR #18148 dan #16452 -> PR #16557, yang keduanya bukan cross-reference timeline yang rapi).",
+    "Setelah PR merged, periksa apakah isu ikut tertutup otomatis; bila belum, ping reviewer/closer dengan sopan seperti bsnyder788 pada #18068 ('this one was merged awhile back and can probably be closed out') daripada membiarkan isu menggantung berbulan-bulan sampai tertutup manual.",
+    "Jaga aktivitas di isu selama PR berjalan agar tidak kena stale-close: #17670 dan #16559 ditutup github-actions[bot] setelah 18 bulan inactive; komentar status berkala dari penulis PR mencegah isu yang PR-nya masih diusahakan dibersihkan bot."
+  ],
+  "caveats": [
+    "Sampel 'newest by updated' sangat tidak merepresentasikan kohort beginner saat ini: 19/20 isu dibuat 2017 (hanya #126604 dari 2024) dan updated_at 2026-10 s.d. 2026-12 terutama berasal dari sweep label/bot (X-stale, no-issue-activity, exalate-issue-sync) setelah isu lama-lama ditutup; urutan updated bukan urutan close.",
+    "Label 'beginner' dan 'easy pickings' sempat HTTP 403 empat kali sebelum tercatat total_count=0 pada retry; angka 0 untuk dua label itu kurang dapat diandalkan dibanding label lain, tetapi tidak mengubah ambang >=8 karena 'good first issue' (309) dan 'help wanted' (219) sendiri sudah jauh di atas ambang.",
+    "Klasifikasi core vs eksternal bersifat semantik dari author_association saat fetch, peran merged_by, dan isi thread (mis. tbg/petermattis/justinj/knz/RaduBerinde/bdarnell sebagai core/mentor; bsnyder788/asitm9/mohitsethia/rampage644 eksternal); author_association historis CONTRIBUTOR pada era 2017-2019 tidak selalu membedakan karyawan vs kontributor luar, jadi batas ini perkiraan di beberapa kasus.",
+    "Dua penyelesaian eksternal tidak dimasukkan ke daftar klaim karena bukti klaim di isu tidak ada: rampage644 merged PR #16849 untuk #14140 tanpa satu pun komentar di isu (PR-first), dan BramGruneir pada #17803 di-assign cuongdo ('starter project') lalu ditutup benesch dengan kredit ke #14848, tanpa PR merged yang dapat diverifikasi untuk isu ini pada data yang diambil; piyush-singh PR #26328 yang closed unmerged untuk #17670 juga tidak dimasukkan ke failed_claims karena tidak ada komentar klaim darinya di isu.",
+    "Timeline diambil satu halaman per_page=100 per isu; semua isu sampel memiliki <=57 event sehingga tidak ada halaman timeline lanjutan yang terlewat, dan semua komentar <=25 per isu."
+  ]
+}

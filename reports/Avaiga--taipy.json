@@ -1,0 +1,138 @@
+{
+  "version": 4,
+  "repo": "Avaiga/taipy",
+  "sample_scope": "Search API per label (closed, updated desc, paced 2.2s, 403 retry): good first issue=54, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0. Union=54 (>=8, no fallback). Newest 20 sampled: 2846,2609,2523,588,2371,2322,398,2141,2142,555,1968,693,1853,1357,1593,467,453,1292,1586,393 (updated 2026-04-02 to 2024-07-10). Per issue read all comments, ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED timeline, assignees, and every cross-referenced/mentioned PR in Avaiga/taipy (plus noting taipy-doc cross-refs).",
+  "sampled_issue_numbers": [2846, 2609, 2523, 588, 2371, 2322, 398, 2141, 2142, 555, 1968, 693, 1853, 1357, 1593, 467, 453, 1292, 1586, 393],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel adalah klaim manual di komentar kepada maintainer manusia, bukan bot assign: newcomer berkomentar minta ditugaskan (mis. pada #1853, #2609, #398), maintainer seperti FlorianJacta, jrobinAV, atau FredLL-Avaiga lalu me-assign secara manual, kadang ke penanya pertama (#1853 THEBOSS0369) dan kadang ke banyak orang sekaligus (#1968 sampai enam assignee, #588 dan #2142 berganti-ganti). Gerbang kerasnya adalah bot github-actions: setelah 14 hari tanpa aktivitas issue diberi label '🥶Waiting for contributor' dan 14 hari berikutnya assignee dicabut otomatis, yang menenggelamkan banyak klaim (#2609 jackherbst0 lalu Roxamir, #398 urutan sqrt676/ranjanmangla1/NILAY1556/SaiNivedh26 sebelum sohamkumar05 berhasil, #453 chialiotta dua kali). PR yang terhubung dengan Closes/Resolves #N lalu di-merge oleh core (jrobinAV, FredLL-Avaiga, FabienLelaquais) dan issue ditutup core tak lama kemudian adalah rantai sukses yang terverifikasi. Namun assignee bukan jaminan: pada #693 Rishi-0007 menang lewat @quest-bot embark dan PR tanpa pernah menjadi assignee resmi (Paulie-Aditya yang ditugaskan), pada #2141 PR philliparaujo yang ditugaskan tidak ter-merge dan digantikan PR namnguyen20999, dan pada #2371/#453/#2322 core mengambil alih setelah kontributor pendahulu di-unassign bot. quest-bot pada episode Hacktoberfest Oktober 2024 secara eksplisit menyatakan embark 'bukan assignment', jadi tidak boleh dibaca sebagai klaim resmi.",
+  "how_take": {
+    "claim": "Komentar bebas di issue meminta assignment, ditujukan ke maintainer yang aktif (FlorianJacta, jrobinAV, FredLL-Avaiga). Contoh sukses: THEBOSS0369 di #1853 'Can i work on this issue?' dan sohamkumar05 di #398 yang sekaligus mempertanyakan apakah issue masih perlu dikerjakan. Pada #693/#588 juga ada jalur quest-bot '@quest-bot embark' saat Hacktoberfest, tetapi bot sendiri menegaskan itu bukan assignment. Klaim tanpa assign tidak otomatis ditolak—PR yang kuat tetap bisa menang (#693).",
+    "assign": "Manual oleh maintainer manusia setelah komentar klaim; tidak ada bot assign (selain quest-bot yang bukan penugasan). Kebijakan longgar dan tidak konsisten: kadang hanya penanya pertama (#1853), kadang banyak assignee simultan (#1968), kadang assignee diganti berantai oleh bot inaktivitas. Bot github-actions memberi label '🥶Waiting for contributor' setelah 14 hari sunyi dan meng-unassign 14 hari sesudahnya; komentar atau PR terhubung yang menyebut issue menghentikan jam itu. Maintainer juga menolak klaim baru bila sudah ada assignee aktif (#2609 ke Priyanshi248).",
+    "pr": "PR harus menyebut/menutup issue (template dengan 'Closes #N'/'Resolves #N'/'Fixes #N', mis. #1853 PR 2018, #2523 PR 2542). Merge dilakukan core, bukan self-merge kontributor eksternal: jrobinAV/FredLL-Avaiga/FabienLelaquais yang me-merge PR eksternal. Balapan PR nyata: #2609 tiga PR berurutan (2675, 2705 tidak ter-merge; 2738 ter-merge), #1968 empat PR (1970/1973/1998 gagal, 2046 ter-merge), #2141 PR assignee resmi kalah dari PR orang lain. PR yang ditinggalkan >14 hari tanpa aktivitas ikut mati bersama assignment-nya.",
+    "close": "Issue umumnya ditutup maintainer/core di sekitar waktu merge PR pemenang (#2523, #1853, #1357 ditutup dengan komentar 'It is done thanks to @AdityaS8804'). Ditutup tidak selalu berarti PR eksternal yang menang: #555 ditutup FabienLelaquais karena menolak basis library deprecated setelah PR BaunaBadmosh tak ter-merge, #2371/#453/#2322 diselesaikan PR self-merge core (FredLL-Avaiga PR 2847/2506/1719, trgiangdo PR 2423) setelah kontributor sebelumnya gugur oleh bot, dan #1593 ditutup setelah PR di repo taipy-doc. Penutupan oleh bot hanya berupa unassignment, bukan penutupan issue di sampel ini."
+  },
+  "successful_claims": [
+    {
+      "author_login": "THEBOSS0369",
+      "quote": "Hey @FredLL-Avaiga ! Can i work on this issue? Thanks!",
+      "issue_number": 1853,
+      "issue_url": "https://github.com/Avaiga/taipy/issues/1853",
+      "pr_number": 2018,
+      "pr_url": "https://github.com/Avaiga/taipy/pull/2018"
+    },
+    {
+      "author_login": "pranshugupta01",
+      "quote": "hey there, I would like to help with this issue if possible!",
+      "issue_number": 2523,
+      "issue_url": "https://github.com/Avaiga/taipy/issues/2523",
+      "pr_number": 2542,
+      "pr_url": "https://github.com/Avaiga/taipy/pull/2542"
+    },
+    {
+      "author_login": "AdityaS8804",
+      "quote": "Hey, I'd like to contribute to this. Is it still open?",
+      "issue_number": 1357,
+      "issue_url": "https://github.com/Avaiga/taipy/issues/1357",
+      "pr_number": 1903,
+      "pr_url": "https://github.com/Avaiga/taipy/pull/1903"
+    },
+    {
+      "author_login": "sohamkumar05",
+      "quote": "Also, I would like to take this issue if requirements are yet to be fulfilled.",
+      "issue_number": 398,
+      "issue_url": "https://github.com/Avaiga/taipy/issues/398",
+      "pr_number": 2296,
+      "pr_url": "https://github.com/Avaiga/taipy/pull/2296"
+    },
+    {
+      "author_login": "maniixh",
+      "quote": "i do like to take on this issue please assign it to me!",
+      "issue_number": 1968,
+      "issue_url": "https://github.com/Avaiga/taipy/issues/1968",
+      "pr_number": 2046,
+      "pr_url": "https://github.com/Avaiga/taipy/pull/2046"
+    },
+    {
+      "author_login": "nunoferna",
+      "quote": "Hi, I would like to work on this issue!",
+      "issue_number": 588,
+      "issue_url": "https://github.com/Avaiga/taipy/issues/588",
+      "pr_number": 2507,
+      "pr_url": "https://github.com/Avaiga/taipy/pull/2507"
+    },
+    {
+      "author_login": "kartik912",
+      "quote": "hello,\ni am trying to find my first contribution to work on. it  would be great if you can assign me this",
+      "issue_number": 2609,
+      "issue_url": "https://github.com/Avaiga/taipy/issues/2609",
+      "pr_number": 2738,
+      "pr_url": "https://github.com/Avaiga/taipy/pull/2738"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "jackherbst0",
+      "quote": "Hello! I would like to contribute, may I be assigned to this issue?",
+      "issue_number": 2609,
+      "issue_url": "https://github.com/Avaiga/taipy/issues/2609",
+      "outcome": "Di-assign, PR 2675 tidak ter-merge, lalu di-unassign otomatis bot github-actions setelah label Waiting for contributor; digantikan Roxamir lalu kartik912."
+    },
+    {
+      "author_login": "Roxamir",
+      "quote": "I would like to take on this issue as my first contribution to a large open source project.",
+      "issue_number": 2609,
+      "issue_url": "https://github.com/Avaiga/taipy/issues/2609",
+      "outcome": "Di-assign oleh author issue, PR 2705 tidak ter-merge, di-unassign otomatis bot setelah 14+14 hari."
+    },
+    {
+      "author_login": "ChamaliVishmani",
+      "quote": "Hi is anyone working on this issue? If not, can I start working on this?",
+      "issue_number": 2371,
+      "issue_url": "https://github.com/Avaiga/taipy/issues/2371",
+      "outcome": "Di-assign dan melapor stuck meminta guidance, lalu di-unassign bot; issue diselesaikan PR self-merge FredLL-Avaiga (2506), bukan PR-nya."
+    },
+    {
+      "author_login": "BaunaBadmosh",
+      "quote": "i would like to work on this",
+      "issue_number": 555,
+      "issue_url": "https://github.com/Avaiga/taipy/issues/555",
+      "outcome": "Di-assign, PR 1886 tidak ter-merge, di-unassign bot; issue ditutup core dengan alasan tidak mau berbasis library deprecated, bukan karena PR-nya."
+    },
+    {
+      "author_login": "chialiotta",
+      "quote": "Hello, I just created a pr for this issue, could I please be assigned to this issue?",
+      "issue_number": 453,
+      "issue_url": "https://github.com/Avaiga/taipy/issues/453",
+      "outcome": "PR 1085 dibuat sebelum assign lalu ia di-assign, tetapi di-unassign bot dua kali; PR tidak ter-merge dan FredLL-Avaiga menyelesaikan lewat PR self-merge 1719 dengan ucapan terima kasih atas kerja awalnya."
+    },
+    {
+      "author_login": "sqrt676",
+      "quote": "Can i help out here ?",
+      "issue_number": 398,
+      "issue_url": "https://github.com/Avaiga/taipy/issues/398",
+      "outcome": "Di-assign trgiangdo, ditanya update tanpa respons berarti, lalu dicabut assignment-nya; tiga kontributor berikutnya juga gugur sebelum sohamkumar05 berhasil."
+    },
+    {
+      "author_login": "philliparaujo",
+      "quote": "Hi, could you please assign me to this issue?",
+      "issue_number": 2141,
+      "issue_url": "https://github.com/Avaiga/taipy/issues/2141",
+      "outcome": "Di-assign resmi oleh FlorianJacta, PR 2309 tidak ter-merge; PR namnguyen20999 (2318, self-merge) yang menutup rangkaian, sehingga assignee resmi kalah balapan PR."
+    }
+  ],
+  "steps": [
+    "Klaim di komentar issue dengan menyebut maintainer aktif (FlorianJacta/jrobinAV/FredLL-Avaiga) dan tanyakan assignment secara eksplisit; penanya pertama cenderung diprioritaskan bila maintainer sedang memproses antrean (#1853), tetapi jangan klaim issue yang sudah ada assignee aktif (#2609).",
+    "Perlakukan assignment sebagai jam 14 hari: bot github-actions memberi label '🥶Waiting for contributor' setelah 14 hari sunyi dan meng-unassign 14 hari kemudian. Komentari progres atau buka PR terhubung sebelum tenggat itu setiap kali (contoh kegagalan berantai di #398 dan #2609).",
+    "Buka PR yang secara eksplisit menyebut issue dengan Closes/Resolves/Fixes #N memakai template repo; PR yang tidak terhubung berisiko tidak dihitung sebagai aktivitas penyelamat assignment menurut pesan bot.",
+    "Jangan bersandar pada status assignee: beberapa issue punya banyak assignee sekaligus (#1968) dan PR non-assignee bisa menang (#693 Rishi-0007 via quest-bot). Yang menentukan adalah PR yang ter-merge oleh core, jadi responsif terhadap review maintainer di PR lebih penting daripada sekadar ditugaskan.",
+    "Bila satu PR ditolak/ditinggalkan, jalur realistis berikutnya adalah menunggu assignment dibebaskan bot lalu ikut antrean klaim berikutnya, bukan membuka PR duplikat diam-diam—pola #2609 dan #1968 menunjukkan core me-merge satu PR pemenang setelah PR-PR sebelumnya gugur."
+  ],
+  "caveats": [
+    "Sampel 'updated desc' miring ke issue lama yang hidup lagi karena bot/guardian (mis. #588 dibuka 2023 dan ditutup 2025, #398 dari 2022); klaim dominan bisa dibaca sebagai pola Oct-2024 Hacktoberfest-era, bukan onboarding 2026.",
+    "Core self-merge dikecualikan dari successful_claims: FredLL-Avaiga (PR 2847, 2506, 1719, 1681), FabienLelaquais (2346), trgiangdo (2423, 1697, 1480), dinhlongviolin1 (1684), namnguyen20999 (2318) author==merged_by sehingga tidak dihitung sebagai klaim eksternal; status core sebagian disimpulkan dari perilaku merger/assigner dan association MEMBER untuk FredLL/Fabien/jrobinAV.",
+    "Rishi-0007 pada #693 adalah pemenang PR tanpa pernah menjadi assignee GitHub (hanya @quest-bot embark yang dinyatakan bot bukan assignment), sehingga tidak dimasukkan ke successful_claims agar tidak mengarang rantai claim->assign; dicatat di narrative/how_take.",
+    "Issue #1593 diselesaikan lewat PR repo taipy-doc (1144), bukan PR Avaiga/taipy, sehingga tidak dimasukkan sebagai successful_claim dengan pr_url repo ini; cross-repo PR pada timeline (#1232 taipy-doc di #2371, #1087 di #1292, #1043 di #393) juga dikecualikan sebagai bukti resolusi repo ini.",
+    "Pada #588 PR JeevaRamanathan 2159 ter-merge tetapi issue dibuka lagi dan resolusi akhir memakai PR nunoferna 2507, jadi hanya nunoferna yang dihitung sukses; PR 2159 yang ter-merge tidak otomatis berarti issue selesai.",
+    "Tidak ada label beginner selain 'good first issue' yang terisi (9 label lain nol), jadi generalisasi ke jalur label lain di repo ini tidak terverifikasi dari sampel ini."
+  ]
+}

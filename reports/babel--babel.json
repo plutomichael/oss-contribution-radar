@@ -1,0 +1,285 @@
+{
+  "version": 4,
+  "repo": "babel/babel",
+  "sample_scope": "Labelled (bukan fallback): Search API `repo:babel/babel is:issue is:closed label:\"<label>\" sort:updated-desc per_page=20`, pace 2.2s + retry 403/429. Total_count: good first issue=198, help wanted=139, good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter=0. Union labelled >=8 sehingga diambil 20 union terbaru: 10 berlabel good first issue (#11499,#17227,#16604,#16435,#15940,#15894,#15493,#13702,#14871,#14418) dan 10 help-wanted saja (#14917,#5718,#16500,#11877,#6258,#13462,#10869,#9894,#5261,#8919). Updated pada sampel ini didistorsi label `outdated` github-actions[bot] ~3 bulan setelah close, jadi urutan = updated terbaru, bukan closed terbaru.",
+  "sampled_issue_numbers": [
+    14917,
+    5718,
+    11499,
+    17227,
+    16500,
+    11877,
+    16604,
+    16435,
+    15940,
+    15894,
+    6258,
+    13462,
+    15493,
+    13702,
+    10869,
+    14871,
+    9894,
+    5261,
+    14418,
+    8919
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan terbelah dua. (a) Klaim verbal lalu MEMBER meng-assign itu ritual resmi yang hidup di babel: pada 11/20 issue ada event ASSIGNED (actor-nya nicolo-ribaudo/existentialism/kaicataldo/JLHwung/liuxingbaoyu), sering disertai template maintainer yang menunjuk file sumber persis dan lokasi fixture test — dan bila pointer-nya sepresisi itu claimant selesai dalam 1–4 hari (sossost #16435→PR#16440, H0onnn #16604→PR#16613, r-frolov #17227→PR#17231). Namun hanya 4 dari assignee newcomer yang PR-nya sendiri merged (#11499 penguingovernor sebagai assignee KETIGA setelah karansapolia mundur tanpa PR dan iosh PR #11629-nya closed unmerged); sisanya stagnan lalu superseded: ameenshake #11877 di-assign 2021 dan masih assignee saat ditutup 2024 oleh PR slatereax yang tidak pernah di-assign, KShivendu #13462 di-assign lalu ditutup outdated tanpa PR, ChaitanyaGadodia #13702 PR #13743-nya closed unmerged bersamaan dengan merge Harpica, reporter-assignee blaumeise20 #14418 dan snitin315 #15940 tidak menghasilkan PR terminal (masing-masing diperbaiki #14648 / PR colinaaa #16071). (b) Pada 9/20 issue tidak ada ASSIGNED sama sekali (antara lain #5718,#6258,#8919,#9894,#5261,#15493,#15894,#16500) dan pemenangnya justru yang langsung membuka PR penaut: magic-akari #15493 (PR dibuka hari yang sama dengan komentar teknisnya), yukukotani #15894, oceandrama #14871 (menawarkan bantuan saat AnmolBansalDEV masih assignee, lalu di-unassign), Harpica #13702, slatereax #11877, colinaaa #15940 — tidak satu pun melalui assign. Umbrella #16500 adalah varian ketiga: klaim per-slice di komentar (SukkaW Objects/Async/Other/For-of, Zzzen class fields, coelhucas Reflection, amjed-98 classes/TDZ/modules/legacy/subclasses, blakewilson Arrays) tanpa event ASSIGNED, ditutup setelah ~14 PR slice merged; satu slice amjed-98 #16526 closed unmerged lalu diganti #16527 miliknya sendiri. PR macet yang menonjol: ajaymathur #6258 (#6308 & #7038 tidak pernah merged, issue menunggu 2017–2023), alexkunin #5261 WIP #11991 closed unmerged saat PR core liuxingbaoyu #14950 merged, Develop-KIM #14917 PR #18125 closed unmerged. Tidak ada reporter-fix terminal: reporter yang mengklaim (#14418,#15940,#14917 NullVoxPopuli yang menutup sendiri sambil menunjuk ef4/decorator-transforms, #5718 philiiiiiipp yang hanya berdiskusi) semuanya gagal/superseded. Bot tidak pernah claim/assign/close secara substantif: babel-bot hanya menyapa di tiap issue baru dan github-actions[bot] hanya menempel label outdated setelah close; dependabot/kodiakhq hanya noise cross-reference repo lain. Dikeluarkan dari klaim sukses: core self-merge JLHwung #11774 (author=merged_by, follow-up #11499), PR MEMBER liuxingbaoyu #14950→#5261, #15233→#10869 (self-assign sesudah close oleh JLHwung), dan slice #16540→#16500; close/merge hampir selalu dilakukan core nicolo-ribaudo/liuxingbaoyu/JLHwung.",
+  "how_take": {
+    "claim": "Klaim tekstual di komentar issue adalah gerbang resmi: maintainer menjawab klaim itu sebelum assign apa pun (mis. nicolo-ribaudo pada #16435/#16604/#17227, existentialism 'it's yours!' pada #11499). Klaim baru kuat bila maintainer membalas dengan pointer file+test; klaim templatis generik (LeonxLJX pada #5718 & #14917) diabaikan total. Pada issue tanpa ASSIGNED (#15493,#15894,#16500) klaim slice spesifik di komentar juga diakui maintainer ('They are yours').",
+    "assign": "Assign dilakukan MEMBER atas klaim, bukan sebaliknya: timeline #11499/#15940 menunjukkan rantai assign→unassign→assign ulang oleh nicolo-ribaudo saat assignee mundur. Tanpa event ASSIGNED pun PR langsung tetap sah dan sering menang — jadi assign adalah proteksi dari tabrakan, bukan syarat merge. Jangan klaim ulang issue yang masih punya assignee aktif; rantai #15940 hanya bergerak setelah tiap assignee melepaskan diri secara eksplisit di komentar.",
+    "pr": "PR penaut dengan template repo (`Fixes #N` / `Part of #N` untuk slice), base main, dan fixture test di packages/<pkg>/test/fixtures adalah pola pemenang; PR #14923 oceandrama bahkan menyertakan tabel template lengkap. PR yang merged hampir selalu di-merge MEMBER (nicolo-ribaudo/JLHwung/liuxingbaoyu) — butuh dua approval sesuai template CONTRIBUTING. PR WIP/tanpa tindak-lanjut review (#11991, #6308, #13743, #18125) berakhir closed unmerged, sering baru resmi ditutup bertahun-tahun kemudian.",
+    "close": "Issue ditutup manusia core (nicolo-ribaudo paling sering, lalu JLHwung/liuxingbaoyu) tepat saat PR penutup merged, atau dengan komentar 'fixed in #...' / 'closed as outdated' bila ditolak/stale (#9894,#13462,#8919). Reporter menutup sendiri hanya pada #14917 (menyerah ke alat eksternal). Setelah close, github-actions[bot] menempel `outdated` — jangan dibaca sebagai aktivitas penyelesaian."
+  },
+  "successful_claims": [
+    {
+      "author_login": "penguingovernor",
+      "quote": "Is this still available to pickup ? (:",
+      "issue_number": 11499,
+      "issue_url": "https://github.com/babel/babel/issues/11499",
+      "pr_number": 11722,
+      "pr_url": "https://github.com/babel/babel/pull/11722"
+    },
+    {
+      "author_login": "slatereax",
+      "quote": "It seems that there is no work being done on this issue, so I decided to try to figure it out. I apologize if I'm wrong.",
+      "issue_number": 11877,
+      "issue_url": "https://github.com/babel/babel/issues/11877",
+      "pr_number": 16642,
+      "pr_url": "https://github.com/babel/babel/pull/16642"
+    },
+    {
+      "author_login": "Harpica",
+      "quote": "I tried to solve this issue (pr https://github.com/babel/babel/pull/15423 )",
+      "issue_number": 13702,
+      "issue_url": "https://github.com/babel/babel/issues/13702",
+      "pr_number": 15423,
+      "pr_url": "https://github.com/babel/babel/pull/15423"
+    },
+    {
+      "author_login": "oceandrama",
+      "quote": "@nicolo-ribaudo I could help with this issue, if @AnmolBansalDEV doesn't mind",
+      "issue_number": 14871,
+      "issue_url": "https://github.com/babel/babel/issues/14871",
+      "pr_number": 14923,
+      "pr_url": "https://github.com/babel/babel/pull/14923"
+    },
+    {
+      "author_login": "magic-akari",
+      "quote": "It is unsafe to remove imports that have not been manually marked with a type by the user, given the absence of cross-file type information.",
+      "issue_number": 15493,
+      "issue_url": "https://github.com/babel/babel/issues/15493",
+      "pr_number": 15494,
+      "pr_url": "https://github.com/babel/babel/pull/15494"
+    },
+    {
+      "author_login": "yukukotani",
+      "quote": "I'm going to work on Named and Anonymous Tuple Elements",
+      "issue_number": 15894,
+      "issue_url": "https://github.com/babel/babel/issues/15894",
+      "pr_number": 15896,
+      "pr_url": "https://github.com/babel/babel/pull/15896"
+    },
+    {
+      "author_login": "colinaaa",
+      "quote": "Strip type-only TS namespaces",
+      "issue_number": 15940,
+      "issue_url": "https://github.com/babel/babel/issues/15940",
+      "pr_number": 16071,
+      "pr_url": "https://github.com/babel/babel/pull/16071"
+    },
+    {
+      "author_login": "sossost",
+      "quote": "I would like to solve this problem. Is it possible?",
+      "issue_number": 16435,
+      "issue_url": "https://github.com/babel/babel/issues/16435",
+      "pr_number": 16440,
+      "pr_url": "https://github.com/babel/babel/pull/16440"
+    },
+    {
+      "author_login": "SukkaW",
+      "quote": "I am going to work on `Objects` first!",
+      "issue_number": 16500,
+      "issue_url": "https://github.com/babel/babel/issues/16500",
+      "pr_number": 16505,
+      "pr_url": "https://github.com/babel/babel/pull/16505"
+    },
+    {
+      "author_login": "Zzzen",
+      "quote": "`Class fields` please!",
+      "issue_number": 16500,
+      "issue_url": "https://github.com/babel/babel/issues/16500",
+      "pr_number": 16506,
+      "pr_url": "https://github.com/babel/babel/pull/16506"
+    },
+    {
+      "author_login": "amjed-98",
+      "quote": "can I have `Classes` ?",
+      "issue_number": 16500,
+      "issue_url": "https://github.com/babel/babel/issues/16500",
+      "pr_number": 16511,
+      "pr_url": "https://github.com/babel/babel/pull/16511"
+    },
+    {
+      "author_login": "blakewilson",
+      "quote": "I'm down to help out with `Arrays`!",
+      "issue_number": 16500,
+      "issue_url": "https://github.com/babel/babel/issues/16500",
+      "pr_number": 16518,
+      "pr_url": "https://github.com/babel/babel/pull/16518"
+    },
+    {
+      "author_login": "H0onnn",
+      "quote": "Hello, @nicolo-ribaudo ! Can I solve this problem?",
+      "issue_number": 16604,
+      "issue_url": "https://github.com/babel/babel/issues/16604",
+      "pr_number": 16613,
+      "pr_url": "https://github.com/babel/babel/pull/16613"
+    },
+    {
+      "author_login": "r-frolov",
+      "quote": "This is my first Babel issue. It would be great for me to work on this bug.",
+      "issue_number": 17227,
+      "issue_url": "https://github.com/babel/babel/issues/17227",
+      "pr_number": 17231,
+      "pr_url": "https://github.com/babel/babel/pull/17231"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "karansapolia",
+      "quote": "I would like to take this up.",
+      "issue_number": 11499,
+      "issue_url": "https://github.com/babel/babel/issues/11499",
+      "outcome": "Di-assign existentialism (+label claimed), lalu unassigned JLHwung setelah ia sendiri berkata belum bisa mengerjakan; claim berpindah ke iosh lalu penguingovernor yang PR-nya merged"
+    },
+    {
+      "author_login": "iosh",
+      "quote": "i want to try this.",
+      "issue_number": 11499,
+      "issue_url": "https://github.com/babel/babel/issues/11499",
+      "outcome": "Di-assign kaicataldo, PR #11629 closed unmerged; ia mundur karena sibuk kerja baru, di-unassign nicolo-ribaudo, lalu penguingovernor mengambil alih"
+    },
+    {
+      "author_login": "ameenshake",
+      "quote": "Looking to pick up my first issue. This appears to be within my capabilities. If there are no concerns, I will work on this :)",
+      "issue_number": 11877,
+      "issue_url": "https://github.com/babel/babel/issues/11877",
+      "outcome": "Di-assign JLHwung (2021-06-16) tetapi tidak ada PR darinya; tetap assignee terakhir saat issue ditutup 2024 oleh PR slatereax #16642 yang tidak pernah di-assign"
+    },
+    {
+      "author_login": "KShivendu",
+      "quote": "Is this task still valid? If yes, please assign it to me.",
+      "issue_number": 13462,
+      "issue_url": "https://github.com/babel/babel/issues/13462",
+      "outcome": "Di-assign nicolo-ribaudo dengan peringatan bug tidak konsisten & mungkin bug Jest, bukan Babel; tidak ada PR babel darinya, issue ditutup liuxingbaoyu sebagai outdated 2023"
+    },
+    {
+      "author_login": "ChaitanyaGadodia",
+      "quote": "Hi! Can I pick this bug?",
+      "issue_number": 13702,
+      "issue_url": "https://github.com/babel/babel/issues/13702",
+      "outcome": "Di-assign nicolo-ribaudo, PR #13743 miliknya closed unmerged 2023-03-14 bertepatan dengan merge-nya PR Harpica #15423; aimanjaffer & ozanhonamlioglu sempat ditahan/dijanjikan mengambil alih tanpa assign"
+    },
+    {
+      "author_login": "ajaymathur",
+      "quote": "Sounds nice. Can I please give it a shot and come back if I have any questions?",
+      "issue_number": 6258,
+      "issue_url": "https://github.com/babel/babel/issues/6258",
+      "outcome": "Tidak ada event ASSIGNED sama sekali — hanya label claimed oleh existentialism; PR #6308 dan #7038 keduanya closed unmerged, issue baru ditutup nicolo-ribaudo 2023 merujuk komentar penutupan #7038"
+    },
+    {
+      "author_login": "LeonxLJX",
+      "quote": "I'd like to take this one.",
+      "issue_number": 5718,
+      "issue_url": "https://github.com/babel/babel/issues/5718",
+      "outcome": "Klaim templatis 2026-09-02 tanpa assign/PR; empat hari kemudian JLHwung menutup issue sebagai sudah diperbaiki di #6280 lama"
+    },
+    {
+      "author_login": "LeonxLJX",
+      "quote": "I'd like to take this one.",
+      "issue_number": 14917,
+      "issue_url": "https://github.com/babel/babel/issues/14917",
+      "outcome": "Klaim templatis yang sama persis 2026-09-02 tanpa assign/PR; hari yang sama reporter NullVoxPopuli menutup issue sambil menunjuk alat eksternal ef4/decorator-transforms, setelah PR Develop-KIM #18125 closed unmerged"
+    },
+    {
+      "author_login": "blaumeise20",
+      "quote": "Wow, I forgot that. I will try to fix it as soon as I can!",
+      "issue_number": 14418,
+      "issue_url": "https://github.com/babel/babel/issues/14418",
+      "outcome": "Reporter yang langsung di-assign nicolo-ribaudo pada hari issue dibuat, tetapi tidak membuka PR; JLHwung menutup karena sudah diperbaiki PR lain #14648 setelah AnmolBansalDEV menyadarinya"
+    },
+    {
+      "author_login": "AnmolBansalDEV",
+      "quote": "Right now, I'm traveling, I'll start working on this issue next week.",
+      "issue_number": 14871,
+      "issue_url": "https://github.com/babel/babel/issues/14871",
+      "outcome": "Di-assign nicolo-ribaudo, lalu di-unassign liuxingbaoyu setelah oceandrama (yang menawarkan bantuan tanpa pernah di-assign) men-merge PR #14923"
+    },
+    {
+      "author_login": "snitin315",
+      "quote": "@nicolo-ribaudo not as of now. Feel free to  pick this up.",
+      "issue_number": 15940,
+      "issue_url": "https://github.com/babel/babel/issues/15940",
+      "outcome": "Reporter sekaligus assignee pertama; dilepas nicolo-ribaudo setelah ia menyatakan tidak sedang mengerjakan, rantai klaim berlanjut tanpa hasil"
+    },
+    {
+      "author_login": "onesquarepeg",
+      "quote": "hey there can I pick this up?",
+      "issue_number": 15940,
+      "issue_url": "https://github.com/babel/babel/issues/15940",
+      "outcome": "Di-assign nicolo-ribaudo, keesokan harinya menyerahkan ke CheadleCheadle di komentar dan di-unassign liuxingbaoyu; tidak ada PR darinya"
+    },
+    {
+      "author_login": "CheadleCheadle",
+      "quote": "I could try taking a stab at it if niftytyro isn't working on it anymore!",
+      "issue_number": 15940,
+      "issue_url": "https://github.com/babel/babel/issues/15940",
+      "outcome": "Assignee terakhir di snapshot, tetapi PR yang menutup issue adalah milik colinaaa #16071 yang tidak pernah klaim/assign di komentar"
+    },
+    {
+      "author_login": "ShiviTripathi13",
+      "quote": "Is this issue still open, if yes, please assign it to me.",
+      "issue_number": 15894,
+      "issue_url": "https://github.com/babel/babel/issues/15894",
+      "outcome": "Meminta assign 2023-09-23; liuxingbaoyu menjawab semua sudah selesai — PR yukukotani #15896 merged hari berikutnya dan issue ditutup"
+    },
+    {
+      "author_login": "arslivinski",
+      "quote": "I would like to work on the `For-of`.",
+      "issue_number": 16500,
+      "issue_url": "https://github.com/babel/babel/issues/16500",
+      "outcome": "Slice For-of diberikan nicolo-ribaudo secara komentar (tanpa event ASSIGNED), lalu dilepas sendiri karena tidak punya waktu; diambil alih SukkaW dan selesai di #16585"
+    },
+    {
+      "author_login": "rhpijnacker",
+      "quote": "I'm willing to create a patch for this, but I do not see a proper solution to this",
+      "issue_number": 5261,
+      "issue_url": "https://github.com/babel/babel/issues/5261",
+      "outcome": "Diagnosis panjang tanpa assign/PR darinya; PR WIP berikutnya dari alexkunin #11991 juga closed unmerged, issue akhirnya ditutup oleh PR core liuxingbaoyu #14950"
+    },
+    {
+      "author_login": "TomasHubelbauer",
+      "quote": "I am! Could you please break it down for me though",
+      "issue_number": 10869,
+      "issue_url": "https://github.com/babel/babel/issues/10869",
+      "outcome": "Reporter menerima penjelasan panjang jridgewell dan menyatakan akan mengerjakan, tetapi tidak pernah membuka PR; setahun kemudian liuxingbaoyu (MEMBER) self-assign setelah close dan menyelesaikan lewat PR #15233"
+    }
+  ],
+  "steps": [
+    "Komentari klaim singkat di issue dan tunggu balasan MEMBER — di babel assign adalah respons maintainer atas klaim (nicolo-ribaudo/JLHwung/existentialism), sering dibarengi label `claimed` dan template langkah pertama-kontribusi; bila maintainer memberi pointer file sumber + lokasi fixture test, kerjakan persis itu (pola sukses #16435/#16604/#17227 selesai 1–4 hari).",
+    "Cek timeline ASSIGNED/UNASSIGNED sebelum mengklaim: bila ada assignee aktif, minta izin/melepas secara eksplisit seperti rantai #15940 (snitin315→onesquarepeg→CheadleCheadle) dan #11499; jangan diam-diam menimpa — tetapi bila assignee stagnan bertahun-tahun (ameenshake #11877), PR langsung tanpa assign tetap diterima (slatereax #16642).",
+    "Bila dilepas/diganggu waktu, nyatakan mundur segera di komentar: pelepasan eksplisit karansapolia (#11499) dan iosh membuat issue bisa di-assign ulang dalam hitungan hari, sedangkan assign yang dibiarkan menggantung (#13702 ChaitanyaGadodia, #13462 KShivendu) berakhir superseded/outdated tanpa PR.",
+    "Untuk umbrella slice seperti #16500, klaim nama slice-nya secara eksplisit di komentar (Objects, Arrays, Class fields, For-of) dan judul PR mengikuti pola '[helpers TS conversion] <slice>' dengan `Part of #16500` — maintainer membagi slice lewat komentar, bukan event ASSIGNED.",
+    "Bootstrap sesuai template maintainer babel: `yarn && make bootstrap`, lalu `make watch`/`make build` saat mengubah file, dan taruh test regresi di fixtures paket terkait (parser: packages/babel-parser/test, syntax-typescript: packages/babel-plugin-syntax-typescript/test/fixtures dengan folder mis. `dts/enabled` seperti arahan #14871).",
+    "Kirim PR dengan template lengkap (`Fixes #N`, Patch/Minor/Major, Tests Added) sejak awal dan responsif terhadap review dua approval core — PR pemenang di sampel (#16440,#16613,#17231,#15494,#15896) adalah PR pertama yang menautkan issue secara eksplisit, bukan klaim verbal terpanjang."
+  ],
+  "caveats": [
+    "Label beginner lain (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter) total_count=0 di Search API; dua label sempat kena 403 rate-limit dan baru terverifikasi 0 setelah retry sesuai jeda reset — angka 198 good first issue dan 139 help wanted adalah total_count per label yang berhasil.",
+    "Sort updated-desc terdistorsi: hampir semua issue tua di sampel punya updated_at = tanggal github-actions[bot] menempel label `outdated` (~3 bulan pasca-close), sehingga '20 terbaru' lebih mencerminkan gelombang penutupan lama (issue 2017–2025) daripada issue beginner terkini.",
+    "Timeline & komentar diambil per_page=100 (terbesar #16500: 81 event, 25 komentar) sehingga tidak ada halaman lanjutan yang terlewat; cross-reference ke repo lain (mis. PR asing #76/#616/#2538/#29429 yang 404 via pulls API babel) diperlakukan sebagai noise dan tidak dinilai sebagai PR babel.",
+    "Penentuan 'core' memakai author_association MEMBER/COLLABORATOR + pola merged_by/actor penutup; JLHwung berasosiasi CONTRIBUTOR di API tetapi berfungsi sebagai core resolver (menutup & mem-merge banyak issue) sehingga PR self-merge-nya #11774 dikeluarkan dari klaim sukses newcomer.",
+    "Satu issue umbrella (#16500) menyumbang 4 entri sukses — jumlah entri sukses bukan jumlah issue; dan 'conclusion' issue #5718 merujuk PR lama #6280 yang tidak muncul sebagai cross-reference timeline, jadi klaim LeonxLJX dinilai gagal dari tidak adanya assign/PR padanya, bukan dari isi #6280."
+  ]
+}

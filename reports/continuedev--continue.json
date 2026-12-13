@@ -1,0 +1,139 @@
+{
+  "version": 4,
+  "repo": "continuedev/continue",
+  "sample_scope": "Search API repo:continuedev/continue is:issue is:closed sort=updated desc per_page=30 pacing 2.2 dtk retry 403: good-first-issue total_count=107 (30 item halaman pertama); good first issue, beginner-friendly, easy, easy pickings, first-timers-only, starter =0; beginner dan help wanted sempat HTTP 403 berulang lalu tercatat 0 pada retry sehingga tidak andal tetapi tidak mengubah ambang karena good-first-issue sendiri >=8. Dedup labelled=30, diambil 20 terbaru updated desc; fallback newest-20-closed-overall tidak dipakai.",
+  "sampled_issue_numbers": [
+    5992,
+    5457,
+    2767,
+    9249,
+    3589,
+    6215,
+    7429,
+    3998,
+    6562,
+    5561,
+    6075,
+    5037,
+    5115,
+    2651,
+    8683,
+    5736,
+    6749,
+    6643,
+    4900,
+    5045
+  ],
+  "confidence": "high untuk 20 issue tersampel (semua komentar, timeline ASSIGNED/UNCLOSED/CLOSED/CROSS_REFERENCED, assignees, detail PR cross-ref dibaca; PR #8750 untuk #6749 yang hanya disebut di komentar penutup juga diverifikasi terpisah sebagai merged oleh AlanNggg); medium untuk generalisasi karena label efektif hanya good-first-issue, periode 2024-2026, dan komentar bot masa depan 2026 menunjukkan repo tidak lagi aktif dirawat pada akhir sampel.",
+  "narrative": "Pola dominan BUKAN claim->assign->PR: sestinj meng-assign anggota core (sestinj/RomneyDa/Patrick-Erichsen/tomasz-stefaniak, kemudian bdougie) dalam hitungan detik sejak issue dibuat pada hampir semua sampel, labels good-first-issue sering dipasang belakangan oleh core (Patrick-Erichsen #5457/#5037/#5115/#2651/#6643, tomasz-stefaniak #3998/#6562/#6075/#6749, RomneyDa #9249/#5561, sestinj #4900/#5045), dan assignment itu tidak pernah dipindahkan ke pengklaim eksternal kecuali #2767. Dari 20 issue, 11 ditutup github-actions[bot] sebagai stale tanpa fix (5992,2767,7429,3998,6562,5037,5115,5736,6643,4900,5045), 8 ditutup manual RomneyDa dan 1 Patrick-Erichsen. Klaim eksplisit eksternal yang berujung PR-nya sendiri dimerge hanya 1: Olyray #5561. Sebaliknya PR-pertama tanpa komentar klaim adalah jalur sukses eksternal utama: hiepau1231 #3589/#10612, joaquinhuigomez #9249/#11523 (menggantikan PR reporter jackccrawford #9253 yang closed tak-merge karena head repo terhapus), yumosx #6215/#9551 (komentarnya hanya pengumuman sesudah PR), AlanNggg #6749/#8750 (hanya disebut RomneyDa di komentar penutup, tanpa cross-ref timeline). PR reporter-fix yang gagal: jackccrawford #9249/#9253 di atas. PR stuck/tak-merge: AyRickk #5992 #8900+#8901 (8901 ditutup RomneyDa sebagai stale 2026-02-03), paulnegz #6215/#6884, su0as #6075 #6822+#7362 (keduanya closed 2025-08-24; issue lalu ditutup RomneyDa karena @docs context provider deprecated), continue[bot] #9249 #9254/#9256/#9257 docs bot. Core dikecualikan dari successful_claims: uinstinct (resolver tim) #5457/#5670 merged oleh Patrick-Erichsen, #2651/#8280 merged oleh RomneyDa, #8683/#8928 merged oleh RomneyDa, dan #5736/#5858 closed tak-merge; sestinj adalah reporter+assignee #5992/#5736 dan pemberi label/assign di hampir semua issue; RomneyDa/Patrick-Erichsen/bdougie adalah assignee core dan penutup manual. Bot: github-actions[bot] menutup 11 issue stale (bahkan #5045 sesudah reporter berkata 'Do not close'), continue[bot] membuat PR docs sendiri #9254/#9256/#9257 dan cross-ref noise, dosubot[bot] memasang label area/kind/os. Klaim gagal/superseded menonjol: sahilbhusari23 #2767 adalah satu-satunya klaim yang benar-benar di-assign sestinj lalu menghilang dan ditutup bot stale; mansiverma897993 #3589 mengklaim 2026-03-02 tetapi PR hiepau1231 yang dimerge; prakha #5037 justru diberitahu ghost 'you don't need to get assigned' lalu tak menghasilkan PR.",
+  "how_take": {
+    "claim": "Klaim eksternal bersifat komentar niat satu baris dan tidak mengunci issue maupun memindahkan assignment: 'Can I work on this ?' (#2767, dijawab sestinj dengan penugasan eksplisit — pengecualian langka), 'I am working on this issue !!' (#3589, tidak mencegah PR orang lain dimerge), 'Currently working on this.' (#5561, satu-satunya yang berujung merge miliknya). Pada #5037 ghost secara eksplisit berkata 'you don't need to get assigned to work on it' — jadi jangan menunggu assign; mayoritas resolver eksternal yang sukses bahkan tidak berkomentar klaim sama sekali.",
+    "assign": "Assignment adalah milik core sejak issue lahir: sestinj memasang assignee core dalam detik pertama (mis. RomneyDa pada #9249/#3589/#5561, Patrick-Erichsen pada #5037/#2651/#5736, dirinya sendiri pada #5992/#5457/#4900) dan bdougie mengambil alih beberapa assignee lama pada 2025-10-22 (#3998/#6562/#6749). Pengklaim eksternal hampir tidak pernah di-assign (#2767 sahilbhusari23 satu-satunya; buildwithricky #6643 meminta 'you can assign it to me' tetapi assignee tetap Patrick-Erichsen). Perlakukan assignment core sebagai penanda triage, bukan janji pengerjaan.",
+    "pr": "Jalur terbukti adalah PR-first yang merujuk issue: cross-ref timeline terbentuk saat PR dibuka/di-referensi (hiepau1231 #10612 untuk #3589, yumosx #9551 untuk #6215, joaquinhuigomez #11523 untuk #9249). Periksa dulu PR pendahulu yang stuck pada issue sama — #9253 reporter, #8900/#8901 AyRickk, #6884 paulnegz, #6822/#7362 su0as — dan komentar core yang memberi arah teknis persis (sestinj menunjuk ui options di core/index.d.ts dan gui/src/hooks/useSetup.ts pada #2767; Patrick-Erichsen menunjuk PR parsing thinking Ollama #3840 pada #5037; RomneyDa menyebut #9253 'certainly had some valid changes' dan meminta kontribusi piece-wise pada #9249). Merge dilakukan RomneyDa pada semua PR resolver eksternal tersampel.",
+    "close": "Issue yang benar-benar selesai ditutup manual RomneyDa dengan komentar 'Fixed by <PR>' (#3589, #5561, #6749, #9249) atau Patrick-Erichsen (#5457, bersamaan dengan merge #5670), kadang dengan jeda: PR #9551 merge 2026-02-03 tetapi #6215 baru ditutup RomneyDa 2026-03-24 dengan 'thanks for the fix!'. Jalur penutup terbesar justru bot stale: github-actions[bot] menutup 11/20 issue 90+10 hari tanpa aktivitas pelapor/penguat — komentar apa pun dari core/reporter sesudah label stale tidak selalu menyelamatkan (#5045 reporter berkata 'Do not close' tetapi tetap ditutup bot). Sesudah PR merge, tinggalkan komentar yang merujuk PR tersebut agar penutupan manual terjadi sebelum bot stale."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Olyray",
+      "quote": "Currently working on this.",
+      "issue_number": 5561,
+      "issue_url": "https://github.com/continuedev/continue/issues/5561",
+      "pr_number": 8404,
+      "pr_url": "https://github.com/continuedev/continue/pull/8404"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "sahilbhusari23",
+      "quote": "Can I work on this ?",
+      "issue_number": 2767,
+      "issue_url": "https://github.com/continuedev/continue/issues/2767",
+      "outcome": "Dijawab sestinj 'absolutely! I've just assigned you the issue' dengan arahan file persis, menjadi assignee resmi, tetapi tidak ada PR; issue ditutup github-actions[bot] sebagai stale 2025-03-17."
+    },
+    {
+      "author_login": "Iamshankhadeep",
+      "quote": "@sestinj I will be working on this issue next.",
+      "issue_number": 5992,
+      "issue_url": "https://github.com/continuedev/continue/issues/5992",
+      "outcome": "Tidak ada PR darinya; AyRickk yang membuka PR #8900/#8901, keduanya closed tanpa merge, lalu issue ditutup bot stale 2026-11-10."
+    },
+    {
+      "author_login": "AyRickk",
+      "quote": "Here is a PR for this request : https://github.com/continuedev/continue/pull/8901",
+      "issue_number": 5992,
+      "issue_url": "https://github.com/continuedev/continue/issues/5992",
+      "outcome": "PR-first tanpa klaim sebelumnya; PR #8901 (dan #8900) closed tanpa merge — RomneyDa menutup #8901 sebagai stale 2026-02-03 sambil mengakui solusinya bekerja; PR pengganti #12934 oleh vinaychauhannumber masih open."
+    },
+    {
+      "author_login": "Abdul-nazeer",
+      "quote": "I’d like to work on this issue.",
+      "issue_number": 5992,
+      "issue_url": "https://github.com/continuedev/continue/issues/5992",
+      "outcome": "Proposal pendekatan panjang tanpa PR yang ter-cross-reference; tidak ada tindak lanjut, issue ditutup bot stale."
+    },
+    {
+      "author_login": "mansiverma897993",
+      "quote": "I am working on this issue !!",
+      "issue_number": 3589,
+      "issue_url": "https://github.com/continuedev/continue/issues/3589",
+      "outcome": "Diklaim 2026-03-02, tetapi yang dimerge adalah PR-first hiepau1231 #10612 (2026-03-24) tanpa komentar klaim; tidak ada PR dari mansiverma897993."
+    },
+    {
+      "author_login": "sandyindia",
+      "quote": "I can open a small PR to pass the SSL/verification option through to the transport client",
+      "issue_number": 6215,
+      "issue_url": "https://github.com/continuedev/continue/issues/6215",
+      "outcome": "Komentar proposal PR ditarik sendiri ('please disregard my previous comment'); tidak ada PR darinya — yang dimerge yumosx #9551."
+    },
+    {
+      "author_login": "msudipta888",
+      "quote": "hey can i contribute in this problem",
+      "issue_number": 7429,
+      "issue_url": "https://github.com/continuedev/continue/issues/7429",
+      "outcome": "Tanpa PR dan tanpa respons assign dari core; issue ditutup bot stale 2026-02-13."
+    },
+    {
+      "author_login": "Jaiharishan",
+      "quote": "is anyone working on this issue? can I work on this issue?",
+      "issue_number": 7429,
+      "issue_url": "https://github.com/continuedev/continue/issues/7429",
+      "outcome": "Pertanyaan klaim kedua pada issue sama, juga tanpa PR; ditutup bot stale."
+    },
+    {
+      "author_login": "prakha",
+      "quote": "@Patrick-Erichsen can i work on this issue??",
+      "issue_number": 5037,
+      "issue_url": "https://github.com/continuedev/continue/issues/5037",
+      "outcome": "Diberi sinyal hijau ghost/Patrick-Erichsen ('you don't need to get assigned... just go ahead and work on it') dan diskusi teknis panjang dengan reporter, tetapi tidak ada PR; issue ditutup bot stale 2026-01-25."
+    },
+    {
+      "author_login": "buildwithricky",
+      "quote": "Hi, I am interested in working on this issue; you can assign it to me",
+      "issue_number": 6643,
+      "issue_url": "https://github.com/continuedev/continue/issues/6643",
+      "outcome": "Tidak pernah di-assign (assignee tetap Patrick-Erichsen), tidak ada PR, kontributor lain (vldF) bahkan tidak bisa mereproduksi; ditutup bot stale 2025-11-22."
+    },
+    {
+      "author_login": "jackccrawford",
+      "quote": "Thanks @RomneyDa !  Do you have a todo list for contributors?",
+      "issue_number": 9249,
+      "issue_url": "https://github.com/continuedev/continue/issues/9249",
+      "outcome": "Reporter-fix, bukan klaim: PR miliknya #9253 closed tanpa merge karena head repo terhapus (diakui RomneyDa 'certainly had some valid changes'); digantikan PR-first joaquinhuigomez #11523 yang dimerge."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: assignee pada sampel hampir selalu core yang dipasang sestinj dalam detik pertama sejak issue dibuat (RomneyDa #3589/#9249, Patrick-Erichsen #5037/#2651, sestinj #5992) dan hanya sekali dipindahkan ke pengklaim eksternal (#2767 ke sahilbhusari23, yang kemudian menghilang). Bila ingin menandai niat, tulis klaim satu baris ala Olyray (#5561) atau mansiverma897993 (#3589), tetapi bukti sampel menunjukkan klaim tidak mengunci apa pun — ghost pada #5037 bahkan menegaskan kamu tidak perlu di-assign untuk mulai bekerja.",
+    "Buka PR-first yang merujuk issue secara eksplisit, karena empat dari lima PR eksternal yang dimerge di sampel datang tanpa komentar klaim: hiepau1231 #10612 menambahkan template Qwen FIM di core/autocomplete/templating/AutocompleteTemplate.ts untuk #3589, yumosx #9551 menambahkan HTTPS agent untuk verifySsl=false pada transport MCP CLI untuk #6215, joaquinhuigomez #11523 menormalkan format pesan Ollama MCP untuk #9249. Cantumkan Fixes/Closes issue di body PR seperti pola #10612 dan #8404 agar cross-reference timeline terbentuk.",
+    "Sebelum menulis kode, baca PR pendahulu yang stuck pada issue yang sama dan jangan duplikasi: jackccrawford #9253 untuk #9249 justru dijadikan pijakan RomneyDa ('Open to contributions to expand on @jackccrawford's work, ideally piece-wise!'), sedangkan AyRickk #8900/#8901, paulnegz #6884, dan su0as #6822/#7362 semuanya closed tanpa merge — PR baru harus menyebut apa yang berbeda dari PR stuck itu (mis. vinaychauhannumber #12934 masih open untuk #5992 dengan pendekatan thinkTagName yang berbeda dari VllmOptions AyRickk).",
+    "Ikuti arahan titik-kode persis yang diberikan core di komentar issue, karena di repo ini maintainer memberi peta implementasi saat melabeli good-first-issue: sestinj menunjuk objek opsi ui di core/index.d.ts dan gui/src/hooks/useSetup.ts untuk #2767, Patrick-Erichsen menunjuk PR #3840 (parsing thinking Ollama) dan continuedev/openai-adapter untuk #5037, serta menyarankan passing requestOptions ke custom fetch untuk #5115 — pola resolver yang dimerge (#8404 replicate, #10612 autocomplete template) sama-sama menyentuh satu subsistem sempit sesuai arahan itu.",
+    "Arahkan PR ke reviewer tetapnya: RomneyDa adalah merged_by pada kelima PR resolver eksternal tersampel (#8404, #9551, #10612, #11523, #8750 via komentar penutupnya) dan menutup issue manual dengan 'Fixed by <PR>'; Patrick-Erichsen men-merge PR core #5670. Sesudah PR dimerge, beri komentar singkat yang merujuk PR merge — jeda nyata terjadi (#9551 merge 2026-02-03, #6215 baru ditutup 2026-03-24) dan tanpa aktivitas, github-actions[bot] menutup issue sebagai stale setelah 90+10 hari (11 dari 20 sampel), bahkan pada #5045 yang reporter-nya terang-terang berkata 'Do not close'."
+  ],
+  "caveats": [
+    "Label beginner dan help wanted sempat HTTP 403 (Search API rate limit) berulang kali sebelum tercatat 0 pada retry; tujuh label lain (good first issue, beginner-friendly, easy, easy pickings, first-timers-only, starter) bersih 0. Seluruh sampel karena itu berasal dari satu label good-first-issue (107 total) — bukan campuran sembilan label.",
+    "Penilaian semantik manual dari komentar/timeline/PR; tidak ada regex untuk klaim. 'Klaim eksplisit' dibatasi pada komentar issue yang menyatakan niat mengambil/mengerjakan issue itu, atau (untuk AyRickk/jackccrawford) pengumuman PR/reporter-fix yang hasilnya dilacak sampai merge/stuck. Resolver PR-first tanpa komentar klaim (hiepau1231, joaquinhuigomez, yumosx, AlanNggg) sengaja tidak dimasukkan ke successful_claims meski PR-nya dimerge, dan dicatat di narrative/steps.",
+    "Core dalam sampel ini adalah sestinj (pendiri; reporter #5992/#5736, assigner hampir semua issue), RomneyDa, Patrick-Erichsen, bdougie (pengambil alih assignee 2025-10-22), tomasz-stefaniak (pemberi label), dan uinstinct (resolver tim). PR oleh uinstinct (#5670, #8280, #8928 merged; #5858 closed tak-merge) dan PR bot continue[bot] dikecualikan dari klaim sukses eksternal sesuai instruksi mengecualikan core self-merge/resolver.",
+    "PR #8750 untuk #6749 tidak muncul sebagai cross-reference timeline — hanya disebut RomneyDa di komentar penutup 'This was fixed by .../pull/8750' — dan diverifikasi terpisah (author AlanNggg, merged 2025-11-19 oleh RomneyDa). Pola serupa mungkin ada pada issue lain di luar sampel.",
+    "Sebagian penutupan bukan resolusi: #6075 ditutup RomneyDa karena fitur @docs deprecated (bukan karena PR su0as dimerge), #5561 sempat ditutup bot stale lalu di-reopen RomneyDa, #8683 sempat di-reopen RomneyDa sesudah komentar fix pertama. Bot github-actions[bot] adalah penutup terbanyak (11/20) sehingga closed_at tidak boleh dibaca sebagai tanggal fix; urutan claim->PR->merge dibaca dari timeline dan merged_at PR.",
+    "Komentar bot stale pada #5992 (2026-11-10) menyatakan repo 'no longer being actively maintained'; sampel didominasi issue 2025-2026 dengan updated_at terbaru, sehingga pola PR-first/merge RomneyDa dapat melemah di periode setelah penutupan massal stale 2026-01 s.d. 2026-02."
+  ]
+}

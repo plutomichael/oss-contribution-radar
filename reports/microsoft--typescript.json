@@ -1,0 +1,220 @@
+{
+  "version": 4,
+  "repo": "microsoft/TypeScript",
+  "sample_scope": "20 isu closed terbaru berdasarkan updated_at dari kumpulan berlabel beginner di microsoft/TypeScript: pencarian per label (good first issue total_count 415, help wanted 2776, label beginner lain 0 pada respons yang berhasil) menghasilkan 40 nomor unik, lalu diambil 20 terbaru. Bukan fallback 20 closed umum karena kandidat berlabel >=8. Semua komentar, timeline REST, timeline GraphQL terfilter ASSIGNED/CLOSED/CROSS_REFERENCED, assignee, dan detail PR cross-reference di microsoft/TypeScript (plus TypeScript-DOM-lib-generator#2572 dan penyebutan PR #60061) dibaca.",
+  "sampled_issue_numbers": [
+    65845,
+    33866,
+    61783,
+    62244,
+    59979,
+    22682,
+    54099,
+    54338,
+    58696,
+    62230,
+    63722,
+    62239,
+    62552,
+    59271,
+    51661,
+    64433,
+    62180,
+    51885,
+    49526,
+    50240
+  ],
+  "confidence": "medium-high",
+  "narrative": "Pola dominan di sampel ini adalah PR-first tanpa klaim dan tanpa assignment: 19 dari 20 isu berakhir tanpa assignee (satu-satunya assignee akhir adalah core ahejlsberg di #62180; di #62230 bot sempat menugaskan mjbvz lalu dicabut sendiri), dan dari 12 baris successful_claims eksternal hanya dua yang benar-benar didahului komentar klaim eksplisit yang berhasil, yaitu Ankith-B di #33866 ('I'd like to take this.') dan TimonGaertner di #22682 ('I'd like to work on this.'). Sisanya adalah penulis PR eksternal non-core yang PR-nya merged langsung dengan body 'Fixes #...' tanpa komentar klaim di isu (mis. subils #65845->PR #65849, Shadow0Bit #61783->PR #65099, mbarinov #62244->PR #64732, wfatih #54099/#54338->PR #64353, maricastroc #64433->PR #64460, iambeingsane #63722->PR #64536, maksim-romanov #62239->PR #64578, Andarist #62552/#59271->PR #64525). Klaim eksplisit sering kalah atau menggantung: nicdard #22682, dappduck #59979, LeonxLJX #63722, dan vladyslav005 #64433 berkomentar ingin mengerjakan tetapi tidak ada PR merged dari mereka, sementara reporter-fix juga sering tersisih (third774 #33867 closed unmerged karena repo salah, Gerrit0 #62245 closed unmerged, grundb #63730 masih open saat isu ditutup oleh PR orang lain). Kegagalan diam-diam lain terlihat pada PR pertama yang closed unmerged lalu digantikan penulis lain atau core, misalnya codenamenam #62349 digantikan maksim-romanov, colinhacks #64172/#64248 digantikan core ahejlsberg #64372, serta upaya berulang arnavnagzirkar/Fugu0141 pada #62552 sebelum Andarist merged. Resolusi core self-merge dikeluarkan dari successful_claims sesuai instruksi: jakebailey #64410 untuk #59979, jakebailey #64432 untuk #58696, ahejlsberg #64372 untuk #62180, dan sandersn #60061 untuk #51885. Penutupan umumnya oleh core (jakebailey, RyanCavanaugh, andrewbranch, ahejlsberg) beberapa detik/menit setelah merged_at, kecuali kasus lama yang ditutup bertahun-tahun setelah fix karena sudah terverifikasi di versi/native lain (#51885, #50240), satu not_planned (#49526), dan satu penutupan oleh reporter sendiri karena tidak lagi repro (#51661 oleh OxleyS). Tidak terlihat bot resolusioner yang menentukan outcome selain github-actions[bot] yang menutup #33866 bersamaan dengan merge di repo DOM-lib-generator dan bot assignee sementara di #62230; beberapa PR 2026 juga secara eksplisit mendisclosure bantuan AI di body PR.",
+  "how_take": {
+    "claim": "Klaim komentar bersifat opsional dan tidak mengikat: bukti sukses terbanyak langsung membuka PR dengan 'Fixes #...'; hanya Ankith-B (#33866) dan TimonGaertner (#22682) yang komentar klaimnya diikuti PR merged sendiri, sedangkan klaim LeonxLJX, nicdard, dappduck, vladyslav005 tidak menghasilkan PR merged dari pengklaim.",
+    "assign": "Assignment hampir tidak dipakai untuk kontributor eksternal di sampel: assignee akhir kosong pada 19/20 isu; pengecualian #62180 adalah core ahejlsberg, dan #62230 sempat diassign bot ke mjbvz lalu unassigned hari yang sama. Permintaan 'May I be assigned?' LeonxLJX di #63722 tidak berujung assignment maupun PR.",
+    "pr": "Jalur yang bekerja adalah membuka PR langsung (sering tanpa komentar pendahuluan) dengan 'Fixes #<issue>' di body, test/baseline yang relevan, dan membiarkan review core; PR pertama yang closed unmerged bukan akhir jalur karena beberapa isu selesai lewat PR pengganti penulis lain (mis. #62239, #63722) atau reimplementasi (#64525 me-reimplementasikan #59274). Untuk tipe DOM, PR yang merged ada di microsoft/TypeScript-DOM-lib-generator, bukan repo ini.",
+    "close": "Isu umumnya ditutup core segera setelah PR merged (timestamp closed_at berimpit dengan merged_at, mis. #65845, #63722, #22682), atau oleh bot setelah merge di repo generator untuk #33866; sebagian isu lama ditutup core jauh sesudah fix terverifikasi di rilis/native lain, dan #51661 ditutup reporter sendiri sebagai tidak repro."
+  },
+  "successful_claims": [
+    {
+      "author_login": "subils",
+      "quote": "Fixes #65845",
+      "issue_number": 65845,
+      "issue_url": "https://github.com/microsoft/TypeScript/issues/65845",
+      "pr_number": 65849,
+      "pr_url": "https://github.com/microsoft/TypeScript/pull/65849"
+    },
+    {
+      "author_login": "Ankith-B",
+      "quote": "I'd like to take this.",
+      "issue_number": 33866,
+      "issue_url": "https://github.com/microsoft/TypeScript/issues/33866",
+      "pr_number": 2572,
+      "pr_url": "https://github.com/microsoft/TypeScript-DOM-lib-generator/pull/2572"
+    },
+    {
+      "author_login": "Shadow0Bit",
+      "quote": "Fixes #61783",
+      "issue_number": 61783,
+      "issue_url": "https://github.com/microsoft/TypeScript/issues/61783",
+      "pr_number": 65099,
+      "pr_url": "https://github.com/microsoft/TypeScript/pull/65099"
+    },
+    {
+      "author_login": "mbarinov",
+      "quote": "Fixes #62244.",
+      "issue_number": 62244,
+      "issue_url": "https://github.com/microsoft/TypeScript/issues/62244",
+      "pr_number": 64732,
+      "pr_url": "https://github.com/microsoft/TypeScript/pull/64732"
+    },
+    {
+      "author_login": "wfatih",
+      "quote": "Fixes #54099",
+      "issue_number": 54099,
+      "issue_url": "https://github.com/microsoft/TypeScript/issues/54099",
+      "pr_number": 64353,
+      "pr_url": "https://github.com/microsoft/TypeScript/pull/64353"
+    },
+    {
+      "author_login": "wfatih",
+      "quote": "Fixes #54338",
+      "issue_number": 54338,
+      "issue_url": "https://github.com/microsoft/TypeScript/issues/54338",
+      "pr_number": 64353,
+      "pr_url": "https://github.com/microsoft/TypeScript/pull/64353"
+    },
+    {
+      "author_login": "maricastroc",
+      "quote": "Fixes #64433",
+      "issue_number": 64433,
+      "issue_url": "https://github.com/microsoft/TypeScript/issues/64433",
+      "pr_number": 64460,
+      "pr_url": "https://github.com/microsoft/TypeScript/pull/64460"
+    },
+    {
+      "author_login": "iambeingsane",
+      "quote": "Fixes #63722",
+      "issue_number": 63722,
+      "issue_url": "https://github.com/microsoft/TypeScript/issues/63722",
+      "pr_number": 64536,
+      "pr_url": "https://github.com/microsoft/TypeScript/pull/64536"
+    },
+    {
+      "author_login": "maksim-romanov",
+      "quote": "Fixes #62239",
+      "issue_number": 62239,
+      "issue_url": "https://github.com/microsoft/TypeScript/issues/62239",
+      "pr_number": 64578,
+      "pr_url": "https://github.com/microsoft/TypeScript/pull/64578"
+    },
+    {
+      "author_login": "Andarist",
+      "quote": "fixes https://github.com/microsoft/TypeScript/issues/62552",
+      "issue_number": 62552,
+      "issue_url": "https://github.com/microsoft/TypeScript/issues/62552",
+      "pr_number": 64525,
+      "pr_url": "https://github.com/microsoft/TypeScript/pull/64525"
+    },
+    {
+      "author_login": "Andarist",
+      "quote": "fixes https://github.com/microsoft/TypeScript/issues/59271",
+      "issue_number": 59271,
+      "issue_url": "https://github.com/microsoft/TypeScript/issues/59271",
+      "pr_number": 64525,
+      "pr_url": "https://github.com/microsoft/TypeScript/pull/64525"
+    },
+    {
+      "author_login": "TimonGaertner",
+      "quote": "I'd like to work on this.",
+      "issue_number": 22682,
+      "issue_url": "https://github.com/microsoft/TypeScript/issues/22682",
+      "pr_number": 65005,
+      "pr_url": "https://github.com/microsoft/TypeScript/pull/65005"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "third774",
+      "quote": "Tried to open a PR for this, but looks like the work is over in https://github.com/Microsoft/TSJS-lib-generator.",
+      "issue_number": 33866,
+      "issue_url": "https://github.com/microsoft/TypeScript/issues/33866",
+      "outcome": "Reporter PR #33867 ditutup tanpa merge (repo salah); isu baru selesai bertahun-tahun kemudian lewat PR eksternal microsoft/TypeScript-DOM-lib-generator#2572 oleh Ankith-B."
+    },
+    {
+      "author_login": "nicdard",
+      "quote": "I would like to try to help with this one",
+      "issue_number": 22682,
+      "issue_url": "https://github.com/microsoft/TypeScript/issues/22682",
+      "outcome": "PR #47216 ditutup tanpa merge pada 2021; isu akhirnya diperbaiki TimonGaertner lewat PR #65005 yang merged pada 2026-10-29."
+    },
+    {
+      "author_login": "Gerrit0",
+      "quote": "Fixes #62244",
+      "issue_number": 62244,
+      "issue_url": "https://github.com/microsoft/TypeScript/issues/62244",
+      "outcome": "Reporter membuka PR #62245, ditutup tanpa merge; perbaikan merged kemudian oleh mbarinov lewat PR #64732."
+    },
+    {
+      "author_login": "dappduck",
+      "quote": "Hello @Andarist I started looking at this issue",
+      "issue_number": 59979,
+      "issue_url": "https://github.com/microsoft/TypeScript/issues/59979",
+      "outcome": "Tidak ada PR dari dappduck di timeline; PR eksternal #64363 (yksr-melt) ditutup tanpa merge, lalu resolusi merged adalah PR core oleh jakebailey #64410 (dikeluarkan dari successful_claims sebagai core self-merge)."
+    },
+    {
+      "author_login": "dragomirtitian",
+      "quote": "I'll open a PR after 5.5.",
+      "issue_number": 58696,
+      "issue_url": "https://github.com/microsoft/TypeScript/issues/58696",
+      "outcome": "Tidak ada PR dari reporter di timeline; PR core #64432 oleh jakebailey ditutup tanpa merge di repo ini dan komentar penutup menyebut perbaikan terjadi di typescript-go, jadi bukan klaim eksternal sukses di sini."
+    },
+    {
+      "author_login": "grundb",
+      "quote": "PR done! 😃",
+      "issue_number": 63722,
+      "issue_url": "https://github.com/microsoft/TypeScript/issues/63722",
+      "outcome": "Reporter PR #63730 masih open saat sampel diambil dan tersisih; isu ditutup setelah PR iambeingsane #64536 merged."
+    },
+    {
+      "author_login": "LeonxLJX",
+      "quote": "I'd like to take this one — I'll follow up with a PR. (claiming via @LeonxLJX)",
+      "issue_number": 63722,
+      "issue_url": "https://github.com/microsoft/TypeScript/issues/63722",
+      "outcome": "Dua komentar klaim (termasuk 'May I be assigned?') tanpa PR dari LeonxLJX di timeline; PR iambeingsane #64536 yang merged, tanpa assignment ke LeonxLJX."
+    },
+    {
+      "author_login": "vladyslav005",
+      "quote": "hello, i would like to contribute to this, if it's available",
+      "issue_number": 64433,
+      "issue_url": "https://github.com/microsoft/TypeScript/issues/64433",
+      "outcome": "Tidak ada PR dari vladyslav005; PR maricastroc #64460 sudah opened sebelum komentar itu dan akhirnya merged."
+    },
+    {
+      "author_login": "codenamenam",
+      "quote": "I modified the code so that empty braces are removed only when a default import is present.",
+      "issue_number": 62239,
+      "issue_url": "https://github.com/microsoft/TypeScript/issues/62239",
+      "outcome": "PR #62349 ditutup tanpa merge; versi dengan cakupan serupa oleh maksim-romanov #64578 yang merged pada 2026-10-02."
+    },
+    {
+      "author_login": "colinhacks",
+      "quote": "Fixes #62181. Fixes #62180.",
+      "issue_number": 62180,
+      "issue_url": "https://github.com/microsoft/TypeScript/issues/62180",
+      "outcome": "PR #64172 dan suksesornya #64248 ditutup tanpa merge; isu ditutup core ahejlsberg setelah PR member #64372 merged (dikeluarkan dari successful_claims sebagai core self-merge)."
+    }
+  ],
+  "steps": [
+    "Untuk isu lib/DOM (mis. #33866, #51885), cek dulu repo pengelola yang benar: perubahan DOM lib dikerjakan di microsoft/TypeScript-DOM-lib-generator (mis. overridingTypes.jsonc), bukan dipaksakan sebagai PR di microsoft/TypeScript.",
+    "Jangan menunggu assignment; siapkan PR langsung dengan baris 'Fixes #<nomor isu>' di body PR seperti pada PR merged di sampel, dan cantumkan AI disclosure bila memakai alat AI sesuai praktik body PR 2026 (mis. #64460, #64732, #65099).",
+    "Tambahkan test regresi yang mereplikasi repro isu (compiler/fourslash/baseline atau Go test sesuai area) lalu jalankan validasi repo yang disebut berulang di body PR merged: 'npx hereby test', 'npx hereby lint', 'npx hereby check:format' (dan 'npx hereby generate' bila baseline berubah), kemudian inspeksi baseline yang berubah sebelum meminta review.",
+    "Bila hanya mengubah wording/docs lib.d.ts, tetap buka PR yang sama seperti jalur #63722 dan jangan berhenti pada klaim komentar; PR reporter #63730 yang open menunjukkan PR docs pun perlu follow-up sampai merged atau digantikan.",
+    "Bila PR pertama closed unmerged, pola sampel menunjukkan jalan keluarnya adalah PR pengganti/reimplementasi di atas main terkini (mis. #64525 atas #59274, #64578 atas pendekatan #62349), bukan sekadar berkomentar klaim ulang."
+  ],
+  "caveats": [
+    "GraphQL timelineItems terfilter (ASSIGNED_EVENT/CLOSED_EVENT/CROSS_REFERENCED_EVENT) dibaca dengan first:100; pada ke-20 isu totalCount sama dengan jumlah nodes yang kembali dan pageInfo.hasNextPage=false, sehingga tidak ada truncasi pada filter tersebut, tetapi timeline REST tetap dipakai sebagai pembanding karena cross-reference eksternal (fork/repo lain) lebih banyak terlihat di REST.",
+    "Detail PR cross-reference diambil terpisah via REST pulls untuk 27 PR unik di microsoft/TypeScript plus microsoft/TypeScript-DOM-lib-generator#2572 (dan #60061 yang disebut di komentar #51885); PR di fork personal (mis. rangkaian colinhacks pada #62180) tidak di-fetch via REST, hanya dari timeline.",
+    "Untuk kasus PR-first tanpa komentar klaim, field quote pada successful_claims/failed_claims adalah baris 'Fixes #...' verbatim dari body PR (bukti pengaitan PR ke isu), bukan komentar klaim; hanya Ankith-B dan TimonGaertner yang quote-nya berasal dari komentar klaim di isu.",
+    "Klasifikasi 'core' memakai author_association MEMBER dan identitas maintainer yang terlihat (#64410 jakebailey MEMBER, #64372 ahejlsberg MEMBER, #60061 sandersn MEMBER) dan mereka dikeluarkan dari successful_claims; Andarist/perlaku CONTRIBUTOR diperlakukan eksternal.",
+    "Sampel bias ke isu lama yang baru saja ditutup pada 2026 (beberapa diselesaikan lewat porting native/typescript-go atau verifikasi 'fixed in current native'), sehingga pola ini menggambarkan cara isu berlabel 'good first issue'/'help wanted' yang sudah lama akhirnya selesai, bukan janji bahwa isu checker yang sulit cocok untuk pemula.",
+    "Pencarian search API sempat terkena secondary rate-limit 403 pada sebagian query label dan diulang dengan jeda; total_count label lain yang dilaporkan 0 berasal dari respons yang berhasil setelah retry."
+  ]
+}

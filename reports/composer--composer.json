@@ -1,0 +1,258 @@
+{
+  "version": 4,
+  "repo": "composer/composer",
+  "sample_scope": "Labelled (bukan fallback): Search API `repo:composer/composer is:issue is:closed label:<label>` per label (good first issue, good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted), sort updated desc, pace 2.2s + retry 403. Total_count: good first issue=186, semua label lain=0 (label easy sempat 403 enam kali sebelum retry mengembalikan 0). Union dari per_page=30 hanya label good first issue (30 issue); diambil 20 newest by updated_at. Karena sort updated, sampel memuat issue lama yang ter-update baru (mis. #1286, #1441, #8231) di samping issue 2025-2026.",
+  "sampled_issue_numbers": [
+    12901,
+    12911,
+    12863,
+    12769,
+    12750,
+    12711,
+    12239,
+    8231,
+    12285,
+    12227,
+    10796,
+    5938,
+    1286,
+    11744,
+    11540,
+    11289,
+    4285,
+    2174,
+    11128,
+    1441
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan: PR langsung tanpa claim formal dan tanpa assign. Pada 20 issue sampel semua assignees kosong pada snapshot dan tidak ada satu pun event ASSIGNED pada timeline (per_page=100); penutup hampir selalu Seldaek. Komentar klaim bila ada bersifat pengumuman/permintaan izin informal dan dijawab maintainer dengan membuka pintu PR, bukan assignment: Dhandapanikeerthana #12901 berkata akan mengerjakan lalu PR #12904 dimerge Seldaek; Jay-Way #12750 (“looking for a good first issue, and created a PR…like @Seldaek suggested”, PR #12760 merged); realsoftlifeabi #11540 bertanya “Has this been handled? Can I look into this?” lalu Seldaek menjawab “If you like to PR the docs … feel free”, PR #11624 merged; theikalman #5938 “I'm going to work on this” dijawab naderman “Please do!”, PR keduanya #6458 merged setelah PR #6341 pertama tidak merged. Sebagian sukses bahkan tanpa komentar sama sekali (#12911 eyupcanakman PR #12925, #12863 PR #12871, #12711 QDenka PR #12737, #12239 czarpino PR #12520, #11744 lykblq PR #11775, #11289 agostinofiscale PR #11308, #4285 firoxer PR #4546) — yang menentukan adalah PR yang ter-cross-reference dan dimerge maintainer (Seldaek, era awal naderman), bukan klaim. Reporter-fix terjadi pada #12227: ThomasLandauer melapor, Seldaek menunjuk file/baris di BaseDependencyCommand.php, lalu melapor yang sama membuka PR #12231 yang merged. Issue umbrella #10796 dipecah menjadi banyak PR tes kecil dari banyak kontributor dan ditutup Seldaek 2024 setelah bertahun-tahun. Core self-merge dikeluarkan dari successful_claims: Seldaek menutup #12285 lewat PR #12360 miliknya sendiri dan #11128 lewat PR #11157 miliknya sendiri. Gagal/stuck nyata ada: PR ghost #12835 (#12769), PR #10817/#11678/#11769/#12066 (#10796), PR API hason #2424 (#2174), serta klaim tanpa PR lanjutan (Mohamed-kenad #12750, sealeg/simensen #1441, Dbhardwaj99/t-boye yang mengklaim #2174 setelah sudah terimplementasi).",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim/assign formal yang berfungsi pada sampel: 0 event ASSIGNED, semua assignees kosong. Komentar “I would like to work on this / Can I look into this?” hanya pengumuman izin; maintainer menjawab seperlunya (naderman “Please do!” #5938; Seldaek “feel free yes” #11540, “sounds like something easy enough to PR :)” #12227) tanpa mengunci issue. Banyak PR merged tanpa klaim sama sekali (#12911, #12863, #12711, #12239, #11744, #11289, #4285).",
+    "assign": "Tidak pernah terjadi assign oleh maintainer pada sampel ini. Jangan menunggu assignment; satu-satunya ‘kunci’ sosial adalah komentar maintainer yang mengarahkan implementasi (Seldaek menunjuk file/patch di #12227, #12750, #12769, #12711; naderman meminta PR kedua untuk unzip di #5938) dan PR yang sudah terbuka di timeline CROSS_REFERENCED.",
+    "pr": "Jalur sukses = buka PR yang menautkan issue, kerjakan patch kecil sesuai arahan maintainer di komentar, lalu tunggu review/merge Seldaek (atau naderman pada era awal, mis. PR #1344/#2259). Pola merged: PR #12904, #12925, #12871, #12799, #12760, #12737, #12520, #12231, #6458, #1344, #11775, #11624, #11308, #4546 — semua merged_by Seldaek kecuali yang awal. PR pertama bisa ditolak/ditutup tak merged lalu direvisi sebagai PR baru oleh orang yang sama (theikalman #6341→#6458).",
+    "close": "Issue ditutup manual oleh Seldaek setelah PR terkait merged (closed event sesudah cross-reference PR), bukan otomatis oleh kata kunci di PR pada umumnya. Pengecualian: dua issue ditutup oleh core self-merge Seldaek (#12285 oleh PR #12360, #11128 oleh PR #11157) dan #1441 ditutup usang tanpa PR sama sekali; #8231 ditutup 2019 lewat commit referenced Seldaek tanpa PR merged pada saat tutup (cross-reference PR #13069 pada 2026 terjadi setelah close), dan #2174 baru ditutup 2019 dengan penjelasan install-path di Composer v2, bukan oleh PR pengklaim."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Dhandapanikeerthana",
+      "quote": "I would like to work on this issue under GSSoC 2026.",
+      "issue_number": 12901,
+      "issue_url": "https://github.com/composer/composer/issues/12901",
+      "pr_number": 12904,
+      "pr_url": "https://github.com/composer/composer/pull/12904"
+    },
+    {
+      "author_login": "eyupcanakman",
+      "quote": "Avoid writing backspaces to non-decorated output",
+      "issue_number": 12911,
+      "issue_url": "https://github.com/composer/composer/issues/12911",
+      "pr_number": 12925,
+      "pr_url": "https://github.com/composer/composer/pull/12925"
+    },
+    {
+      "author_login": "eyupcanakman",
+      "quote": "Fix confusing error when an inline alias is not quoted",
+      "issue_number": 12863,
+      "issue_url": "https://github.com/composer/composer/issues/12863",
+      "pr_number": 12871,
+      "pr_url": "https://github.com/composer/composer/pull/12871"
+    },
+    {
+      "author_login": "ShipItAndPray",
+      "quote": "Avoid Packagist guidance for non-Packagist advisories",
+      "issue_number": 12769,
+      "issue_url": "https://github.com/composer/composer/issues/12769",
+      "pr_number": 12799,
+      "pr_url": "https://github.com/composer/composer/pull/12799"
+    },
+    {
+      "author_login": "Jay-Way",
+      "quote": "I was looking for a good first issue, and created a PR with a better warning message",
+      "issue_number": 12750,
+      "issue_url": "https://github.com/composer/composer/issues/12750",
+      "pr_number": 12760,
+      "pr_url": "https://github.com/composer/composer/pull/12760"
+    },
+    {
+      "author_login": "QDenka",
+      "quote": "Relay GitHub API error messages to the user on auth failures",
+      "issue_number": 12711,
+      "issue_url": "https://github.com/composer/composer/issues/12711",
+      "pr_number": 12737,
+      "pr_url": "https://github.com/composer/composer/pull/12737"
+    },
+    {
+      "author_login": "czarpino",
+      "quote": "Indicate scope of --strict-psr option when dumping autoload",
+      "issue_number": 12239,
+      "issue_url": "https://github.com/composer/composer/issues/12239",
+      "pr_number": 12520,
+      "pr_url": "https://github.com/composer/composer/pull/12520"
+    },
+    {
+      "author_login": "ThomasLandauer",
+      "quote": "I managed to find out that the message is coming from",
+      "issue_number": 12227,
+      "issue_url": "https://github.com/composer/composer/issues/12227",
+      "pr_number": 12231,
+      "pr_url": "https://github.com/composer/composer/pull/12231"
+    },
+    {
+      "author_login": "theoboldalex",
+      "quote": "I'd love to take on some of this work.",
+      "issue_number": 10796,
+      "issue_url": "https://github.com/composer/composer/issues/10796",
+      "pr_number": 11254,
+      "pr_url": "https://github.com/composer/composer/pull/11254"
+    },
+    {
+      "author_login": "yesdevnull",
+      "quote": "Putting my hand up to work on tests for `SuggestsCommand`.",
+      "issue_number": 10796,
+      "issue_url": "https://github.com/composer/composer/issues/10796",
+      "pr_number": 11162,
+      "pr_url": "https://github.com/composer/composer/pull/11162"
+    },
+    {
+      "author_login": "theikalman",
+      "quote": "is there anyone work on this? I'm going to work on this",
+      "issue_number": 5938,
+      "issue_url": "https://github.com/composer/composer/issues/5938",
+      "pr_number": 6458,
+      "pr_url": "https://github.com/composer/composer/pull/6458"
+    },
+    {
+      "author_login": "bamarni",
+      "quote": "what about an `autoload-dev` section?",
+      "issue_number": 1286,
+      "issue_url": "https://github.com/composer/composer/issues/1286",
+      "pr_number": 1344,
+      "pr_url": "https://github.com/composer/composer/pull/1344"
+    },
+    {
+      "author_login": "lykblq",
+      "quote": "[11744] handle missing hyphen when attempting to run self-update",
+      "issue_number": 11744,
+      "issue_url": "https://github.com/composer/composer/issues/11744",
+      "pr_number": 11775,
+      "pr_url": "https://github.com/composer/composer/pull/11775"
+    },
+    {
+      "author_login": "realsoftlifeabi",
+      "quote": "Has this been handled? Can I look into this?",
+      "issue_number": 11540,
+      "issue_url": "https://github.com/composer/composer/issues/11540",
+      "pr_number": 11624,
+      "pr_url": "https://github.com/composer/composer/pull/11624"
+    },
+    {
+      "author_login": "agostinofiscale",
+      "quote": "I thought this was a useful feature so here we go:",
+      "issue_number": 11289,
+      "issue_url": "https://github.com/composer/composer/issues/11289",
+      "pr_number": 11308,
+      "pr_url": "https://github.com/composer/composer/pull/11308"
+    },
+    {
+      "author_login": "firoxer",
+      "quote": "Allow fetching auth credentials from an envvar",
+      "issue_number": 4285,
+      "issue_url": "https://github.com/composer/composer/issues/4285",
+      "pr_number": 4546,
+      "pr_url": "https://github.com/composer/composer/pull/4546"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Mohamed-kenad",
+      "quote": "$config = $this->getComposer()->getConfig(); $isLockDisabled = $config->get('lock') === false;",
+      "issue_number": 12750,
+      "issue_url": "https://github.com/composer/composer/issues/12750",
+      "outcome": "Komentar berisi potongan kode pada #12750 (2026-03-10, dua hari setelah PR Jay-Way #12760 dibuka) tanpa PR lanjutan atas namanya; issue ditutup lewat PR #12760 Jay-Way yang merged oleh Seldaek."
+    },
+    {
+      "author_login": "ghost",
+      "quote": "Fix non-Packagist advisory problem output",
+      "issue_number": 12769,
+      "issue_url": "https://github.com/composer/composer/issues/12769",
+      "outcome": "PR #12835 oleh ghost ditutup tidak merged pada #12769; yang merged adalah PR #12799 ShipItAndPray (merged_by Seldaek)."
+    },
+    {
+      "author_login": "b1rdex",
+      "quote": "Fix processing null config value in DiagnoseCommand",
+      "issue_number": 10796,
+      "issue_url": "https://github.com/composer/composer/issues/10796",
+      "outcome": "PR #10817 pada umbrella #10796 ditutup tidak merged; kontribusi tes lain dari banyak oranglah yang akhirnya menutup umbrella pada 2024."
+    },
+    {
+      "author_login": "jakobvibe",
+      "quote": "Added tests for InitCommand",
+      "issue_number": 10796,
+      "issue_url": "https://github.com/composer/composer/issues/10796",
+      "outcome": "PR #11678 pada #10796 ditutup tidak merged, tidak ada PR lanjutan darinya di timeline."
+    },
+    {
+      "author_login": "franckranaivo",
+      "quote": "Add Global Command tests",
+      "issue_number": 10796,
+      "issue_url": "https://github.com/composer/composer/issues/10796",
+      "outcome": "PR #11769 pada #10796 ditutup tidak merged."
+    },
+    {
+      "author_login": "mzhubail",
+      "quote": "I'm writing some tests for interactive mode of `InitCommand`.",
+      "issue_number": 10796,
+      "issue_url": "https://github.com/composer/composer/issues/10796",
+      "outcome": "PR #12066-nya tidak merged (versi lain #12068 merged); klaim interaktif #10796 sebagian berhasil lewat PR #12065/#12068/#12072/#12073, sebagian stuck."
+    },
+    {
+      "author_login": "hason",
+      "quote": "About a week ago I did something similar. I'll create a PR.",
+      "issue_number": 2174,
+      "issue_url": "https://github.com/composer/composer/issues/2174",
+      "outcome": "PR API install-path #2424 tidak merged dan #2174 tetap terbuka bertahun-tahun; PR #2259-nya memang merged oleh naderman tetapi tidak menutup issue. Issue akhirnya ditutup Seldaek 2019 dengan penjelasan install-path hadir di Composer v2 (PR #7999 milik Seldaek, core self-merge, dikeluarkan)."
+    },
+    {
+      "author_login": "sealeg",
+      "quote": "I would be interested in tackling this if it is still considered relevant.",
+      "issue_number": 1441,
+      "issue_url": "https://github.com/composer/composer/issues/1441",
+      "outcome": "Tidak ada PR; Seldaek menutup #1441 pada 2016 sebagai tidak lagi diperlukan (\"Agreed, probably not necessary.\")."
+    },
+    {
+      "author_login": "simensen",
+      "quote": "I made a quick pass on this one and ran into something pretty early on.",
+      "issue_number": 1441,
+      "issue_url": "https://github.com/composer/composer/issues/1441",
+      "outcome": "Eksplorasi #1441 mandek karena perlu mengubah VcsDriverInterface::supports() menerima $config; tidak ada PR darinya dan issue ditutup usang 2016."
+    },
+    {
+      "author_login": "Dbhardwaj99",
+      "quote": "Hey, I can contribute to this... Can someone guide me?",
+      "issue_number": 2174,
+      "issue_url": "https://github.com/composer/composer/issues/2174",
+      "outcome": "Komentar 2022 mengklaim #2174 padahal sudah terimplementasi; Seldaek menjawab \"This has been done, it's now available in installed.json\" — klaim terlambat tanpa PR."
+    },
+    {
+      "author_login": "theikalman",
+      "quote": "I've been do a pull request for this issue.",
+      "issue_number": 5938,
+      "issue_url": "https://github.com/composer/composer/issues/5938",
+      "outcome": "PR pertama #6341 hanya menangani ZipArchive dan tidak merged; naderman meminta PR terpisah untuk unzip, yang baru merged sebagai PR #6458 (diwakili satu kali di successful_claims)."
+    }
+  ],
+  "steps": [
+    "Pilih issue Good First Issue yang komentar maintainer-nya sudah menunjuk file/patch konkret — pola sukses #12227 (Seldaek menunjuk BaseDependencyCommand.php#L108/L129/L160), #12750 (Seldaek mengusulkan teks warning 'composer.lock is disabled.'), #12769 (Seldaek menyebut fallback link PKSA-), #12711 (pelapor menunjuk CurlDownloader.php dan AuthHelper::promptAuthIfNeeded) — lalu langsung buka PR; jangan menunggu assign karena tidak ada assign pada sampel (20/20 kosong).",
+    "Sebelum mulai, periksa event CROSS_REFERENCED di timeline issue: bila sudah ada PR terbuka dari orang lain, klaim lisan tidak mengunci apa pun — pola gagal #12750 (Mohamed-kenad berkomentar setelah PR Jay-Way terbuka) dan #12769 (PR ghost #12835 kalah dari PR #12799).",
+    "Tulis PR yang menautkan issue dan sesuaikan dengan arahan maintainer di komentar; bila reviewer meminta cakupan tambahan, buat PR lanjutan terpisah alih-alih memaksa satu PR — pola #5938 (naderman: PR ZipArchive #6341 tidak merged, minta PR unzip terpisah → #6458 merged) dan #10796 (satu umbrella diselesaikan lewat belasan PR tes kecil).",
+    "Untuk umbrella tes #10796-style: ambil satu command yang belum ter-cover dari checklist Seldaek di komentar issue (mis. contoh RunScriptCommandTest/ConfigCommandTest/BumpCommandTest yang ditautkan di body), buat SATU PR tes per command target main, dan tunggu review pertama sebelum mengerjakan command berikutnya — Seldaek eksplisit meminta itu pada theoboldalex, dan PR rad8329 #11547 sempat menunggu feedback sebelum lanjut; mzhubail akhirnya merged lewat beberapa PR kecil (#12065/#12068/#12072/#12073) setelah satu PR interaktifnya stuck.",
+    "Jangan klaim issue lama yang belum tertutup secara substansi hanya karena labelnya masih Good First Issue (#1441, #2174, #8231): baca komentar penutup/terakhir — #1441 ditutup usang, #2174 sudah terimplementasi di Composer v2, #8231 adalah edge-case Windows/network-share berulang sejak 2019 yang maintainer sendiri menyebut frustrasi untuk di-debug; klaim di sana (sealeg, simensen, Dbhardwaj99, t-boye) tidak menghasilkan PR merged."
+  ],
+  "caveats": [
+    "Label `easy` sempat kena HTTP 403 enam kali berurutan pada Search API (retry dengan backoff 2.2s+ akhirnya mengembalikan total_count=0); angka 0 untuk label non-good-first-issue selain itu diperoleh tanpa error, tetapi caveat ini berarti label lain secara teori kurang terverifikasi — tidak mengubah sampel karena good first issue=186.",
+    "Sort updated desc menarik issue sangat tua yang baru ter-update oleh komentar (mis. #1286 tahun 2012, #1441 ditutup 2016, #5938 tahun 2017, #4285 tahun 2016, #8231 ditutup 2019): pola 'tanpa assign' pada issue-era itu belum tentu identik dengan praktik 2025-2026, meskipun issue 2025-2026 dalam sampel (#12901, #12911, #12863, #12769, #12750, #12711) menunjukkan pola yang sama.",
+    "Timeline dan komentar diambil per_page=100 tanpa paginasi lanjutan; pada #10796 ada >20 cross-reference PR sehingga daftar PR merged di atas bersifat representatif, bukan sensus penuh umbrella tersebut.",
+    "Cross-reference lintas-repo/noise ada: PR #55 pada #12901 dan PR #90 pada #12711 berangka kecil dari repo lain (fetch sebagai pull di composer/composer 404 atau tidak relevan) dan PR #13069 pada #8231 ter-cross-reference pada 2026, jauh setelah issue ditutup 2019 — keduanya tidak dihitung sebagai resolver. PR #2259 hason (#2174, merged) dan PR #1344 bamarni (#1286, merged) relevan secara isi tetapi hanya #1344 yang menutup issue-nya; #2259 diperlakukan sebagai partial/stuck.",
+    "Core self-merge dikeluarkan dari successful_claims sesuai instruksi: Seldaek adalah author sekaligus merged_by pada PR #12360 (#12285) dan PR #11157 (#11128), serta PR #7999. Resolusi #8231 pada 2019 hanya terlihat sebagai commit referenced oleh Seldaek tanpa PR merged pada saat penutupan, sehingga tidak ada external contributor yang dapat dikreditkan secara bukti."
+  ]
+}

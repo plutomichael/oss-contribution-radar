@@ -1,0 +1,107 @@
+{
+  "version": 4,
+  "repo": "alibaba/Sentinel",
+  "sample_scope": "Search API per label (repo:alibaba/Sentinel is:issue is:closed, sort updated desc, per_page=100, pace 2.2s, retry 403): good first issue=133 (hanya 100 item pertama terambil), good-first-issue=0, beginner-friendly=0, beginner=0 tetapi kena HTTP 403 berulang sampai retry habis sehingga tidak terverifikasi, easy=0, easy pickings=0, first-timers-only=0, starter=0 tetapi kena HTTP 403 berulang sampai retry habis sehingga tidak terverifikasi, help wanted=3. Union terambil=102, tanpa fallback closed-overall karena labelled >=8. Diambil 20 issue labelled terbaru menurut updated_at (updated 2022-06-17 s.d. 2026-01-14, mayoritas closed 2022-2023; dua issue 2025). Untuk tiap issue dibaca semua comment, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-reference dalam repo.",
+  "sampled_issue_numbers": [
+    2989,
+    3562,
+    3563,
+    2813,
+    2986,
+    1463,
+    3109,
+    1867,
+    3000,
+    3034,
+    3021,
+    2928,
+    2953,
+    2942,
+    2930,
+    2886,
+    2851,
+    2815,
+    2744,
+    2729
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel Sentinel adalah PR-first tanpa klaim formal: maintainer (terutama sczyh30, lalu LearningGp) menandai issue 'good first issue', berkomentar 'Would you like to contribute a PR?' atau 'Contributions are welcome!', tetapi assignee GitHub jarang diberikan kepada kontributor eksternal dan tidak ada bot assign maupun deadline unassign yang terlihat. Banyak issue selesai oleh PR senyap tanpa komentar klaim sama sekali (mis. pandaapo pada #2953/#2928, ylnxwlp pada #3562/#3563, quguai pada #3109), sehingga klaim eksplisit bukan gerbang utama. Ketika ada klaim, hasilnya beragam: z521598 meminta assignment pada #3000 tetapi tidak pernah di-assign, namun PR-nya tetap di-merge; selectbook diterima baik pada #2942 tetapi PR yang di-merge justru milik pandaapo; kaori-seasons menggiring #1463 dengan PR parsial #3044 yang tidak di-merge dan digantikan PR karl-sy #3136; beberapa penanya pada #2986 tidak pernah mendapat assign/PR dan issue akhirnya ditutup lewat PR robberphex #3351. Gerbang nyatanya adalah PR yang lengkap dan sesuai template ('Fixes #N'), bisa diterima maintainer untuk di-merge, bukan siapa yang lebih dulu menulis 'I can take it'.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim formal/bot. Klaim berbentuk komentar biasa ('Can I try it? Please assigned it to me.' oleh z521598 pada #3000; 'I can try it' oleh quguai pada #2986) atau sekadar pengumuman PR (icodening pada #2851: '我这边提了个PR'). Lebih sering maintainer yang mengundang secara umum ('Would you like to contribute a PR to fix it?' pada #2815/#2886/#2930, '欢迎参与贡献' pada #3563). Sebagian besar pemenang di sampel tidak berkomentar klaim sama sekali sebelum PR mereka muncul (pandaapo #2953/#2928/#2942, ylnxwlp #3569 untuk #3562+#3563).",
+    "assign": "Assignment jarang dan bukan syarat. Satu-satunya assignment eksternal yang jelas adalah quguai pada #2989 oleh sczyh30 setelah quguai mengusulkan escaping ObjectName.quote() dalam thread. z521598 secara eksplisit meminta 'Please assigned it to me' pada #3000, dijawab 'Contributions are welcome!', tetapi timeline tidak pernah mencatat ASSIGNED untuknya dan PR-nya tetap merged. Sisanya assignee adalah core sendiri (sczyh30 pada #3021, LearningGp pada #3562/#3563). Tidak ditemukan deadline, rotasi, atau unassign karena tidak ada progres dalam sampel.",
+    "pr": "PR harus mengikuti template repo dan mencantumkan 'Fixes #N'; cross-reference PR itulah yang menautkan penyelesaian. PR eksternal di-merge oleh maintainer (sczyh30/LearningGp), bukan self-merge. Pola kegagalan yang terlihat: PR parsial/stuck ditutup unmerged saat PR pengganti merged (kaori-seasons #3044 kalah dari karl-sy #3136 pada #1463; ruansheng8 #2997 yang lama tertinggal dan robberphex #3348 ditutup unmerged bersamaan dengan merge #3351 pada #2986; duplikat xiaozzzi #2947 ditutup lalu diganti #2948 pada #2930). Ada juga penyelesaian non-PR: commit langsung maintainer untuk fastjson pada #2729 dan PR cross-repo ke sentinel-group/sentinel-website untuk issue dokumentasi #2815/#3034.",
+    "close": "Issue hampir selalu ditutup maintainer pada detik yang sama dengan merge PR yang me-resolve-nya (sczyh30/LearningGp), jadi 'closed' dalam sampel ini mayoritas berarti resolved via merged PR. Pengecualian penting: #2813 ditutup reporter CrazyLionCat sendiri pada 2025-08-18 setelah bertahun-tahun tanpa PR/assign; #2886 ditutup maintainer tanpa PR cross-reference yang ditemukan; #2729 ditutup maintainer setelah commit langsung. Tidak ditemukan penutupan massal oleh bot/stale dalam sampel ini."
+  },
+  "successful_claims": [
+    {
+      "author_login": "z521598",
+      "quote": "Can I try it? Please assigned it to me.",
+      "issue_number": 3000,
+      "issue_url": "https://github.com/alibaba/Sentinel/issues/3000",
+      "pr_number": 3045,
+      "pr_url": "https://github.com/alibaba/Sentinel/pull/3045"
+    },
+    {
+      "author_login": "quguai",
+      "quote": "Is it possible to add a layer of escaping? Trying to use the following way is working fine.",
+      "issue_number": 2989,
+      "issue_url": "https://github.com/alibaba/Sentinel/issues/2989",
+      "pr_number": 2992,
+      "pr_url": "https://github.com/alibaba/Sentinel/pull/2992"
+    },
+    {
+      "author_login": "icodening",
+      "quote": "这个需求看起来也比较合理实现也简单，我这边提了个PR",
+      "issue_number": 2851,
+      "issue_url": "https://github.com/alibaba/Sentinel/issues/2851",
+      "pr_number": 2853,
+      "pr_url": "https://github.com/alibaba/Sentinel/pull/2853"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "selectbook",
+      "quote": "Hello, I'm interested in contributing to this issue. can I hava a try?",
+      "issue_number": 2942,
+      "issue_url": "https://github.com/alibaba/Sentinel/issues/2942",
+      "outcome": "Dijawab maintainer 'contributions are welcome' tetapi tidak pernah di-assign dan tidak ada PR darinya; issue diselesaikan PR pandaapo #2965 (merged). Klaim kalah oleh PR senyap orang lain."
+    },
+    {
+      "author_login": "kaori-seasons",
+      "quote": "interesting.,I want to try it.",
+      "issue_number": 1463,
+      "issue_url": "https://github.com/alibaba/Sentinel/issues/1463",
+      "outcome": "Membuat PR #3044 yang checklist-nya belum selesai (belum kompatibel StreamHandler/FileHandler), akhirnya closed unmerged; issue diselesaikan pengganti karl-sy #3136 (merged). PR stuck/parsial kalah."
+    },
+    {
+      "author_login": "Prince-1110",
+      "quote": "Hi @sczyh30  If this issue is not resolved yet. so, can I work on it?",
+      "issue_number": 2986,
+      "issue_url": "https://github.com/alibaba/Sentinel/issues/2986",
+      "outcome": "Tidak pernah di-assign dan tidak ada PR darinya; pertanyaan serupa berulang dari orang lain (2023-2024) tanpa jawaban assign. Issue akhirnya ditutup lewat PR robberphex #3351 (merged), sementara PR lama ruansheng8 #2997 closed unmerged."
+    },
+    {
+      "author_login": "sreenath-tm",
+      "quote": "I'm interested in contributing to this issue, so before I start working it, would anyone mind sparing a little time explaining what the issue fix would be like",
+      "issue_number": 2813,
+      "issue_url": "https://github.com/alibaba/Sentinel/issues/2813",
+      "outcome": "Tidak ada assign, tidak ada PR, tidak ada penjelasan tindak lanjut di thread; issue baru ditutup reporter CrazyLionCat sendiri pada 2025-08-18, sekitar tiga tahun kemudian. Klaim berhenti sebagai pertanyaan awal."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: pada #3000 z521598 tidak pernah di-assign namun PR-nya merged, jadi langsung kerjakan PR lengkapnya daripada hanya meminta 'assigned to me'.",
+    "Tulis komentar klaim singkat yang menyebut rencana teknis konkret (seperti usulan ObjectName.quote() oleh quguai pada #2989 yang kemudian di-assign maintainer), bukan sekadar 'I can take it' — beberapa penanya di #2986 tidak pernah ditindaklanjuti.",
+    "Isi template PR persis dan cantumkan 'Fixes #N' (dan bila perlu sebut issue terkait lain seperti #3569 yang menutup #3562+#3563 sekaligus); PR yang parsial/stuck seperti #3044 pada #1463 akan kalah oleh PR pengganti yang selesai.",
+    "Hindari PR duplikat/tertinggal: #3348 digantikan #3351 keesokan harinya dan #2947 digantikan #2948 oleh penulis yang sama — periksa PR terbuka lain sebelum membuka yang baru.",
+    "Untuk issue dokumentasi website, PR yang menyelesaikan dikirim ke repo sentinel-group/sentinel-website (bukan alibaba/Sentinel), terlihat pada #2815 dan #3034.",
+    "Tindak lanjuti PR sampai maintainer me-merge: issue umumnya ditutup maintainer pada detik merge, dan PR yang dibiarkan tertinggal lama (mis. #2997 sejak 2022) akhirnya closed unmerged."
+  ],
+  "caveats": [
+    "Label beginner dan starter pada Search API kena HTTP 403 berulang sampai retry habis (tercatat 0, tidak terverifikasi), tetapi label good first issue saja sudah menghasilkan union 102 sehingga tidak perlu fallback; per_page=100 berarti total 133 untuk good first issue hanya terwakili 100 item pertama.",
+    "Sampel newest-by-updated sangat miring ke masa lalu: 18 dari 20 issue closed pada 2020-2024 (mayoritas 2022-2023), dan posisi teratas #2989 terdorong komentar necrobump 2026-01-14 yang melaporkan fix PR #2992 belum tuntas — pola ini mungkin tidak mencerminkan kondisi onboarding terkini (hanya #3562/#3563 yang benar-benar baru dari 2025).",
+    "Status core disimpulkan dari author_association (MEMBER/COLLABORATOR) dan pola merged_by/closer (sczyh30, LearningGp); PR milik core/reporter yang self-resolved dikeluarkan dari successful_claims, misalnya sczyh30 #3021 (reporter=author, merged LearningGp) dan reporter-fix xiaozzzi #2930 (PR #2948) serta li7hai26 #2744 (PR #2760).",
+    "Pemenang senyap tanpa komentar klaim (pandaapo, ylnxwlp, robberphex, karl-sy, quguai pada #3109) sengaja tidak dimasukkan ke successful_claims karena tidak ada quote klaim yang dapat diverifikasi; mereka hanya dicatat di narrative.",
+    "Cross-reference lintas-repo dibuang sebagai bukti PR dalam-repo: PR #66 pada #3034 milik sentinel-group/sentinel-website (404 di alibaba/Sentinel) dan issue rujukan silang pada #2851 (mis. #3138/#3143) tidak dihitung sebagai penyelesaian #2851.",
+    "#2886 (hongpy menjawab 'ok' atas tawaran maintainer) ditutup tanpa PR yang ditemukan dalam timeline repo ini, sehingga tidak diklaim sebagai sukses maupun gagal-PR secara pasti; penyelesaian akhirnya tidak jelas dari thread."
+  ]
+}

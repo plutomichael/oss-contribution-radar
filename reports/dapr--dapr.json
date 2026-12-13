@@ -1,0 +1,179 @@
+{
+  "version": 4,
+  "repo": "dapr/dapr",
+  "sample_scope": "Labelled (bukan fallback): Search API repo:dapr/dapr is:issue is:closed, sort updated desc, tiap label dicari terpisah dengan pace 2,2 detik + retry saat 403. Total_count per label: good first issue=108, help wanted=16, good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter=0. Union unik closed=34, lalu 20 terbaru berdasarkan updated_at yang dipakai (created 2020-01-02 s.d. 2025-04-23; updated 2023-11-09 s.d. 2026-07-21). Karena labelled >=8, fallback newest-20-overall tidak dipakai. Per issue diambil semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR dapr/dapr untuk cross-reference yang URL-nya benar-benar pull request repo ini (20 PR unik); cross-reference ke repo lain (mis. dapr/java-sdk, dapr/dotnet-sdk) hanya dicatat sebagai URL, tidak diambil sebagai PR dapr.",
+  "sampled_issue_numbers": [
+    5625,
+    927,
+    8160,
+    8224,
+    8679,
+    7113,
+    8574,
+    4051,
+    8241,
+    8156,
+    7958,
+    7703,
+    7774,
+    7610,
+    7045,
+    6413,
+    7027,
+    7103,
+    5141,
+    5554
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan: assignment memang dipakai di dapr/dapr dan biasanya diberikan lewat komentar /assign yang diproses dapr-bot, atau manual oleh maintainer setelah komentar niat — contohnya ckcd pada #7610 ('I am interested in working on this.') langsung dibalas yaron2 'Done, thank you' lalu ASSIGNED di menit yang sama. Assignment itu bukan kunci yang mengikat: beberapa assignee pertama stalls dan digantikan orang lain atau core, misalnya jerinthomas1404 di-assign yaron2 pada #7045 lalu mengaku sibuk dan ckcd yang menyelesaikan lewat PR #7255, siri-varma di-assign pada #7958 lalu meng-unassign diri, dan titanventura pada #8160 membuka PR #8196 yang tidak pernah merged sampai diambil alih PR berbasisnya oleh JeffreyJPZ (MEMBER). Dari 20 issue: 12 ditutup lewat PR merged penulis eksternal, 4 lewat PR penulis MEMBER/core (acroca #9812 untuk #927, JeffreyJPZ #9256 untuk #8160, yaron2 #7735 untuk #7703, MregXN #7176 untuk #6413), dan 4 ditutup core tanpa PR merged yang terlink di timeline (#7113 oleh yaron2, #7774 oleh yaron2 dengan komentar 'I can confirm this is fixed for 1.14', #7027 oleh JoshVanL yang justru menolak premis issue, #5554 oleh ItalyPaleAle). Di antara 12 kemenangan eksternal itu, 7 punya komentar klaim dari penulisnya sendiri (terdaftar di successful_claims), 4 adalah PR-first tanpa komentar di issue (pujitha24 #10198 untuk #5625, knotseaborg #8833 untuk #8679, gmeghnag #7914 untuk #4051, SpiffyEight77 #8169 untuk #8156), dan 1 semi-klaim (Viktorsubota pada #7103 hanya berkomentar '+1, It looks really useful' sebelum reporter masmontanas mengumumkan ia akan membuka PR). Tidak ada self-merge penulis pada PR pemenang sampel; merged_by selalu maintainer (yaron2/JoshVanL/daixiang0/artursouza/cicoyle) atau dapr-bot. Dua kemenangan adalah reporter-fix: theonefx melaporkan #8574 sendiri lalu /assign dan merged lewat #8601, dan WhitWaldo melaporkan #8241 sendiri lalu /assign dan merged lewat #8250.",
+  "how_take": {
+    "claim": "Komentar niat dalam bahasa bebas cukup untuk memulai, tetapi respons maintainer yang menentukan langkah berikut: jerinthomas1404 'Can I take up this issue?' pada #7045 dibalas yaron2 'Sure thing, I've assigned you'; ckcd 'I am interested in working on this.' pada #7610 dibalas 'Done, thank you'. Komentar niat tanpa assign tidak menahan siapa pun — jameskim0987 'I can have a look at this one!' pada #8224 dan bv-saketha-rama pada #8679 sama-sama tidak menghasilkan PR, dan orang lain yang akhirnya merged.",
+    "assign": "Dua jalur terbukti. Pertama, komentar persis /assign diproses dapr-bot menjadi ASSIGNED dalam hitungan detik: theonefx #8574, WhitWaldo #8241, antontroshin #7958, tomflenner #8224, sadath-12 #5141. Kedua, assign manual maintainer setelah komentar niat: JoshVanL meng-assign titanventura #8160, yaron2 meng-assign ckcd #7610 dan jerinthomas1404 #7045. Allowlist bot nyata dan bisa menolak: dapr-bot menolak /unassign siri-varma pada #7958 dengan 'your username is not in the allowlist in the file `.github/scripts/dapr_bot.js`' sehingga artursouza harus meng-unassign manual; pada #7045 ckcd juga menerima pesan penolakan allowlist yang sama setelah bertanya 'Can I take up this issue?', walau timeline tetap mencatat ASSIGNED oleh dapr-bot untuknya. Assign bisa dicabut atau diambil alih saat stalls: madhavsikka di-unassign artursouza pada #5141 setelah berbulan-bulan tanpa PR.",
+    "pr": "PR pemenang selalu menautkan issue secara eksplisit di body/template ('Please reference the issue this PR will close: #...', 'close https://github.com/dapr/dapr/issues/8156' pada #8169, atau 'Closes #8160, closes #8196 (which this PR is based on)' pada #9256) dan merged oleh maintainer atau dapr-bot, bukan self-merge — contohnya #7652 merged_by yaron2, #9077 merged_by JoshVanL, #8601 merged_by dapr-bot. PR pertama bisa kalah total: ChaosInTheCRD #6419 untuk #5625 closed tanpa merged, titanventura #8196 untuk #8160 closed tanpa merged setelah ±15 bulan, dan Taction (MEMBER) #6262 untuk #5554 juga closed tanpa merged. Empat kemenangan eksternal dibuka tanpa komentar klaim sama sekali di issue (pujitha24, knotseaborg, gmeghnag, SpiffyEight77), jadi PR yang rapi menautkan issue adalah jalur yang sah di repo ini.",
+    "close": "Issue umumnya ditutup pada detik yang sama dengan merge oleh maintainer merger atau dapr-bot: #5625 closed dapr-bot 2026-07-21 sedetik setelah #10198 merged 20:28:39Z; #8574 closed dapr-bot sedetik setelah #8601 merged; #4051 closed yaron2 sedetik setelah #7914 merged; #8160 closed JoshVanL dua detik setelah #9256 merged. Pengecualian nyata: #7610 PR #7652 merged 2024-04-19 tetapi issue baru ditutup yaron2 pada 2024-04-30 dengan komentar 'Closed via #7652', dan #7958 PR #8019 merged 2024-09-11 tetapi issue ditutup cicoyle pada 2024-09-19. Penutupan tanpa PR pemenang juga jamak: yaron2 menutup #7774 dengan konfirmasi verbal 'fixed for 1.14' tanpa PR terlink, JoshVanL menutup #7027 dengan 'Fuzz tests in integration tests are now stable so we can close this issue', dan dapr-bot sempat menutup #6413 sebagai stale pada 2023-08-06 sebelum di-reopen artursouza."
+  },
+  "successful_claims": [
+    {
+      "author_login": "tomflenner",
+      "quote": "Hello @JoshVanL and @olitomlinson, interested to look at this for a first contribution to Dapr !",
+      "issue_number": 8224,
+      "issue_url": "https://github.com/dapr/dapr/issues/8224",
+      "pr_number": 9077,
+      "pr_url": "https://github.com/dapr/dapr/pull/9077"
+    },
+    {
+      "author_login": "theonefx",
+      "quote": "/assign",
+      "issue_number": 8574,
+      "issue_url": "https://github.com/dapr/dapr/issues/8574",
+      "pr_number": 8601,
+      "pr_url": "https://github.com/dapr/dapr/pull/8601"
+    },
+    {
+      "author_login": "WhitWaldo",
+      "quote": "/assign",
+      "issue_number": 8241,
+      "issue_url": "https://github.com/dapr/dapr/issues/8241",
+      "pr_number": 8250,
+      "pr_url": "https://github.com/dapr/dapr/pull/8250"
+    },
+    {
+      "author_login": "antontroshin",
+      "quote": "/assign",
+      "issue_number": 7958,
+      "issue_url": "https://github.com/dapr/dapr/issues/7958",
+      "pr_number": 8019,
+      "pr_url": "https://github.com/dapr/dapr/pull/8019"
+    },
+    {
+      "author_login": "ckcd",
+      "quote": "I am interested in working on this.",
+      "issue_number": 7610,
+      "issue_url": "https://github.com/dapr/dapr/issues/7610",
+      "pr_number": 7652,
+      "pr_url": "https://github.com/dapr/dapr/pull/7652"
+    },
+    {
+      "author_login": "ckcd",
+      "quote": "Can I take up this issue?",
+      "issue_number": 7045,
+      "issue_url": "https://github.com/dapr/dapr/issues/7045",
+      "pr_number": 7255,
+      "pr_url": "https://github.com/dapr/dapr/pull/7255"
+    },
+    {
+      "author_login": "sadath-12",
+      "quote": "/assign",
+      "issue_number": 5141,
+      "issue_url": "https://github.com/dapr/dapr/issues/5141",
+      "pr_number": 7177,
+      "pr_url": "https://github.com/dapr/dapr/pull/7177"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "ChaosInTheCRD",
+      "quote": "I decided I could go and submit a PR",
+      "issue_number": 5625,
+      "issue_url": "https://github.com/dapr/dapr/issues/5625",
+      "outcome": "PR #6419 dibuka 2023-05-29 dan closed tanpa merged pada 2023-10-06; issue baru selesai lewat PR #10198 pujitha24 yang merged 2026-07-21 oleh dapr-bot, tanpa komentar klaim pujitha24 di issue."
+    },
+    {
+      "author_login": "RChrisCoble",
+      "quote": "I'd like to do this as well, is there any update?",
+      "issue_number": 927,
+      "issue_url": "https://github.com/dapr/dapr/issues/927",
+      "outcome": "Tidak pernah ter-assign dan tidak membuka PR di dapr/dapr; issue 2020 ini baru ditutup 2026-05-14 setelah PR #9812 acroca (MEMBER) yang di-assign nelson-parente pada 2026-04-20."
+    },
+    {
+      "author_login": "titanventura",
+      "quote": "I would like to pick this up. Please assign !",
+      "issue_number": 8160,
+      "issue_url": "https://github.com/dapr/dapr/issues/8160",
+      "outcome": "Di-assign JoshVanL 2024-10-07 dan membuka PR #8196, tetapi PR itu closed tanpa merged 2026-01-06; PR #9256 JeffreyJPZ (MEMBER), yang berbasis pada #8196, yang merged 2026-01-21."
+    },
+    {
+      "author_login": "AdarshRavichandran",
+      "quote": "can i pick it up ?",
+      "issue_number": 8160,
+      "issue_url": "https://github.com/dapr/dapr/issues/8160",
+      "outcome": "alicejgibbons mempersilakan takeover pada 2025-09-19 karena titanventura belum sempat mengerjakan PR #8196, tetapi AdarshRavichandran tidak membuka PR; JeffreyJPZ (MEMBER) yang menyelesaikan lewat #9256."
+    },
+    {
+      "author_login": "bv-saketha-rama",
+      "quote": "I would be happy to contribute to adding \"SUCCESS\", \"FAILED\" and \"UNDELIVERED\" metrics to the codebase.",
+      "issue_number": 8679,
+      "issue_url": "https://github.com/dapr/dapr/issues/8679",
+      "outcome": "Menyatakan akan mengirim PR segera tetapi tidak ada PR darinya; knotseaborg membuka PR #8833 tanpa komentar di issue dan merged oleh JoshVanL pada 2025-07-15."
+    },
+    {
+      "author_login": "BeElectronicSakshi",
+      "quote": "can you please assign it to me?",
+      "issue_number": 8679,
+      "issue_url": "https://github.com/dapr/dapr/issues/8679",
+      "outcome": "alicejgibbons menjawab 'you can comment /assign to have this assigned to you' (2025-06-17), tetapi tidak ada /assign atau PR darinya; knotseaborg yang merged lewat #8833."
+    },
+    {
+      "author_login": "siri-varma",
+      "quote": "/assign",
+      "issue_number": 7958,
+      "issue_url": "https://github.com/dapr/dapr/issues/7958",
+      "outcome": "Ter-assign dapr-bot 2024-08-13, lalu mengaku belum banyak progres dan tidak bisa melanjutkan; /unassign darinya ditolak dapr-bot karena tidak di allowlist, dan artursouza yang meng-unassign manual pada 2024-08-26. antontroshin kemudian menang lewat #8019."
+    },
+    {
+      "author_login": "jerinthomas1404",
+      "quote": "Can I take up this issue?",
+      "issue_number": 7045,
+      "issue_url": "https://github.com/dapr/dapr/issues/7045",
+      "outcome": "yaron2 menjawab 'Sure thing, I've assigned you' dan ASSIGNED 2023-10-21, tetapi ia mengaku sibuk pada 2023-11-21 tanpa PR; ckcd mengambil alih dan merged lewat #7255."
+    },
+    {
+      "author_login": "madhavsikka",
+      "quote": "/assign",
+      "issue_number": 5141,
+      "issue_url": "https://github.com/dapr/dapr/issues/5141",
+      "outcome": "Ter-assign dapr-bot 2022-09-10 tanpa PR lanjutan; artursouza meng-unassign pada 2023-03-14. sadath-12 mengambil alih belasan bulan kemudian dan merged lewat #7177 pada hari yang sama ia di-assign."
+    },
+    {
+      "author_login": "jameskim0987",
+      "quote": "I can have a look at this one!",
+      "issue_number": 8224,
+      "issue_url": "https://github.com/dapr/dapr/issues/8224",
+      "outcome": "Tidak pernah ter-assign dan tidak membuka PR di dapr/dapr; setelah jeda panjang, tomflenner yang /assign pada 2025-05-31 dan merged lewat #9077 pada 2026-01-21."
+    }
+  ],
+  "steps": [
+    "Tulis komentar /assign persis (bukan sekadar niat) agar dapr-bot meng-ASSIGN-mu dalam hitungan detik seperti theonefx #8574 dan antontroshin #7958; jika bot menolak karena allowlist `.github/scripts/dapr_bot.js` (kasus siri-varma #7958), minta maintainer meng-assign manual seperti pola yaron2->ckcd pada #7610 — jangan menganggap komentar niat bebas sudah mengunci issue.",
+    "Setelah ter-assign, update progres secara terlihat: jerinthomas1404 (#7045) dan tomflenner (#8224, 'Sorry, get interrupted with work stuff since I took this issue') sama-sama sempat stalls, tetapi jerinthomas1404 digantikan ckcd sedangkan tomflenner mempertahankan issue karena kembali berkomentar sebelum membuka PR; titanventura (#8160) tidak pernah update setelah PR #8196 dan akhirnya diambil alih.",
+    "Isi template PR secara eksplisit dengan baris 'Please reference the issue this PR will close: #<issue>' dan centang checklist yang benar-benar dijalankan — PR pemenang #8833 knotseaborg bahkan melaporkan hasil `make lint` dan `make test` di body — karena merge dilakukan maintainer (JoshVanL/yaron2) atau dapr-bot, bukan oleh penulis.",
+    "Untuk issue metrics seperti #8679/#7610/#8160, ikuti pola metrik yang sudah ada di area yang sama (mis. knotseaborg menambahkan `scheduler/jobs_failed_total` dan `scheduler/jobs_undelivered_total` di `pkg/scheduler/monitoring/metrics.go` 'using existing pattern') dan tanyakan ke pelapor soal titik pencatatan yang belum jelas, karena alicejgibbons pada #8160 mengarahkan agar metrik baru melengkapi metrik scheduler yang ada.",
+    "Periksa riwayat stale/reopen/archived sebelum mengambil label historis: #6413 sempat ditutup dapr-bot sebagai stale lalu di-reopen, #5625 ditutup yaron2 lalu di-reopen sehari kemudian, dan #927 adalah issue 2020 yang baru selesai 2026 lewat jalur MEMBER — label 'good first issue'/'pinned' di sampel lama tidak menjamin kontesnya masih terbuka untuk pendatang baru."
+  ],
+  "caveats": [
+    "Sampel diambil dengan sort updated desc, sehingga bias ke issue berumur panjang yang sempat reopen/stale (#927 dibuat 2020 ditutup 2026, #5625 dan #6413 pernah ditutup lalu dibuka lagi, #5141 dibuat 2022 selesai 2023); pola ini belum tentu sama untuk issue labelled yang baru dibuka tetapi belum closed.",
+    "successful_claims hanya memuat kemenangan eksternal yang punya komentar klaim dari penulisnya sendiri (7 entri). Empat kemenangan PR-first tanpa komentar (pujitha24, knotseaborg, gmeghnag, SpiffyEight77) dan satu semi-klaim Viktorsubota tidak dimasukkan karena tidak ada quote klaim verbatim dari penulisnya di issue, sehingga daftar sukses meremehkan total kemenangan eksternal (12 dari 20).",
+    "author_association dibaca pada saat fetch, bukan saat PR dibuka; label MEMBER untuk acroca, JeffreyJPZ, yaron2, dan MregXN dipakai sebagai penanda core/resolver saat ini, dan merged_by dapr-bot pada #10198/#9812/#8601 menyembunyikan maintainer manusia yang menyetujui merge.",
+    "Cross-reference timeline berisi banyak PR/issue yang tidak menyelesaikan issue yang dibaca (mis. PR #2507 pada #927 body-nya menutup #2493, dan komentar BADF00D pada #7113 datang setahun setelah issue ditutup); hanya PR dapr/dapr yang body/closing-nya benar-benar menautkan issue sampel yang dihitung sebagai resolver.",
+    "Pengambilan komentar/timeline memakai pagination API dengan pace 2,2 detik dan sempat kena 403 rate-limit pada pencarian awal yang menuntut retry lebih lama; tidak ada komentar yang terlihat terpotong dari hitungan comments_count_api pada issue sampel, tetapi timeline sesudah close (mis. cross-reference 2025 pada #7113) tidak diperlakukan sebagai bukti penyelesaian."
+  ]
+}

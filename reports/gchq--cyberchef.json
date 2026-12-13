@@ -1,0 +1,242 @@
+{
+  "version": 4,
+  "repo": "gchq/CyberChef",
+  "sample_scope": "20 isu closed terbaru (updated desc) berlabel beginner dari Search API: 'good first issue' (total 32) dan 'help wanted' (total 108) digabung dan disortir ulang berdasarkan updated_at; label lain yang diperiksa ('good-first-issue','beginner-friendly','easy','easy pickings','first-timers-only','starter') ber-total 0, label 'beginner' gagal 403 rate-limit setelah retry sehingga cakupannya tidak terverifikasi dari label itu. Karena label gabungan >=8, fallback closed-overall tidak dipakai. Seluruh komentar, event timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference dibaca semantik per isu.",
+  "sampled_issue_numbers": [
+    406,
+    2217,
+    2792,
+    2774,
+    2778,
+    419,
+    2267,
+    2128,
+    927,
+    636,
+    432,
+    2248,
+    466,
+    956,
+    1023,
+    565,
+    1707,
+    704,
+    526,
+    592
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan: assignment hampir tidak dipakai (hanya 1 dari 20 isu pernah ter-assign, #2267 ke C85297 yang assignment-nya dilakukan dirinya sendiri, dan PR miliknya #2336 tetap ditutup tanpa merge lalu diperbaiki PR core #2461). Klaim komentar ('assign it to me', 'I am interested') umumnya tidak menghasilkan event assigned dan tidak mengunci isu: pada #636 tiga klaim berurutan (krishh16 2023, poojatalele 2024, besalraj30 2024) tidak berbuah apa pun dan isu ditutup pada sweep 2026 merujuk PR lama #660; pada #406 klaim ransty (2018), prakhardotdeb (2024), dan aaryansr26 (2024) semuanya berhenti tanpa PR yang merged dan isu akhirnya ditutup core sebagai wontfix. Jalur sukses adalah membuka PR langsung — sering tanpa klaim sama sekali (brick-pixel #2248, min23asdw #2217, sylvesterkaczmarek #2774/#2778) — lalu maintainer core GCHQDeveloper581 atau a3957273 yang me-merge dan menutup isu pada timestamp yang sama. Banyak PR kontributor luar duduk terbuka bertahun-tahun sebelum di-merge dalam batch sweep (mis. #660 dibuat 2019 di-merge 2026-04-25, #1040 dibuat 2020 di-merge 2026-02-04, #512 dibuat 2019 di-merge 2024-04-02), sehingga tanggal close isu tidak mencerminkan kapan pekerjaan dilakukan. Kompetisi PR paralel nyata: #2217 menarik 8 PR, yang merged hanya #2270, satu PR ditutup karena CLA belum ditandatangani (#2221, disebut di body #2270), sisanya ditutup tanpa merge; #419 tiga PR, hanya #2391 merged. Core juga dua kali menggantikan PR kontributor dengan PR-nya sendiri yang disengaja di-merge sendiri (self-merge, dikeluarkan dari klaim sukses): #2128 PR engin0223 #2222 ditutup tanpa merge dan digantikan PR GCHQDeveloper581 #2342; #2267 PR assignee C85297 #2336 ditutup tanpa merge dan digantikan PR GCHQDeveloper581 #2461. Sebagian isu lama ditutup core sebagai sudah-implementasi-tanpa-PR-terkait di timeline (#927 'Resolved by merge of #1036', #565, #592 'Completed in v10.5.0', #432 sudah ada via #1762 menggantikan #665). Bot hanya muncul sebagai cross-reference berisik dari fork (snyk-bot pada #466/#704/#1023), bukan pelaku claim/assign/resolve.",
+  "how_take": {
+    "claim": "Komentar klaim boleh ditulis (sylvesterkaczmarek pada #2792: \"I'd like to take this\" lalu PR di hari yang sama), tetapi klaim tidak mengunci isu dan tidak memicu assignment; banyak pemenang tidak pernah klaim di komentar sama sekali dan langsung membuka PR.",
+    "assign": "Praktis tidak ada assignment oleh maintainer pada sampel: 19/20 isu tidak pernah ada event assigned; satu-satunya #2267 di-assign sendiri oleh C85297 (actor=assignee) dan itu pun tidak menyelamatkan PR-nya. Jangan menunggu assign — anggap isu bebas dikerjakan siapa pun yang PR-nya di-merge.",
+    "pr": "Buka PR langsung dengan body merujuk isu ('Fixes #2217', 'Closes #956' pada contoh pemenang), tandatangani CLA repo terlebih dahulu (PR #2221 ditutup karena unsigned CLA), dan periksa cross-reference timeline: isu populer seperti #2217 sudah punya banyak PR pesaing yang sebagian besar akhirnya ditutup tanpa merge.",
+    "close": "Merge dan close dilakukan maintainer core (GCHQDeveloper581/a3957273), sering pada detik yang sama dengan merge; isu lama juga ditutup dalam sweep batch bertahun-tahun setelah PR dibuat, atau ditutup core sebagai wontfix/sudah-implementasi. PR kontributor bisa digantikan PR core yang self-merge (#2128, #2267) sehingga PR terbuka bukan jaminan."
+  },
+  "successful_claims": [
+    {
+      "author_login": "min23asdw",
+      "quote": "`fromDecimal()` did not correctly handle the `delim` parameter when set to `\"Auto\"`.",
+      "issue_number": 2217,
+      "issue_url": "https://github.com/gchq/CyberChef/issues/2217",
+      "pr_number": 2270,
+      "pr_url": "https://github.com/gchq/CyberChef/pull/2270"
+    },
+    {
+      "author_login": "sylvesterkaczmarek",
+      "quote": "I'd like to take this. I'll migrate the current CSS loading path to webpack 5.110's built-in CSS support with the smallest config/dependency changes",
+      "issue_number": 2792,
+      "issue_url": "https://github.com/gchq/CyberChef/issues/2792",
+      "pr_number": 2794,
+      "pr_url": "https://github.com/gchq/CyberChef/pull/2794"
+    },
+    {
+      "author_login": "sylvesterkaczmarek",
+      "quote": "Stabilises the \"Autobaking the latest input\" UI test by removing its dependency on the delayed output-loader animation.",
+      "issue_number": 2774,
+      "issue_url": "https://github.com/gchq/CyberChef/issues/2774",
+      "pr_number": 2781,
+      "pr_url": "https://github.com/gchq/CyberChef/pull/2781"
+    },
+    {
+      "author_login": "sylvesterkaczmarek",
+      "quote": "Fixes production builds with Webpack 5.110.0 and later by avoiding Babel's rewrite of worker-global `self` assignment targets in `InputWorker` and `ZipWorker`.",
+      "issue_number": 2778,
+      "issue_url": "https://github.com/gchq/CyberChef/issues/2778",
+      "pr_number": 2779,
+      "pr_url": "https://github.com/gchq/CyberChef/pull/2779"
+    },
+    {
+      "author_login": "HarelKatz",
+      "quote": "Adds a new \"Escape Smart Characters\" operation that converts typographic Unicode characters into their plain ASCII equivalents",
+      "issue_number": 419,
+      "issue_url": "https://github.com/gchq/CyberChef/issues/419",
+      "pr_number": 2391,
+      "pr_url": "https://github.com/gchq/CyberChef/pull/2391"
+    },
+    {
+      "author_login": "BjoernAkAManf",
+      "quote": "Implements the feature requested in  #636.",
+      "issue_number": 636,
+      "issue_url": "https://github.com/gchq/CyberChef/issues/636",
+      "pr_number": 660,
+      "pr_url": "https://github.com/gchq/CyberChef/pull/660"
+    },
+    {
+      "author_login": "brick-pixel",
+      "quote": "Changed the early return for empty input in A1Z26 Cipher Decode from `[]` to `\"\"`.",
+      "issue_number": 2248,
+      "issue_url": "https://github.com/gchq/CyberChef/issues/2248",
+      "pr_number": 2257,
+      "pr_url": "https://github.com/gchq/CyberChef/pull/2257"
+    },
+    {
+      "author_login": "MShwed",
+      "quote": "Adds operation for extracting hash values from text blocks. Searches text for hashes based on length.",
+      "issue_number": 466,
+      "issue_url": "https://github.com/gchq/CyberChef/issues/466",
+      "pr_number": 512,
+      "pr_url": "https://github.com/gchq/CyberChef/pull/512"
+    },
+    {
+      "author_login": "d98762625",
+      "quote": "Operations imported from chef UI where the operations contain characters other than letters, numbers or spaces are not found.",
+      "issue_number": 956,
+      "issue_url": "https://github.com/gchq/CyberChef/issues/956",
+      "pr_number": 1040,
+      "pr_url": "https://github.com/gchq/CyberChef/pull/1040"
+    },
+    {
+      "author_login": "sg5506844",
+      "quote": "Operation as of #1023",
+      "issue_number": 1023,
+      "issue_url": "https://github.com/gchq/CyberChef/issues/1023",
+      "pr_number": 1555,
+      "pr_url": "https://github.com/gchq/CyberChef/pull/1555"
+    },
+    {
+      "author_login": "GoForceX",
+      "quote": "works on my side in Firefox and Edge.",
+      "issue_number": 1707,
+      "issue_url": "https://github.com/gchq/CyberChef/issues/1707",
+      "pr_number": 1719,
+      "pr_url": "https://github.com/gchq/CyberChef/pull/1719"
+    },
+    {
+      "author_login": "sg5506844",
+      "quote": "Operation as of #704",
+      "issue_number": 704,
+      "issue_url": "https://github.com/gchq/CyberChef/issues/704",
+      "pr_number": 1554,
+      "pr_url": "https://github.com/gchq/CyberChef/pull/1554"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "ransty",
+      "quote": "Currently attempting to do this on my own fork, should be able to create a pull request in a few days",
+      "issue_number": 406,
+      "issue_url": "https://github.com/gchq/CyberChef/issues/406",
+      "outcome": "Klaim 2018 berhenti di fork sendiri; hingga isu ditutup wontfix oleh core 2026 tidak ada PR-nya yang merged."
+    },
+    {
+      "author_login": "prakhardotdeb",
+      "quote": "If it is not done, I would like to work upon this. I am new to open source and I feel I can do this one. So if its not done, assign it to me.",
+      "issue_number": 406,
+      "issue_url": "https://github.com/gchq/CyberChef/issues/406",
+      "outcome": "Dipersilakan ransty dan mengakui belum selesai lalu menyerahkan ke penanya berikutnya sehabisnya; tidak pernah ada assign maupun PR merged."
+    },
+    {
+      "author_login": "skyswordw",
+      "quote": "add cron expression operation",
+      "issue_number": 406,
+      "issue_url": "https://github.com/gchq/CyberChef/issues/406",
+      "outcome": "PR #2533 dan #2529 dibuka beruntun 2026-06-06 lalu keduanya ditutup tanpa merge di hari yang sama; isu ditutup wontfix core."
+    },
+    {
+      "author_login": "Sahitya3105",
+      "quote": "Hi! I’m interested in working on this issue. Could you please assign it to me?",
+      "issue_number": 2217,
+      "issue_url": "https://github.com/gchq/CyberChef/issues/2217",
+      "outcome": "Dijawab kontributor lain bahwa PR yang sudah ada (#2221,#2308,#2270) sedang dilihat; tidak di-assign dan yang merged adalah PR min23asdw #2270."
+    },
+    {
+      "author_login": "Simon99",
+      "quote": "fix: fromDecimal Auto delimiter now correctly handles multiple numbers",
+      "issue_number": 2217,
+      "issue_url": "https://github.com/gchq/CyberChef/issues/2217",
+      "outcome": "PR #2221 ditutup tanpa merge; body PR pemenang #2270 menyebut #2221 'closed due to unsigned CLA'."
+    },
+    {
+      "author_login": "rehanmm",
+      "quote": "I am interested in this can you assigned this to me ?",
+      "issue_number": 419,
+      "issue_url": "https://github.com/gchq/CyberChef/issues/419",
+      "outcome": "Tidak ada assign; yang merged adalah PR HarelKatz #2391 pada 2026, bukan PR-nya."
+    },
+    {
+      "author_login": "jl5193",
+      "quote": "Escape Smart Characters",
+      "issue_number": 419,
+      "issue_url": "https://github.com/gchq/CyberChef/issues/419",
+      "outcome": "PR #1291 (2021) ditutup tanpa merge 2025-04-03; isu baru selesai lewat PR HarelKatz #2391."
+    },
+    {
+      "author_login": "sharontlin",
+      "quote": "I'd be happy to resolve this issue! I can issue a pull request.",
+      "issue_number": 704,
+      "issue_url": "https://github.com/gchq/CyberChef/issues/704",
+      "outcome": "PR #864 dibuka 2019-10-30 lalu ditutup tanpa merge 2022-03-31; isu diselesaikan PR sg5506844 #1554 pada 2024."
+    },
+    {
+      "author_login": "engin0223",
+      "quote": "I've submitted PR #2222 to switch this to an async loop, ensuring each operation is awaited before passing to the next.",
+      "issue_number": 2128,
+      "issue_url": "https://github.com/gchq/CyberChef/issues/2128",
+      "outcome": "PR #2222 ditutup tanpa merge; di hari yang sama core GCHQDeveloper581 membuka lalu me-merge sendiri PR #2342 dengan judul sama dan menutup isu."
+    },
+    {
+      "author_login": "C85297",
+      "quote": "Fix Generate PGP Key Pair key flags not being set",
+      "issue_number": 2267,
+      "issue_url": "https://github.com/gchq/CyberChef/issues/2267",
+      "outcome": "Satu-satunya assignee sampel (self-assign 2026-04-27); PR #2336 ditutup tanpa merge 2026-06-19 dan perbaikan datang dari PR self-merge core #2461."
+    },
+    {
+      "author_login": "tcode2k16",
+      "quote": "Add \"To Float\" and \"From Float\" operations",
+      "issue_number": 432,
+      "issue_url": "https://github.com/gchq/CyberChef/issues/432",
+      "outcome": "PR #665 (2019) ditutup tanpa merge 2024; core menutup isu 2026 dengan menyatakan sudah diimplementasikan #1762 yang menggantikan #665."
+    },
+    {
+      "author_login": "tymscar",
+      "quote": "Added Dahua Hashing",
+      "issue_number": 526,
+      "issue_url": "https://github.com/gchq/CyberChef/issues/526",
+      "outcome": "PR #1260 ditutup tanpa merge 2023-07-17; isu kemudian ditutup pelapor sol-vin pada 2023-11-29 tanpa PR merged yang terhubung."
+    },
+    {
+      "author_login": "besalraj30",
+      "quote": "Hi , I would like to work on this, could you please assign this to me?!",
+      "issue_number": 636,
+      "issue_url": "https://github.com/gchq/CyberChef/issues/636",
+      "outcome": "Klaim 2024 tidak direspons/ditindaklanjuti; isu ditutup 2026 merujuk merge PR lama BjoernAkAManf #660."
+    }
+  ],
+  "steps": [
+    "Sebelum klaim, buka tab Timeline isu dan cek semua CROSS_REFERENCED PR: pada #2217 sudah ada 8 PR untuk bug yang sama, jadi abaikan isu ber-PR-terbuka aktif atau buatlah perbaikan yang jelas berbeda dan sebutkan PR yang digantikannya di body PR.",
+    "Tandatangani CLA CyberChef sebelum membuka PR — PR Simon99 #2221 untuk #2217 ditutup karena unsigned CLA, bukan karena isinya.",
+    "Jangan menunggu assign: tulis klaim singkat bila mau (pola #2792 berhasil), tetapi langsung kerjakan dan buka PR di hari yang sama; 19/20 isu sampel tidak pernah di-assign siapa pun.",
+    "Tulis body PR dengan rujukan eksplisit 'Fixes #<nomor>'/'Closes #<nomor>' dan penjelasan perbaikan sesempit mungkin seperti body pemenang (#2257 untuk #2248, #1040 untuk #956) agar mudah di-merge maintainer.",
+    "Hindari membuka PR duplikat beruntun untuk perbaikan yang sama (alleria173 membuka #2649 lalu #2650 di hari yang sama untuk #2217, keduanya ditutup); bila PR pertama ditolak, perbarui PR yang sama.",
+    "Siapkan diri untuk antre panjang dan kemungkinan digantikan core: PR pemenang #660/#1040 menunggu bertahun-tahun sebelum merge batch, dan pada #2128/#2267 PR kontributor ditutup lalu core me-merge PR buatannya sendiri — respons cepat terhadap review adalah satu-satunya tuas yang terlihat di sampel."
+  ],
+  "caveats": [
+    "Label 'beginner' tidak terverifikasi karena Search API membalas 403 rate-limit untuk label itu setelah retry; label ber-total-0 tidak membuktikan labelnya tidak pernah dipakai historis pada isu lain di luar sampel.",
+    "Sampel didominasi isu lama yang ditutup dalam sweep 2024-2026 (beberapa label sejak 2018-2019); pola ini menggambarkan cara isu lama akhirnya tertutup, belum tentu respons maintainer terhadap isu yang baru dibuka hari ini.",
+    "Tanggal merged_at sejumlah PR lama (#660, #1040) tercatat 2026 padahal dibuat 2019-2020, sehingga durasi 'claim->PR->merge' pada isu-isu itu mencerminkan antrean/batch merge, bukan waktu pengerjaan kontributor.",
+    "Dua isu (#927 via #1036, #565, #592) ditutup core sebagai sudah-selesai tanpa PR kontributor yang terhubung lewat timeline; kontributor sebenarnya di balik #1762/#1036 tidak dilacak di sini.",
+    "Quote klaim sukses sebagian diambil dari body PR pemenang karena pemenang tersebut tidak pernah berkomentar klaim di isu (ditandai apa adanya pada narrative); tidak ada klaim sukses yang dikarang.",
+    "Akun GCHQDeveloper581, a3957273, dan n1474335 diperlakukan sebagai core berdasarkan peran merge/close berulang di sampel; PR self-merge mereka dikeluarkan dari successful_claims sesuai instruksi."
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "version": 4,
+  "repo": "oven-sh/bun",
+  "sample_scope": "20 issue closed terbaru berlabel 'good first issue' (sort updated desc via Search API, updated_at 2026-06-16 s.d. 2026-12-04); total 'good first issue' closed saat pencarian 153. Label lain yang dicari: good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only semuanya 0; help wanted 0; 'starter' terkena rate-limit Search API (403, retry habis) sehingga tidak terverifikasi. Karena labelled >=8, tidak memakai fallback 20 closed umum.",
+  "sampled_issue_numbers": [
+    21361,
+    14020,
+    7284,
+    8316,
+    18017,
+    7504,
+    12119,
+    4223,
+    23891,
+    23890,
+    19142,
+    19272,
+    2601,
+    19319,
+    15999,
+    9271,
+    3700,
+    18019,
+    5560,
+    7667
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di 20 sampel bukan claim eksternal -> assign -> PR eksternal dimerge -> close, melainkan penutupan internal oleh core/kolaborator. Komentar klaim eksternal berulang (\"I'd like to work on this\", \"can you please assign it to me\") hampir selalu tanpa respons maintainer yang memberi assign dan tanpa PR dari pengklaim, atau PR-nya ditutup tanpa merge. Satu-satunya assign di timeline bersifat internal: linear[bot] meng-assign dylan-conway atau cirospaciari (2025-07-17/18), lalu nektro melakukan unassign massal 2025-11-25 pada banyak issue; assignee akhir di semua issue sampel kosong kecuali #15999 dan #5560 yang masih/list cirospaciari. Penutupan dilakukan robobun (COLLABORATOR, gelombang sapuan \"Fixed on main\"/\"fixed on main by #...\" pada 2026-07 sampai 2026-12), Jarred-Sumner, atau dylan-conway, dan PR yang dimerge untuk menutup issue adalah PR core/core-consolidation (mis. Jarred-Sumner #46528, #33193, #38333, #44833; robobun #32439, #36502, #38899; dylan-conway #49358; cirospaciari #31831). PR eksternal yang cross-referenced menumpuk dan ditutup tanpa merge, termasuk PR duplikat berulang dari ssing2 dan enam PR dari akun ghost pada typo S3 #19142. Tidak ditemukan rantai claim->assign->PR eksternal dimerge->close yang bersih dari kontributor non-core di sampel ini, sehingga successful_claims kosong menurut aturan eksklusi core self-merge/core resolver. Catatan khusus: #4223 ditutup robobun sebagai duplicate #1713, bukan selesai oleh PR pengklaim.",
+  "how_take": {
+    "claim": "Klaim eksternal ditulis sebagai komentar (mis. Ayush-k-Shukla, its-me-mhd, jawad7ali, LeonxLJX, Kavyansh180, phongndo), tetapi tidak ada bukti maintainer me-respons dengan assign; reporter #21361 bahkan menolak secara eksplisit karena bukan kontributor repo. Izin informal pernah muncul dari kontributor (#3700 small-angel: \"go for it\") tanpa assign timeline dan tanpa PR dari yang bersangkutan.",
+    "assign": "Assign yang tercatat di timeline adalah internal via linear[bot] ke dylan-conway/cirospaciari pada 2025-07-17/18, bukan ke pengklaim eksternal; nektro kemudian unassign massal 2025-11-25. Jadi komentar klaim tidak dapat diasumsikan mengunci issue.",
+    "pr": "PR eksternal yang cross-referenced lazim ditutup tanpa merge (closed, merged=false), sering duplikat oleh banyak orang pada issue yang sama (#21361, #8316, #19142, #19319, #23891/#23890). PR yang benar-benar dimerge dan dipakai menutup issue adalah PR core atau konsolidasi core (Jarred-Sumner, robobun, dylan-conway, cirospaciari) yang kerap membuka/menutup banyak issue sekaligus.",
+    "close": "Close dilakukan core/kolaborator, terutama gelombang robobun \"Fixed on main\" (dengan verifikasi repro versi lama vs main/canary) dan Jarred-Sumner/dylan-conway, sering berbulan-bulan sampai bertahun-tahun setelah PR eksternal terakhir. #4223 adalah pengecualian penutupan sebagai duplicate."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "Ayush-k-Shukla",
+      "quote": "Hii @mitranim i would love to work on it can you please assign it to me. Thanks :)",
+      "issue_number": 21361,
+      "issue_url": "https://github.com/oven-sh/bun/issues/21361",
+      "outcome": "klaim ditolak reporter: mitranim menjawab \"Can't. Not a contributor here.\"; tidak ada assign/PR dari Ayush; issue akhirnya ditutup Jarred-Sumner lewat PR core #46528 yang dimerge"
+    },
+    {
+      "author_login": "its-me-mhd",
+      "quote": "Hi! I'd like to work on this issue.",
+      "issue_number": 21361,
+      "issue_url": "https://github.com/oven-sh/bun/issues/21361",
+      "outcome": "PR #21473 dari its-me-mhd ditutup tanpa merge; tidak pernah di-assign; penutupan akhir oleh Jarred-Sumner lewat PR core #46528"
+    },
+    {
+      "author_login": "jawad7ali",
+      "quote": "I'd like to work on this. Claiming it and setting up a local Bun build",
+      "issue_number": 21361,
+      "issue_url": "https://github.com/oven-sh/bun/issues/21361",
+      "outcome": "klaim tertulis tanpa PR cross-referenced dari jawad7ali di timeline; tidak ada assign; ditutup core lewat #46528"
+    },
+    {
+      "author_login": "LeonxLJX",
+      "quote": "I'd like to take this one — I'll follow up with a PR. (claiming via @LeonxLJX)",
+      "issue_number": 21361,
+      "issue_url": "https://github.com/oven-sh/bun/issues/21361",
+      "outcome": "klaim tertulis tanpa PR cross-referenced dari LeonxLJX; tidak ada assign; ditutup core lewat #46528"
+    },
+    {
+      "author_login": "TastyHeadphones",
+      "quote": "Opened a PR for the misleading blank-string URL errors: will link once CI picks it up.",
+      "issue_number": 21361,
+      "issue_url": "https://github.com/oven-sh/bun/issues/21361",
+      "outcome": "PR #43389 dari TastyHeadphones ditutup tanpa merge; tidak ada assign; ditutup core lewat #46528"
+    },
+    {
+      "author_login": "sayymeer",
+      "quote": "Hi! I'd like to work on this.",
+      "issue_number": 12119,
+      "issue_url": "https://github.com/oven-sh/bun/issues/12119",
+      "outcome": "tidak ada PR dari sayymeer; robobun menutup issue dengan menyebut fixed on main by #38899 (docs, merged_by alii), bukan PR sayymeer"
+    },
+    {
+      "author_login": "osallak",
+      "quote": "I'm interested in working on this issue. Since it's already open, could you please consider assigning it to me?",
+      "issue_number": 4223,
+      "issue_url": "https://github.com/oven-sh/bun/issues/4223",
+      "outcome": "tidak ada assign/PR dari osallak; PR eksternal lain (#6654 almmiko, #24977 aaron-ang) ditutup tanpa merge; robobun menutup sebagai duplicate #1713"
+    },
+    {
+      "author_login": "Kavyansh180",
+      "quote": "Hii, I am new contributor and would like to fix this typo, is it available?",
+      "issue_number": 19142,
+      "issue_url": "https://github.com/oven-sh/bun/issues/19142",
+      "outcome": "tidak ada PR dari Kavyansh180; belasan PR typo duplikat dari orang lain semuanya ditutup tanpa merge; robobun PR #36502 dimerge dan Jarred-Sumner menutup"
+    },
+    {
+      "author_login": "erik-dunteman",
+      "quote": "I'm now working on this too",
+      "issue_number": 9271,
+      "issue_url": "https://github.com/oven-sh/bun/issues/9271",
+      "outcome": "PR #12334 dari erik-dunteman ditutup tanpa merge; tidak ada assign; core cirospaciari PR #31825 yang dimerge, robobun menutup"
+    },
+    {
+      "author_login": "sravan-s",
+      "quote": "Hey @paperdave  is it cool if I work on this?",
+      "issue_number": 3700,
+      "issue_url": "https://github.com/oven-sh/bun/issues/3700",
+      "outcome": "small-angel menjawab \"go for it\" tetapi tidak ada PR/assign dari sravan-s; Jarred-Sumner PR #33193 yang dimerge dan menutup"
+    },
+    {
+      "author_login": "phongndo",
+      "quote": "I'll take #19319 - the bun init spacing issue.",
+      "issue_number": 19319,
+      "issue_url": "https://github.com/oven-sh/bun/issues/19319",
+      "outcome": "tidak ada PR dari phongndo; PR eksternal lain (#19370, #24099, #27905, #34589) ditutup tanpa merge; robobun menutup dengan klaim fixed on main tanpa menyebut PR phongndo"
+    },
+    {
+      "author_login": "yollotltamayo",
+      "quote": "Hi @Jarred-Sumner, I'd like to take on this if it's possible.",
+      "issue_number": 2601,
+      "issue_url": "https://github.com/oven-sh/bun/issues/2601",
+      "outcome": "tidak ada assign/PR; issue akhirnya ditutup robobun 2026 dengan klaim fixed on main"
+    }
+  ],
+  "steps": [
+    "Sebelum menulis klaim, baca timeline issue (event cross-referenced/assigned/closed): cari PR duplikat yang sudah dibuka orang lain dan status merge-nya, karena sampel menunjukkan belasan PR eksternal tertutup tanpa merge pada satu issue (#19142, #21361, #8316).",
+    "Jangan mengandalkan komentar assign: tidak ada assign eksternal di sampel; assign timeline berasal dari linear[bot] ke dylan-conway/cirospaciari lalu di-unassign nektro (2025-11-25). Perlakukan issue sebagai tidak terkunci sampai ada event assigned ke nama Anda.",
+    "Kirim PR dengan repro yang dapat diverifikasi persis seperti pola penutupan robobun: jalankan contoh asli issue di versi lama dan di main/canary, cantumkan versi dan output; beberapa closing comment core menyebut PR konsolidasi, bukan PR eksternal, jadi PR kecil yang tidak ter-link jelas mudah tertutup tanpa merge.",
+    "Antisipasi sapuan penutupan core: pantau komentar \"Fixed on main\"/`fixed on main by #...` dari robobun (COLLABORATOR) dan PR konsolidasi Jarred-Sumner/dylan-conway/cirospaciari; issue sampel banyak ditutup lewat PR multi-issue core, bukan PR pengklaim.",
+    "Untuk issue docs/template/CLI yang terlihat sepele (mis. #12119 SQLite docs, #19272 react-shadcn template, #19319 bun init spacing), tetap cek PR template/docs yang sudah ada dan file target yang disebut closing comment (docs/runtime/sqlite.mdx, src/runtime/cli/init/react-shadcn/, src/cli/init_command.zig) sebelum membuka PR duplikat."
+  ],
+  "caveats": [
+    "Semua 20 issue dibaca penuh via API: issue, semua komentar, timeline (ASSIGNED/CLOSED/CROSS_REFERENCED/dll.), assignees, dan detail PR cross-referenced di oven-sh/bun; PR cross-referenced dari repo lain (mis. fork) muncul sebagai 404 pada endpoint pulls oven-sh/bun dan tidak dihitung sebagai PR oven-sh/bun.",
+    "Label 'starter' tidak terverifikasi karena Search API rate-limit 403 setelah retry; label beginner lain dan help wanted 0, dan 'good first issue' sendiri 153 closed sehingga sampel 20 labelled terpenuhi tanpa fallback.",
+    "Beberapa closing comment menyebut PR yang tidak muncul sebagai cross-referenced di timeline (#38333 untuk #7284, #44833 untuk #8316, #38899 untuk #12119, #14895 untuk #7667); PR tersebut diambil dan diverifikasi terpisah dan semuanya PR core/konsolidasi (Jarred-Sumner/robobun, merged_by Jarred-Sumner/alii), termasuk #14895 oleh pfgithub yang dimerge Jarred-Sumner tetapi tanpa komentar klaim pfgithub di #7667 dan issue baru ditutup dylan-conway pada 2026.",
+    "PR eksternal yang dimerge tetapi tidak menutup issue tidak dihitung successful_claim: pacexy #7603 pada #7284 dimerge 2023-12-13 oleh dylan-conway tanpa komentar klaim pacexy dan issue tetap terbuka sampai robobun menutupnya 2026-11-17 dengan menyebut #38333; small-angel (reporter #7504) mempunyai PR #7615/#8921 yang dimerge Jarred-Sumner tetapi issue sempat berlanjut/dibuka lagi dan akhirnya ditutup PR konsolidasi core Jarred-Sumner #44968 — dicatat sebagai reporter-fix parsial, bukan rantai sukses pengklaim.",
+    "robobun ber-association COLLABORATOR di komentar/timeline dan beberapa PR robobun menyebut assignee core (cirospaciari/Jarred-Sumner); sesuai aturan tugas, resolver core/kolaborator ini dikeluarkan dari successful_claims. Enam PR dengan author 'ghost' pada #19142 diperlakukan sebagai PR eksternal tanpa identitas yang dapat diverifikasi dan semuanya ditutup tanpa merge.",
+    "Kutipan failed_claims diverifikasi sebagai substring verbatim dari komentar pengklaim pada issue terkait dan dipotong <=160 karakter; outcome diringkas dari timeline/PR yang terverifikasi, bukan dari kata kunci."
+  ]
+}

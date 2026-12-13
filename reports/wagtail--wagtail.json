@@ -1,0 +1,176 @@
+{
+  "version": 4,
+  "repo": "wagtail/wagtail",
+  "sample_scope": "Search API per label (closed, updated desc, pace 2.2s, retry 403): 'good first issue'=258 total (30 fetched), 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0 setelah 4x retry 403 secondary rate-limit (diperlakukan tidak pasti), 'first-timers-only'=0, 'starter'=0, 'help wanted'=0. Union dedup 30 issue; tanpa fallback karena >=8. Sampel 20 terbaru by updated_at (2024-10-20 s.d. 2026-10-01). Per issue dibaca semua komentar, timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED), assignees, dan setiap PR cross-reference (38 PR diverifikasi di repo wagtail/wagtail) plus PR yang hanya disebut di komentar (#12055, #13158).",
+  "sampled_issue_numbers": [
+    14026,
+    11969,
+    14559,
+    14184,
+    13392,
+    13508,
+    13265,
+    13117,
+    13156,
+    13029,
+    12852,
+    7777,
+    12658,
+    12054,
+    12498,
+    12435,
+    12466,
+    12459,
+    12299,
+    12357
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di 20 issue 'good first issue' tertutup ini adalah PR-first tanpa assignment: tidak ada satu pun event ASSIGNED/UNASSIGNED di timeline ke-20 issue dan daftar assignees selalu kosong, dan maintainer berulang kali menolak assign secara eksplisit — zerolab pada #12054 ('We don't assign issues to non-core members'), joelwilliam2005 pada #12658 ('Wagtail team doesn't assign issues to contributors'), gasman pada #7777 dan #12357 ('you do not need to ask permission to work on this'), lb- pada #12466 ('we do not assign issues outside of the core team'). Klaim yang efektif hanyalah komentar singkat menyatakan minat, dijawab maintainer dengan 'Yes'/'go right ahead'/'go ahead!' tanpa assign formal (#14184, #12299, #13265), dan perlombaan PR nyata: beberapa PR untuk issue yang sama sering dibuka (#7777 tiga PR lintas tahun, #12054 dan #12299 masing-masing tiga PR), PR dibuka tanpa klaim sama sekali juga bisa menang (#12852 mahmoudnasser1561, #12459 mgax), dan pemenang sering bukan pengklaim pertama (#13265 mubarak mengklaim lebih dulu tetapi PR vijay-x-Raj yang di-merge). Cara landing campuran: sebagian PR eksternal di-merge normal oleh core (mis. #11979, #14186, #13284, #12666, #12503), sebagian PR dinyatakan merged=False tetapi diff-nya landing sebagai commit langsung di main dengan author kontributor dan committer maintainer (terverifikasi dari commit_id pada event CLOSED untuk #14559/PR14560 DresdenGman, #13508/PR13514 lasse-cs, #13117/PR13129 dhruvipatel14, #13156/PR13159 charantm7, #13392/PR13588 ShivamQmr, #12054/PR12537 rahulsamant37, #12357/PR12430 frankyiu). Issue ditutup oleh maintainer/core (gasman, laymonage, thibaudcolas, lb-, cnk) pada saat fix landing atau, pada #14026, ditutup reporter sebagai bukan bug meskipun tiga PR eksternal sudah dibuka untuknya. Tidak ada bot assignment, tidak ada reviewer yang di-assign dari klaim, dan meminta assign justru dijawab dengan penolakan yang mengarahkan ke contributing guidelines.",
+  "how_take": {
+    "claim": "Klaim = komentar singkat menyatakan minat mengerjakan, tanpa izin formal. Contoh yang landing: bruecksen 'I will have a look into this now!' pada #11969 lalu PR #11979; Kkt04 'Can i work on this?' pada #14184 dijawab laymonage 'Yes'; dhruvipatel14 pada #13117 dan charantm7 pada #13156 ('working on this issue #13156'). gasman menegaskan pada #7777: 'you do not need to ask permission to work on this' dan bila orang lain baru saja menyatakan minat beri mereka kesempatan dulu. Banyak komentar 'can I work on this / please assign me' lain tidak berujung PR landing dan hanya menjadi antrean klaim yang macet.",
+    "assign": "Tidak ada assignment untuk non-core di sampel ini: 0 event ASSIGNED/UNASSIGNED pada 20 timeline, assignees selalu kosong. Penolakan eksplisit: zerolab #12054, joelwilliam2005 #12658, gasman #7777/#12357, lb- #12466 mengarahkan Lipikacodes264 ke panduan 'do-i-need-to-ask-for-permission'. Jawaban maintainer yang paling jauh adalah 'Yes'/'go right ahead'/'Sure, go ahead!' (#14184, #12299, #13392) — itu lampu hijau sosial, bukan assign GitHub, dan tidak mengunci issue dari pengklaim lain.",
+    "pr": "PR-first race. Buka PR dengan 'Fixes #N' sesegera mungkin setelah komentar minat; PR yang dibuka padahal orang lain mengklaim lebih dulu tetap bisa menang bila maintainer menilai diff-nya (#13265, #12357 frankyiu mengambil alih PR #12390 yang macet dan landing via PR #12430). Landing bisa berupa merge GitHub normal (author eksternal, merged_by core) atau cherry-pick/rebase maintainer: PR tertutup merged=False tetapi commit langsung di main ber-author kontributor dan ber-committer maintainer (gasman) menutup issue (#14560, #13514, #13129, #13159, #13588, #12537, #12430). Jadi merged=False pada PR Wagtail bukan otomatis gagal — cek commit penutup issue. PR duplikat yang kalah ditutup tanpa merge (#14029-14031, #11132, #11583, #12110, #12323, #12318, #12336).",
+    "close": "Issue hampir selalu ditutup manusia core, bukan bot: gasman, laymonage, thibaudcolas, lb-, atau cnk (reporter pada #14026). Penutupan sering terjadi pada detik yang sama dengan merge/cherry-pick commit oleh maintainer. 'Closed' umumnya berarti resolved, tetapi tidak selalu: #14026 ditutup sebagai bukan bug karena nama setting yang dipakai reporter salah, setelah tiga PR eksternal dibuka; #12299 ditutup gasman setelah zerolab menulis 'Fixed in #12347' padahal PR #12347 berstatus merged=False dan timeline tidak menunjukkan closing commit, sehingga mekanisme landing terakhirnya tidak terverifikasi dari data ini."
+  },
+  "successful_claims": [
+    {
+      "author_login": "bruecksen",
+      "quote": "I will have a look into this now!",
+      "issue_number": 11969,
+      "issue_url": "https://github.com/wagtail/wagtail/issues/11969",
+      "pr_number": 11979,
+      "pr_url": "https://github.com/wagtail/wagtail/pull/11979"
+    },
+    {
+      "author_login": "Kkt04",
+      "quote": "Can i work on this?",
+      "issue_number": 14184,
+      "issue_url": "https://github.com/wagtail/wagtail/issues/14184",
+      "pr_number": 14186,
+      "pr_url": "https://github.com/wagtail/wagtail/pull/14186"
+    },
+    {
+      "author_login": "DresdenGman",
+      "quote": "I’d like to work on this.",
+      "issue_number": 14559,
+      "issue_url": "https://github.com/wagtail/wagtail/issues/14559",
+      "pr_number": 14560,
+      "pr_url": "https://github.com/wagtail/wagtail/pull/14560"
+    },
+    {
+      "author_login": "lasse-cs",
+      "quote": "I'm interested in taking a look at this.",
+      "issue_number": 13508,
+      "issue_url": "https://github.com/wagtail/wagtail/issues/13508",
+      "pr_number": 13514,
+      "pr_url": "https://github.com/wagtail/wagtail/pull/13514"
+    },
+    {
+      "author_login": "dhruvipatel14",
+      "quote": "Hi @thibaudcolas , I would like to work on this.",
+      "issue_number": 13117,
+      "issue_url": "https://github.com/wagtail/wagtail/issues/13117",
+      "pr_number": 13129,
+      "pr_url": "https://github.com/wagtail/wagtail/pull/13129"
+    },
+    {
+      "author_login": "charantm7",
+      "quote": "working on this issue #13156",
+      "issue_number": 13156,
+      "issue_url": "https://github.com/wagtail/wagtail/issues/13156",
+      "pr_number": 13159,
+      "pr_url": "https://github.com/wagtail/wagtail/pull/13159"
+    },
+    {
+      "author_login": "hsd2514",
+      "quote": "hey if this issue is open i cant start working on it",
+      "issue_number": 12658,
+      "issue_url": "https://github.com/wagtail/wagtail/issues/12658",
+      "pr_number": 12666,
+      "pr_url": "https://github.com/wagtail/wagtail/pull/12666"
+    },
+    {
+      "author_login": "aayushman-singh",
+      "quote": "I'll start working on this",
+      "issue_number": 12498,
+      "issue_url": "https://github.com/wagtail/wagtail/issues/12498",
+      "pr_number": 12503,
+      "pr_url": "https://github.com/wagtail/wagtail/pull/12503"
+    },
+    {
+      "author_login": "frankyiu",
+      "quote": "Would you mind i pick this up real quick",
+      "issue_number": 12357,
+      "issue_url": "https://github.com/wagtail/wagtail/issues/12357",
+      "pr_number": 12430,
+      "pr_url": "https://github.com/wagtail/wagtail/pull/12430"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "SathvikaTalari",
+      "quote": "Hi, I'd like to work on this issue!",
+      "issue_number": 14026,
+      "issue_url": "https://github.com/wagtail/wagtail/issues/14026",
+      "outcome": "PR #14029 dan #14030 ditutup tanpa merge; issue ditutup cnk sebagai bukan bug (nama setting salah: WAGTAIL_PASSWORD_RESET_ENABLED tanpa USERS), bukan diselesaikan PR eksternal."
+    },
+    {
+      "author_login": "Anayo-Anyafulu",
+      "quote": "I'm looking into this and working on a fix.",
+      "issue_number": 14026,
+      "issue_url": "https://github.com/wagtail/wagtail/issues/14026",
+      "outcome": "PR #14031 ditutup tanpa merge; issue yang sama ditutup cnk sebagai bukan bug setelah klarifikasi nama setting."
+    },
+    {
+      "author_login": "mubarak-mustopha",
+      "quote": "Hi @laymonage , I would like to work on this",
+      "issue_number": 13265,
+      "issue_url": "https://github.com/wagtail/wagtail/issues/13265",
+      "outcome": "Tidak membuka PR yang landing; PR #13284 vijay-x-Raj (race winner tanpa klaim awal) yang di-merge laymonage, lalu laymonage menulis 'Fixed in #13284'."
+    },
+    {
+      "author_login": "isatyamks",
+      "quote": "Hello, I would like to work on issue #12054. Could you please assign it to me?",
+      "issue_number": 12054,
+      "issue_url": "https://github.com/wagtail/wagtail/issues/12054",
+      "outcome": "zerolab menolak assign ke non-core; PR #12055 isatyamks ditutup tanpa merge dan fix akhirnya landing lewat commit rahulsamant37 dari PR #12537."
+    },
+    {
+      "author_login": "salty-ivy",
+      "quote": "Okay let me give it a try, thank you.",
+      "issue_number": 7777,
+      "issue_url": "https://github.com/wagtail/wagtail/issues/7777",
+      "outcome": "Mengambil alih dari AfiMaameDufie lalu menyerahkan ke aym-n karena sibuk; rantai klaim berulang 2022-2024 tanpa PR landing dari salty-ivy, issue baru selesai lewat PR #12759 Jatinbhardwaj-093 pada 2025."
+    },
+    {
+      "author_login": "Mishra-coder",
+      "quote": "Please assign this issue to me if it’s still open.",
+      "issue_number": 13508,
+      "issue_url": "https://github.com/wagtail/wagtail/issues/13508",
+      "outcome": "Tidak di-assign; lasse-cs sudah lebih dulu menyatakan minat dan PR #13514-nya landing, Mishra-coder mundur dan mencari issue lain."
+    },
+    {
+      "author_login": "Lipikacodes264",
+      "quote": "Can I work on this issue?",
+      "issue_number": 12466,
+      "issue_url": "https://github.com/wagtail/wagtail/issues/12466",
+      "outcome": "lb- menolak assign di luar core team dan mengarahkan ke contributing guidelines; PR #12471 yang landing berasal dari Srishti-j18 (MEMBER/core), bukan Lipikacodes264."
+    }
+  ],
+  "steps": [
+    "Jangan minta assign atau izin panjang: tinggalkan komentar klaim satu-dua kalimat (pola yang berhasil: 'I will have a look into this now!', 'Can i work on this?'), lalu langsung kerjakan — maintainer menjawab 'Yes/go ahead' tanpa assign, dan meminta assign hanya dijawab penolakan + link contributing guidelines (#12054, #12466, #12658).",
+    "Sebelum mulai, cek timeline issue untuk CROSS_REFERENCED PR orang lain: bila sudah ada PR terbuka, jangan klaim kosong — uji PR itu sebagai QA atau tawarkan takeover bila macet, pola yang diakui maintainer pada #12299 (zerolab mengarahkan ke PR #12336 untuk ditest) dan #12357 (gasman mempersilakan shauryapanchal mengambil alih #12390 yang 'needs more work', lalu frankyiu yang landing).",
+    "Buka PR dengan 'Fixes #N' dan jaga tetap sempit satu issue: Wagtail sering membuka beberapa PR untuk issue yang sama (#7777, #12054) dan maintainer memilih diff yang paling siap, bukan pengklaim pertama (#13265).",
+    "Jangan panik bila PR-mu tertutup merged=False: di Wagtail maintainer (gasman) berulang kali mendaratkan diff kontributor sebagai commit langsung ber-author kontributor/ber-committer maintainer yang menutup issue (#14560, #13514, #13129, #13159) — pantau commit penutup issue, bukan hanya tombol merge.",
+    "Respons review dengan cepat dan perbaiki CI secara lokal sebelum minta re-review: lb- pada #12658 menegur PR hsd2514 yang gagal CI karena test belum di-update dan mengarahkan ke docs testing; PR yang dibiarkan macet mudah disalip pengambil-alih seperti frankyiu pada #12357.",
+    "Bila pengklaim sebelumnya diam beberapa hari, ambil alih secara terbuka: gasman pada #7777 membolehkan siapa pun melanjutkan bila peminat terakhir sudah diberi kesempatan beberapa hari, sedangkan pada #13117 dhruvipatel14 yang masih aktif cukup menjawab 'I am working on this' untuk membuat akshatggupta mundur."
+  ],
+  "caveats": [
+    "Sampel 'updated desc' miring ke klaster lama: 10 dari 20 issue terakhir diperbarui/ditutup pada Oktober 2024 (banyak tugas dokumentasi), jadi pola ini paling kuat untuk issue dokumentasi/kecil dan belum tentu mewakili issue kode yang lebih besar saat ini.",
+    "Label 'easy pickings' tidak terverifikasi penuh: Search mengembalikan 403 secondary rate-limit pada 4 retry berurutan sebelum akhirnya 0; label lain selain 'good first issue' (258) semuanya 0 sehingga union praktis hanya label itu.",
+    "Status core disimpulkan secara perilaku dari author_association + peran merger/committer/closer karena collaborators endpoint tidak dipakai: gasman dan zerolab berasosiasi CONTRIBUTOR tetapi berfungsi sebagai core committer/merger; Srishti-j18 berasosiasi MEMBER sehingga PR landingnya (#12437, #12471, #12438) dikeluarkan sebagai pekerjaan core, bukan successful_claims.",
+    "Pemenang tanpa klaim tidak dimasukkan ke successful_claims (aturan evidence-only): mahmoudnasser1561 #12852/PR12863, mgax #12459/PR12460, rahulsamant37 #12054/PR12537, vijay-x-Raj #13265/PR13284, Jatinbhardwaj-093 #7777/PR12759, dan zerolab #13029/PR13051 (core) adalah silent/core winners yang dicatat di narasi saja.",
+    "Landing via cherry-pick diverifikasi lewat commit_id pada event CLOSED untuk 7 issue; untuk #12299 ('Fixed in #12347' oleh zerolab, semua PR merged=False, tanpa closing commit) mekanisme landingnya tidak dapat diverifikasi dari REST timeline sehingga tidak diklaim sebagai keberhasilan siapa pun.",
+    "Tidak ditemukan bot assignment/closure dalam sampel: tidak ada event assigned pada 20 issue; kesimpulan 'tidak ada assign untuk non-core' adalah generalisasi dari 20 thread yang semuanya dibaca penuh, bukan dari seluruh 258 issue berlabel."
+  ]
+}

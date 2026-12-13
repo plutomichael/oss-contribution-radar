@@ -1,0 +1,272 @@
+{
+  "version": 4,
+  "repo": "appsmithorg/appsmith",
+  "sample_scope": "Search API repo:appsmithorg/appsmith is:issue is:closed sort=updated order=desc per label (pace 2.2s, retry 403 dengan backoff): 'good first issue' total_count=421, 'help wanted' total_count=1, label good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter menghasilkan 0. Union labelled unik 21 issue, diambil 20 terbaru berdasarkan updated_at (bukan fallback closed umum) pada 2026-12-13; sampel bercampur issue hacktoberfest 2020-2022 yang updated_at-nya terdorong lagi oleh cross-reference bot Dependabot appsmith-smithes[bot] pada 2026 (mis. #781/#765/#711) dan issue 2023-2024 yang baru ditutup 2025-2026 (#24376, #31059, #34445). Untuk setiap issue diambil semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference (termasuk PR di fork/repo lain yang dirujuk timeline).",
+  "sampled_issue_numbers": [
+    24376,
+    31059,
+    781,
+    765,
+    711,
+    728,
+    713,
+    2342,
+    14544,
+    1148,
+    34445,
+    36073,
+    595,
+    620,
+    3061,
+    4842,
+    4843,
+    16421,
+    25513,
+    17678
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan terbelah dua. Rezim pertama (2020-2022, terutama hacktoberfest) bekerja seperti jalur resmi singkat: klaim satu baris dibalas assign eksplisit oleh Nikhil-Nandagopal/mohanarpit/somangshu dalam hitungan hari, lalu satu PR eksternal di-merge dalam beberapa hari-minggu — akshay11298 #781/#1234 (pesan reset password, merged_by mohanarpit), nuwan94 #765/#1035 (merged_by riodeuno), knockknockyoo #2342/#3074 (merged_by riodeuno), trdillon #595/#2787 (merged_by mohanarpit, hanya 2 jam setelah komentar klarifikasi scope), pushkar1393 #620/#1235 (merged_by satbir121, memakai usulan HiddenArrow satbir121), dan smrutiparida #16421/#16439 tanpa komentar klaim sama sekali. Dua keberhasilan docs bahkan landing di repo samping: SamriddhiMishra #711 lewat appsmith-docs#28 dan ghost #1148 lewat appsmith-docs#45, keduanya merged_by Nikhil-Nandagopal. Rezim kedua (issue 2023-2024 yang baru tutup 2025-2026) adalah rantai klaim tanpa assign dan banjir PR duplikat: #24376 menerima belasan klaim 2023-2026, assign ganda manishdait+sadelax lalu absolutechy tanpa PR, PR ghost #24936 dan u7792930 #41307 closed unmerged plus PR fork Copilot/u7792930, sampai akhirnya PR terfokus ketankurhade #42292 (fallback ke propertyValue di BorderRadiusOptionsControl.tsx/BoxShadowOptionsControl.tsx) di-merge amelia-c0n pada 2026-11-17; #31059 menumpuk 15 PR yang seluruhnya closed unmerged kecuali Leotrancoz0 #42191 yang di-merge sebastianiv21 setelah mempertahankan batas Authorization Code saja. #25513 adalah perkecualian kerjasama: setelah TridipDam, rohityadav2604, ayerandge (hanya PR fork) gagal, Gretel8 dan digvijaysinghh membagi spreadsheet URL 1-233/234-467 secara eksplisit dan kedua PR-nya di-merge somangshu berurutan. Penutupan tanpa PR pemenang eksternal juga lazim: #728 ditutup hetunandu sebagai favour dari #772, #713 ditutup satbir121 sebagai duplicate #603/#735, #4842 ditutup reporter RakshaKShetty dengan alasan 'fixed as part of another issue' menit setelah klaim TheRakeshPurohit, #4843 ditutup hiteshjoshi karena 'resolved long back', dan #17678 dikerjakan teammate aswathkk (PR #17454 self-merge, dikeluarkan). Self-merge core lain yang dikeluarkan dari keberhasilan: kaushik94 #3061/#3572 dan jacquesikot #34445/#39159 (keduanya author==merged_by). Bot mengotori sampel: appsmith-smithes[bot] membuat PR Dependabot batch 2026 yang menyebut nomor issue lama (#781, #765, #711, #713, #728, #620) sehingga updated_at melonjak, dan linear-code[bot]/linear[bot] menempelkan tautan Linear pada banyak issue.",
+  "how_take": {
+    "claim": "Klaim berbentuk komentar satu-dua kalimat ('I would like to work on this issue.', 'Is anyone working on this issue?') dan pada rezim 2020-2022 komentar itu cukup untuk dibalas 'go for it!'/assign oleh Nikhil-Nandagopal atau mohanarpit (mis. #765 nuwan94, #595 trdillon setelah klarifikasi scope, #2342 knockknockyoo). Pada issue yang sudah menumpuk klaim (#24376, #31059, #25513), komentar klaim berulang ratusan hari tanpa ASSIGNED baru hampir tidak berujung apa-apa; maintainer bahkan mengalihkan pengklaim ke daftar label Inviting Contribution (rahulbarwal pada #24376, carinanfonseca pada #34445).",
+    "assign": "Assign bersifat formal dan dapat dicabut: dilippitchika memberi sadelax+manishdait assign ganda pada #24376 dengan harapan PR dalam 2 hari, lalu keduanya unassigned dan ghost mengambil alih tanpa assign yang bertahan; varenaggarwal di-unassign Nikhil-Nandagopal pada #3061 setelah ~3 minggu tanpa PR ('I haven't seen a PR for this issue so I'm unassigning this from you'); NilanshBansal self-assign lalu unassign sendiri pada #31059. Sebaliknya pemenang #25513 mendapat assign resmi dua orang sekaligus dari jnikhila setelah pembagian kerja disepakati di komentar. Reporter sering menjadi assignment awal (chandannkumar, Saket2, RakshaKShetty) sehingga assignees terakhir tidak selalu pengklaim.",
+    "pr": "PR pemenang eksternal selalu sempit dan terikat file: ketankurhade #42292 hanya menambah fallback propertyValue pada dua control JSONForm, Leotrancoz0 #42191 hanya memindah field expires_in setelah scopeString dengan guard Authorization Code, AnnaHariprasad5123 #36231 hanya menambah slf4j-simple ke parent pom plugin (#36073, di-merge nerbos setelah shadow PR internal #36361), dan Gretel8/digvijaysinghh #27798/#27786 hanya mengganti URL sesuai spreadsheet. PR yang kalah adalah refactor menyeluruh atau duplikat persis: enam belas PR OAuth2 pada #31059 mengulang pemindahan field yang sama dan closed unmerged, PR #24936/#41307 pada #24376 memakai pendekatan updateHook/evalTree yang tidak dipakai pemenang, dan PR fork ayerandge pada #25513 tidak pernah masuk upstream.",
+    "close": "Issue ditutup oleh merger PR pemenang (amelia-c0n pada #24376, sebastianiv21 pada #31059 yang sempat reopen lalu close lagi empat hari kemudian, somangshu pada #25513/#16421), oleh reporter (#4842 RakshaKShetty), oleh closer sebagai duplicate (#728 ke #772 oleh hetunandu; #713 ke #603/#735 oleh satbir121), atau dinyatakan sudah teratasi tanpa PR di timeline (#4843 oleh hiteshjoshi). Cross-reference bot Dependabot 2026 tidak menutup issue mana pun dalam sampel; ia hanya menggeser updated_at dan membuat issue 2020 tampak baru di Search API."
+  },
+  "successful_claims": [
+    {
+      "author_login": "akshay11298",
+      "quote": "Hi @Nikhil-Nandagopal , if this issue is still open, kindly assign it to me, I would like to work on it.",
+      "issue_number": 781,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/781",
+      "pr_number": 1234,
+      "pr_url": "https://github.com/appsmithorg/appsmith/pull/1234"
+    },
+    {
+      "author_login": "nuwan94",
+      "quote": "I would like to work on this issue.",
+      "issue_number": 765,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/765",
+      "pr_number": 1035,
+      "pr_url": "https://github.com/appsmithorg/appsmith/pull/1035"
+    },
+    {
+      "author_login": "SamriddhiMishra",
+      "quote": "@Nikhil-Nandagopal Can I use the same image(above) to replace?",
+      "issue_number": 711,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/711",
+      "pr_number": 28,
+      "pr_url": "https://github.com/appsmithorg/appsmith-docs/pull/28"
+    },
+    {
+      "author_login": "ghost",
+      "quote": "Hi mohanarpit. Can I be assigned that change?",
+      "issue_number": 1148,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/1148",
+      "pr_number": 45,
+      "pr_url": "https://github.com/appsmithorg/appsmith-docs/pull/45"
+    },
+    {
+      "author_login": "knockknockyoo",
+      "quote": "Is anyone working on this issue?",
+      "issue_number": 2342,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/2342",
+      "pr_number": 3074,
+      "pr_url": "https://github.com/appsmithorg/appsmith/pull/3074"
+    },
+    {
+      "author_login": "trdillon",
+      "quote": "I would like to work on this issue if it is still available.",
+      "issue_number": 595,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/595",
+      "pr_number": 2787,
+      "pr_url": "https://github.com/appsmithorg/appsmith/pull/2787"
+    },
+    {
+      "author_login": "pushkar1393",
+      "quote": "Is anyone working on this? If not can someone please assign me to it? Thank you.",
+      "issue_number": 620,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/620",
+      "pr_number": 1235,
+      "pr_url": "https://github.com/appsmithorg/appsmith/pull/1235"
+    },
+    {
+      "author_login": "AnnaHariprasad5123",
+      "quote": "Hi @NilanshBansal, I will work on this",
+      "issue_number": 36073,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/36073",
+      "pr_number": 36231,
+      "pr_url": "https://github.com/appsmithorg/appsmith/pull/36231"
+    },
+    {
+      "author_login": "appsmithguru",
+      "quote": "RCA: the validation step is done before removing comments on the query statement.",
+      "issue_number": 14544,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/14544",
+      "pr_number": 20620,
+      "pr_url": "https://github.com/appsmithorg/appsmith/pull/20620"
+    },
+    {
+      "author_login": "smrutiparida",
+      "quote": "All usages of isEqual method from lodash has been replaced with equal method from fast-deep-qual/es6.",
+      "issue_number": 16421,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/16421",
+      "pr_number": 16439,
+      "pr_url": "https://github.com/appsmithorg/appsmith/pull/16439"
+    },
+    {
+      "author_login": "Gretel8",
+      "quote": "@digvijaysinghh I can work on the first 233 URLs listed on the spreadsheet and you can work on the rest starting at 234.",
+      "issue_number": 25513,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/25513",
+      "pr_number": 27798,
+      "pr_url": "https://github.com/appsmithorg/appsmith/pull/27798"
+    },
+    {
+      "author_login": "digvijaysinghh",
+      "quote": "I've checked and replaced all the URLs assigned by you to me from (234-467)! Shall I raise a PR?",
+      "issue_number": 25513,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/25513",
+      "pr_number": 27786,
+      "pr_url": "https://github.com/appsmithorg/appsmith/pull/27786"
+    },
+    {
+      "author_login": "Leotrancoz0",
+      "quote": "Moves the **Authorization expires in (seconds)** field directly after **Scope(s)** in the authenticated API OAuth2 form",
+      "issue_number": 31059,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/31059",
+      "pr_number": 42191,
+      "pr_url": "https://github.com/appsmithorg/appsmith/pull/42191"
+    },
+    {
+      "author_login": "ketankurhade",
+      "quote": "Fixed an issue where selecting Border Radius or Box Shadow options for buttons inside `JSONFormWidget` would not highlight",
+      "issue_number": 24376,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/24376",
+      "pr_number": 42292,
+      "pr_url": "https://github.com/appsmithorg/appsmith/pull/42292"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "ghost",
+      "quote": "I am working on it",
+      "issue_number": 24376,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/24376",
+      "outcome": "PR #24936 closed unmerged 2023-07-19; pendekatan evalTree/updateHook-nya tidak dipakai pemenang #42292 pada 2026."
+    },
+    {
+      "author_login": "manishdait",
+      "quote": "@chandannkumar  @dilippitchika  Hi, I would like to work on this if it is available.",
+      "issue_number": 24376,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/24376",
+      "outcome": "Di-assign ganda bersama sadelax oleh dilippitchika dengan target PR 2 hari, lalu unassigned tanpa PR darinya di timeline."
+    },
+    {
+      "author_login": "bandhan-majumder",
+      "quote": "@sneha122 @Nikhil-Nandagopal Hi. I want to ask if this is a rendered HTML page or something else. It may sound stupid, but it's my first time contributing.",
+      "issue_number": 31059,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/31059",
+      "outcome": "PR #31639 closed unmerged; reporter sneha122 kemudian mengakui PR-PR awal 'due to various issues, we could not get around to merging'."
+    },
+    {
+      "author_login": "Abraham-Daniel-1",
+      "quote": "I'm interested to start off my contribution through this issue.",
+      "issue_number": 31059,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/31059",
+      "outcome": "PR #31863 closed unmerged 2024-05-18, salah satu dari 15 PR OAuth2 duplikat yang kalah dari #42191."
+    },
+    {
+      "author_login": "derinbarutcu17",
+      "quote": "find the OAuth2 datasource form field configuration array and move the expires_in entry to immediately after the scope entry",
+      "issue_number": 31059,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/31059",
+      "outcome": "PR #41877 closed unmerged 2026-06-20; klaim susulan Arjamanish/anchalchaturvedi08 sesudahnya juga tidak berujung assign."
+    },
+    {
+      "author_login": "admirhusic",
+      "quote": "Can you assign this issue to me? Thanks!",
+      "issue_number": 34445,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/34445",
+      "outcome": "Di-assign Nikhil-Nandagopal, PR #34518 closed unmerged (baru benar-benar ditutup 2026-09-06); issue akhirnya diselesaikan PR jacquesikot #39159 yang self-merge sehingga dikeluarkan dari keberhasilan eksternal."
+    },
+    {
+      "author_login": "vuongdovu",
+      "quote": "Hey @NilanshBansal could you assign me this issue? It's my first time doing an open source contribution, and i feel like this would be a good first issue.",
+      "issue_number": 36073,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/36073",
+      "outcome": "Diberi izin reporter NilanshBansal ('please go ahead') tetapi tidak ada PR darinya; AnnaHariprasad5123 yang kemudian mengerjakan dan PR-nya di-merge nerbos."
+    },
+    {
+      "author_login": "varenaggarwal",
+      "quote": "I'll like to take this up",
+      "issue_number": 3061,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/3061",
+      "outcome": "Di-assign mohanarpit 2021-02-21, di-unassign Nikhil-Nandagopal 2021-03-15 karena belum ada PR; penggantinya kaushik94 menyelesaikan lewat PR #3572 self-merge (dikeluarkan sebagai core)."
+    },
+    {
+      "author_login": "TheRakeshPurohit",
+      "quote": "I'd like to work on this.",
+      "issue_number": 4842,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/4842",
+      "outcome": "Reporter RakshaKShetty menutup issue menit kemudian dengan alasan sudah fixed di issue lain dan mengalihkan ke label good first lain; tidak ada PR."
+    },
+    {
+      "author_login": "ashish921998",
+      "quote": "@Pranay105 @RakshaKShetty @somangshu I would love to work on this issue.",
+      "issue_number": 4843,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/4843",
+      "outcome": "Dijawab hiteshjoshi bahwa issue 'no longer valid. It was resolved long back. Someone must missed closing this.'; tidak ada PR."
+    },
+    {
+      "author_login": "TridipDam",
+      "quote": "This issue is still open. Can I contribute?",
+      "issue_number": 25513,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/25513",
+      "outcome": "Di-assign dilippitchika (komentarnya keliru menyebut Ricky004), kemudian digantikan rohityadav2604/ayerandge tanpa PR upstream darinya."
+    },
+    {
+      "author_login": "rohityadav2604",
+      "quote": "Hi @dilippitchika can you assign this to me and share the spreadsheet of the new urls which needs to be changed.",
+      "issue_number": 25513,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/25513",
+      "outcome": "Di-assign somangshu dan diberi spreadsheet, lalu unassigned 2023-09-20 tanpa PR upstream; pekerjaan selesai lewat kolaborasi Gretel8+digvijaysinghh."
+    },
+    {
+      "author_login": "Hard-Coder05",
+      "quote": "@Nikhil-Nandagopal I would like to work on this issue!",
+      "issue_number": 711,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/711",
+      "outcome": "Mengklaim setelah SamriddhiMishra; mohanarpit memberi Samriddhi waktu 2 hari dan PR docs-nya yang di-merge."
+    },
+    {
+      "author_login": "blenderskool",
+      "quote": "@Nikhil-Nandagopal Can I try working on this?",
+      "issue_number": 713,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/713",
+      "outcome": "Ditolak satbir121 karena issue duplicate #603/#735 dan sudah assigned ke orang lain; issue ditutup sebagai duplicate."
+    },
+    {
+      "author_login": "RishikaKant",
+      "quote": "Hello, please assign this issue to me",
+      "issue_number": 17678,
+      "issue_url": "https://github.com/appsmithorg/appsmith/issues/17678",
+      "outcome": "Diberi tahu dilippitchika bahwa pekerjaan sudah dilakukan teammate; penyelesai adalah PR internal aswathkk #17454 self-merge (dikeluarkan)."
+    }
+  ],
+  "steps": [
+    "Bedakan cross-reference asli dan bot sebelum berklaim: pada #781/#765/#711/#713/#728 timeline 2026 dipenuhi PR Dependabot appsmith-smithes[bot] yang hanya menyebut nomor issue untuk alert CVE, jadi cek merged_by/author PR dan tanggal PR terhadap tanggal close issue, bukan sekadar kemunculan nomor di timeline.",
+    "Minta assign eksplisit kepada orang yang ditunjuk pod issue itu (reporter seperti sneha122/jnikhila atau anggota pod labelnya) dan sebutkan rencana file yang akan disentuh: pola yang dibalas assign adalah klaim pendek yang diikuti PR cepat (#595 trdillon hanya 2 jam setelah klarifikasi scope; #781 akshay11298 membuka PR di hari yang sama), sedangkan assign di Appsmith dicabut bila ~2-3 minggu tanpa PR (#3061 varenaggarwal).",
+    "Untuk task widget/form, tiru cakupan pemenang bukan teori awal di komentar: #24376 diselesaikan dengan fallback propertyValue di BorderRadiusOptionsControl.tsx/BoxShadowOptionsControl.tsx (#42292), bukan refactor DataTreeEvaluator/evalTree dari komentar ghost; #31059 diselesaikan dengan memindah expiresIn setelah scopeString dengan guard tetap Authorization Code (#42191), bukan mengganti urutan di semua grant type seperti PR #41456.",
+    "Periksa apakah pekerjaan sebenarnya berada di repo lain sebelum membuka PR di appsmithorg/appsmith: screenshot docs #711 landing di appsmith-docs#28 dan dok OAuth2 #1148 di appsmith-docs#45 (sekalian file contoh docker.env), sedangkan PR fork ayerandge untuk #25513 tidak pernah dihitung sebagai penyelesaian upstream.",
+    "Bila daftar PR yang sudah closed-unmerged untuk issue yang sama sudah panjang (#31059: 15 PR, #24376: PR #24936/#41307), baca body PR-PR itu dan buat PR yang berbeda secara terukur (file lebih sempit, pertahankan perilaku lama untuk mode lain) dengan Fixes #<issue>; duplikat persis dari PR sebelumnya adalah pola kegagalan dominan di sampel.",
+    "Untuk task massal berbasis daftar seperti URL spreadsheet pada #25513, sepakati pembagian rentang secara tertulis di issue dan minta maintainer meng-assign semua penggarap sekaligus (Gretel8 1-233, digvijaysinghh 234-467) agar kedua PR-nya bisa di-merge berurutan oleh somangshu tanpa konflik klaim."
+  ],
+  "caveats": [
+    "Sampel adalah 20 issue labelled terbaru menurut updated_at Search API, bukan 20 issue beginner terbaru menurut tanggal dibuat: clue 'good first issue' berlabel kapitalisasi 'Good First Issue' (total 421 closed) adalah satu-satunya label produktif, dan issue 2020 masuk sampel karena PR bot Dependabot 2026 menyentuh nomornya (appsmith-smithes[bot] #42324/#42218/#42091/#42110, merged_by subrata71) — PR-PR itu dikeluarkan dari analisis penyelesaian karena tidak terkait isi issue.",
+    "successful_claims mengeluarkan self-merge dan resolver core/teammate: kaushik94 #3061/#3572, jacquesikot #34445/#39159, aswathkk #17678/#17454 (author==merged_by), satbir121 #620/#1213 (PR revert pendahulu, bukan PR pemenang pushkar1393), serta NilanshBansal #36073/#36077 dan shadow PR internal #36361. Status appsmithguru dan smrutiparida di API adalah CONTRIBUTOR (bukan MEMBER/COLLABORATOR), sehingga dicantumkan sebagai eksternal dengan catatan mereka tidak pernah berkomentar klaim meminta assign.",
+    "Dua keberhasilan tidak memiliki komentar klaim di issue: smrutiparida pada #16421 (nol komentar) dan ketankurhade/Leotrancoz0 pada #24376/#31059; kutipan untuk mereka diambil verbatim dari body PR yang di-merge, bukan dari komentar issue.",
+    "PR docs di repo samping diverifikasi langsung: appsmith-docs#28 (SamriddhiMishra, merged_by Nikhil-Nandagopal) dan appsmith-docs#45 (ghost, merged_by Nikhil-Nandagopal) keduanya merged; PR fork yang cross-referenced dari fork pribadi (u7792930, MayRhee-ANU, ayerandge) diperlakukan sebagai gagal/stuck, bukan keberhasilan upstream.",
+    "Identitas 'ghost' pada #1148 (PR docs merged 2020) dan 'ghost' pada #24376 (PR #24936 closed unmerged 2023) diperlakukan per-issue karena akun tersebut adalah akun terhapus yang namanya dapat dipakai ulang di data timeline; tidak disimpulkan sebagai orang yang sama.",
+    "Penilaian didasarkan pada komentar, timeline, metadata PR, dan body PR dari REST/Search API saja; komentar review per-PR dan perubahan baris tidak dibaca untuk PR yang jelas closed-unmerged, dan status 'core' hanya diturunkan dari author_association serta author==merged_by, bukan dari daftar anggota tim internal Appsmith."
+  ]
+}

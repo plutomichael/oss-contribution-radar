@@ -1,0 +1,113 @@
+{
+  "version": 4,
+  "repo": "radareorg/radare2",
+  "sample_scope": "20 issue closed terbaru (updated desc) berlabel beginner dari Search API (is:issue is:closed, per label good first issue/good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter/help wanted, pace 2.2s retry 403): hanya 'good first issue' menghasilkan 100 item halaman pertama, 8 label lain masing-masing 0, sehingga ≥8 dan dipakai 20 terbaru dari pool itu. Bukan fallback closed overall.",
+  "sampled_issue_numbers": [
+    19003,
+    15912,
+    9999,
+    14697,
+    23392,
+    18821,
+    23362,
+    15510,
+    26377,
+    15468,
+    16549,
+    16168,
+    19821,
+    3345,
+    13420,
+    13625,
+    12775,
+    12007,
+    9979,
+    9433
+  ],
+  "confidence": "medium",
+  "narrative": "Di sampel 20 ini pola dominan BUKAN claim→assign→PR→merge→close yang rapi. Assignment formal sering macet/tidak relevan: deepakchethan di-assign radare di #14697 (2019) tanpa komentar/PR dan akhirnya diselesaikan arxhr007 lewat PR langsung #27203 merged 2026-10-27; astralia di-assign trufae di #23392 dan #23362 tanpa PR dari astralia (resolver: maliByatzes/mmustafasenoglu/kisnner26 untuk #23392, codebyangelo #26606 untuk #23362); as0ler di-assign di #16549 tanpa PR (resolver WearyTraveller42 #25865 merged). trufae sendiri menjelaskan di #23392: github doesn't allow to assign issues to users without commit access — jadi non-collaborator memang tidak bisa mengandalkan assign. Resolver nyata terbanyak adalah PR langsung tanpa komentar klaim di issue: arxhr007 (#9999 PR27204 dan #14697 PR27203, keduanya merged 2026-10-27 dalam hitungan menit dengan judul 'Fix #NNNN - ...'), mmustafasenoglu (#18821 PR26665 merged), codebyangelo (#23362 PR26606), WearyTraveller42 (#16549 PR25865), c-urly (#15912 PR16161 merged 2020 meski tanpa kalimat klaim); pada kasus-kasus 2026, closed_at issue sama-detik dengan merged_at PR dan aktor penutupnya trufae. Hanya sedikit klaim eksplisit yang menjadi PR merged: maliByatzes #23392→PR23420 merged 2024-10-09 tetapi issue tetap terbuka sampai 2026 karena scope help-message memang panjang dan dikerjakan berantai banyak orang (sagittarius-a #24797, Luisss003 #26071, kisnner26 #26745/#26749 juga merged; PR mmustafasenoglu #26698 closed tanpa merge sebelum #26711 merged); KleopatraP #15510→PR26295 adalah rantai bersih claim→PR merged→close di hari yang sama; scrapbird #13420→PR13609 merged 2019-08-17 tetapi issue baru ditutup trufae 2026-03-19. Klaim eksplisit yang gagal/stuck: hlee131 diizinkan swoops di #19003 tetapi tak pernah membuat PR radare2; solomonbstoner PR12864 closed tak merge dan eduardvercaemer tak ber-PR di #12775 (ditutup implementasi core trufae 2026); nadtrngu diizinkan phix33 di #26377 tetapi PR26378 closed tak merge lalu core commit menutup; Aeveos bertanya di #23392 tanpa PR. Stuck PR tanpa komentar klaim juga ada: ChrisJr404 #26490 masih open untuk #18821, mattiagaluppi #25970 closed tak merge untuk #23362, seifreed tiga PR #25411/#25412/#25414 closed tak merge untuk #12007 lalu trufae menolak arahnya, Yvan-xy #16960 closed tak merge untuk #16549. Sebagian issue lama hanya ditutup sapuan core 2026 tanpa PR tertaut, mis. trufae 'already done many years ago' di #9433, 'This was done too' di #3345, 'all bugs are fixed already, no need for such ticket' di #19821, 'Lets just close it, the graph code is much faster now' di #13625 — semua resolver/closer core ini dikeluarkan dari hitungan klaim sukses. Bot tercatat: stale[bot] memasang label wontfix dan komentar stale di #9999/#9979/#9433/#3345 (sebagian dibuka lagi, mis. #9979 oleh karliss). Reporter-fix murni tidak tampak sebagai pola: pawlos (#9999) hanya bertanya soal perilaku Cs yang diharapkan, mcd1992 (#12007) menautkan branch compare tanpa PR.",
+  "how_take": {
+    "claim": "Boleh/sering berupa satu komentar singkat 'I would like to work on this issue!' tanpa menunggu approval panjang (KleopatraP di #15510, scrapbird di #13420, maliByatzes di #23392), tetapi banyak PR merged justru tanpa komentar klaim sama sekali — klaim bukan syarat, dan izin lisan maintainer (@swoops ke hlee131, phix33 'Go for it!' ke nadtrngu) sama sekali tidak menjamin merge.",
+    "assign": "Jangan mengandalkan assignment: trufae menyatakan di #23392 GitHub tidak mengizinkan assign ke user tanpa commit access; assignee yang tercatat (deepakchethan #14697, astralia #23392/#23362, as0ler #16549) tidak menjadi resolver. Yang bekerja dalam praktik adalah langsung membuka PR, kadang pada hari yang sama dengan merge.",
+    "pr": "Judul mengikuti template DEVELOPERS.md dan pola repo 'Fix #NNNN - <ringkas> ##<area>' (##print #27203, ##meta #27204, ##util #25865, ##help #26711, ##refactor #26606), body berisi 'Fixes #NNNN' dan checklist test; beberapa PR yang menutup issue merged dan closed_at issue berada pada detik yang sama (PR27203/PR27204, PR26665, PR26295). PR umbrella besar (#23392) butuh banyak PR lanjutan berbulan-bulan, sedangkan PR sempit satu perintah sekali merge langsung menutup issue.",
+    "close": "Penutupan hampir selalu dilakukan core (trufae) — baik detik setelah merge PR non-core, maupun bertahun-tahun kemudian dalam sapuan 'already done/all fixed' tanpa PR (#9433, #3345, #19821, #13625). Jadi ukuran sukses adalah PR-mu merged, bukan issue tertutup olehmu."
+  },
+  "successful_claims": [
+    {
+      "author_login": "maliByatzes",
+      "quote": "@trufae I would like to work on this, seems like a good first issue. Can you assign the it to me.",
+      "issue_number": 23392,
+      "issue_url": "https://github.com/radareorg/radare2/issues/23392",
+      "pr_number": 23420,
+      "pr_url": "https://github.com/radareorg/radare2/pull/23420"
+    },
+    {
+      "author_login": "KleopatraP",
+      "quote": "I would like to work on this issue!",
+      "issue_number": 15510,
+      "issue_url": "https://github.com/radareorg/radare2/issues/15510",
+      "pr_number": 26295,
+      "pr_url": "https://github.com/radareorg/radare2/pull/26295"
+    },
+    {
+      "author_login": "scrapbird",
+      "quote": "I'll start working on this one this week if no one is already working on it?",
+      "issue_number": 13420,
+      "issue_url": "https://github.com/radareorg/radare2/issues/13420",
+      "pr_number": 13609,
+      "pr_url": "https://github.com/radareorg/radare2/pull/13609"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "hlee131",
+      "quote": "Could I take this issue? If so, could I get some pointers on which files I should be looking at to implement this?",
+      "issue_number": 19003,
+      "issue_url": "https://github.com/radareorg/radare2/issues/19003",
+      "outcome": "Izin maintainer (@swoops: feel free to take it), tetapi tidak ada PR radare2 dari hlee131 di timeline; issue ditutup 2026-12-08 oleh trufae via commit, dan cross-reference yang muncul adalah PR eksternal Gay.jl oleh zubyul/bmorphism yang tidak terkait."
+    },
+    {
+      "author_login": "solomonbstoner",
+      "quote": "This looks interesting. I'd like to give it a try to implement `pdu`. I'm half way through it now.",
+      "issue_number": 12775,
+      "issue_url": "https://github.com/radareorg/radare2/issues/12775",
+      "outcome": "PR #12864 'This pull request defines the pdu command' closed tanpa merge; issue baru ditutup 2026-03-19 oleh trufae yang mengimplementasikan pduo/pdub/pdur sendiri (PR #25611 disebut di komentar penutup)."
+    },
+    {
+      "author_login": "eduardvercaemer",
+      "quote": "Was wondering if this is still being considered or worked on ? I may be able to work on it",
+      "issue_number": 12775,
+      "issue_url": "https://github.com/radareorg/radare2/issues/12775",
+      "outcome": "Minat dinyatakan 2021-01-03 tanpa PR lanjutan dari eduardvercaemer; penutupan 2026-03-19 dilakukan trufae (core) dengan implementasi sendiri."
+    },
+    {
+      "author_login": "nadtrngu",
+      "quote": "Hi! I'm interested in working on this issue. I looked into the issue and I think I have an understanding on how to get this fixed.",
+      "issue_number": 26377,
+      "issue_url": "https://github.com/radareorg/radare2/issues/26377",
+      "outcome": "Dijawab 'Go for it!' oleh phix33 (COLLABORATOR), PR #26378 miliknya closed tanpa merge; issue ditutup 2026-08-03 oleh trufae via commit inti c76b8fc6, bukan PR nadtrngu."
+    },
+    {
+      "author_login": "Aeveos",
+      "quote": "Is this issue is still not fixed and can I work on this as my first issue??",
+      "issue_number": 23392,
+      "issue_url": "https://github.com/radareorg/radare2/issues/23392",
+      "outcome": "Komentar 2026-08-09 tanpa PR dari Aeveos; issue ditutup 2026-09-26 oleh merge PR #26711 milik mmustafasenoglu, orang yang berbeda."
+    }
+  ],
+  "steps": [
+    "Ambil issue berlabel 'good first issue' (satu-satunya label beginner yang berisi hasil di pencarian ini), lalu baca timeline ASSIGNED/CROSS_REFERENCED sebelum mengklaim — assignee lama seperti deepakchethan/astralia/as0ler tidak aktif, dan cross-reference bisa berupa PR eksternal tak relevan seperti Gay.jl di #19003.",
+    "Tulis klaim satu baris di issue bila ingin menandai diri (pola KleopatraP/scrapbird), tetapi langsung kerjakan PR-nya: maintainer di #23392 menegaskan non-collaborator tidak bisa di-assign, jadi menunggu assign formal tidak menghasilkan apa-apa.",
+    "Pilih scope satu perintah/aspek dan pakai judul 'Fix #<nomor> - <deskripsi> ##<area>' mengikuti template PR radare2 (contoh sukses: arxhr007 membuka #27204 ##meta untuk Cs dan #27203 ##print untuk p== di hari yang sama, keduanya merged); hindari issue umbrella sejenis #23392 yang terseret berantai selama dua tahun.",
+    "Di body PR tulis 'Fixes #NNNN' dan sertakan test r2r/db untuk perintah yang diubah — diskusi #15912 (c-urly) dan checklist template PR sama-sama menekankan testcase, dan PR tanpa arah jelas seperti tiga PR seifreed di #12007 ditolak core saat penutupan.",
+    "Antisipasi PR pertama bisa closed tanpa merge (nadtrngu #26378, solomonbstoner #12864, ChrisJr404 #26490 yang masih open): pantau respons maintainer di issue, karena core dapat menutup issue dengan commit sendiri (#26377) — merge PR-mu, bukan penutupan issue, adalah bukti penyelesaian."
+  ],
+  "caveats": [
+    "Hanya label 'good first issue' yang menghasilkan item (100 di halaman pertama, diambil 20 terbaru berdasarkan updated); 8 label beginner lain mengembalikan 0, jadi sampel bias ke issue lama yang sebagian besar baru ditutup dalam sapuan core tahun 2026, bukan aktivitas beginner terkini.",
+    "Search API sempat mengembalikan 403 rate-limit (dijawab dengan retry/backoff sesuai pacing 2.2s); hasil per-label berasal dari pencarian ulang yang berhasil, bukan cache laporan lain.",
+    "successful_claims/failed_claims hanya memuat klaim eksplisit berupa komentar dengan quote verbatim ≤160 karakter oleh non-core; resolver langsung tanpa komentar klaim (arxhr007, mmustafasenoglu, codebyangelo, WearyTraveller42, c-urly) dan assignee tanpa aktivitas (deepakchethan, astralia, as0ler) sengaja tidak dimasukkan ke kedua array itu melainkan dicatat di narrative/how_take.",
+    "Core (COLLABORATOR: trufae, radare, phix33, swoops, radare) dikeluarkan sebagai resolver sukses kecuali PR non-core yang mereka merge; penutupan oleh trufae sendiri tidak dihitung keberhasilan kontributor luar.",
+    "Cross-reference timeline mengandung noise eksternal (PR Gay.jl zubyul/bmorphism di #19003, issue tricore lain #16533 di #15912) yang harus dibaca semantiknya dan tidak dihitung sebagai PR penyelesaian radare2.",
+    "PR #13609 milik scrapbird untuk #13420 tidak muncul sebagai cross-reference timeline melainkan hanya disebut dalam komentar scrapbird; status merged-nya diverifikasi langsung dari endpoint PR."
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "version": 4,
+  "repo": "grpc-ecosystem/grpc-gateway",
+  "sample_scope": "Search API per label (closed, updated desc, per_page=20): 'good first issue' total_count=100 (20 returned), 'help wanted'=175 (20 returned), 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0 setelah retry 403 dengan backoff (4x, 5-20d), 'first-timers-only'=0, 'starter'=0. Union dedup 33 issue; tanpa fallback; diambil newest 20 berdasarkan updated_at (2026-08-03 s.d. 2026-12-10, didominasi issue lama yang ditutup/di-necrobump pada 2026). Per issue dibaca: issue body, semua komentar, timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED/dll), assignees saat ini, dan semua PR cross-reference dalam repo ini (author, merged, merged_by, association, title/body).",
+  "sampled_issue_numbers": [
+    1136,
+    1066,
+    3714,
+    350,
+    1313,
+    674,
+    2782,
+    991,
+    779,
+    3235,
+    1108,
+    7281,
+    2824,
+    3208,
+    2622,
+    2127,
+    984,
+    2531,
+    2494,
+    2889
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel 20 issue tertutup ini adalah PR-first tanpa proteksi assignment: hampir semua issue ditutup bukan karena assignee mengerjakan klaim formal, melainkan seseorang membuka PR eksternal bertuliskan 'Opened #...' di issue yang sering sudah dorman bertahun-tahun, lalu collaborator johanbrandhorst me-merge PR itu dan menutup issue pada detik yang hampir sama. Hanya satu-satunya jalur assign yang terlihat adalah #2531, ketika lakshkeswani menulis '/assign @johanbrandhorst i am willing to contribute...' dan johanbrandhorst manual meng-assign-nya; PR pertamanya #2664 ditutup tanpa merge sebelum PR keduanya #2742 merged. Selebihnya assign tidak pernah terjadi, termasuk ketika ankur-kalita di #3208 berulang meminta assign sampai ditegur maintainer sebagai spam. Invitasi maintainer bersifat informal dan berulang ('Would you be willing...', 'please feel free', 'Go for it', 'Alright go for it') antara lain di #3714, #2494, #2889, dan #7281, tetapi izin itu tidak mengunci issue: #7281 reporternya sendiri (scudette) tidak pernah mengirim PR yang merged dan digantikan tiga PR itecz26, #2494 diambil alih hsdfat, #2889 ditutup setelah maydietwice tidak bisa mereproduksi, dan banyak pemenang 2026 (NginxL #350/#1313, CharoenwitKunna #2782, aliassar #3235/#1108, cipherprofessor #2127, iamrajiv #984) tidak pernah menulis claim sama sekali di issue. Reporter-fix yang jelas adalah leungster di #3714, reporter sekaligus author PR #3727 yang merged. Gagal klaim juga nyata: PR WIP johnchildren #1067 dan v3n #1110 ditutup tanpa merge, PR amanraja #3646 untuk #2494 tidak merged, dan stale[bot] beberapa kali menutup lalu maintainer membuka kembali issue (#1313, #2127, #991). Jadi gerbang sebenarnya adalah PR yang merged oleh johanbrandhorst, bukan klaim, bukan assign, dan bukan urutan komentar.",
+  "how_take": {
+    "claim": "Claim informal lewat komentar minat/izin, bukan mekanisme reservasi. Contoh yang bekerja: lakshkeswani di #2531 ('/assign @johanbrandhorst i am willing to contribute on this kindly assign it to me') dan pola 2026 yang dominan justru pengumuman sesudah PR dibuka, misalnya robin11030o 'Opened #7795 to populate FieldMessage.' di #1136 dan yamamoto7 'I opened #7653 to fix this.' di #779. Banyak pemenang bahkan silent tanpa komentar claim sama sekali. Meminta assign berulang ditolak keras: di #3208 johanbrandhorst menulis 'Please stop jumping in on issues and asking them to be assigned to you... it's starting to look like spam.'",
+    "assign": "Hampir tidak ada assignment di sampel: hanya #2531 yang pernah ter-assign (lakshkeswani, oleh johanbrandhorst pada 2022-02-21, masih tercantum sebagai assignee saat fetch) dan itupun setelah komentar '/assign @johanbrandhorst' yang sintaksnya terbalik. Tidak ada bot assign yang terlihat, tidak ada deadline, dan tidak ada unassign karena stalls; izin maintainer seperti 'Go for it' (#2889), 'please feel free to start work' (#2494), dan 'Alright go for it' (#7281) tidak disertai penugasan GitHub maupun proteksi dari PR pesaing.",
+    "pr": "PR eksternal yang merujuk issue adalah jalur penyelesaian normal, umumnya dengan template 'Fixes #N' dan bagian References di body PR. Kegagalan nyata: PR #1067 (johnchildren ke #1066) dan PR WIP #1110 (v3n ke #1108) ditutup tanpa merge, PR pertama lakshkeswani #2664 juga ditutup tanpa merge sebelum #2742 merged, dan PR #3646 (amanraja ke #2494) tidak merged. PR core self-merge johanbrandhorst #2825 untuk #2824 dieksklusi dari hitungan newcomer; penyelesaian #2824 datang dari anyingiit PR #7562. Di banyak kasus 2026, PR dibuka pada issue berusia bertahun-tahun dan langsung merged tanpa diskusi claim sebelumnya.",
+    "close": "Issue hampir selalu ditutup oleh johanbrandhorst (COLLABORATOR) tepat saat PR-nya merged (timestamp merged_at dan closed_at berselisih hitungan detik, misalnya #1136, #3714, #2622, #3208). Pengecualian penting: stale[bot] pernah menutup #1313 (2020-07-30, lalu dibuka lagi maintainer), #2127 (2021-10-02, dibuka lagi), dan memberi label wontfix sementara di #991, sehingga closed tidak selalu berarti resolved; #2531 bahkan tetap terbuka empat tahun setelah PR resolved-nya merged (2022) dan baru ditutup 2026-08-28 setelah bindaldhara memverifikasi manual di main. #2889 ditutup tanpa fix karena tidak bisa direproduksi, dengan janji maintainer untuk reopen."
+  },
+  "successful_claims": [
+    {
+      "author_login": "lakshkeswani",
+      "quote": "/assign @johanbrandhorst  i am willing to contribute on this kindly assign it to me",
+      "issue_number": 2531,
+      "issue_url": "https://github.com/grpc-ecosystem/grpc-gateway/issues/2531",
+      "pr_number": 2742,
+      "pr_url": "https://github.com/grpc-ecosystem/grpc-gateway/pull/2742"
+    },
+    {
+      "author_login": "leungster",
+      "quote": "I went ahead and made the change https://github.com/grpc-ecosystem/grpc-gateway/pull/3727",
+      "issue_number": 3714,
+      "issue_url": "https://github.com/grpc-ecosystem/grpc-gateway/issues/3714",
+      "pr_number": 3727,
+      "pr_url": "https://github.com/grpc-ecosystem/grpc-gateway/pull/3727"
+    },
+    {
+      "author_login": "robin11030o",
+      "quote": "Opened #7795 to populate `FieldMessage`.",
+      "issue_number": 1136,
+      "issue_url": "https://github.com/grpc-ecosystem/grpc-gateway/issues/1136",
+      "pr_number": 7795,
+      "pr_url": "https://github.com/grpc-ecosystem/grpc-gateway/pull/7795"
+    },
+    {
+      "author_login": "cvas22",
+      "quote": "Opened #7679 with the approach from @micolous's comment:",
+      "issue_number": 991,
+      "issue_url": "https://github.com/grpc-ecosystem/grpc-gateway/issues/991",
+      "pr_number": 7679,
+      "pr_url": "https://github.com/grpc-ecosystem/grpc-gateway/pull/7679"
+    },
+    {
+      "author_login": "yamamoto7",
+      "quote": "I opened #7653 to fix this.",
+      "issue_number": 779,
+      "issue_url": "https://github.com/grpc-ecosystem/grpc-gateway/issues/779",
+      "pr_number": 7653,
+      "pr_url": "https://github.com/grpc-ecosystem/grpc-gateway/pull/7653"
+    },
+    {
+      "author_login": "Sanjay-doppalapudi",
+      "quote": "I opened #7728, which adds an FAQ entry covering both ways to run the gateway in the same process as the gRPC server.",
+      "issue_number": 674,
+      "issue_url": "https://github.com/grpc-ecosystem/grpc-gateway/issues/674",
+      "pr_number": 7728,
+      "pr_url": "https://github.com/grpc-ecosystem/grpc-gateway/pull/7728"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "johnchildren",
+      "quote": "Will take a look again and potentially submit a PR this evening.",
+      "issue_number": 1066,
+      "issue_url": "https://github.com/grpc-ecosystem/grpc-gateway/issues/1066",
+      "outcome": "PR #1067 miliknya ditutup tanpa merge pada 2019-10-24; issue dorman bertahun-tahun lalu diselesaikan PR #7789 oleh ruanchaves yang tidak pernah claim di issue."
+    },
+    {
+      "author_login": "v3n",
+      "quote": "Will get coding, cheers!",
+      "issue_number": 1108,
+      "issue_url": "https://github.com/grpc-ecosystem/grpc-gateway/issues/1108",
+      "outcome": "PR WIP #1110 ditutup tanpa merge (disebut PR lanjutan sebagai closed by the stale bot); bertahun-tahun kemudian aliassar merged PR #7645 tanpa claim sebelumnya."
+    },
+    {
+      "author_login": "scudette",
+      "quote": "Happy to prepare a PR.",
+      "issue_number": 7281,
+      "issue_url": "https://github.com/grpc-ecosystem/grpc-gateway/issues/7281",
+      "outcome": "Reporter diberi izin maintainer ('Alright go for it') tetapi tidak ada PR atas namanya; perbaikan merged melalui tiga PR itecz26 (#7401, #7540, #7590)."
+    },
+    {
+      "author_login": "maydietwice",
+      "quote": "I'd like to take this one, starting with fixing crash and then looking into supporting custom HttpRule properly.",
+      "issue_number": 2889,
+      "issue_url": "https://github.com/grpc-ecosystem/grpc-gateway/issues/2889",
+      "outcome": "Diizinkan maintainer lalu tidak bisa mereproduksi bug di main maupun commit historis; maintainer menutup issue tanpa PR, dengan tawaran reopen bila muncul lagi."
+    },
+    {
+      "author_login": "ankur-kalita",
+      "quote": "heyy @cosmotek  can you please assign this issue to me",
+      "issue_number": 3208,
+      "issue_url": "https://github.com/grpc-ecosystem/grpc-gateway/issues/3208",
+      "outcome": "Tidak pernah di-assign; maintainer menegurnya karena berulang meminta assign dan menyebutnya mulai terlihat seperti spam. Yang merged adalah wangyusheng1985 lewat PR #7517 tanpa claim."
+    },
+    {
+      "author_login": "bhavyay",
+      "quote": "@johanbrandhorst I am interested to contribute to this issue. Let me know if I can pick this up.",
+      "issue_number": 2494,
+      "issue_url": "https://github.com/grpc-ecosystem/grpc-gateway/issues/2494",
+      "outcome": "Maintainer memberi izin ('please feel free to start work'), tetapi tidak ada PR darinya; PR amanraja #3646 juga tidak merged, akhirnya hsdfat merged PR #7207 tanpa claim."
+    }
+  ],
+  "steps": [
+    "Jangan kejar assignment: cukupkan satu komentar izin singkat ke johanbrandhorst lalu langsung kerjakan PR-nya; meminta assign berulang ditegur sebagai spam di #3208 dan assign GitHub hanya pernah terjadi sekali di sampel (#2531).",
+    "Perlakukan issue berlabel 'good first issue'/'help wanted' yang dorman bertahun-tahun sebagai PR-first race tanpa proteksi: pola pemenang 2026 adalah membuka PR lalu menulis 'Opened #N ...' di issue (mis. #1136, #779, #674), bukan menunggu di-assign.",
+    "Tulis PR dengan template repo secara eksplisit ('Fixes #N' di References plus jawaban Contributing Guidelines), karena penutupan issue bergantung pada merge PR yang merujuk issue itu oleh johanbrandhorst.",
+    "Untuk bug lama, reproduksi dulu terhadap main terkini dan laporkan hasilnya di issue: ketidakmampuan reproduksi menutup #2889 tanpa PR, sedangkan verifikasi manual terhadap main oleh bindaldhara adalah alasan maintainer menutup #2531 pada 2026.",
+    "Jika PR pertamamu ditutup tanpa merge (#2664, #1067, #1110 adalah presedennya), kirim PR lanjutan yang memperbaiki penolakan tersebut; jangan mengandalkan komentar claim lama, karena issue tetap bisa diambil PR lain bertahun-tahun kemudian.",
+    "Periksa timeline untuk siklus stale[bot]: issue yang pernah ditutup bot lalu dibuka maintainer (#1313, #2127) masih hidup, jadi bacalah komentar verifikasi terakhir maintainer sebelum mulai, bukan hanya status closed saat ini."
+  ],
+  "caveats": [
+    "Sampel skew berat: ordering updated-desc menarik issue lama (dibuat 2017-2023) yang baru ditutup/di-necrobump pada 2026, sehingga sampel lebih merefleksikan gelombang penyelesaian 2026 daripada kohort newcomer kontemporer; rentang updated_at sampel 2026-08-03 s.d. 2026-12-10.",
+    "Label 'easy pickings' sempat terkena secondary rate limit (403 empat kali dengan backoff 5-20 detik) sebelum akhirnya 0; label lain selain 'good first issue' (100) dan 'help wanted' (175) semuanya 0 pada pencarian per-label yang berhasil.",
+    "Status core disimpulkan secara perilaku dari authorAssociation COLLABORATOR/CONTRIBUTOR dan pola merged_by/closer (johanbrandhorst, achew22, tmc); endpoint collaborators tidak diverifikasi terpisah.",
+    "Cross-reference lintas-repo (mis. patreon/patroni #2418 di #350, cosmos-sdk di #2127, PeerDB di #7281) dieksklusi dari bukti PR; PR #2825 oleh johanbrandhorst (author=merged_by) dieksklusi sebagai core self-merge.",
+    "Sebagian pemenang merged (ruanchaves #1066, NginxL #350/#1313, CharoenwitKunna #2782, aliassar #3235/#1108, wangyusheng1985 #3208, LuisFigueroaG #2622, cipherprofessor #2127, iamrajiv #984, itecz26 #7281, hsdfat #2494, anyingiit #2824) tidak memiliki komentar claim di issue, sehingga hanya disebut di narasi dan tidak dimasukkan ke successful_claims.",
+    "Entry leungster/#3714 adalah reporter-fix (issue author = PR author) dan entry-entry 'Opened #...' adalah pengumuman PR-first, bukan claim pra-assign; keduanya dicatat apa adanya, bukan sebagai klaim eksternal ber-assign."
+  ]
+}

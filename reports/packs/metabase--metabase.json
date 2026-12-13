@@ -1,0 +1,1094 @@
+{
+ "repo": "metabase/metabase",
+ "generated_at": "2026-12-13T11:44:31.315036+00:00",
+ "sample_scope": "good_first_issue_labelled",
+ "sample_counts": {
+  "gfi_labelled_closed_fetched": 30,
+  "all_closed_fetched": 49
+ },
+ "issues": [
+  {
+   "number": 76712,
+   "title": "Remove the pulse associated with a channel after the channel is deleted",
+   "url": "https://github.com/metabase/metabase/issues/76712",
+   "labels": [
+    "Type:Bug",
+    "Priority:P2",
+    "Reporting/Pulses",
+    "Reporting/Alerts",
+    ".Frontend",
+    ".Backend",
+    "good first issue",
+    ".Auto triaged",
+    ".Team/Gadget"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "dragonsahead",
+   "author_association": "CONTRIBUTOR",
+   "created_at": "2026-06-30T01:27:51Z",
+   "closed_at": "2026-12-10T18:05:26Z",
+   "comments": [],
+   "timeline": [
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-08-29T19:35:22Z",
+     "pr": {
+      "number": 3,
+      "url": "https://github.com/naseem173/metabase/pull/3",
+      "title": "Deactivate orphaned notifications on channel deactivation",
+      "state": "CLOSED",
+      "merged": false,
+      "author": "naseem173",
+      "author_association": "OWNER",
+      "merged_by": null,
+      "created_at": "2026-08-29T19:35:22Z",
+      "merged_at": null
+     }
+    },
+    {
+     "type": "ASSIGNED",
+     "at": "2026-09-02T13:00:33Z",
+     "actor": "linear",
+     "assignee": "brybacki"
+    },
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-09-05T16:53:37Z",
+     "pr": {
+      "number": 81993,
+      "url": "https://github.com/metabase/metabase/pull/81993",
+      "title": "Deactivate orphaned notifications on channel deactivation",
+      "state": "OPEN",
+      "merged": false,
+      "author": "naseem173",
+      "author_association": "NONE",
+      "merged_by": null,
+      "created_at": "2026-09-05T16:53:37Z",
+      "merged_at": null
+     }
+    },
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-12-04T16:48:56Z",
+     "pr": {
+      "number": 89138,
+      "url": "https://github.com/metabase/metabase/pull/89138",
+      "title": "Remove a deleted webhook from its alerts",
+      "state": "MERGED",
+      "merged": true,
+      "author": "brybacki",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": "brybacki",
+      "created_at": "2026-12-04T16:48:56Z",
+      "merged_at": "2026-12-10T18:05:25Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2026-12-10T18:05:26Z",
+     "actor": "brybacki",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 38319,
+   "title": "Exporting files with spaces on Windows machines will break the export",
+   "url": "https://github.com/metabase/metabase/issues/38319",
+   "labels": [
+    "Type:Bug",
+    "Priority:P3",
+    ".Backend",
+    "Operation/Serialization",
+    "good first issue",
+    ".Team/Gadget"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "dragonsahead",
+   "author_association": "CONTRIBUTOR",
+   "created_at": "2024-01-31T15:26:53Z",
+   "closed_at": "2026-12-01T23:38:17Z",
+   "comments": [
+    {
+     "author": "ci-conductor",
+     "author_type": "Bot",
+     "author_association": "NONE",
+     "created_at": "2026-12-02T05:56:32Z",
+     "body": "🚀 This issue should be released in v66.1, v67.0.\n\n✅ This issue was released in v66.0.1.\n\n<span data-id=\"conductor-release-status\" data-release-status=\"{&quot;v&quot;:1,&quot;pending&quot;:[&quot;66.1&quot;,&quot;67.0&quot;],&quot;released&quot;:[&quot;66.0.1&quot;]}\"></span>"
+    }
+   ],
+   "timeline": [
+    {
+     "type": "ASSIGNED",
+     "at": "2025-12-17T14:57:50Z",
+     "actor": "linear",
+     "assignee": "perivamsi"
+    },
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2025-12-18T03:04:13Z",
+     "pr": {
+      "number": 67146,
+      "url": "https://github.com/metabase/metabase/pull/67146",
+      "title": "Fix: Exporting files with spaces on Windows machines will break the export",
+      "state": "CLOSED",
+      "merged": false,
+      "author": "github-actions",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": null,
+      "created_at": "2025-12-18T03:04:13Z",
+      "merged_at": null
+     }
+    },
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-09-24T00:08:40Z",
+     "pr": {
+      "number": 82933,
+      "url": "https://github.com/metabase/metabase/pull/82933",
+      "title": "Add regression coverage for Windows-safe serialization filenames",
+      "state": "OPEN",
+      "merged": false,
+      "author": "moltenbrake",
+      "author_association": "NONE",
+      "merged_by": null,
+      "created_at": "2026-09-24T00:08:40Z",
+      "merged_at": null
+     }
+    },
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-11-27T19:03:21Z",
+     "pr": {
+      "number": 88300,
+      "url": "https://github.com/metabase/metabase/pull/88300",
+      "title": "[Already fixed] Test that a field name with spaces keeps its SerDes file name",
+      "state": "MERGED",
+      "merged": true,
+      "author": "ranquild",
+      "author_association": "COLLABORATOR",
+      "merged_by": "ranquild",
+      "created_at": "2026-11-27T19:03:21Z",
+      "merged_at": "2026-12-01T23:38:15Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2026-12-01T23:38:18Z",
+     "actor": "ranquild",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 85985,
+   "title": "Metabot message action buttons are invisible when focused",
+   "url": "https://github.com/metabase/metabase/issues/85985",
+   "labels": [
+    "Type:Bug",
+    "Priority:P3",
+    ".Needs Triage",
+    "Misc/Accessibility",
+    "good first issue",
+    "Metabot/UX",
+    ".Team/Metabot"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "BillyBobFry",
+   "author_association": "CONTRIBUTOR",
+   "created_at": "2026-10-30T19:49:44Z",
+   "closed_at": "2026-11-30T14:26:28Z",
+   "comments": [
+    {
+     "author": "linear",
+     "author_type": "Bot",
+     "author_association": "NONE",
+     "created_at": "2026-10-30T19:49:48Z",
+     "body": "<!-- linear-linkback -->\n<p><a href=\"https://linear.app/metabase/issue/ENG-14374\">ENG-14374</a></p>"
+    },
+    {
+     "author": "ci-conductor",
+     "author_type": "Bot",
+     "author_association": "NONE",
+     "created_at": "2026-12-02T00:56:27Z",
+     "body": "✅ This issue was released in v66.0.\n\n<span data-id=\"conductor-release-status\" data-release-status=\"{&quot;v&quot;:1,&quot;pending&quot;:[],&quot;released&quot;:[&quot;66.0&quot;]}\"></span>"
+    }
+   ],
+   "timeline": [
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-10-30T21:36:51Z",
+     "pr": {
+      "number": 85993,
+      "url": "https://github.com/metabase/metabase/pull/85993",
+      "title": "Show Metabot message actions when they have keyboard focus",
+      "state": "CLOSED",
+      "merged": false,
+      "author": "shahwazreza",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": null,
+      "created_at": "2026-10-30T21:36:51Z",
+      "merged_at": null
+     }
+    },
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-10-30T21:43:28Z",
+     "pr": {
+      "number": 85994,
+      "url": "https://github.com/metabase/metabase/pull/85994",
+      "title": "Show Metabot message actions when they have keyboard focus",
+      "state": "MERGED",
+      "merged": true,
+      "author": "shahwazreza",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": "crisptrutski",
+      "created_at": "2026-10-30T21:43:28Z",
+      "merged_at": "2026-11-30T14:26:26Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2026-11-30T14:26:30Z",
+     "actor": "crisptrutski",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 84431,
+   "title": "Alert \"Send now\" gives no feedback when the send succeeds",
+   "url": "https://github.com/metabase/metabase/issues/84431",
+   "labels": [
+    "Type:Bug",
+    "Priority:P3",
+    ".Frontend",
+    ".Backend",
+    ".Needs Triage",
+    "good first issue",
+    ".Team/Gadget"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "annatomka",
+   "author_association": "CONTRIBUTOR",
+   "created_at": "2026-10-14T18:34:42Z",
+   "closed_at": "2026-11-13T08:18:40Z",
+   "comments": [
+    {
+     "author": "linear",
+     "author_type": "Bot",
+     "author_association": "NONE",
+     "created_at": "2026-10-14T18:34:48Z",
+     "body": "<!-- linear-linkback -->\n<p><a href=\"https://linear.app/metabase/issue/ENG-11254\">ENG-11254</a></p>"
+    },
+    {
+     "author": "buzztouniverse",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2026-10-20T14:29:15Z",
+     "body": "Hi! I'd like to take this issue if it's still available. Would it be okay if I worked on a solution and submitted a PR? Thank you!"
+    },
+    {
+     "author": "sourabhgithubcode",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2026-11-11T00:40:26Z",
+     "body": "Hi, I would like to contribute to this issue; is it still available?"
+    },
+    {
+     "author": "ci-conductor",
+     "author_type": "Bot",
+     "author_association": "NONE",
+     "created_at": "2026-12-02T00:47:19Z",
+     "body": "✅ This issue was released in v66.0.\n\n<span data-id=\"conductor-release-status\" data-release-status=\"{&quot;v&quot;:1,&quot;pending&quot;:[],&quot;released&quot;:[&quot;66.0&quot;]}\"></span>"
+    }
+   ],
+   "timeline": [
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-10-30T10:16:37Z",
+     "pr": {
+      "number": 85905,
+      "url": "https://github.com/metabase/metabase/pull/85905",
+      "title": "Question alerts: add feedback on successful test alert",
+      "state": "MERGED",
+      "merged": true,
+      "author": "radex",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": "radex",
+      "created_at": "2026-10-30T10:16:37Z",
+      "merged_at": "2026-11-13T08:18:39Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2026-11-13T08:18:41Z",
+     "actor": "radex",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 83979,
+   "title": "Query builder transform: preview cannot be rerun, and the \"⌘ + return\" hint does nothing",
+   "url": "https://github.com/metabase/metabase/issues/83979",
+   "labels": [
+    "Type:Bug",
+    "Priority:P3",
+    ".Frontend",
+    ".Needs Triage",
+    "good first issue",
+    ".Team/Gadget"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "annatomka",
+   "author_association": "CONTRIBUTOR",
+   "created_at": "2026-10-08T18:44:39Z",
+   "closed_at": "2026-11-06T10:50:54Z",
+   "comments": [
+    {
+     "author": "linear",
+     "author_type": "Bot",
+     "author_association": "NONE",
+     "created_at": "2026-10-08T18:44:43Z",
+     "body": "<!-- linear-linkback -->\n<p><a href=\"https://linear.app/metabase/issue/ENG-11196\">ENG-11196</a></p>"
+    },
+    {
+     "author": "ci-conductor",
+     "author_type": "Bot",
+     "author_association": "NONE",
+     "created_at": "2026-12-02T00:43:11Z",
+     "body": "✅ This issue was released in v66.0.\n\n<span data-id=\"conductor-release-status\" data-release-status=\"{&quot;v&quot;:1,&quot;pending&quot;:[],&quot;released&quot;:[&quot;66.0&quot;]}\"></span>"
+    }
+   ],
+   "timeline": [
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-10-21T12:15:47Z",
+     "pr": {
+      "number": 85035,
+      "url": "https://github.com/metabase/metabase/pull/85035",
+      "title": "QueryEditor: run via Cmd+Enter hotkey",
+      "state": "MERGED",
+      "merged": true,
+      "author": "radex",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": "radex",
+      "created_at": "2026-10-21T12:15:47Z",
+      "merged_at": "2026-10-28T16:13:48Z"
+     }
+    },
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-10-26T16:05:03Z",
+     "pr": {
+      "number": 85515,
+      "url": "https://github.com/metabase/metabase/pull/85515",
+      "title": "QueryEditor: add refresh button in the query builder",
+      "state": "MERGED",
+      "merged": true,
+      "author": "radex",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": "radex",
+      "created_at": "2026-10-26T16:05:03Z",
+      "merged_at": "2026-11-06T10:50:52Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2026-11-06T10:50:55Z",
+     "actor": "radex",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 83442,
+   "title": "Range inputs in chart settings only update the chart on blur",
+   "url": "https://github.com/metabase/metabase/issues/83442",
+   "labels": [
+    "Type:Bug",
+    "Priority:P3",
+    "Difficulty:Easy",
+    ".Frontend",
+    ".Needs Triage",
+    "good first issue",
+    ".Team/Gadget"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "annatomka",
+   "author_association": "CONTRIBUTOR",
+   "created_at": "2026-10-01T18:32:32Z",
+   "closed_at": "2026-11-05T15:14:43Z",
+   "comments": [
+    {
+     "author": "linear",
+     "author_type": "Bot",
+     "author_association": "NONE",
+     "created_at": "2026-10-01T18:32:37Z",
+     "body": "<!-- linear-linkback -->\n<p><a href=\"https://linear.app/metabase/issue/ENG-11137\">ENG-11137</a></p>"
+    },
+    {
+     "author": "princecherry9905",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2026-10-21T12:23:22Z",
+     "body": "Hi! I'd like to work on this. As I understand it, the Min and Max inputs in the Gauge Ranges editor and the Number conditional colors editor only commit on blur, while inputs like \"Multiply by a number\" update the chart as you type. I'd look at how that formatting input pushes its changes and apply the same approach to the range inputs, keeping the …[truncated]"
+    },
+    {
+     "author": "ci-conductor",
+     "author_type": "Bot",
+     "author_association": "NONE",
+     "created_at": "2026-12-02T00:42:29Z",
+     "body": "✅ This issue was released in v66.0.\n\n<span data-id=\"conductor-release-status\" data-release-status=\"{&quot;v&quot;:1,&quot;pending&quot;:[],&quot;released&quot;:[&quot;66.0&quot;]}\"></span>"
+    }
+   ],
+   "timeline": [
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-10-27T15:16:27Z",
+     "pr": {
+      "number": 85585,
+      "url": "https://github.com/metabase/metabase/pull/85585",
+      "title": "Fix Gauge chart settings only updating on blur",
+      "state": "MERGED",
+      "merged": true,
+      "author": "radex",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": "radex",
+      "created_at": "2026-10-27T15:16:27Z",
+      "merged_at": "2026-11-05T15:14:41Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2026-11-05T15:14:44Z",
+     "actor": "radex",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 83982,
+   "title": "SQL transform editor: Cmd+Return only runs the query while the cursor is in the SQL text",
+   "url": "https://github.com/metabase/metabase/issues/83982",
+   "labels": [
+    "Type:Bug",
+    "Priority:P3",
+    ".Frontend",
+    ".Needs Triage",
+    "good first issue",
+    ".Team/Gadget"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "annatomka",
+   "author_association": "CONTRIBUTOR",
+   "created_at": "2026-10-08T19:02:06Z",
+   "closed_at": "2026-10-28T16:13:49Z",
+   "comments": [
+    {
+     "author": "linear",
+     "author_type": "Bot",
+     "author_association": "NONE",
+     "created_at": "2026-10-08T19:02:12Z",
+     "body": "<!-- linear-linkback -->\n<p><a href=\"https://linear.app/metabase/issue/ENG-11199\">ENG-11199</a></p>"
+    },
+    {
+     "author": "ci-conductor",
+     "author_type": "Bot",
+     "author_association": "NONE",
+     "created_at": "2026-12-02T00:37:48Z",
+     "body": "✅ This issue was released in v66.0.\n\n<span data-id=\"conductor-release-status\" data-release-status=\"{&quot;v&quot;:1,&quot;pending&quot;:[],&quot;released&quot;:[&quot;66.0&quot;]}\"></span>"
+    }
+   ],
+   "timeline": [
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-10-21T12:15:47Z",
+     "pr": {
+      "number": 85035,
+      "url": "https://github.com/metabase/metabase/pull/85035",
+      "title": "QueryEditor: run via Cmd+Enter hotkey",
+      "state": "MERGED",
+      "merged": true,
+      "author": "radex",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": "radex",
+      "created_at": "2026-10-21T12:15:47Z",
+      "merged_at": "2026-10-28T16:13:48Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2026-10-28T16:13:50Z",
+     "actor": "radex",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 83015,
+   "title": "French localization: Quarter and Year filter shows \"TT\" for all quarters instead of T1, T2, T3, T4",
+   "url": "https://github.com/metabase/metabase/issues/83015",
+   "labels": [
+    "Type:Bug",
+    "Priority:P3",
+    "Difficulty:Easy",
+    ".Frontend",
+    ".Needs Triage",
+    "good first issue",
+    ".Team/Gadget"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "LudivineLacour",
+   "author_association": "NONE",
+   "created_at": "2026-09-25T14:35:33Z",
+   "closed_at": "2026-10-26T14:45:18Z",
+   "comments": [
+    {
+     "author": "linear",
+     "author_type": "Bot",
+     "author_association": "NONE",
+     "created_at": "2026-09-25T14:35:39Z",
+     "body": "<!-- linear-linkback -->\n<p><a href=\"https://linear.app/metabase/issue/ENG-11060\">ENG-11060</a></p>"
+    },
+    {
+     "author": "linear",
+     "author_type": "Bot",
+     "author_association": "NONE",
+     "created_at": "2026-10-21T08:16:18Z",
+     "body": "from @metaradex:\n> also broken in ca, da, hu, lv, ms, ru"
+    },
+    {
+     "author": "dragonsahead",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2026-10-21T11:21:06Z",
+     "body": "@radex and also it, nb, nl I believe"
+    },
+    {
+     "author": "radex",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2026-10-21T12:27:54Z",
+     "body": "@dragonsahead good catch. strange, for whatever reason VSCode is not showing me search results on these files"
+    },
+    {
+     "author": "radex",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2026-10-21T12:41:19Z",
+     "body": "I fixed these in Crowdin, but this bug is going to keep coming back. IMO, we should have some automated check that these two messages have a `Q` in them. Do we have someplace where this would fit well?"
+    },
+    {
+     "author": "rolv0",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2026-10-21T13:06:33Z",
+     "body": "Hi! I’d be happy to take a look at the automated check mentioned here. I can investigate where the quarter/year translation messages are covered and add a small regression test to make sure the quarter labels keep their Q/T1–T4 distinction across locales. If that sounds useful, I’m happy to pick it up."
+    },
+    {
+     "author": "ci-conductor",
+     "author_type": "Bot",
+     "author_association": "NONE",
+     "created_at": "2026-12-02T00:36:55Z",
+     "body": "✅ This issue was released in v66.0.\n\n<span data-id=\"conductor-release-status\" data-release-status=\"{&quot;v&quot;:1,&quot;pending&quot;:[],&quot;released&quot;:[&quot;66.0&quot;]}\"></span>"
+    }
+   ],
+   "timeline": [
+    {
+     "type": "ASSIGNED",
+     "at": "2026-10-21T14:27:44Z",
+     "actor": "radex",
+     "assignee": "radex"
+    },
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-10-22T12:37:38Z",
+     "pr": {
+      "number": 85227,
+      "url": "https://github.com/metabase/metabase/pull/85227",
+      "title": "Validate quarter-and-day message values",
+      "state": "MERGED",
+      "merged": true,
+      "author": "radex",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": "radex",
+      "created_at": "2026-10-22T12:37:38Z",
+      "merged_at": "2026-10-26T14:45:16Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2026-10-26T14:45:18Z",
+     "actor": "radex",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 18872,
+   "title": "BigQuery Driver should fetch column descriptions into the Data Model if available",
+   "url": "https://github.com/metabase/metabase/issues/18872",
+   "labels": [
+    "Administration/Metadata & Sync",
+    "Type:New Feature",
+    "Database/BigQuery",
+    ".Backend",
+    "good first issue",
+    ".Team/SemanticLayer"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "muscovitebob",
+   "author_association": "NONE",
+   "created_at": "2021-11-05T15:30:17Z",
+   "closed_at": "2026-10-19T19:40:39Z",
+   "comments": [
+    {
+     "author": "flamber",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2021-11-05T15:32:18Z",
+     "body": "Related to #18500 and #12974"
+    },
+    {
+     "author": "muscovitebob",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2021-11-09T12:46:03Z",
+     "body": "Hi @flamber this is a related question: at the moment I see Metabase uses a collection of field name heuristics to guess as a good Semantic type for fields in the Data Model, but since this is fully configurable, would it be a good option for the BigQuery driver to have a configuration parameter that makes it expect a structured JSON string in the  …[truncated]"
+    },
+    {
+     "author": "flamber",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2021-11-09T13:08:50Z",
+     "body": "@muscovitebob Since that would be completely specific to Metabase, then I don't see why you wouldn't just set this information directly in the Metabase application database (or via API).\r\nBut it's a different topic than this issue, and perhaps related to issue 5163 and probably other issues too.\r\nIt sounds like a fine idea, but should probably have …[truncated]"
+    },
+    {
+     "author": "muscovitebob",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2021-11-09T13:29:35Z",
+     "body": "It would mostly be handy to let people avoid writing API syncers for information Metabase already theoretically has access to. I do agree that it's separate from this issue. Thanks for your thoughts."
+    },
+    {
+     "author": "brtkwr",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2022-11-29T11:46:46Z",
+     "body": "We would also like this feature and happy to have a go at implementing. In the meantime, would you mind sharing your API sync script @muscovitebob ?"
+    },
+    {
+     "author": "steven1u",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2023-06-27T14:25:54Z",
+     "body": "Any update on this issue? It would be really helpful to have a proper documentation on Metabase"
+    },
+    {
+     "author": "aphonsoar",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2024-05-29T16:32:21Z",
+     "body": "Hello, voting here too! @muscovitebob would you mind sharing your script to populate it in metabase db?"
+    },
+    {
+     "author": "gouyelliot",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2024-09-18T23:23:28Z",
+     "body": "Hello, we would also love to have this feature in Metabase !"
+    },
+    {
+     "author": "laferte-tech",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2024-12-04T16:23:21Z",
+     "body": "Same here, would be very nice!"
+    },
+    {
+     "author": "AaronRobins",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2024-12-05T06:09:52Z",
+     "body": "Hey @john-metabase @Tony-metabase @ellie-metabase and Broader metabase team. \n\nThis issue was raised back in 2021 and has had considerable interest from users of Metabase. Are we able to confirm if this is in the pipeline of feature releases. \n\nThanks!"
+    },
+    {
+     "author": "lucasrodes",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2025-06-30T16:56:21Z",
+     "body": "Echoing what's been said here. I'd be very interested in this feature.\n\nIs it in the roadmap? Are there any plans to work on this?\n\nThanks"
+    },
+    {
+     "author": "DanMeyer",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2025-12-05T19:08:29Z",
+     "body": "This looks extant, and has related tickets for SQL Server (https://github.com/metabase/metabase/issues/18500) and Oracle (https://github.com/metabase/metabase/issues/12974)"
+    },
+    {
+     "author": "i-am-alvin",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2026-05-14T16:08:45Z",
+     "body": "First time contributing to Metabase, but I have a working patch for this one. Will open the PR today.\n\nThe approach:\n\nTable descriptions come from `INFORMATION_SCHEMA.TABLE_OPTIONS` (rows where `option_name = 'description'`). BQ stores these as DDL string literals with JSON-style escaping, so I unwrap with `JSON_VALUE`. Column descriptions come fro …[truncated]"
+    },
+    {
+     "author": "ci-conductor",
+     "author_type": "Bot",
+     "author_association": "NONE",
+     "created_at": "2026-12-02T00:32:10Z",
+     "body": "✅ This issue was released in v66.0.\n\n<span data-id=\"conductor-release-status\" data-release-status=\"{&quot;v&quot;:1,&quot;pending&quot;:[],&quot;released&quot;:[&quot;66.0&quot;]}\"></span>"
+    }
+   ],
+   "timeline": [
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-05-14T16:11:46Z",
+     "pr": {
+      "number": 74226,
+      "url": "https://github.com/metabase/metabase/pull/74226",
+      "title": "Sync table and column descriptions from BigQuery",
+      "state": "MERGED",
+      "merged": true,
+      "author": "i-am-alvin",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": "rileythomp",
+      "created_at": "2026-05-14T16:11:46Z",
+      "merged_at": "2026-10-19T19:40:37Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2026-10-19T19:40:40Z",
+     "actor": "rileythomp",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 80740,
+   "title": "Slack subscription/alert failures are recorded as a successful send",
+   "url": "https://github.com/metabase/metabase/issues/80740",
+   "labels": [
+    "Type:Bug",
+    "Priority:P2",
+    ".Backend",
+    ".Needs Triage",
+    "good first issue",
+    ".Team/Gadget"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "ixipixi",
+   "author_association": "CONTRIBUTOR",
+   "created_at": "2026-08-24T21:51:48Z",
+   "closed_at": "2026-10-07T11:06:43Z",
+   "comments": [
+    {
+     "author": "linear",
+     "author_type": "Bot",
+     "author_association": "NONE",
+     "created_at": "2026-08-24T21:51:52Z",
+     "body": "<!-- linear-linkback -->\n<p><a href=\"https://linear.app/metabase/issue/GIT-10828\">GIT-10828</a></p>"
+    },
+    {
+     "author": "LeonxLJX",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2026-08-28T02:17:55Z",
+     "body": "Hi! I'd like to work on this issue. Please let me know if I can be assigned. Thanks!"
+    },
+    {
+     "author": "LeonxLJX",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2026-09-01T10:18:40Z",
+     "body": "Hi! I'd like to fix Slack subscription failures being recorded as success. Plan: reproduce, fix the status reporting, add a regression test. May I be assigned?"
+    },
+    {
+     "author": "ci-conductor",
+     "author_type": "Bot",
+     "author_association": "NONE",
+     "created_at": "2026-10-12T18:01:05Z",
+     "body": "✅ This issue was released in v65.0.\n\n<span data-id=\"conductor-release-status\" data-release-status=\"{&quot;v&quot;:1,&quot;pending&quot;:[],&quot;released&quot;:[&quot;65.0&quot;]}\"></span>"
+    }
+   ],
+   "timeline": [
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-08-29T20:09:51Z",
+     "pr": {
+      "number": 4,
+      "url": "https://github.com/naseem173/metabase/pull/4",
+      "title": "Mark notification send failed on channel failure",
+      "state": "CLOSED",
+      "merged": false,
+      "author": "naseem173",
+      "author_association": "OWNER",
+      "merged_by": null,
+      "created_at": "2026-08-29T20:09:51Z",
+      "merged_at": null
+     }
+    },
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-09-05T15:36:05Z",
+     "pr": {
+      "number": 81992,
+      "url": "https://github.com/metabase/metabase/pull/81992",
+      "title": "Mark notification send failed on channel failure",
+      "state": "OPEN",
+      "merged": false,
+      "author": "naseem173",
+      "author_association": "NONE",
+      "merged_by": null,
+      "created_at": "2026-09-05T15:36:05Z",
+      "merged_at": null
+     }
+    },
+    {
+     "type": "ASSIGNED",
+     "at": "2026-09-15T15:50:40Z",
+     "actor": "linear",
+     "assignee": "brybacki"
+    },
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-10-02T06:40:04Z",
+     "pr": {
+      "number": 83507,
+      "url": "https://github.com/metabase/metabase/pull/83507",
+      "title": "GDGT-3144: record an alert or subscription that was not delivered as a failed send",
+      "state": "MERGED",
+      "merged": true,
+      "author": "brybacki",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": "brybacki",
+      "created_at": "2026-10-02T06:40:04Z",
+      "merged_at": "2026-10-07T11:06:41Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2026-10-07T11:06:44Z",
+     "actor": "brybacki",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 38941,
+   "title": "sync-fields fetches the same cursor from the app db with no reason",
+   "url": "https://github.com/metabase/metabase/issues/38941",
+   "labels": [
+    "Type:Bug",
+    "Priority:P2",
+    ".Performance",
+    "Administration/Metadata & Sync",
+    ".Backend",
+    "good first issue",
+    ".Team/Graphy"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "dragonsahead",
+   "author_association": "CONTRIBUTOR",
+   "created_at": "2024-02-19T21:57:04Z",
+   "closed_at": "2026-09-29T20:01:40Z",
+   "comments": [
+    {
+     "author": "dragonsahead",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2024-02-19T21:59:41Z",
+     "body": "db attached\r\n[finalSQL.sql.gz](https://github.com/metabase/metabase/files/14337215/finalSQL.sql.gz)"
+    },
+    {
+     "author": "thebiglabasky",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2025-06-25T18:25:09Z",
+     "body": "Looks like a fairly easy fix and worth doing: spamming the db for no reason can't lead to anything good"
+    },
+    {
+     "author": "bhardwajparth51",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2026-06-10T17:39:28Z",
+     "body": "@ranquild is this open for external contributors?"
+    },
+    {
+     "author": "ci-conductor",
+     "author_type": "Bot",
+     "author_association": "NONE",
+     "created_at": "2026-10-12T17:55:40Z",
+     "body": "✅ This issue was released in v65.0.\n\n<span data-id=\"conductor-release-status\" data-release-status=\"{&quot;v&quot;:1,&quot;pending&quot;:[],&quot;released&quot;:[&quot;65.0&quot;]}\"></span>"
+    }
+   ],
+   "timeline": [
+    {
+     "type": "ASSIGNED",
+     "at": "2025-12-17T14:49:30Z",
+     "actor": "linear",
+     "assignee": "ranquild"
+    },
+    {
+     "type": "ASSIGNED",
+     "at": "2025-12-17T16:22:04Z",
+     "actor": "ranquild",
+     "assignee": "rileythomp"
+    },
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-02-07T04:35:52Z",
+     "pr": {
+      "number": 69263,
+      "url": "https://github.com/metabase/metabase/pull/69263",
+      "title": "Fix sync-fields redundant app DB queries",
+      "state": "CLOSED",
+      "merged": false,
+      "author": "fmguerreiro",
+      "author_association": "NONE",
+      "merged_by": null,
+      "created_at": "2026-02-07T04:35:52Z",
+      "merged_at": null
+     }
+    },
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-06-12T11:16:47Z",
+     "pr": {
+      "number": 75788,
+      "url": "https://github.com/metabase/metabase/pull/75788",
+      "title": "Avoid reloading the database when describing sync fields",
+      "state": "OPEN",
+      "merged": false,
+      "author": "miachillgood",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": null,
+      "created_at": "2026-06-12T11:16:47Z",
+      "merged_at": null
+     }
+    },
+    {
+     "type": "ASSIGNED",
+     "at": "2026-09-25T16:02:41Z",
+     "actor": "ericnormand",
+     "assignee": "ericnormand"
+    },
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-09-25T16:13:26Z",
+     "pr": {
+      "number": 83027,
+      "url": "https://github.com/metabase/metabase/pull/83027",
+      "title": "GHY-3289: sync-fields fetches the same cursor from the app db with no reason",
+      "state": "MERGED",
+      "merged": true,
+      "author": "ericnormand",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": "ericnormand",
+      "created_at": "2026-09-25T16:13:26Z",
+      "merged_at": "2026-09-29T20:01:39Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2026-09-29T20:01:40Z",
+     "actor": "ericnormand",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 80470,
+   "title": "Some emoji reactions in comments fail",
+   "url": "https://github.com/metabase/metabase/issues/80470",
+   "labels": [
+    "Type:Bug",
+    "Priority:P3",
+    ".Frontend",
+    ".Needs Triage",
+    "good first issue",
+    ".Team/Gadget"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "kevinkelleher12",
+   "author_association": "CONTRIBUTOR",
+   "created_at": "2026-08-21T12:24:05Z",
+   "closed_at": "2026-09-18T18:04:41Z",
+   "comments": [
+    {
+     "author": "ci-conductor",
+     "author_type": "Bot",
+     "author_association": "NONE",
+     "created_at": "2026-10-12T17:53:13Z",
+     "body": "✅ This issue was released in v65.0.\n\n<span data-id=\"conductor-release-status\" data-release-status=\"{&quot;v&quot;:1,&quot;pending&quot;:[],&quot;released&quot;:[&quot;65.0&quot;]}\"></span>"
+    }
+   ],
+   "timeline": [
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-08-29T19:13:55Z",
+     "pr": {
+      "number": 2,
+      "url": "https://github.com/naseem173/metabase/pull/2",
+      "title": "Fix rejection of valid multi-codepoint emoji in comment reactions (#80470)",
+      "state": "MERGED",
+      "merged": true,
+      "author": "naseem173",
+      "author_association": "OWNER",
+      "merged_by": "naseem173",
+      "created_at": "2026-08-29T19:13:55Z",
+      "merged_at": "2026-08-31T12:49:44Z"
+     }
+    },
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-09-04T23:59:23Z",
+     "pr": {
+      "number": 81989,
+      "url": "https://github.com/metabase/metabase/pull/81989",
+      "title": "Fix emoji reaction validation for compound emoji (#80470)",
+      "state": "CLOSED",
+      "merged": false,
+      "author": "alorentiar",
+      "author_association": "NONE",
+      "merged_by": null,
+      "created_at": "2026-09-04T23:59:23Z",
+      "merged_at": null
+     }
+    },
+    {
+     "type": "ASSIGNED",
+     "at": "2026-09-16T09:25:41Z",
+     "actor": "nmezzopera",
+     "assignee": "brybacki"
+    },
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-09-17T12:49:03Z",
+     "pr": {
+      "number": 82652,
+      "url": "https://github.com/metabase/metabase/pull/82652",
+      "title": "GDGT-3137: accept emoji up to 10 code points as a comment reaction",
+      "state": "MERGED",
+      "merged": true,
+      "author": "brybacki",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": "brybacki",
+      "created_at": "2026-09-17T12:49:03Z",
+      "merged_at": "2026-09-18T18:04:40Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2026-09-18T18:04:41Z",
+     "actor": "brybacki",
+     "actor_type": "User"
+    }
+   ]
+  }
+ ]
+}

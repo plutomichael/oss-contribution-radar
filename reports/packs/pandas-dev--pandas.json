@@ -1,0 +1,826 @@
+{
+ "repo": "pandas-dev/pandas",
+ "generated_at": "2026-12-13T11:44:31.315036+00:00",
+ "sample_scope": "all_closed_issues",
+ "sample_counts": {
+  "gfi_labelled_closed_fetched": 0,
+  "all_closed_fetched": 50
+ },
+ "issues": [
+  {
+   "number": 72970,
+   "title": "DOC: incorrect sorting criteria in sort_whatsnew_note module docstrings",
+   "url": "https://github.com/pandas-dev/pandas/issues/72970",
+   "labels": [
+    "Docs",
+    "Needs Triage"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "kianelbo",
+   "author_association": "CONTRIBUTOR",
+   "created_at": "2026-12-11T21:28:41Z",
+   "closed_at": "2026-12-12T18:58:28Z",
+   "comments": [],
+   "timeline": [
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-12-11T21:32:51Z",
+     "pr": {
+      "number": 72971,
+      "url": "https://github.com/pandas-dev/pandas/pull/72971",
+      "title": "DOC: Correct sort criteria of sort whatsnew script",
+      "state": "MERGED",
+      "merged": true,
+      "author": "kianelbo",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": "jbrockmendel",
+      "created_at": "2026-12-11T21:32:51Z",
+      "merged_at": "2026-12-12T18:58:27Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2026-12-12T18:58:28Z",
+     "actor": "jbrockmendel",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 72622,
+   "title": "BUG: Series.sparse.from_coo returns duplicate index entries and omits coordinates when dense_index=True",
+   "url": "https://github.com/pandas-dev/pandas/issues/72622",
+   "labels": [
+    "Bug",
+    "Sparse"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "tca991",
+   "author_association": "NONE",
+   "created_at": "2026-12-04T10:02:32Z",
+   "closed_at": "2026-12-11T20:07:21Z",
+   "comments": [
+    {
+     "author": "suwubh",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2026-12-04T15:54:03Z",
+     "body": "take"
+    },
+    {
+     "author": "kianelbo",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2026-12-06T06:58:27Z",
+     "body": "/take"
+    },
+    {
+     "author": "github-actions",
+     "author_type": "Bot",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2026-12-06T06:58:39Z",
+     "body": "Thanks for your interest, @kianelbo! This issue is still labeled `Needs Triage`, which means it needs another look before work starts — so it isn't open to claim just yet. Please hold off on a PR until that label is removed. See the [contributing guide](https://pandas.pydata.org/docs/dev/development/contributing.html#issue-assignment-and-the-pull-r …[truncated]"
+    },
+    {
+     "author": "rhshadrach",
+     "author_type": "User",
+     "author_association": "MEMBER",
+     "created_at": "2026-12-06T14:14:11Z",
+     "body": "Agree with the OP expectation. @kianelbo I've assigned this issue to you."
+    }
+   ],
+   "timeline": [
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-12-05T08:38:22Z",
+     "pr": {
+      "number": 72650,
+      "url": "https://github.com/pandas-dev/pandas/pull/72650",
+      "title": "FIX: duplicate indices in sparse series from coo matrix",
+      "state": "MERGED",
+      "merged": true,
+      "author": "kianelbo",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": "jbrockmendel",
+      "created_at": "2026-12-05T08:38:22Z",
+      "merged_at": "2026-12-11T20:07:19Z"
+     }
+    },
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-12-05T14:42:09Z",
+     "pr": {
+      "number": 72654,
+      "url": "https://github.com/pandas-dev/pandas/pull/72654",
+      "title": "BUG: fix dense from_coo indices and preserve zero-axis conversions",
+      "state": "CLOSED",
+      "merged": false,
+      "author": "tca991",
+      "author_association": "NONE",
+      "merged_by": null,
+      "created_at": "2026-12-05T14:42:09Z",
+      "merged_at": null
+     }
+    },
+    {
+     "type": "ASSIGNED",
+     "at": "2026-12-06T14:13:50Z",
+     "actor": "rhshadrach",
+     "assignee": "kianelbo"
+    },
+    {
+     "type": "CLOSED",
+     "at": "2026-12-11T20:07:22Z",
+     "actor": "jbrockmendel",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 51085,
+   "title": "BUG: qcut does not create bins when values contain np.inf",
+   "url": "https://github.com/pandas-dev/pandas/issues/51085",
+   "labels": [
+    "Bug",
+    "cut"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "HansBambel",
+   "author_association": "NONE",
+   "created_at": "2023-01-31T15:08:44Z",
+   "closed_at": "2026-12-11T20:00:02Z",
+   "comments": [
+    {
+     "author": "HansBambel",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2023-01-31T15:11:26Z",
+     "body": "Since this was working in 1.1.3 and not working in 1.5.3 it is likely something different than, but they might be related:\r\nhttps://github.com/pandas-dev/pandas/issues/11113\r\nhttps://github.com/pandas-dev/pandas/issues/24314"
+    },
+    {
+     "author": "jeeva-a",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2026-12-11T17:52:38Z",
+     "body": "This looks fixed on main by #69918, and I can't reproduce it on 3.2.0.dev0. The test in test_qcut.py covers it."
+    },
+    {
+     "author": "mroeschke",
+     "author_type": "User",
+     "author_association": "MEMBER",
+     "created_at": "2026-12-11T20:00:02Z",
+     "body": "Thanks @jeeva-a. Closing"
+    }
+   ],
+   "timeline": [
+    {
+     "type": "CLOSED",
+     "at": "2026-12-11T20:00:03Z",
+     "actor": "mroeschke",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 72966,
+   "title": "BUG: PANDAS",
+   "url": "https://github.com/pandas-dev/pandas/issues/72966",
+   "labels": [
+    "Bug",
+    "Needs Triage"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "s7705550-collab",
+   "author_association": "NONE",
+   "created_at": "2026-12-11T14:56:53Z",
+   "closed_at": "2026-12-11T17:49:26Z",
+   "comments": [
+    {
+     "author": "jbrockmendel",
+     "author_type": "User",
+     "author_association": "MEMBER",
+     "created_at": "2026-12-11T17:49:26Z",
+     "body": "This doesn't include any information about the issue, looks like a copy/paste mistake.  Closing.  Can reopen if there's an actual issue here."
+    }
+   ],
+   "timeline": [
+    {
+     "type": "CLOSED",
+     "at": "2026-12-11T17:49:26Z",
+     "actor": "jbrockmendel",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 47653,
+   "title": "BUG: Grouper: Origin param has no effect",
+   "url": "https://github.com/pandas-dev/pandas/issues/47653",
+   "labels": [
+    "Groupby",
+    "Usage Question",
+    "Frequency",
+    "Needs Discussion"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "deepentropy",
+   "author_association": "NONE",
+   "created_at": "2022-07-09T15:40:24Z",
+   "closed_at": "2026-12-10T18:26:14Z",
+   "comments": [
+    {
+     "author": "hamedgibago",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2022-07-09T18:52:39Z",
+     "body": "take"
+    },
+    {
+     "author": "hamedgibago",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2022-07-29T09:05:23Z",
+     "body": "@houseofai For the second grouper, first start day which printed should be `1 2022-01-05`?"
+    },
+    {
+     "author": "deepentropy",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2022-08-02T09:23:29Z",
+     "body": "@hamedgibago Yes, thanks"
+    },
+    {
+     "author": "DBCerigo",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2022-09-05T08:37:32Z",
+     "body": "Any news on this? If triage has been done could an update be given on whether it is a confirmed bug? Thanks."
+    },
+    {
+     "author": "jreback",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2022-09-05T09:06:38Z",
+     "body": "not a bug \n\nW is an anchored offset which starts on monday; you can use W-TUES for example as well\n\nsee https://pandas.pydata.org/docs/search.html?q=Anchored"
+    },
+    {
+     "author": "DBCerigo",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2022-09-05T10:25:26Z",
+     "body": "@jreback thanks a lot for the reply, my apologies for the time used for the correction."
+    },
+    {
+     "author": "deepentropy",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2022-09-05T11:03:42Z",
+     "body": "@jreback \r\n```\r\ndf.groupby([\"A\", pd.Grouper(key=\"datadate\", freq='W-TUES', origin='start')])\r\n```\r\nthrows `ValueError: Invalid frequency: W-TUES`"
+    },
+    {
+     "author": "DBCerigo",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2022-09-05T11:23:55Z",
+     "body": "@houseofai did you try `\"W-TUE\"` as per the docs? (https://pandas.pydata.org/docs/user_guide/timeseries.html?highlight=anchored#anchored-offsets)"
+    },
+    {
+     "author": "deepentropy",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2022-09-05T11:54:31Z",
+     "body": "@DBCerigo Thanks for pointing out, indeed `W-TUE` doesn't raise an error.\r\n\r\n```\r\nddg = df.groupby([\"A\", pd.Grouper(key=\"datadate\", freq='W-TUE')])\r\n\r\nfor i, dfg in ddg:\r\n    print(dfg[[\"A\", \"datadate\"]])\r\n    print(\"-----------------------\")\r\n```\r\n\r\nGives:\r\n```\r\n   A   datadate\r\n0  1 2022-01-02\r\n1  1 2022-01-03\r\n2  1 2022-01-04\r\n------------------ …[truncated]"
+    },
+    {
+     "author": "rhshadrach",
+     "author_type": "User",
+     "author_association": "MEMBER",
+     "created_at": "2024-01-13T14:39:06Z",
+     "body": "Looking at #31809, it appears to me `origin` was specifically added for day and sub-day frequencies. If this is the case and it's intended to have no impact on frequencies coarser than a day, we should raise when provided (after deprecating the current behavior)."
+    },
+    {
+     "author": "github-actions",
+     "author_type": "Bot",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2026-08-18T01:40:02Z",
+     "body": "This issue has been automatically unassigned from @hamedgibago because there's been no linked pull request or activity for **7 days**. No worries at all if other things came up! @hamedgibago — you're welcome to comment `/take` to pick it back up anytime, and it's now open for anyone else to claim too. See the [contributing guide](https://pandas.pyd …[truncated]"
+    }
+   ],
+   "timeline": [
+    {
+     "type": "ASSIGNED",
+     "at": "2022-07-09T18:52:47Z",
+     "actor": "github-actions",
+     "assignee": "hamedgibago"
+    },
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-11-24T22:24:09Z",
+     "pr": {
+      "number": 72321,
+      "url": "https://github.com/pandas-dev/pandas/pull/72321",
+      "title": "BUG: origin=\"end\" changed resample closed/label defaults where origin is ignored (GH#47653)",
+      "state": "MERGED",
+      "merged": true,
+      "author": "jbrockmendel",
+      "author_association": "MEMBER",
+      "merged_by": "mroeschke",
+      "created_at": "2026-11-24T22:24:09Z",
+      "merged_at": "2026-12-10T18:26:12Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2026-12-10T18:26:14Z",
+     "actor": "mroeschke",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 32344,
+   "title": "BUG: Groupby.transform with tshift giving incorrect result",
+   "url": "https://github.com/pandas-dev/pandas/issues/32344",
+   "labels": [
+    "Bug",
+    "Datetime",
+    "Groupby"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "ryankarlos",
+   "author_association": "CONTRIBUTOR",
+   "created_at": "2020-02-29T01:09:22Z",
+   "closed_at": "2026-12-10T18:24:38Z",
+   "comments": [
+    {
+     "author": "rhshadrach",
+     "author_type": "User",
+     "author_association": "MEMBER",
+     "created_at": "2023-09-03T16:08:51Z",
+     "body": "While tshift has been removed, this issue still applies to shift. The `g.transform(\"shift\", *[2, \"D\"])` op is now giving the expected output, but `g.transform(lambda x: x.tshift(2, \"D\"))` raises.\r\n\r\nIt appears to me that the `freq` argument in groupby is unnecessary: there is no difference in the result if one does this on the underlying object (Se …[truncated]"
+    },
+    {
+     "author": "rhshadrach",
+     "author_type": "User",
+     "author_association": "MEMBER",
+     "created_at": "2023-09-03T16:12:02Z",
+     "body": "This is also similar to #23918, cc @jbrockmendel @WillAyd"
+    }
+   ],
+   "timeline": [
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2020-02-18T01:54:52Z",
+     "pr": {
+      "number": 32069,
+      "url": "https://github.com/pandas-dev/pandas/pull/32069",
+      "title": "TST: corrwith and tshift in groupby/groupby.transform",
+      "state": "CLOSED",
+      "merged": false,
+      "author": "ryankarlos",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": null,
+      "created_at": "2020-02-18T01:54:52Z",
+      "merged_at": null
+     }
+    },
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-12-01T20:06:00Z",
+     "pr": {
+      "number": 72478,
+      "url": "https://github.com/pandas-dev/pandas/pull/72478",
+      "title": "BUG: DataFrameGroupBy.transform misaligning reindexed UDF results (GH#32344)",
+      "state": "MERGED",
+      "merged": true,
+      "author": "jbrockmendel",
+      "author_association": "MEMBER",
+      "merged_by": "mroeschke",
+      "created_at": "2026-12-01T20:06:00Z",
+      "merged_at": "2026-12-10T18:24:36Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2026-12-10T18:24:38Z",
+     "actor": "mroeschke",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 34822,
+   "title": "BUG: setting raw=True in the Dataframe.apply function causes a ValueError",
+   "url": "https://github.com/pandas-dev/pandas/issues/34822",
+   "labels": [
+    "Bug",
+    "Apply"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "lfdversluis",
+   "author_association": "NONE",
+   "created_at": "2020-06-16T12:23:50Z",
+   "closed_at": "2026-12-10T18:21:34Z",
+   "comments": [
+    {
+     "author": "TomAugspurger",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2020-06-16T13:40:53Z",
+     "body": "Can you try with pandas master? I get\r\n\r\n```python\r\nIn [2]: ndf\r\nOut[2]:\r\nnode    a                   b\r\ngpu  gpu0 gpu1 gpu2 gpu3 gpu0 gpu1 gpu2 gpu3\r\n0     100  200    0    0    0    0    0    0\r\n1     300  400    0    0    0    0    0    0\r\n```"
+    },
+    {
+     "author": "lfdversluis",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2020-06-17T09:26:43Z",
+     "body": "I think you ran it without `raw=True`. Here is the output:\r\n<details>\r\nINSTALLED VERSIONS\r\n------------------\r\ncommit           : 5fdd6f50ac5ac2de939ef5b849e4c41e27e623a3\r\npython           : 3.7.4.final.0\r\npython-bits      : 64\r\nOS               : Windows\r\nOS-release       : 10\r\nVersion          : 10.0.18362\r\nmachine          : AMD64\r\nprocessor     …[truncated]"
+    },
+    {
+     "author": "lfdversluis",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2020-06-17T09:28:15Z",
+     "body": "Now run it with the line `ndf = df.apply(parse_node_row, axis=\"columns\", result_type=\"expand\", args=(midx,))` and you will see it works fine."
+    },
+    {
+     "author": "snake575",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2020-09-18T20:12:26Z",
+     "body": "I have as similar situation with `df.apply` using `raw=True` along with `result_type=\"expand\"`. It occurs with `pandas>=1.1.0`, `pandas==1.0.5` works as expected.\r\n\r\n```py\r\nimport pandas as pd\r\n\r\ndf = pd.DataFrame({\"a\": [1, 2], \"b\": [3, 4]})\r\n\r\ndf.apply(lambda row: (1, 2, 3), axis=1, raw=True, result_type=\"expand\")\r\n```\r\n\r\npandas 1.0.5\r\n```\r\n0    ( …[truncated]"
+    },
+    {
+     "author": "chinmayrane",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2021-01-26T23:46:21Z",
+     "body": "I have a similar issue while migrating from 0.23.4 to 1.1.x\r\n\r\nEssentially `raw=True` and `zip`ping the returned `tuples`, I found more efficient, but this functionality breaks in 1.1.x and `non-raw` `apply` method is slow."
+    },
+    {
+     "author": "chinmayrane",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2021-02-05T17:02:03Z",
+     "body": "@TomAugspurger Would you know if there is any work around this besides not using `raw=True` ?"
+    },
+    {
+     "author": "TomAugspurger",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2021-02-05T17:10:13Z",
+     "body": "I'm not sure offhand."
+    },
+    {
+     "author": "anirudh-hegde",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2023-08-12T04:53:11Z",
+     "body": "Can you please assign me this issue.\r\nI will try to solve this"
+    },
+    {
+     "author": "chinmayrane",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2023-08-14T02:37:57Z",
+     "body": "https://stackoverflow.com/questions/67678210/raw-true-causes-valueerror-in-pandas-dataframe-apply\r\n\r\nMight be related to this - https://github.com/pandas-dev/pandas/pull/32425/files"
+    },
+    {
+     "author": "pramodhrachuri",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2024-01-18T01:19:40Z",
+     "body": "I looks like pandas is trying to parse the returned data if the type id object. I am trying to return a list of 400 values and I get the error `Shape of passed values is (10, 410), indices imply (10, 6)`. I think the code around this line is the reason.\r\nhttps://github.com/pandas-dev/pandas/blob/d4bd7e40400fc5468d69fd6b92479b85f4ec614e/pandas/core/ …[truncated]"
+    },
+    {
+     "author": "mpierrau",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2024-02-08T14:37:56Z",
+     "body": "Is there any progress on this issue?"
+    }
+   ],
+   "timeline": [
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-12-01T20:06:36Z",
+     "pr": {
+      "number": 72480,
+      "url": "https://github.com/pandas-dev/pandas/pull/72480",
+      "title": "BUG: DataFrame.apply(raw=True) with list-like results of a different length (GH#34822)",
+      "state": "MERGED",
+      "merged": true,
+      "author": "jbrockmendel",
+      "author_association": "MEMBER",
+      "merged_by": "mroeschke",
+      "created_at": "2026-12-01T20:06:36Z",
+      "merged_at": "2026-12-10T18:21:32Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2026-12-10T18:21:34Z",
+     "actor": "mroeschke",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 31158,
+   "title": "BUG? Intended bebavior? MI levels and codes ordered in lexsorted in from_* ",
+   "url": "https://github.com/pandas-dev/pandas/issues/31158",
+   "labels": [
+    "Docs",
+    "MultiIndex",
+    "Needs Discussion"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "charlesdong1991",
+   "author_association": "CONTRIBUTOR",
+   "created_at": "2020-01-20T18:27:06Z",
+   "closed_at": "2026-12-10T18:19:39Z",
+   "comments": [],
+   "timeline": [
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-12-01T20:05:38Z",
+     "pr": {
+      "number": 72475,
+      "url": "https://github.com/pandas-dev/pandas/pull/72475",
+      "title": "DOC: explain MultiIndex level order and sortorder (GH#31158)",
+      "state": "MERGED",
+      "merged": true,
+      "author": "jbrockmendel",
+      "author_association": "MEMBER",
+      "merged_by": "mroeschke",
+      "created_at": "2026-12-01T20:05:38Z",
+      "merged_at": "2026-12-10T18:19:37Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2026-12-10T18:19:39Z",
+     "actor": "mroeschke",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 72915,
+   "title": "BUG: `DateOffset.is_month_start(None)` segfaults",
+   "url": "https://github.com/pandas-dev/pandas/issues/72915",
+   "labels": [
+    "Bug",
+    "Frequency",
+    "Segfault"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "marinelay",
+   "author_association": "NONE",
+   "created_at": "2026-12-09T02:49:42Z",
+   "closed_at": "2026-12-10T18:11:19Z",
+   "comments": [
+    {
+     "author": "farisbasha",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2026-12-09T05:36:46Z",
+     "body": "I could reproduce this on pandas 3.1.2 (Python 3.12, Linux, pip install): `pd.offsets.Day().is_month_start(None)` dies with `Fatal Python error: Segmentation fault`.\n\nLikely cause: these six methods are declared as `def is_month_start(self, _Timestamp ts):` in `pandas/_libs/tslibs/offsets.pyx` (lines 1158, 1183, 1208, 1233, 1259, 1284 at bfb9d5d).  …[truncated]"
+    },
+    {
+     "author": "pedrohpd",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2026-12-09T19:07:03Z",
+     "body": "/take"
+    },
+    {
+     "author": "github-actions",
+     "author_type": "Bot",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2026-12-09T19:07:14Z",
+     "body": "Thanks for your interest, @pedrohpd! This issue is still labeled `Needs Triage`, which means it needs another look before work starts — so it isn't open to claim just yet. Please hold off on a PR until that label is removed. See the [contributing guide](https://pandas.pydata.org/docs/dev/development/contributing.html#issue-assignment-and-the-pull-r …[truncated]"
+    },
+    {
+     "author": "wanghansss22",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2026-12-10T04:45:57Z",
+     "body": "Reproduced on `main` (`d1724c6`): all six methods still segfault with `None`, e.g.\n\n```python\n>>> pd.offsets.Day().is_month_start(None)\nSegmentation fault (core dumped)\n```\n\n@farisbasha's diagnosis is right. The six methods are declared `def is_month_start(self, _Timestamp ts):` in `pandas/_libs/tslibs/offsets.pyx`, and a Cython extension-type argu …[truncated]"
+    },
+    {
+     "author": "Timtr1x",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2026-12-10T08:06:17Z",
+     "body": "/take"
+    }
+   ],
+   "timeline": [
+    {
+     "type": "ASSIGNED",
+     "at": "2026-12-10T08:06:31Z",
+     "actor": "github-actions",
+     "assignee": "Timtr1x"
+    },
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2026-12-10T08:08:00Z",
+     "pr": {
+      "number": 72942,
+      "url": "https://github.com/pandas-dev/pandas/pull/72942",
+      "title": "BUG: DateOffset.is_*_start/end(None) segfaults",
+      "state": "MERGED",
+      "merged": true,
+      "author": "Timtr1x",
+      "author_association": "CONTRIBUTOR",
+      "merged_by": "jbrockmendel",
+      "created_at": "2026-12-10T08:08:00Z",
+      "merged_at": "2026-12-10T18:11:18Z"
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2026-12-10T18:11:20Z",
+     "actor": "jbrockmendel",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 53158,
+   "title": "PERF: Use Arrow tables instead of arrays in ArrowExtensionArray?",
+   "url": "https://github.com/pandas-dev/pandas/issues/53158",
+   "labels": [
+    "Performance",
+    "Arrow",
+    "PDEP missing values"
+   ],
+   "state_reason": "NOT_PLANNED",
+   "author": "jbrockmendel",
+   "author_association": "MEMBER",
+   "created_at": "2023-05-09T20:02:25Z",
+   "closed_at": "2026-12-10T05:28:33Z",
+   "comments": [
+    {
+     "author": "mroeschke",
+     "author_type": "User",
+     "author_association": "MEMBER",
+     "created_at": "2023-05-09T21:09:30Z",
+     "body": "Performance aside, it may be worth holding a pa.Table to access merge and groupby operations directly on the table object"
+    },
+    {
+     "author": "jbrockmendel",
+     "author_type": "User",
+     "author_association": "MEMBER",
+     "created_at": "2023-05-26T20:46:41Z",
+     "body": ">  it may be worth holding a pa.Table to access merge and groupby operations directly on the table object\r\n\r\nThis has come up a few times.  I'm curious what this would look like.  My intuition is that this doesn't get us much in terms of removing duplicate functionality unless we are all-arrow."
+    },
+    {
+     "author": "jbrockmendel",
+     "author_type": "User",
+     "author_association": "MEMBER",
+     "created_at": "2023-07-23T17:15:33Z",
+     "body": "Note: if we go down this route, we'll need to update DataFrame._can_fast_transpose since it implicitly assumes that 2D EAs can be transposed without making copies."
+    },
+    {
+     "author": "jbrockmendel",
+     "author_type": "User",
+     "author_association": "MEMBER",
+     "created_at": "2026-03-12T17:07:45Z",
+     "body": "I [the human] asked claude to investigate this hypothesis and post what it found:\n\n----\n\nDid some investigation into this. The hypothesis is correct — table-level operations can be dramatically faster than per-column processing, but only for operations where PyArrow can avoid redundant work across columns.\n\n**Setup**: PyArrow 23.0.1. Prototype reco …[truncated]"
+    },
+    {
+     "author": "jorisvandenbossche",
+     "author_type": "User",
+     "author_association": "MEMBER",
+     "created_at": "2026-04-20T14:18:37Z",
+     "body": "Not to derail the actual topic, but:\n\n> [on GroupBy] ... runs a Cython groupby (building a separate hash table per column), then converts back. For N columns that's N hash table builds\n\nIf that is true (didn't check), that feels like something we could (and should) definitely fix separately.\n\n\n\n> Since `pa.Table` reconstruction from ArrowExtensionA …[truncated]"
+    },
+    {
+     "author": "jbrockmendel",
+     "author_type": "User",
+     "author_association": "MEMBER",
+     "created_at": "2026-12-10T05:28:33Z",
+     "body": "Discussed with joris on zoom last week. Agreed to drop the dream of 2D support for ArrowEA. Closing."
+    }
+   ],
+   "timeline": [
+    {
+     "type": "CROSS_REF_PR",
+     "at": "2023-09-22T01:04:09Z",
+     "pr": {
+      "number": 55234,
+      "url": "https://github.com/pandas-dev/pandas/pull/55234",
+      "title": "BUG/ENH: Use pyarrow grouped aggregation functions for pyarrow-backed groupby ops",
+      "state": "CLOSED",
+      "merged": false,
+      "author": "lukemanley",
+      "author_association": "MEMBER",
+      "merged_by": null,
+      "created_at": "2023-09-22T01:04:09Z",
+      "merged_at": null
+     }
+    },
+    {
+     "type": "CLOSED",
+     "at": "2026-12-10T05:28:33Z",
+     "actor": "jbrockmendel",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 59115,
+   "title": "ENH: Back pd.BooleanArray with nanoarrow",
+   "url": "https://github.com/pandas-dev/pandas/issues/59115",
+   "labels": [
+    "Enhancement",
+    "Performance",
+    "Arrow"
+   ],
+   "state_reason": "NOT_PLANNED",
+   "author": "WillAyd",
+   "author_association": "MEMBER",
+   "created_at": "2024-06-26T22:39:03Z",
+   "closed_at": "2026-12-10T05:27:28Z",
+   "comments": [
+    {
+     "author": "jbrockmendel",
+     "author_type": "User",
+     "author_association": "MEMBER",
+     "created_at": "2024-06-27T22:03:16Z",
+     "body": "> You could try to simulate 2D indexing operations with a bitmask, but something like transposition\r\n\r\nThis gets handled by setting can_fast_transpose to False.\r\n\r\nIIRC @phofl has expressed skepticism about taking on nanoarrow."
+    },
+    {
+     "author": "chaarvii",
+     "author_type": "User",
+     "author_association": "CONTRIBUTOR",
+     "created_at": "2024-07-12T22:27:59Z",
+     "body": "Hey, I've recently started contributing to Pandas. Wondering if this issue is good to take on?"
+    },
+    {
+     "author": "WillAyd",
+     "author_type": "User",
+     "author_association": "MEMBER",
+     "created_at": "2024-07-14T22:27:40Z",
+     "body": "Hi @chaarvii - its hard to evaluate but if you are asking my opinion as to whether or not this is a good issue for new contributors to tackle, I would say no. We do have a \"good first issue\" tag on the issue list that might be useful for you to look through"
+    },
+    {
+     "author": "jbrockmendel",
+     "author_type": "User",
+     "author_association": "MEMBER",
+     "created_at": "2026-12-10T05:27:28Z",
+     "body": "Discussed two dev calls ago. Agreed that we are moving towards 2D support for BooleanArray and to decline this. Closing."
+    }
+   ],
+   "timeline": [
+    {
+     "type": "CLOSED",
+     "at": "2026-12-10T05:27:28Z",
+     "actor": "jbrockmendel",
+     "actor_type": "User"
+    }
+   ]
+  },
+  {
+   "number": 51215,
+   "title": "BUG: pivot values parameter may break the output dtypes",
+   "url": "https://github.com/pandas-dev/pandas/issues/51215",
+   "labels": [
+    "Bug",
+    "Reshaping",
+    "Duplicate Report"
+   ],
+   "state_reason": "COMPLETED",
+   "author": "epizut",
+   "author_association": "NONE",
+   "created_at": "2023-02-07T17:47:46Z",
+   "closed_at": "2026-12-10T02:50:32Z",
+   "comments": [
+    {
+     "author": "hjweide",
+     "author_type": "User",
+     "author_association": "NONE",
+     "created_at": "2023-09-30T14:52:37Z",
+     "body": "I ran into the same problem using Pandas 2.1.1. Mixing `float` with `pd.Timestamp` for the `values` argument converts the `float` to `object` in the output. The data type of the `pd.Timestamp` is preserved.\r\n\r\nExample:\r\n```python\r\nimport pandas as pd\r\n\r\n\r\ndata = pd.DataFrame(\r\n    [\r\n        (\"Honda\", \"Bought\", 100.0, pd.Timestamp(\"2023-01-01\")),\r\n …[truncated]"
+    },
+    {
+     "author": "rhshadrach",
+     "author_type": "User",
+     "author_association": "MEMBER",
+     "created_at": "2026-12-10T02:50:32Z",
+     "body": "Closing as a duplicate of #43547"
+    }
+   ],
+   "timeline": [
+    {
+     "type": "CLOSED",
+     "at": "2026-12-10T02:50:32Z",
+     "actor": "rhshadrach",
+     "actor_type": "User"
+    }
+   ]
+  }
+ ]
+}

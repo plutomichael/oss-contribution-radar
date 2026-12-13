@@ -1,0 +1,176 @@
+{
+  "version": 4,
+  "repo": "home-assistant/core",
+  "sample_scope": "GitHub Search API via terminal python3 (PAT_GITHUB dari env, tidak dicetak), repo:home-assistant/core is:issue is:closed sort=updated order=desc per label, pace 2.2s dengan retry 403. Total closed per label: 'good first issue'=41, 'help wanted'=1 (#186846), 'good-first-issue'/'beginner-friendly'/'beginner'/'easy'/'first-timers-only'/'starter'=0, 'easy pickings'=0 setelah empat kali 403 lalu berhasil. Unik berlabel=21 (>=8 sehingga tanpa fallback overall); diambil 20 terbaru menurut updated_at desc gabungan label: 188607, 186846, 173724, 177109, 161039, 154226, 154578, 129379, 130794, 138344, 128245, 129375, 129739, 128109, 129344, 130943, 128098, 129815, 130153, 129722. Untuk tiap issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED (termasuk paginasi; #154226 disuplemen menjadi 477 event timeline dan ~78 PR cross-reference), assignees akhir, dan detail tiap PR cross-reference di repo home-assistant/core.",
+  "sampled_issue_numbers": [
+    188607,
+    186846,
+    173724,
+    177109,
+    161039,
+    154226,
+    154578,
+    129379,
+    130794,
+    138344,
+    128245,
+    129375,
+    129739,
+    128109,
+    129344,
+    130943,
+    128098,
+    129815,
+    130153,
+    129722
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan BUKAN claim-then-assign, melainkan PR langsung tanpa klaim pendahuluan dan tanpa assign ke kontributor: pada mayoritas issue strings/MCP/Roborock di sampel, PR pertama atau PR yang merged dibuka kontributor yang tidak pernah mengklaim di issue, lalu issue tertutup pada detik yang sama dengan merge (mis. ogruendel #154578/#154678, MannXo #188607/#189112, NoRi2909 berulang di #128245/#129375/#129344/#130153/#129722). Balapan PR duplikat dalam jam-hari adalah pola kedua dan sangat kuat: #188607 melahirkan dua PR pada hari yang sama (MannXo #189112 merged, programmeradu #189177 masih open saat fetch); #161039 melahirkan belasan percobaan Januari-April 2026 (YuriNachos, ssiweifnag dua kali, ch604 dua kali, Mowmowj, sakshar2303, daily063, rotempasharel1) dan hanya daily063 #169240 yang merged dengan pendekatan logbook `ALWAYS_CONTINUOUS_DOMAINS`, bukan perbaikan di integrasi roborock; #130943 dua PR di malam yang sama (reporter NoRi2909 #130985 merged, girolamo-giordano #130986 closed tanpa merged); #138344 KYash03 #138499 kalah dari reporter Spcemarine yang membuka dua PR (#138805 lalu #138819 merged). Klaim verbal memang ada tetapi kosmetik: daily063 mengklaim #161039 lalu PR-nya merged dua hari kemudian, sedangkan sakshar2303 dan rotempasharel1 mengklaim issue yang sama dan PR-nya closed tanpa merged; di #154226 akanksha106-code dan harir03 meminta assign untuk slice airnow/Hacktoberfest, tetapi jbouwh menjawab 'Open PR and mention this task to leave a link' dan hanya akanksha106-code yang jejaknya sampai ke PR merged #154557. ASSIGNED ke kontributor eksternal nyaris tidak ada: assign yang terlihat adalah auto-assign bot ke code owner segera setelah issue dibuka (home-assistant[bot] meng-assign allenporter di #173724/#161039/#130794, fabaff di #129344/#130153, mib1185 di #138344), churn sesi code-owner di tracking issue #154226, dan satu assign bermakna di akhir #177109 ketika allenporter meng-unassign dirinya dan meng-assign NewFuture pada 2026-09-10 — setelah NewFuture (reporter sekaligus fixer) sudah membuka PR pertamanya #177092 pada Juli dan PR penggantinya #179527 pada Agustus. Jalur reporter-fix menonjol dan sengaja dibedakan dari sukses eksternal murni: NoRi2909 adalah reporter DAN fixer untuk sebagian besar issue strings 2024 (#128098, #128245, #129375, #129815, #130153, #129722, plus beberapa PR di #128109), NewFuture reporter+fixer di #177109, Spcemarine reporter+fixer di #138344; ketiganya berasosiasi CONTRIBUTOR (bukan MEMBER di metadata komentar) sehingga dipertahankan sebagai bukti, tetapi tidak dibaca sebagai pengalaman klaim pihak ketiga. Dua issue menunjukkan langit-langit label 'good first issue': #161039 dilabeli demikian oleh allenporter tetapi ternyata butuh keputusan arsitektur logbook (allenporter menolak PR-PR yang membatasi update image roborock), dan #173724 'problem in dependency' hanya bisa selesai di perpustakaan upstream python-roborock — Gargeesharmaa mengklaim, membuka PR upstream di luar repo ini, dan issue core ditutup frenck tanpa satu pun PR core karena bump versi sudah masuk dev sebelum PR core-nya sempat dibuat. PR macet yang panjang terlihat di #129379 dan #130794: PR strings untuk mobile_app/google-calendar dibuka berbulan-bulan, tidak merged, lalu bot issue-triage-workflows menandai stale dan menutup issue not_planned (masing-masing 2025-06-29 dan 2025-05-15) — penutupan bot, bukan keputusan maintainer atas substansi. Jalur core/resolver dikeluarkan dari bukti sukses: frenck (MEMBER, penulis+assignee) menyelesaikan #186846 lewat PR #187045 yang di-merge balloob, joostlek (MEMBER) adalah penulis tracking issue #154226 yang slices-nya dikerjakan belasan orang, dan allenporter adalah reporter #188607 sekaligus code owner yang mengarahkan pengklaim. Bot hanya di pinggir: home-assistant[bot] mem-ping dan meng-auto-assign code owner, issue-triage-workflows[bot] menutup issue stale di #129379/#130794, github-actions[bot] memasang label no-stale di #186846; tidak ditemukan bukti alur CLA atau label workflow khusus kontributor di komentar/timeline sampel yang dibaca — 'good first issue' sendiri sering dipasang belakangan oleh joostlek/allenporter (mis. batch label 2024-11-12 untuk issue Oktober 2024, atau batch 2025-10-16 untuk #154578) sehingga label itu lebih menandai triase sesudahnya daripada gerbang masuk.",
+  "how_take": {
+    "claim": "Komentar klaim pendek yang menyebut slice spesifik memang muncul dan kadang mendahului PR yang merged (daily063 di #161039, akanksha106-code untuk slice airnow di #154226), tetapi klaim tidak mengunci issue: sakshar2303, rotempasharel1, dan daily063 mengklaim issue yang sama #161039, dan hanya PR daily063 yang merged. Balasan maintainer yang normatif di tracking issue adalah suruhan membuka PR ('Open PR and mention this task to leave a link', jbouwh di #154226), bukan janji assign. Klaim paling aman dipakai sebagai pengumuman slice satu kalimat tepat sebelum membuka PR, bukan sebagai reservasi.",
+    "assign": "Jangan menunggu ASSIGNED ke diri sendiri: assign di sampel ini hampir selalu ke code owner oleh home-assistant[bot] saat issue dibuat, bukan ke pengklaim. Satu-satunya assign ke kontributor eksternal yang bermakna adalah allenporter ke NewFuture di #177109 pada fase akhir, setelah dua PR reporter itu sudah dibuka. Absennya nama di assignees adalah keadaan normal untuk PR komunitas di repo ini.",
+    "pr": "Buka PR kecil yang menautkan nomor issue sehingga CROSS_REFERENCED terbentuk, sedini mungkin dan spesifik satu slice: satu integrasi per PR untuk issue strings/tracking (pola #154226: puluhan PR 'Move URL out of X strings.json' per integrasi), atau satu penyebab akar per PR untuk bug kode. Cari PR pesaing dulu — balapan dalam hitungan jam adalah norma (#188607 dua PR sehari, #161039 belasan PR, #130943 dua PR semalam) dan hanya satu yang merged; PR yang kalah ditutup tanpa merged dan kontributor serius membuka retry dengan pendekatan yang diarahkan code owner (NewFuture #177092 menjadi #179527 setelah allenporter menunjuk IntentTool.async_call di helpers/llm.py). Untuk issue 'problem in dependency', perbaiki perpustakaan upstream dulu lalu bump versi di core (#173724/python-roborock), dan cek dulu apakah bump itu sudah masuk dev. Landing dibaca dari field merged pada objek PR, bukan dari penutupan issue semata, karena issue juga ditutup bot stale (#129379, #130794) dan PR bisa closed tanpa merged.",
+    "close": "Issue yang PR-nya merged umumnya tertutup pada merge itu juga oleh merger (frenck/joostlek/balloob/mib1185/MartinHjelmare sebagai code owner atau maintainer), kadang manual beberapa hari kemudian. Issue yang PR eksternalnya macet tidak selalu ditutup maintainer: bot issue-triage-workflows menandai late-2024 strings issues sebagai stale lalu menutupnya not_planned pada 2025 (#129379, #130794), jadi PR yang dibiarkan tanpa aktivitas berisiko kehilangan issue-nya ke penutupan bot. Reporter kadang menutup sendiri sesudah fix mendarat (#128098 oleh NoRi2909)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "ogruendel",
+      "quote": "I was now also able to produce this error with two HS lights and am working on a fix.",
+      "issue_number": 154578,
+      "issue_url": "https://github.com/home-assistant/core/issues/154578",
+      "pr_number": 154678,
+      "pr_url": "https://github.com/home-assistant/core/pull/154678"
+    },
+    {
+      "author_login": "NewFuture",
+      "quote": "fixed in #179527",
+      "issue_number": 177109,
+      "issue_url": "https://github.com/home-assistant/core/issues/177109",
+      "pr_number": 179527,
+      "pr_url": "https://github.com/home-assistant/core/pull/179527"
+    },
+    {
+      "author_login": "Spcemarine",
+      "quote": "If this is a good first issue, I am happy to open a PR.",
+      "issue_number": 138344,
+      "issue_url": "https://github.com/home-assistant/core/issues/138344",
+      "pr_number": 138819,
+      "pr_url": "https://github.com/home-assistant/core/pull/138819"
+    },
+    {
+      "author_login": "daily063",
+      "quote": "Hi! I'd like to work on this issue. Thanks for the good first issue label!",
+      "issue_number": 161039,
+      "issue_url": "https://github.com/home-assistant/core/issues/161039",
+      "pr_number": 169240,
+      "pr_url": "https://github.com/home-assistant/core/pull/169240"
+    },
+    {
+      "author_login": "akanksha106-code",
+      "quote": "I'd like to work on moving translatable URLs out of `strings.json` for the `airnow` integration as part of Hacktoberfest.",
+      "issue_number": 154226,
+      "issue_url": "https://github.com/home-assistant/core/issues/154226",
+      "pr_number": 154557,
+      "pr_url": "https://github.com/home-assistant/core/pull/154557"
+    },
+    {
+      "author_login": "DannyS95",
+      "quote": "I worked on igloohome, will you mark it as done?",
+      "issue_number": 154226,
+      "issue_url": "https://github.com/home-assistant/core/issues/154226",
+      "pr_number": 154430,
+      "pr_url": "https://github.com/home-assistant/core/pull/154430"
+    },
+    {
+      "author_login": "hembhagat99",
+      "quote": "I have created a draft PR https://github.com/home-assistant/core/pull/155859 for `ntfy` integration",
+      "issue_number": 154226,
+      "issue_url": "https://github.com/home-assistant/core/issues/154226",
+      "pr_number": 155859,
+      "pr_url": "https://github.com/home-assistant/core/pull/155859"
+    },
+    {
+      "author_login": "NoRi2909",
+      "quote": "This has been fixed in https://github.com/home-assistant/core/pull/131150",
+      "issue_number": 128098,
+      "issue_url": "https://github.com/home-assistant/core/issues/128098",
+      "pr_number": 131150,
+      "pr_url": "https://github.com/home-assistant/core/pull/131150"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "sumit-dev06",
+      "quote": "Would it be more useful for me to help review or test an existing PR, or should I look for another issue to work on?",
+      "issue_number": 188607,
+      "issue_url": "https://github.com/home-assistant/core/issues/188607",
+      "outcome": "Tanpa PR dari pengklaim: ia menawarkan fix lokalnya padahal dua PR pesaing (#189112 MannXo, #189177 programmeradu) sudah dibuka hari yang sama; allenporter mengarahkan untuk mereview PR yang ada. PR MannXo yang merged dan menutup issue; PR programmeradu masih open saat fetch."
+    },
+    {
+      "author_login": "KYash03",
+      "quote": "https://github.com/home-assistant/core/pull/138499 Please review. Thanks.",
+      "issue_number": 138344,
+      "issue_url": "https://github.com/home-assistant/core/issues/138344",
+      "outcome": "Kalah balapan PR: PR #138499 closed tanpa merged empat hari kemudian; reporter Spcemarine lalu membuka #138805 (closed tanpa merged) dan #138819 yang merged. Tidak ada assign ke KYash03."
+    },
+    {
+      "author_login": "yazan-abdalrahman",
+      "quote": "done, anyone can review this change.",
+      "issue_number": 129379,
+      "issue_url": "https://github.com/home-assistant/core/issues/129379",
+      "outcome": "PR macet: #132676 closed tanpa merged pada 2025-04-10 setelah empat bulan tanpa merge; reporter NoRi2909 mencatat 'PR got stuck'; issue-triage-workflows[bot] menandai stale dan menutup issue not_planned pada 2025-06-29. Yazan kemudian berhasil di jalur lain (#129739/#131993), jadi kegagalan ini spesifik issue ini."
+    },
+    {
+      "author_login": "sakshar2303",
+      "quote": "I'm a first-time contributor and I'd like to work on this issue. Could you please assign it to me?",
+      "issue_number": 161039,
+      "issue_url": "https://github.com/home-assistant/core/issues/161039",
+      "outcome": "PR #167338 closed tanpa merged pada 2026-06-06; tidak ada ASSIGNED ke pengklaim (assignee tetap code owner allenporter). Issue akhirnya diselesaikan PR daily063 #169240 dengan pendekatan berbeda di logbook."
+    },
+    {
+      "author_login": "rotempasharel1",
+      "quote": "Hi! I’d like to work on this issue if it’s still available.",
+      "issue_number": 161039,
+      "issue_url": "https://github.com/home-assistant/core/issues/161039",
+      "outcome": "Kalah balapan dalam hitungan jam: PR #169289 dibuka 2026-04-27 setelah daily063 #169240 dan closed tanpa merged dua jam kemudian; allenporter sebelumnya sudah memperingatkan banyak percobaan sejenis salah arah dan menyarankan diskusi arsitektur."
+    },
+    {
+      "author_login": "CharlesYuan02",
+      "quote": "Can I make a PR for the change?",
+      "issue_number": 129739,
+      "issue_url": "https://github.com/home-assistant/core/issues/129739",
+      "outcome": "Tanya izin tanpa PR dari dirinya: empat hari kemudian yazan-abdalrahman membuka #131993 yang merged dan menutup issue. Tidak ada assign ke CharlesYuan02."
+    },
+    {
+      "author_login": "arodr25",
+      "quote": "can I be allowed permission for this issue?",
+      "issue_number": 130794,
+      "issue_url": "https://github.com/home-assistant/core/issues/130794",
+      "outcome": "Tanpa PR: ajakan tim sekolah ini (dan pertanyaan serupa JoseG2003-g di komentar berikutnya) tidak berujung PR dari mereka; tiga PR lain (#132048, #132054, #142007) semuanya closed tanpa merged, lalu issue ditutup bot stale sebagai not_planned."
+    },
+    {
+      "author_login": "harir03",
+      "quote": "assign it to me?",
+      "issue_number": 154226,
+      "issue_url": "https://github.com/home-assistant/core/issues/154226",
+      "outcome": "Klaim tanpa slice yang bisa ditelusur ke PR: pada tracking issue #154226 ia meminta assign saat Hacktoberfest, tetapi daftar PR cross-reference tidak menunjukkan PR darinya; pola balasan maintainer di issue yang sama adalah 'Open PR and mention this task to leave a link', bukan assign."
+    }
+  ],
+  "steps": [
+    "Baca label 'integration: <domain>' dan CODEOWNERS di issue-nya: home-assistant[bot] akan meng-auto-assign code owner (mis. allenporter untuk roborock/mcp_server, fabaff untuk file/random) — orang itu penentu arah review-nya, jadi arahkan pertanyaan pendekatan kepadanya sebelum coding, seperti allenporter yang mengalihkan #177109 ke IntentTool.async_call di homeassistant/helpers/llm.py dan menolak pendekatan symptom-fix di #161039.",
+    "Untuk issue strings terjemahan/tracking (pola dominan sampel: #154226, #128109, #129722), ambil tepat satu slice: satu integrasi atau satu kunci di homeassistant/components/<domain>/strings.json, ikuti rumusan yang sudah ditulis reporter (mis. 'Create …' bukan 'Add …' mengikuti design guidelines di #128109), dan sebutkan nomor tracking issue di body PR agar checklist issue ter-link. Di #154226 maintainer eksplisit menyuruh itu: 'Open PR and mention this task to leave a link'.",
+    "Di tracking issue besar seperti #154226, cek daftar checklist dan PR yang sudah ter-link di body issue sebelum memilih integrasi: puluhan slice sudah ada PR-nya termasuk yang closed tanpa merged (mis. percobaan yeelight sairamsharan #154708/#154757 dan mishmanners untuk rainmachine/xiaomi/zwave), jadi pilih slice yang belum ada PR merged-nya dan tiru pola PR merged tetangganya (placeholder URL, bukan URL mentah di strings.json). Perhatikan juga peringatan karwosts di #154226: placeholder terjemahan yang merged ke dev langsung tersinkron ke Lokalise, sehingga koordinasi patch-release perlu ditanyakan ke maintainer.",
+    "Sebelum membuka PR, cari PR dengan kata kunci issue yang sama: sampel menunjukkan balapan dalam hitungan jam (#188607: MannXo vs programmeradu di hari yang sama; #130943: dua PR dalam 12 menit; #161039: belasan PR selama tiga bulan). Jika sudah ada PR pesaing yang aktif, periksa apakah ia stuck tanpa merged berhari-hari; bila ya, buka retry bersih dengan pendekatan yang diarahkan code owner seperti NewFuture (#177092 menjadi #179527) atau daily063 (#169240 meneruskan belasan percobaan #161039 dengan perbaikan di logbook), bukan PR tumpang tindih ketiga.",
+    "Untuk issue berlabel 'problem in dependency' (mis. #173724), kerjakan fix di repo perpustakaannya dulu (python-roborock), tunggu rilis, baru buka PR bump versi di core — dan sebelum membuka PR bump, cek apakah versi itu sudah masuk dev, karena Gargeesharmaa di #173724 mendapati bump 7.7.1 sudah ada sehingga PR core-nya tidak diperlukan sama sekali.",
+    "Rawat PR sampai merged: issue strings lama yang PR-nya dibiarkan (#129379, #130794) akhirnya ditutup bot issue-triage-workflows sebagai not_planned setelah label stale, bukan dimerge maintainer. Balas review code owner dengan cepat, dan sesudah merged cek timeline CLOSED; bila issue belum tertutup, ping code owner yang meng-assign/merge."
+  ],
+  "caveats": [
+    "Sampel terurut updated desc sehingga terdistorsi dua klaster: batch issue strings Okt-Nov 2024 yang dilabeli joostlek pada 2024-11-12 dan diselesaikan reporter yang sama (NoRi2909), serta issue 2025-2026 di mcp/roborock. Pola 'reporter-fix strings' itu nyata di sampel tetapi tidak boleh dibaca sebagai satu-satunya jalur pemula di repo ini.",
+    "Label 'good first issue' sering dipasang setelah issue dibuat dan kadang berdekatan dengan perbaikan (batch 2024-11-12 untuk issue Oktober; karwosts 2025-10-16 untuk #154578 yang PR-nya dibuka keesokan hari), dan total closed-nya hanya 41 — label ini bukan gerbang formal, dan dua issue berlabelnya (#161039 butuh keputusan arsitektur, #173724 butuh fix upstream) menunjukkan label tidak menjamin kecukupan ruang lingkup.",
+    "'help wanted' hanya menyumbang satu issue ke sampel (#186846, jalur frenck/balloob yang dikeluarkan sebagai core) sehingga ada hampir nol bukti tentang jalur label tersebut di luar satu issue core itu; tujuh label beginner lain semuanya nol closed.",
+    "Untuk #154226 timeline awal hanya terambil 100 event pertama sehingga disuplemen sampai 477 event; tetap saja body issue adalah checklist yang terus diubah dan daftar PR di body tidak selalu persis sama dengan cross-reference timeline, jadi hitungan slice di narasi memakai timeline yang difetch, bukan checklist body semata.",
+    "Tidak ditemukan bukti alur CLA di komentar/timeline sampel yang dibaca; kesimpulan itu adalah absennya bukti pada 20 issue ini, bukan pernyataan bahwa repo tidak memiliki CLA di jalur lain (mis. pendaftaran kontributor di luar GitHub).",
+    "PR #131150 untuk #128098 tidak muncul sebagai cross-reference di timeline issue (hanya disebut di komentar reporter) sehingga di-fetch terpisah dan terverifikasi merged; kutipan untuknya diambil dari komentar NoRi2909 yang menautkannya.",
+    "Claim 'sukses' mensyaratkan PR core dengan merged=true dan penulis PR sama dengan penulis kutipan; MannXo (#188607/#189112) dan programmeradu (#189177) tidak memiliki komentar klaim di issue sehingga kemenangan/kekalahan mereka dicatat di narasi, bukan di daftar sukses/gagal. Field merged dibaca dari objek PR; PR cross-reference dari fork repo lain (mis. PR #2 ssiweifnag/core di #161039) diabaikan."
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "version": 4,
+  "repo": "goharbor/harbor",
+  "sample_scope": "Labelled (bukan fallback): Search API `repo:goharbor/harbor is:issue is:closed` per label, sort updated desc, per_page=20, pace 2.2s + retry 403. Total_count: good first issue=5, help wanted=300, good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter=0 (beginner-friendly sempat 403 lalu retry berhasil 0). Union labelled=25 (>=8 sehingga bukan fallback); diambil 20 union terbaru menurut updated_at, dan ke-20-nya berlabel help wanted (tidak ada yang berlabel good first issue pada 20 terbaru; 5 issue good first issue berada di luar 20 teratas union).",
+  "sampled_issue_numbers": [
+    23521,
+    21002,
+    23659,
+    22982,
+    22539,
+    23175,
+    23015,
+    22640,
+    12246,
+    22858,
+    22796,
+    22865,
+    22585,
+    22781,
+    21285,
+    16632,
+    12423,
+    22385,
+    22632,
+    22636
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan: PR-first tanpa claim/assign untuk yang berhasil, dan penutupan massal oleh bot stale untuk sisanya. Dari 20 issue, 13 ditutup bot (12 github-actions[bot] + 1 stale[bot] pada #12423) setelah label Stale, bukan oleh PR; hanya 6 PR eksternal yang merged secara terminal (#23661 Yanni8 untuk #23659, #23392 SurbhiAgarwal1 untuk #23175, #23016 xrkolovos untuk #23015, #22869 pikehuang untuk #22865, #22778 intojhanurag untuk #21285, serta #22311 ranimandepudi yang disebut bupd menutup #12246), semuanya di-merge/di-close pihak ketiga (chlins empat kali, OrlinVasilev, Vad1mo) — tidak ada self-merge eksternal yang dihitung. Event ASSIGNED hanya pada 4/20 issue dan hampir selalu ke core/self: MinerYang meng-assign chlins+steven-zou pada #21002 (keduanya tetap assignee akhir, issue ditutup bot), stonezdj self-assign pada #23175 (reporter, bukan fixer), wy65701436 self-assign lalu mengoper ke chlins pada #16632; satu-satunya assign ke kontributor eksternal adalah ipsitapp8 pada #22982 oleh reasonerjt, yang berujung tanpa PR ter-cross-reference di timeline dan ditutup bot. Klaim tekstual berulang tidak mengunci apa pun: shubhtrek meminta assign pada #22796 tanpa assign/PR, DCchoudhury15 menjanjikan PR pada #22640 lalu PR #22979 closed tanpa merge (issue keburu ditutup bot), lanord membuka PR #21304 untuk #21285 yang closed tanpa merge dan baru selesai lewat PR intojhanurag bertahun-tahun kemudian, jukie berniat membuka PR untuk #12246 pada 2020 tanpa hasil. Reporter-fix ada dua: xrkolovos (#23015, reporter sekaligus author PR #23016) dan pikehuang (#22865, reporter sekaligus author PR #22869); keduanya merged oleh chlins dan dicatat sebagai pola itu, bukan klaim dari orang luar. PR yang datang setelah issue lama ditutup bot juga gagal terminal: uanid #23917 untuk #22858 dibuka dan closed tanpa merge pada hari yang sama setelah issue ditutup bot, JonathanDigSec #23195 untuk #16632 closed tanpa merge. Core/self-merge dikeluarkan: pada #22539 cross-reference timeline menunjuk PR di repo lain (cterrile/dockerlab#63) sehingga PR Harbor #63 lama milik reasonerjt yang terambil berdasarkan nomor tidak dihitung; resolver core (chlins, stonezdj, wy65701436, MinerYang, Vad1mo, bupd, OrlinVasilev sebagai merger) tidak dimasukkan sebagai pengklaim sukses. Bot yang relevan hanyalah github-actions[bot]/stale[bot] yang memberi label Stale dan menutup 13 issue; tidak ada bot yang claim/assign. Sebagian besar label help wanted pada sampel ternyata issue pertanyaan/dukungan (kind/question pada #23521/#22585/#22636, area/doc #22632, area/operator #21002) yang dijawab/diarahkan core lalu mati stale, bukan tugas kode pemula.",
+  "how_take": {
+    "claim": "Komentar klaim tidak menentukan: yang merged (#23659, #23015, #22865, #21285) tidak punya komentar klaim dari autornya di issue — mereka langsung membuka PR yang ter-cross-reference. Sebaliknya klaim eksplisit ipsitapp8 (#22982), shubhtrek (#22796), DCchoudhury15 (#22640) tidak berujung merge. Satu-satunya undangan eksplisit yang teramati adalah Vad1mo pada #21285: '@lanord, if you create a PR we can make it work' — dan PR pertama lanord (#21304) tetap closed tanpa merge.",
+    "assign": "Assign formal langka dan condong ke core/self: 5 event ASSIGNED pada 4/20 issue (#21002 ke chlins+steven-zou oleh MinerYang, #23175 stonezdj ke dirinya sendiri, #16632 wy65701436 ke dirinya lalu ke chlins, #22982 ipsitapp8 oleh reasonerjt). Pada kasus sukses #23175 assignee akhirnya stonezdj (reporter) sedangkan fixer-nya SurbhiAgarwal1 yang tidak pernah di-assign. Jangan menunggu assign; bukti di sampel adalah PR yang di-merge chlins/OrlinVasilev/Vad1mo.",
+    "pr": "PR langsung ke goharbor/harbor main dengan template Harbor (Comprehensive Summary, 'Fixes #…', checklist label release-note + DCO/Signed-off-by seperti pada PR #22778/#23661/#23392) dan cross-reference ke issue. Pola merged yang spesifik: satu adapter (Azure ACR artifact di #23392, chunked upload ACR di #23016, TCR secret ID di #22869), satu Dockerfile HEALTHCHECK exporter (#22778), satu perbaikan test robot di tests/ (#23661), dan multi-arch di #22311. PR yang stuck tanpa review lanjutan berakhir closed tanpa merge (#22979, #21304, #23917, #23195).",
+    "close": "13/20 ditutup bot stale (github-actions[bot] menulis 'closed because it has been stalled for 30 days', #12423 oleh stale[bot]); sisanya ditutup manual oleh core setelah PR merged (chlins pada #23175/#23015/#22865/#21285, OrlinVasilev pada #23659) atau oleh member sebagai fixed-by (bupd menutup #12246 dengan 'closing this as fixed by #22311'). Vad1mo menutup manual support question #23521 setelah penjelasan proxy. Artinya issue bisa tertutup tanpa PR sama sekali, dan PR yang merged-lah yang paling tegas menutup issue."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Yanni8",
+      "quote": "fix: system_cve testcase failing at end of month",
+      "issue_number": 23659,
+      "issue_url": "https://github.com/goharbor/harbor/issues/23659",
+      "pr_number": 23661,
+      "pr_url": "https://github.com/goharbor/harbor/pull/23661"
+    },
+    {
+      "author_login": "SurbhiAgarwal1",
+      "quote": "I have raised a PR to address the ACR replication limitation (#23175 / #23162).",
+      "issue_number": 23175,
+      "issue_url": "https://github.com/goharbor/harbor/issues/23175",
+      "pr_number": 23392,
+      "pr_url": "https://github.com/goharbor/harbor/pull/23392"
+    },
+    {
+      "author_login": "xrkolovos",
+      "quote": "fix: enable chunked blob upload for Azure ACR replication",
+      "issue_number": 23015,
+      "issue_url": "https://github.com/goharbor/harbor/issues/23015",
+      "pr_number": 23016,
+      "pr_url": "https://github.com/goharbor/harbor/pull/23016"
+    },
+    {
+      "author_login": "pikehuang",
+      "quote": "【fix issue 22865】TCR provider adaptor can't parse intertional secret ID",
+      "issue_number": 22865,
+      "issue_url": "https://github.com/goharbor/harbor/issues/22865",
+      "pr_number": 22869,
+      "pr_url": "https://github.com/goharbor/harbor/pull/22869"
+    },
+    {
+      "author_login": "intojhanurag",
+      "quote": "fix(exporter): add Docker HEALTHCHECK",
+      "issue_number": 21285,
+      "issue_url": "https://github.com/goharbor/harbor/issues/21285",
+      "pr_number": 22778,
+      "pr_url": "https://github.com/goharbor/harbor/pull/22778"
+    },
+    {
+      "author_login": "ranimandepudi",
+      "quote": "Full Multi-Architecture Enablement for Harbor (amd64 + arm64)",
+      "issue_number": 12246,
+      "issue_url": "https://github.com/goharbor/harbor/issues/12246",
+      "pr_number": 22311,
+      "pr_url": "https://github.com/goharbor/harbor/pull/22311"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "ipsitapp8",
+      "quote": "I want to contribute in this issue.. please assign it to me.",
+      "issue_number": 22982,
+      "issue_url": "https://github.com/goharbor/harbor/issues/22982",
+      "outcome": "Di-assign reasonerjt (satu-satunya assign eksternal di sampel) dan mengaku sudah membuka PR, tetapi tidak ada PR miliknya pada timeline CROSS_REFERENCED; issue ditutup github-actions[bot] setelah Stale. Klaim tandingan NishchayRajput dan InsidiousLion pada issue yang sama juga tidak berujung PR/assign."
+    },
+    {
+      "author_login": "shubhtrek",
+      "quote": "Could you please assign this issue to me?",
+      "issue_number": 22796,
+      "issue_url": "https://github.com/goharbor/harbor/issues/22796",
+      "outcome": "Tidak di-assign, tidak ada PR; issue GaussDB ditutup github-actions[bot] setelah Stale meskipun pengklaim sudah mengusulkan dua opsi fix (search_path di connection string / fallback public)."
+    },
+    {
+      "author_login": "DCchoudhury15",
+      "quote": "i'll raise a pr shortly",
+      "issue_number": 22640,
+      "issue_url": "https://github.com/goharbor/harbor/issues/22640",
+      "outcome": "PR #22979 dibuka lalu closed tanpa merge (2026-06-14); issue sendiri sudah ditutup github-actions[bot] pada 2026-06-08 sebelum PR-nya closed — klaim lewat komentar dan PR stuck."
+    },
+    {
+      "author_login": "lanord",
+      "quote": "As suggested, I'm submitting a PR for adding a health check to harbor-exporter.",
+      "issue_number": 21285,
+      "issue_url": "https://github.com/goharbor/harbor/issues/21285",
+      "outcome": "PR #21304 (reporter-fix) closed tanpa merge pada 2025-04-08; issue baru selesai lewat PR intojhanurag #22778 yang merged 2026-04-22. Quote berasal dari body PR #21304 karena tidak ada komentar klaim di issue."
+    },
+    {
+      "author_login": "jukie",
+      "quote": "I'm still digging through some of the files but I'll open a PR for this.",
+      "issue_number": 12246,
+      "issue_url": "https://github.com/goharbor/harbor/issues/12246",
+      "outcome": "Niat PR multi-arch pada 2020 tanpa PR pada timeline; issue 2020 ini baru ditutup bupd pada 2026 sebagai fixed by PR ranimandepudi #22311."
+    },
+    {
+      "author_login": "Larshavin",
+      "quote": "I would like to revise and submit an updated version of ko-kr-lang.json through a pull request",
+      "issue_number": 22385,
+      "issue_url": "https://github.com/goharbor/harbor/issues/22385",
+      "outcome": "Reporter mengusulkan PR terjemahan Korea dan Vad1mo menyambut ('go ahead, open up a PR'), ditambah arahan timing RC2 dari AllForNothing, tetapi tidak ada PR yang ter-cross-reference; issue ditutup bot setelah dua kali Stale. Quote adalah substring body issue."
+    }
+  ],
+  "steps": [
+    "Pilih issue help wanted yang berbentuk kode terarah pada satu adapter, bukan pertanyaan dukungan: pola merged di sampel adalah adapter replikasi spesifik (ACR artifact #23392, chunked blob ACR #23016, TCR secret ID #22869) dan satu Dockerfile (#22778) — abaikan dulu issue kind/question seperti #23521/#22636 yang berujung penjelasan core lalu stale.",
+    "Jangan menunda membuka PR sambil menunggu assign (assign eksternal hanya terjadi sekali pada #22982 dan tidak berujung merge): langsung buat PR ke goharbor/harbor main, isi template Comprehensive Summary + 'Fixes #<issue>' + label release-note dan DCO/Signed-off-by yang terlihat pada PR merged #22778/#23661/#23392, supaya PR ter-cross-reference di timeline issue.",
+    "Jaga PR tetap hidup terhadap bot stale: github-actions[bot] menandai Stale lalu menutup issue setelah 30 hari tanpa aktivitas — pada #22640 issue ditutup bot sebelum PR #22979 sempat closed, dan pada #21285 PR lanord #21304 mati tanpa merge; dorong review/merger (chlins untuk adapter, OrlinVasilev untuk tests) sebelum jendela stale habis.",
+    "Untuk pekerjaan adapter, ikuti pola PR merged: ubah kapabilitas/registrasi adapter yang relevan (SupportedResourceTypes/SupportedCopyByChunk pada ACR #23392/#23016, parsing secret pada TCR #22869) dan sertakan penjelasan root-cause di body PR seperti #23016; periksa dulu PR pesaing yang masih terbuka di issue yang sama agar tidak mengulang #21304 yang tersupersede #22778.",
+    "Sebelum mengambil issue lama, cek komentar/timeline terbaru: #12246 (2020) hanya tertutup pada 2026 setelah PR multi-arch #22311 merged dan disebut bupd, dan #21285 selesai lewat PR kedua — issue umbrella/tua sering sudah terselesaikan PR lain atau menunggu satu PR terminal, bukan klaim baru.",
+    "Bila issue ternyata support question (mis. Trivy DB #23521, install.sh #22585, login #12423), beri bukti reproduksi dari dalam pod/jobservice/core seperti yang diminta wy65701436/Vad1mo daripada membuka PR buta; pada sampel jalur itu berakhir ditutup manual core atau bot, bukan merged."
+  ],
+  "caveats": [
+    "Sampel labelled sangat miring ke help wanted: good first issue hanya total_count=5 dan kelimanya berada di luar 20 union terbaru, sehingga 20 issue ini didominasi penutupan batch bot Stale pada 2026 dan issue dukungan lama (#16632 dari 2022, #12423 dari 2020, #12246 dari 2020) — pola PR-first yang teramati bukan laju tipikal issue pemula baru.",
+    "Searcher sempat HTTP 403 pada label beginner-friendly lalu berhasil pada retry (pace 2.2s + backoff); total_count=0 untuk good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter diperoleh dari respons sukses, tetapi tidak bisa sepenuhnya disingkirkan bahwa label langka terlewat akibat rate-limit sekunder.",
+    "Status core disimpulkan secara semantik dari peran berulang di sampel (merged_by/closer/labeler/assigner: chlins, MinerYang, stonezdj, wy65701436, Vad1mo, bupd, reasonerjt, OrlinVasilev), bukan dari API membership; stonezdj diperlakukan sebagai reporter/self-assign pada #23175 sehingga SurbhiAgarwal1 tetap dihitung fixer eksternal. Bila salah satu autor merged ternyata core, jumlah sukses eksternal menyusut tetapi pola tanpa-claim tetap.",
+    "Empat dari enam successful_claims tidak memiliki komentar klaim di issue, sehingga quote-nya adalah judul PR yang verbatim (Yanni8, xrkolovos, pikehuang, intojhanurag) dan satu lagi judul PR #22311 yang hanya disebut di komentar penutup bupd pada #12246 (PR itu tidak muncul sebagai CROSS_REFERENCED di timeline, diambil langsung lewat API pulls); hanya SurbhiAgarwal1 yang quote-nya komentar issue. xrkolovos dan pikehuang adalah reporter-fix (author issue sekaligus author PR).",
+    "Cross-reference lintas-repo dikeluarkan: #22539 me-cross-reference cterrile/dockerlab#63 sehingga PR Harbor #63 tidak dihitung; xref #22491 pada #12246 dan #17695 pada #16632 adalah issue, bukan PR. PR pasca-tutup yang closed tanpa merge (uanid #23917 untuk #22858, JonathanDigSec #23195 untuk #16632) dicatat di narasi sebagai PR stuck, bukan failed_claims ber-quote karena tidak ada komentar klaimnya di issue.",
+    "Seluruh komentar, timeline (ASSIGNED/CLOSED/CROSS_REFERENCED dan event lain) pada ke-20 issue dibaca dengan paginasi per_page=100; issue terpanjang #16632 memiliki 65 event timeline sehingga tidak ada event penutupan yang terpotong pada sampel ini."
+  ]
+}

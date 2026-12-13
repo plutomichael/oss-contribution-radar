@@ -1,0 +1,111 @@
+{
+  "version": 4,
+  "repo": "QuantConnect/Lean",
+  "sample_scope": "Search API closed, sorted updated desc, per-label: 'good first issue'=137 (20 newest diambil), 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy': 403 pada retry awal lalu terkonfirmasi 0 pada recheck paced, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0. Union labelled=20 sehingga tidak fallback ke closed overall. Sampel 20 issue terbaru berdasarkan updated_at (2025-06-03 sampai 2026-10-19; created 2018-2026). Per issue dibaca semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-referenced.",
+  "sampled_issue_numbers": [
+    4381,
+    3839,
+    6984,
+    6375,
+    5752,
+    3270,
+    6982,
+    9016,
+    8881,
+    8812,
+    1608,
+    8786,
+    8779,
+    8802,
+    4581,
+    6987,
+    8126,
+    8125,
+    8130,
+    8120
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel 20 issue berlabel 'good first issue' ini bukan klaim->assign->PR, melainkan PR-first race yang sering sunyi: mayoritas issue adalah spesifikasi fitur indikator yang ditulis MEMBER (AlexCatarino/Martin-Molinero), label massal ditambahkan 2023-02 oleh jaredbroad, lalu isu lama itu hidup lagi 2025-2026 lewat beberapa PR eksternal yang closed tanpa merge sebelum satu PR kemudian di-merge Martin-Molinero. Hanya satu rantai klaim eksternal yang ketat terverifikasi sampai PR sendiri di-merge (jonathanwu906 pada #6375 -> PR #9580); banyak pemenang merge tidak punya komentar klaim sama sekali (#8125 mattfair, #8812 Lorenzovagliano, #8126 arthiondaena, #6982/#3270 pemenang-pemenang 0xpinara/yyxxddjj), dan beberapa pemenang justru COLLABORATOR JosueNina/jhonabreul yang dikeluarkan sebagai pekerjaan core. Assignment ada tetapi tidak menentukan: peminta assignment bisa di-assign lalu macet digantikan penulis lain (pranavathreya #6984, nbkell #6987), tidak pernah di-assign (LeonxLJX #3839, Shubham-M-Rathod #8779), atau assignee justru bukan author PR yang menang. Gerbang nyata adalah PR yang review-ready menurut pola indikator Lean dan kesesuaian terhadap master saat itu, bukan siapa yang paling cepat berkomentar meminta tugas.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim/bot yang konsisten. Newcomer kadang menulis komentar meminta assignment kepada AlexCatarino/Martin-Molinero (mis. jonathanwu906: 'Could you please assign it to me?'), tetapi jauh lebih sering pemenang tidak berkomentar sama sekali sebelum PR-nya muncul (#8125: 0 komentar; #8126 arthiondaena merujuk PR lama #8199). Komentar 'can I take this' dari sukurajima-mai (#9016), Shubham-M-Rathod (#8779), LeonxLJX (#3839) tidak menghasilkan assignment maupun PR menang.",
+    "assign": "Assignment bersifat ad-hoc oleh AlexCatarino/Martin-Molinero, bukan bot dan tidak ada deadline/unassign otomatis yang terlihat. Contoh berhasil-diassign tetapi gagal: pranavathreya di-assign 2024-05-22 pada #6984 setelah bertanya, Rog2Z sebelumnya unassigned oleh dirinya sendiri; nbkell di-assign pada #6987. Sebaliknya banyak issue selesai tanpa event ASSIGNED kepada author PR yang menang (jonathanwu906 #6375 juga tidak tercatat ASSIGNED di timeline). JosueNina (COLLABORATOR) beberapa kali di-assign lalu menjadi resolver core, sehingga assignment kepada core bukan bukti jalur newcomer.",
+    "pr": "PR yang menang umumnya satu dari rangkaian PR yang tumpang-tindih: PR awal closed tanpa merge lalu PR pengganti (kadang merujuk PR lama, mis. #8819 merujuk #8199 femtotrader, #8818 merujuk #7528 nbkell, #8928 JosueNina memfinalisasi PR #8926 pourmonfared-azimi sebagai follow-up core) di-merge oleh Martin-Molinero (atau jhonabreul untuk tim core). Penilaian semantik: kualitas implementasi indikator (konstruktor/helper QCAlgorithm, DualSymbolIndicator untuk dua simbol, tests terhadap data referensi talipp/TALIB seperti diskusi LouisSzeto pada #6987/#6982) lebih menentukan daripada urutan klaim; PR penulis issue sendiri (#8881 asadmajeed7 #8910) pun bisa kalah oleh implementasi ulang dacrowlah #9033 tanpa klaim.",
+    "close": "Issue yang benar-benar selesai ditutup 'completed' oleh Martin-Molinero (atau jhonabreul/JosueNina untuk PR core) segera setelah PR menang di-merge. Tetapi closed != resolved: #3839 dan #8130 ditutup not_planned oleh Martin-Molinero setelah PR eksternal terkait closed tanpa merge. Tidak terlihat bot stale yang menutup sampel ini; penutupan tampak manual oleh MEMBER/COLLABORATOR yang sama yang me-merge."
+  },
+  "successful_claims": [
+    {
+      "author_login": "jonathanwu906",
+      "quote": "If (2), I'm happy to put up a PR for the Python port. Could you please assign it to me?",
+      "issue_number": 6375,
+      "issue_url": "https://github.com/QuantConnect/Lean/issues/6375",
+      "pr_number": 9580,
+      "pr_url": "https://github.com/QuantConnect/Lean/pull/9580"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "pranavathreya",
+      "quote": "I can implement this method. Could you please assign it to me?",
+      "issue_number": 6984,
+      "issue_url": "https://github.com/QuantConnect/Lean/issues/6984",
+      "outcome": "Di-assign AlexCatarino pada 2024-05-22 setelah meminta, tetapi tidak ada PR darinya; isu akhirnya diselesaikan PR #9761 oleh 0xpinara (tanpa komentar klaim) yang di-merge Martin-Molinero pada 2026, dan ditutup Martin-Molinero. Klaim resmi dari assignee sebelumnya Rog2Z juga berakhir unassigned oleh dirinya sendiri pada 2023-10-28."
+    },
+    {
+      "author_login": "nbkell",
+      "quote": "I would like to be assigned this as a first issue if it hasn't been handled yet. @AlexCatarino could you assign it to me? Thanks!",
+      "issue_number": 6987,
+      "issue_url": "https://github.com/QuantConnect/Lean/issues/6987",
+      "outcome": "Di-assign AlexCatarino pada hari yang sama (2023-10-12) dan membuka PR #7528, tetapi PR itu closed tanpa merge; isu baru selesai lewat PR #8818 SaiRevanth25 (merujuk #7528) yang di-merge Martin-Molinero pada 2025-06-23."
+    },
+    {
+      "author_login": "LeonxLJX",
+      "quote": "Hi! I'd like to provide a Name property for all framework components. Plan: add the Name property, wire through, add tests. May I be assigned?",
+      "issue_number": 3839,
+      "issue_url": "https://github.com/QuantConnect/Lean/issues/3839",
+      "outcome": "Dua kali meminta assignment (2026-08-27 dan 2026-09-01) tanpa pernah di-assign; PR #9851 oleh jrile018 (silent, tanpa klaim) closed tanpa merge dan isu ditutup not_planned oleh Martin-Molinero pada 2026-10-02."
+    },
+    {
+      "author_login": "SaiRevanth25",
+      "quote": "I'd like to take up this issue. Also this happens to be my first contribution to `Lean`",
+      "issue_number": 8130,
+      "issue_url": "https://github.com/QuantConnect/Lean/issues/8130",
+      "outcome": "Tidak di-assign; PR #8801 darinya closed tanpa merge dan isu ditutup not_planned oleh Martin-Molinero pada 2025-06-04 dengan merujuk komentar di PR tersebut."
+    },
+    {
+      "author_login": "Shubham-M-Rathod",
+      "quote": "Hey @AlexCatarino I am new to open-source and would like to take on this issue.",
+      "issue_number": 8779,
+      "issue_url": "https://github.com/QuantConnect/Lean/issues/8779",
+      "outcome": "Komentar klaim 2025-05-20 tanpa assignment kepadanya; JosueNina (COLLABORATOR) yang di-assign Martin-Molinero, tetapi PR #8880 yang di-merge justru milik AibekMinbaev tanpa komentar klaim."
+    },
+    {
+      "author_login": "sukurajima-mai",
+      "quote": "Hiiii, rookie here and can I take this issue?",
+      "issue_number": 9016,
+      "issue_url": "https://github.com/QuantConnect/Lean/issues/9016",
+      "outcome": "Tidak di-assign dan tidak membuka PR yang terlihat di thread; PR #9077 oleh yyxxddjj (tanpa komentar klaim) di-merge jhonabreul dan isu ditutup jhonabreul."
+    },
+    {
+      "author_login": "ms-10-us",
+      "quote": "Can you please assign this issue to me? Thanks!",
+      "issue_number": 1608,
+      "issue_url": "https://github.com/QuantConnect/Lean/issues/1608",
+      "outcome": "Tidak di-assign kepadanya; JosueNina (COLLABORATOR) di-assign Martin-Molinero lalu author==merged_by pada PR #8922 (core self-merge, dikeluarkan dari klaim sukses eksternal); isu ditutup JosueNina."
+    }
+  ],
+  "steps": [
+    "Sebelum berkomentar, audit PR cross-referenced yang sudah ada di timeline issue dan kondisi master: banyak isu 'good first issue' adalah race berulang (#6984 tiga PR, #6982 tiga PR) dan #6375 hanya menyisakan gap Python setelah contoh C#-nya sudah ada di master lewat #7058; ajukan gap spesifik itu, bukan klaim umum.",
+    "Untuk issue indikator, ikuti Docs 'how to add indicators' yang dirujuk AlexCatarino pada #6984: sediakan implementasi Indicators/*.cs, helper di QCAlgorithm.Indicators.cs, unit test di Tests, dan validasi numerik terhadap data referensi talipp/TALIB (pola CSV yang dipakai LouisSzeto pada #6987 dan #6982). PR tanpa bukti pengujian referensi mudah tertinggal closed-unmerged.",
+    "Jika meminta assignment, tulis komentar terarah kepada maintainer yang aktif (AlexCatarino/Martin-Molinero) dengan rencana konkret seperti jonathanwu906 pada #6375, tetapi jangan menunggu assignment: mayoritas PR eksternal yang menang di sampel tidak pernah di-assign dan tidak punya komentar klaim.",
+    "Perlakukan assignment sebagai non-final: pranavathreya dan nbkell sempat di-assign tetapi digantikan penulis lain. Satu-satunya pengaman adalah PR yang cepat, lengkap, dan mudah di-review Martin-Molinero; periksa apakah PR lama yang closed-unmerged bisa dijadikan referensi/follow-up daripada memulai dari nol membabi buta.",
+    "Tulis PR body secara eksplisit 'Closes #N', jelaskan pola yang diikuti (mis. DualSymbolIndicator pada PR #9761 untuk LSMA dua simbol, registrasi Python pada #9875/#9580), dan cantumkan perintah test yang dijalankan; mayoritas pemenang sunyi menang lewat kelengkapan PR semacam itu, bukan lewat komentar di issue."
+  ],
+  "caveats": [
+    "Sampel adalah 20 closed 'good first issue' terbaru menurut updated desc dari total 137; ordering ini mencondongkan isu fitur lama (dibuat 2018-2024, banyak dilabeli massal 2023-02-17 oleh jaredbroad) yang necrobumped oleh PR 2025-2026, bukan kohort newcomer segar.",
+    "Hanya 1 successful_claim ketat ditemukan; silent PR winners (mattfair #8125, Lorenzovagliano #8812, arthiondaena #8126, Lanchenba-Mayanglambam #4381, 0xpinara #3270/#6984, yyxxddjj #6982/#9016, AibekMinbaev #8779, SaiRevanth25 #6987) dicatat di narrative/how_take tetapi tidak dimasukkan sebagai klaim sukses.",
+    "PR oleh JosueNina dan jhonabreul dikeluarkan sebagai core resolvers berdasarkan authorAssociation COLLABORATOR dan perilaku self-merge/follow-up (#1608 author==merged_by JosueNina; #8802 jhonabreul self-merge; #8786 JosueNina memfinalisasi PR #8926 orang lain); status core disimpulkan secara behavioral dari data API, bukan dari daftar collaborator terpisah.",
+    "Label 'easy' awalnya mengembalikan 403 berulang (secondary rate limit) setelah empat retry; recheck paced terpisah kemudian mengonfirmasi total_count=0, sama untuk 'help wanted'.",
+    "Cross-reference yang tidak relevan setelah penutupan dikecualikan sebagai bukti resolusi, mis. PR #9388 (Jurik Moving Average oleh claygeo) yang muncul di timeline #6982/#6987 pada 2026 setelah isu ditutup, dan PR #472 di timeline #8126 setelah close.",
+    "Sebagian besar issue dibuat MEMBER sebagai backlog fitur indikator, bukan laporan bug dari pengguna; jalur reporter-fix tidak muncul sebagai pola karena author==PR-author pada kasus core (JosueNina) dikeluarkan, bukan dihitung sebagai klaim newcomer."
+  ]
+}

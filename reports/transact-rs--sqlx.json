@@ -1,0 +1,100 @@
+{
+  "version": 4,
+  "repo": "transact-rs/sqlx",
+  "sample_scope": "Search API closed issues per label (updated desc): good first issue=54, good-first-issue=0, beginner-friendly=0 (awal 403, retry paced kemudian 0), beginner=0, easy=0, easy pickings=0, first-timers-only=0 (awal 403, retry paced kemudian 0), starter=0, help wanted=26; union 71 unik, tanpa fallback. Sampel 20 terbaru union: [501,166,3774,3864,3797,3488,191,144,150,3161,1037,2111,2821,161,291,1940,1905,1739,1840,1758]. Untuk tiap issue dibaca semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-referenced yang benar-benar berada di repo ini.",
+  "sampled_issue_numbers": [
+    501,
+    166,
+    3774,
+    3864,
+    3797,
+    3488,
+    191,
+    144,
+    150,
+    3161,
+    1037,
+    2111,
+    2821,
+    161,
+    291,
+    1940,
+    1905,
+    1739,
+    1840,
+    1758
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel adalah PR-first tanpa klaim dan tanpa assignment: issue berlabel good first issue/help wanted dibuka, hampir tidak ada komentar klaim, lalu PR eksternal langsung muncul dan di-merge maintainer (hampir selalu abonander, pada kasus lama mehcode), kemudian issue ditutup abonander. Contoh diamnya jalur ini: #3774 oleh cvzx, #3797 oleh thriller08, #3161 oleh RaghavRox, #1905 oleh romsto, #1840/#1758 oleh mfreeborn — semuanya tanpa komentar klaim sebelum PR. Assignment formal nyaris tidak ada: satu-satunya ASSIGNED yang bermakna adalah #166, qtbeee men-assign dirinya sendiri, PR242-nya ditutup tidak di-merge dan ia di-unassign enam bulan kemudian; issue itu baru selesai bertahun-tahun kemudian lewat klaim jayy-lmao dan seri PR pecahan. Jalur klaim eksplisit memang ada tetapi minoritas (#2111 miles170, #166 jayy-lmao) dan klaim tanpa PR yang cepat di-merge mudah kalah: techytoes di #1739 tidak jadi membuat PR dan didahului PR diam smonv, scd31 mengklaim #161 tetapi PR-nya tidak di-merge dan diteruskan JockeM, anitnilay20/elertan di #291 tidak menghasilkan PR yang di-merge. Balapan PR dan PR stuck nyata terjadi (#3488 reporter ibotty kalah balapan dari joeydewaal di hari yang sama; #150 PR ks129/jplatte macet sebelum g-bartoszek di-merge). Label lama dari era launchbadge/sqlx dan penutupan lama mendominasi sampel updated-desc, jadi pola ini paling kuat terbaca untuk PR diam yang di-merge maintainer, bukan gerbang klaim.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim wajib/bot. Klaim berupa komentar sukarela jarang dan tidak mengunci issue: miles170 menulis 'Hello, I would like to try this out.' di #2111 lalu mengirim PR yang di-merge; scd31 menulis 'I'll take this' di #161 tetapi PR-nya tidak di-merge. Mayoritas keberhasilan di sampel justru tanpa klaim sama sekali (silent PR), misalnya #3774, #3797, #3161.",
+    "assign": "Assignment hampir tidak dipakai. Dari 20 issue tidak ada assignee aktif saat dibaca; satu-satunya event ASSIGNED bermakna adalah #166 (qtbeee men-assign diri sendiri 2020-04-10, PR242 tidak di-merge, lalu di-unassign abonander 2020-10-17). Tidak ada bot assign, deadline, atau unassign otomatis yang terlihat di sampel; maintainer tidak secara eksplisit menolak assignment, jalur itu hanya tidak menjadi gerbang.",
+    "pr": "PR langsung adalah jalur utama: buka PR yang menyebut Fixes/Closes #N, maintainer yang sama (abonander pada kasus baru, mehcode pada kasus 2020) me-merge atau membiarkan PR terbuka. Kegagalan nyata berupa PR ditutup tidak di-merge (#161 PR2165 scd31, #291 PR1120 anitnilay20, #150 PR978/PR993), kalah balapan (#3488 PR3515 reporter ibotty vs PR3514 joeydewaal yang di-merge), atau PR raksasa yang macet lalu dipecah jayy-lmao dari #3449 menjadi seri #3583/#3623/#3690/#3711/#3716/#3769/#3773 yang semuanya di-merge. PR inti abonander #1790 di #291 adalah self-merge core dan dikeluarkan dari klaim eksternal.",
+    "close": "Issue umumnya ditutup abonander (kasus lama mehcode), sering pada hari yang sama dengan merge PR penutup (#166 ditutup sehari setelah PR terakhir jayy-lmao di-merge; #2821 ditutup hari yang sama dengan merge; #1940 ditutup hari merge PR1989). 'Closed completed' tidak selalu berarti fix baru: #501 ditutup 2026-02-24 oleh abonander padahal PR yang menyelesaikan sudah di-merge sejak 2020, dan #1037 ditutup dengan alasan tidak ada laporan baru tanpa PR perbaikan. Tidak ada bot stale yang terlihat menutup sampel ini."
+  },
+  "successful_claims": [
+    {
+      "author_login": "miles170",
+      "quote": "Hello, I would like to try this out.",
+      "issue_number": 2111,
+      "issue_url": "https://github.com/transact-rs/sqlx/issues/2111",
+      "pr_number": 2116,
+      "pr_url": "https://github.com/transact-rs/sqlx/pull/2116"
+    },
+    {
+      "author_login": "jayy-lmao",
+      "quote": "Wouldn’t mind having a crack at the types outlined in https://github.com/launchbadge/sqlx/issues/166#issuecomment-605735348.",
+      "issue_number": 166,
+      "issue_url": "https://github.com/transact-rs/sqlx/issues/166",
+      "pr_number": 3773,
+      "pr_url": "https://github.com/transact-rs/sqlx/pull/3773"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "scd31",
+      "quote": "I'll take this",
+      "issue_number": 161,
+      "issue_url": "https://github.com/transact-rs/sqlx/issues/161",
+      "outcome": "PR2165 ditutup tidak di-merge; pekerjaan diteruskan JockeM lewat PR2577 (kelanjutan PR2165) yang di-merge abonander."
+    },
+    {
+      "author_login": "techytoes",
+      "quote": "Hi @abonander, I would like to work on this issue if not already been taken.",
+      "issue_number": 1739,
+      "issue_url": "https://github.com/transact-rs/sqlx/issues/1739",
+      "outcome": "Tidak ada PR dari techytoes; PR1818 diam oleh smonv (mengikuti saran trim [] dari abonander) yang di-merge dan menutup issue."
+    },
+    {
+      "author_login": "anitnilay20",
+      "quote": "@abonander @elertan Hey, did you guys started working on this? If not I can take this up.",
+      "issue_number": 291,
+      "issue_url": "https://github.com/transact-rs/sqlx/issues/291",
+      "outcome": "PR1120 ditutup tidak di-merge; issue akhirnya diselesaikan PR1780 diam oleh crajcan disusul PR1790 self-merge core abonander."
+    },
+    {
+      "author_login": "elertan",
+      "quote": "I wouldn't mind trying to implement a basic query builder similar to the one you had suggested @abonander . Should I give it a shot?",
+      "issue_number": 291,
+      "issue_url": "https://github.com/transact-rs/sqlx/issues/291",
+      "outcome": "Tidak menghasilkan PR; ia sendiri mengakui meninggalkan pekerjaan itu ('left this in the dust') dan menyerahkan ke anitnilay20."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: dari 20 issue tidak ada gerbang assign yang bekerja, jadi langsung kerjakan dan buka PR dengan 'Fixes #N' seperti pola PR yang di-merge di #3774/#3797/#3161.",
+    "Baca petunjuk fix maintainer di komentar issue sebelum coding — abonander sering menulis resep persisnya (cek jumlah parameter sebelum COM_STMT_EXECUTE di #3774; panggil reconnect_if_needed di #1940; trim '[' dan ']' dari host di #1739), dan PR yang mengikuti resep itulah yang di-merge.",
+    "Klaim komentar bersifat opsional dan tidak mengunci apa pun (#161 scd31 kalah, #1739 techytoes didahului PR diam); bila berkomentar, pakai untuk pertanyaan desain spesifik kepada @abonander seperti miles170 di #2111, bukan sekadar 'boleh saya ambil?'.",
+    "Cek PR terbuka/cross-reference sebelum mulai agar tidak kalah balapan diam-diam seperti reporter ibotty di #3488, yang PR3515-nya tidak di-merge karena PR3514 joeydewaal lebih dulu masuk.",
+    "Bila perubahan besar, pecah menjadi seri PR kecil yang masing-masing bisa di-merge: pola jayy-lmao di #166 (PR3449 raksasa tak di-merge, lalu 7 PR pecahan berurutan di-merge) adalah jalur yang terbukti, dan sebutkan hubungan 'Part N of fixing #166 (Breaking apart #3449)' di badan PR.",
+    "Bila PR orang lain macet, melanjutkan pekerjaan itu dengan kredit eksplisit terbukti diterima: JockeM di #161 menyatakan PR2577 adalah 'continuation of #2165 made by Stephen' dan PR itu di-merge."
+  ],
+  "caveats": [
+    "Sampel newest-20 by updated desc sangat miring ke issue lama era launchbadge/sqlx (2020-2022) yang ter-nenek-kembali: #501 ditutup 2026 padahal selesai 2020, #166 berjalan 2020-2025; pola ini adalah pola historis repo, bukan kohort newcomer terkini.",
+    "Label beginner-friendly dan first-timers-only sempat 403/rate-limited lalu terverifikasi 0 pada retry paced; total union 71 berasal dari good first issue (54) dan help wanted (26) dengan tumpang-tindih.",
+    "Status core disimpulkan secara perilaku dari authorAssociation COLLABORATOR dan pola merged_by/closer abonander & mehcode, bukan dari daftar collaborators terverifikasi.",
+    "Banyak cross-reference timeline adalah issue/PR repo lain (mis. rusqlite #706, void-linux, SeaQL) dan nomor yang tampak seperti PR tetapi sebenarnya issue di repo ini; hanya PR yang html_url-nya di transact-rs/sqlx yang dipakai sebagai bukti.",
+    "Reporter-fix dikeluarkan dari successful_claims: #3864 diselesaikan PR3866 oleh pelapornya duhby sendiri, dan #3488 PR reporter ibotty kalah balapan — keduanya dicatat di narasi, bukan dihitung sebagai klaim eksternal.",
+    "Silent PR winners (mis. cvzx #3774, thriller08 #3797, RaghavRox #3161, mfreeborn #1840/#1758) sengaja tidak masuk successful_claims karena tidak ada komentar klaim; mereka adalah bukti dominan pola PR-first.",
+    "#1037 berlabel closed completed tetapi ditutup abonander dengan alasan tidak ada laporan baru dan tanpa PR perbaikan di timeline, sehingga 'closed' di repo ini tidak selalu berarti resolved."
+  ]
+}

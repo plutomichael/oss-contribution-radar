@@ -1,0 +1,264 @@
+{
+  "version": 4,
+  "repo": "pytorch/pytorch",
+  "sample_scope": "20 newest-updated closed issues berlabel beginner dari Search API (label yang menghasilkan hasil: 'good first issue' total 521 dan 'easy' total 79; label lain dalam daftar yang diminta 0 atau kena 403 lalu di-retry). Diurutkan updated desc: 196238,97469,78842,122129,190007,116396,119890,160731,130958,191395,191394,192874,189607,153822,191397,190841,137285,16663,51138,51856. Dibaca penuh per issue: semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED (termasuk halaman 2 untuk timeline >100 event), assignees, dan detail PR cross-reference.",
+  "sampled_issue_numbers": [
+    196238,
+    97469,
+    78842,
+    122129,
+    190007,
+    116396,
+    119890,
+    160731,
+    130958,
+    191395,
+    191394,
+    192874,
+    189607,
+    153822,
+    191397,
+    190841,
+    137285,
+    16663,
+    51138,
+    51856
+  ],
+  "confidence": "medium-high untuk pola claim/assign/PR/close; medium untuk status merge PR individual karena field merged API tidak konsisten (banyak PR pemenang berstatus merged=false), sehingga pemenang ditentukan dari pesan closing-commit pytorchmergebot, checklist PR pada meta-issue, dan event closed ber-commit_id pada timeline PR",
+  "narrative": "Pola dominan di pytorch/pytorch BUKAN claim-lalu-di-assign, melainkan klaim komentar satu baris lalu langsung buka PR, dan PR pertama yang dapat diterima/dijaga CI-lah yang dimerge pytorchmergebot. Di 20 issue sampel, assignment GitHub sangat langka dan hampir selalu self-assign maintainer lama (#122129 fxdawnn oleh fxdawnn sendiri, #16663 suo/v0dro, #51138 gmagogsfm oleh penguinwu, #51856 tugsbayasgalan oleh wanchaol); tidak ditemukan bukti alur pytorchbot '/assign' di komentar/timeline sampel, dan permintaan 'May I be assigned?' (LeonxLJX, ccyyy1023, stevenpunn) tidak dijawab dengan assignment melainkan dibiarkan dan diselesaikan lewat PR. Issue 'good first issue' yang kecil dan jelas (#191395, #191394, #191397, #190841, #130958) menarik belasan sampai puluhan PR duplikat yang identik dalam hitungan hari; maintainer d4l3k eksplisit menyatakan PR yang sudah terbuka didahulukan dan meminta tidak membuat 10 PR untuk issue yang sama (#191395). Pemenang hampir selalu PR paling awal yang cocok (#191451 Neeraj8180, #191425 Bryanzzy1, #191453 ccyyy1023, #191011 ibrakhim2906), bukan pengklaim yang paling sopan. Pengecualian sukses tanpa komentar klaim juga ada: kostasrigatos (#160731/#122129), bhushanasati25 (#119890), N0AHZACH (#137285/#116396) dan PrabinDevkota (#190007) masuk lewat PR/hasil investigasi, sehingga klaim komentar bukan syarat keberhasilan. Meta-issue adalah jalur paling ramah-pemula yang nyata: #196238 ('No need to ask for permission') dan #192874 (guilhermeleobas: 'Feel free to work on any item') dipecah per sub-tugas (satu modul CPython, satu baris VariableTracker), pengklaim menyebut sub-tugas spesifiknya, PR terkait dirujuk silang, dan issue induk ditutup manual setelah semua baris selesai. Kegagalan dominan bukan konflik, melainkan diam: klaim tanpa PR (adesai-24, jagadeeshmadinni), stuck teknis yang ditanyakan lalu hilang (fleonce), kalah race oleh PR yang sudah ada (Abhi-DevHub, shreemii, omkar-334), dan klaim massal berulang tanpa PR upstream (LeonxLJX di empat issue pada hari yang sama). Serah-terima eksplisit yang sopan terbukti bekerja: PrabinDevkota mengecek adesai-24 sebelum mengambil alih, yashb98 bertanya ke neurawn sebelum takeover, dan guilhermeleobas menunjuk PR yang sudah siap ke penanya baru. Reporter/maintainer inti yang memperbaiki atau menutup sendiri dikeluarkan dari klaim sukses: Skylion007 reporter sekaligus penulis PR awal #116396, guilhermeleobas reporter-penutup meta-issue, d4l3k penutup penolakan #78842 dan konfirmasi-tutup #153822, serta janeyx99 yang menutup tiga issue TorchScript lama (#16663, #51138, #51856) karena deprecated, bukan karena selesai dikerjakan kontributor. Bot yang terbukti berperan hanya pytorchmergebot (menutup issue lewat commit PR pemenang) dan label bot-triaged; tidak ada bukti pytorchbot meng-assign dalam sampel ini.",
+  "how_take": {
+    "claim": "Komentar klaim pendek yang menyebut sub-tugas/file spesifik (mis. 'going to work on test_compare' di meta-issue #196238, '/claim OrderedSetVariable' di #192874), sering tanpa menunggu izin karena issue menyatakan tidak perlu izin; cek dulu PR terbuka karena PR yang sudah ada didahulukan (d4l3k di #191395, guilhermeleobas menunjuk #191011 di #190841 dan #191767 di #189607).",
+    "assign": "Assignment formal jarang dan bukan gerbang: hanya self-assign/maintainer lama di issue JIT tua; permintaan assign dari pemula tidak menghasilkan ASSIGNED event di sampel. Jangan menunggu assign — bukti di sampel menunjukkan PR yang dibuka adalah klaim efektifnya.",
+    "pr": "Buka PR kecil yang menautkan/menutup issue, sertakan regression test sesuai repro issue (mock socket untuk #191395, mock mkstemp/os.close untuk #191394, round-trip save/load untuk #191397); pada meta-issue CPython ikuti resep port di badan issue (file tag v3.13.5, header Dynamo, rebind CPythonTestCase, footer run_tests()). Ribuan PR duplikat identik untuk issue kecil adalah mode kegagalan utama.",
+    "close": "Issue tertutup oleh commit merge pytorchmergebot yang membawa nomor PR pemenang, atau ditutup manual maintainer/reporter setelah semua sub-tugas meta-issue selesai; issue lama juga ditutup manual sebagai tidak jadi dikerjakan/deprecated (#78842 ditolak scope-nya, trio TorchScript ditutup janeyx99)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Mukesh-SCS",
+      "quote": "Hi, I'd like to work on this issue.",
+      "issue_number": 97469,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/97469",
+      "pr_number": 194421,
+      "pr_url": "https://github.com/pytorch/pytorch/pull/194421"
+    },
+    {
+      "author_login": "kostasrigatos",
+      "quote": "I'm relaxing the check to require a valid index regardless of device type",
+      "issue_number": 160731,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/160731",
+      "pr_number": 198340,
+      "pr_url": "https://github.com/pytorch/pytorch/pull/198340"
+    },
+    {
+      "author_login": "slikiths",
+      "quote": "I'd like to take this — the `ProcessGroupOptions` name doesn't exist; it's actually `Backend.Options` / backend-specific subclasses",
+      "issue_number": 130958,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/130958",
+      "pr_number": 196123,
+      "pr_url": "https://github.com/pytorch/pytorch/pull/196123"
+    },
+    {
+      "author_login": "Neeraj8180",
+      "quote": "Hi, I'd like to work on this.",
+      "issue_number": 191395,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/191395",
+      "pr_number": 191451,
+      "pr_url": "https://github.com/pytorch/pytorch/pull/191451"
+    },
+    {
+      "author_login": "Bryanzzy1",
+      "quote": "Fix submitted in #191425. Closes the `mkstemp` descriptor that `FileStore` never uses, with a regression test.",
+      "issue_number": 191394,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/191394",
+      "pr_number": 191425,
+      "pr_url": "https://github.com/pytorch/pytorch/pull/191425"
+    },
+    {
+      "author_login": "ccyyy1023",
+      "quote": "Hi, I'd like to work on this. I'll make load restore the operation count while preserving compatibility with existing stats files",
+      "issue_number": 191397,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/191397",
+      "pr_number": 191453,
+      "pr_url": "https://github.com/pytorch/pytorch/pull/191453"
+    },
+    {
+      "author_login": "ibrakhim2906",
+      "quote": "I would like to work on this",
+      "issue_number": 190841,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/190841",
+      "pr_number": 191011,
+      "pr_url": "https://github.com/pytorch/pytorch/pull/191011"
+    },
+    {
+      "author_login": "jasperjonkhans",
+      "quote": "going to work on test_compare",
+      "issue_number": 196238,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/196238",
+      "pr_number": 196304,
+      "pr_url": "https://github.com/pytorch/pytorch/pull/196304"
+    },
+    {
+      "author_login": "PrabinDevkota",
+      "quote": "I've worked on `test_positional_only_arg`: https://github.com/pytorch/pytorch/pull/196316",
+      "issue_number": 196238,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/196238",
+      "pr_number": 196316,
+      "pr_url": "https://github.com/pytorch/pytorch/pull/196316"
+    },
+    {
+      "author_login": "VTASU",
+      "quote": "sorry, didn't see your comment until I'd already finished. I've opened #196259 for `test_pow`.",
+      "issue_number": 196238,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/196238",
+      "pr_number": 196259,
+      "pr_url": "https://github.com/pytorch/pytorch/pull/196259"
+    },
+    {
+      "author_login": "yashb98",
+      "quote": "I'd like to take `FrozensetVariable(SetVariable)`  `frozenset ⊄ set`.",
+      "issue_number": 192874,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/192874",
+      "pr_number": 193580,
+      "pr_url": "https://github.com/pytorch/pytorch/pull/193580"
+    },
+    {
+      "author_login": "Bryanzzy1",
+      "quote": "Could I take DequeIteratorVariable? Thanks!",
+      "issue_number": 192874,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/192874",
+      "pr_number": 193261,
+      "pr_url": "https://github.com/pytorch/pytorch/pull/193261"
+    },
+    {
+      "author_login": "indrajeetapache",
+      "quote": "Raising a PR for this: `https://github.com/pytorch/pytorch/pull/193717`",
+      "issue_number": 192874,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/192874",
+      "pr_number": 193717,
+      "pr_url": "https://github.com/pytorch/pytorch/pull/193717"
+    },
+    {
+      "author_login": "PrabinDevkota",
+      "quote": "You mentioned having an implementation ready and regenerating the mismatched diffs. Are you still working on this / planning to open a PR soon?",
+      "issue_number": 189607,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/189607",
+      "pr_number": 191767,
+      "pr_url": "https://github.com/pytorch/pytorch/pull/191767"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "shreemii",
+      "quote": "I am going to work on the test_pow CPython 3.13.5 port.",
+      "issue_number": 196238,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/196238",
+      "outcome": "Kalah race: VTASU sudah menyelesaikan test_pow dan membuka #196259, lalu meminta maaf di komentar; tidak ada PR dari shreemii di issue ini."
+    },
+    {
+      "author_login": "Abhi-DevHub",
+      "quote": "I'd like to work on this.",
+      "issue_number": 190007,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/190007",
+      "outcome": "Klaim setelah PR #190224 (PrabinDevkota) sudah ada; d4l3k menunjukkan PR itu. PR Abhi #190539 kalah dan tidak dimerge."
+    },
+    {
+      "author_login": "LeonxLJX",
+      "quote": "Hi! I'd like to fix process group init on CPU with GLOO backend. Plan: reproduce, trace the GLOO backend init path, fix and add a test.",
+      "issue_number": 160731,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/160731",
+      "outcome": "Tidak pernah di-assign dan tidak ada PR upstream terkait di timeline; pola klaim berulang yang sama muncul di #191395, #191394, #192874 pada 2026-09-01. Pemenang #160731 adalah kostasrigatos #198340."
+    },
+    {
+      "author_login": "fleonce",
+      "quote": "currently ProcessGroupWrapper is part of the pure C++ Implementation, where no Python Headers are available, I’m not sure how to proceed.",
+      "issue_number": 97469,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/97469",
+      "outcome": "Stuck teknis 2023: mentok di Python.h pada ProcessGroupWrapper C++ murni, tanpa PR. Issue baru selesai 2026 oleh Mukesh-SCS #194421."
+    },
+    {
+      "author_login": "jagadeeshmadinni",
+      "quote": "I am facing issues with building from source on my machine.",
+      "issue_number": 122129,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/122129",
+      "outcome": "Klaim 2024 tanpa PR, lalu menyerahkan ke joldov karena gagal build dari source; pemenang akhir kostasrigatos #199351 pada 2026."
+    },
+    {
+      "author_login": "stohirov",
+      "quote": "I would like to open a PR for this issue if no one is working on it",
+      "issue_number": 119890,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/119890",
+      "outcome": "Diizinkan d4l3k ('feel free!') dan membuka #190854, tetapi PR itu ditutup tanpa merge; pemenang bhushanasati25 #195691."
+    },
+    {
+      "author_login": "adesai-24",
+      "quote": "I have an implementation ready, but the strict check reveals 23 existing mismatched diffs, including large diffs for extracted tests.",
+      "issue_number": 189607,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/189607",
+      "outcome": "Implementasi siap dan maintainer menyetujui regenerasi diff dalam PR yang sama, tetapi tidak membuka PR selama berminggu-minggu; PrabinDevkota mengambil alih dan #191767 yang dimerge."
+    },
+    {
+      "author_login": "v0dro",
+      "quote": "Since nobody has worked on this for a while, I'll take it up.",
+      "issue_number": 16663,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/16663",
+      "outcome": "Self-assign lalu self-unassign di hari yang sama (2019-10-18); issue ditutup 2026 oleh janeyx99 karena TorchScript deprecated, bukan karena diperbaiki."
+    },
+    {
+      "author_login": "gautamborad",
+      "quote": "Please review the [WIP PR 60033](https://github.com/pytorch/pytorch/pull/60033).",
+      "issue_number": 51138,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/51138",
+      "outcome": "PR WIP #60033 ditutup tanpa merge; issue ditutup 2026 sebagai deprecated bersama #16663/#51856."
+    },
+    {
+      "author_login": "aetherloop",
+      "quote": "Hi! I’m interested in working on this as a first contribution.",
+      "issue_number": 78842,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/78842",
+      "outcome": "Klaim dengan pertanyaan scope; d4l3k menjawab tidak ingin mengimplementasikan penggabungan flag, issue ditutup tanpa PR."
+    },
+    {
+      "author_login": "rghosh08",
+      "quote": "Here is the PR: https://github.com/pytorch/tutorials/pull/3077",
+      "issue_number": 137285,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/137285",
+      "outcome": "Diizinkan PaliC ('go for it!'), PR tutorials #3077 ditutup tanpa merge; belasan upaya lain gagal sampai N0AHZACH #188967 (repo pytorch) menutup issue 2026."
+    },
+    {
+      "author_login": "omkar-334",
+      "quote": "i would like to work on this",
+      "issue_number": 190841,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/190841",
+      "outcome": "Klaim pertama dalam koleksi ini (disusul 'i am working on this'), tetapi pemenang ibrakhim2906 #191011 yang klaimnya belakangan di hari yang sama."
+    },
+    {
+      "author_login": "neurawn",
+      "quote": "/claim OrderedSetVariable, thank you!",
+      "issue_number": 192874,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/192874",
+      "outcome": "Klaim baris OrderedSetVariable lalu secara eksplisit menyerahkan ke yashb98 yang bertanya ('Please feel free to go ahead'); penyerahan sukarela, bukan perebutan."
+    },
+    {
+      "author_login": "bigachin",
+      "quote": "Can I be assigned this issue?",
+      "issue_number": 153822,
+      "issue_url": "https://github.com/pytorch/pytorch/issues/153822",
+      "outcome": "Meminta assignment tanpa tindak lanjut; issue ditutup d4l3k dengan 'Yes, I believe this is fixed' (mengacu #187960 menurut omkar-334), bukan oleh PR pengklaim."
+    }
+  ],
+  "steps": [
+    "Pilih satu sub-tugas bernama di meta-issue (#196238 satu modul test/cpython/v3_13, #192874 satu baris VariableTracker) bila ada; tulis klaim sebaris yang menyebut modul/baris itu, bukan 'saya mau mengerjakan issue ini' secara umum.",
+    "Sebelum klaim, periksa cross-reference/PR terbuka issue tersebut: di repo ini PR yang sudah terbuka didahulukan atas klaim yang lebih baru (d4l3k pada #191395; penunjukan #191011 pada #190841), jadi klaim kedua atas scope yang sama hampir pasti sia-sia.",
+    "Jangan menunggu assignment (tidak ada bukti pytorchbot /assign di sampel; 'May I be assigned?' tidak dijawab di #160731/#191395); langsung buat fork+branch dan PR kecil yang menutup issue, dengan regression test yang meniru repro di badan issue.",
+    "Untuk port CPython di #196238, ikuti resep persis di badan issue: salin file dari tag CPython v3.13.5, pasang header Dynamo dari test_iter.py, rebind ke CPythonTestCase, tambahkan footer run_tests(), dan lewati test cpython_only/_testcapi; tautkan PR di komentar issue induk agar tidak diduplikasi pengklaim lain.",
+    "Jaga PR tetap hijau dan pantau komentar maintainer pt2/c10d (guilhermeleobas, d4l3k dalam sampel); merge dilakukan pytorchmergebot setelah approval, issue tertutup otomatis oleh commit pemenang — PR duplikat yang kalah ditutup tanpa merge.",
+    "Jika berhenti di tengah jalan, tulis penyerahan eksplisit di komentar (pola PrabinDevkota ke adesai-24 di #189607 dan yashb98 ke neurawn di #192874); diam berminggu-minggu setelah klaim adalah pola gagal paling umum di sampel."
+  ],
+  "caveats": [
+    "Sampel adalah 20 closed issue terbaru berdasarkan updated dari dua label yang hidup ('good first issue', 'easy'); label beginner lain yang diminta menghasilkan 0 pada pencarian ini, dan satu pencarian ('easy pickings') terkena 403 berulang sebelum retry habis, sehingga issue berlabel eksklusif tersebut tidak dapat dipastikan masuk sampel.",
+    "Field merged/merged_at pada PR API tidak konsisten dalam data yang diambil (PR yang terbukti menjadi closing-commit issue pun melaporkan merged=false, dan merge_commit_sha terisi juga untuk PR kalah), sehingga status menang/kalah PR ditentukan dari closing-commit pytorchmergebot, checklist meta-issue, dan timeline PR — bukan dari field merged.",
+    "Timeline issue yang sangat panjang (mis. #196238, #116396, #78842) hanya dibaca sampai halaman 2 untuk event closed/cross-reference kunci; daftar seluruh PR duplikat pada issue ramai (#191395/#191394 masing-masing >20 PR) diringkas, bukan dienumerasi satu per satu di laporan.",
+    "Satu 'keberhasilan' meta-issue (#192874, PR #193717) dan beberapa PR #196238 diverifikasi lewat checklist badan issue dan penutupan manual reporter; klaim sukses hanya dicantumkan bila ada komentar klaim verbatim dari penulis PR tersebut.",
+    "Pluto tidak bertindak sebagai maintainer di sini; peran yang teramati adalah reporter/maintainer pt2-c10d (guilhermeleobas, d4l3k), kontributor pemula, dan bot pytorchmergebot/bot-triaged."
+  ]
+}

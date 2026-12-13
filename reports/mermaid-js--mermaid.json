@@ -1,0 +1,109 @@
+{
+  "version": 4,
+  "repo": "mermaid-js/mermaid",
+  "sample_scope": "fallback newest 20 closed issues overall (updated desc): all 9 beginner labels searched returned 0 closed labeled issues (<8), so no beginner-labelled closed sample exists in this search",
+  "sampled_issue_numbers": [
+    8712,
+    8711,
+    8710,
+    8709,
+    8160,
+    7849,
+    9157,
+    9115,
+    9170,
+    9154,
+    8720,
+    8719,
+    8718,
+    8715,
+    8714,
+    6192,
+    2781,
+    4424,
+    5423,
+    9143
+  ],
+  "confidence": "medium",
+  "narrative": "Dari 20 issue closed terbaru (semua 9 label pemula menghasilkan 0, sehingga dipakai fallback newest closed overall), pola dominan bukan klaim-assign-PR ala kontributor pertama melainkan penyelesaian oleh core/bot: 6 issue adalah tracker PR-series milik filipsajdak (COLLABORATOR) yang ditutup sendiri olehnya pada 12 Des 2026 sebagai 'Superseded by the v13 index in #8713' dengan banyak PR konstituen closed tanpa merged pada 11 Des, dan issue-issue [v13] lain (#9157, #9115, #9143) dibuat knsv-bot lalu PR bot-nya di-merge knsv, sementara #9170 (dibuat github-actions[bot]) dan #9154 diselesaikan PR yang author==mergedBy ashishjain0512. Setelah mengecualikan core self-merge dan resolver core tersebut, tidak ditemukan satu pun klaim non-core yang berhasil sampai PR-nya sendiri merged: komentar klaim Rahul-Reddy9 pada #8720/#8719 tidak dibalas assign dan tidak menghasilkan PR, tawaran amirazizian pada tracker #8160 diterima verbal tetapi hanya berujung pekerjaan di fork, dan PR external tanpa assign (#8915 ChaseZhang-ai pada #6192, #8950 zainmakim0-dot pada #4424, #8890 Companion pada #2781, #8867 SnakeO pada #5423, #8766 hoangquocviet-dev pada #8714) semuanya closed tanpa merged; issue-nya kemudian ditutup core sebagai fixed di v13/develop atau perbaikan yang sama di-port core ke paket v13 (`@mermaid-js/diagram-class`, `@mermaid-js/diagram-gantt`) lalu di-merge core sendiri. Pola reporter-fix dalam arti pelapor mengirim PR pemenang tidak terlihat—yang ada adalah pelapor core filipsajdak menutup sendiri issue-issue #8714-#8720 dengan merujuk commit/develop yang sudah diperbaiki—dan bot hadir sebagai pelapor (github-actions[bot], knsv-bot), pengomentar triase AI/sisyphus-bot, serta pemberi review coderabbitai[bot]/knsv-bot yang dapat memblokir merge.",
+  "how_take": {
+    "claim": "Jarang berbentuk ritual klaim: pengklaim eksternal menulis komentar minat di issue (Rahul-Reddy9 di #8719/#8720, amirazizian di tracker #8160) tetapi tidak ada balasan assign di sampel; kontributor eksternal lain langsung membuka PR tanpa komentar klaim. Sambutan bila ada bersifat verbal di komentar (filipsajdak menerima tawaran amirazizian, rwspatin menyatakan pembagian increment G), bukan penugasan formal.",
+    "assign": "ASSIGNED yang teramati hampir selalu penugasan mandiri core/bot: knsv-bot men-assign knsv pada #9157, ashishjain0512 men-assign dirinya pada #9170, filipsajdak men-assign dirinya pada tracker #8160/#7849. Tidak ada event ASSIGNED kepada pengklaim non-core dalam 20 issue sampel.",
+    "pr": "Jalur PR eksternal ke v12/develop tidak berujung merged atas nama pengklaim di sampel ini: PR closed tanpa merged, kemudian core mem-port isi yang sama ke v13/develop (mis. #8915->#9152, #8950->#9150) atau menutup issue sebagai sudah fixed pada commit develop (D451/D555/D652 dikutip pada #8714/#8719/#8715). PR yang merged dalam sampel adalah milik core/bot (filipsajdak, knsv-bot, ashishjain0512 self-merge), dengan gerbang khas repo: PR fork membutuhkan label maintainer `run pr tests` agar e2e-required berjalan (tracker #8711 mencatat 51 PR kehilangan label itu) dan review bot `CHANGES_REQUESTED` dari knsv-bot/CodeRabbit tidak dapat di-dismiss penulis, hanya maintainer yang bisa mengatasinya (komentar status pada #7849 dan #8160).",
+    "close": "Penutupan dilakukan manusia core, bukan bot penutup otomatis: filipsajdak menutup tracker-trackers dan issue laporannya sendiri (#8714-#8712 dkk., sering berbarengan massal 11-12 Des 2026 dengan alasan superseded/fixed di develop), knsv menutup issue knsv-bot setelah PR bot merged (#9157/#9115/#9143), dan ashishjain0512 menutup #6192/#4424 setelah mem-port PR eksternal ke v13 dan #2781/#5423 dengan menyatakan sudah fixed di v13."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "Rahul-Reddy9",
+      "quote": "I'd be interested in contributing a fix for this issue.",
+      "issue_number": 8720,
+      "issue_url": "https://github.com/mermaid-js/mermaid/issues/8720",
+      "outcome": "Tidak ada event ASSIGNED kepadanya dan tidak ada PR darinya di timeline issue ini. Issue ditutup filipsajdak (pelapor, COLLABORATOR) dengan menyatakan themeCSS sengaja dihapus di v13 (R-SEC-2) dan kini dilaporkan lewat warnings pada develop, bukan lewat PR pengklaim."
+    },
+    {
+      "author_login": "Rahul-Reddy9",
+      "quote": "I'd be interested in investigating and contributing a fix for this issue.",
+      "issue_number": 8719,
+      "issue_url": "https://github.com/mermaid-js/mermaid/issues/8719",
+      "outcome": "Tidak ada ASSIGNED dan tidak ada PR darinya. Issue ditutup filipsajdak dengan menyatakan hang sudah tidak terjadi pada develop karena composite tidak lagi filed under itself (D555); PR core #8516 juga closed tanpa merged dan PR external #8739 milik FranprzDev masih open saat pengambilan data."
+    },
+    {
+      "author_login": "amirazizian",
+      "quote": "I would like to help take it to the full BPMN 2.0.2 notation, building on #8166 and #8167 rather than alongside them.",
+      "issue_number": 8160,
+      "issue_url": "https://github.com/mermaid-js/mermaid/issues/8160",
+      "outcome": "Klaim disambut verbal oleh filipsajdak dan rwspatin membagi increment A-F/G di komentar, tetapi tidak ada event ASSIGNED kepadanya (assignee tetap filipsajdak), pekerjaan yang ditautkan hanya PR di fork-nya, dan tracker #8160 ditutup filipsajdak sebagai superseded oleh indeks v13 #8713 sementara PR upstream #8166/#8167 masih open."
+    },
+    {
+      "author_login": "ChaseZhang-ai",
+      "quote": "`hideEmptyMembersBox: true` only hid the empty members box when a class had neither attributes nor methods.",
+      "issue_number": 6192,
+      "issue_url": "https://github.com/mermaid-js/mermaid/issues/6192",
+      "outcome": "Tanpa komentar klaim/assign; PR #8915 closed tanpa merged pada menit yang sama ketika core ashishjain0512 mem-port perbaikan yang sama sebagai PR v13 #9152 dan me-merge sendiri (author==mergedBy), lalu menutup issue."
+    },
+    {
+      "author_login": "zainmakim0-dot",
+      "quote": "ignores an id whose task is defined further down in the diagram, unless that id is the first one in the list.",
+      "issue_number": 4424,
+      "issue_url": "https://github.com/mermaid-js/mermaid/issues/4424",
+      "outcome": "Tanpa ASSIGNED; PR #8950 closed tanpa merged, core ashishjain0512 mem-portnya sebagai PR v13 #9150 yang di-merge sendiri (author==mergedBy) dan menutup issue."
+    },
+    {
+      "author_login": "Companion",
+      "quote": "a link on an actor boundary control or entity crashed the render with cannot read properties of null reading class",
+      "issue_number": 2781,
+      "issue_url": "https://github.com/mermaid-js/mermaid/issues/2781",
+      "outcome": "Tanpa komentar klaim/assign; PR #8890 closed tanpa merged, lalu ashishjain0512 menutup issue dengan pernyataan sudah fixed di v13 lewat rebuild plugin-interactions `@mermaid-js/plugin-interactions` (D105/D854), merujuk PR #8890 tetapi tidak me-merge-nya."
+    },
+    {
+      "author_login": "SnakeO",
+      "quote": "a composite block with a title (`block:ui(\"UI Title\") ... end`) drew the title in the middle of the composite, so the inner blocks covered it.",
+      "issue_number": 5423,
+      "issue_url": "https://github.com/mermaid-js/mermaid/issues/5423",
+      "outcome": "Tanpa ASSIGNED; PR #8867 closed tanpa merged beberapa menit sebelum ashishjain0512 menutup issue dengan komentar 'This is already fixed in upcoming v13 version', tanpa PR merged atas nama pengklaim."
+    },
+    {
+      "author_login": "hoangquocviet-dev",
+      "quote": "Anchor all C4 diagram keyword alternatives (`C4Context`, `C4Container`, `C4Component`, `C4Dynamic`, `C4Deployment`) inside a non-capturing group",
+      "issue_number": 8714,
+      "issue_url": "https://github.com/mermaid-js/mermaid/issues/8714",
+      "outcome": "PR #8766 closed tanpa merged (Des 2026); pelapor filipsajdak menutup issue dengan menyatakan detector C4 sudah di-anchor pada develop (D451, commit 5b16b6f408), bukan melalui PR pengklaim."
+    },
+    {
+      "author_login": "FranprzDev",
+      "quote": "Fixes #8719.",
+      "issue_number": 8719,
+      "issue_url": "https://github.com/mermaid-js/mermaid/issues/8719",
+      "outcome": "PR #8739 masih open dan belum merged saat data diambil; issue tetap ditutup filipsajdak sebagai sudah fixed pada develop (D555), dan PR core #8516 untuk akar yang sama juga closed tanpa merged."
+    }
+  ],
+  "steps": [
+    "Jangan menargetkan label good-first-issue (0 closed untuk semua label pemula yang dicari); pada sampel, issue yang benar-benar dikerjakan core ditandai `Status: Reproduced` + `Ready for agent` (mis. #6192/#2781/#4424) atau `Contributor needed` (#5423), dan issue [v13] seri #8714-#8720 sering sudah fixed di develop saat ditutup—reproduksi dulu terhadap build/develop terkini sebelum mengklaim.",
+    "Buka PR langsung terhadap develop/v13 pada paket terpisah yang benar (`packages/diagram-class`, `packages/diagram-gantt`, dst. di core `@mermaid-js/*`): PR eksternal ke jalur v12 pada #6192 dan #4424 closed tanpa merged lalu hanya hidup lagi setelah di-port core sebagai PR v13 (#9152, #9150), jadi PR v12-era berisiko tersalip porting maintainer.",
+    "Setelah membuka PR fork, minta maintainer memasang label `run pr tests`: tracker #8711 mencatat 51 PR community kehilangan label itu sehingga check `e2e-required` merah menunggu label, dan komentar status #7849 menegaskan PR kecil pun macet hanya pada gerbang label tersebut.",
+    "Bila knsv-bot/CodeRabbit memberi `CHANGES_REQUESTED`, jangan berasumsi selesai setelah thread dibalas/diperbaiki: komentar status #7849 dan #8160 membuktikan reviewDecision bot adalah gerbang terpisah dari checks dan penulis tidak dapat men-dismiss-nya, jadi mintalah maintainer me-review ulang/mendismiss secara eksplisit.",
+    "Ikuti konvensi seri PR yang diterima di repo ini: satu PR satu perubahan dengan test yang gagal tanpa perubahan (pola tracker #8710) dan changeset yang disertakan (disebut dalam working notes #7849), serta tambahkan kasus Argos/e2e baru di akhir file spec—menyisipkannya di tengah terbukti me-renumber semua sheet sesudahnya (catatan #7849, 2026-09-04)."
+  ],
+  "caveats": "Sampel adalah fallback karena kesembilan pencarian label pemula (good first issue, good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted) mengembalikan total 0 issue closed; pencarian sempat kena HTTP 403 secondary rate-limit dan di-retry dengan pace 2.2s untuk Search API seperti diminta, hasil 0 diperoleh setelah retry berhasil. Karena fallback newest-closed-overall per updated desc pada saat pengambilan data (Des 2026), sampel berat oleh tracker: 6 dari 20 adalah tracker PR-series filipsajdak yang ditutup massal sebagai superseded oleh #8713 pada 12 Des 2026, sehingga tanggal closed tracker bukan tanggal penyelesaian PR konstituennya dan banyak PR konstituen di-close tanpa merged pada 11 Des 2026. Definisi core di sini berdasarkan author_association COLLABORATOR dan akun bot (knsv-bot, github-actions[bot], coderabbitai[bot]); semua PR merged dalam sampel adalah milik core/bot atau self-merge core (author==mergedBy), sehingga successful_claims kosong secara evidensial, bukan karena skema—termasuk PR merged ulugbekna #8607 yang hanya ter-cross-reference pada tracker #8160 tanpa menjadi klaim/penyelesaian issue sampel itu, dan sengaja tidak dimasukkan. Kutipan failed_claims untuk kontributor PR-only diambil verbatim dari body PR-nya karena mereka tidak menulis komentar klaim (persyaratan kutipan prevents klaim sukses dari PR tanpa komentar). Status PR (open/closed) adalah keadaan saat pengambilan data; beberapa PR tracker/core masih open meskipun issue trackers-nya sudah ditutup superseded."
+}

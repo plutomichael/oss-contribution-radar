@@ -1,0 +1,336 @@
+{
+  "version": 4,
+  "repo": "firstcontributions/first-contributions",
+  "sample_scope": "good_first_issue_labelled",
+  "sampled_issue_numbers": [
+    118520,
+    120261,
+    120260,
+    118472,
+    119728,
+    120069,
+    119727,
+    119735,
+    119731,
+    119737,
+    119733,
+    119734,
+    119736,
+    119732,
+    119730,
+    119729,
+    118474,
+    118467,
+    118473,
+    118468
+  ],
+  "confidence": "high",
+  "narrative": "Dari 20 issue tertutup berlabel good first issue terbaru (semua dibuat Sharl0tteIsTaken, template identik soal rendering error-code di terjemahan README/tutorial CLI, ditutup completed Juni–Juli 2026), pola dominan sangat seragam: tidak ada klaim/assignment sama sekali — 20/20 tanpa assignee dan tanpa event assigned di timeline — kontributor langsung membuka PR, lalu Roshanjossey menggabungkannya dan menutup issue (19/20 ditutup Roshanjossey, #119727 ditutup Sharl0tteIsTaken sesudah PR AdvancedForge digabung). Permintaan assign eksplisit justru ditolak ramah berulang kali dengan kalimat yang sama, misalnya 'You can just submit a PR; there is no need to ask.' di #119727/#119735/#119731/#118474. Sebagian pemenang bahkan tidak pernah berkomentar di issue (Dennis01601 #119728/#119736, Brijnandan11 #119730, m4nn2609-dot #118473) sehingga PR-nya dikenali dari body 'Resolves #N' dan waktu merge yang berimpit dengan penutupan. Kegagalan terutama balapan duplikat: #119737 menarik 9 PR hasil pencarian dan hanya HARIHARANk2007 yang digabung, #118474 dan #119734 PR yang kalah ditutup unmerged, serta satu PR yang digabung tetapi dinilai belum selesai, redshift-quasar #118959 di #118472, dibuka kembali pelapornya lalu diselesaikan orstro. Tidak ada core self-merge pada sampel: semua PR pemenang berpenulis non-core dan digabung Roshanjossey; bot hanya muncul sebagai github-actions[bot] pada satu referenced commit di #120069, bukan resolver.",
+  "how_take": {
+    "claim": "Hampir tidak ada klaim formal sebelum PR. Pola yang terlihat hanya komentar niat ('I'd like to work on this issue.', 'Assign me this issue') yang tidak menghasilkan assignment, dan maintainer Sharl0tteIsTaken konsisten menjawab 'You can just submit a PR; there is no need to ask.' (#119727, #119735, #119731, #118474); di #118467 jawaban 'sure, happy coding!' kepada satyammishra8-1 pun tanpa assignment. Beberapa pemenang tidak klaim sama sekali — langsung PR dengan body 'Resolves #N' (Dennis01601, Brijnandan11, m4nn2609-dot).",
+    "assign": "Assignment tidak dipakai pada 20/20 issue sampel: assignees selalu kosong dan tidak ada event ASSIGNED di timeline. Jangan menunggu ditugaskan; jalur resminya di repo ini adalah PR langsung.",
+    "pr": "PR langsung dari kontributor non-core adalah jalur satu-satunya menuju merge: body PR hampir selalu berisi 'Resolves #N' (mis. arrautx #118529 untuk #118520, atharvarajsinha #120271 untuk #120261, Chamith-Dilshan #120265 untuk #120260). Komentar berisi nomor PR ('PR: #120271', 'Created PR #119743', 'Submitted a PR: #120027') lazim tetapi opsional. Balapan duplikat nyata: #119737 menerima 9 PR menurut pencarian, yang kalah ditutup unmerged (#119740, #119798, #119994), dan dalam dua kasus PR duplikat telanjur digabung setelah issue tutup (#120272 untuk #120260, #119324 untuk #118468), jadi cek PR terbuka dulu sebelum mulai.",
+    "close": "Penutupan completed dilakukan maintainer setelah PR digabung: Roshanjossey menutup 19/20 issue (biasanya sedetik setelah merge PR pemenang, dalam sesi batch misalnya 2026-06-27 pukul 18:02–18:10 untuk banyak issue), dan Sharl0tteIsTaken menutup #119727 dengan komentar 'Closing as completed in #119783'. Bukan bot (github-actions[bot] hanya satu referenced commit di #120069) dan tidak ada self-merge oleh core pada PR pemenang. Satu-satunya reopen: #118472 dibuka kembali Sharl0tteIsTaken 2026-06-23 karena PR yang sudah digabung hanya mengganti angle brackets tanpa memperbaiki formatting."
+  },
+  "successful_claims": [
+    {
+      "author_login": "arrautx",
+      "quote": "Resolves #118520",
+      "issue_number": 118520,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/118520",
+      "pr_number": 118529,
+      "pr_url": "https://github.com/firstcontributions/first-contributions/pull/118529"
+    },
+    {
+      "author_login": "atharvarajsinha",
+      "quote": "PR: #120271",
+      "issue_number": 120261,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/120261",
+      "pr_number": 120271,
+      "pr_url": "https://github.com/firstcontributions/first-contributions/pull/120271"
+    },
+    {
+      "author_login": "Chamith-Dilshan",
+      "quote": "Fixed the document issue :)",
+      "issue_number": 120260,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/120260",
+      "pr_number": 120265,
+      "pr_url": "https://github.com/firstcontributions/first-contributions/pull/120265"
+    },
+    {
+      "author_login": "atharvarajsinha",
+      "quote": "Moved the closing </details> tag so the collapsible section renders correctly.",
+      "issue_number": 120260,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/120260",
+      "pr_number": 120272,
+      "pr_url": "https://github.com/firstcontributions/first-contributions/pull/120272"
+    },
+    {
+      "author_login": "orstro",
+      "quote": "Fixed the formatting in the Kyrgyz translation of README (docs/translations/README.ky.md).",
+      "issue_number": 118472,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/118472",
+      "pr_number": 120059,
+      "pr_url": "https://github.com/firstcontributions/first-contributions/pull/120059"
+    },
+    {
+      "author_login": "Dennis01601",
+      "quote": "Resolves #119728",
+      "issue_number": 119728,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/119728",
+      "pr_number": 119999,
+      "pr_url": "https://github.com/firstcontributions/first-contributions/pull/119999"
+    },
+    {
+      "author_login": "mithalesh-mk",
+      "quote": "Resolves #120069",
+      "issue_number": 120069,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/120069",
+      "pr_number": 120084,
+      "pr_url": "https://github.com/firstcontributions/first-contributions/pull/120084"
+    },
+    {
+      "author_login": "AdvancedForge",
+      "quote": "Made a PR that solves this: #119783",
+      "issue_number": 119727,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/119727",
+      "pr_number": 119783,
+      "pr_url": "https://github.com/firstcontributions/first-contributions/pull/119783"
+    },
+    {
+      "author_login": "utk-dev",
+      "quote": "**Raised PR #120039 for this issue.**",
+      "issue_number": 119735,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/119735",
+      "pr_number": 120039,
+      "pr_url": "https://github.com/firstcontributions/first-contributions/pull/120039"
+    },
+    {
+      "author_login": "Sam-syntax35",
+      "quote": "Submitted a PR: #120027",
+      "issue_number": 119731,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/119731",
+      "pr_number": 120027,
+      "pr_url": "https://github.com/firstcontributions/first-contributions/pull/120027"
+    },
+    {
+      "author_login": "HARIHARANk2007",
+      "quote": "Resolves #119737",
+      "issue_number": 119737,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/119737",
+      "pr_number": 119769,
+      "pr_url": "https://github.com/firstcontributions/first-contributions/pull/119769"
+    },
+    {
+      "author_login": "krishnasahoo11156",
+      "quote": "I have submitted a pull request for this issue: #119971",
+      "issue_number": 119733,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/119733",
+      "pr_number": 119971,
+      "pr_url": "https://github.com/firstcontributions/first-contributions/pull/119971"
+    },
+    {
+      "author_login": "ayushikaul02",
+      "quote": "Replaced < and > with &lt; and &gt; in the authentication error message",
+      "issue_number": 119734,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/119734",
+      "pr_number": 119829,
+      "pr_url": "https://github.com/firstcontributions/first-contributions/pull/119829"
+    },
+    {
+      "author_login": "Dennis01601",
+      "quote": "Resolves #119736",
+      "issue_number": 119736,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/119736",
+      "pr_number": 119800,
+      "pr_url": "https://github.com/firstcontributions/first-contributions/pull/119800"
+    },
+    {
+      "author_login": "agbuddy7",
+      "quote": "hello pls review #119808",
+      "issue_number": 119732,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/119732",
+      "pr_number": 119808,
+      "pr_url": "https://github.com/firstcontributions/first-contributions/pull/119808"
+    },
+    {
+      "author_login": "Brijnandan11",
+      "quote": "Resolves #119730",
+      "issue_number": 119730,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/119730",
+      "pr_number": 119770,
+      "pr_url": "https://github.com/firstcontributions/first-contributions/pull/119770"
+    },
+    {
+      "author_login": "IllyaBruy",
+      "quote": "Created PR #119743",
+      "issue_number": 119729,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/119729",
+      "pr_number": 119743,
+      "pr_url": "https://github.com/firstcontributions/first-contributions/pull/119743"
+    },
+    {
+      "author_login": "Likhitha583",
+      "quote": "Resolves #119164",
+      "issue_number": 118474,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/118474",
+      "pr_number": 119164,
+      "pr_url": "https://github.com/firstcontributions/first-contributions/pull/119164"
+    },
+    {
+      "author_login": "ranvirbothra",
+      "quote": "Fix: fixed pre line (fixes #ISSUE_NUMBER)",
+      "issue_number": 118467,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/118467",
+      "pr_number": 119521,
+      "pr_url": "https://github.com/firstcontributions/first-contributions/pull/119521"
+    },
+    {
+      "author_login": "m4nn2609-dot",
+      "quote": "resolves #118473",
+      "issue_number": 118473,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/118473",
+      "pr_number": 119446,
+      "pr_url": "https://github.com/firstcontributions/first-contributions/pull/119446"
+    },
+    {
+      "author_login": "satyammishra8-1",
+      "quote": "Resolves #118468",
+      "issue_number": 118468,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/118468",
+      "pr_number": 119361,
+      "pr_url": "https://github.com/firstcontributions/first-contributions/pull/119361"
+    },
+    {
+      "author_login": "utk-dev",
+      "quote": "Added the missing indentation in README.assamese.md to ensure the error message remains inside the code block.",
+      "issue_number": 118468,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/118468",
+      "pr_number": 119324,
+      "pr_url": "https://github.com/firstcontributions/first-contributions/pull/119324"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "ZhumHenn",
+      "quote": "Hi,i'd like to work on this issue.",
+      "issue_number": 118520,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/118520",
+      "outcome": "Commented 2026-10-24, after the issue had already closed completed 2026-06-06 by Roshanjossey merging arrautx PR #118529; no PR from him"
+    },
+    {
+      "author_login": "redshift-quasar",
+      "quote": "Created PR #118959 for review.",
+      "issue_number": 118472,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/118472",
+      "outcome": "PR #118959 was merged by Roshanjossey 2026-06-12 and closed the issue, but Sharl0tteIsTaken reopened it 2026-06-23 because only angle brackets were replaced and the formatting issue was not fixed; finally resolved by orstro PR #120059"
+    },
+    {
+      "author_login": "Akanshagore",
+      "quote": "I would like to work on this issue.",
+      "issue_number": 118472,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/118472",
+      "outcome": "PR #120144 closed unmerged; issue finally resolved by orstro PR #120059 merged by Roshanjossey"
+    },
+    {
+      "author_login": "Sam-syntax35",
+      "quote": "Hi, I'd love to take this on! Could you please assign it to me?",
+      "issue_number": 119727,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/119727",
+      "outcome": "Asked Sharl0tteIsTaken for assignment; told 'You can just submit a PR; there is no need to ask.' No PR from her on this issue; AdvancedForge PR #119783 merged instead (she won #119731 separately)"
+    },
+    {
+      "author_login": "Monika218126",
+      "quote": "I'd like to work on this issue.",
+      "issue_number": 119735,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/119735",
+      "outcome": "Asked for assignment; told 'You can just submit a PR; there is no need to ask.' No PR from her; utk-dev PR #120039 merged instead"
+    },
+    {
+      "author_login": "anshika494",
+      "quote": "Assign me this issue",
+      "issue_number": 119731,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/119731",
+      "outcome": "Told by Sharl0tteIsTaken 'You can just submit a PR; there is no need to ask.' No PR from her; Sam-syntax35 PR #120027 merged instead"
+    },
+    {
+      "author_login": "muhammadkabiradam",
+      "quote": "Resolves #119737",
+      "issue_number": 119737,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/119737",
+      "outcome": "PR #119740 and PR #119798 both closed unmerged; issue finally closed by merging HARIHARANk2007 PR #119769"
+    },
+    {
+      "author_login": "Shriram2617",
+      "quote": "I'd like to work on this issue. Can I be assigned?",
+      "issue_number": 119737,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/119737",
+      "outcome": "No assignment (no assignee on any sampled issue); issue closed by merging HARIHARANk2007 PR #119769, not a PR of his"
+    },
+    {
+      "author_login": "AGuySoCool-Bz",
+      "quote": "check PR #119994",
+      "issue_number": 119737,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/119737",
+      "outcome": "PR #119994 closed unmerged 2026-06-27; HARIHARANk2007 PR #119769 merged instead"
+    },
+    {
+      "author_login": "joylinmhs",
+      "quote": "Resolves #119727",
+      "issue_number": 119727,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/119727",
+      "outcome": "PR #120066 closed unmerged; AdvancedForge PR #119783 merged instead"
+    },
+    {
+      "author_login": "joylinmhs",
+      "quote": "Resolves #118474",
+      "issue_number": 118474,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/118474",
+      "outcome": "PR #119356 closed unmerged; Likhitha583 PR #119164 merged instead"
+    },
+    {
+      "author_login": "raghavendra-abbai",
+      "quote": "Created PR #119387 for this issue.",
+      "issue_number": 118474,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/118474",
+      "outcome": "PR #119387 closed unmerged; Likhitha583 PR #119164 merged instead"
+    },
+    {
+      "author_login": "zk6794293-ops",
+      "quote": "I would like to work on this issue. Please assign it to me.",
+      "issue_number": 118474,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/118474",
+      "outcome": "Told by Sharl0tteIsTaken 'You can just submit a PR; there is no need to ask.' No PR from him; Likhitha583 PR #119164 merged"
+    },
+    {
+      "author_login": "thor-51",
+      "quote": "PR Number #119041, kindly review it and merge it",
+      "issue_number": 118467,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/118467",
+      "outcome": "PR #119041 closed unmerged 2026-06-22; ranvirbothra PR #119521 merged at issue close instead"
+    },
+    {
+      "author_login": "satyammishra8-1",
+      "quote": "I'd like to work on this issue.",
+      "issue_number": 118467,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/118467",
+      "outcome": "Sharl0tteIsTaken replied 'sure, happy coding!' but never assigned him and no PR from him on #118467; ranvirbothra PR #119521 merged instead (he won #118468 separately)"
+    },
+    {
+      "author_login": "Debajyoti117",
+      "quote": "Hey ! i fixed this",
+      "issue_number": 119734,
+      "issue_url": "https://github.com/firstcontributions/first-contributions/issues/119734",
+      "outcome": "Commented Resolves #119734 but PR #119875 closed unmerged the same day; ayushikaul02 PR #119829 merged instead"
+    }
+  ],
+  "steps": [
+    "Jangan minta assignment dan jangan menunggu: di repo ini tidak ada assignee pada 20/20 sampel, dan pola jawaban maintainer persis 'You can just submit a PR; there is no need to ask.' (#119731 ke anshika494, #119735 ke Monika218126) — langsung buka PR-nya.",
+    "Kerjakan persis resep template di body issue (Goal/Problem/What needs to be done + tautan file): untuk varian angle brackets ganti '<' dengan '&lt;' dan '>' dengan '&gt;' hanya pada baris 'fatal: Authentication failed ...' di file yang ditautkan (mis. arrautx #118529 untuk #118520, agbuddy7 #119808 untuk README.jv.md di #119732), dan untuk varian formatting ikuti perbaikan spesifiknya — tambah line break di dalam <pre>, hapus/tambah indentasi, atau pindahkan </details> (Chamith-Dilshan #120265, Brijnandan11 #119730).",
+    "Buka PR dari fork dengan satu file terjemahan yang dituju saja dan tulis 'Resolves #N' eksplisit di body PR — itulah pola semua PR pemenang, termasuk yang tanpa komentar klaim sama sekali (Dennis01601 #119999 untuk #119728, m4nn2609-dot #119446 untuk #118473).",
+    "Sebelum mulai dan sebelum mengirim perbaikan kedua, cari PR terbuka yang menyebut nomor issue yang sama: #119737 saja menarik 9 PR dan yang kalah (#119740, #119798, #119994) ditutup unmerged; pola yang sama menutup PR joylinmhs #120066/#119356 dan raghavendra-abbai #119387.",
+    "Selesaikan seluruh masalah di body issue, bukan sebagiannya: redshift-quasar #118959 untuk #118472 sudah digabung tetapi dibuka kembali pelapornya karena hanya mengganti angle brackets tanpa memperbaiki line break formatting — perbaiki juga rendering collapsible <details>/<pre>-nya seperti yang dilakukan orstro #120059.",
+    "Opsional tetapi pola dominan: posting nomor PR satu baris di issue setelah PR terbuka ('PR: #120271' atharvarajsinha di #120261, 'Created PR #119743' IllyaBruy di #119729) agar maintainer Roshanjossey mudah menemukan PR-mu dalam sesi batch merge-nya; komentar klaim niat tanpa PR (ZhumHenn di #118520) tidak menghasilkan apa-apa."
+  ],
+  "caveats": "Sampel-label tergabung: pencarian per label menghasilkan good first issue=493 dan help wanted=435 tertutup, label lain (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter) masing-masing 0, sehingga 53 issue unik dari dua label pertama (masing-masing diambil 30 terbaru by updated desc) dan 20 terbaru menjadi sampel — label baru starter/help-wanted di luar 30 terbaru per label tidak terverifikasi, tetapi 20 terbaru by updated tidak terpengaruh truncasi itu. Pencarian 'beginner-friendly' sempat 403 karena kuota search API bersama habis dan berhasil setelah retry 65 detik sesuai pacing 2.2s. Sampel sangat homogen dan tanggalnya mendatang menurut API (closed Juni–Oktober 2026, jauh setelah tanggal sistem): seluruhnya issue template Sharl0tteIsTaken tentang terjemahan yang sama, jadi pola ini menggambarkan batch 2026 itu, bukan seluruh sejarah repo. Event cross_referenced tidak muncul di timeline API untuk sampel ini meski PR pemenang diketahui tergabung, sehingga pemenang tanpa komentar dikenali semantik dari pencarian PR 'Resolves #N' + waktu merge berimpit dengan penutupan dan referenced commit, bukan dari timeline saja. author_association seluruh penulis PR adalah None (snapshot API), peran core disimpulkan dari perilaku merge/close: Roshanjossey menggabung dan menutup nyaris semuanya, Sharl0tteIsTaken membuat issue dan sekali menutup. Dua PR duplikat (#120272, #119324) terverifikasi merged=true meski issue sudah tutup oleh PR lain, jadi keduanya dicantumkan sebagai successful di samping pemenang pertama."
+}

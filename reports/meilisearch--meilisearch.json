@@ -1,0 +1,227 @@
+{
+  "version": 4,
+  "repo": "meilisearch/meilisearch",
+  "sample_scope": "GitHub Search API via terminal python3 (PAT_GITHUB dari env, tidak dicetak), repo:meilisearch/meilisearch is:issue is:closed sort=updated order=desc per label, pace 2.2s dengan retry 403/429 (label 'easy' dan 'help wanted' sempat 403 empat kali sebelum berhasil). Dari sembilan label yang dicari satu per satu: 'good first issue' total_count=156, 'help wanted' total_count=23, dan 'good-first-issue', 'beginner-friendly', 'beginner', 'easy', 'easy pickings', 'first-timers-only', 'starter' semuanya total_count=0. Karena gabungan berlabel (38 distinct di halaman pertama per label) jauh di atas 8, diambil 20 distinct terbaru menurut updated_at desc, tanpa fallback overall. Untuk tiap issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees akhir, dan detail tiap PR meilisearch/meilisearch pada cross-reference.",
+  "sampled_issue_numbers": [
+    3177,
+    6293,
+    6185,
+    5392,
+    6123,
+    5696,
+    5953,
+    4387,
+    5835,
+    5850,
+    5917,
+    5921,
+    5957,
+    6105,
+    6009,
+    6038,
+    6025,
+    5998,
+    5685,
+    637
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan adalah PR langsung tanpa assign, dan klaim komentar hanya izin verbal yang tidak mengunci apa pun. Maintainer berulang kali menyatakan kebijakan no-assign secara eksplisit: curquiza di #6293 dan #5685 memakai template yang hampir identik ('we prefer not assigning people to our issues because sometimes people ask to be assigned and never come back... We will accept and merge the first PR that fixes correctly'), ManyTheFish di #5392 ('We don't assign external contributors to issues, but you can create a draft PR linked to this issue to state that you are working on it') dan di #5998 ('We don't assign people to issues, but feel free to open a PR and ping me for the review'), serta Kerollmops di #6105 menolak permintaan assign calm329 dengan 'I prefer to let others work on it as well. We'll wait for an open PR and merge it when it meets the requirements.' Akibatnya balapan PR adalah norma: #6293 tiga PR (6313 Hartnakig masih open, 6315 0RBalaji masih open, 6384 sulphur-swarm closed tanpa merged) lalu issue ditutup linear-code[bot] tanpa satu pun merged; #6185 pengklaim vidit-virmani menghilang, PR Shabhareash #6190 stuck sampai closed tanpa merged sehari setelah PR pjdurden #6437 merged; #6123 PR vidit-virmani #6170 closed tanpa merged pada detik yang sama dengan merge renezander030 #6327; #5957 PR zimmah #6014 closed tanpa merged dan diprotes reporter sebelum mkdev5 #6119 yang menang; #6105 PR calm329 #6106 kalah dalam hitungan jam dari VedantMadane #6109; #6038 PR AtharvGangwar48 #6045 kalah, lalu Vipul-045 mengganti PR-nya sendiri #6085 menjadi #6095 yang merged. Klaim verbal memang kadang menjadi awal jalur menang (zen-zap #5921→#5944, EclipseAditya #5998→#6016 setelah PR core ManyTheFish #5999 yang menutup issue secara prematur dibuka kembali oleh keluhan reporter, VedantMadane #6105), tetapi mayoritas klaim menguap tanpa PR (Kohei316 #5835, msantoshdora #5392, harshithsaiv #5917, chlin501/tysoncung #6038, sahilmadaan048 #5685) dan pemenang sering tidak pernah mengklaim sama sekali (shreeup #5835, arithmeticmean #5850 tanpa satu pun komentar, paulden #6025, mkdev5 #5957). ASSIGNED hampir tidak ada di era sampel modern: satu-satunya event assigned di timeline 20 issue adalah #637 era 2020 (MarinPostma oleh Kerollmops, PR #679 merged) — semua issue 2025-2026 berassignees kosong. Penutup eksternal tidak selalu dari pengklaim: beberapa issue closed tanpa PR komunitas merged sama sekali karena pekerjaan diambil alih atau dibatalkan core, diperbaiki di tempat lain, atau ditutup internal — #3177 oleh PR MEMBER curquiza #6733 (self-merge), #5392 oleh rujukan dureuill ke PR #5861 dengan PR komunitas #6448 ditolak, #6009 oleh dureuill lewat PR sharding-nya #6000, #5953 ditutup curquiza karena perbaikan sisi Gemfury, #4387 oleh bot dependabot yang PR-nya #4385 dibuang lalu action di-upgrade commit internal, #5696 karena rustls ter-update lewat #6002, #5685 ditutup karena pilihan format serialisasi baru, dan #5917 ditutup internal setelah PR komunitas #6061 dibuang. Jalur reporter-fix yang menonjol hanyalah debugging reporter sendiri (#6025 zzdboy memasok config dan menjalankan binary untuk maintainer, tetapi fixer-nya paulden). Bot yang relevan: dependabot[bot] sebagai sumber PR yang dibuang (#4387) dan linear-code[bot] sebagai penutup issue tanpa merge (#6293).",
+  "successful_claims": [
+    {
+      "author_login": "zen-zap",
+      "quote": "Hi @ManyTheFish , can I work on this issue?",
+      "issue_number": 5921,
+      "issue_url": "https://github.com/meilisearch/meilisearch/issues/5921",
+      "pr_number": 5944,
+      "pr_url": "https://github.com/meilisearch/meilisearch/pull/5944"
+    },
+    {
+      "author_login": "VedantMadane",
+      "quote": "I'd like to work on this issue - copying the parallel deletion method from the dumpless upgrade path to the standard indexing path.",
+      "issue_number": 6105,
+      "issue_url": "https://github.com/meilisearch/meilisearch/issues/6105",
+      "pr_number": 6109,
+      "pr_url": "https://github.com/meilisearch/meilisearch/pull/6109"
+    },
+    {
+      "author_login": "Vipul-045",
+      "quote": "Hi @Kerollmops @ManyTheFish , Im working on this issue",
+      "issue_number": 6038,
+      "issue_url": "https://github.com/meilisearch/meilisearch/issues/6038",
+      "pr_number": 6095,
+      "pr_url": "https://github.com/meilisearch/meilisearch/pull/6095"
+    },
+    {
+      "author_login": "EclipseAditya",
+      "quote": "Hi @ManyTheFish , I’d like to work on this. Can I be assigned?",
+      "issue_number": 5998,
+      "issue_url": "https://github.com/meilisearch/meilisearch/issues/5998",
+      "pr_number": 6016,
+      "pr_url": "https://github.com/meilisearch/meilisearch/pull/6016"
+    },
+    {
+      "author_login": "pjdurden",
+      "quote": "Fix: add `AttributeRank` and `WordPosition` to that match arm.",
+      "issue_number": 6185,
+      "issue_url": "https://github.com/meilisearch/meilisearch/issues/6185",
+      "pr_number": 6437,
+      "pr_url": "https://github.com/meilisearch/meilisearch/pull/6437"
+    },
+    {
+      "author_login": "renezander030",
+      "quote": "Added a custom serde deserializer (`deserialize_content_string_or_parts`) that accepts both a plain string (OpenAI format) and an array of content parts",
+      "issue_number": 6123,
+      "issue_url": "https://github.com/meilisearch/meilisearch/issues/6123",
+      "pr_number": 6327,
+      "pr_url": "https://github.com/meilisearch/meilisearch/pull/6327"
+    },
+    {
+      "author_login": "shreeup",
+      "quote": "- Passed cargo check, test, fmt, clippy",
+      "issue_number": 5835,
+      "issue_url": "https://github.com/meilisearch/meilisearch/issues/5835",
+      "pr_number": 5858,
+      "pr_url": "https://github.com/meilisearch/meilisearch/pull/5858"
+    },
+    {
+      "author_login": "arithmeticmean",
+      "quote": "Disabled default features on the `meilisearch` dependency in `openapi-generator` to prevent `lindera` from being pulled in during the scheduled CI build, fixes",
+      "issue_number": 5850,
+      "issue_url": "https://github.com/meilisearch/meilisearch/issues/5850",
+      "pr_number": 5856,
+      "pr_url": "https://github.com/meilisearch/meilisearch/pull/5856"
+    },
+    {
+      "author_login": "paulden",
+      "quote": "Fixes https://github.com/meilisearch/meilisearch/issues/6025",
+      "issue_number": 6025,
+      "issue_url": "https://github.com/meilisearch/meilisearch/issues/6025",
+      "pr_number": 6044,
+      "pr_url": "https://github.com/meilisearch/meilisearch/pull/6044"
+    },
+    {
+      "author_login": "mkdev5",
+      "quote": "Exposes `SettingsDelta` and related types so external crates can use the public `reindex` function at `milli::update::new::indexer::reindex`.",
+      "issue_number": 5957,
+      "issue_url": "https://github.com/meilisearch/meilisearch/issues/5957",
+      "pr_number": 6119,
+      "pr_url": "https://github.com/meilisearch/meilisearch/pull/6119"
+    },
+    {
+      "author_login": "MarinPostma",
+      "quote": "closes #637",
+      "issue_number": 637,
+      "issue_url": "https://github.com/meilisearch/meilisearch/issues/637",
+      "pr_number": 679,
+      "pr_url": "https://github.com/meilisearch/meilisearch/pull/679"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "0RBalaji",
+      "quote": "Hi @curquiza, I'd like to pick this up as a good first issue!\n\nMy plan:\n- Find the `getIndexes` API reference example in the documentation repo\n- Fix the",
+      "issue_number": 6293,
+      "issue_url": "https://github.com/meilisearch/meilisearch/issues/6293",
+      "outcome": "Klaim dibalas curquiza dengan kebijakan no-assign; PR #6315 miliknya masih open dan tidak merged, issue ditutup linear-code[bot] pada 2026-10-28 tanpa PR merged mana pun."
+    },
+    {
+      "author_login": "vidit-virmani",
+      "quote": "@ManyTheFish Can I pick up this issue?",
+      "issue_number": 6185,
+      "issue_url": "https://github.com/meilisearch/meilisearch/issues/6185",
+      "outcome": "Diizinkan ManyTheFish ('yes don't hesitate to create a PR'), tetapi tidak ada PR darinya di timeline; pemenang adalah PR langsung pjdurden #6437 yang merged berbulan-bulan kemudian, sedangkan PR langsung Shabhareash #6190 closed tanpa merged."
+    },
+    {
+      "author_login": "vidit-virmani",
+      "quote": "@aznszn I spent some time to find the RC. I am very new to the project, let me know if you would want to collaborate",
+      "issue_number": 6123,
+      "issue_url": "https://github.com/meilisearch/meilisearch/issues/6123",
+      "outcome": "Klaim dan PR #6170-nya closed tanpa merged tepat pada detik PR renezander030 #6327 merged (2026-05-11); ia sendiri berkomentar fix pertamanya hampir sama dengan yang merged. Pengklaim lain azanali-10xe juga tidak membuka PR."
+    },
+    {
+      "author_login": "Kohei316",
+      "quote": "I'd like to work on this.",
+      "issue_number": 5835,
+      "issue_url": "https://github.com/meilisearch/meilisearch/issues/5835",
+      "outcome": "Klaim tanpa PR lanjutan di timeline; pemenang PR langsung shreeup #5858 merged 2025-09-01."
+    },
+    {
+      "author_login": "msantoshdora",
+      "quote": "Hey @Kerollmops , \nI would like to work on this ticket to add the asked integration test.",
+      "issue_number": 5392,
+      "issue_url": "https://github.com/meilisearch/meilisearch/issues/5392",
+      "outcome": "Dijawab ManyTheFish dengan larangan assign eksternal dan saran draft PR sebagai sinyal; tidak ada PR darinya. Issue akhirnya ditutup dureuill dengan merujuk PR #5861, dan PR langsung AymanHamdoun #6448 closed tanpa merged pada menit yang sama."
+    },
+    {
+      "author_login": "harshithsaiv",
+      "quote": "Hi @ManyTheFish I'm interested in taking up this issue.",
+      "issue_number": 5917,
+      "issue_url": "https://github.com/meilisearch/meilisearch/issues/5917",
+      "outcome": "Mengusulkan flag --experimental-metrics-disable-auth, dibalas dureuill soal risiko keamanan/API surface; tidak membuka PR. PR YoEight #6061 juga closed tanpa merged pada hari issue ditutup setelah diskusi internal."
+    },
+    {
+      "author_login": "zimmah",
+      "quote": "I'd like to take a swing at this if that's ok. I have not contributed to this repo before.\n\n@ManyTheFish",
+      "issue_number": 5957,
+      "issue_url": "https://github.com/meilisearch/meilisearch/issues/5957",
+      "outcome": "PR #6014 'expose InnerIndexSettings' closed tanpa merged; reporter mcmah309 memprotes penutupan itu karena SettingsDelta tetap tidak terekspos. Pemenang kemudian PR langsung mkdev5 #6119."
+    },
+    {
+      "author_login": "calm329",
+      "quote": "@Kerollmops I'd love to work on this issue, please assign it to me",
+      "issue_number": 6105,
+      "issue_url": "https://github.com/meilisearch/meilisearch/issues/6105",
+      "outcome": "Meminta assign, ditolak Kerollmops ('I prefer to let others work on it as well'); PR #6106 miliknya closed tanpa merged beberapa jam kemudian, pemenang VedantMadane #6109."
+    },
+    {
+      "author_login": "chlin501",
+      "quote": "Hi @Kerollmops I would like to work on this issue, though I am new to meilisearch. May I ask some more information such as the size that caused the MdbError?",
+      "issue_number": 6038,
+      "issue_url": "https://github.com/meilisearch/meilisearch/issues/6038",
+      "outcome": "Meminta konteks reproduksi dan dijawab detail oleh Kerollmops (turunkan map_size ke 1GiB), tetapi tidak membuka PR; tysoncung juga hanya menyatakan minat. PR langsung AtharvGangwar48 #6045 closed tanpa merged, pemenang Vipul-045 #6095."
+    },
+    {
+      "author_login": "sahilmadaan048",
+      "quote": "I  would love to work on this issue",
+      "issue_number": 5685,
+      "issue_url": "https://github.com/meilisearch/meilisearch/issues/5685",
+      "outcome": "Dijawab curquiza dengan template no-assign; tidak ada PR darinya. mattiapitossi berhenti di kegagalan patch roaring, dan PR vuongDang #5975 closed tanpa merged ketika issue ditutup karena tim memilih format serialisasi baru (#5985), bukan roaring 0.11."
+    },
+    {
+      "author_login": "vuongDang",
+      "quote": "Hello, I've taken a look at this issue and the bug is introduced from rustls. \nA [fix](https://github.com/rustls/rustls/pull/2733) has already been merged in",
+      "issue_number": 5696,
+      "issue_url": "https://github.com/meilisearch/meilisearch/issues/5696",
+      "outcome": "PR workaround #5970 closed tanpa merged pada 2026-03-05 bersamaan penutupan issue; komentar zarqman menyebut rustls sudah ter-update lewat #6002 di v1.28 sehingga workaround tidak lagi diperlukan."
+    },
+    {
+      "author_login": "Hartnakig",
+      "quote": "update the `List API keys` OpenAPI response example so its `limit` matches the request sample shown in the API reference",
+      "issue_number": 6293,
+      "issue_url": "https://github.com/meilisearch/meilisearch/issues/6293",
+      "outcome": "PR langsung tanpa klaim komentar; #6313 masih open/stuck (penulis menyatakan tidak bisa menjalankan cargo run -p openapi-generator karena toolchain Rust tidak ada), issue ditutup bot tanpa merge."
+    }
+  ],
+  "how_take": {
+    "claim": "Klaim bersifat opsional dan tidak protektif: satu kalimat 'can I work on this issue?' / 'I'd like to work on this issue' dijawab maintainer dengan izin membuka PR, bukan assign (vidit-virmani #6185 dijawab 'yes don't hesitate to create a PR'; zen-zap #5921 diberi syarat implementasi terperinci oleh ManyTheFish sebelum PR). Di #5392 ManyTheFish mengganti klaim dengan sinyal yang diakui repo: draft PR tertaut issue. Klaim yang berhenti sebagai komentar (Kohei316, msantoshdora, sahilmadaan048) tidak meninggalkan jejak reservasi apa pun di timeline.",
+    "assign": "Jangan menunggu assign untuk kontributor eksternal: kebijakan no-assign dinyatakan eksplisit di #6293, #5685, #5392, #5998, dan #6105, dan dari 20 issue sampel hanya #637 (2020, era sebelum kebijakan itu terlihat) yang pernah punya event ASSIGNED. Assignees akhir kosong di semua issue modern sampel. Yang diminta maintainer sebagai gantinya adalah ping reviewer secara spesifik, mis. ManyTheFish di #5957: 'assign me on the review and ping me on this issue if you work on it.'",
+    "pr": "Buka PR langsung ke meilisearch/meilisearch begitu diagnosis selesai, karena pemenang ditentukan oleh PR yang benar dan merged pertama, bukan urutan klaim: PR langsung tanpa klaim menang di #5835, #5850, #6025, #5957, #6185, #6123. Harapkan PR pesaing dalam hari yang sama (#6105: dua PR dalam ~19 jam; #6293: tiga PR) dan PR yang kalah ditutup tanpa merged, kadang persis pada detik merge pemenang (#6123, #6038 #6085→#6095 oleh penulis yang sama). PR pemenang umumnya terarah pada satu akar masalah yang ditunjuk maintainer (pjdurden #6437 menambahkan AttributeRank/WordPosition ke match arm yang ditunjuk ManyTheFish di #6185; zen-zap #5921 mengikuti arahan 'double-checking user_provided_searchable_attributes'), dan mengikuti checklist template PR termasuk label db change bila relevan.",
+    "close": "Penutupan normal terjadi pada detik merge PR pemenang, sering oleh maintainer yang me-review (Kerollmops, ManyTheFish, curquiza, irevoire sebagai merged_by). Penutupan tanpa merge sama lazimnya dan harus dibedakan secara evidensi: bot menutup #6293, core menutup #5953 (perbaikan eksternal Gemfury), #4387 (sudah ter-upgrade internal), #5917 (keputusan internal), #5685 (keputusan arah baru), #6009 dan #5392 (diperbaiki PR core lain yang hanya dirujuk di komentar). Membaca 'closed' sebagai bukti PR komunitas merged akan keliru pada separuh sampel."
+  },
+  "steps": [
+    "Abaikan tombol assign: kirim klaim satu kalimat bila mau, tetapi langsung buka draft PR tertaut issue sebagai sinyal kerja yang diakui ManyTheFish di #5392, lalu ping maintainer bernama sebagai reviewer ('assign me on the review and ping me', pola ManyTheFish di #5957) — bukan menunggu jawaban assign yang oleh kebijakan repo memang tidak akan datang (#6293, #5998, #6105).",
+    "Sebelum membuka PR, filter timeline CROSS_REFERENCED repo ini saja dan cari PR in-flight dengan kata kunci fungsi/endpoint-nya: balapan sangat cepat (#6105 dua PR dalam sehari, #6293 tiga PR), dan PR yang sudah stuck berbulan-bulan tetap bisa disalip oleh PR baru yang lebih bersih (pjdurden #6437 menyalip Shabhareash #6190 di #6185; renezander030 #6327 menyalip vidit-virmani #6170 di #6123), jadi duplikat yang rapi lebih dihargai daripada menunggu pemilik PR lama.",
+    "Untuk bug index kosong ala #5921/#5998, reproduce dengan index yang belum pernah terisi dokumen dan bandingkan user-provided settings (searchableAttributes/sortableAttributes di settings) dengan atribut terindeks hasil dokumen pertama — akar masalah kedua issue itu adalah validasi yang hanya membaca state terindeks; maintainer di #5921 secara eksplisit melarang mengubah jalur indexing dan meminta double-check terhadap user_provided_searchable_attributes.",
+    "Untuk bug LMDB/map-size ala #6038, turunkan map_size dari default 2TiB menjadi ~1GiB lewat heed EnvOpenOptions agar MDB_MAP_FULL bisa direproduksi, lalu pastikan error MapFull dibiarkan mengalir sebagai MaxDatabaseSizeReached untuk memicu resize, bukan dibungkus InternalError::StorePut — dan sentralisasi penanganan itu dalam satu helper (pola pemenang Vipul-045 handle_store_mdb_error), bukan tambal per call-site.",
+    "Bila issue menyentuh contoh OpenAPI ala #6293, perbaikan dilakukan di repo engine ini (curquiza: 'simpler to avoid changing all the SDKs examples'), dan validasi lokalnya adalah generator OpenAPI repo (`cargo run -p openapi-generator`) — ketidakmampuan menjalankan generator itulah yang membuat PR Hartnakig #6313 stuck open.",
+    "Ikuti checklist template PR repo secara literal, termasuk deklarasi penggunaan AI tools dan ketentuan db change (uji --experimental-dumpless-upgrade pada DB versi rilis terakhir bila DB berubah): pola kalah #6293/#5957 memperlihatkan PR dengan checklist kosong dan scope menyimpang dari isu (zimmah mengekspos InnerIndexSettings, bukan SettingsDelta yang diminta reporter) dibuang tanpa merged."
+  ],
+  "caveats": [
+    "Sampel terurut updated desc sehingga terdistorsi ke issue 2025-2026 yang baru ditutup, dengan dua pengecualian resurfaced: #637 (dibuka 2020, satu-satunya event ASSIGNED, dari era sebelum kebijakan no-assign yang terlihat di sampel) dan #3177 (dibuka 2022, ditutup 2026 oleh PR MEMBER). Pola no-assign tidak boleh digeneralisasi ke era 2020 itu.",
+    "Delapan dari sembilan label pemula yang dicari total_count-nya nol untuk closed issue; hanya 'good first issue' (156) dan 'help wanted' (23) yang hidup di repo ini. Label juga tidak menjamin pekerjaan pemula: beberapa issue berlabel ternyata keputusan internal berat (#5917 soal auth metrics, #5685 soal integrasi roaring) yang akhirnya ditutup tanpa PR komunitas.",
+    "Atribusi 'core' memakai author_association MEMBER pada PR penutup ditambah perilaku resolver di komentar (dureuill ber-association CONTRIBUTOR tetapi menutup #5392/#6009 dengan PR-nya sendiri #5861/#6000 dan menutup #5917 secara internal, sehingga diperlakukan sebagai core-adjacent dan dikeluarkan dari successful_claims). PR #5861, #6000, dan #6002 hanya dirujuk di komentar, bukan muncul sebagai cross-reference timeline, jadi detail merge-nya tidak terverifikasi dari fetch ini — hanya pernyataan penutup di komentar issue.",
+    "Untuk pemenang yang tidak pernah mengklaim di komentar (pjdurden, renezander030, shreeup, arithmeticmean, paulden, mkdev5, MarinPostma), quote pada successful_claims diambil verbatim dari body PR yang merged (≤160 karakter), bukan dari komentar klaim, karena tidak ada komentar klaim mereka di data fetch; jalur mereka adalah direct-PR murni.",
+    "Penutupan #6293 oleh linear-code[bot] dan status akhir dua PR open-nya adalah potret pada saat fetch; alasan bot menutup issue tanpa merge tidak ada di komentar/timeline yang ter-fetch, sehingga tidak disimpulkan lebih jauh daripada 'closed tanpa PR merged'.",
+    "Issue #5998 tercatat closed dua kali di timeline (setelah PR MEMBER ManyTheFish #5999, lalu dibuka kembali secara efektif oleh keluhan reporter, dan closed final oleh PR eksternal EclipseAditya #6016) — successful_claims hanya menghitung penutup final eksternal itu, bukan self-merge pertama."
+  ]
+}

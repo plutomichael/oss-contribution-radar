@@ -1,0 +1,220 @@
+{
+  "version": 4,
+  "repo": "pallets/flask",
+  "sample_scope": "good_first_issue_labelled",
+  "sampled_issue_numbers": [
+    4333,
+    1397,
+    1442,
+    1644,
+    1465,
+    1790,
+    1817,
+    1828,
+    266,
+    1915,
+    1919,
+    1989,
+    2029,
+    434,
+    1289,
+    2255,
+    2243,
+    2261,
+    1911,
+    2265
+  ],
+  "confidence": "medium",
+  "narrative": "Dari 20 issue tertutup berlabel good first issue (terbaru diperbarui 2022-01-07, mayoritas dari 2015-2017), pola dominan bukan klaim formal melainkan PR langsung tanpa assignment: hanya #1817 (mitsuhiko menugaskan diri sendiri lalu ditutup commit ThiefMaster) dan #266 lama (rduplain) yang punya event assigned, sisanya dibuka PR oleh kontributor non-core dan digabung atau ditolak maintainer seperti davidism, untitaker, mitsuhiko, dan jeffwidman. Banyak issue adalah dokumentasi, dan maintainer sering menentukan file/kalimat persis di utas sebelum PR masuk, misalnya #434 dan #1465. Kegagalan terutama terjadi saat keputusan semantik/core belum ada (#1289 content-length, #2243 charset JSON), PR duplikat (#1919, #4333), atau fix ternyata milik repo Pallets lain (#1989 ke Werkzeug, #1911 ke itsdangerous). Sejumlah issue juga ditutup tanpa PR sama sekali oleh core atau pelapor sendiri (#1397, #1442, #1790, #2255).",
+  "how_take": {
+    "claim": "Hampir tidak ada klaim formal; kontributor langsung membuka PR, atau memposting patch/pertanyaan di issue lalu maintainer seperti mitsuhiko di #1828 menjawab 'Can you send a pull request?'. Komentar 'I'd like to contribute'/#4333 dan 'I could have a crack at it'/#2243 tidak disertai assignment dan tidak menjamin diterimanya PR.",
+    "assign": "Assignment nyaris tidak dipakai untuk newcomer (hanya #1817 self-assign mitsuhiko dan #266 lama ke rduplain, lalu di-unassign jeffwidman 2016); jangan menunggu assignee, maintainer tidak menugaskan dari sampel ini.",
+    "pr": "PR langsung dari non-core yang ditandai fixes/re #issue adalah jalur utama; maintainer yang sama meninjau di utas issue, meminta revisi singkat (mis. #1828 soal sys.version_info), lalu menggabungkan. PR duplikat atau yang mendahului keputusan core ditutup tanpa merge (#1927, #4334, #2262, itsdangerous#63).",
+    "close": "Penutupan dan merge umumnya oleh maintainer (davidism, untitaker, mitsuhiko, jeffwidman; #1588 oleh kennethreitz), bukan bot dan bukan mergedBy penulis PR; tidak ada core self-merge (author==mergedBy) pada PR Flask yang terhitung. Beberapa issue ditutup maintainer dengan direct commit atau komentar penjelas tanpa PR (#1442, #1790, #1817)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Yourun-proger",
+      "quote": "- fixes #4333",
+      "issue_number": 4333,
+      "issue_url": "https://github.com/pallets/flask/issues/4333",
+      "pr_number": 4348,
+      "pr_url": "https://github.com/pallets/flask/pull/4348"
+    },
+    {
+      "author_login": "accraze",
+      "quote": "Updated the docs to include a an example of using httpd2.4 syntax for setting directory permissions.",
+      "issue_number": 1644,
+      "issue_url": "https://github.com/pallets/flask/issues/1644",
+      "pr_number": 1648,
+      "pr_url": "https://github.com/pallets/flask/pull/1648"
+    },
+    {
+      "author_login": "Akasurde",
+      "quote": "Fixes #1465",
+      "issue_number": 1465,
+      "issue_url": "https://github.com/pallets/flask/issues/1465",
+      "pr_number": 1588,
+      "pr_url": "https://github.com/pallets/flask/pull/1588"
+    },
+    {
+      "author_login": "RaHus",
+      "quote": "Is the above patch on the right track?",
+      "issue_number": 1828,
+      "issue_url": "https://github.com/pallets/flask/issues/1828",
+      "pr_number": 1848,
+      "pr_url": "https://github.com/pallets/flask/pull/1848"
+    },
+    {
+      "author_login": "RaHus",
+      "quote": "re #266",
+      "issue_number": 266,
+      "issue_url": "https://github.com/pallets/flask/issues/266",
+      "pr_number": 1843,
+      "pr_url": "https://github.com/pallets/flask/pull/1843"
+    },
+    {
+      "author_login": "ameyapandilwar",
+      "quote": "Fix for #1915",
+      "issue_number": 1915,
+      "issue_url": "https://github.com/pallets/flask/issues/1915",
+      "pr_number": 1918,
+      "pr_url": "https://github.com/pallets/flask/pull/1918"
+    },
+    {
+      "author_login": "alexyer",
+      "quote": "Fix for #1919",
+      "issue_number": 1919,
+      "issue_url": "https://github.com/pallets/flask/issues/1919",
+      "pr_number": 1920,
+      "pr_url": "https://github.com/pallets/flask/pull/1920"
+    },
+    {
+      "author_login": "alexwlchan",
+      "quote": "Fixing the debugger seems to be a single-line change:",
+      "issue_number": 1989,
+      "issue_url": "https://github.com/pallets/flask/issues/1989",
+      "pr_number": 994,
+      "pr_url": "https://github.com/pallets/werkzeug/pull/994"
+    },
+    {
+      "author_login": "dawranliou",
+      "quote": "Hi guys, could you review my commit 486ed09? Thanks!",
+      "issue_number": 434,
+      "issue_url": "https://github.com/pallets/flask/issues/434",
+      "pr_number": 1888,
+      "pr_url": "https://github.com/pallets/flask/pull/1888"
+    },
+    {
+      "author_login": "tullyrankin",
+      "quote": "#2261",
+      "issue_number": 2261,
+      "issue_url": "https://github.com/pallets/flask/issues/2261",
+      "pr_number": 2293,
+      "pr_url": "https://github.com/pallets/flask/pull/2293"
+    },
+    {
+      "author_login": "hendrikmakait",
+      "quote": "Resubmit for #2265 (git issues)",
+      "issue_number": 2265,
+      "issue_url": "https://github.com/pallets/flask/issues/2265",
+      "pr_number": 2297,
+      "pr_url": "https://github.com/pallets/flask/pull/2297"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "afzal442",
+      "quote": "hi @ThiefMaster, I'd like to contribute here.",
+      "issue_number": 4333,
+      "issue_url": "https://github.com/pallets/flask/issues/4333",
+      "outcome": "No PR or assignment followed; issue closed by davidism merging Yourun-proger PR #4348"
+    },
+    {
+      "author_login": "darshang99",
+      "quote": "hey, is this still open I'm a beginner I would like to work on it.",
+      "issue_number": 4333,
+      "issue_url": "https://github.com/pallets/flask/issues/4333",
+      "outcome": "Commented after PR #4348 was already open; no PR from him, issue closed by merging #4348"
+    },
+    {
+      "author_login": "Rohan-Salwan",
+      "quote": "Fix after_this_request fails with a meaningless error when used outside request context",
+      "issue_number": 4333,
+      "issue_url": "https://github.com/pallets/flask/issues/4333",
+      "outcome": "PR #4334 closed unmerged 2021-11-15; superseded by PR #4348"
+    },
+    {
+      "author_login": "Akasurde",
+      "quote": "Fixes #1465",
+      "issue_number": 1465,
+      "issue_url": "https://github.com/pallets/flask/issues/1465",
+      "outcome": "PR #1584 closed unmerged same day, replaced by his PR #1588 (merged 2016-01-27 by kennethreitz, issue already closed 2015-10-31)"
+    },
+    {
+      "author_login": "shubhamoli",
+      "quote": "As per issue #1919, documentation for installing **virtualenv** via **easy_install** has been successfully removed from **docs/installation.rst** file.",
+      "issue_number": 1919,
+      "issue_url": "https://github.com/pallets/flask/issues/1919",
+      "outcome": "PR #1927 closed unmerged within a day; alexyer PR #1920 merged instead"
+    },
+    {
+      "author_login": "akohli96",
+      "quote": "I could have a crack at it.",
+      "issue_number": 2243,
+      "issue_url": "https://github.com/pallets/flask/issues/2243",
+      "outcome": "PR #2262 closed unmerged 2017-04-29 after charset-support discussion; issue closed 2017-05-12 by davidism without that PR"
+    },
+    {
+      "author_login": "omarkhd",
+      "quote": "And what did he decide? I'd be glad to start contributing with some code.",
+      "issue_number": 1289,
+      "issue_url": "https://github.com/pallets/flask/issues/1289",
+      "outcome": "No PR; told to ping mitsuhiko on IRC for a decision, issue later closed by mitsuhiko as a Werkzeug issue"
+    },
+    {
+      "author_login": "matheuspoleza",
+      "quote": "@KWinston can I take this solution? Its the better way to solve the problem?",
+      "issue_number": 1289,
+      "issue_url": "https://github.com/pallets/flask/issues/1289",
+      "outcome": "Permission granted in thread and he replied he would do it, but no PR followed; issue closed redirected to Werkzeug"
+    },
+    {
+      "author_login": "ferbecab03",
+      "quote": "@mitsuhiko : Is the proposed solution ok to implement?",
+      "issue_number": 1289,
+      "issue_url": "https://github.com/pallets/flask/issues/1289",
+      "outcome": "No PR; maintainer said he did not understand the proposed solution, issue closed redirected to Werkzeug"
+    },
+    {
+      "author_login": "kirantambe",
+      "quote": "Removed import of simplejson since it will always result in an error.",
+      "issue_number": 1911,
+      "issue_url": "https://github.com/pallets/flask/issues/1911",
+      "outcome": "Cross-repo PR pallets/itsdangerous#63 closed unmerged; Flask issue closed by davidism direct commit, then reopened by untitaker"
+    },
+    {
+      "author_login": "sahildua2305",
+      "quote": "So what's the next step with this now? I'd love to dive into this.",
+      "issue_number": 1911,
+      "issue_url": "https://github.com/pallets/flask/issues/1911",
+      "outcome": "No PR on #1911 followed; issue reopened/discussed and finally closed by davidism 2017-05-22 without his PR"
+    },
+    {
+      "author_login": "dradetsky",
+      "quote": "I sorta don't want to submit a PR inasmuch as it's almost no work to make the required change",
+      "issue_number": 2261,
+      "issue_url": "https://github.com/pallets/flask/issues/2261",
+      "outcome": "Reporter declined maintainer invitation to submit the docs PR; tullyrankin PR #2293 merged instead"
+    }
+  ],
+  "steps": [
+    "Periksa apakah perbaikan sebenarnya di repo Pallets lain: debugger di pallets/werkzeug (#1989 PR werkzeug#994 oleh alexwlchan, digabung untitaker), import simplejson di pallets/itsdangerous (#1911), dan EnvironHeaders/Content-Length di Werkzeug (#1289) — membuka PR di Flask untuk ketiganya gagal/tertutup.",
+    "Jangan menunggu assignment; langsung kirim PR kecil yang menautkan fixes #N, atau posting patch-mu di issue dulu bila ragu — di #1828 RaHus memposting patch di komentar dan mitsuhiko langsung meminta 'Can you send a pull request?' lalu menggabungkannya.",
+    "Untuk issue docs (mayoritas sampel), kerjakan file dan kalimat persis yang diarahkan maintainer di utas: docs/patterns/distribute.rst di #1465, satu kalimat tentang ekstensi server-side session di quickstart #434 (jangan tautkan satu ekstensi tertentu), dan seksi 'Caution' di CONTRIBUTING.rst di #2029.",
+    "Ikuti template PR Flask: isi checklist CHANGES.rst dan jalankan pre-commit/pytest-tox seperti terlihat di PR #4348, dan tulis '- fixes #4333' eksplisit agar penutupan otomatis jelas.",
+    "Cek PR terbuka lain sebelum mulai dan setelah maintainer diam: balapan duplikat menutup PR #1927 (#1919), #4334 (#4333), dan #2294 (#2265, lalu di-resubmit bersih sebagai #2297); bila maintainer menanyakan keputusan semantik (charset JSON #2243, content-length kosong #1289), selesaikan keputusan itu di utas dulu — klaim yang menunggu keputusan core di kedua issue itu tidak pernah menjadi PR yang digabung.",
+    "Bila fix berupa satu baris yang sudah kamu buktikan di fork/commit (pola alexwlchan #1989), sebutkan commit itu di issue dan minta diarahkan ke repo yang benar, karena maintainer di sana yang akan menggabungkan PR-nya."
+  ],
+  "caveats": "Sampel-label lama: total 'good first issue' tutup 36, diambil 20 terbaru berdasarkan updated desc; yang terbaru #4333 (2022-01-07) dan 19 lainnya terakhir aktif 2020-11-14 atau lebih lama, dengan label historis 'beginner friendly' yang diganti nama — jadi pola ini mencerminkan era 2015-2022, bukan praktik 2026. Pencarian label starter/help wanted gagal 403 karena kuota search API bersama habis (30/menit) setelah 7 label pertama (enam label lain total 0), sehingga tidak terverifikasi apakah ada issue starter/help wanted yang lebih baru di luar 20 ini. author_association yang tersedia adalah snapshot API saat pengambilan, bukan status persis saat kejadian lampau, dan asosiasi mitsuhiko/untitaker tampil CONTRIBUTOR meski peran merge/close mereka sebagai maintainer terbukti dari timeline. PR pallets/flask#2057 (#2029) kini berpenulis 'ghost' (akun terhapus) sehingga pelakunya sahildua2305 dari komentar tidak dicantumkan di successful_claims. PR lintas-repo werkzeug#994 dan itsdangerous#63 dihitung secara semantik dari timeline cross-reference, bukan PR Flask."
+}

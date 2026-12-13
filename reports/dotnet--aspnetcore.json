@@ -1,0 +1,143 @@
+{
+  "version": 4,
+  "repo": "dotnet/aspnetcore",
+  "sample_scope": "Labelled (bukan fallback): Search API `repo:dotnet/aspnetcore is:issue is:closed` per label, sort updated desc, per_page=20, pace 2.2s + retry 403. Total_count: good first issue=242, help wanted=608, good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter=0. Union labelled=35 (>=8) sehingga diambil 20 union terbaru (updated 2026-05-21 s.d. 2026-10-20); ke-20 berlabel help wanted, hanya 5 juga good first issue (#45096, #33105, #62273, #8530, #44535). Per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference di repo ini.",
+  "sampled_issue_numbers": [34288, 50888, 48613, 45096, 63084, 33105, 6326, 59042, 66338, 5523, 54698, 63862, 39357, 42949, 16880, 62273, 8530, 18163, 49181, 44535],
+  "confidence": "medium",
+  "narrative": "Pola dominan: PR langsung tanpa reservasi, sering paralel, lalu core menutup pada menit yang sama dengan merge PR pemenang — klaim komentar dan assign tidak mengunci apa pun. Bukti claim->PR->merge terminal dengan quote di issue hanya 4: AbdelrahmanHassan131 pada #59042 (PR #64859 merged halter73 2026-08-06), ldsenow pada #54698 (PR #63856 merged Youssef1313 2026-07-27 setelah PR MattyLeslie #55836 closed tanpa merge dan berbulan-bulan tanpa feedback), akshay-zz pada #63862 (PR pertama #64031 closed tanpa merge, PR kedua #64457 merged Youssef1313), dan Porozhniakov pada #49181 (mengambil alih dari fvoronin yang di-assign 2024-01-09 tetapi PR #52571-nya closed tanpa merge; PR #67249 merged BrennanConroy setelah BrennanConroy berkata 'Sure, open a PR.'). Sejumlah PR merged terminal lain tidak punya komentar klaim penulisnya di issue sehingga dikeluarkan dari successful_claims: kubaflo #45096/#65573 dan #16880/#65590, Arul1998 #63084/#67939 (menggantikan draft naeemaei #63475 yang closed tanpa merge), surya3655 #6326/#67988, mahdiaghtaee #42949/#67481 (menggantikan pengklaim GrantTotinov #66453 yang closed tanpa merge). Klaim gagal/stuck menonjol: BekAllaev #50888 (PR #67730 dan pendahulunya siyandand1 #56647 sama-sama closed tanpa merge; issue berassignee reporter/core JamesNK sejak 2023 lalu ditutup not_planned danroth27), cryptologicpsy dan Nabil-Alansari #45096 tanpa PR merged (pemenangnya kubaflo; PR Bellambharath #65869 masih open, PR MohamedOthman1 #66409 closed tanpa merge), Vinoth2562000 #18163 (PR #67396 closed tanpa merge pada hari yang sama issue ditutup ilonatommy sebagai resolved oleh kerja core #59903/#61151, bukan PR-nya), JayArrowz #48613 (PR #67551 closed tanpa merge 2026-11-12 setelah issue ditutup duplicate ke #10953), imparikshith #8530 tanpa PR lalu BrennanConroy menutup 'no actionable work' karena HealthCheckOptions memang sudah bisa dikonfigurasi via DI, dan Avinash-Sahani #44535 (di-assign 2025-10-05, tanpa PR merged; PR parsial KitKeen #66358 dan EduardF1 #66532-lah yang berujung penutupan yang sempat di-reopen). Penutupan tanpa PR terminal juga umum: #34288 diverifikasi kontributor KristofferStrube sudah fixed sejak .NET 7 lalu ditutup oroztocil sembilan bulan kemudian; #62273 ditutup completed bersama merge PR docs saijayanth41 #66651 dan EduardF1 #66922 sementara enam PR implementasi paralel (mohaimenDev, csa7mdm, Bellambharath, selcukgural, minaxi98, KitKeen) closed tanpa merge; #66338 ditutup not_planned/by-design oleh Youssef1313 dan PR mete0rfish #67456 closed tanpa merge; #33105 ditutup not_planned karena analyzer di-deprecate di .NET 10/dihapus di .NET 11 dan tiga PR (Silverdark, luissena, KitKeen) tidak merged; #5523 ditutup completed oleh javiercn dengan kesimpulan formatting saat binding tidak bisa dilakukan framework dengan baik; #39357 ditutup not_planned karena DevServer di-deprecate. Dikeluarkan dari klaim sukses: core self-merge IEvangelist (MEMBER, merged_by dirinya sendiri) PR #57369 pada #44535, dan PR#1 glennc pada #44535 yang merupakan cross-reference lintas-repo palsu. Reporter-fix terminal tidak ditemukan: upaya reporter ts46235 #16880 (PR #17038) ditolak arahnya oleh Tratcher/pranavkm dan penyelesaian datang 2026 dari kubaflo. Bot tidak pernah claim/assign yang berhasil: ghost hanya komentar triage milestone, github-actions[bot] hanya ringkasan triage pada #66338, dotnet-policy-service[bot] hanya komentar kandidat kontribusi pada #62273, dan Copilot yang di-assign pada #44535 PR-nya #62179 closed tanpa merge.",
+  "how_take": {
+    "claim": "Klaim komentar ('I would like to work on this', 'Can I take a look') tidak mereservasi issue dan tidak mencegah PR paralel: pada #45096 cryptologicpsy dan Nabil-Alansari mengklaim tanpa PR merged; pada #62273 delapan PR paralel dibuka untuk issue yang sama. Yang mendapat respons core biasanya yang sudah membawa PR atau rencana file konkret (AbdelrahmanHassan131 #59042, akshay-zz #63862 direspons captainsafia 'PRs welcome!').",
+    "assign": "Assign jarang dan sering basi/untuk core: dari 20 timeline sampel event assigned hanya muncul pada #50888 (ke JamesNK, reporter sekaligus MEMBER, 2023), #5523 (core pranavkm/javiercn/oroztocil), #54698 (Youssef1313 self-assign 2026-07-14, dua minggu sebelum ia me-merge PR ldsenow), #16880 (pranavkm lalu di-unassign), #49181 (fvoronin 2024, tidak pernah di-unassign tetapi diambil alih Porozhniakov 2026), dan #44535 (rantai blouflashdb -> abc516 -> Copilot -> ShirAvneri -> Avinash-Sahani). Assignee akhir kosong pada 16/20 issue.",
+    "pr": "Buka PR dari fork langsung ke dotnet/aspnetcore yang mereferensikan issue (banyak PR pemenang berformat 'Fixes #xxxx' dengan checklist Contributor Guide/Code of Conduct); PR pertama yang benar dan lolos review/CI yang di-merge core, PR paralel lain closed tanpa merge pada batch penutupan yang sama (#62273, #8530, #42949). Untuk API publik baru wajib API review: pada #49181 halter73 memberi diff API Approved (ShortCircuitAttribute + IShortCircuitMetadata) dan ghost mengingatkan perubahan reference-assembly serta penunjukan champion.",
+    "close": "Issue umumnya ditutup core/merger pada timestamp yang sama dengan merge (BrennanConroy, Youssef1313, halter73, ilonatommy, kotlarmilos, cincuranet), atau ditutup manual core sebagai not_planned/by-design/duplicate/no-actionable (danroth27, oroztocil, javiercn) meski state_reason kadang 'completed' untuk penutupan yang sebenarnya parsial/sudah-fixed (#34288, #5523, #18163). PR merged parsial pada umbrella #44535 sempat menutup lalu di-reopen ilonatommy ('partial fix PR closed it by mistake') sebelum ditutup mikekistler."
+  },
+  "successful_claims": [
+    {
+      "author_login": "AbdelrahmanHassan131",
+      "quote": "I would like to contribute this fix and submit a pull request.",
+      "issue_number": 59042,
+      "issue_url": "https://github.com/dotnet/aspnetcore/issues/59042",
+      "pr_number": 64859,
+      "pr_url": "https://github.com/dotnet/aspnetcore/pull/64859"
+    },
+    {
+      "author_login": "ldsenow",
+      "quote": "Hi, i have created a PR for this environment passing issue. Are you able to give some feedback?",
+      "issue_number": 54698,
+      "issue_url": "https://github.com/dotnet/aspnetcore/issues/54698",
+      "pr_number": 63856,
+      "pr_url": "https://github.com/dotnet/aspnetcore/pull/63856"
+    },
+    {
+      "author_login": "akshay-zz",
+      "quote": "I would like take this issue.",
+      "issue_number": 63862,
+      "issue_url": "https://github.com/dotnet/aspnetcore/issues/63862",
+      "pr_number": 64457,
+      "pr_url": "https://github.com/dotnet/aspnetcore/pull/64457"
+    },
+    {
+      "author_login": "Porozhniakov",
+      "quote": "Can I make a new PR to finish the work?",
+      "issue_number": 49181,
+      "issue_url": "https://github.com/dotnet/aspnetcore/issues/49181",
+      "pr_number": 67249,
+      "pr_url": "https://github.com/dotnet/aspnetcore/pull/67249"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "BekAllaev",
+      "quote": "I'd like to pick this up and finish it",
+      "issue_number": 50888,
+      "issue_url": "https://github.com/dotnet/aspnetcore/issues/50888",
+      "outcome": "PR #67730 (part 1 rename s_) closed tanpa merge 2026-09-11, seperti pendahulu siyandand1 #56647; issue yang di-assign ke JamesNK sejak 2023 ditutup danroth27 sebagai not_planned 2026-10-19."
+    },
+    {
+      "author_login": "cryptologicpsy",
+      "quote": "Hi! I'd like to work on this issue.",
+      "issue_number": 45096,
+      "issue_url": "https://github.com/dotnet/aspnetcore/issues/45096",
+      "outcome": "Tanpa PR darinya; penetapan masalahnya (GetHashCode null) dikerjakan kubaflo lewat PR #65573 yang merged 2026-10-12, sementara PR paralel Bellambharath #65869 masih open dan MohamedOthman1 #66409 closed tanpa merge."
+    },
+    {
+      "author_login": "Nabil-Alansari",
+      "quote": "Hi, I'd like to work on this issue. I'll investigate it and try to submit a PR.",
+      "issue_number": 45096,
+      "issue_url": "https://github.com/dotnet/aspnetcore/issues/45096",
+      "outcome": "Klaim 2026-09-09 tanpa PR; issue ditutup ilonatommy lewat merge PR kubaflo #65573 pada 2026-10-12."
+    },
+    {
+      "author_login": "fvoronin",
+      "quote": "I'm interested in doing this. Can I take a look and submit a PR on that issue?",
+      "issue_number": 49181,
+      "issue_url": "https://github.com/dotnet/aspnetcore/issues/49181",
+      "outcome": "Di-assign JamesNK 2024-01-09 dan PR #52571 dibuka, tetapi PR itu closed tanpa merge 2024-06-06; danirzv yang menawarkan diri diarahkan ke PR yang sudah ada itu. Fitur selesai lewat takeover Porozhniakov #67249 yang merged 2026-06-19."
+    },
+    {
+      "author_login": "danirzv",
+      "quote": "If anyone else is not working on it, im interested to work it out, may i send a PR?",
+      "issue_number": 49181,
+      "issue_url": "https://github.com/dotnet/aspnetcore/issues/49181",
+      "outcome": "Dijawab fvoronin bahwa PR #52571 sudah ada; tidak ada PR darinya dan PR tersebut akhirnya closed tanpa merge."
+    },
+    {
+      "author_login": "GrantTotinov",
+      "quote": "I’d like to take this issue.",
+      "issue_number": 42949,
+      "issue_url": "https://github.com/dotnet/aspnetcore/issues/42949",
+      "outcome": "PR #66453 closed tanpa merge 2026-07-08; PR paralel mahdiaghtaee #67481 yang merged oleh cincuranet pada hari yang sama menutup issue (docs-only ActionLink/PageLink)."
+    },
+    {
+      "author_login": "mete0rfish",
+      "quote": "I’ve submitted a PR that I think may resolve this issue. I’d appreciate any feedback.",
+      "issue_number": 66338,
+      "issue_url": "https://github.com/dotnet/aspnetcore/issues/66338",
+      "outcome": "PR #67456 closed tanpa merge; Youssef1313 menutup issue sebagai by-design (mengutip JSON Schema draft 2020-12 bahwa omission AdditionalProperties setara empty schema) dan menyarankan transformer."
+    },
+    {
+      "author_login": "imparikshith",
+      "quote": "Hi, I'm interested in this issue.",
+      "issue_number": 8530,
+      "issue_url": "https://github.com/dotnet/aspnetcore/issues/8530",
+      "outcome": "Tanpa PR; BrennanConroy menutup issue 2026-06-29 sebagai tidak ada pekerjaan actionable karena HealthCheckOptions sudah dapat dikonfigurasi via DI, dan tiga PR paralel 2026 (KitKeen, SamoanProgrammer, bsallesp) closed tanpa merge."
+    },
+    {
+      "author_login": "Avinash-Sahani",
+      "quote": "@JamesNK  I will start working on this",
+      "issue_number": 44535,
+      "issue_url": "https://github.com/dotnet/aspnetcore/issues/44535",
+      "outcome": "Di-assign JamesNK 2025-10-05 setelah Copilot dan ShirAvneri; tanpa PR merged darinya. Penutupan akhir datang dari merge parsial KitKeen #66358 dan EduardF1 #66532, yang sempat di-reopen ilonatommy karena 'partial fix PR closed it by mistake'."
+    },
+    {
+      "author_login": "JayArrowz",
+      "quote": "feat: Add EditForm.SubmitAsync for programmatic form submission",
+      "issue_number": 48613,
+      "issue_url": "https://github.com/dotnet/aspnetcore/issues/48613",
+      "outcome": "Quote berupa judul PR-nya sendiri (tidak ada komentar klaim di issue); PR #67551 closed tanpa merge 2026-11-12 setelah oroztocil menutup issue sebagai duplicate dari #10953."
+    },
+    {
+      "author_login": "Vinoth2562000",
+      "quote": "Expose a parameter of ShouldMatch for <NavLink />",
+      "issue_number": 18163,
+      "issue_url": "https://github.com/dotnet/aspnetcore/issues/18163",
+      "outcome": "Quote berupa judul PR-nya sendiri (tidak ada komentar klaim di issue); PR #67396 closed tanpa merge pada 2026-06-24 dan ilonatommy menutup issue sebagai resolved oleh NavLink.ShouldMatch protected virtual dari PR core #59903/#61151."
+    }
+  ],
+  "steps": [
+    "Sebelum menyentuh kode, baca seluruh timeline CROSS_REFERENCED issue itu: pada #62273 sudah ada delapan PR paralel dan pada #8530 empat PR, semuanya closed tanpa merge — klaim lisan tidak mengunci siapa pun, jadi nilai dari pendekatan PR mana yang belum pernah dicoba atau yang sudah dijawab core di komentar penutup.",
+    "Verifikasi dulu issue masih actionable di main terkini: #34288 sudah fixed sejak .NET 7 (diverifikasi KristofferStrube dengan repro Blazor WASM lintas versi), #8530 dijawab sudah bisa via services.Configure<HealthCheckOptions>, dan #66338 dijawab by-design via spec JSON Schema — PR yang mengabaikan jawaban ini (mete0rfish #67456, tiga PR #8530) closed tanpa merge.",
+    "Kerjakan di area path yang ditunjuk thread dan buka PR langsung ke dotnet/aspnetcore dengan 'Fixes #xxxx': FieldIdentifier.GetHashCode di src/Components/Forms untuk #45096, IInvocationBinder/HubConnection di src/SignalR/clients/csharp untuk #63084, OpenApiDocumentService.cs (ditunjuk captainsafia) untuk #59042, dan targets GetDocumentInsider/Microsoft.Extensions.ApiDescription.Server untuk #54698 — sertakan test regresi area terkait seperti pada #59042 dan #6326 (BindConverter NumberStyles.Float).",
+    "Untuk perubahan API publik, lewati API review sebelum PR dianggap siap: pada #49181 ghost dan halter73 mensyaratkan diff reference-assembly, dampak pengguna, dan champion dari API Review group; PR fvoronin #52571 yang stuck sejak 2024 akhirnya hanya selesai lewat PR baru Porozhniakov setelah BrennanConroy menjawab pertanyaan statusCode yang menggantung.",
+    "Jangan bergantung pada assign: bila issue berassignee core/reporter (JamesNK #50888 sejak 2023) atau pengklaim lama yang PR-nya stuck (fvoronin #49181, Avinash-Sahani #44535), tanyakan takeover secara eksplisit di issue seperti pola Porozhniakov ('Can I make a new PR to finish the work?') dan BekAllaev #50888 — tetapi sadari takeover tanpa merge tetap kalah oleh penutupan core.",
+    "Harapkan merger sekaligus penutup adalah core yang sama pada menit yang sama (halter73, Youssef1313, BrennanConroy, ilonatommy, cincuranet) dan siapkan PR tetap hijau/rebase-able berbulan-bulan: ldsenow #63856 membuka PR 2025-09-28 dan baru merged 2026-07-27 setelah mengeluh tidak ada feedback manusia — PR yang dibiarkan draft/stuck seperti naeemaei #63475 dan Bellambharath #65869 (#45096, masih open) kalah oleh PR paralel yang siap."
+  ],
+  "caveats": [
+    "Search API sempat HTTP 403 secondary rate-limit pada label awal (good-first-issue, beginner-friendly) dan di-retry dengan backoff >=2.2s sebelum total_count=0 dilaporkan; total_count label selain good first issue=242 dan help wanted=608 tetap diperlakukan hati-hati, tetapi union labelled yang teramati jelas >=8 sehingga fallback tidak terpicu.",
+    "Status core disimpulkan semantik dari peran teramati (merged_by/closed_by berulang, author_association MEMBER, assigner, API-review champion), bukan dari API membership: yang dikeluarkan sebagai core/resolver antara lain JamesNK, danroth27, BrennanConroy, Youssef1313, halter73, ilonatommy, kotlarmilos, cincuranet, oroztocil, javiercn, captainsafia, mkArtakMSFT, ghost/github-actions[bot] sebagai bot triage. IEvangelist pada #44535 dikeluarkan sebagai self-merge MEMBER; bila klasifikasi core untuk figur ambigu (mis. KristofferStrube CONTRIBUTOR pada #34288 yang memverifikasi fix) keliru, narasi tetap tidak berubah karena ia bukan penulis PR merged.",
+    "Cross-reference lintas-repo disaring manual: PR #1 glennc pada #44535 adalah PR repo lain yang ter-fetch sebagai dotnet/aspnetcore#1 (Initial checkin 2014) sehingga dikeluarkan; PR #21678 guardrex pada #5523 dan PR #108484 fwph pada #44535 mengembalikan 404 (transferred/deleted) dan hanya keterangannya dari timeline yang dipakai. Hanya PR di dotnet/aspnetcore yang dihitung sebagai klaim.",
+    "Lima PR merged terminal tanpa komentar klaim di issue (kubaflo #65573/#65590, Arul1998 #67939, surya3655 #67988, mahdiaghtaee #67481) plus dua PR docs merged pada #62273 (saijayanth41 #66651, EduardF1 #66922) tidak dimasukkan ke successful_claims karena skema mensyaratkan quote verbatim dari issue; keberhasilan mereka adalah bukti pola PR-first tanpa klaim, bukan bukti klaim formal diperlukan. PR parsial merged pada umbrella #44535 (blouflashdb empat PR setelah di-assign, KitKeen #66358, EduardF1 #66532) juga dikeluarkan dari successful_claims karena tidak menutup issue secara terminal.",
+    "Sampel newest-updated sangat miring ke batch penutupan Mei-Oktober 2026 atas issue backlog 2018-2026 (hanya 5/20 berlabel good first issue, sisanya help wanted saja), sehingga pola 'delapan PR paralel lalu closed serentak' pada #62273/#8530 dan penutupan menit-sama-dengan-merge lebih mencerminkan pembersihan backlog core pada periode itu daripada laju tipikal issue baru.",
+    "state_reason tidak selalu harfiah: beberapa issue beralasan completed padahal ditutup sebagai sudah-fixed-sejak-lama (#34288), resolved oleh PR core sebelumnya (#18163), atau kesimpulan desain (#5523); pembacaan outcome di laporan ini mengikuti isi komentar penutup dan status PR, bukan field state_reason semata."
+  ]
+}

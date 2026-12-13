@@ -1,0 +1,113 @@
+{
+  "version": 4,
+  "repo": "renovatebot/renovate",
+  "sample_scope": "Search API per label (repo:renovatebot/renovate is:issue is:closed, sort updated desc, per_page=20, pace 2.2s, retry 403): 'good first issue'=3, 'good-first-issue'=0, 'beginner-friendly'=0 (retry terpisah setelah 403 awal habis), 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=304 (20 teratas diambil). Union=23, tanpa fallback closed-overall. Sampel = 20 union terbaru menurut updated_at (updated 2026-10-23 s.d. 2026-12-12; issue jauh lebih tua, mis. #6508 dari 2020). Per issue dibaca: semua komentar (paginasi), timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-referenced di repo ini.",
+  "sampled_issue_numbers": [
+    10616,
+    24663,
+    6508,
+    37211,
+    47274,
+    10867,
+    24138,
+    44497,
+    43889,
+    42989,
+    42987,
+    42586,
+    42519,
+    42239,
+    42188,
+    42102,
+    41815,
+    41814,
+    41497,
+    41334
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di renovatebot/renovate adalah PR-first tanpa klaim/assign yang mengikat: dari 20 issue tertutup tersampel, mayoritas PR yang di-merge datang dari penulis yang tidak pernah berkomentar klaim di issue (mis. youdie006 #44522 untuk #44497, mithilkatkoria #45552 untuk #42989, pierluigilenoci #42880 untuk #42586, enomoto #42303 untuk #42188, relnah #42134 untuk #42102, xionjuan #43400 untuk #41334) dan tanpa event ASSIGNED. Klaim eksplisit 'Can I be assigned?' ada dan kadang menghasilkan assign manual maintainer lalu PR yang sama di-merge (Roshan1299 #43889, MannXo #47274 tanpa assign tercatat), tetapi klaim semacam itu juga kalah oleh silent winner (hocinehacherouf #41815 kalah oleh Will-thom; mithilkatkoria #24663 kalah oleh manish-9245 tiga hari kemudian). Assign yang tercatat justru sering stall: giordano di-assign rarkins di #6508 lalu berhenti, ThomasKoppensteiner meng-unassign dirinya sendiri di #10616 keesokan hari. Gerbang sebenarnya adalah PR yang bisa di-merge maintainer (viceice/jamietanna/secustor/rarkins), bukan kursi assignment; PR yang mandek/dulu kalah ditutup tak-merge (YusufKaya00 #44916 digantikan Sanjay-doppalapudi #45520 di #42239; Will-thom #43572 digantikan loglapa #45575 di #41497; bauglir #29623 ditutup stalebot di #6508). Core self-merge dikeluarkan dari klaim sukses, mis. #42519 diselesaikan PR jamietanna #42891 yang di-merge dirinya sendiri, dan penutupan issue dilakukan maintainer merger lalu diumumkan bot semantic-release github-actions.",
+  "how_take": {
+    "claim": "Klaim berupa komentar sopan eksplisit, bukan bot /assign yang terlihat di sampel: 'Interested in working on this. Can I be assigned?' (MannXo #47274) atau 'could I be assigned to this?' dengan menyebut maintainer (Roshan1299 #43889). Klaim juga bisa berbentuk pernyataan rencana/gali scope (saudademjj #41814 berhasil; hocinehacherouf #41815 rukun detail tetapi kalah silent winner; mithilkatkoria #24663 dan ThomasConway01 #41497 hanya konfirmasi kontrak/scope sebelum PR orang lain merge). Klaim tidak mengunci issue — tidak ada proteksi assignment yang mencegah PR lain merge lebih dulu.",
+    "assign": "Assign bersifat manual oleh maintainer bila terjadi, bukan bot: secustor meng-assign Roshan1299 di #43889 keesokan harinya setelah komentarnya; rarkins meng-assign giordano (#6508) dan ThomasKoppensteiner (#10616). Dua kasus terakhir menunjukkan assign bukan gerbang keberhasilan: giordano stall tanpa PR, ThomasKoppensteiner unassign sendiri esok hari. Sebagian besar dari 20 issue tidak pernah punya event ASSIGNED sama sekali meski PR eksternalnya di-merge. Tidak terlihat deadline rotasi/unassign paksa dalam sampel ini.",
+    "pr": "PR-first dan balapan yang bisa dimenangkan silent winner: banyak PR eksternal di-merge maintainer tanpa komentar klaim penulis di issue (lihat narrative). Kegagalan nyata adalah PR ditutup tak-merge lalu digantikan PR lain — YusufKaya00 #44916 ditutup saat Sanjay-doppalapudi #45520 di-merge untuk #42239; Will-thom #43572 tak-merge sebelum loglapa #45575 merge untuk #41497; PR bauglir #29623 untuk #6508 ditutup stalebot menurut komentar giordano sebelum seri PR stemann (#42994/#42995/#42996/#47699) menyelesaikan. PR yang menang di-merge maintainer tertentu (viceice, jamietanna, secustor), bukan author-merge kecuali core self-merge yang dikeluarkan (#42519).",
+    "close": "Issue ditutup maintainer yang meng-merge (viceice/jamietanna/secustor/rarkins sebagai actor CLOSED) — waktunya berhimpit dengan merge PR — lalu github-actions[bot] semantic-release mengumumkan 'resolved in version …' dan issue di-lock bot belakangan. Jadi 'closed completed' di sampel ini dominan berarti benar selesai via PR ter-merge, bukan bot stale sweep, tetapi #37211 adalah pengecualian panjang: sempat ditutup core PR viceice #37228 pada 2025 lalu reopen/dilanjutkan dan akhirnya ditutup lagi setelah PR mithilkatkoria #46613 di-merge (2026). Reporter-fix murni tidak ditemukan sebagai pola; satu-satunya reporter=PR-author yang jelas adalah core self-merge #42519 (jamietanna) yang dikeluarkan dari successful claims."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Roshan1299",
+      "quote": "Hey @secustor , could I be assigned to this?",
+      "issue_number": 43889,
+      "issue_url": "https://github.com/renovatebot/renovate/issues/43889",
+      "pr_number": 43904,
+      "pr_url": "https://github.com/renovatebot/renovate/pull/43904"
+    },
+    {
+      "author_login": "MannXo",
+      "quote": "Interested in working on this. Can I be assigned?",
+      "issue_number": 47274,
+      "issue_url": "https://github.com/renovatebot/renovate/issues/47274",
+      "pr_number": 47276,
+      "pr_url": "https://github.com/renovatebot/renovate/pull/47276"
+    },
+    {
+      "author_login": "saudademjj",
+      "quote": "I am looking into this and plan to work on a focused implementation for the label-sync check/script so new datasource/manager/platform entries are easier to kee",
+      "issue_number": 41814,
+      "issue_url": "https://github.com/renovatebot/renovate/issues/41814",
+      "pr_number": 42012,
+      "pr_url": "https://github.com/renovatebot/renovate/pull/42012"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "hocinehacherouf",
+      "quote": "Hi, I'd like to work on this feature.\n\nI'm thinking to update `createSingleConfig()` in `tools/docs/schema.ts` to append a \"See also\"\"link to the description of",
+      "issue_number": 41815,
+      "issue_url": "https://github.com/renovatebot/renovate/issues/41815",
+      "outcome": "Klaim/rencana detail tanpa PR/assign dari yang bersangkutan; sesudahnya silent winner Will-thom (#43613) di-merge viceice dan issue ditutup olehnya. Klaim tidak mengunci pekerjaan."
+    },
+    {
+      "author_login": "mithilkatkoria",
+      "quote": "I am interested in implementing this, but want to confirm the public configuration contract before changing the schema. Should the current design still be imple",
+      "issue_number": 24663,
+      "issue_url": "https://github.com/renovatebot/renovate/issues/24663",
+      "outcome": "Hanya konfirmasi kontrak konfigurasi; 3 hari kemudian silent winner manish-9245 (#47101) di-merge viceice. Tidak ada PR/assign atas nama mithilkatkoria di issue ini."
+    },
+    {
+      "author_login": "ThomasConway01",
+      "quote": "I am looking at this one. Before I implement it, can you confirm whether the check should compare every issue reference in the PR closing text against the exist",
+      "issue_number": 41497,
+      "issue_url": "https://github.com/renovatebot/renovate/issues/41497",
+      "outcome": "Klaim/konfirmasi scope lalu janji update, tetapi tidak ada cross-referenced PR atas namanya di timeline; PR Will-thom #43572 ditutup tak-merge dan PR silent loglapa #45575 yang di-merge secustor. Ambiguitas: komentar terima kasihnya menunjukkan ia mungkin terlibat review, bukan penulis PR merge."
+    },
+    {
+      "author_login": "giordano",
+      "quote": "Well, that escalated quickly :slightly_smiling_face: I don't even know where to start from as I'm not familiar at all with renovate code, maybe some guidance on",
+      "issue_number": 6508,
+      "issue_url": "https://github.com/renovatebot/renovate/issues/6508",
+      "outcome": "Di-assign rarkins pada 2023-11-14 setelah bertanya, lalu mengaku tidak tahu mulai dari mana; tidak ada PR darinya dan issue baru selesai bertahun-tahun kemudian lewat seri PR stemann. Assign tanpa eksekusi = stall."
+    },
+    {
+      "author_login": "ThomasKoppensteiner",
+      "quote": "How can we move on with this issue?\r\nWhat is the blocker for parsing and updating dependencies in `gemspec` files?",
+      "issue_number": 10616,
+      "issue_url": "https://github.com/renovatebot/renovate/issues/10616",
+      "outcome": "Di-assign rarkins 2024-12-19 lalu unassign dirinya sendiri keesokan harinya tanpa PR; penyelesaian akhir oleh silent winner JP-Ellis (#44429) dua tahun kemudian."
+    }
+  ],
+  "steps": [
+    "Jangan menaruh asa pada assign: komentar klaim boleh ('Can I be assigned?'), tapi tanpa ASSIGNED pun PR eksternal tetap bisa di-merge — yang menentukan adalah PR yang siap merge, jadi dahulukan membuka PR daripada menunggu assign.",
+    "Hindari @-mention maintainer secara berlebih: github-actions[bot] menegur @mention di #43889 karena mengganggu notifikasi maintainer; sebut nama tanpa @ atau cukup tulis 'could I be assigned to this?' — Roshan1299 tetap di-assign secustor meski ditegur bot.",
+    "Tulis rencana konkret dalam klaim (file/fungsi yang diubah, mis. saudademjj menyebut script label-sync di #41814) — itu yang membedakan klaim sukses dari sekadar konfirmasi scope (mithilkatkoria #24663, ThomasConway01 #41497) yang berakhir digantikan silent winner.",
+    "Jaga PR tetap hidup dan responsif terhadap review maintainer (viceice/jamietanna/secustor): PR mandek berisiko ditutup tak-merge/digantikan PR lain (YusufKaya00 #44916, Will-thom #43572) atau ditutup stalebot (bauglir #29623 di #6508).",
+    "Untuk manager/datasource baru, isi kuesioner new-package-manager dan pecah pekerjaan datasource → versioning → manager sebagai PR terpisah bertahap seperti seri stemann di #6508, diawali arahan maintainer bahwa itu urutan yang diminta.",
+    "Sertakan minimal reproduction repository untuk bug: bot meminta reproduction di #10616 dan diskusi #37211 baru bergerak setelah reproduction publik tersedia — tanpa itu issue/feature mudah stall bertahun-tahun."
+  ],
+  "caveats": [
+    "Skew sampel: ordering updated-desc didominasi gelombang pelabelan 2026-10-23 (labelled events serentak oleh jamietanna di banyak issue) dan issue sangat tua yang baru selesai (#6508 sejak 2020, #10616 sejak 2021, #24663 sejak 2023), jadi sampel bukan kohort newcomer segar.",
+    "Label 'beginner-friendly' sempat exhausted retries karena HTTP 403 rate-limit pada pencarian awal; retry terpisah sesudahnya mengembalikan total=0, dan label lain selain 'help wanted'/'good first issue' semuanya 0 — union praktis didominasi 'help wanted' (304 total, hanya 20 fetched).",
+    "Status core disimpulkan secara behavioral dari author_association MEMBER/COLLABORATOR dan pola author==merged_by/closer, bukan daftar collaborators resmi; rarkins berasosiasi CONTRIBUTOR tetapi perilakunya core (merging/closing/assigning), sehingga PR #37228 oleh viceice (MEMBER) diperlakukan sebagai core dan #37211 diperlakukan sebagai konteks, bukan klaim eksternal.",
+    "Cross-referenced PR lintas-repo (mis. PR di repo reproduksi @haines untuk #37211, PR cucumber untuk #10616) dikeluarkan sebagai bukti PR penyelesaian; hanya PR berhtml_url di renovatebot/renovate yang dihitung.",
+    "Pada #41497, komentar ThomasConway01 'Thanks for the reviews and merging!' ambigu — tidak ada cross-referenced PR atas namanya, jadi ia dicatat sebagai klaim gagal/disuperseded dengan catatan ambiguitas, bukan sukses."
+  ]
+}

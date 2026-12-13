@@ -1,0 +1,220 @@
+{
+  "version": 4,
+  "repo": "milvus-io/milvus",
+  "sample_scope": "GitHub Search API via terminal python3 (PAT_GITHUB, pace 2.2s, retry 403 dengan backoff), repo:milvus-io/milvus is:issue is:closed sort=updated-desc per label beginner: 'good first issue'=141 closed, 'help wanted'=539, 'easy'=1, dan 'good-first-issue'/'beginner-friendly'/'beginner'/'easy pickings'/'first-timers-only'/'starter' masing-masing 0; 20 terbaru berlabel 'good first issue' diambil (labelled >=8 sehingga fallback overall tidak dipakai), lalu per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference se-repo. Cakupan waktu sampel: issue dibuat 2022-06-15 s.d. 2026-07-19, ditutup 2023-09-27 s.d. 2026-11-17.",
+  "sampled_issue_numbers": [
+    47964,
+    25713,
+    26189,
+    50957,
+    50101,
+    51600,
+    50964,
+    17569,
+    44001,
+    44415,
+    25091,
+    30624,
+    27418,
+    27576,
+    26185,
+    39683,
+    34353,
+    22837,
+    26147,
+    33182
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di 20 issue closed terbaru ini BUKAN alur beginner mengerjakan tugas kecil sampai merge, melainkan label 'good first issue' yang ditempel xiaofan-luan/jiaoew1991 pada fitur raksasa (tipe data baru, geospatial, timestamp, rename database, backup RBAC, vector float16) yang sebagian besar berakhir tanpa PR dari pengklaim: dari 20 sampel, klaim yang benar-benar menjadi PR ter-merge dari non-core hanya segelintir (#50964, #17569, #33182, dan #27576 lewat PR diam tasty-gumi), sementara pola terbanyak adalah (1) klaim sopan ditolak diam-diam tanpa assign (#50101 archief2910+jacksonmconrad, #30624 arashmpr, #26147 CaoHaiNam), (2) assign oleh xiaofan-luan lalu hening bertahun-tahun sampai stale[bot] menutup (#26185 lisirrx, #39683 vishgupt, #34353 novertia, #44415 Wangzy455), atau (3) ditutup core sebagai duplikat/already-done (#44001 ditutup zhengbuqian sebagai duplikat #46517, #27418 'duplicate, close for now', #27576 duplikat #43427, #30624 sudah ada di milvus-backup, #25091 sudah teratasi lewat Parquet/pymilvus BulkWriter). Mekanisme assign-nya khas Milvus dan terverifikasi di timeline: kontributor berkomentar meminta assign kepada xiaofan-luan (bukan self-assign; pengecualian langka ashish111333 #44001 dan jon-chuang #22837 yang menulis /assign sendiri), xiaofan-luan membalas '/assign @user', dan sre-ci-robot mengeksekusi ASSIGNED dalam hitungan detik — tetapi assign tidak eksklusif dan tidak pernah kedaluwarsa secara aktif: #27576 menumpuk SasikaSankalana, lizzy-0323, Dbhardwaj99 sekaligus, #44001 menumpuk zhengbuqian/ashish111333/SpadeA-Tang, dan assignee awal hampir selalu xiaofan-luan sendiri sebagai penulis issue. Akibatnya PR pemenang sering datang dari orang yang tidak pernah mengklaim (#33182 atris yang di-assign kalah oleh forsaken628 #33558 yang ter-merge; #27576 ketiga assignee tidak berkontribusi, yang ter-merge #35990 tasty-gumi), dan sebaliknya pengklaim yang di-assign bisa stuck berbulan-bulan dengan PR open tak ter-merge (#50957 BlackPool25, PR #51038 masih open saat issue ditutup stale 2026-10-12) atau PR-nya ter-merge lalu di-revert core (#26189 AyushKashyapII #50711 ter-merge 2026-06-24, di-revert #50767 keesokan harinya). Reporter-fix tidak ditemukan sebagai pola: reporter awal justru tidak muncul lagi (groobyming #26185, nairan-deshaw #39683, liaogulou #34353), dan satu-satunya reporter yang mengerjakan tindak lanjut adalah ghost/#47964 yang PR dokumentasinya dibuka di repo milvus-docs (#3437), bukan di repo ini, lalu issue-nya tetap ditutup stale[bot]. Bot yang berperan nyata ada dua: sre-ci-robot sebagai eksekutor /assign dan merger otomatis mayoritas PR (merged_by), serta stale[bot] sebagai penutup akhir mayoritas sampel yang mangkrak; tidak ditemukan bot auto-assign gaya 'take' seperti di repo lain — pemicu assign selalu komentar manusia, umumnya xiaofan-luan. Gelombang penutup Nov 2026 juga khas: #25713 dan #26189 diberi label 'ready-for-verification' oleh yanliang567 lalu ditutup manual sehari kemudian setelah verifikasi lingkungan (RamanVerma memverifikasi OCI di #25713) atau tanpa komentar penutup sama sekali (#26189, padahal PR-nya sudah di-revert).",
+  "how_take": {
+    "claim": "Komentar sopan yang ditujukan langsung ke maintainer xiaofan-luan, bukan self-assign: 'Can you assign this to me?', 'I'd love to take this one', 'I would like to work on this issue. Can you assign me?' Self-assign '/assign @nama' hanya terjadi pada ashish111333 (#44001) dan jon-chuang ('/assign' #22837); keduanya sama-sama gagal. Klaim tanpa assign dari maintainer berarti tidak ada reservasi apa pun (#50101, #30624 tidak pernah ada event assigned untuk pengklaim).",
+    "assign": "Balasan maintainer '/assign @user' (hampir selalu xiaofan-luan) dieksekusi sre-ci-robot dalam 1-2 detik di timeline (teramati di #44415, #26185, #39683, #34353, #27418, #50957). Assign tidak eksklusif, tidak tunggal (#27576 tiga assignee, #44001 tiga assignee), dan tidak otomatis dicabut saat pengklaim hening — hanya facultatif di-unassign manual seperti jon-chuang di #22837. Penulis issue (biasanya xiaofan-luan) tercatat sebagai assignee sejak awal sehingga daftar assignee bukan bukti siapa yang mengerjakan.",
+    "pr": "PR pemenang non-core di sampel mengikuti pola repo yang sangat spesifik, bukan sekadar 'closes #N': AyushKashyapII #51051 untuk #50964 mengikuti resep #50666 (tambah Shl/Shr ke ArithOpType di pkg/proto/plan.proto, regenerate plan.pb.go dengan protoc, jangan hand-edit; '~' ditulis ulang sebagai x ^ -1 agar tidak perlu executor C++ baru), charleskakumanu #34208 dibatasi retry etcd server-start saja memakai pkg/util/retry (issue #17569 sendiri memperingatkan CompareValueAndSwap tidak boleh di-retry 'no brainer style'), forsaken628 #33558 untuk #33182 hanya menambah semaphore pada CompactionExecutor. Sebaliknya PR yang dibuka tanpa klaim/assign yang jelas (murataslan1 #45927 yang menggabung tiga enhancement sekaligus, gaurav0107 #51141 untuk #50101) closed tanpa merge, dan PR raksasa lintas repo (BlackPool25 #51038 plus milvus-proto/pymilvus) stuck open berbulan-bulan.",
+    "close": "Issue tertutup lewat empat jalur yang semuanya teramati: (a) otomatis oleh sre-ci-robot saat PR 'Closes #N'-nya ter-merge (#50964 oleh #51051); (b) manual oleh core sebagai duplikat/already-fixed (#44001, #27418, #27576, #22837 'float16 and bfloat16 was supported since 2.4.x'); (c) stale[bot] setelah 30 hari tanpa aktivitas — penutup akhir dominan di sampel (#47964, #50101, #50957, #44415, #26185, #39683, #34353, #33182) — yang menandakan klaim mangkrak, bukan selesai; (d) verifikasi massal Nov 2026: yanliang567 memasang label 'ready-for-verification' lalu menutup #25713/#26189 sehari kemudian. PR yang ter-merge lalu di-revert (#26189) membuktikan merge bukan akhir cerita."
+  },
+  "successful_claims": [
+    {
+      "author_login": "AyushKashyapII",
+      "quote": "Hi @xiaofan-luan , I'd love to take this one ,.i implemented the binary bitwise operators (&, |, ^) so I'm already familiar with the full path this touches. The",
+      "issue_number": 50964,
+      "issue_url": "https://github.com/milvus-io/milvus/issues/50964",
+      "pr_number": 51051,
+      "pr_url": "https://github.com/milvus-io/milvus/pull/51051"
+    },
+    {
+      "author_login": "charleskakumanu",
+      "quote": "do we need to add retry for server start or for all operations?\r\nadded server start retry in https://github.com/milvus-io/milvus/pull/34208",
+      "issue_number": 17569,
+      "issue_url": "https://github.com/milvus-io/milvus/issues/17569",
+      "pr_number": 34208,
+      "pr_url": "https://github.com/milvus-io/milvus/pull/34208"
+    },
+    {
+      "author_login": "forsaken628",
+      "quote": "Please take a look. @xiaofan-luan\r\n #33558",
+      "issue_number": 33182,
+      "issue_url": "https://github.com/milvus-io/milvus/issues/33182",
+      "pr_number": 33558,
+      "pr_url": "https://github.com/milvus-io/milvus/pull/33558"
+    },
+    {
+      "author_login": "tasty-gumi",
+      "quote": "Create and describe collections with geospatial fields, enabling both client and server to recognize and process geo fields.\r\n2. Insert geospatial data as paylo",
+      "issue_number": 27576,
+      "issue_url": "https://github.com/milvus-io/milvus/issues/27576",
+      "pr_number": 35990,
+      "pr_url": "https://github.com/milvus-io/milvus/pull/35990"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "BlackPool25",
+      "quote": "Heyyy @xiaofan-luan I would like to solve this issue! Can you assign this to me?",
+      "issue_number": 50957,
+      "issue_url": "https://github.com/milvus-io/milvus/issues/50957",
+      "outcome": "Assign oleh sre-ci-robot setelah /assign xiaofan-luan (2026-07-12) dan PR #51038 dibuka 2026-07-03, tetapi PR tetap open/tidak ter-merge; issue ditutup stale[bot] 2026-10-12."
+    },
+    {
+      "author_login": "archief2910",
+      "quote": "hi @xiaofan-luan if this issue is still open i would like to work on it . can you assign it to me .",
+      "issue_number": 50101,
+      "issue_url": "https://github.com/milvus-io/milvus/issues/50101",
+      "outcome": "Tidak pernah di-assign; PR #51141 oleh gaurav0107 (bukan pengklaim ini) closed tanpa merge 2026-09-22, issue ditutup stale[bot] 2026-08-23."
+    },
+    {
+      "author_login": "jacksonmconrad",
+      "quote": "I'd love to work on this! If it's still open I would appreciate if you could assign it to me! :)",
+      "issue_number": 50101,
+      "issue_url": "https://github.com/milvus-io/milvus/issues/50101",
+      "outcome": "Tidak pernah di-assign dan tidak muncul PR darinya; kalah oleh klaim diam gaurav0107 yang PR-nya juga tidak ter-merge."
+    },
+    {
+      "author_login": "niebayes",
+      "quote": "Is this issue still active? I'd like to take it.",
+      "issue_number": 17569,
+      "issue_url": "https://github.com/milvus-io/milvus/issues/17569",
+      "outcome": "Tidak di-assign, tidak ada PR; yang ter-merge kemudian adalah PR charleskakumanu #34208 (2024) dan issue baru ditutup core 2026-06-24."
+    },
+    {
+      "author_login": "ashish111333",
+      "quote": "/assign @ashish111333",
+      "issue_number": 44001,
+      "issue_url": "https://github.com/milvus-io/milvus/issues/44001",
+      "outcome": "Self-assign via /assign membuat sre-ci-robot meng-assign-nya (2025-10-31), tetapi tidak ada PR; zhengbuqian menutup issue sebagai duplikat #46517 (2026-04-11)."
+    },
+    {
+      "author_login": "Wangzy455",
+      "quote": "Hi, has this task been assigned or completed? I want to try it",
+      "issue_number": 44415,
+      "issue_url": "https://github.com/milvus-io/milvus/issues/44415",
+      "outcome": "Di-assign setelah /assign xiaofan-luan, tidak membuka PR; komentar terakhir 'I'm doing it now' lalu issue ditutup stale[bot] 2025-12-05."
+    },
+    {
+      "author_login": "murataslan1",
+      "quote": "Optimize pattern matching performance by using fnmatch for simple patterns that only contain `%` and `_` wildcards without escape sequences. For complex pattern",
+      "issue_number": 44415,
+      "issue_url": "https://github.com/milvus-io/milvus/issues/44415",
+      "outcome": "Bukan assignee (assignee Wangzy455); PR #45927 (gabungan tiga enhancement) dan #46159 'Closes #44415' sama-sama closed tanpa merge (2025-12-06 dan 2026-03-04); issue sudah ditutup stale[bot] 2025-12-05 sebelum PR bersih dibuka."
+    },
+    {
+      "author_login": "SasikaSankalana",
+      "quote": "Would love to work on this issue. Can you assign me?",
+      "issue_number": 27576,
+      "issue_url": "https://github.com/milvus-io/milvus/issues/27576",
+      "outcome": "Pertama di-assign (2023-10-11) tetapi tidak ada PR darinya; assignee menumpuk tiga orang lalu issue ditutup sebagai duplikat #43427 oleh czs007 (2025-09-23)."
+    },
+    {
+      "author_login": "lizzy-0323",
+      "quote": "I would like to work on this issue, and I have signed up for OSPP 2024 in china.",
+      "issue_number": 27576,
+      "issue_url": "https://github.com/milvus-io/milvus/issues/27576",
+      "outcome": "Di-assign 2024-05-19 tanpa PR darinya; PR geospatial yang muncul dari tasty-gumi/czs007, issue berakhir ditutup duplikat."
+    },
+    {
+      "author_login": "Dbhardwaj99",
+      "quote": "Hey, I would like to work on this as well. I went through the docs and I have a general idea of how to approach this. \r\n\r\nI think I may take some help from [Ela",
+      "issue_number": 27576,
+      "issue_url": "https://github.com/milvus-io/milvus/issues/27576",
+      "outcome": "Di-assign 2024-08-09 tanpa PR darinya; hanya diskusi desain, assignee tidak pernah dibersihkan."
+    },
+    {
+      "author_login": "adetunjii",
+      "quote": "@xiaofan-luan is this a valid issue? Can I be assigned to work on it?",
+      "issue_number": 27418,
+      "issue_url": "https://github.com/milvus-io/milvus/issues/27418",
+      "outcome": "Di-assign 2024-07-01, tidak ada PR, issue ditutup manual xiaofan-luan sebagai 'duplicate, close for now' (2025-10-15)."
+    },
+    {
+      "author_login": "lisirrx",
+      "quote": "Can you assign this issue to me, and I want to have a try.",
+      "issue_number": 26185,
+      "issue_url": "https://github.com/milvus-io/milvus/issues/26185",
+      "outcome": "Di-assign 2023-08-17, tidak ada PR cross-reference sama sekali; issue ditutup stale[bot] 2023-09-27."
+    },
+    {
+      "author_login": "vishgupt",
+      "quote": "I will like to take this issue. Please assign it to me.",
+      "issue_number": 39683,
+      "issue_url": "https://github.com/milvus-io/milvus/issues/39683",
+      "outcome": "Di-assign 2025-02-11, hanya diskusi desain rename database (proxy/meta_cache/etcd), tidak ada PR; ditutup stale[bot] 2025-03-25."
+    },
+    {
+      "author_login": "novertia",
+      "quote": "Sure can I pick this up.",
+      "issue_number": 34353,
+      "issue_url": "https://github.com/milvus-io/milvus/issues/34353",
+      "outcome": "Di-assign 2024-07-21, rangkaian panjang tanya-jawab desain timestamp tanpa PR; ditutup stale[bot] 2025-01-03."
+    },
+    {
+      "author_login": "arashmpr",
+      "quote": "I read the #30605 and I would love to work on this issue. If possible, can you provide some more information for me? As in what files do you think is related to",
+      "issue_number": 30624,
+      "issue_url": "https://github.com/milvus-io/milvus/issues/30624",
+      "outcome": "Tidak pernah muncul event assigned untuknya dan tidak ada PR di repo ini; issue ditutup core 2025-11-28 setelah murataslan1 menunjukkan fitur RBAC sudah ada di repo terpisah milvus-backup."
+    },
+    {
+      "author_login": "jon-chuang",
+      "quote": "/assign",
+      "issue_number": 22837,
+      "issue_url": "https://github.com/milvus-io/milvus/issues/22837",
+      "outcome": "Self-assign /assign (2023-04-01) lalu di-unassign jiaoew1991 2023-07-18 tanpa PR; fitur float16/bf16 selesai lewat puluhan PR core/Writer-X/cydrain dan issue ditutup yanliang567 2024-12-05."
+    },
+    {
+      "author_login": "atris",
+      "quote": "Can I please take this issue up?",
+      "issue_number": 33182,
+      "issue_url": "https://github.com/milvus-io/milvus/issues/33182",
+      "outcome": "Di-assign 2024-05-22, tetapi PR yang ter-merge adalah #33558 milik forsaken628 (pengklaim diam); atris tidak membuka PR."
+    },
+    {
+      "author_login": "AyushKashyapII",
+      "quote": "Hey @xiaofan-luan i would like to work on this could you assign it to me? Will test Milvus against CubeFS's S3 gateway and follow up with findings.",
+      "issue_number": 26189,
+      "issue_url": "https://github.com/milvus-io/milvus/issues/26189",
+      "outcome": "PR #50711 ter-merge 2026-06-24 oleh xiaofan-luan tetapi di-revert core #50767 keesokan harinya ('Reverting per maintainer request'); issue baru ditutup 2026-11-17 dengan label ready-for-verification. Tidak dihitung sukses."
+    },
+    {
+      "author_login": "CaoHaiNam",
+      "quote": "Is this feature implemented or still needed? I can work on it if necessary.",
+      "issue_number": 26147,
+      "issue_url": "https://github.com/milvus-io/milvus/issues/26147",
+      "outcome": "Tidak di-assign; issue sempat ditutup xiaofan-luan karena disalahartikan csv import (padahal export), lalu diarahkan ke milvus-backup, tanpa PR."
+    }
+  ],
+  "steps": [
+    "Saring labelnya dulu: 'good first issue' di Milvus (141 closed; 'help wanted' 539 terpisah) ditempel xiaofan-luan/jiaoew1991 pada fitur sebesar tipe data baru/geospatial/timestamp, jadi baca body issue dan nilai apakah itu slice yang bisa selesai dalam satu PR (model yang berhasil: #50964 bitwise yang jelas dirujuk ke pola #50666, #17569 yang dipersempit ke retry server-start, #33182 semaphore CompactionExecutor). Jika issue meminta tipe field/indeks baru lintas Go+C+++SDK+proto, itu bukan tugas pertama — berkomentar dulu menanyakan slice-nya, jangan langsung klaim.",
+    "Klaim dengan komentar sopan yang menyebut maintainer-nya langsung dan cakupan persis yang akan dikerjakan (model AyushKashyapII di #50964: menyebut sudah mengimplementasikan &/|/^ sebelumnya dan pola shifts yang sama), lalu tunggu balasan '/assign @...' dari xiaofan-luan dan verifikasi event ASSIGNED actor=sre-ci-robot muncul di timeline. Tanpa assign itu, sampel menunjukkan klaim tidak berarti apa-apa (#50101, #30624) — dan sebelum mulai, cek juga siapa assignee yang sudah tertera sejak issue dibuka, karena penulis issue (biasanya xiaofan-luan) sudah terdaftar sebagai assignee.",
+    "Selalu cek tab PR dan timeline CROSS_REFERENCED sebelum menulis kode: pemenang sampel sering orang yang tidak pernah klaim (forsaken628 #33558 mengalahkan assignee atris di #33182; tasty-gumi #35990 di #27576), dan PR duplikat/tertinggal adalah kegagalan terbanyak (#22837 menumpuk puluhan PR float16 dan cherry-pick; #46159 murataslan1 dibuka setelah issue ditutup stale). Satu PR kecil per slice per repo, dengan body 'Closes #N'/'issue: #N' ala repo, bukan satu PR gabungan banyak enhancement seperti #45927.",
+    "Ikuti resep teknis repo per area, bukan cara umum: untuk operator ekspresi tiru #50666 — edit pkg/proto/plan.proto lalu regenerate (dilarang hand-edit plan.pb.go), dan pertimbangkan rewrite di parse-time (x ^ -1 untuk ~) agar tidak menambah executor C++; untuk object storage (pola #26189/#25713) tambahkan konstanta CloudProvider di pkg/objectstorage, paksa path-style/static credential bila provider tidak mendukung virtual-host, dokumentasikan di configs/milvus.yaml, dan uji dengan TestNewMinioClient<Provider> yang di-skip tanpa env; untuk retry etcd gunakan pkg/util/retry tetapi jangan terapkan membabi buta pada CompareValueAndSwap/CompareVersionAndSwap (peringatan eksplisit di #17569).",
+    "Jaga klaim tetap hidup terhadap stale[bot] (30 hari): komentar progres substantif atau '/reopen' seperti yang dilakukan BlackPool25 di #50957 adalah satu-satunya yang menunda penutupan — tetapi itu saja tidak cukup, karena PR raksasa lintas-repo (milvus + milvus-proto UUID=31 + pymilvus) miliknya tetap open dan issue-nya akhirnya ditutup stale; untuk pekerjaan multi-repo, pecah menjadi PR yang bisa ter-merge sendiri-sendiri dan sebutkan dependensinya di issue. Balas komentar maintainer dengan ringkasan CI hijau (model AyushKashyapII di #50964/2026-07-09) alih-alih menunggu.",
+    "Setelah PR ter-merge, verifikasi penutupan issue-nya: bila PR tidak membawa 'Closes #N' yang terbaca sre-ci-robot, issue tidak tertutup otomatis (pelajaran #51600: fix ter-merge via #51774 tanpa baris issue, lalu ditutup manual dengan komentar penjelasan oleh xiaocai2333); bila issue ditutup core dengan label 'ready-for-verification' (gelombang Nov 2026 pada #25713/#26189), jangan anggap merge-mu sudah lolos — #50711 ter-merge lalu di-revert keesokan harinya."
+  ],
+  "caveats": [
+    "Bias sampel berat: '20 terbaru by updated desc' untuk label 'good first issue' didominasi issue lama (dibuat 2022-2024) yang baru ditutup pada 2025-2026 lewat stale/duplicate/ready-for-verification, sehingga sampel menggambarkan nasib akhir fitur raksasa berlabel beginner, bukan jalur kontributor pertama yang sukses pada umumnya; hanya 4 dari 20 issue menghasilkan entri successful_claims non-core, dan dua di antaranya (forsaken628, tasty-gumi) adalah pemenang diam tanpa komentar klaim di issue.",
+    "Core/resolver yang dikeluarkan dari successful_claims: xiaofan-luan (penulis dan closer mayoritas sampel, PR #51904/#51541/#50767), yanliang567 (closer #25713/#26189/#22837), zhagnlu (#25811/#26176/#26194 untuk #25713, ter-merge via sre-ci-robot), yhmo (seluruh PR bulkinsert #25091), czs007/cydrain/cqy123456/chasingegg (puluhan PR float16 #22837 dan geospatial #27576), jiaoew1991, zhengbuqian (closer #44001). Penentuan core dilakukan dari peran berulang sebagai author/assignee/closer/merger di timeline sampel, bukan dari metadata asosiasi keanggotaan GitHub, jadi kontributor tepi seperti Writer-X dan tasty-gumi adalah penilaian hati-hati dari bukti timeline.",
+    "Cross-reference lintas repo menimbulkan nomor PR tabrakan yang bukan PR milvus-io/milvus: #3437 adalah milvus-docs/pull/3437 (untuk #47964), #634/#636/#639 adalah milvus-proto, #3720 adalah pymilvus, #50 adalah conanfiles, #664 adalah milvus-sdk-go. Fetch PR se-repo untuk nomor-nomor itu berbalik 404 atau mengembalikan PR lama tak terkait (mis. milvus#639 tahun 2019 untuk geospatial), sehingga PR lintas repo hanya dicatat dari timeline/komentar issue, tidak dihitung sebagai PR ter-merge di repo ini; status merge PR docs #3437 tidak terverifikasi dari API repo ini.",
+    "Status stuck PR ditentukan dari metadata (state/merged_at) dan timeline, bukan dari isi review thread di dalam PR: PR #51038 (BlackPool25) berstatus open saat dibaca, PR #47202 (amaypatil02, terkait #17569 tetapi untuk issue turunan #47104) juga open, dan alasan reviewer menolak PR kalah (#51141, #45927, #46159, #37417) tidak dibaca per thread, jadi tidak dapat dibedakan apakah penolakan karena kualitas, duplikat, atau scope.",
+    "Label 'good first issue' pada beberapa sampel ditambahkan maintainer bertahun-tahun setelah issue dibuat (mis. #27418 dibuat 2023-09, dilabeli 2024-04; #25713 dilabeli 2023-07-19 oleh jiaoew1991) dan pada #50957/#51600 dilabeli 2026-07 oleh xiaofan-luan sebagai ajakan eksplisit; label saat penutupan bukan bukti issue itu sejak awal dimaksudkan untuk pemula.",
+    "Satu 'keberhasilan' dibatalkan maknanya oleh revert: AyushKashyapII #50711 ter-merge lalu di-revert #50767, sehingga ia sengaja hanya muncul di failed_claims untuk #26189 dan di successful_claims untuk #50964 yang PR-nya (#51051) ter-merge tanpa revert (meski menimbulkan follow-up fix compile #51904 oleh xiaofan-luan). Reporter-fix sebagai pola tidak ditemukan: ghost pada #47964 adalah satu-satunya reporter yang menindaklanjuti, dan PR-nya berada di repo docs terpisah."
+  ]
+}

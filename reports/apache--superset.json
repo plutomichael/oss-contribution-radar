@@ -1,0 +1,218 @@
+{
+  "version": 4,
+  "repo": "apache/superset",
+  "sample_scope": "GitHub Search API via terminal python3 (PAT_GITHUB dari env, tidak dicetak), repo:apache/superset is:issue is:closed sort=updated order=desc per label, pace 2.2s dengan retry 403/429. Sembilan label dicari satu per satu: hanya 'good first issue' yang menghasilkan closed issue (total_count=260); 'good-first-issue', 'beginner-friendly', 'beginner', 'easy', 'easy pickings', 'first-timers-only', 'starter', dan 'help wanted' semuanya total_count=0 (dua label di antaranya sempat 403 empat kali sebelum berhasil). Karena gabungan berlabel jauh di atas 8 (30 distinct di halaman pertama per label), diambil 20 terbaru menurut updated_at desc, tanpa fallback overall. Untuk tiap issue dibaca semua komentar (satu halaman 100 cukup untuk semua), timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees akhir, dan detail tiap PR apache/superset pada cross-reference. Cross-reference dari fork demo (supersetDemo, superset_cognition, devin-ai-integration dsb.) terlihat di timeline dan sengaja dikesampingkan sebagai noise mirror, bukan PR di repo ini — nomor kecil 1-41 pada fetch mentah adalah PR fork tersebut, bukan PR apache/superset.",
+  "sampled_issue_numbers": [
+    35853,
+    44822,
+    36325,
+    42702,
+    42704,
+    42834,
+    36305,
+    42701,
+    33206,
+    35089,
+    42050,
+    37892,
+    33304,
+    40407,
+    40403,
+    40709,
+    41618,
+    24290,
+    41335,
+    35857
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan BUKAN claim→assign→PR, melainkan PR langsung tanpa klaim pendahuluan dan tanpa assign, sering dalam balapan beberapa PR untuk issue yang sama dalam hari yang sama, lalu maintainer memilih pemenang dan menutup/membersihkan sisanya pada momen merge. Direct-PR pemenang tanpa komentar klaim sama sekali terlihat di #42701 (vjymisal0 #42881, dari reporter gkhnelbstn #42755 sendiri ditolak), #36305 (Herestothegamers #42603), #40407 (YinkaMetrics #41617, PR NewFeKim/01zhas/AdarshJ173 ditutup), #41618 (rish106-hub #41731, dua PR pesaing ditutup di menit yang sama), #37892 (RehanIslam09 #41976), #24290 (Pawansingh3889 #39118 setelah issue diam 2023-2026), #42050 (singlaamitesh #42280 mengalahkan upadhyay74aman yang sudah berjanji), dan #36325 (sanyamk23 #43729 menyalip goingforstudying-ctrl #40577 yang 9848 file dan bikash-barnwal #43193). Balapan PR duplikat adalah pola kedua yang sangat kuat: #42702 empat PR dalam 11 hari (MannXo, krishn1301, vjymisal0, bikash-barnwal), #42701 rusackas sendiri berkomentar 'OMG, four PRs opened? That has to be a first. I'll see if I can pick a winner.', #35089 sembilan PR rename yang semuanya kalah dari PR core SIP-216 rusackas, #40407 empat PR, #41618 tiga PR dalam dua hari, #35857 tiga PR BigQuery. Klaim komentar muncul terus-menerus tetapi mayoritas menguap tanpa PR atau PR-nya closed tanpa merged: Roshan1299/Adarsh-mk7 di #44822, manojshetty2004/alok844937-design/LeonxLJX di #36325, achyuth8055/Nareshkumar2583/nireknj/DeeWooo di #37892, Raman-Katiyar/Mady356 di #40709 (terlambat, reporter sudah membuka PR), tysoncung/aditikh-76/sinanshamsudheen/aditisrivastava14 di #36305. Assign GitHub memang ada tetapi jarang dan tidak protektif: hanya enam issue sampel yang punya assign sama sekali (#35853 YousufFFFF, #36305 betodealmeida, #33206 suraj-mandal, #35089 kasiazjc+yousoph, #40403 reedasha, #35857 suraj-mandal); dari enam itu hanya YousufFFFF yang PR-nya akhirnya merged — dan itu pun setelah PR pertama ditutup, PR kedua macet konflik 13 bulan, dan tiga pengklaim baru (LeonxLJX, flimsycelery, theantiz) diarahkan rusackas untuk mereview PR yang ada, bukan mengambil alih. suraj-mandal dua kali di-assign (#33206, #35857) dan dua kali tidak mendarat; reedasha di-assign lalu di-unassign tanpa PR (#40403); assignee core di #36305/#35089 tidak membuka PR penutup. Reporter-fix adalah jalur nyata ketiga: EUbaldiEC memperbaiki heatmap dari issue-nya sendiri #40709→#40738 merged, gkhnelbstn membuka PR untuk issue-nya sendiri #42701 tetapi kalah dari vjymisal0, lucapazz membuka PR timetable #38094 pada issue-nya #37892 tetapi PR itu merged untuk masalah lain (null→N/A) bukan sorting yang ia laporkan, hainenber melaporkan #44822 lalu ikut self-merge #44699 (dikeluarkan sebagai core/resolver). Bot memainkan peran berbeda dari pola 'claim': dosubot[bot] (Dosu) menempel pada hampir setiap issue dengan diagnosis root-cause dan outline fix yang konkret — dan beberapa PR pemenang dibuka 1-2 hari setelah outline itu (anishtilekar #42704, EvanGruhlkey #42834, MannXo #42702 yang mengkonfirmasi Diagnosis Dosu) — sementara devin-ai-integration[bot] hanya muncul di fork demo dan tidak pernah menjadi PR apache/superset. Core self-merge/resolver yang dikeluarkan dari bukti sukses: rusackas #33304→#40908 dan #35089→#41184 (menulis dan merge sendiri, sadpandajoe/rusackas sebagai merger pada PR komunitas adalah pola normal yang sehat), hainenber #44822→#44699. PR macet berjangka panjang yang akhirnya mati adalah pola keempat: #33222/#33230 (2025, closed tanpa merged setelah rusackas memperingatkan risiko won't-fix), #34407 (rsbhatti, 10 bulan), #36792 (YousufFFFF), #36606/#37458/#38213/#40386/#40513/#41957/#41971 di #35089, #40577 (9848 changed files). Secara ringkas: di Superset sampel ini, klaim adalah pengumuman niat yang tidak mengunci apa pun, assign adalah pengecualian yang sering basi, dan kecepatan + ketepatan diagnosislah yang memenangkan issue.",
+  "how_take": {
+    "claim": "Klaim itu satu-dua kalimat dan sering dibalas maintainer dengan arahan, bukan janji reservasi: sadpandajoe di #41618 menulis 'we don't really assign work, so if you see this and want to pick it up, feel free to just open a PR', rusackas di #36325 menjawab 'no need to be assigned, just open a PR', rusackas di #33304 'we'd openly welcome a PR since it's not likely to get prioritized by the usual core contributors'. Klaim paling berguna bila menyebut slice yang spesifik (kksingh000 untuk language-classification half di #44822, disetujui hainenber dengan syarat 'keep targeting main') atau pertanyaan arah yang dijawab singkat sebelum coding (alok844937-design gagal karena pertanyaannya tidak dijawab dan ia diam; kksingh000 sebaliknya menunggu jawaban hainenber lalu langsung membuka PR yang merged). Klaim generik 'I'd like to work on this' / 'Can I be assigned?' tanpa slice ditulis belasan kali di sampel dan hampir selalu menguap, termasuk template salin-tempel LeonxLJX yang muncul identik di #35853 dan #36325.",
+    "assign": "Jangan menunggu assign dan jangan menganggapnya perlindungan: dari 20 issue hanya 6 yang pernah ter-assign, dan dari 6 itu hanya YousufFFFF (#35853) yang akhirnya merged — itupun PR-nya sempat macet konflik 13 bulan sementara tiga orang lain mengklaim ulang. suraj-mandal di-assign dua kali (#33206 oleh rusackas dengan tawaran eksplisit 'I'll happily assign it to you if you want to call dibs on it :D', #35857 oleh msyavuz) dan tidak satu pun PR-nya mendarat; reedasha (#40403) di-assign lalu di-unassign 20 hari kemudian tanpa ada yang menagih. Bila kamu sudah ter-assign, perlakukan itu sebagai label, bukan kunci: tetap buka PR sesegera mungkin dan rebase, karena pengklaim berikutnya tidak dicegah oleh assignee-mu (lihat #35853 September-November 2026).",
+    "pr": "Buka PR fork langsung ke apache/superset:master secepat setelah diagnosis, karena balapan PR dalam hitungan hari adalah norma (empat PR di #42701 dan #42702, tiga di #41618 dalam dua hari, empat di #40407) dan rusackas/sadpandajoe secara eksplisit 'memilih pemenang' lalu menutup PR saingan pada detik merge — PR yang dibuka belakangan tetapi kalah dibersihkan tanpa drama, jadi biaya membuka PR kalah rendah, sedangkan biaya menunggu assign/klaim yang menguap adalah hilangnya issue. Isi PR dengan root-cause yang bisa diverifikasi (pola pemenang: varadendrasimha511 membuktikan truncasi SQLAlchemy dari urutan IN-list, anishtilekar menunjuk mismatch warning_text/warning_markdown, EUbaldiEC menunjukkan output rank() sebelum/sesudah) dan sebutkan 'Fixes #NNN' agar issue tertutup otomatis saat merge. Hindari PR raksasa/menyimpang: #40577 (9848 file, additions 2 juta) dan rename pivot setengah jadi di #35089 mati tanpa merged, sedangkan pemenang umumnya kecil dan terarah (EvanGruhlkey 30 insertions, brianmmaina 3 baris terjemahan, singlaamitesh 4 baris docs). Korporasi PR oleh rusackas/hainenber sendiri adalah jalur core dan bukan bukti jalur komunitas — di #33304 dan #35089 tujuh-delapan PR eksternal mati berbulan-bulan sebelum core turun tangan, jadi bila issue sampelmu area swagger/prefix atau pivot SIP, ekspektasikan review komunitas yang lambat dan siapkan argumen desain sejak komentar pertama.",
+    "close": "Penutupan normal adalah otomatis pada detik merge PR pemenang oleh rusackas atau sadpandajoe (pola ini mendominasi: #42702, #42704, #42834, #36305, #42701, #33206, #40407, #41618, #24290, #41335, #40709), sering tanpa komentar penutup sama sekali — issue tiba-tiba closed dari timeline. Penutupan manual terjadi bila pekerjaan sudah tidak diperlukan: #40403 ditutup rusackas sebagai 'Already fixed on master' sambil menolak PR #41349 yang mengembalikan import salah, #44822 ditutup hainenber ketika slice terakhir merged. PR yang kalah ditutup tanpa merged pada hari yang sama dengan merge pemenang (#42701, #41618, #35089) atau dibiarkan menggantung lalu closed massal berbulan kemudian (#33222, #34407, #36792) — jangan membaca PR open lama sebagai 'masih dikerjakan orang', dan jangan membaca issue closed sebagai bukti PR eksternallah yang menutupnya: verifikasi author+merged_by PR penutupnya (di sampel ini 2 dari 20 penutup adalah self-merge core)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "YousufFFFF",
+      "quote": "Hi, I’d like to work on this issue.",
+      "issue_number": 35853,
+      "issue_url": "https://github.com/apache/superset/issues/35853",
+      "pr_number": 36214,
+      "pr_url": "https://github.com/apache/superset/pull/36214"
+    },
+    {
+      "author_login": "tarunchaudharydev",
+      "quote": "I'd like to work on this issue. I'll investigate the current change_detector.py behavior for multi-commit push events and submit a PR with tests.",
+      "issue_number": 44822,
+      "issue_url": "https://github.com/apache/superset/issues/44822",
+      "pr_number": 44833,
+      "pr_url": "https://github.com/apache/superset/pull/44833"
+    },
+    {
+      "author_login": "kksingh000",
+      "quote": "I'd like to pick up the language-classification half of this",
+      "issue_number": 44822,
+      "issue_url": "https://github.com/apache/superset/issues/44822",
+      "pr_number": 44895,
+      "pr_url": "https://github.com/apache/superset/pull/44895"
+    },
+    {
+      "author_login": "MannXo",
+      "quote": "@rusackas Do you accept community PR on this one?",
+      "issue_number": 42702,
+      "issue_url": "https://github.com/apache/superset/issues/42702",
+      "pr_number": 42756,
+      "pr_url": "https://github.com/apache/superset/pull/42756"
+    },
+    {
+      "author_login": "anishtilekar",
+      "quote": "I'd like to work on this — will investigate the warning_text vs extra.warning_markdown field mismatch",
+      "issue_number": 42704,
+      "issue_url": "https://github.com/apache/superset/issues/42704",
+      "pr_number": 42763,
+      "pr_url": "https://github.com/apache/superset/pull/42763"
+    },
+    {
+      "author_login": "EvanGruhlkey",
+      "quote": "I'd like to work on this. I'll add focused coverage for percentage label formatting as part of the fix.",
+      "issue_number": 42834,
+      "issue_url": "https://github.com/apache/superset/issues/42834",
+      "pr_number": 42880,
+      "pr_url": "https://github.com/apache/superset/pull/42880"
+    },
+    {
+      "author_login": "brianmmaina",
+      "quote": "Hi! I’d be happy to open a PR for this. I’m new to contributing to Superset, but this looks like a good first issue.",
+      "issue_number": 41335,
+      "issue_url": "https://github.com/apache/superset/issues/41335",
+      "pr_number": 41587,
+      "pr_url": "https://github.com/apache/superset/pull/41587"
+    },
+    {
+      "author_login": "EUbaldiEC",
+      "quote": "I am drafting a PR with all the details and unit tests",
+      "issue_number": 40709,
+      "issue_url": "https://github.com/apache/superset/issues/40709",
+      "pr_number": 40738,
+      "pr_url": "https://github.com/apache/superset/pull/40738"
+    },
+    {
+      "author_login": "varadendrasimha511",
+      "quote": "I've opened a PR for this: #42752",
+      "issue_number": 33206,
+      "issue_url": "https://github.com/apache/superset/issues/33206",
+      "pr_number": 42752,
+      "pr_url": "https://github.com/apache/superset/pull/42752"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Roshan1299",
+      "quote": "Hi @hainenber  , I'd like to work on this! Can I be assigned?",
+      "issue_number": 44822,
+      "issue_url": "https://github.com/apache/superset/issues/44822",
+      "outcome": "Tanpa PR dari pengklaim: dua slice issue ini diambil tarunchaudharydev (#44833, push-range) dan kksingh000 (#44895, language-classification, yang merged menutup issue 2026-10-02). Tidak ada assign ke Roshan1299."
+    },
+    {
+      "author_login": "manojshetty2004",
+      "quote": "I’m going to work on adding a UI option to force all X-axis labels to display. Starting investigation now.",
+      "issue_number": 36325,
+      "issue_url": "https://github.com/apache/superset/issues/36325",
+      "outcome": "Investigasi berhenti di verifikasi: ia membuktikan 'All' sudah bekerja untuk sumbu int/string, lalu christianOB/sfirke menunjukkan gap sesungguhnya adalah sumbu timestamp/time-grain di mana 'All' tidak berpengaruh. Tidak ada PR darinya; pemenang akhirnya sanyamk23 (#43729) dengan pendekatan convert string '0' ke number 0, yang oleh rusackas pun disebut belum menangani kasus day-grain umum."
+    },
+    {
+      "author_login": "alok844937-design",
+      "quote": "Before working on a fix, I wanted to check what the intended behavior should be.",
+      "issue_number": 36325,
+      "issue_url": "https://github.com/apache/superset/issues/36325",
+      "outcome": "Bertanya arah intended behavior (perbaiki ticks time-axis vs klarifikasi UI) dan follow-up sebulan kemudian ('Just a friendly follow-up on the above comment. Thanks!'), tanpa PR. endimonan dan LeonxLJX kemudian menanyakan hal serupa; tidak satu pun membuka PR yang merged."
+    },
+    {
+      "author_login": "LeonxLJX",
+      "quote": "Hi! I'd like to fix X-Axis Label Interval 'All' on timeseries x-axis. Plan: reproduce, fix the interval handling, add a test. May I be assigned?",
+      "issue_number": 36325,
+      "issue_url": "https://github.com/apache/superset/issues/36325",
+      "outcome": "Dijawab rusackas 'no need to be assigned, just open a PR' sambil menunjuk dua PR in-flight (#43193 bikash-barnwal, #43729 sanyamk23); tidak ada PR dari LeonxLJX di timeline. Template klaim yang sama ia posting di #35853 dan di sana juga diarahkan mereview PR stuck #36214, bukan membuka PR baru."
+    },
+    {
+      "author_login": "YousufFFFF",
+      "quote": "I can work on a PR following this approach (frontend + backend contract fix) unless there are any objections",
+      "issue_number": 36305,
+      "issue_url": "https://github.com/apache/superset/issues/36305",
+      "outcome": "PR #36792 dibuka 2025-12-22 tetapi closed tanpa merged 2026-08-26; ia menyerahkan estafet ke sinanshamsudheen ('I will leave that to you bro') yang juga tidak membuka PR. Issue akhirnya ditutup PR Herestothegamers #42603 (merged 2026-08-10) — pengklaim awal kalah, padahal assigneenya betodealmeida (core) tidak membuka PR."
+    },
+    {
+      "author_login": "suraj-mandal",
+      "quote": "Can I work on this issue? I am working superset and would like to contribute to the product",
+      "issue_number": 33206,
+      "issue_url": "https://github.com/apache/superset/issues/33206",
+      "outcome": "Klaim diteruskan jadi assign resmi oleh rusackas (2025-04-23, kgabryje/geido dicabut) dan PR #33230 dibuka keesokan hari, tetapi closed tanpa merged 2025-08-26; PR kolaborator Sayan199 #33222 juga macet hingga closed tanpa merged 2026-06-10. Issue baru selesai 2026-08-10 lewat PR varadendrasimha511 #42752 — assign 16 bulan tidak menjamin apa pun."
+    },
+    {
+      "author_login": "suraj-mandal",
+      "quote": "If no one is working, I would like to pick up this issue. @rusackas",
+      "issue_number": 35857,
+      "issue_url": "https://github.com/apache/superset/issues/35857",
+      "outcome": "Di-assign msyavuz 2025-11-03 dan berjanji 'raising PR by this weekend', tetapi tidak ada PR darinya di timeline; setelah notulensi rusackas 'Lots of volunteers, no PRs yet... anyone can pick this up' (2026-02-19), tiga PR pesaing dibuka dan Krishnachaitanyakc #38835 yang merged menutup issue (2026-06-27), sementara PR vijaygovindaraja #38925 dan Jualhosting #40455 closed tanpa merged."
+    },
+    {
+      "author_login": "reedasha",
+      "quote": "I'd like to make a contrbution and update the readme for this issue. Could you assign it to me?",
+      "issue_number": 40403,
+      "issue_url": "https://github.com/apache/superset/issues/40403",
+      "outcome": "Di-assign hainenber 2026-05-31, lalu di-unassign hainenber 2026-06-20 tanpa PR; rusackas sempat bertanya 'Anyone still planning to take this on?'. Issue ditutup rusackas 2026-07-07 sebagai sudah fixed di master (README sudah memakai import asli), dan PR MeGaurav4 #41349 dinyatakan akan memasukkan import salah sehingga harus ditolak."
+    },
+    {
+      "author_login": "codingincosmic",
+      "quote": "If this approach looks good, could you please assign the issue to me?",
+      "issue_number": 35089,
+      "issue_url": "https://github.com/apache/superset/issues/35089",
+      "outcome": "Tidak pernah di-assign (assigneenya justru kasiazjc/yousoph, core, tanpa PR) dan tidak membuka PR. Issue ini menghasilkan tujuh PR rename eksternal (nitishagar, costajohnt, RamiNoodle733 tiga kali dalam sehari, Rohan5commit, RaghunandanKumar, divyeshreddy02, RehanIslam09, singhlovepreet9) yang semuanya closed tanpa merged; penutupnya PR core rusackas sendiri #41184 [SIP-216] sehingga dikeluarkan dari bukti sukses eksternal."
+    },
+    {
+      "author_login": "nireknj",
+      "quote": "Hi, I’d like to work on this issue.",
+      "issue_number": 37892,
+      "issue_url": "https://github.com/apache/superset/issues/37892",
+      "outcome": "Memposting rencana rinci (reproduce di 6.0.0, trace sorting TimeTable, perbaiki sort dimensi/time-series) tetapi tidak membuka PR; achyuth8055, Nareshkumar2583, dan DeeWooo mengklaim serupa tanpa PR. Pemenang direct-PR RehanIslam09 #41976 merged 2026-07-20. Reporter lucapazz sendiri membuka PR terkait #38094 (null→N/A) yang merged Desember 2026, bukan fix sorting-nya."
+    },
+    {
+      "author_login": "ChidiebereNjoku",
+      "quote": "Hi! I'd like to work on this. I'll investigate the prefix routing configuration in the Flask-AppBuilder OpenAPI setup and submit a PR shortly.",
+      "issue_number": 33304,
+      "issue_url": "https://github.com/apache/superset/issues/33304",
+      "outcome": "PR #40445 dibuka 2026-05-26 tetapi closed tanpa merged 2026-07-16; dua PR eksternal lain (rsbhatti #34407 macet 10 bulan, samikshathorat21 #41857) juga closed tanpa merged. Issue ditutup PR rusackas #40908 yang ia tulis dan merge sendiri (core self-merge) — jalur ini dikeluarkan dari sukses eksternal dan menunjukkan batas terbuka PR komunitas di area swagger/prefix."
+    },
+    {
+      "author_login": "upadhyay74aman",
+      "quote": "I'll open a PR shortly to update the docs.",
+      "issue_number": 42050,
+      "issue_url": "https://github.com/apache/superset/issues/42050",
+      "outcome": "Kalah balapan secara waktu: PR-nya #42158 memang akhirnya merged 2026-11-25, tetapi issue sudah ditutup 2026-07-22 oleh PR singlaamitesh #42280 (tambah PG 17 ke tabel) yang dibuka tiga hari setelah janji upadhyay74aman. Karyanya tidak sia-sia, tetapi ia bukan PR penutup issue."
+    },
+    {
+      "author_login": "Raman-Katiyar",
+      "quote": "Hi! I'd like to work on this issue.",
+      "issue_number": 40709,
+      "issue_url": "https://github.com/apache/superset/issues/40709",
+      "outcome": "Klaim datang lima hari setelah reporter EUbaldiEC membuka PR #40738 (dan Mady356 mengklaim serupa tiga minggu kemudian); keduanya tidak membuka PR. Reporter-fix EUbaldiEC yang akhirnya merged — contoh klaim terlambat yang tidak pernah menjadi reservasi."
+    }
+  ],
+  "steps": [
+    "Sebelum mengklaim, buka timeline issue dan filter CROSS_REFERENCED yang sumbernya benar-benar github.com/apache/superset/pull/... — sampel ini penuh noise mirror fork (ramezibrahim/supersetDemo, mmzhao/superset_cognition, Andrewstein18/superset-devin-demo, devin-ai-integration[bot]) yang terlihat seperti PR saingan padahal tidak pernah masuk repo ini. Cari juga judul PR terbuka dengan kata kunci modulnya (mis. 'xAxisLabelInterval', 'change_detector', 'colorBorder'): bila sudah ada PR in-flight, jalur yang dihargai maintainer adalah mereview/merebase PR itu (rusackas mengarahkan LeonxLJX, flimsycelery, theantiz di #35853 persis seperti ini), bukan membuka duplikat ketiga.",
+    "Baca komentar dosubot[bot] (Dosu) yang hampir selalu pertama di issue Superset, tetapi perlakukan sebagai hipotesis yang wajib diverifikasi: outline-nya sering akurat dan langsung bisa menjadi PR dalam 1-2 hari (anishtilekar #42704 mengeksekusi diagnosis warning_text vs warning_markdown; MannXo #42702 menindaklanjuti guard numericValue>0 yang disarankan Dosu), tetapi di #36325 arahan 'All sudah bekerja' terbukti hanya benar untuk sumbu string/int dan salah untuk sumbu time-grain — reproduce sendiri di master dengan tipe sumbu yang dilaporkan reporter sebelum menulis kode.",
+    "Klaim satu slice kecil dengan nama file/fungsi, bukan issue utuh, bila issue-nya gabungan: pola menang kksingh000 di #44822 ('language-classification half ... PATTERNS', menunggu persetujuan hainenber lalu PR merged dua hari kemudian dengan syarat 'keep targeting main') berbanding Roshan1299/Adarsh-mk7 yang meminta assign generik dan menguap. Sebutkan slice yang kamu ambil dan yang kamu tinggalkan, agar PR saingan pada slice lain tidak dianggap duplikat oleh reviewer.",
+    "Untuk bug frontend ECharts (klaster terbesar sampel: #35853, #36325, #42702, #42701, #42834), reproduksi harus menyebut transformProps/transformers yang disentuh dan membedakan sumbu categorical vs time (di #36325 axisLabel.interval diabaikan ECharts pada time axis sehingga fix harus menyentuh pembentukan ticks/minInterval, bukan sekadar meneruskan nilai '0') — PR pemenang di klaster ini membawa regression test untuk kasus spesifik itu (EvanGruhlkey #42834, varadendrasimha511 #33206 dengan bukti compiled SQL IN (21, 21, 25)), bukan sekadar perubahan satu baris tanpa test.",
+    "Periksa diskusi/checklist yang ditunjuk maintainer pada issue berlabel good-first-issue yang lebih tua: di #36325 sfirke menautkan discussion 39784 dan memperingatkan 'No drive-by AI slop' sebelum memberi label, dan label itu sendiri dipasang belakangan (2026-05-28) untuk issue November 2025 — artinya verifikasi manual bahwa bug masih reproduce di master hari ini (seperti yang dilakukan ts2004T di #40403 dan berujung penutupan 'already fixed') adalah langkah pertama yang sah, dan menutup/menolak PR sendiri bila sudah fixed adalah perilaku yang dihargai rusackas di sana.",
+    "Bila PR-mu kalah balapan atau macet, jangan diam: pola yang terlihat di #33206/#35853 adalah maintainer berbulan-bulan kemudian mengundang siapa pun untuk merebase/menolong PR yang ada ('if anyone wants this fixed, please help on the PR, open another one') — menawarkan rebase, test tambahan, atau root-cause note seperti wangkangmao di #35853 adalah jalur masuk yang diakui, sedangkan mengklaim ulang issue yang PR-nya masih open (LeonxLJX, flimsycelery, theantiz) selalu diarahkan kembali ke PR yang ada."
+  ],
+  "caveats": [
+    "Sampel terurut updated desc sehingga terdistorsi berat ke klaster Agustus 2026 ECharts/datasets yang dilabeli '🦾 ai-candidate' dan issue-issue 2025 yang baru ditutup pada 2026 (#33206, #35089, #35853, #36305, #36325, #24290): pola 'balapan empat PR' pada issue baru berhari-hari belum tentu berlaku untuk issue lama berlabel yang sama, dan sebaliknya pola macet 13-16 bulan pada issue lama tidak boleh dibaca sebagai kecepatan normal jalur komunitas.",
+    "Label 'good first issue' di Superset dipasang tidak seragam dan kadang retroaktif (sfirke di #36325: 'Dare I tag it good-first-issue?' enam bulan setelah issue dibuka; #41335 dilabeli rusackas enam jam setelah dibuka bersamaan dengan tawaran 'Would you have any interest in opening a PR'), dan delapan label pemula lain semuanya nol closed — jangan menggeneralisasi bahwa tidak adanya label beginner/help-wanted berarti tidak ada jalur pemula; jalur aktuellah PR langsung yang tidak bergantung label.",
+    "Atribusi 'core' tidak punya daftar resmi di data fetch: rusackas dan hainenber diperlakukan sebagai core/resolver karena bukti perilaku di sampel (assign orang lain, self-merge PR sendiri, menutup issue orang lain, PR SIP-216 35 file), bukan karena keanggotaan CODEOWNERS yang diverifikasi. Bila ternyata salah satu dari mereka ternyata kontributor non-core pada issue tertentu, kesimpulan 'self-merge dikeluarkan' untuk #33304/#35089/#44822 perlu ditinjau ulang — tetapi kesimpulan dominan (assign tidak protektif, balapan PR) tidak bergantung pada atribusi itu.",
+    "Komentar dosubot[bot] sangat panjang dan mendominasi hitungan komentar; beberapa issue menunjukkan comments_count API lebih besar 1 dari yang ter-fetch (35853: 17 vs 16, 37892: 7 vs 6, 33304: 5 vs 4, 40403: 8 vs 7, 35089: 10 vs 9, 33206: 19 vs 18) — selisih ini konsisten dengan satu komentar yang terhapus/minimized dan tidak mengubah rantai klaim mana pun yang dikutip, tetapi kutipan verbatim hanya dijamin terhadap komentar yang ter-fetch.",
+    "Tanggal merge pada beberapa PR pemenang sangat jauh setelah penutupan issue yang mereka tutup (mis. PR tarunchaudharydev #44833 merged 2026-11-19 untuk issue #44822 yang sudah closed 2026-10-02 oleh slice kksingh000, PR upadhyay74aman #42158 merged November untuk issue yang sudah ditutup Juli) — 'merged' pada fetch akhir tidak selalu berarti 'PR penutup'; successful_claims di atas hanya mengambil PR yang memang menutup issue-nya pada detik close timeline, kecuali tarunchaudharydev yang slice-nya adalah separuh resmi dari issue multi-bug #44822 dan merged kemudian sebagai kelanjutan yang disetujui hainenber.",
+    "Tiga penutup issue di sampel adalah PR core self-merge (#33304 rusackas, #35089 rusackas, dan lokal #44822 sebagian oleh hainenber) dan satu penutupan tanpa PR sama sekali (#40403 sudah fixed di master): bila sampel dibaca mentah, rasio sukses komunitas akan terlihat lebih rendah daripada jalur PR eksternal yang sebenarnya, karena issue-issue yang PR komunitasnya merged cepat cenderung tidak sempat menumpuk klaim dan karena itu kurang terlihat di klaster updated-desc yang lama."
+  ]
+}

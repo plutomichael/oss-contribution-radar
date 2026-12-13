@@ -1,0 +1,212 @@
+{
+  "version": 4,
+  "repo": "arc53/DocsGPT",
+  "sample_scope": "Search API per label (repo:arc53/DocsGPT is:issue is:closed, sort updated desc, pace 2.2s, retry 403/429): good first issue=96 (30 diambil), help wanted=107 (30 diambil), good-first-issue=0, beginner-friendly=0, beginner=0 (setelah retry 403 tetap 0), easy=0, easy pickings=0, first-timers-only=0, starter=0 (setelah retry 403 tetap 0). Union 53 issue berlabel (>=8, tanpa fallback closed-overall). Newest 20 by updated_at disampel: 2934,2902,2914,2913,1984,2911,2916,2901,2908,1771,2941,2917,2937,2904,2906,2915,2907,2900,2912,1451 (updated 2026-09-30 s.d. 2026-12-11; issue tertua dibuat 2024-11-23). Per issue dibaca semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan semua PR cross-referenced (termasuk yang hanya dimention/disaring sebagai tidak relevan).",
+  "sampled_issue_numbers": [
+    2934,
+    2902,
+    2914,
+    2913,
+    1984,
+    2911,
+    2916,
+    2901,
+    2908,
+    1771,
+    2941,
+    2917,
+    2937,
+    2904,
+    2906,
+    2915,
+    2907,
+    2900,
+    2912,
+    1451
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel bukan PR-first bebas dan bukan klaim manual ke maintainer manusia, melainkan gerbang bot triage arc53-machine: newcomer berkomentar minta di-assign, bot langsung me-assign (atau menolak/ mengantrekan) dalam hitungan menit dengan syarat PR atau progress dalam 14 hari, batas jumlah assignment paralel, dan pelepasan assignment setelah 30 hari tanpa aktivitas/PR terbuka. Pola claim->assign bot->PR sendiri->merge oleh dartpain/ManishMadan2882->close detik yang sama terbukti pada issue preset MCP seperti #2902, #2908, #2916, #2901, #2941, #2937, dan #2906, serta pada #1771 dan sisa #1984. Tetapi gerbang itu nyata: claimant ditolak karena sudah punya 3 assignment (#2914 SUJALSPATEL), antre sebagai 'next/earliest eligible claimant' (#2911 NamanChaddha, #2917 nabeel001), atau ditolak karena PR orang lain sudah ada (#2934, #2900, #2907, #2915). Di luar jalur assign ada pemenang senyap tanpa komentar klaim (lorenzozanee pada #2900/#2907/#2912/#2915, anurag2787 pada #2904) yang PR-nya merged tanpa masuk successful_claims, pemenang balapan PR yang tidak di-assign (Git-rey-08 #2946 kalah dari assignee), serta core takeover: #2913 Protocol-zero-0 di-unassign setelah hanya memposting patch di komentar dan ManishMadan2882 (core) menyelesaikan lewat #3260, dan #2914 ditutup oleh PR core yang sama setelah PR #2947 masuk branch mcp-excalidraw bukan main. Issue lama #1451 dan #1771 juga menunjukkan assignment bertumpuk berganti-ganti oleh maintainer manusia sebelum bot mengambil alih pada 2026.",
+  "how_take": {
+    "claim": "Klaim dilakukan dengan komentar publik singkat minta assign, sering menyebut @arc53-machine atau @dartpain dan kadang rencana file yang akan disentuh (mis. Inbakumar17 #2901 menyebut Sentry/Stripe, locales, ikon, screenshot; haddybhaiya #2937 menyebut preset, ikon, translations, docs). Komentar klaim itulah yang memicu bot; tidak ada bukti mekanisme /assign sebagai jalur utama di sampel — yang muncul konsisten adalah bahasa 'Could you please assign it to me?' yang dijawab bot. Klaim kedua saat issue sudah assigned tidak langsung ditolak permanen: bot mengantrekan penanya sebagai 'next' atau 'earliest eligible claimant' (nabeel001 #2917, NamanChaddha #2911).",
+    "assign": "Hampir selalu oleh bot arc53-machine (COLLABORATOR) beberapa menit setelah klaim, dengan template syarat yang sama: buka PR atau posting progress dalam 14 hari, baca CONTRIBUTING.md dan frontend/DESIGN.md, sertakan screenshot/recording UI. Bot menolak bila claimant sudah punya 3 issue assigned terbuka (#2914 SUJALSPATEL), menolak bila PR lain sudah mengerjakan issue (#2934 j4b3-21, #2900 Ish81, #2907 anurag2787 — issue dibiarkan unassigned), dan melepaskan assignment setelah 30 hari tanpa aktivitas dan tanpa open PR (#2934 the-matrixneo, #2914 PratikPawar1401, #1984 ardafincan pada 1 Okt 2026). Sebelum era bot, dartpain/ManishMadan2882 meng-assign manual dan bertumpuk (#1771 tiga assignee sekaligus Okt 2025; #1451 Kushwho, Sanjana-m55, riyo264 menumpuk).",
+    "pr": "PR pemenang umumnya PR pertama yang reviewable dari assignee dan merged oleh dartpain atau ManishMadan2882 (core; status core disimpulkan dari author_association COLLABORATOR dan pola merged_by/closer berulang): SUJALSPATEL #2961/#3056, Soumava-221B #3071, Inbakumar17 #2950 (plus PR prasyarat #2949), Asymtode712 #3039, haddybhaiya #2992, Areen-09 #2965, EleSapan #3421. Kegagalan PR yang khas: PR balapan tanpa assignment closed tanpa merge (Git-rey-08 #2946, lorenzozanee #2930 pada #2904, ZYZ666-RGB #3258), PR yang merged ke branch non-main (#2947 ke mcp-excalidraw) sehingga main belum selesai, dan patch yang hanya diposting di komentar issue (#2913 Protocol-zero-0 ditegur bot 31 Okt agar membuat PR, hari itu juga di-unassign). PR core self-merge seperti dartpain #2944 dan arc53-machine #3318 (hanya cross-referenced oleh coderabbitai) dikeluarkan dari bukti newcomer.",
+    "close": "Issue hampir selalu ditutup oleh merger core (dartpain atau ManishMadan2882) pada detik yang sama dengan merge PR yang menutupnya (mis. #3421 merged 13:45:49Z dan #2934 closed 13:45:50Z; #2961/#2902, #3071/#2916, #2950/#2901, #3039/#2941 serupa), jadi closed di sampel ini mayoritas berarti completed, bukan sweep bot. Pengecualian penting: #2914 ditutup dartpain bersamaan dengan merge PR core #3260 (milik ManishMadan2882 untuk #2913), bukan PR assignee-nya; #1451 ditutup dartpain dengan komentar OCR setelah dua PR riyo264 closed tanpa merge; #1984 sempat ditutup linear[bot] 15 Apr 2026 lalu di-reopen dartpain, dan baru selesai completed lewat PR addu2612 #2960 pada Okt 2026."
+  },
+  "successful_claims": [
+    {
+      "author_login": "EleSapan",
+      "quote": "Hi! I'd like to work on this issue. Could you please assign it to me?",
+      "issue_number": 2934,
+      "issue_url": "https://github.com/arc53/DocsGPT/issues/2934",
+      "pr_number": 3421,
+      "pr_url": "https://github.com/arc53/DocsGPT/pull/3421"
+    },
+    {
+      "author_login": "SUJALSPATEL",
+      "quote": "I would like to take this issue. Can you please assign me?",
+      "issue_number": 2902,
+      "issue_url": "https://github.com/arc53/DocsGPT/issues/2902",
+      "pr_number": 2961,
+      "pr_url": "https://github.com/arc53/DocsGPT/pull/2961"
+    },
+    {
+      "author_login": "SUJALSPATEL",
+      "quote": "I would like to take this issue. Can you please assign me?",
+      "issue_number": 2908,
+      "issue_url": "https://github.com/arc53/DocsGPT/issues/2908",
+      "pr_number": 3056,
+      "pr_url": "https://github.com/arc53/DocsGPT/pull/3056"
+    },
+    {
+      "author_login": "Soumava-221B",
+      "quote": "Hi, could you please assign this issue to me? I can work on it. Thanks!",
+      "issue_number": 2916,
+      "issue_url": "https://github.com/arc53/DocsGPT/issues/2916",
+      "pr_number": 3071,
+      "pr_url": "https://github.com/arc53/DocsGPT/pull/3071"
+    },
+    {
+      "author_login": "Inbakumar17",
+      "quote": "I'll add the Airtable preset following the Sentry/Stripe entries",
+      "issue_number": 2901,
+      "issue_url": "https://github.com/arc53/DocsGPT/issues/2901",
+      "pr_number": 2950,
+      "pr_url": "https://github.com/arc53/DocsGPT/pull/2950"
+    },
+    {
+      "author_login": "NamanChaddha",
+      "quote": "Hi, I would like to take this issue. Can you please assign me?",
+      "issue_number": 2911,
+      "issue_url": "https://github.com/arc53/DocsGPT/issues/2911",
+      "pr_number": 3110,
+      "pr_url": "https://github.com/arc53/DocsGPT/pull/3110"
+    },
+    {
+      "author_login": "Asymtode712",
+      "quote": "Hey @arc53-machine , I'd like to work on this issue. Could you please assign it to me? Thanks!",
+      "issue_number": 2941,
+      "issue_url": "https://github.com/arc53/DocsGPT/issues/2941",
+      "pr_number": 3039,
+      "pr_url": "https://github.com/arc53/DocsGPT/pull/3039"
+    },
+    {
+      "author_login": "nabeel001",
+      "quote": "I would like to work on this, if it hasnt been picked yet",
+      "issue_number": 2917,
+      "issue_url": "https://github.com/arc53/DocsGPT/issues/2917",
+      "pr_number": 3079,
+      "pr_url": "https://github.com/arc53/DocsGPT/pull/3079"
+    },
+    {
+      "author_login": "haddybhaiya",
+      "quote": "Hi! I'd like to take this one on. I'll add the draw.io preset, icon, translations and docs",
+      "issue_number": 2937,
+      "issue_url": "https://github.com/arc53/DocsGPT/issues/2937",
+      "pr_number": 2992,
+      "pr_url": "https://github.com/arc53/DocsGPT/pull/2992"
+    },
+    {
+      "author_login": "Areen-09",
+      "quote": "Hi @dartpain I would like to work on this!",
+      "issue_number": 2906,
+      "issue_url": "https://github.com/arc53/DocsGPT/issues/2906",
+      "pr_number": 2965,
+      "pr_url": "https://github.com/arc53/DocsGPT/pull/2965"
+    },
+    {
+      "author_login": "Sarcastic-Soul",
+      "quote": "I'd like to work on this.",
+      "issue_number": 1771,
+      "issue_url": "https://github.com/arc53/DocsGPT/issues/1771",
+      "pr_number": 3037,
+      "pr_url": "https://github.com/arc53/DocsGPT/pull/3037"
+    },
+    {
+      "author_login": "addu2612",
+      "quote": "implement the remaining origin-whitelisting work against the current codebase",
+      "issue_number": 1984,
+      "issue_url": "https://github.com/arc53/DocsGPT/issues/1984",
+      "pr_number": 2960,
+      "pr_url": "https://github.com/arc53/DocsGPT/pull/2960"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "j4b3-21",
+      "quote": "Hey @arc53-machine , I'd like to work on this issue. Could you please assign it to me? Thanks!",
+      "issue_number": 2934,
+      "issue_url": "https://github.com/arc53/DocsGPT/issues/2934",
+      "outcome": "Ditolak bot arc53-machine karena PR #2940 lorenzozanee sudah ada; PR itu kemudian closed tanpa merge, issue di-assign ke the-matrixneo lalu EleSapan yang menang lewat PR #3421."
+    },
+    {
+      "author_login": "SUJALSPATEL",
+      "quote": "Could you please assign it to me? I can take care of the implementation, documentation, and tests as required.",
+      "issue_number": 2914,
+      "issue_url": "https://github.com/arc53/DocsGPT/issues/2914",
+      "outcome": "Ditolak bot: sudah punya 3 issue assigned terbuka, issue tetap unassigned; kemudian PratikPawar1401 di-assign dan PR #2947-nya merged ke branch mcp-excalidraw (bukan main), lalu unassigned setelah 30 hari."
+    },
+    {
+      "author_login": "Protocol-zero-0",
+      "quote": "I'd like to work on this, starting with the harness/result contract before the UI.",
+      "issue_number": 2913,
+      "issue_url": "https://github.com/arc53/DocsGPT/issues/2913",
+      "outcome": "Awalnya antre karena abhijeetnardele24-hash masih assigned, lalu di-assign 21 Okt sebagai earliest eligible claimant; tetapi patch diposting di komentar issue bukan PR. Bot meminta PRs reviewable 31 Okt, hari yang sama ia di-unassign dan digantikan ManishMadan2882 (core); PR core #3260 yang merged dan menutup issue."
+    },
+    {
+      "author_login": "ZYZ666-RGB",
+      "quote": "I'd like to work on this. Please assign it to me.",
+      "issue_number": 2914,
+      "issue_url": "https://github.com/arc53/DocsGPT/issues/2914",
+      "outcome": "Ditolak bot (issue sengaja dibiarkan unassigned untuk menghindari duplikasi #2947/mcp-excalidraw); PR #3258 buatannya closed tanpa merge dan issue ditutup oleh PR core ManishMadan2882 #3260."
+    },
+    {
+      "author_login": "PranavD2905",
+      "quote": "I'd like to take this. I'll add the `mcp:coingecko` entry",
+      "issue_number": 2917,
+      "issue_url": "https://github.com/arc53/DocsGPT/issues/2917",
+      "outcome": "Di-assign bot 2 Okt tetapi di-unassign dartpain 12 Okt tanpa PR dari Pranav; antrean claimant berikutnya nabeel001 di-assign sebagai earliest eligible claimant dan menang lewat PR #3079."
+    },
+    {
+      "author_login": "PraveenRepswal",
+      "quote": "Hi maintainers, could you assign this issue to me?",
+      "issue_number": 2904,
+      "issue_url": "https://github.com/arc53/DocsGPT/issues/2904",
+      "outcome": "Tidak pernah tercatat di-assign di timeline; issue ditutup lewat PR #3018 anurag2787 (pemenang senyap tanpa komentar klaim di issue ini), setelah PR balapan pertama lorenzozanee #2930 closed tanpa merge."
+    },
+    {
+      "author_login": "Git-rey-08",
+      "quote": "I have opened PR #2946 implementing the Supabase MCP connector preset",
+      "issue_number": 2902,
+      "issue_url": "https://github.com/arc53/DocsGPT/issues/2902",
+      "outcome": "Membuka PR #2946 tanpa assignment saat SUJALSPATEL sudah assigned; PR-nya closed tanpa merge, sedangkan PR assignee #2961 yang merged."
+    },
+    {
+      "author_login": "riyo264",
+      "quote": "Hey @dartpain, I’d like to work on this issue as well, if that’s okay. Could you please assign it to me?",
+      "issue_number": 1451,
+      "issue_url": "https://github.com/arc53/DocsGPT/issues/1451",
+      "outcome": "Di-assign dartpain bersama Kushwho dan Sanjana-m55; dua PR-nya #2305 dan #2425 closed tanpa merge, lalu issue ditutup dartpain 30 Sep 2026 dengan komentar 'We have extended it with OCR engine' tanpa PR riyo264 yang merged."
+    },
+    {
+      "author_login": "Saksham-official",
+      "quote": "Yes, please go ahead and assign the issue to me!",
+      "issue_number": 1771,
+      "issue_url": "https://github.com/arc53/DocsGPT/issues/1771",
+      "outcome": "Di-assign ManishMadan2882 Mar 2026 dan mengklaim sudah raised PR #2317 di komentar, tetapi tidak ada cross-reference PR tersebut di timeline yang dibaca dan ia di-unassign dartpain 4 Okt 2026; pemenang akhir Sarcastic-Soul lewat PR #3037."
+    }
+  ],
+  "steps": [
+    "Klaim dengan satu komentar minta assign ke @arc53-machine/@dartpain di issue-nya langsung, dan sebutkan rencana konkret sesuai pola preset (entry katalog mcp.yaml, ikon, semua locale, docs, tests, screenshot koneksi) — klaim generik tetap dijawab bot, tetapi antrean 'earliest eligible claimant' hanya terbentuk bila klaim tercatat sebelum assignment kosong lagi (pola nabeel001 #2917, NamanChaddha #2911).",
+    "Jaga kuota assignment paralel: bot menolak klaim bila sudah ada 3 issue assigned terbuka (SUJALSPATEL #2914), jadi selesaikan assignment sebelumnya dulu atau klaimmu hanya jadi antrean next, bukan assign.",
+    "Penuhi tenggat bot secara literal: buka PR atau posting progress dalam 14 hari (bukan hanya patch di komentar issue seperti Protocol-zero-0 #2913 yang ditegur lalu di-unassign), dan sadari assignment dilepas otomatis setelah 30 hari tanpa aktivitas/PR terbuka (the-matrixneo #2934, PratikPawar1401 #2914).",
+    "Jangan membuka PR balapan tanpa assignment: PR #2946 Git-rey-08, #2930 lorenzozanee, dan #3258 ZYZ666-RGB semuanya closed tanpa merge bila sudah ada PR assignee/claim lain; bila bot bilang PR lain sudah mengerjakan, bantu review/test PR itu daripada membuka PR duplikat.",
+    "Untuk preset MCP, kirim PR yang menutup loop-nya sekaligus — katalog, ikon SVG resmi, key deskripsi di semua locale (7, atau 8 termasuk fr pada instruksi terbaru #2934), docs, regression test, dan screenshot/recording card konektor plus agent yang memakai tool-nya — lalu andalkan merge+close oleh dartpain/ManishMadan2882; PR ke branch selain main (seperti #2947 ke mcp-excalidraw) tidak menyelesaikan issue di main."
+  ],
+  "caveats": [
+    "Sampel miring ke gelombang preset MCP Okt 2026 (mayoritas issue dibuat dartpain 2-3 Okt 2026, berlabel good first issue+hacktoberfest) dan dua issue lama help-wanted (#1771, #1451, #1984) yang diperbarui bot; label beginner/easy/starter/first-timers-only/beginner-friendly semuanya 0 setelah retry 403, jadi gambaran 'beginner' di repo ini praktisnya good first issue + help wanted.",
+    "Dua label (beginner, starter) sempat 403 secondary-rate-limit dan baru 0 setelah 4x retry paced; label lain langsung 0. Union 53 dari 96+107 total_count terpotong per_page=30 per label, sehingga newest-20 adalah irisan teratas union yang terambil, bukan sensus semua 96/107 issue.",
+    "Status core (dartpain, ManishMadan2882, pabik) disimpulkan secara perilaku dari author_association COLLABORATOR/CONTRIBUTOR dan pola merged_by/closer/assigner berulang, bukan dari collaborators endpoint; arc53-machine adalah bot triage (COLLABORATOR), coderabbitai[bot] dan github-actions[bot] hanya membuat cross-reference sampingan.",
+    "Cross-reference lintas-repo pada #2913/#2914/#2911 (PR #1 di fork ZYZ666-RGB/DocsGPT, issue #22 Prabakaran202/today-code) dikeluarkan sebagai bukti; PR #2317 yang diklaim Saksham-official di komentar #1771 tidak muncul sebagai CROSS_REFERENCED di timeline REST yang dibaca sehingga tidak diverifikasi sebagai PR-nya.",
+    "Klaim PratikPawar1401 #2914->PR #2947 merged tetapi ke branch mcp-excalidraw bukan main (ditegaskan balasan bot), sehingga tidak dihitung successful_claims ke main; issue akhirnya ditutup bersama PR core #3260. Pemenang senyap tanpa komentar klaim (lorenzozanee #2900/#2907/#2912/#2915, anurag2787 #2904) dicatat di narasi saja sesuai aturan, bukan successful_claims."
+  ]
+}

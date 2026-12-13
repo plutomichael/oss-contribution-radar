@@ -1,0 +1,171 @@
+{
+  "version": 4,
+  "repo": "vercel/next.js",
+  "sample_scope": "20 closed issues terbaru berdasarkan updated_at dari Search API untuk label beginner yang benar-benar ada di repo ini: hanya 'good first issue' yang menghasilkan hit (total_count=867 closed); 8 label lain yang dicoba (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted) total_count=0. Karena itu sampel bukan fallback closed-overall: sampel = 20 nomor dari label 'good first issue' yang terurut updated desc. Semua issue dibaca penuh: semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-ref di vercel/next.js (state/author/author_association/merged/merged_by). Tidak memakai reports/packs/*.",
+  "sampled_issue_numbers": [
+    14251,
+    12243,
+    25108,
+    19303,
+    86951,
+    15874,
+    17367,
+    22465,
+    24349,
+    83717,
+    78465,
+    83427,
+    77451,
+    82218,
+    51628,
+    10227,
+    24894,
+    57079,
+    52867,
+    14139
+  ],
+  "confidence": "medium — pola klaim-ke-close terbaca jelas untuk 20 issue ini (terutama dominasi stale-close dan subtipe Docs/examples 2025), tetapi label 'good first issue' di repo ini sebagian besar historis/legacy: 11 issue sampel dibuat 2020-2021 dan 9/20 berakhir not_planned oleh bot, sehingga sampel tidak mewakili issue beginner yang sedang terbuka saat ini.",
+  "narrative": "Dominan di sampel ini BUKAN pola klaim-pemula-lalu-merged. Dari 20 issue 'good first issue' closed dengan updated_at terbaru, 9 ditutup nextjs-bot sebagai stale/not_planned dan hampir semua kemudian dikunci github-actions[bot] dua minggu sesudah close; sisanya umumnya ditutup maintainer icyJoseph (8 event closed) karena sudah usang/deprecated (mis. AMP di #14251 dan #12243) atau sudah tercakup dokumentasi (#25108, antivirus). Pola newcomer yang berhasil hanya hidup di subtipe Docs/examples yang dibuat 2025 (#86951, #83717, #78465, #77451, #82218, #57079, #83427): di situ kontributor yang membuka PR lebih dulu (sering tanpa klaim di issue — DeveloperViraj #86986, juna0704 #83125, nekomeowww #83321, dharun36 #83813) yang PR-nya merged oleh maintainer (umumnya icyJoseph), sedangkan pengklaim di kolom komentar (#86951 azadgupta1/ashishs10, #83717 Daifaizonaldridge/ghost, #82218 Preetika10/Prasad-JB/neuralmanacle) kalah atau tidak berujung PR merged. Assignment tidak berfungsi sebagai gerbang klaim: satu-satunya ASSIGNED di sampel adalah icyJoseph meng-assign dirinya sendiri (#25108 empat detik sebelum menutup, #83717 sesudah PR dharun36 terbuka, #77451, #82218 lalu di-unassign menit kemudian) — tidak ada assignment ke pengklaim pemula. Reporter-fix adalah subpola terpisah: HondaYt (penulis #83427) membuka dan mengumumkan sendiri PR #83436 yang di-merge huozhi; JakobKlotz (penulis #78465) juga reporter sekaligus author PR #83040 yang di-merge icyJoseph. Klaim template berulang dari Prasad-JB muncul di #14251, #12243, dan #82218 tanpa satu pun berujung PR merged atas namanya. PR stuck yang nyata: nehaaprasad #82234 dan rinilkunhiraman #82382 masih open, juna0704 #83203 masih open, padahal issue induknya sudah ditutup lewat PR lain.",
+  "how_take": {
+    "claim": "Klaim di komentar ('can i take this?', 'assign this to me?', 'I'd like to take this issue') adalah norma sosial awal, tetapi bukti di sampel menunjukkan klaim semacam itu sering diabaikan atau tidak diperlukan: balazsorban44 di #52867 secara eksplisit menulis 'Feel free to just open a PR and reference this issue. It's generally not required to ask for permission.' Di #82218 icyJoseph tidak menjawab klaim Preetika10 dengan assignment, melainkan mengarahkan ke PR orang lain yang sudah terbuka. Sebaliknya, maintainer di #14251 (Timer: 'Sure!') dan reporter di #10227 (jojonarte: 'sure') serta #17367 ('go ahead and take a look!') memberi izin lisan tanpa ASSIGNED — dan izin itu tidak memprediksi merged PR.",
+    "assign": "Tidak ada bukti assignment ke pengklaim eksternal di sampel. Keempat event ASSIGNED adalah icyJoseph (MEMBER) menugaskan dirinya sendiri: #77451 (2025-08-06, sebelum PR nekomeowww #83321 merged), #82218 (di-unassign oleh icyJoseph sendiri 5 menit kemudian), #83717 (setelah dharun36 membuka PR), #25108 (2026-02-06T01:01:30Z, empat detik sebelum icyJoseph menutup issue dengan komentar dokumentasi antivirus). Jadi assign di repo ini, pada sampel label ini, adalah penanda maintainer menangani/menutup, bukan gerbang pengambilan task oleh newcomer.",
+    "pr": "Jalur yang terbukti berhasil adalah PR-first untuk Docs/examples: buka PR yang me-reference issue (judul PR 83040/83125/83321/83813/86986/77633 semuanya docs/examples), biarkan cross-reference timeline yang menghubungkan PR ke issue, lalu maintainer yang merge (icyJoseph untuk 86986, 83813, 83040, 83125, 83321, 82714; leerob untuk 77633; huozhi untuk 83436). Kompetisi PR paralel normal terjadi (#78465 tiga PR: 82998 closed unmerged oleh naivecoder8080, 83040 dan 83125 merged; #82218 empat PR: hanya 82714 merged, 82234/82382 stuck open, 82766 closed unmerged) — yang menang adalah PR yang selaras dengan arahan maintainer di review, bukan pengklaim paling awal. PR pertama DeveloperViraj #86972 closed unmerged sebelum iterasi keduanya #86986 merged di hari yang sama dengan close issue.",
+    "close": "Close dibedakan dari merge: github-actions[bot] menutup banyak issue lama dengan komentar 'This was fixed by #...' hanya pada sampel closed-overall, tetapi pada sampel label ini close didominasi (a) nextjs-bot stale-close not_planned setelah peringatan 7 hari (9/20), diikuti lock otomatis github-actions[bot] dua minggu kemudian; (b) icyJoseph menutup manual dengan alasan usang (AMP deprecated #14251/#12243, sudah didokumentasikan #25108) atau karena PR docs merged (#86951, #83717, #77451, #82218, #78465 — icyJoseph menulis 'we are good I think ... I'll close the issue now'); (c) reporter menutup sendiri (#83427 HondaYt, #10227 jojonarte); (d) leerob menutup #57079 tepat setelah merged PR husseinraoouf #77633. Membaca state_reason saja menipu: issue completed bisa berarti ditutup maintainer tanpa PR newcomer sama sekali."
+  },
+  "successful_claims": [
+    {
+      "author_login": "JakobKlotz",
+      "quote": "Sure, I'll add the `bun` Dockerfile and could also update the existing ones!",
+      "issue_number": 78465,
+      "issue_url": "https://github.com/vercel/next.js/issues/78465",
+      "pr_number": 83040,
+      "pr_url": "https://github.com/vercel/next.js/pull/83040"
+    },
+    {
+      "author_login": "Karthikeya-Thatipamula",
+      "quote": "Hi I’m new here and would love to contribute! I went through fetch-data-steps.tsx and the “Use Supabase with Next.js” docs — most updates are in, but I noticed",
+      "issue_number": 82218,
+      "issue_url": "https://github.com/vercel/next.js/issues/82218",
+      "pr_number": 82714,
+      "pr_url": "https://github.com/vercel/next.js/pull/82714"
+    },
+    {
+      "author_login": "dharun36",
+      "quote": "I just wanted to check if the changes in this PR are okay. All updates (import paths and tsconfig aliases) work locally and don’t affect runtime behavior.\nPleas",
+      "issue_number": 83717,
+      "issue_url": "https://github.com/vercel/next.js/issues/83717",
+      "pr_number": 83813,
+      "pr_url": "https://github.com/vercel/next.js/pull/83813"
+    },
+    {
+      "author_login": "husseinraoouf",
+      "quote": "I have made a small adjustment to the documentation to account for all package managers in general in ci caching, i think once merged we can close this issue",
+      "issue_number": 57079,
+      "issue_url": "https://github.com/vercel/next.js/issues/57079",
+      "pr_number": 77633,
+      "pr_url": "https://github.com/vercel/next.js/pull/77633"
+    },
+    {
+      "author_login": "HondaYt",
+      "quote": "Fixed by [#83436](https://github.com/vercel/next.js/pull/83436). Thanks!",
+      "issue_number": 83427,
+      "issue_url": "https://github.com/vercel/next.js/issues/83427",
+      "pr_number": 83436,
+      "pr_url": "https://github.com/vercel/next.js/pull/83436"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "mohamedsgap",
+      "quote": "@Timer can i take this one ?",
+      "issue_number": 14251,
+      "issue_url": "https://github.com/vercel/next.js/issues/14251",
+      "outcome": "Timer menjawab 'Sure!' tetapi tidak ada ASSIGNED, tidak ada PR vercel/next.js oleh mohamedsgap di timeline; PR francopicc #67289 closed unmerged, lalu icyJoseph menutup #14251 karena AMP tidak lagi didukung."
+    },
+    {
+      "author_login": "Prasad-JB",
+      "quote": "Could you please assign this issue to me? Thank you!",
+      "issue_number": 14251,
+      "issue_url": "https://github.com/vercel/next.js/issues/14251",
+      "outcome": "Klaim template 2025-08-10 tanpa assignment/PR; pola yang sama muncul di #12243 dan #82218. Issue ditutup icyJoseph (AMP deprecated), bukan oleh PR Prasad-JB."
+    },
+    {
+      "author_login": "Triluk98",
+      "quote": "Hey, can I work on this issue?",
+      "issue_number": 12243,
+      "issue_url": "https://github.com/vercel/next.js/issues/12243",
+      "outcome": "Tidak ada assignment/PR merged; ViKi10000 dan Prasad-JB ikut mengklaim file yang sama, lalu icyJoseph menutup karena AMP tidak lagi didukung."
+    },
+    {
+      "author_login": "azadgupta1",
+      "quote": "I’d like to take this issue — may I work on it?",
+      "issue_number": 86951,
+      "issue_url": "https://github.com/vercel/next.js/issues/86951",
+      "outcome": "Klaim kalah cepat: PR yang merged adalah #86986 oleh DeveloperViraj (merged_by icyJoseph), bukan azadgupta1. ashishs10 juga berkomentar seolah akan mengerjakan, tetapi PR-nya bukan yang merged."
+    },
+    {
+      "author_login": "fakeharahman",
+      "quote": "Hey, I am new to open source. Can I try to work on this issue?",
+      "issue_number": 17367,
+      "issue_url": "https://github.com/vercel/next.js/issues/17367",
+      "outcome": "Reporter bits-by-brandon menjawab 'go ahead and take a look!' tanpa ASSIGNED; tidak ada PR merged terkait, issue akhirnya ditutup nextjs-bot sebagai stale/not_planned pada 2025-11-03."
+    },
+    {
+      "author_login": "shyampathade",
+      "quote": "Can you assign it to me please ?",
+      "issue_number": 52867,
+      "issue_url": "https://github.com/vercel/next.js/issues/52867",
+      "outcome": "Tidak di-assign dan tidak ada PR oleh shyampathade; balazsorban44 justru berkata izin tidak diperlukan. PR Thyme0113 #72096 closed unmerged, issue ditutup nextjs-bot stale/not_planned."
+    },
+    {
+      "author_login": "naolmelesse",
+      "quote": "can I work on this?",
+      "issue_number": 52867,
+      "issue_url": "https://github.com/vercel/next.js/issues/52867",
+      "outcome": "Dijawab balazsorban44 'Feel free to just open a PR and reference this issue. It's generally not required to ask for permission.' — tetapi tidak ada PR merged oleh naolmelesse; issue stale-close oleh nextjs-bot."
+    },
+    {
+      "author_login": "thevvv36",
+      "quote": "hey can i contribute a take this issue",
+      "issue_number": 10227,
+      "issue_url": "https://github.com/vercel/next.js/issues/10227",
+      "outcome": "Reporter jojonarte menjawab 'sure' tanpa ASSIGNED; tidak ada PR merged di timeline, issue ditutup reporter sendiri jojonarte pada 2025-06-21 setelah ~5 tahun tanpa aktivitas berarti."
+    },
+    {
+      "author_login": "Preetika10",
+      "quote": "I’d like to work on this issue as a first-time contributor. I’ll update the “Use Supabase with Next.js” documentation to ensure it matches the implementation in",
+      "issue_number": 82218,
+      "issue_url": "https://github.com/vercel/next.js/issues/82218",
+      "outcome": "icyJoseph mengalihkan: naaa760/nehaaprasad sudah membuka PR #82234 (masih open/stuck di dump); PR yang akhirnya merged adalah #82714 oleh Karthikeya-Thatipamula, bukan Preetika10."
+    },
+    {
+      "author_login": "Aakashdeep-Srivastava",
+      "quote": "Assign this to me.",
+      "issue_number": 51628,
+      "issue_url": "https://github.com/vercel/next.js/issues/51628",
+      "outcome": "Tidak ada ASSIGNED/PR merged oleh pengklaim; PR vrun1208 #54400 dan Khatwangadhareddy #77415 sama-sama closed unmerged, issue ditutup nextjs-bot stale/not_planned."
+    },
+    {
+      "author_login": "Daifaizonaldridge",
+      "quote": "would like to give this a try?",
+      "issue_number": 83717,
+      "issue_url": "https://github.com/vercel/next.js/issues/83717",
+      "outcome": "Klaim pemula tidak berujung PR merged atas namanya; ghost juga mengklaim di issue yang sama. Yang merged adalah PR #83813 oleh dharun36, yang membuka PR lebih dulu tanpa klaim di issue."
+    }
+  ],
+  "steps": [
+    "Saring issue 'good first issue' yang masih terbuka DAN dibuat/diperbarui baru-baru ini — sampel closed menunjukkan label ini menampung issue legacy 2020-2021 yang akhirnya stale-close oleh nextjs-bot; hindari issue berlabel 'locked'/'stale' dan issue yang komentar terakhirnya peringatan stale dari nextjs-bot.",
+    "Jangan menaruh modal pada komentar klaim: di #52867 maintainer menyatakan izin tidak diperlukan, dan pemenang di #86951/#83717 adalah pembuka PR tercepat (DeveloperViraj, dharun36), bukan pengklaim pertama (azadgupta1, Daifaizonaldridge). Langsung buka PR docs/examples yang me-reference issue tersebut, lalu tautkan PR di komentar issue.",
+    "Utamakan subtipe Docs/examples (folder examples/, file .mdx) — satu-satunya jalur merged yang terbukti di sampel: #83813 (import @ alias di examples), #83040/#83125 (Dockerfile node:20-alpine/bun), #83321 (OpenTelemetry docs), #82714 (RLS Supabase fetch-data-steps.tsx), #77633 (CI caching docs), #86986 (hapus url.parse() deprecated). Untuk bug runtime/Webpack/Turbopack, sampel label ini tidak menunjukkan satu pun merged PR newcomer.",
+    "Antisipasi PR paralel yang mengincar issue yang sama (#78465, #82218): sebelum membuka PR, cek cross-referenced timeline issue; jika sudah ada PR terbuka yang searah, kontribusikan review/saran pada PR itu (pola yang disarankan icyJoseph kepada Preetika10 di #82218) alih-alih duplikasi yang akan stuck seperti #82234/#82382.",
+    "Kirim PR dalam satu iterasi yang rapi mengikuti checklist template kontributor repo (mis. 'Run pnpm prettier-fix' yang muncul di body PR #82234/#82382): DeveloperViraj harus menutup #86972 yang unmerged dan membuka ulang sebagai #86986 sebelum merged dan issue ditutup icyJoseph pada menit yang sama. Merged_by di semua kasus sukses sampel adalah maintainer (icyJoseph/leerob/huozhi), bukan self-merge oleh author.",
+    "Jika kamu adalah reporter yang sudah punya fix, pola reporter-fix terbukti: HondaYt membuka PR #83436 untuk issue-nya sendiri #83427 dan menutup issue dengan komentar 'Fixed by [#83436]...'; JakobKlotz melakukan hal serupa di #78465. Komentar penutup seperti itu memperjelas rantai PR→close bagi maintainer yang akan menutup/mengunci issue."
+  ],
+  "caveats": [
+    "Sampel dibatasi pada 20 closed 'good first issue' dengan updated_at terbaru sesuai metode; karena sorting berdasarkan updated_at, sampel didominasi issue lama yang baru-baru ditutup bot/maintainer pada 2025-2026, bukan task yang sedang ditawarkan ke newcomer hari ini. Pola 'PR-first untuk Docs/examples' hanya terbukti untuk subtipe itu di jendela 2025.",
+    "Delapan dari sembilan label beginner yang dicoba menghasilkan total_count=0 di repo ini, sehingga generalisasi 'label beginner' di repo ini praktis berarti hanya 'good first issue'.",
+    "Status PR yang disebut 'open/stuck' (#82234, #82382, #83203) adalah keadaan saat fetch dilakukan; PR tersebut masih berpotensi dimerge atau ditutup kemudian.",
+    "Penilaian 'core resolver' memakai author_association MEMBER dan identitas maintainer yang terlihat di timeline (icyJoseph, leerob, huozhi, Timer, balazsorban44 sebagai CONTRIBUTOR pemberi arahan); self-merge author==merged_by tidak ditemukan di antara PR merged sampel — semua merged_by berbeda dari author.",
+    "Kutipan klaim yang sukses sebagian bersifat pasca-PR (dharun36 menanyakan kesiapan PR-nya, husseinraoouf mengumumkan PR-nya, HondaYt mengumumkan fix reporter-nya) karena di issue-issue tersebut tidak ada komentar klaim pra-PR dari author yang merged; kutipan itu dicantumkan apa adanya agar tidak mengarang klaim yang tidak tertulis."
+  ]
+}

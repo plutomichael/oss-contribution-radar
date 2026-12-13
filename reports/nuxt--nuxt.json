@@ -1,0 +1,148 @@
+{
+  "version": 4,
+  "repo": "nuxt/nuxt",
+  "sample_scope": "20 issue closed terbaru (updated desc) dengan label beginner dari GitHub Search API is:issue is:closed. Dari label yang dicari (good first issue, good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted), hanya `good first issue` yang menghasilkan item: total_count 445; sampel adalah 30 unik halaman pertama terurut updated desc diambil 20 teratas, updated 2026-07-27 s.d. 2026-12-10. Pencarian `beginner-friendly` dan `easy pickings` sempat 403 berulang (rate limit search sesi ini, di-retry) sehingga total keduanya tidak terverifikasi; daftar label repo halaman pertama hanya memuat `good first issue` sebagai label beginner-like. Bukan fallback closed overall karena labelled >=8.",
+  "sampled_issue_numbers": [
+    32443,
+    37327,
+    37282,
+    37241,
+    36914,
+    31604,
+    36004,
+    32154,
+    31569,
+    25033,
+    28030,
+    25747,
+    35992,
+    35990,
+    35983,
+    23375,
+    30786,
+    29862,
+    26527,
+    12350
+  ],
+  "confidence": "tinggi untuk pola klaim/PR/close di dalam sampel 20 issue `good first issue` ini; sedang-rendah untuk generalisasi newcomer karena banyak issue sampel berumur tahunan dan ditutup setelah lama tidak aktif, serta label beginner lain tidak terverifikasi penuh akibat rate limit search",
+  "narrative": "Pola dominan adalah PR eksternal senyap di-merge maintainer, bukan klaim-assign. Dari 20 issue, 12 ditutup lewat PR eksternal yang di-merge danielroe: vasilistotskas #32443/PR37440, myselfshravan #37327/PR37332, mdiniz97 #37282/PR37283, lafllamme #37241/PR37244, jacobslunga #36914/PR36922, sakaintp #36004/PR36164, oritwoen #31569/PR36165, Ibochkarev #35983/PR35991 dan #23375/PR34796, Austin1serb #30786/PR35836, bdbch #26527/PR35669, DarlanPrado #12350/PR35652. Hanya 3 dari 12 pemenang itu punya klaim komentar oleh penulis PR yang sama (jacobslunga, Ibochkarev di #35983, bdbch); 9 sisanya langsung muncul sebagai cross-reference PR tanpa klaim. Assignment nyaris tidak dipakai: hanya self-assign core danielroe di #35990 (fix di repo lain nuxt-contrib/vue-bundle-renderer#388) dan assign lama OverRevvv di #23375 oleh TheAlexLichter (2023-11-21) yang kemudian di-unassign danielroe (2025-04-04) tanpa PR. Klaim gagal menonjol: LeonxLJX mengklaim #32443, #36004, #32154 memakai template `I'd like to take this one ... (claiming via @LeonxLJX)` masing-masing 3 komentar pada 2026-09-01 tanpa PR; tarikermis, AiAlchemist0, dan LeonxLJX gagal di #36004, tomi236 meminta assign di #32154 lalu danielroe menjawab boleh submit PR tanpa assign tetapi tidak ada PR darinya, CloudNine13 kehilangan #31604 karena PR36446-nya closed unmerged bersamaan PR core danielroe#36763 merged, MannXo kalah balapan di #35983 dan tidak lanjut di #35990, OverRevvv stuck sejak 2023 di #23375. PR stuck/kalah juga terlihat senyap: PR analitik Ibochkarev#34628 di #31569 closed unmerged saat PR oritwoen#36165 merged, Saeid-Za#30895 di #30786 stuck dari 2025-02 sampai closed unmerged 2026-05 sebelum Austin1serb menang, Mateleo membuat dua PR di #29862 dalam menit yang sama lalu keduanya closed unmerged dan PR core TheAlexLichter#35684 yang merged, PR reporter niklaswolf#32447 di #32443 closed unmerged (reporter-fix gagal), dan PR CadenC63#34821 di #25747 masih open saat issue ditutup danielroe sebagai tidak lagi reproducible di nitro v3. Bot sangat mengganggu sinyal: PR berjudul `🚨 unwelcome pr from bot 🚨` dari wanjinhao1#36915, TIR44#35221/#35224, tarikermis#36018, HosnainRafi#36099, AiAlchemist0#36122, Newer1107#36187/#36189, abhijitdalal26#36002 semuanya closed unmerged; coderabbitai[bot] membanjiri cross-reference dari repo lain (#32443, #37241, #32154), bolt-new-by-stackblitz[bot] adalah komentar reproduksi pembuka, dan github-actions[bot] memasang PR rilis v4.3.0/v3.21.0 di #32154 yang merged tetapi bukan fix issue itu. Penutupan oleh core didominasi danielroe: merge PR lalu close, kadang komentar `resolved in ...`, lalu github-actions[bot] menambahkan komentar released-in; PR core self-merge danielroe (#31604/PR36763, #25033/PR36301, #28030/PR36316) dan PR resolver core TheAlexLichter (#29862/PR35684) dikecualikan dari pola newcomer. Penutupan tanpa PR nuxt yang merged: #32154 dinyatakan fixed upstream Vue v3.5.43 oleh Jorgagu lalu ditutup danielroe, #35992 ditutup sebagai duplicate/upstream nitrojs/nitro#4467, #25747 ditutup no-longer-reproducible.",
+  "how_take": {
+    "claim": "Klaim komentar bersifat opsional dan tidak mengikat. Bukti sukses hanya pada jacobslunga #36914, Ibochkarev #35983, dan bdbch #26527 yang klaimnya diikuti PR merged oleh orang yang sama. Sebaliknya klaim template LeonxLJX di tiga issue tidak menghasilkan PR, dan di #36004 empat pengklaim/penulis PR kalah oleh sakaintp yang diam. CloudNine13 menulis sudah ada PR di #31604 tetapi PR-nya tetap kalah dari PR core.",
+    "assign": "Hampir selalu tanpa assignee dan assignee akhir kosong pada 19 dari 20 issue. Satu-satunya assign ke eksternal adalah OverRevvv di #23375 (oleh TheAlexLichter, 2023) yang berakhir di-unassign tanpa PR. Di #32154 danielroe eksplisit: `feel free to submit a PR without being assigned the issue directly`. Di #35990 danielroe meng-assign dirinya sendiri untuk fix di repo vue-bundle-renderer.",
+    "pr": "Jalur dominan: buka PR langsung dengan judul konvensional `fix(nuxt):`, `feat(schema):`, `fix(nitro):`, atau `docs:` yang cross-reference issue, lalu danielroe yang merge; 9 dari 12 kemenangan eksternal adalah PR senyap tanpa klaim. PR berjudul `🚨 unwelcome pr from bot 🚨` adalah penanda kuat kegagalan: semuanya closed unmerged, beberapa dalam hitungan jam. PR eksternal yang stuck berbulan-bulan dapat ditutup unmerged dan digantikan PR lain atau PR core (#31569, #30786, #31604, #29862).",
+    "close": "Issue ditutup oleh danielroe (core) setelah PR merged, sering disertai komentar `resolved in <PR>` dan kemudian komentar released-in oleh github-actions[bot]. Reporter tidak menutup sendiri dalam sampel ini selain berpartisipasi lagi setelah close (#35992 oleh onmax). Pengecualian close tanpa PR nuxt merged: #32154 (fix upstream Vue), #35992 (upstream nitro/duplicate), #25747 (danielroe menyatakan tidak lagi reproducible). PR rilis bot github-actions[bot] yang merged di #32154 bukan penutup issue."
+  },
+  "successful_claims": [
+    {
+      "author_login": "jacobslunga",
+      "quote": "Hi, I'd like to work on this issue. I noticed there was a PR linked to it that has since been closed. Is this issue still open for contributions?",
+      "issue_number": 36914,
+      "issue_url": "https://github.com/nuxt/nuxt/issues/36914",
+      "pr_number": 36922,
+      "pr_url": "https://github.com/nuxt/nuxt/pull/36922"
+    },
+    {
+      "author_login": "Ibochkarev",
+      "quote": "Hi everyone! I'll do it.",
+      "issue_number": 35983,
+      "issue_url": "https://github.com/nuxt/nuxt/issues/35983",
+      "pr_number": 35991,
+      "pr_url": "https://github.com/nuxt/nuxt/pull/35991"
+    },
+    {
+      "author_login": "bdbch",
+      "quote": "Already created a PR - but I would like to pick this up - so feel free to assign it to me so I'm responsible for it. :)",
+      "issue_number": 26527,
+      "issue_url": "https://github.com/nuxt/nuxt/issues/26527",
+      "pr_number": 35669,
+      "pr_url": "https://github.com/nuxt/nuxt/pull/35669"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "LeonxLJX",
+      "quote": "I'd like to take this one (`use server-fetched data in lazily hydrated components with u`). I'll look into the root cause and follow up with a PR. (claiming via",
+      "issue_number": 32443,
+      "issue_url": "https://github.com/nuxt/nuxt/issues/32443",
+      "outcome": "klaim template dikirim 3 kali pada 2026-09-01 tanpa PR apa pun; issue ditutup lewat PR vasilistotskas#37440 yang merged oleh danielroe, sedangkan PR reporter niklaswolf#32447 closed unmerged"
+    },
+    {
+      "author_login": "LeonxLJX",
+      "quote": "Hi! I'd like to work on this issue. Please let me know if I can be assigned. Thanks!",
+      "issue_number": 36004,
+      "issue_url": "https://github.com/nuxt/nuxt/issues/36004",
+      "outcome": "meminta assign dua kali tanpa PR; pemenang adalah sakaintp dengan PR36164 merged oleh danielroe, sementara PR tarikermis#36018, HosnainRafi#36099, AiAlchemist0#36122, Newer1107#36187/#36189 berlabel unwelcome-bot closed unmerged dan PR mmaxjr#36211 juga closed unmerged"
+    },
+    {
+      "author_login": "LeonxLJX",
+      "quote": "I'd like to take this one (``v-once` with `useAsyncData` causes \"Cannot read properties `). I'll look into the root cause and follow up with a PR. (claiming via",
+      "issue_number": 32154,
+      "issue_url": "https://github.com/nuxt/nuxt/issues/32154",
+      "outcome": "klaim template 3 kali pada 2026-09-01 tanpa PR nuxt; issue akhirnya ditutup danielroe setelah Jorgagu menyebut fix upstream Vue v3.5.43, PR onmax#34079 closed unmerged"
+    },
+    {
+      "author_login": "tarikermis",
+      "quote": "I'll pick this up — PR incoming for a `dev` option on `typescript.typeCheck`.",
+      "issue_number": 36004,
+      "issue_url": "https://github.com/nuxt/nuxt/issues/36004",
+      "outcome": "PR36018 berjudul unwelcome-bot closed unmerged pada hari yang sama; pemenang sakaintp/PR36164 merged berbulan kemudian"
+    },
+    {
+      "author_login": "AiAlchemist0",
+      "quote": "Opened https://github.com/nuxt/nuxt/pull/ to add `typeCheck: 'dev'`.",
+      "issue_number": 36004,
+      "issue_url": "https://github.com/nuxt/nuxt/issues/36004",
+      "outcome": "PR36122 berjudul unwelcome-bot closed unmerged; pemenang sakaintp/PR36164"
+    },
+    {
+      "author_login": "tomi236",
+      "quote": "@pont1s can you assign me this issue, please?",
+      "issue_number": 32154,
+      "issue_url": "https://github.com/nuxt/nuxt/issues/32154",
+      "outcome": "meminta assign kepada reporter; danielroe menjawab boleh submit PR tanpa assign, tetapi tomi236 tidak membuka PR yang ter-cross-reference dan issue ditutup lewat fix upstream Vue"
+    },
+    {
+      "author_login": "CloudNine13",
+      "quote": "Updated with the PR with a fix. Not a pr from bot.",
+      "issue_number": 31604,
+      "issue_url": "https://github.com/nuxt/nuxt/issues/31604",
+      "outcome": "PR36446 closed unmerged tepat bersamaan merged-nya PR core danielroe#36763 yang menutup issue; core self-merge dikecualikan sebagai pola newcomer"
+    },
+    {
+      "author_login": "MannXo",
+      "quote": "I'd give this a try, if available",
+      "issue_number": 35990,
+      "issue_url": "https://github.com/nuxt/nuxt/issues/35990",
+      "outcome": "komentar minat tanpa PR; danielroe self-assign lalu menyelesaikan lewat PR nuxt-contrib/vue-bundle-renderer#388 dan menutup issue"
+    },
+    {
+      "author_login": "MannXo",
+      "quote": "I can pick this up if it's ok?",
+      "issue_number": 35983,
+      "issue_url": "https://github.com/nuxt/nuxt/issues/35983",
+      "outcome": "klaim datang setelah Ibochkarev mengklaim lebih awal; PR Ibochkarev#35991 merged oleh danielroe kurang dari satu jam kemudian"
+    },
+    {
+      "author_login": "OverRevvv",
+      "quote": "That's great, I'll try to look into it.",
+      "issue_number": 23375,
+      "issue_url": "https://github.com/nuxt/nuxt/issues/23375",
+      "outcome": "di-assign oleh TheAlexLichter pada 2023-11-21 lalu di-unassign danielroe pada 2025-04-04 tanpa PR; issue baru tertutup 2026 lewat PR senyap Ibochkarev#34796 setelah PR nt-suuri#34818 closed unmerged"
+    }
+  ],
+  "steps": [
+    "Baca repro StackBlitz dan label `good first issue` di issue, lalu periksa timeline cross-reference terbaru sebelum mengklaim: di #36004, #31569, dan #30786 PR yang sudah ada atau yang baru merged menentukan apakah issue masih bisa diambil.",
+    "Klaim singkat boleh, tetapi jangan menunggu assign: danielroe di #32154 menyatakan PR tanpa assign dipersilakan, dan 9 dari 12 PR eksternal yang merged dalam sampel ini tidak diawali klaim sama sekali.",
+    "Buka PR dengan judul konvensional sesuai area yang merged dalam sampel, misalnya `fix(nuxt):`, `fix(nitro):`, `feat(schema):`, atau `docs:`, dan pastikan PR cross-reference issue; hindari PR generik berjudul `🚨 unwelcome pr from bot 🚨` yang semuanya ditutup unmerged.",
+    "Untuk issue docs, ikuti pola Ibochkarev pada #35983: klaim satu baris lalu PR docs mengecil dalam waktu kurang dari satu jam; untuk #23375 PR yang sama melewati review berbulan-bulan sehingga jangan mengasumsikan merge cepat.",
+    "Setelah membuka PR, pantau cross-reference baru dan PR core yang mungkin menggantikanmu, seperti danielroe#36763 menggantikan CloudNine13#36446 di #31604; bila PR-mu stuck lama, pertimbangkan menutupnya secara sukarela dengan komentar agar tidak dibersihkan sebagai unmerged.",
+    "Biarkan maintainer yang merge dan menutup: dalam sampel danielroe me-merge lalu menutup issue, github-actions[bot] kemudian berkomentar released-in; jangan menambahkan PR rilis atau menutup issue sendiri."
+  ],
+  "caveats": [
+    "Label beginner lain selain `good first issue` tidak terverifikasi penuh karena search `beginner-friendly` dan `easy pickings` terkena 403 berulang pada sesi ini meskipun sudah di-retry dengan jeda; sampel mengikuti 20 teratas `good first issue` yang memang >=8.",
+    "Banyak issue sampel adalah issue lama yang baru ter-update/tertutup pada 2026 (misalnya #25033 dari 2024, #23375 dan #12350 dari 2023), sehingga pola klaim 2023-2025 tidak selalu mencerminkan kondisi onboarding saat ini.",
+    "Status core dibaca dari peran dalam sampel: danielroe adalah merger/closer dominan dan TheAlexLichter mengauthor PR penutup #29862; PR mereka dikecualikan dari successful_claims sebagai core resolver meski bukan self-merge secara teknis untuk TheAlexLichter.",
+    "Cross-reference bot coderabbitai[bot] dari repo lain dan PR rilis github-actions[bot] diabaikan secara semantik kecuali bila PR itu benar-benar menjadi fix penutup issue.",
+    "PR nuxt-contrib/vue-bundle-renderer#388 (penutup #35990) dan PR nitrojs/nitro#4467 (disebut untuk #35992) adalah repo eksternal yang hanya terlihat dari komentar/timeline, bukan dari detail PR nuxt/nuxt."
+  ]
+}

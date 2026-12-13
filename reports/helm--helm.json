@@ -1,0 +1,156 @@
+{
+  "version": 4,
+  "repo": "helm/helm",
+  "sample_scope": "good_first_issue_and_help_wanted_labelled",
+  "sampled_issue_numbers": [
+    13249,
+    30690,
+    31505,
+    30821,
+    31904,
+    11251,
+    13228,
+    31386,
+    31585,
+    31552,
+    31617,
+    31470,
+    31866,
+    31439,
+    32301,
+    31529,
+    8479,
+    31784,
+    32137,
+    31689
+  ],
+  "confidence": "medium",
+  "narrative": "Dari 20 issue tertutup terbaru (per updated desc) yang menyandang label good first issue (129 total di repo) atau help wanted (268 total) — 16 di antaranya help wanted dan hanya 6 good first issue — tidak ada satu pun yang memiliki assignee atau event ASSIGNED, sesuai pernyataan TerryHowe di #30821: 'We don't assign issues'. Jalur dominan adalah klaim verbal di komentar, lalu PR pertama/terkuat yang berhasil direview dan di-merge maintainer, bukan assignment formal; /assign dari Sanil2108 di #31866 pun tidak menghasilkan assignee. 13 dari 20 issue ditutup otomatis oleh github-actions[bot] setelah label Stale 90 hari, sering walaupun PR masih terbuka (misalnya #30821 dengan PR yeomin4242 #32155 open, #31505 dengan PR biagiopietro #31616 open sejak Desember 2025). Hanya 3 klaim eksplisit sebelum PR yang terlacak sampai PR merged oleh pengklaim non-core (#31689 sarfraj89, #31470 LarytheLord, #31386 ogulcanaydogan untuk potongan kecil), ditambah 2 pengambilalihan lewat pengumuman PR yang merged (#31439 lohitkolluri, #32301 thc1006); beberapa PR lain merged tanpa komentar klaim sama sekali (manute #31578/#31552, abhay1999 #31981/#31529, AustinAbro321 #31717/#31585). Kegagalan terbanyak bukan karena ditolak melainkan tersalip PR lain, PR dibiarkan stuck/open berbulan-bulan, atau pengklaim tidak pernah membuka PR. Reporter yang memperbaiki sendiri teramati terbatas: dayeguilaiye di #30690 memberi analisis kode tanpa PR, dan damienwebdev di #30821 membuka PR #30822/#30823 yang closed tanpa merge. Peran merger/penutup de facto dipegang TerryHowe (4 penutupan terakhir, termasuk merge #31698/#32091/#32162/#32304/#31981), mattfarina, banjoh, gjenkins8, dan scottrigby; PR maintainer/core sendiri dikecualikan dari klaim sukses.",
+  "how_take": {
+    "claim": "Klaim verbal eksplisit di thread issue — 'I'd like to take this issue on' (#31617), 'I'm working on this' (#31470), atau rencana file spesifik seperti ShellCheck pada bash scripts (#31689) dan cloner fallback di pkg/registry/transport.go (#31386) — lalu tunggu restu maintainer; tidak ada assign menyusul.",
+    "assign": "Tidak ada assignment formal di 20 sampel (0 assignee, 0 event ASSIGNED/UNASSIGNED). TerryHowe menegaskan di #30821 'We don't assign issues'; banjoh memberi restu verbal 'go for it!' di #31585; perintah /assign Sanil2108 di #31866 tidak berefek.",
+    "pr": "Pengklaim membuka PR sempit yang ter-link ke issue; maintainer/reviewer de facto (TerryHowe, mattfarina, banjoh, gjenkins8, scottrigby) yang me-merge. PR yang kalah cepat, terlalu luas, atau dibiarkan tanpa follow-up review tertinggal closed tanpa merge atau tetap open sampai issue-nya stale-close.",
+    "close": "Mayoritas ditutup github-actions[bot] setelah Stale 90+30 hari (13/20), termasuk saat PR masih open; sisanya ditutup manual setelah PR merged (TerryHowe/mattfarina/banjoh) atau oleh reporter sendiri (#31866 TheFox0x7 setelah penjelasan Sanil2108)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "sarfraj89",
+      "quote": "@TerryHowe I plan to run ShellCheck on the existing bash scripts, fix the reported warnings (quoting, test expressions, deprecated patterns) without changing",
+      "issue_number": 31689,
+      "issue_url": "https://github.com/helm/helm/issues/31689",
+      "pr_number": 31698,
+      "pr_url": "https://github.com/helm/helm/pull/31698"
+    },
+    {
+      "author_login": "LarytheLord",
+      "quote": "I’m working on this. I’m making TestUserAgentHeaderInK8sRESTClientConfig hermetic by using a temporary kubeconfig in the test instead of whatever is on the",
+      "issue_number": 31470,
+      "issue_url": "https://github.com/helm/helm/issues/31470",
+      "pr_number": 31907,
+      "pr_url": "https://github.com/helm/helm/pull/31907"
+    },
+    {
+      "author_login": "ogulcanaydogan",
+      "quote": "Picking up the small piece of this: the Go 1.20-era cloner fallback in `pkg/registry/transport.go` is dead code now that the minimum Go is 1.26 (#32078). Will",
+      "issue_number": 31386,
+      "issue_url": "https://github.com/helm/helm/issues/31386",
+      "pr_number": 32091,
+      "pr_url": "https://github.com/helm/helm/pull/32091"
+    },
+    {
+      "author_login": "lohitkolluri",
+      "quote": "Opened a PR adding support for reproducible chart archives: helm/helm#32162. Approach: parse the env var in the CLI code paths ( + local dependency archiving)",
+      "issue_number": 31439,
+      "issue_url": "https://github.com/helm/helm/issues/31439",
+      "pr_number": 32162,
+      "pr_url": "https://github.com/helm/helm/pull/32162"
+    },
+    {
+      "author_login": "thc1006",
+      "quote": "Opened #32304 for the interim comment-normalization mentioned above. It corrects the `golang/govulncheck-action` pin comment in",
+      "issue_number": 32301,
+      "issue_url": "https://github.com/helm/helm/issues/32301",
+      "pr_number": 32304,
+      "pr_url": "https://github.com/helm/helm/pull/32304"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "yeomin4242",
+      "quote": "I’d like to work on this issue if it’s still available. I looked at the previous PRs (#30822 and #30823) and the related alias issue (#11484). My plan is to",
+      "issue_number": 30821,
+      "issue_url": "https://github.com/helm/helm/issues/30821",
+      "outcome": "PR #32155 masih open/stuck tanpa merge; issue stale-close oleh github-actions[bot] 2026-11-14 meski PR terbuka."
+    },
+    {
+      "author_login": "Dashhh",
+      "quote": "would love to take on this issue. Please let me know if it’s okay for me to proceed.",
+      "issue_number": 31585,
+      "issue_url": "https://github.com/helm/helm/issues/31585",
+      "outcome": "Tidak ada PR dari Dashhh; PR AustinAbro321 #31717 yang merged, issue lalu stale-close oleh bot."
+    },
+    {
+      "author_login": "Dhritiraj-Nath",
+      "quote": "Hi, I would like to work on this issue. From the stack trace it looks like Helm crashes with a nil pointer dereference when running `helm template`. Based on",
+      "issue_number": 31552,
+      "issue_url": "https://github.com/helm/helm/issues/31552",
+      "outcome": "Tidak ada PR dari Dhritiraj-Nath; fix manute #31578 (main) dan backport SergioChan #31920 (dev-v3) yang merged."
+    },
+    {
+      "author_login": "john-weathers",
+      "quote": "I'd like to take this issue on, if it's not already being worked on.",
+      "issue_number": 31617,
+      "issue_url": "https://github.com/helm/helm/issues/31617",
+      "outcome": "PR #31887 closed tanpa merge setelah disetujui satu reviewer; issue stale-close oleh bot. Upaya klaim kedua abhay1999 mundur setelah john-weathers menyatakan PR sedang direview."
+    },
+    {
+      "author_login": "mateenali66",
+      "quote": "I'd like to take a look at this. Planning to add a check step in `build-test.yml` covering the codepoints listed (ZWSP/BOM and the bidi class), so it runs",
+      "issue_number": 32137,
+      "issue_url": "https://github.com/helm/helm/issues/32137",
+      "outcome": "PR #32139 closed tanpa merge; tersalip PR arnavnagzirkar #32158 yang merged oleh banjoh."
+    },
+    {
+      "author_login": "Akashstztt",
+      "quote": "could you please assign it to me?",
+      "issue_number": 31866,
+      "issue_url": "https://github.com/helm/helm/issues/31866",
+      "outcome": "Tidak ada PR/assign; diambil alih Sanil2108 yang menyimpulkan perilaku .prov sesuai desain PGP, lalu reporter TheFox0x7 menutup issue. /assign Sanil2108 tidak menghasilkan assignee."
+    },
+    {
+      "author_login": "maheshrijal",
+      "quote": "I can take a stab here. Question: should helm dependency update --untar aim for full helm pull --untar parity (including --untardir, conflict checks, and",
+      "issue_number": 8479,
+      "issue_url": "https://github.com/helm/helm/issues/8479",
+      "outcome": "Hanya draft #31835 disebut di komentar; tidak ada PR merged/ter-link di timeline, issue stale-close oleh bot. Pola sama pada Shaps (#30616 closed unmerged) dan Cweiping (/ansign, #8499 closed unmerged)."
+    },
+    {
+      "author_login": "Al-Masih-ad-Dajjal",
+      "quote": "can i work on this ?",
+      "issue_number": 31784,
+      "issue_url": "https://github.com/helm/helm/issues/31784",
+      "outcome": "Tidak ada PR dari pengklaim; PR Mujib-Ahasan #31828 dan umut-polat #31886 closed tanpa merge, issue stale-close oleh bot."
+    },
+    {
+      "author_login": "kyounghoonJang",
+      "quote": "I’d be happy to work on it!",
+      "issue_number": 31439,
+      "issue_url": "https://github.com/helm/helm/issues/31439",
+      "outcome": "Tidak ada PR dari pengklaim; beberapa PR lain closed tanpa merge sebelum PR lohitkolluri #32162 merged."
+    }
+  ],
+  "steps": [
+    "Klaim di thread issue dengan menyebut file/fungsi dan rencana konkret (misalnya 'I plan to run ShellCheck on the existing bash scripts' di #31689, fallback cloner di pkg/registry/transport.go di #31386), lalu minta restu — jangan mengandalkan /assign karena repo ini tidak memakai assignee (0 di 20 sampel; TerryHowe di #30821).",
+    "Buka PR kecil satu tujuan yang ter-link ke issue dan langsung menyertakan test: pola sukses sarfraj89 hanya melinting script yang ada tanpa mengubah logika (#31698), LarytheLord membuat test User-Agent hermetic dengan kubeconfig sementara (#31907), ogulcanaydogan hanya mengambil potongan dead-code Go 1.20 dan membiarkan workaround oras-go sampai upstream (#32091).",
+    "Periksa target branch versi: untuk bug yang ada di v3 dan v4 seperti #31552, fix di main (#31578 manute) membutuhkan backport terpisah ke dev-v3 (#31920 SergioChan) — jangan anggap satu PR mencakup keduanya.",
+    "Kejar review secara aktif dan spesifik: PR yang dibiarkan menunggu (#31616 sejak Desember 2025 pada #31505, #32155 pada #30821, #31887 pada #31617) stuck berbulan-bulan; yeomin4242 diarahkan kunalworldwide meminta review lewat Slack #helm-dev, dan LarytheLord diminta TerryHowe me-rebase PR #31907 sebelum merge.",
+    "Jaga issue tetap hidup dari stale bot dengan komentar substantif (bukan sekadar penolakan): damienwebdev berulang kali membalas 'Not stale' di #30821, sedangkan 13 dari 20 issue sampel akhirnya stale-close oleh github-actions[bot] bahkan ketika PR terkait masih open."
+  ],
+  "caveats": [
+    "Sampel adalah 20 closed newest-by-updated dari gabungan label good first issue + help wanted (unik 38; label beginner/beginner-friendly/good-first-issue/first-timers-only/starter/easy pickings = 0, easy sempat 403 lalu 0 setelah retry), sehingga 16/20 didominasi help wanted dan hanya 6 good first issue — bukan sampel khusus pemula.",
+    "Urutan updated desc tercemar komentar pasca-tutup (misalnya #13249, #30690, #13228 tetap ter-update setelah stale-close), sehingga 'terbaru' tidak berarti baru dibuka/dikerjakan.",
+    "Timeline dibaca dari 100 event pertama per issue via API; cross-reference dari repo lain (misalnya coderabbitai[bot] di #30690/#13228) diabaikan sebagai bukan PR helm/helm.",
+    "Klaim sukses dibatasi pada klaim eksplisit non-core yang PR-nya merged oleh pengklaim sendiri; PR merged tanpa klaim (manute, abhay1999, AustinAbro321, arnavnagzirkar) dan self-merge/core dibahas di narasi saja, sehingga jumlah sukses tampak lebih kecil dari total PR merged di sampel (10).",
+    "TerryHowe berasosiasi CONTRIBUTOR tetapi berfungsi sebagai reviewer/merger/closer de facto di sampel ini; penilaiannya sebagai 'maintainer' bersifat fungsional dari event timeline, bukan dari label asosiasi GitHub."
+  ]
+}

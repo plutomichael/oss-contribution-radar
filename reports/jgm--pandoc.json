@@ -1,0 +1,100 @@
+{
+  "version": 4,
+  "repo": "jgm/pandoc",
+  "sample_scope": "Diambil sendiri via GitHub Search API dari terminal python3 (PAT_GITHUB dari env, tidak dicetak), pace 2.2s dengan retry 403/429. Dicari satu per satu repo:jgm/pandoc is:issue is:closed label:<label> sort=updated order=desc untuk label 'good first issue','good-first-issue','beginner-friendly','beginner','easy','easy pickings','first-timers-only','starter','help wanted'. total_count: 'good first issue'=77, sembilan label lain masing-masing 0 (label 'good-first-issue' dan 'first-timers-only' sempat 403 beberapa kali lalu berhasil 0). Karena label berlabel 77 (>=8), diambil 20 issue 'good first issue' terbaru menurut updated desc, tanpa fallback overall. Nomor sampel (urutan updated desc): 2631,7221,8852,10052,9590,11101,9325,5662,7473,9420,8534,9289,8737,9047,8960,8788,2923,8204,7798,6450. Untuk tiap issue dibaca issue detail (assignees akhir, state_reason), semua komentar, timeline (ASSIGNED/CLOSED/CROSS_REFERENCED/REFERENCED), dan detail tiap PR cross-reference di repo ini. Semua 20 issue state_reason=completed kecuali yang ditutup sebagai duplikat tetap tercatat completed di API; tidak ada assignee akhir pada satu pun sampel.",
+  "sampled_issue_numbers": [
+    2631,
+    7221,
+    8852,
+    10052,
+    9590,
+    11101,
+    9325,
+    5662,
+    7473,
+    9420,
+    8534,
+    9289,
+    8737,
+    9047,
+    8960,
+    8788,
+    2923,
+    8204,
+    7798,
+    6450
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan BUKAN claim-assign-PR formal: 0 dari 20 issue memiliki event ASSIGNED/UNASSIGNED di timeline dan 0 memiliki assignee akhir, sehingga assign GitHub praktis tidak dipakai di pandoc. Jalur yang paling sering adalah direct PR tanpa klaim pendahuluan: 11 issue ditutup lewat PR eksternal yang di-merge jgm, tetapi hanya 3 yang didahului komentar intent pengklaim yang sama sebelum PR dibuka (smc181002 #8852, RayBB #11101 sebagai reporter, ThomasSoeiro #9325 sebagai reporter). Direct PR tanpa klaim sama sekali terlihat pada gok99 (#8534 PR9359 dan #7473 PR9744, keduanya merged di hari yang sama), sspeaks (#9047 PR9066), 3w36zj6 (#8737 PR9114 docs MANUAL), samahri (#8788 PR8879, komentarnya sesudah PR dibuka), abdivasiyev (#10052 PR11305, komentar sesudah PR), dan ricnorr (#7798 PR7832). Klaim/intent yang tidak berujung PR dari pengklaimnya adalah pola kedua: progressive-galib di #8852 meminta pointer lalu tidak muncul lagi sampai smc181002 yang mengambil alih; memeplex (reporter #10052) berjanji 'a few weeks' pada 2024-08-04, diingatkan tarleb pada 2025-08-08, tetap tanpa PR sampai abdivasiyev mengambil alih pada 2025-11-28; ojob (reporter #8788) menanyakan perlu setup Haskell dan akhirnya mengakui level Haskell-nya terlalu rendah, lalu samahri yang membuka PR; paulo-ferraz-oliveira (reporter #7221) menyatakan willing to PR di badan issue, menutup issue sendiri setelah memilih workaround gfm, lalu tarleb me-reopen dengan ajakan 'maybe somebody else would like to give it a try' dan menutupnya lewat commit langsung tarleb. Reporter-fix adalah pola ketiga yang nyata: RayBB membuka PR11126 untuk issue-nya sendiri #11101 (jujur menulis belum pernah menulis Haskell dan 'AI did' di komentar pengumuman PR) dan ThomasSoeiro membuka PR9376 untuk #9325 setelah jgm menyuruhnya mencari sendiri HTML writer. PR macet dan perbaikan lanjutan core juga muncul: PR9376 ThomasSoeiro dibuka 2024-01-26 baru merged 2024-06-07; PR6458 blackheaven untuk #2923 merged 2021-01-17 tetapi jgm langsung me-reopen karena parser harus ada di ekstensi commonmark (bukan hanya markdown reader pandoc), dan penyelesaian akhir datang dari PR7705 tarleb (core) yang merged 2023-01-15, sehingga blackheaven tidak dihitung sukses final dan tarleb dikeluarkan sebagai resolver core; PR7832 ricnorr untuk #7798 merged tetapi reporter menunjukkan '* [X]' tidak dikenali asciidoctor, sehingga tarleb me-reopen dan jgm memperbaiki dengan commit langsung. Minoritas lain ditutup core tanpa PR eksternal: commit langsung jgm/tarleb pada #2631 (dhimmel bertanya apakah commit 656a6704 menutupnya, jgm menjawab 'Yes!'), #7221, #5662, #9420, #8960, #8204, #6450; #9590 ditutup jgm setelah Dekz120 melaporkan sudah terfix di commit b5a7336 dan jgm memverifikasi perilaku GFM; #9289 ditutup jgm sebagai duplikat #6344 beberapa menit setelah dibuka. Penutupan hampir selalu manual oleh jgm (16 issue), tarleb (termasuk #8204), reporter pertama #7221 paulo-ferraz-oliveira lalu tarleb, dan reporter #7798 arcnmx setelah perbaikan jgm; tidak ditemukan bot penutup — pull[bot] hanya muncul sebagai aktor REFERENCED pada commit hasil merge, bukan penutup issue. tarleb dan jgm diperlakukan sebagai core/resolver: PR7705 tarleb, commit langsung tarleb/jgm, dan merge oleh jgm sendiri dikeluarkan dari bukti klaim sukses eksternal.",
+  "how_take": {
+    "claim": "Tidak ada format klaim baku dan tidak ada assign yang menyusul. Bentuk yang benar-benar terbukti sebelum PR adalah komentar intent/tanya izin singkat di thread issue: smc181002 'can I work on this issue if still open?' (#8852), atau reporter mengajukan rancangan implementasi spesifik lalu maintainer/core merestui desainnya sebelum PR dibuka (RayBB #11101 direstui tarleb; ThomasSoeiro #9325 diminta jgm mencari sendiri HTML writer). Banyak kontributor sukses justru tanpa klaim sama sekali dan langsung membuka PR (gok99, sspeaks).",
+    "assign": "Tidak diberikan: 0/20 sampel memiliki event ASSIGNED/UNASSIGNED dan 0 assignee akhir. Maintainer/core (jgm, tarleb) biasanya hanya memberi pointer file/fungsi atau merestui ruang lingkup di komentar — misalnya jgm menunjuk Text.Pandoc.Extensions dan Readers.Man/registerHeader untuk #8852, tarleb menunjuk pCodeBlock untuk #7221 — tanpa meng-assign siapa pun.",
+    "pr": "Pengklaim/direkt-PR membuka PR yang terhubung ke issue; mutu dan ruang lingkup dinilai di thread issue/PR, lalu jgm me-merge (seluruh 11 PR eksternal sampel merged_by=jgm). PR bisa macet berbulan-bulan (ThomasSoeiro #9325: Jan-Jun 2024), merged tetapi issue dibuka lagi karena arsitektur salah tempat (blackheaven #2923) atau sintaks tidak diterima downstream (ricnorr #7798), atau diambil alih kontributor lain setelah pengklaim awal diam (abdivasiyev menggantikan memeplex di #10052).",
+    "close": "Issue ditutup manual, bukan otomatis: dominan jgm setelah PR eksternal merged atau setelah commit langsung core; tarleb menutup #8204 lewat commit-nya sendiri dan menutup final #7221; reporter menutup sendiri #7221 (sementara, lalu di-reopen tarleb) dan #7798 setelah perbaikan jgm. Tidak ditemukan penutupan oleh bot di sampel ini."
+  },
+  "successful_claims": [
+    {
+      "author_login": "smc181002",
+      "quote": "Hey @jgm can I work on this issue if still open?",
+      "issue_number": 8852,
+      "issue_url": "https://github.com/jgm/pandoc/issues/8852",
+      "pr_number": 11675,
+      "pr_url": "https://github.com/jgm/pandoc/pull/11675"
+    },
+    {
+      "author_login": "RayBB",
+      "quote": "Spelunking the codebase with AI a bit I don't see a ton of examples of how this works",
+      "issue_number": 11101,
+      "issue_url": "https://github.com/jgm/pandoc/issues/11101",
+      "pr_number": 11126,
+      "pr_url": "https://github.com/jgm/pandoc/pull/11126"
+    },
+    {
+      "author_login": "ThomasSoeiro",
+      "quote": "I'll have a look but I don't know Pandoc internals nor haskell...",
+      "issue_number": 9325,
+      "issue_url": "https://github.com/jgm/pandoc/issues/9325",
+      "pr_number": 9376,
+      "pr_url": "https://github.com/jgm/pandoc/pull/9376"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "progressive-galib",
+      "quote": "i am new to pandoc if you can point me to where the code resides i can fix it and make a pr",
+      "issue_number": 8852,
+      "issue_url": "https://github.com/jgm/pandoc/issues/8852",
+      "outcome": "Tidak membuka PR. jgm memberi pointer (CONTRIBUTING.md, Text.Pandoc.Extensions, Readers.Man/registerHeader), tetapi thread diam sampai smc181002 mengklaim pada 2026-05-10 dan PR11675 miliknya merged; issue ditutup jgm."
+    },
+    {
+      "author_login": "memeplex",
+      "quote": "Yes, no problem, it will take me a few weeks though because I'm quite busy",
+      "issue_number": 10052,
+      "issue_url": "https://github.com/jgm/pandoc/issues/10052",
+      "outcome": "Reporter berjanji mengerjakan dalam beberapa minggu (2024-08-04) dan jgm menyetujui ('just modifying the templates'), tetapi tidak ada PR dari memeplex; tarleb mengingatkan pada 2025-08-08 dan abdivasiyev mengambil alih lewat PR11305 yang merged, issue ditutup jgm."
+    },
+    {
+      "author_login": "paulo-ferraz-oliveira",
+      "quote": "I'm willing to pull request to add this, I just need a pointer on where to start.",
+      "issue_number": 7221,
+      "issue_url": "https://github.com/jgm/pandoc/issues/7221",
+      "outcome": "Pernyataan willing to PR ada di badan issue (reporter). Ia tidak membuka PR, menutup issue sendiri pada 2021-04-15 setelah memilih workaround gfm; tarleb me-reopen pada 2021-04-16 dan menutup final lewat commit langsung tarleb pada 2021-05-17 tanpa PR eksternal."
+    },
+    {
+      "author_login": "ojob",
+      "quote": "I could see to propose a PR, but I'm not at ease with Haskell",
+      "issue_number": 8788,
+      "issue_url": "https://github.com/jgm/pandoc/issues/8788",
+      "outcome": "Reporter menanyakan apakah harus setup Haskell; tarleb menyarankan ghcup dan memperingatkan compile pandoc ~30 menit, tetapi ojob tidak membuka PR dan kemudian mengakui level Haskell-nya terlalu rendah. samahri membuka PR8879 dan merged; issue ditutup jgm."
+    }
+  ],
+  "steps": [
+    "Tulis intent singkat di issue sebelum bekerja (pola smc181002 di #8852: tanya izin satu kalimat), tetapi jangan menunggu assignment — sampel menunjukkan 0 assign; lanjutkan begitu jgm/tarleb memberi pointer file/fungsi seperti Text.Pandoc.Extensions + Readers.Man/registerHeader (#8852) atau pCodeBlock di Readers/HTML.hs (#7221).",
+    "Bila issue sudah punya pengklaim/reporter yang berjanji sejak lama tanpa PR, ambil alih secara eksplisit di thread sebelum membuka PR Anda sendiri: memeplex berjanji 2024 lalu diingatkan tarleb 2025 tanpa PR, dan baru selesai lewat PR11305 abdivasiyev di #10052; pola diamnya pengklaim awal adalah sinyal take-over yang sah di repo ini.",
+    "Siapkan Haskell lokal dengan ghcup sesuai arahan tarleb di #8788 dan uji di mesin sendiri; jangan hanya mengandalkan CI. Reporter #8788 gagal justru karena setup Haskell, sedangkan RayBB #11101 membuka PR keesokan hari setelah rancangannya direstui tarleb di issue.",
+    "Kunci ruang lingkup dengan maintainer/core di thread issue bila keputusan desain belum ada: ikuti keputusan spesifik seperti B.horizontalRule dalam Div berclass pagebreak untuk reader Typst #11101, atau gabungkan atribut <pre>+<code> pada pCodeBlock untuk HTML reader #7221, alih-alih menebak perilaku baru.",
+    "Periksa rumah arsitektur yang benar sebelum implementasi panjang — #2923 membuktikan PR merged pun di-reopen jgm karena parser wikilinks harus tersedia sebagai ekstensi commonmark-hs, bukan hanya di markdown reader pandoc; penyelesaian finalnya PR7705 tarleb.",
+    "Uji hasil terhadap konsumen downstream persisnya, bukan hanya pandoc: #7798 di-reopen karena '* [X]' dari PR7832 tidak dikenali asciidoctor (harus '[x]'), dan #2631 menunjukkan output RTF harus dicek dengan -s/template default; setelah PR merged jgm, verifikasi issue benar-benar ditutup jgm/tarleb secara manual."
+  ],
+  "caveats": "Sampel 20 issue 'good first issue' terbaru menurut updated desc sangat timpang waktu: campuran issue 2016-2023 yang baru ditutup 2022-2026 (#2631 dibuka 2016, #2923 dibuka 2015, #5662 dibuka 2019) dengan issue 2025-2026 yang cepat selesai, sehingga pola lintas era dalam satu sampel tidak boleh dibaca sebagai praktik seragam satu periode. Tidak ada event ASSIGNED di timeline mana pun dan semua assignees akhir kosong, jadi kesimpulan 'assign tidak dipakai' terbatas pada 20 issue tertutup berlabel ini, bukan seluruh repo. Hanya 3 successful_claims yang memenuhi urutan semantik ketat (komentar intent sebelum PR dibuka oleh orang yang sama, lalu PR-nya merged): smc181002 adalah satu-satunya klaim eksternal non-reporter; RayBB (#11101) dan ThomasSoeiro (#9325) adalah reporter-fix, dan RayBB secara terbuka menyatakan PR-nya dikerjakan AI. Keduanya tetap dicantumkan karena intent tertulisnya mendahului PR, tetapi dibedakan dari klaim eksternal murni di narasi. PR eksternal merged tanpa klaim pendahuluan (gok99 dua kali, sspeaks, 3w36zj6, samahri, abdivasiyev, ricnorr, blackheaven) sengaja tidak dimasukkan ke successful_claims karena skema mensyaratkan kutipan klaim; blackheaven PR6458 merged tetapi issue di-reopen jgm dan diselesaikan core tarleb, dan ricnorr PR7832 merged tetapi memerlukan perbaikan lanjutan jgm, sehingga keduanya tidak dihitung sukses final. Kutipan failed_claims paulo-ferraz-oliveira berasal dari badan issue #7221, bukan komentar; tiga failed_claims lain adalah komentar thread. Satu cross-reference timeline spurious dari repo lain (nomor 213/26 blog-comments utterances-bot pada #2631) diabaikan karena bukan PR pandoc. tarleb dan jgm diklasifikasikan core/resolver berdasarkan peran berulang di thread (commit langsung, merge, reopen, penentuan desain) di sampel ini; bila klasifikasi core mereka berubah, hitungan jalur core-direct akan bergeser."
+}

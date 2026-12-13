@@ -1,0 +1,74 @@
+{
+  "version": 4,
+  "repo": "zsh-users/zsh-syntax-highlighting",
+  "sample_scope": "Search API per label (repo:zsh-users/zsh-syntax-highlighting is:issue is:closed, updated desc): good first issue=6, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0 (403 retries lalu paced recheck=0), easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union labelled=6 (<8) sehingga fallback ke 20 closed terbaru overall (updated_at 2023-12-18..2026-12-13). Per issue dibaca semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan setiap PR cross-reference (author, merged, merged_by, body, komentar PR untuk PR terkait stuck). Enam issue berlabel good first issue (#580,#687,#698,#818,#828,#854) juga dibaca sebagai konteks; hanya #854 yang masuk 20 fallback.",
+  "sampled_issue_numbers": [
+    1005,
+    854,
+    998,
+    819,
+    967,
+    978,
+    780,
+    975,
+    966,
+    431,
+    573,
+    722,
+    960,
+    955,
+    950,
+    946,
+    871,
+    377,
+    942,
+    941
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel adalah bypass klaim: tidak ada rantai eksternal klaim-komentar -> assignment -> PR sendiri -> merged dalam 20 issue. Sebagian besar penutupan adalah commit langsung core (danielshahaf MEMBER, phy1729 MEMBER) atau self-merge collaborator baru (adios-404 COLLABORATOR pada #1005/PR #1006), bukan PR newcomer. Satu-satunya PR eksternal yang merged adalah PR #988 oleh yfwmaniish (CONTRIBUTOR) untuk #967, di-merge danielshahaf tanpa satu pun komentar klaim di issue (silent PR winner, bukan klaim terverifikasi). Sebaliknya dua PR eksternal yang terkait #722 macet: PR #747 jnooree ditutup unmerged dan PR #764 romkatv masih open sejak 2020. Issue berlabel good first issue (#818,#687,#698,#580) umumnya diselesaikan core lewat commit langsung atau ditutup duplikat, bukan lewat assignment ke pendatang; pengecualian docs #828 adalah reporter-fix yang cherry-pick-nya 'morally merged' oleh core. Klaim lemah satu-satunya di sampel (#854 oleh jsuresh530) tidak menghasilkan PR maupun assignment dan issue akhirnya ditutup core pada 2026 lewat rujukan commit/PR #1003 adios-404 yang masih open.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim pendatang yang bekerja di sampel. Komentar 'ikut ambil' tidak ditemukan dari non-core pada issue yang akhirnya merged; yang ada hanya ping kosong jsuresh530 pada #854 dan PR diam yfwmaniish pada #967. Pada #1005, volunteering adios-404 terjadi di PR #1003 ('I saw #1005 too. I can do that one if you want') lalu maintainer menulis di issue: 'Assigned to @adios-404 per his volunteering on #1003. (GitHub won't let me actually set the \"assignee\" field.)' - itu pola collaborator, bukan claim publik newcomer.",
+    "assign": "Assignment GitHub praktis absen untuk non-core: tak satu pun dari 20 issue sampel punya riwayat ASSIGNED ke kontributor eksternal. Satu-satunya assignment nyata adalah adios-404 pada #1005 (ditetapkan danielshahaf 2026-12-13, setelah PR-nya merged), itupun kolaborator yang baru diundang push access. Tidak ada bot assign, tidak ada deadline/unassign untuk newcomer di sampel; gate-nya adalah review core, bukan antre assignment.",
+    "pr": "PR eksternal masuk hanya jika core me-review dan me-merge: PR #988 yfwmaniish di-merge danielshahaf setelah ~3 minggu, dengan body 'Fixes #967.' dan verifikasi path paket Arch dari file listing resmi. Kegagalan lazimnya adalah macet review/rnd: PR #747 jnooree (CONTRIBUTOR, terkait diskusi #722) ditutup unmerged meski danielshahaf sempat menulis 'LGTM! I'll wait a bit... squash + merge as-is otherwise'; PR #764 romkatv masih open sejak 2020. Core sendiri sering melompat PR: phy1729 memposting diff di komentar #942 lalu 'Fixed in e0165ea.' hari yang sama, dan fix #818/#687/#698 landing sebagai commit langsung tanpa PR eksternal.",
+    "close": "Close tidak identik dengan PR merged newcomer. Penutup tersering adalah maintainer yang men-push commit langsung (danielshahaf pada #819 commit e6683f2, #377 commit c14fcad; phy1729 pada #975, #966 duplikat, #942, dan issue berlabel #818/#687), reporter yang menutup sendiri setelah workaround konfigurasi (#978, #780, #960, #955, #950, #946, #431), atau collaborator adios-404 yang menutup #854 lewat referenced commit sementara PR #1003 sendiri masih open. Baca 'closed' sebagai triase selesai, bukan bukti klaim berhasil."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "jsuresh530",
+      "quote": "- [ ] \r\n\r\n- [ ] @danielshahaf",
+      "issue_number": 854,
+      "issue_url": "https://github.com/zsh-users/zsh-syntax-highlighting/issues/854",
+      "outcome": "Ping checklist kosong tanpa teks klaim, PR, atau assignment berikutnya; issue tetap tanpa assignee dan akhirnya ditutup 2026-12-12 oleh adios-404 (COLLABORATOR) lewat referenced commit terkait PR #1003 yang masih open, bukan lewat kerja jsuresh530."
+    },
+    {
+      "author_login": "romkatv",
+      "quote": "I've fixed all issues identified by travis ci build. It's green now.",
+      "issue_number": 722,
+      "issue_url": "https://github.com/zsh-users/zsh-syntax-highlighting/issues/722",
+      "outcome": "Kutipan dari komentar PR #764 (bukan komentar issue): PR speed-up 2x cross-referenced dari #722, hijau di CI dan dipuji maintainer, tetapi tidak pernah di-merge; masih open bertahun-tahun (stuck PR), issue #722 akhirnya ditutup aktivitas release core phy1729/danielshahaf."
+    },
+    {
+      "author_login": "jnooree",
+      "quote": "Just added some commits. Hope this will help.",
+      "issue_number": 722,
+      "issue_url": "https://github.com/zsh-users/zsh-syntax-highlighting/issues/722",
+      "outcome": "Kutipan dari komentar PR #747 (bukan komentar issue): revisi mengikuti arahan danielshahaf menambah commit ke branch yang sama dan sempat dinyatakan LGTM untuk squash+merge, tetapi PR #747 ditutup unmerged (merged=false); tidak ada merge oleh auteur maupun core."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu label/assignment: label good first issue hanya 6 closed dan tak satu pun di sampel berakhir dengan assignment ke non-core; langsung kirim PR dengan 'Fixes #N' di body dan biarkan core yang me-review.",
+    "Ikuti instruksi review secara harfiah, misalnya danielshahaf di PR #747 meminta magic syntax 'Fixes #746' ditambahkan ke log message dan amandemen dilakukan dengan push commit tambahan ke branch PR yang sama (jangan buat fork/PR baru, maintainer akan squash/split).",
+    "Untuk issue docs/installasi (jalur newcomer yang terbukti merged, PR #988 pada #967), verifikasi klaim terhadap sumber resmi paketnya (file listing archlinux.org untuk path Arch) dan cantumkan bukti itu di body PR, bukan sekadar percaya laporan issue.",
+    "Untuk bug highlighting, sertakan repro minimal 'zsh -f' + source file plugin, versi zsh dan commit, dan test-data dengan expected_region_highlight; phy1729 contohnya memposting diff siap-apply di komentar #942, jadi PR yang mendekati pola test+diff per-token paling mudah diadopsi core.",
+    "Harapkan cherry-pick/squash oleh core dan waktu tunggu lama: PR #830 (reporter #828) hanya 'morally merged' lewat commit core 6507190 pada 2023, dan PR besar #764 romkatv bisa macet open bertahun-tahun - tawarkan diff sekecil mungkin dan jangan menutup issue dari fork sendiri."
+  ],
+  "caveats": [
+    "Fallback: union berlabel hanya 6 (<8) sehingga sampel adalah 20 closed terbaru overall, bukan kohort beginner; hanya #854 dari 20 itu yang berlabel good first issue.",
+    "Label 'easy' sempat 403 berulang (secondary rate limit token bersama) sebelum paced recheck menghasilkan 0; label lain 0 dari Search API langsung, tetapi keterbatasan rate-limit tidak bisa sepenuhnya disingkirkan.",
+    "Skew updated desc: beberapa issue sampel adalah necrobump lama (#431 ditutup reporter 2017 lalu dikomentari lagi 2025, #573/#780/#377 berumur bertahun-tahun) sehingga tanggal updated bukan tanggal penyelesaian bermakna.",
+    "Status core disimpulkan dari author_association MEMBER/COLLABORATOR/CONTRIBUTOR dan perilaku merged_by/closer; adios-404 adalah COLLABORATOR yang baru diundang push access saat sampel berjalan, sehingga self-merge PR #1006 dikeluarkan sebagai kerja core.",
+    "Cross-repo refs dikeluarkan dari bukti repo ini: #998 ke zsh-autosuggestions#871, #871 ke jeffreytse/zsh-vi-mode#188, #819 ke herdrdev/herdr#5104; PR dalam repo ini yang hanya di-cross-reference dari diskusi release (#722 -> PR #747/#764) dicatat sebagai PR macet terkait, bukan klaim atas #722 itu sendiri.",
+    "Tidak ada bot-close massal di sampel; 'closed' didominasi commit langsung core, self-close reporter setelah workaround, dan satu silent merged PR eksternal (#967/PR #988) yang sengaja tidak dihitung sebagai successful_claim karena tanpa komentar klaim di issue."
+  ]
+}

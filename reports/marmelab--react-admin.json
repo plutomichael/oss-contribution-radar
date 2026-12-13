@@ -1,0 +1,141 @@
+{
+  "version": 4,
+  "repo": "marmelab/react-admin",
+  "sample_scope": "Search API (is:issue is:closed, sort updated desc, per_page 20 per label, pacing 2.2s + retry 403): good first issue total=198, help wanted total=24, label lain yang dicari total=0 (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter). 40 issue unik berlabel, diambil 20 terbaru by updated_at untuk dibaca penuh (komentar + timeline ASSIGNED/CLOSED/CROSS_REFERENCED + detail PR cross-reference).",
+  "sampled_issue_numbers": [
+    11308,
+    8320,
+    10982,
+    10875,
+    10172,
+    8738,
+    10355,
+    10294,
+    10052,
+    7827,
+    7763,
+    9993,
+    9669,
+    8776,
+    5476,
+    6582,
+    7588,
+    9615,
+    9498,
+    9630
+  ],
+  "confidence": "Tinggi untuk pola claim/assign di sampel 20 ini (timeline dan semua komentar dibaca); sedang untuk klasifikasi core vs eksternal karena keanggotaan tim tidak diverifikasi via API keanggotaan, hanya dari peran maintainer yang terlihat berulang di komentar/timeline (djhi, fzaninotto, slax57).",
+  "narrative": "Pola dominan: TIDAK ada assignment untuk kontributor eksternal. Hampir semua komentar claim seperti 'Can I work on this?' / 'Could you please assign it to me?' dijawab maintainer dengan mengundang PR tanpa assign: di #8320 djhi menulis 'We don't assign issues so you can work on anything you like.', di #10172 slax57 menulis 'No need to assign the issue. Referencing the issue number in your PR description is enough.', dan di #10294 slax57 menulis 'No need for assignment, just open a PR saying it closes this issue in its description'. Dari 20 issue, hanya #9630 yang punya assignee, dan itu fzaninotto (core) yang self-assign lalu membuka PR #9636 sendiri — bukan pola untuk kontributor luar. Urutan yang benar-benar terjadi berulang kali adalah: komentar claim singkat -> (opsional) undangan maintainer, kadang reviewer menyarankan lokasi/pendekatan fix secara spesifik -> PR dari siapa pun yang pertama menyelesaikan -> maintainer menutup issue segera setelah merge (atau reporter menutup, mis. JonasDoe di #10052 dan mshd di #6582). Kegagalan lazim bukan karena assign dicabut, melainkan PR pertama closed tanpa merge dan issue diselesaikan orang lain berbulan-bulan kemudian: rktamil #10172 (PR #10177 tidak di-merge, digantikan carloshv93 #10763 sembilan bulan kemudian), 5AIPAVAN #10294 (PR #10297 tidak di-merge, digantikan PR core djhi #10303), dan antrean claim berulang di #8776 (ujjwalpandey922, lalu Aditay2002 dengan dua PR tidak di-merge #9062/#9068, lalu Mex7180, baru markyao6275 #9836 yang di-merge). Ada juga claim yang disalip diam-diam: appu86 mengklaim #11308 pada 2026-07-25, tetapi PR #11321 oleh nawan-b yang di-merge dua hari kemudian; di #9669 PR pertama nawan-b (#9748) dan PR Nela62 (#9679) closed tanpa merge sebelum PR kedua nawan-b (#9750) di-merge. Reporter-fix termasuk pola nyata: JonasDoe (#10052) mengiyakan saran slax57 lalu PR-nya di-merge, Aikain (#10355) langsung membuka PR setelah dikonfirmasi maintainer, dan yarkovaleksei (#10982) membuka PR #10984 sendiri di hari yang sama tanpa komentar claim. Core resolver yang dikeluarkan dari hitungan sukses: djhi menyelesaikan #10875 (PR #10877), #10294 (PR #10303), #5476 (PR #6634); fzaninotto self-assign #9630 (PR #9636). Tidak ada bot yang mengklaim, membuka PR, atau menutup issue di sampel ini. Kasus ping-pong: #8738 PR #9262 NidhiSharma63 di-merge tetapi issue dibuka ulang core karena fix ada di file yang salah (usePermissions, bukan useDataProvider), lalu vytautassvirskas membuka PR #10515 pada hari issue dibuka ulang dan akhirnya di-merge. #7827 dan #6582 ditutup tanpa PR sama sekali (blog post / workaround pengguna), dan #9615 ditutup karena PR #9656 yang menyelesaikan issue terkait #9498.",
+  "how_take": {
+    "claim": "Komentar singkat di issue ('Can I take on this issue?' / 'I'd like to work on this issue') cukup sebagai sinyal; maintainer biasanya membalas dengan izin mengerjakan tanpa assign. Jangan menunggu assignment.",
+    "assign": "Untuk kontributor eksternal praktis tidak ada: 19 dari 20 issue di sampel tidak pernah punya assignee; satu-satunya ASSIGNED adalah self-assign core fzaninotto di #9630. Kalimat berulang maintainer: 'We don't assign issues' (#8320), 'No need to assign the issue' (#10172), 'No need for assignment' (#10294).",
+    "pr": "Langsung buka PR yang mereferensikan/menutup issue di deskripsi PR; untuk fitur baru maintainer berulang kali meminta PR ditargetkan ke branch `next` (#8776), dan untuk syarat kontribusi mereka menunjuk Contribution Guidelines di README repo (disebut slax57/adguernier di #8776).",
+    "close": "Issue umumnya ditutup maintainer segera setelah PR merge (banyak closed_at berselisih detik dari merged_at PR), kadang issue yang belum ter-referensi dengan benar ditutup manual belakangan (#9669 oleh adguernier), atau reporter menutup sendiri setelah merge (#10052)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "JonasDoe",
+      "quote": "Sure, I can give it a shot the next days!",
+      "issue_number": 10052,
+      "issue_url": "https://github.com/marmelab/react-admin/issues/10052",
+      "pr_number": 10138,
+      "pr_url": "https://github.com/marmelab/react-admin/pull/10138"
+    },
+    {
+      "author_login": "Aikain",
+      "quote": "I'll do a PR later today.",
+      "issue_number": 10355,
+      "issue_url": "https://github.com/marmelab/react-admin/issues/10355",
+      "pr_number": 10359,
+      "pr_url": "https://github.com/marmelab/react-admin/pull/10359"
+    },
+    {
+      "author_login": "carloshv93",
+      "quote": "I have created a [PR ](https://github.com/marmelab/react-admin/pull/10763) which solves this",
+      "issue_number": 10172,
+      "issue_url": "https://github.com/marmelab/react-admin/issues/10172",
+      "pr_number": 10763,
+      "pr_url": "https://github.com/marmelab/react-admin/pull/10763"
+    },
+    {
+      "author_login": "markyao6275",
+      "quote": "I have a pull request: https://github.com/marmelab/react-admin/pull/9836 that attempts to tackle this issue. Would appreciate a review, thanks!",
+      "issue_number": 8776,
+      "issue_url": "https://github.com/marmelab/react-admin/issues/8776",
+      "pr_number": 9836,
+      "pr_url": "https://github.com/marmelab/react-admin/pull/9836"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "appu86",
+      "quote": "Hi! I'd like to work on this issue. Could you please assign it to me?",
+      "issue_number": 11308,
+      "issue_url": "https://github.com/marmelab/react-admin/issues/11308",
+      "outcome": "Tidak di-assign dan tidak membuka PR yang terlihat; PR #11321 oleh nawan-b yang di-merge dan menutup issue."
+    },
+    {
+      "author_login": "fury0928",
+      "quote": "@slax57 can I take on this issue?",
+      "issue_number": 8320,
+      "issue_url": "https://github.com/marmelab/react-admin/issues/8320",
+      "outcome": "Diberi tahu maintainer bahwa issue tidak di-assign; tidak ada PR darinya, PR #11235 oleh terminalchai yang di-merge."
+    },
+    {
+      "author_login": "Bhavanapulla",
+      "quote": "Hi! I'd like to work on this issue",
+      "issue_number": 8320,
+      "issue_url": "https://github.com/marmelab/react-admin/issues/8320",
+      "outcome": "Diminta maintainer untuk reproduksi dulu dan membagikan hasilnya; tidak ada PR darinya, issue akhirnya ditutup setelah PR #11235 di-merge."
+    },
+    {
+      "author_login": "rktamil",
+      "quote": "I had fixed it in https://github.com/marmelab/react-admin/pull/10177. Could you please assign it to me ?",
+      "issue_number": 10172,
+      "issue_url": "https://github.com/marmelab/react-admin/issues/10172",
+      "outcome": "PR #10177 closed tanpa merge; MAINTAINER menyatakan tidak perlu assign. Solusi akhirnya di-merge lewat PR #10763 oleh carloshv93."
+    },
+    {
+      "author_login": "5AIPAVAN",
+      "quote": "if yes please assign me this, i am a begininer :-)",
+      "issue_number": 10294,
+      "issue_url": "https://github.com/marmelab/react-admin/issues/10294",
+      "outcome": "PR #10297 closed tanpa merge; maintainer menyatakan tidak perlu assignment. Perbaikan akhirnya di-merge lewat PR #10303 oleh djhi (core)."
+    },
+    {
+      "author_login": "ujjwalpandey922",
+      "quote": "Can I work on this?",
+      "issue_number": 8776,
+      "issue_url": "https://github.com/marmelab/react-admin/issues/8776",
+      "outcome": "Diundang membaca Contribution Guidelines dan menargetkan PR ke branch next; tidak ada PR darinya di timeline."
+    },
+    {
+      "author_login": "Aditay2002",
+      "quote": "@smeng9 is this issue still open ? i will like to contribute towards it",
+      "issue_number": 8776,
+      "issue_url": "https://github.com/marmelab/react-admin/issues/8776",
+      "outcome": "PR #9062 dan #9068 darinya closed tanpa merge; solusi akhirnya di-merge lewat PR #9836 oleh markyao6275 lebih dari setahun kemudian."
+    },
+    {
+      "author_login": "Mex7180",
+      "quote": "Hi, is anyone still working on this issue? If not I'd like to give it a try.",
+      "issue_number": 8776,
+      "issue_url": "https://github.com/marmelab/react-admin/issues/8776",
+      "outcome": "Dinyatakan belum ada yang mengerjakan dan dipersilakan mencoba; tidak ada PR darinya, PR #9836 oleh markyao6275 yang di-merge."
+    }
+  ],
+  "steps": [
+    "Baca komentar maintainer terbaru di issue dulu: di repo ini maintainer menunjuk fix konkret (mis. ganti cek `override` dengan `Object.keys(override).length` di #10052, atau tipe `(item?: any) => void` di #10355) atau menyatakan masalah sebenarnya ada di file lain (#8738: useDataProvider, bukan usePermissions).",
+    "Komentari klaim singkat lalu langsung kerjakan tanpa menunggu assignment; tulis nomor issue di deskripsi PR, karena slax57 secara eksplisit menyatakan referencing nomor issue di deskripsi PR sudah cukup (#10172).",
+    "Untuk fitur baru, targetkan PR ke branch `next` sesuai instruksi maintainer (#8776); untuk bugfix mengikuti branch default repo.",
+    "Sertakan reproduksi ketika diminta: di #8320 maintainer meminta calon kontributor membuktikan tidak bisa mereproduksi sebelum issue ditutup, dan di banyak issue maintainer me-reproduksi laporan lebih dulu sebelum mengundang PR.",
+    "Antisipasi PR pertama bisa closed tanpa merge dan digantikan orang lain: sampel memperlihatkan jeda berbulan-bulan (rktamil #10172 digantikan 9 bulan kemudian, 5AIPAVAN #10294 digantikan core). Respons cepat terhadap review maintainer dan sebutkan issue di setiap referensi PR mengurangi risiko disalip seperti appu86 di #11308."
+  ],
+  "caveats": [
+    "Sampel 20 terbaru by updated_at dari 40 issue unik berlabel good first issue/help wanted; label beginner lain semuanya 0 hasil, jadi sampel ini bias ke issue lama yang baru saja disentuh/ditutup (ada issue 2021-2024 yang updated_at-nya baru).",
+    "Klasifikasi core (djhi, fzaninotto, slax57, dan pelaku maintainer lain seperti adguernier/antoinefricker) disimpulkan dari peran berulang sebagai penanggap/penutup/penge-merge di sampel, bukan dari API membership; kontributor berulang seperti nawan-b (PR di-merge di #9498, #9669, #9993, #11308) diperlakukan sebagai eksternal dan hanya dicatat di narasi karena tidak ada komentar claim darinya.",
+    "Beberapa penyelesaian datang dari PR tanpa komentar claim sama sekali (terminalchai #8320, nawan-b, vytautassvirskas setelah reopen #8738); pola PR-first ini nyata di repo tetapi tidak masuk successful_claims karena skema menuntut kutipan klaim verbatim.",
+    "Timeline yang disimpan hanya event ASSIGNED/CLOSED/CROSS_REFERENCED/referenced/reopened; detail PR cross-reference diambil per nomor PR dan status merged diverifikasi dari API pulls.",
+    "Tidak ditemukan aktivitas bot pada komentar/timeline 20 issue ini."
+  ]
+}

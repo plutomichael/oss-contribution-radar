@@ -1,0 +1,118 @@
+{
+  "version": 4,
+  "repo": "questdb/questdb",
+  "sample_scope": "Search API per label (repo:questdb/questdb is:issue is:closed, sort updated desc, maks 30/label, pace 2.2s + retry 403): 'good first issue' total 86 (30 diambil), 'help wanted' total 26 (26 diambil), label lain ('good-first-issue','beginner-friendly','beginner','easy','easy pickings','first-timers-only','starter') total 0. Union ter-dedupe 47 issue; tanpa fallback. Sampel 20 terbaru by updated_at: [353,6637,5763,5947,5602,4833,2830,1938,4107,4751,2118,1268,4788,4790,4659,4231,4629,3858,4423,3814] (dibuat 2020-2026, updated 2023-2026). Per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-referenced di repo ini.",
+  "sampled_issue_numbers": [
+    353,
+    6637,
+    5763,
+    5947,
+    5602,
+    4833,
+    2830,
+    1938,
+    4107,
+    4751,
+    2118,
+    1268,
+    4788,
+    4790,
+    4659,
+    4231,
+    4629,
+    3858,
+    4423,
+    3814
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel QuestDB bukan klaim formal yang stabil, melainkan izin informal di komentar lalu balapan PR: hanya satu rantai klaim eksternal yang bersih terverifikasi (kevinmingtarja di #2830: klaim, di-assign marregui, PR #3900 merged oleh bluestreak01). Selebihnya assign tidak konsisten atau tidak ada: #6637 tuxy-streamer di-assign tetapi PR-nya tidak jadi, yang merged justru mtopolnik tanpa komentar klaim; #4659 zebs97 di-assign nwoolmer setelah PR #4661 sudah dibuka; #5947 RaphDal menugaskan dirinya sendiri dan langsung merged hari yang sama melewati pengklaim saumyapandey1998. Banyak pemenang adalah PR-first tanpa klaim (debanjanc01 #3814, siddharth0815 #3858/#4231, zebs97 #4659) dan banyak issue berlabel justru diselesaikan core sendiri (ideoma #4107/#4423, puzpuzpuz #4790, jerrinot #4629) atau ditutup tanpa PR merged dari pengklaim (#5763: empat PR pesaing semua closed-unmerged). Gate nyata adalah respons maintainer pengelola label dan kemampuan PR bertahan dalam review/merger oleh core (terutama bluestreak01), bukan assignment bot; tidak ditemukan bot /assign di sampel.",
+  "how_take": {
+    "claim": "Klaim berupa komentar biasa menanyakan izin, ditujukan ke penulis/pelabel issue (mis. javier di #5763, kafka1991 di #5602, puzpuzpuz di #4751/#4231). Izin dapat diberikan singkat ('sure thing', 'you can have a go') tanpa jaminan eksklusivitas: di #4751 sriram-V20 diberi arahan lalu vss96 mengambil alih setelah maintainer menyatakan belum dikerjakan, dan di #4833 dua pengklaim (AdityaKompalli, Pranjal-231003) dijawab bahwa PR sudah ada (#5001).",
+    "assign": "Tidak ada bot assign yang teramati. Assign manual oleh core bila terjadi: jerrinot meng-assign tuxy-streamer (#6637) dan dirinya sendiri (#4629), marregui meng-assign kevinmingtarja (#2830), nwoolmer meng-assign zebs97 setelah PR-nya dibuka (#4659). Sering tidak ada assign sama sekali (#5763, #5602, #4751, #4833) dan PR tetap bisa merged; sebaliknya assign tidak melindungi dari pengambilalihan (#6637, #5947). Tidak terlihat deadline/unassign otomatis di sampel.",
+    "pr": "Jalur nyata adalah PR-first/race: buka PR yang menautkan Fixes/Closes issue secepatnya, maintainer core (khususnya bluestreak01, kadang ideoma) yang merge. Duplikasi PR pesaing adalah pola umum (#5763 empat PR, #6637 PR test Avi112005 closed-unmerged vs PR mtopolnik merged, #3858 PR vss96 closed-unmerged lalu PR siddharth0815 merged). PR yang stagnan dalam review dapat berakhir closed-unmerged meski sudah dibimbing (#5602 #5618, #353 #2162). WIP ala Zahlii #2459 di #1268 juga closed-unmerged.",
+    "close": "Umumnya issue ditutup oleh core pada detik yang sama dengan merge PR penutup (bluestreak01 di #5947/#6637/#4659/#3858, ideoma di #2830). Tetapi 'closed completed' tidak selalu berarti PR pengklaim merged: #5763 ditutup javier tanpa PR merged ter-cross-reference, #1268 ditutup ideoma karena sudah tercakup window functions, #1938 ditutup reporter kaon dua tahun setelah fix disebut puzpuzpuz (#2085). Jadi close harus dibaca dari thread, bukan dari status saja."
+  },
+  "successful_claims": [
+    {
+      "author_login": "kevinmingtarja",
+      "quote": "Hi, I'd like to contribute to this issue!",
+      "issue_number": 2830,
+      "issue_url": "https://github.com/questdb/questdb/issues/2830",
+      "pr_number": 3900,
+      "pr_url": "https://github.com/questdb/questdb/pull/3900"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "jttmtv",
+      "quote": "I would like to work on this issue, is that ok?",
+      "issue_number": 353,
+      "issue_url": "https://github.com/questdb/questdb/issues/353",
+      "outcome": "PR #2162 miliknya ditutup tanpa merge (2022); issue akhirnya ditutup completed oleh PR #6757 dari maciulis yang merged pada 2026 tanpa komentar klaim di thread."
+    },
+    {
+      "author_login": "tuxy-streamer",
+      "quote": "I want to work on this bug.",
+      "issue_number": 6637,
+      "issue_url": "https://github.com/questdb/questdb/issues/6637",
+      "outcome": "Di-assign oleh jerrinot, tetapi tidak mengirim PR yang merged; PR #6698 dari mtopolnik (tanpa komentar klaim) yang merged dan menutup issue."
+    },
+    {
+      "author_login": "amankcodes",
+      "quote": "I'd like to work on this issue as my first open-source contribution. Please assign it to me.",
+      "issue_number": 5763,
+      "issue_url": "https://github.com/questdb/questdb/issues/5763",
+      "outcome": "Tidak ada assign/PR dari penulis klaim; empat PR pesaing (#5780, #5856, #5886, #5981) semuanya ditutup tanpa merge dan issue ditutup completed oleh javier tanpa PR merged yang ter-cross-reference."
+    },
+    {
+      "author_login": "quangdutran",
+      "quote": "This seems first-contributor friendly, could I work on this?",
+      "issue_number": 5602,
+      "issue_url": "https://github.com/questdb/questdb/issues/5602",
+      "outcome": "Diberi arahan maintainer kafka1991 dan membuka PR #5618, tetapi PR itu ditutup tanpa merge; issue ditutup bersamaan dengan merged PR #5693 milik puzpuzpuz."
+    },
+    {
+      "author_login": "arsenalzp",
+      "quote": "Any chance to take this issue for those who is new in this project?",
+      "issue_number": 4107,
+      "issue_url": "https://github.com/questdb/questdb/issues/4107",
+      "outcome": "Tidak ada tindak lanjut/PR di thread; issue diselesaikan core melalui PR #5140 milik ideoma yang merged."
+    },
+    {
+      "author_login": "sriram-V20",
+      "quote": "I'd love to work on this issue.",
+      "issue_number": 4751,
+      "issue_url": "https://github.com/questdb/questdb/issues/4751",
+      "outcome": "Dapat arahan puzpuzpuz, tetapi berhenti; vss96 kemudian mengambil alih setelah maintainer menyatakan belum dikerjakan dan PR #5004 miliknya merged."
+    },
+    {
+      "author_login": "KevinChen16",
+      "quote": "could I have the chance to realize it?",
+      "issue_number": 2118,
+      "issue_url": "https://github.com/questdb/questdb/issues/2118",
+      "outcome": "Mendapat izin bluestreak01 ('you can have a go'), lalu mundur karena ujian dan menyerahkan ke kontributor lain; tidak ada PR merged darinya, issue ditutup oleh PR core #3991."
+    },
+    {
+      "author_login": "Zahlii",
+      "quote": "I'll have a look into it.",
+      "issue_number": 1268,
+      "issue_url": "https://github.com/questdb/questdb/issues/1268",
+      "outcome": "PR WIP #2459 ditutup tanpa merge; issue bertahun-tahun kemudian ditutup ideoma dengan menyatakan sudah tercakup window functions."
+    }
+  ],
+  "steps": [
+    "Klaim dengan menyebutkan penulis/pelabel issue secara spesifik (pola javier #5763, kafka1991 #5602, puzpuzpuz #4751) dan ajukan satu pertanyaan teknis konkret; izin maintainer adalah sinyal awal, bukan reservasi.",
+    "Periksa PR yang sudah ter-cross-reference sebelum mulai: di #4833 dan #4751 kontributor yang bertanya 'apakah masih dikerjakan?' lalu mengambil alih adalah yang akhirnya merged, bukan pengklaim pertama.",
+    "Buka PR tertaut issue lebih awal dan ping maintainer pelabel untuk review; pemenang PR-first (zebs97 #4659, debanjanc01 #3814, siddharth0815 #4231) tidak menunggu assign, zebs97 justru di-assign setelah PR dibuka.",
+    "Balas setiap komentar review dengan cepat dan beri kabar progres di issue: PR #5618 (quangdutran, #5602) mendapat review detail tetapi berakhir closed-unmerged, dan KevinChen16 (#2118) mundur karena ujian dan menyerahkan secara eksplisit agar tidak menggantung.",
+    "Ekspektasikan merger/closer core (bluestreak01/ideoma) dan kemungkinan core mengambil alih dengan PR sendiri (#4107, #5947, #6637) meski kamu sudah klaim/ter-assign; jangan berasumsi assign mengunci issue."
+  ],
+  "caveats": [
+    "Label 'easy pickings' sempat 403 berulang (secondary rate limit token bersama) sebelum retry berhasil mengembalikan total 0; hitungan label lain langsung 0.",
+    "Skew updated-desc: sampel membentang 2020-2026 dan terangkat issue lama yang di-necrobump, terutama #353 (dibuat 2020, ditutup 2026 oleh PR maciulis tanpa klaim) dan #1268/#1938 (2021-2022); bukan kohort kontributor baru yang segar.",
+    "Core status diinferensi dari authorAssociation (MEMBER/COLLABORATOR/CONTRIBUTOR) dan perilaku merger/closer/assigner berulang (bluestreak01, ideoma, puzpuzpuz, jerrinot, nwoolmer, javier, marregui, kafka1991); endpoint collaborators tidak diambil, jadi klasifikasi core bersifat perilaku.",
+    "Cross-repo reference diabaikan sebagai bukti: PR fork akash47angadi/questdb#1 di timeline #353 tidak dihitung sebagai PR QuestDB.",
+    "Anomali penutup: PR #5693 (puzpuzpuz) menutup #5602 padahal isi PR tentang materialized views, sementara PR pengklaim #5618 closed-unmerged; dan #5763 berstatus completed tanpa PR merged ter-cross-reference — keduanya dicatat apa adanya dari data.",
+    "Hanya satu successful_claim lolos definisi ketat (klaim eksplisit + PR merged milik pengklaim sendiri + bukan core); pemenang PR-first tanpa klaim (zebs97, debanjanc01, siddharth0815, vss96, mtopolnik, maciulis) sengaja tidak dimasukkan ke successful_claims."
+  ]
+}

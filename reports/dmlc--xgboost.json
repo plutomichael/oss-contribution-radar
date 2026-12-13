@@ -1,0 +1,150 @@
+{
+  "version": 4,
+  "repo": "dmlc/xgboost",
+  "sample_scope": "Labelled (bukan fallback): Search API `repo:dmlc/xgboost is:issue is:closed` per label, sort updated desc, pace 2.2s + retry 403. Total_count: good first issue=10, good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter/help wanted=0. Union=10 >=8 sehingga diambil seluruh 10 issue berlabel tersebut (updated 2020-10-02 s.d. 2022-08-27), bukan 20. Mayoritas juga berlabel hacktoberfest (5705, 5801, 6174, 4955, 6070).",
+  "sampled_issue_numbers": [
+    5869,
+    6189,
+    6015,
+    6172,
+    6068,
+    5705,
+    5801,
+    6174,
+    4955,
+    6070
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan pada 10 issue berlabel: klaim lewat komentar memang diundang maintainer, lalu di-assign — beda dengan repo tanpa-assign. Body/komentar chyunsu3 berulang: “Post a comment here if you'd like to work on this issue” (#6068, #6174, #6189) dan “To new contributors: Post a comment here if you'd like to test XGBoost with WSL2” (#5869). Garis sukses eksternal (PR di-merge pihak ketiga, bukan self-merge): sgavil/vcarpani/igormp pada umbrella compiler-warnings #6189 masing-masing mengirim 1–2 PR merged (chyunsu3/trivialfis sebagai merger), tanuja3 pada #5801 via PR #6310 (merged chyunsu3), divya661 pada tutorial C API #6174 via PR #6285 (merged chyunsu3, “Addressed in #6285”), dan lorentzenchr pada #6070 via PR #6183 (merged chyunsu3) tanpa klaim tekstual eksplisit — ia ikut diskusi desain “I understand that changing a default value is better done hesitantly and well thought through.” lalu membuka PR. Diinterpretasi terpisah karena dikeluarkan sebagai kerja core/self-merge: trivialfis menutup #6172 (PR #6365 merged_by trivialfis sendiri), #4955 (PR #6199, merged_by trivialfis sendiri), #6068 (PR #6371, merged_by trivialfis sendiri, setelah ahmedkrmn di-unassign), dan #5705 (PR #6362, merged_by trivialfis sendiri; PR chyunsu3 #6292 closed tanpa merge); chyunsu3 juga self-merge PR #6013 yang menjadi asal #6015 dan membuka PR #8114 (closed tanpa merge) untuk #5869. Klaim gagal/stuck non-core yang terbukti: puranjaymohan #6015 (di-assign chyunsu3 2020-10-03, tidak ada PR, ditutup trivialfis “Closing due to stalled.”), ahmedkrmn #6068 (di-assign 2020-10-09, PR #6224 closed tanpa merge, di-unassign 2020-10-29 lalu diambil alih trivialfis), otivedani dan hilbert-yaa #5869 (hanya menguji/menawarkan pengujian WSL2, tanpa PR doc; issue akhirnya ditutup trivialfis 2022 setelah wheel nightly NCCL 2.12 terbukti bekerja, bukan karena PR merged yang menutupnya), merleyc #5705 (ingin dipertimbangkan, tanpa assign/PR), dan pranav-verma001 #6189 (volunteer Jan 2021, berhenti pada soal build Windows/`make` tidak dikenal, tanpa PR). Reporter-fix murni tidak ditemukan; mayer79 (#6070) dan guyko81 (#4955) adalah reporter yang ikut diskusi tetapi PR-nya dibuka lorentzenchr/trivialfis. Tidak ditemukan bot yang claim/assign/PR pada sampel. Semua 10 issue ber-state_reason completed di API, termasuk #6015 yang komentar penutupnya menyebut stalled.",
+  "how_take": {
+    "claim": "Klaim lewat komentar persis seperti yang diundang body issue: “Post a comment here if you'd like to work on this issue. Feel free to ping me for help.” (#6189) / “To new contributors: If you're reading this and interested in contributing this feature, please comment here.” (#6070). Contoh yang berlanjut: sgavil “Hello, i would like to work on this issue!”, tanuja3 “Can I work on this issue?”, divya661 menyatakan efisien C++ dan meminta assign. Tanpa komentar semacam itu pun lorentzenchr bisa langsung membuka PR #6183 setelah ikut diskusi desain #6070, jadi klaim bukan syarat mutlak.",
+    "assign": "Assign nyata dan dilakukan maintainer: chyunsu3 me-assign sgavil pada hari yang sama (2020-10-01), lalu vcarpani dan igormp pada #6189 — multi-assign paralel eksplisit diizinkan chyunsu3 (“you don't have to eliminate all warnings in a single pull request”). Pada #6068 ahmedkrmn di-assign 2020-10-09 lalu di-unassign 2020-10-29 dan assign dikembalikan ke chyunsu3 sebelum trivialfis mengambil alih; pada #6015 puranjaymohan tetap assignee di snapshot tetapi issue ditutup stalled.",
+    "pr": "Ikuti instruksi awal maintainer per issue, bukan generik: untuk #6189 chyunsu3 menyuruh build dengan `cmake .. -DENABLE_ALL_WARNINGS=ON`; untuk #6068 ia menyuruh menjalankan `make Rcheck` lalu mengedit `.github/workflows/main.yml`; untuk tutorial #6174 ia menyuruh menambahkan tutorial di `doc/tutorials` dan me-render dengan conda env `docgen` (`make html` di direktori `doc`); untuk #5869 otivedani diarahkan menjalankan google test lalu pytest Python. PR eksternal yang merged selalu di-merge chyunsu3/trivialfis sebagai pihak ketiga (PR #6197/#6198/#6213/#6286/#6325, #6310, #6285, #6183).",
+    "close": "Issue tertutup terutama oleh merger PR terminal (chyunsu3 pada #5801/#6174/#6070, trivialfis pada rumpun #6189) atau oleh trivialfis yang menutup setelah self-merge-nya (#6172, #4955, #6068, #5705). Penutupan tanpa PR merged juga terjadi: #6015 ditutup trivialfis karena stalled meski API mencatat completed, dan #5869 ditutup trivialfis dengan “Excellent! I think we can conclude this issue now.” setelah kompatibilitas terbukti via wheel nightly, bukan via PR #8114 (closed tanpa merge)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "sgavil",
+      "quote": "Hello, i would like to work on this issue!",
+      "issue_number": 6189,
+      "issue_url": "https://github.com/dmlc/xgboost/issues/6189",
+      "pr_number": 6197,
+      "pr_url": "https://github.com/dmlc/xgboost/pull/6197"
+    },
+    {
+      "author_login": "vcarpani",
+      "quote": "I can also contribute to this, I believe there are enough warnings for 2 different PRs",
+      "issue_number": 6189,
+      "issue_url": "https://github.com/dmlc/xgboost/issues/6189",
+      "pr_number": 6198,
+      "pr_url": "https://github.com/dmlc/xgboost/pull/6198"
+    },
+    {
+      "author_login": "igormp",
+      "quote": "Mind if I jump into that too? GPU-related code has way too many warnings, would be nice to clean up some.",
+      "issue_number": 6189,
+      "issue_url": "https://github.com/dmlc/xgboost/issues/6189",
+      "pr_number": 6213,
+      "pr_url": "https://github.com/dmlc/xgboost/pull/6213"
+    },
+    {
+      "author_login": "vcarpani",
+      "quote": "I can also contribute to this, I believe there are enough warnings for 2 different PRs",
+      "issue_number": 6189,
+      "issue_url": "https://github.com/dmlc/xgboost/issues/6189",
+      "pr_number": 6286,
+      "pr_url": "https://github.com/dmlc/xgboost/pull/6286"
+    },
+    {
+      "author_login": "igormp",
+      "quote": "Mind if I jump into that too? GPU-related code has way too many warnings, would be nice to clean up some.",
+      "issue_number": 6189,
+      "issue_url": "https://github.com/dmlc/xgboost/issues/6189",
+      "pr_number": 6325,
+      "pr_url": "https://github.com/dmlc/xgboost/pull/6325"
+    },
+    {
+      "author_login": "tanuja3",
+      "quote": "Can I work on this issue?",
+      "issue_number": 5801,
+      "issue_url": "https://github.com/dmlc/xgboost/issues/5801",
+      "pr_number": 6310,
+      "pr_url": "https://github.com/dmlc/xgboost/pull/6310"
+    },
+    {
+      "author_login": "divya661",
+      "quote": "I'm efficient in C++ and would like to work on this?",
+      "issue_number": 6174,
+      "issue_url": "https://github.com/dmlc/xgboost/issues/6174",
+      "pr_number": 6285,
+      "pr_url": "https://github.com/dmlc/xgboost/pull/6285"
+    },
+    {
+      "author_login": "lorentzenchr",
+      "quote": "Change default evaluation metric for binary classification to `\"logloss\"`, and for muli-class classification to \"`mlogloss`\".",
+      "issue_number": 6070,
+      "issue_url": "https://github.com/dmlc/xgboost/issues/6070",
+      "pr_number": 6183,
+      "pr_url": "https://github.com/dmlc/xgboost/pull/6183"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "puranjaymohan",
+      "quote": "Hi @hcho3 I would love to work on this",
+      "issue_number": 6015,
+      "issue_url": "https://github.com/dmlc/xgboost/issues/6015",
+      "outcome": "Di-assign chyunsu3 pada 2020-10-03 dan diarahkan membaca panduan pytest + notebook dtreeviz, tetapi tidak membuka PR; trivialfis menutup 2021-12-28: “Closing due to stalled.” PR terkait #6013 adalah self-merge chyunsu3 sebelum klaimnya dan dikeluarkan dari klaim sukses."
+    },
+    {
+      "author_login": "ahmedkrmn",
+      "quote": "I want to work on this issue. Any ideas on where to start?",
+      "issue_number": 6068,
+      "issue_url": "https://github.com/dmlc/xgboost/issues/6068",
+      "outcome": "Di-assign chyunsu3 2020-10-09 setelah disuruh menjalankan `make Rcheck` dan mengedit `.github/workflows/main.yml`; PR #6224 “Closes #6068” closed tanpa merge, ahmedkrmn di-unassign 2020-10-29, lalu trivialfis self-merge PR #6371 dan menutup issue."
+    },
+    {
+      "author_login": "otivedani",
+      "quote": "I might could do some tests in GTX1050Ti. Can you point out which tests to begin with?",
+      "issue_number": 5869,
+      "issue_url": "https://github.com/dmlc/xgboost/issues/5869",
+      "outcome": "Menjalankan google test dan pytest di WSL2 serta menautkan log di fork-nya, tetapi tidak membuka PR doc seperti yang diminta chyunsu3 (“submit a pull request to update the doc”); issue ditutup trivialfis pada 2022 setelah wheel nightly bekerja, PR #8114 chyunsu3 closed tanpa merge."
+    },
+    {
+      "author_login": "hilbert-yaa",
+      "quote": "@hcho3 Hi! Can I still jump in to this issue?",
+      "issue_number": 5869,
+      "issue_url": "https://github.com/dmlc/xgboost/issues/5869",
+      "outcome": "Menawarkan pengujian WSL2/CUDA pada 2021-11-10; tidak ada assign event, PR, atau hasil pengujian lanjutan darinya pada timeline. Penutupan terminal tetap oleh trivialfis pada 2022-08-11."
+    },
+    {
+      "author_login": "merleyc",
+      "quote": "I want to learn how to contribute to XGBoost so I'd like to be considered to work on this issue.",
+      "issue_number": 5705,
+      "issue_url": "https://github.com/dmlc/xgboost/issues/5705",
+      "outcome": "Tidak ada event assigned maupun PR darinya; trivialfis menjawab substansi teknis (reuse `libxgboost.so` sistem) lalu self-merge PR #6362 “Support shared library in system path.” PR chyunsu3 #6292 juga closed tanpa merge."
+    },
+    {
+      "author_login": "pranav-verma001",
+      "quote": "Hello i want to work on this...",
+      "issue_number": 6189,
+      "issue_url": "https://github.com/dmlc/xgboost/issues/6189",
+      "outcome": "Volunteer pada 2021-01-27; trivialfis memberinya langkah build (`cmake .. -DENABLE_ALL_WARNINGS=ON`, lalu varian Windows/Git Bash), tetapi percakapan berhenti pada “'make' is not recognized” dan tidak ada PR darinya. Issue akhirnya ditutup trivialfis 2022-07-11 setelah warning mayoritas teratasi oleh PR orang lain."
+    }
+  ],
+  "steps": [
+    "Cari issue yang body-nya memuat undangan maintainer ala chyunsu3 (“Post a comment here if you'd like to work on this issue”) plus starter konkret — pada sampel itu berarti `make Rcheck` + `.github/workflows/main.yml` (#6068), `cmake .. -DENABLE_ALL_WARNINGS=ON` (#6189), atau tutorial di `doc/tutorials` dengan render `make html` via conda env docgen (#6174). Itu satu-satunya jalur berlabel yang terbukti ada: hanya 10 issue closed berlabel good first issue di seluruh repo pada pencarian ini.",
+    "Komentar klaim di issue, ping @hcho3 sesuai praktik divya661/sgavil, lalu tunggu maintainer meng-assign sebelum membuka PR — assign event pada #6189/#6174/#6068 selalu oleh chyunsu3, dan pada umbrella #6189 multi-assign paralel (sgavil + vcarpani + igormp) diterima, jadi jangan menunggu issue “kosong”.",
+    "Kirim PR awal lebih cepat daripada pola gagal: ahmedkrmn kehilangan assign setelah ~20 hari (#6068, di-unassign 29 Okt) dan puranjaymohan ditutup stalled (#6015). Sebaliknya chyunsu3 menyuruh divya661 “submit a pull request with what you have” (#6174) dan PR #6285-nya merged dua hari kemudian — draft PR yang bisa direview mengalahkan klaim lisan yang berlarut.",
+    "Untuk umbrella warnings seperti #6189, pecah pekerjaan menjadi beberapa PR kecil per area (pola sgavil #6197, vcarpani #6198/#6286, igormp #6213/#6325) mengikuti arahan “you don't have to eliminate all warnings in a single pull request”; PR partial yang merged tidak harus menutup issue sekaligus. Verifikasi build persis dengan flag yang disuruh maintainer — kegagalan build Windows (`make` tidak dikenal, pranav-verma001 pada #6189) adalah titik stuck yang terbukti.",
+    "Harapkan merger pihak ketiga chyunsu3/trivialfis pada PR eksternal (semua 8 PR sukses sampel di-merge mereka), dan jangan meniru jalur self-merge core (trivialfis pada #6172/#4955/#5705/#6068) — self-merge adalah pola maintainer, bukan jalur kontributor baru."
+  ],
+  "caveats": [
+    "Sampel sangat kecil dan tua: hanya 10 issue closed berlabel beginner di seluruh repo (hanya good first issue yang memakai label itu; delapan label lain total_count=0), mayoritas berasal dari batch Hacktoberfest 2020 dan updated terakhir 2020–2022, sehingga pola ini adalah bukti historis jalur claim→assign→PR, bukan laju saat ini.",
+    "Timeline/komentar diambil per_page=100 tanpa paginasi lanjutan; komentar terbanyak pada sampel adalah #5869 (28) sehingga batas itu tidak terpotong pada event relevan, tetapi event assigned awal tetap bisa hilang bila issue lain melebihi 100 event.",
+    "Status core disimpulkan dari self-merge/closed_by berulang, bukan API membership: chyunsu3 (hcho3) dan trivialfis diperlakukan sebagai core resolver dikeluarkan dari klaim sukses, termasuk self-merge mereka pada #6172, #4955, #6068, #5705 dan self-merge #6013 pada #6015. lorentzenchr dan igormp diperlakukan non-core pada saat PR mereka karena muncul sebagai volunteer/peserta diskusi dan PR-nya di-merge chyunsu3/trivialfis; bila salah satu kemudian menjadi core, jumlah klaim sukses non-core menyusut tetapi pola comment→assign tidak berubah.",
+    "PR #6285 (divya661) tidak muncul sebagai CROSS_REFERENCED pada timeline #6174 dan diambil langsung karena disebut di komentar (“#6285 @hcho3 Sir, I have created the PR…” dan penutup chyunsu3 “Addressed in #6285”); status merged/merged_by diverifikasi lewat endpoint pulls. Cross-reference lintas-repo pada #6172 dikecualikan.",
+    "lorentzenchr pada #6070 tidak pernah mengklaim secara tekstual; kutipannya diambil dari body PR #6183. Ia diklasifikasikan sukses berdasarkan urutan diskusi → PR → merged chyunsu3, bukan sebagai bukti jalur claim.",
+    "Semua 10 issue mencatat state_reason=completed di API, termasuk #6015 yang komentar penutup trivialfis menyebut stalled; klasifikasi outcome di sini mengikuti isi komentar/timeline, bukan state_reason."
+  ]
+}

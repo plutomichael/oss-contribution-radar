@@ -1,0 +1,144 @@
+{
+  "version": 4,
+  "repo": "angular/components",
+  "sample_scope": "20 isu closed terbaru (sort updated desc) dari Search API label 'good first issue' (total_count 111) + 'help wanted' (total_count 403); label beginner-friendly/beginner dsb mengembalikan 0 pada pencarian ini. Sampel didominasi isu lama yang ditutup massal 2026-05-29 (label action: close-candidate) plus beberapa isu docs 2026 yang benar-benar diselesaikan PR kontributor.",
+  "sampled_issue_numbers": [
+    8513,
+    9594,
+    15995,
+    29266,
+    31663,
+    18069,
+    20717,
+    33632,
+    33380,
+    31937,
+    23881,
+    21371,
+    21092,
+    20447,
+    20280,
+    19873,
+    19071,
+    18645,
+    17973,
+    15004
+  ],
+  "confidence": "medium — bacaan semantik penuh atas 20 isu (semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, detail PR cross-ref) membuktikan pola claim→PR→merge/tutup, tetapi sampel bias ke penutupan massal 2026-05-29 dan pencarian label sekunder (easy dkk) terkena 403 rate-limit sebelum kembali 0, jadi tidak bisa diklaim sebagai sensus semua label pemula.",
+  "narrative": "Pola dominan: assignment hampir tidak pernah dipakai (hanya 2 dari 20 isu pernah ter-assign: #15004 ke zarend oleh jelbourn, dan #31937 ke crisbeto sendiri sesaat sebelum PR core-nya sendiri di-merge). Yang bekerja adalah membuka PR langsung yang menautkan 'Fixes #…' — kontributor non-core yang PR-nya di-merge lalu isu ditutup commit merge oleh crisbeto: mitulkheni (#9594→PR33997), youngjanby (#29266→PR34139), vinaycookscode (#31663→PR34090), BHUVANSH855 (#33380→PR33420), soltonigiri (#20717→PR33670), ShraddhaZoman (#33632→PR33653). Sebaliknya klaim komentar tanpa PR hampir selalu gagal: MannXo (#33380) dan IronKai (#29266) tidak pernah di-assign maupun membuka PR yang merge. Kegagalan lain bersifat serial: satu isu docs (#31663, #29266, #31937) menerima banyak PR yang tidak di-merge/saling supersede (CLA failure, tidak terlihat efeknya, stale) sebelum satu PR terakhir yang bersih di-merge. Sebagian besar isu lama 'help wanted' dalam sampel tidak diselesaikan siapa pun: ditutup 2026-05-29 oleh crisbeto dengan komentar template semi-otomatis 'no longer relevant, has low engagement…' (#23881, #21371, #21092, #20447, #20280, #19873, #19071, #18645, #17973, #15004), lalu dikunci bot angular-automatic-lock-bot. Kasus khusus: PR kontributor RAJEEV2510 untuk #8513 ditolak bukan karena kualitas teknis semata — core menyatakan tidak mau contoh itu karena arah menuju signal forms; dan #31937 diselesaikan PR crisbeto sendiri (self-merge, dikeluarkan dari klaim sukses eksternal). Bot hanya mengunci isu lama, tidak menyelesaikan isu.",
+  "how_take": {
+    "claim": "Komentar klaim singkat tetap umum ('I'd like to work on this', 'can I get assigned?') tetapi tidak mengikat: tidak ada assignment untuk pengklaim di #33380/#29266/#31663, dan PR orang lainlah yang akhirnya di-merge. Preseden positif ShraddhaZoman di #33632: ia memaparkan pemahamannya dulu ('checking github.event.pull_request.head.repo.fork instead of github.event.repository.fork') sebelum membuka PR — dan PR-nya di-merge.",
+    "assign": "Jarang/sangat jarang. Dari 20 isu, hanya #15004 yang di-assign (zarend, oleh jelbourn, 2024-01-03) dan itu pun akhirnya ditutup massal tanpa PR dari assignee di timeline isu; #31937 di-assign ke crisbeto pada hari PR core-nya sendiri di-merge. Jangan menunggu assignment.",
+    "pr": "Buka PR langsung dengan 'Fixes #<nomor>' di body. Bukti merge: PR kontributor non-core di-merge (merged_by crisbeto) lalu timeline mencatat commit merge menutup isu — #33997, #34139, #34090, #33420, #33670, #33653. Beberapa isu menerima 4–8 PR; yang di-merge biasanya PR terakhir yang paling kecil/sesuai arahan core (mis. #29266 diarahkan crisbeto memakai CDK BreakpointObserver, bukan MediaQueryListener deprecated).",
+    "close": "Penutupan terjadi lewat commit merge PR (referenced oleh crisbeto/angular-robot di timeline) ATAU penutupan manual core: template semi-otomatis 2026-05-29 untuk isu stale 'action: close-candidate', penolakan arah (#8513, #18069), atau self-merge core (#31937). Setelah tutup, bot angular-automatic-lock-bot mengunci percakapan ~sebulan kemudian pada banyak isu lama."
+  },
+  "successful_claims": [
+    {
+      "author_login": "ShraddhaZoman",
+      "quote": "Hi, I'd like to take this up as my first contribution.",
+      "issue_number": 33632,
+      "issue_url": "https://github.com/angular/components/issues/33632",
+      "pr_number": 33653,
+      "pr_url": "https://github.com/angular/components/pull/33653"
+    },
+    {
+      "author_login": "mitulkheni",
+      "quote": "Adds a section to the scrolling overview that shows how to listen to scroll events with `cdkScrollable` and the `ScrollDispatcher`, along with a live example.",
+      "issue_number": 9594,
+      "issue_url": "https://github.com/angular/components/issues/9594",
+      "pr_number": 33997,
+      "pr_url": "https://github.com/angular/components/pull/33997"
+    },
+    {
+      "author_login": "youngjanby",
+      "quote": "Replace manual MediaMatcher usage with BreakpointObserver from @angular/cdk/layout in the responsive sidenav example.",
+      "issue_number": 29266,
+      "issue_url": "https://github.com/angular/components/issues/29266",
+      "pr_number": 34139,
+      "pr_url": "https://github.com/angular/components/pull/34139"
+    },
+    {
+      "author_login": "vinaycookscode",
+      "quote": "The comparison range in the date range picker comparison example uses the tertiary container colour",
+      "issue_number": 31663,
+      "issue_url": "https://github.com/angular/components/issues/31663",
+      "pr_number": 34090,
+      "pr_url": "https://github.com/angular/components/pull/34090"
+    },
+    {
+      "author_login": "BHUVANSH855",
+      "quote": "Adds a new toolbar example demonstrating how to build a simple navigation bar using `mat-toolbar`.",
+      "issue_number": 33380,
+      "issue_url": "https://github.com/angular/components/issues/33380",
+      "pr_number": 33420,
+      "pr_url": "https://github.com/angular/components/pull/33420"
+    },
+    {
+      "author_login": "soltonigiri",
+      "quote": "`CdkTable` can receive an identity change from its iterable differ while a custom `trackBy` keeps the same row identity.",
+      "issue_number": 20717,
+      "issue_url": "https://github.com/angular/components/issues/20717",
+      "pr_number": 33670,
+      "pr_url": "https://github.com/angular/components/pull/33670"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "RAJEEV2510",
+      "quote": "I'd like to work on this.",
+      "issue_number": 8513,
+      "issue_url": "https://github.com/angular/components/issues/8513",
+      "outcome": "PR #33822 (docs input parent form-group) ditutup tanpa merge di hari yang sama; core crisbeto menutup isu dengan alasan arah signal forms, bukan stale-bot."
+    },
+    {
+      "author_login": "IronKai",
+      "quote": "Hi! I'd like to help fix this documentation issue.",
+      "issue_number": 29266,
+      "issue_url": "https://github.com/angular/components/issues/29266",
+      "outcome": "Tidak ada PR/assignment dari IronKai di timeline; PR #29317, #33299, #33318 dari kontributor lain ditutup tanpa merge, lalu PR #34139 youngjanby yang di-merge."
+    },
+    {
+      "author_login": "MannXo",
+      "quote": "I'll work on this one , can I get assigned?",
+      "issue_number": 33380,
+      "issue_url": "https://github.com/angular/components/issues/33380",
+      "outcome": "Tidak pernah di-assign dan tidak membuka PR yang di-merge; PR #33420 BHUVANSH855-lah yang di-merge core dan menutup isu."
+    },
+    {
+      "author_login": "shubhamavhad96",
+      "quote": "Hi, I’d love to work on this. Is it still available?",
+      "issue_number": 31663,
+      "issue_url": "https://github.com/angular/components/issues/31663",
+      "outcome": "Tidak ada PR darinya di timeline; rangkaian PR #31686/#33034/#33158/#33487/#34066 tidak di-merge (sebagian masih open/ter-supersede), akhirnya PR #34090 vinaycookscode yang merge."
+    },
+    {
+      "author_login": "SZZhang0619",
+      "quote": "My fix isn’t fully correct, so feel free to take a look and make the necessary adjustments.",
+      "issue_number": 31663,
+      "issue_url": "https://github.com/angular/components/issues/31663",
+      "outcome": "PR #31686 miliknya masih open saat isu ditutup dan tidak pernah di-merge — contoh stuck PR yang isu-nya diselesaikan PR lain."
+    },
+    {
+      "author_login": "yousafravian",
+      "quote": "the existing PR had a CLA failure. Here is a new one.",
+      "issue_number": 31663,
+      "issue_url": "https://github.com/angular/components/issues/31663",
+      "outcome": "PR #33158 ditutup tanpa merge di hari yang sama setelah CLA failure; komentar lanjutan 'I'll be working on it' tidak berujung merge atas namanya."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign: langsung siapkan PR kecil yang menautkan 'Fixes #…' — di sampel, semua klaim sukses eksternal masuk lewat PR yang di-merge crisbeto, bukan lewat assignment (hanya 2/20 isu pernah ter-assign).",
+    "Untuk isu docs/contoh (pola sukses terbanyak): buat contoh baru di src/components-examples (mis. pola toolbar-navbar #33420, cdk-scrollable-overview #33997), daftarkan/ekspor di index contoh komponennya, dan sisipkan ke halaman docs .md komponen terkait — bukan sekadar mengubah teks.",
+    "Ikuti arahan core spesifik per isu sebelum coding: pada #29266 crisbeto meminta memakai CDK (@angular/cdk/layout BreakpointObserver) alih-alih listener MediaQuery deprecated — PR yang mengikuti arahan itulah yang di-merge.",
+    "Cantumkan perintah validasi repo di body PR sebagaimana PR sukses #33670: 'pnpm -s bazel test --nocache_test_results //src/cdk/table:unit_tests_chromium', 'pnpm -s tslint', dan 'pnpm -s ng-dev format changed --check'.",
+    "Waspadai jebakan overlay pada contoh datepicker (#34066→#34090): token warna di host komponen contoh tidak menjangkau kalender yang di-render di overlay; solusi yang di-merge memakai panelClass + ViewEncapsulation.None — uji hasil visualnya, bukan hanya diff-nya.",
+    "Jika PR mandek (CLA failure seperti #33158, atau PR lama tak ter-merge seperti #29317/#31686), buka PR baru yang bersih/superseding dan tautkan 'Fixes #…' — jangan hanya berkomentar klaim; beberapa pengklaim komentar (#33380, #29266) kalah oleh PR kontributor lain yang benar-benar dibuka."
+  ],
+  "caveats": [
+    "Sampel bias: 'newest by updated desc' menyeret penutupan massal 2026-05-29 atas isu-isu lama berlabel action: close-candidate; isu-isu itu ditutup template semi-otomatis crisbeto, bukan diselesaikan klaim/PR — jangan dibaca sebagai tingkat keberhasilan take-issue.",
+    "Label easy/easy pickings/first-timers-only/starter/beginner dsb mengembalikan 0 setelah beberapa HTTP 403 rate-limit pada Search API; kesimpulan label dibatasi pada 'good first issue' + 'help wanted' yang datanya utuh.",
+    "Assignment events hampir absen sehingga 'claim' dalam laporan ini dibaca semantik dari komentar klaim dan/atau pembukaan PR pertama yang menautkan isu; untuk 5 dari 6 klaim sukses, kutipan diambil dari body PR yang di-merge (komentar klaim terpisah tidak ada), kecuali ShraddhaZoman yang mengklaim di komentar isu.",
+    "Keluarkan dari hitungan sukses eksternal: PR #33418 crisbeto untuk #31937 (self-merge, merged_by=crisbeto sendiri) dan noise cross-reference bot (coderabbitai[bot]→PR#407 di #33632, PR#1 dari fork di #31937).",
+    "Reporter-fix tidak ditemukan sebagai pola dominan dalam sampel ini; yang dominan adalah PR kontributor pihak ketiga dan penutupan massal core. Beberapa PR dari kontributor masih open saat isu-nya sudah ditutup (#31686, #33314), menunjukkan isu bisa selesai lewat PR lain sementara PR lama tertinggal."
+  ]
+}

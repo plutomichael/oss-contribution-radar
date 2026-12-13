@@ -1,0 +1,219 @@
+{
+  "version": 4,
+  "repo": "career-ops-hq/career-ops",
+  "sample_scope": "20 issue closed terbaru (sort updated desc via Search API) dari union berlabel beginner: 'good first issue' total_count 247, 'first-timers-only' 101, 'help wanted' 53, dan label lain yang dicoba 0 ('good-first-issue','beginner-friendly','beginner','easy','easy pickings','starter'); union halaman pertama 174 issue sehingga fallback 20 closed umum tidak dipakai. Per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference.",
+  "sampled_issue_numbers": [
+    8995,
+    8996,
+    7180,
+    7179,
+    7178,
+    7176,
+    7175,
+    7174,
+    7173,
+    6913,
+    6908,
+    6907,
+    6906,
+    6758,
+    6756,
+    6755,
+    6753,
+    6751,
+    6425,
+    4963
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan adalah sistem assign bot yang formal tetapi tidak mengunci eksekusi: kontributor berkomentar '/assign', lalu github-actions[bot] menetapkan assignee dalam hitungan detik dengan aturan 7 hari tanpa PR/komentar issue bebas lagi, '/extend' untuk perpanjangan, satu issue dalam satu waktu, dan penolakan bila issue sudah ada assignee. Dari 20 issue, 11 pernah ter-assign lewat bot itu (#8995,#8996,#7179,#7176,#7175,#6758,#6756,#6755,#6907,#6425,#4963), tetapi 9 issue lain selesai tanpa ASSIGNED sama sekali lewat PR langsung yang di-cross-reference, misalnya DeryFerd pada #7180/#7178/#7174, wasabihu pada #7173, sarthakshetty94 pada #6913, OpenLucasKaka pada #6906, dan shaktimaan00 pada #6753/#6751 yang hanya mengumumkan 'Opened #6850/#6835 for this'. Klaim sukses yang khas adalah '/assign' lalu PR dari orang yang sama di-merge santifer dan issue ditutup santifer (#8995 PR#9004, #8996 PR#9000, #7176 PR#7196, #7175 PR#7242, #6758 PR#6785, #6756 PR#6853, #6755 PR#6849). Kegagalan khasnya ada tiga: klaim prose tanpa '/assign' tidak menghasilkan assignment (#6908 MayurK-cmd, #6907 Vijay431, #6756 shaikrohit tersalip Jivi-this-side); '/assign' ditolak bot bila sudah ada assignee atau peminta sudah memegang issue lain (#6425 vk211/AVS0703/FlickDaWist saat itu, #7173 chmolto yang sudah memegang #7176); dan assignee yang diam akhirnya dibebaskan bot atau PR-nya kalah dari PR langsung orang lain (#6425 vidhiramteke2-stack diam lalu FlickDaWist yang PR-nya di-merge, #7179 kylosonic ter-assign tetapi PR#7205 tidak di-merge karena PR#7183 tridev-tej yang dibuka sebelum assign justru di-merge). Kasus ekstrem #4963 berputar ke Sarvesh0033, sak3y, abirislam910, atharvasalunke1267, vk211, Pok8TheCoder sampai Bhanu-partap-13 selama 10 Okt-29 Nov 2026, termasuk dua orang yang melepaskan diri setelah menyadari pekerjaan sudah ada di main lewat PR#5014. Issue multi-provider #6908 bahkan selesai lewat beberapa PR per-provider dari SHlok06majmundar, maxmilian, dan scottshao-dev tanpa assignee, lalu ditutup setelah PR dokumentasi #7012. Semua merge dan penutupan pelaksana dilakukan santifer (MEMBER); PR santifer sendiri #7309 pada #6908 dan PR release bot #6838 dikeluarkan dari hitungan klaim eksternal.",
+  "how_take": {
+    "claim": "Klaim yang bekerja adalah komentar persis '/assign' di issue (kadang didahului kalimat rencana singkat seperti saurabhbhoir456 pada #8996), bukan prose 'hey can i work on this one?' / 'I'd love to take this on' / 'Could you please assign it to me?' yang pada #6908, #6756, dan #6907 tidak menghasilkan assignment dan tidak membuka jalan ke PR dari orang itu. Bot juga menolak klaim kedua berturut-turut: 'Someone's already on this one' pada #6425 dan aturan satu-issue 'One at a time keeps the window fair, @chmolto: you already have #7176' pada #7173. Jalur kedua yang terbukti adalah tanpa klaim sama sekali: langsung membuka PR yang ter-cross-reference ke issue (#7180, #7178, #7174, #7173, #6913, #6906, #6753, #6751).",
+    "assign": "Assignment formal sepenuhnya lewat bot: '/assign' -> event ASSIGNED oleh github-actions[bot] -> komentar bot 'It's yours, @<user>!' dengan tenggat 7 hari tanpa linked PR atau komentar, opsi '/extend', dan '/unassign' untuk melepaskan diri secara bersih; bot mem-ping dengan penanda gfi-ping lalu membebaskan issue (#6425, #4963). Hanya 11 dari 20 issue yang pernah masuk jalur ini; 9 lainnya assignees kosong sepanjang timeline sehingga tidak ada pemilik formal sebelum PR merged. Penetapan oleh manusia tidak terlihat di sampel; penutup dan merger konsisten santifer (MEMBER), bukan assignee-assigner.",
+    "pr": "PR yang di-merge membuka referensi ke issue lewat judul atau isi (mis. 'refactor(providers): extract shared attrsOf helper (#8995)', 'test(tracker): pin the data root...' untuk #7179 lewat isi cross-reference) dan mengerjakan persis Area/Time/Difficulty yang ditulis santifer di body issue, termasuk file dan nomor baris yang sudah ditunjuk. Untuk issue sweep multi-provider, pekerjaan dipecah satu PR per provider (#6908: SmartRecruiters #6936 dan JOIN #6950 oleh SHlok06majmundar, BambooHR #6955 dan Rippling #6958 oleh maxmilian, Workable #6966 oleh scottshao-dev) dan pola yang sama terlihat pada follow-on abankar1 dari #7180 dan #6906. PR yang kalah selalu kalah waktu atau kalah dari PR yang sudah merged duluan (#7205 kylosonic, #6947 AdilAzhariOmsan pada #6906), bukan karena assign formalnya lebih kuat.",
+    "close": "Issue ditutup santifer (MEMBER) pada saat PR pelaksana di-merge, sering pada timestamp yang sama dengan merged_at (mis. #8995 PR#9004, #8996 PR#9000, #6906 PR#6918), bukan oleh assignee dan bukan otomatis oleh kata kunci close di PR. PR release bot career-ops-release[bot] #6838 dan komentar rilis santifer sesudahnya ('The fix @<user> made in #<pr> is now in career-ops v1.41.0') adalah tindak lanjut rilis, bukan mekanisme penutupan issue sampel. Pengecualian semantik: #6908 ditutup setelah rangkaian PR per-provider plus PR dokumentasi #7012, dan #4963 baru ditutup 29 Nov 2026 oleh PR kedua Bhanu-partap-13 #7860 setelah PR#7252-nya merged lebih dulu tanpa menutup issue."
+  },
+  "successful_claims": [
+    {
+      "author_login": "ABCllllx666",
+      "quote": "/assign",
+      "issue_number": 8995,
+      "issue_url": "https://github.com/career-ops-hq/career-ops/issues/8995",
+      "pr_number": 9004,
+      "pr_url": "https://github.com/career-ops-hq/career-ops/pull/9004"
+    },
+    {
+      "author_login": "saurabhbhoir456",
+      "quote": "Hi! I'd like to claim this issue. I'll move identityId() into providers/_ids.mjs with goldman's JSDoc, import it in both providers, delete the local copies",
+      "issue_number": 8996,
+      "issue_url": "https://github.com/career-ops-hq/career-ops/issues/8996",
+      "pr_number": 9000,
+      "pr_url": "https://github.com/career-ops-hq/career-ops/pull/9000"
+    },
+    {
+      "author_login": "chmolto",
+      "quote": "/assign",
+      "issue_number": 7176,
+      "issue_url": "https://github.com/career-ops-hq/career-ops/issues/7176",
+      "pr_number": 7196,
+      "pr_url": "https://github.com/career-ops-hq/career-ops/pull/7196"
+    },
+    {
+      "author_login": "AVS0703",
+      "quote": "/assign",
+      "issue_number": 7175,
+      "issue_url": "https://github.com/career-ops-hq/career-ops/issues/7175",
+      "pr_number": 7242,
+      "pr_url": "https://github.com/career-ops-hq/career-ops/pull/7242"
+    },
+    {
+      "author_login": "vk211",
+      "quote": "/assign",
+      "issue_number": 6758,
+      "issue_url": "https://github.com/career-ops-hq/career-ops/issues/6758",
+      "pr_number": 6785,
+      "pr_url": "https://github.com/career-ops-hq/career-ops/pull/6785"
+    },
+    {
+      "author_login": "Jivi-this-side",
+      "quote": "/assign",
+      "issue_number": 6756,
+      "issue_url": "https://github.com/career-ops-hq/career-ops/issues/6756",
+      "pr_number": 6853,
+      "pr_url": "https://github.com/career-ops-hq/career-ops/pull/6853"
+    },
+    {
+      "author_login": "shaktimaan00",
+      "quote": "/assign",
+      "issue_number": 6755,
+      "issue_url": "https://github.com/career-ops-hq/career-ops/issues/6755",
+      "pr_number": 6849,
+      "pr_url": "https://github.com/career-ops-hq/career-ops/pull/6849"
+    },
+    {
+      "author_login": "shaktimaan00",
+      "quote": "Opened #6850 for this.",
+      "issue_number": 6753,
+      "issue_url": "https://github.com/career-ops-hq/career-ops/issues/6753",
+      "pr_number": 6850,
+      "pr_url": "https://github.com/career-ops-hq/career-ops/pull/6850"
+    },
+    {
+      "author_login": "shaktimaan00",
+      "quote": "Opened a fix for this in #6835.",
+      "issue_number": 6751,
+      "issue_url": "https://github.com/career-ops-hq/career-ops/issues/6751",
+      "pr_number": 6835,
+      "pr_url": "https://github.com/career-ops-hq/career-ops/pull/6835"
+    },
+    {
+      "author_login": "FlickDaWist",
+      "quote": "/assign",
+      "issue_number": 6425,
+      "issue_url": "https://github.com/career-ops-hq/career-ops/issues/6425",
+      "pr_number": 6727,
+      "pr_url": "https://github.com/career-ops-hq/career-ops/pull/6727"
+    },
+    {
+      "author_login": "Bhanu-partap-13",
+      "quote": "/assign",
+      "issue_number": 4963,
+      "issue_url": "https://github.com/career-ops-hq/career-ops/issues/4963",
+      "pr_number": 7860,
+      "pr_url": "https://github.com/career-ops-hq/career-ops/pull/7860"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "kylosonic",
+      "quote": "/assign",
+      "issue_number": 7179,
+      "issue_url": "https://github.com/career-ops-hq/career-ops/issues/7179",
+      "outcome": "Di-assign bot, tetapi PR#7205 miliknya closed tanpa merge; issue ditutup lewat PR#7183 tridev-tej yang sudah dibuka sebelum assign kylosonic dan di-merge santifer."
+    },
+    {
+      "author_login": "MayurK-cmd",
+      "quote": "hey can i work on this one?",
+      "issue_number": 6908,
+      "issue_url": "https://github.com/career-ops-hq/career-ops/issues/6908",
+      "outcome": "Tidak pernah di-assign dan tidak ada PR darinya; issue diselesaikan lewat PR per-provider SHlok06majmundar, maxmilian, dan scottshao-dev."
+    },
+    {
+      "author_login": "2cheinz",
+      "quote": "/assign",
+      "issue_number": 6907,
+      "issue_url": "https://github.com/career-ops-hq/career-ops/issues/6907",
+      "outcome": "Segera '/unassign' setelah menyadari pekerjaan sudah dilakukan PR#6922 sarthakshetty94 di main; tidak ada PR darinya."
+    },
+    {
+      "author_login": "Vijay431",
+      "quote": "I'd love to work on it. Could you please assign it to me?",
+      "issue_number": 6907,
+      "issue_url": "https://github.com/career-ops-hq/career-ops/issues/6907",
+      "outcome": "Permintaan prose tanpa '/assign' tidak menghasilkan assignment maupun PR; maxmilian kemudian menunjukkan issue sudah dikerjakan PR#6922."
+    },
+    {
+      "author_login": "shaikrohit",
+      "quote": "I'd love to take this on.",
+      "issue_number": 6756,
+      "issue_url": "https://github.com/career-ops-hq/career-ops/issues/6756",
+      "outcome": "Tidak di-assign; Jivi-this-side yang mengambil '/assign' berikutnya dan PR#6853-nya di-merge."
+    },
+    {
+      "author_login": "vk211",
+      "quote": "/assign",
+      "issue_number": 6425,
+      "issue_url": "https://github.com/career-ops-hq/career-ops/issues/6425",
+      "outcome": "Bot menolak karena issue sudah ada assignee ('Someone's already on this one'); tidak ada PR vk211 untuk issue ini, meskipun ia berhasil lewat jalur yang sama di #6758."
+    },
+    {
+      "author_login": "AVS0703",
+      "quote": "/assign",
+      "issue_number": 6425,
+      "issue_url": "https://github.com/career-ops-hq/career-ops/issues/6425",
+      "outcome": "Bot menolak karena issue sudah ada assignee; tidak ada PR AVS0703 untuk #6425, meskipun ia berhasil di #7175."
+    },
+    {
+      "author_login": "Sarvesh0033",
+      "quote": "/assign",
+      "issue_number": 4963,
+      "issue_url": "https://github.com/career-ops-hq/career-ops/issues/4963",
+      "outcome": "Di-assign bot lalu '/unassign' sendiri tiga hari kemudian tanpa PR; issue berpindah ke beberapa assignee lain."
+    },
+    {
+      "author_login": "abirislam910",
+      "quote": "/assign",
+      "issue_number": 4963,
+      "issue_url": "https://github.com/career-ops-hq/career-ops/issues/4963",
+      "outcome": "Satu komentar 'Hi, still working on this one' tidak cukup menahan issue; bot membebaskannya pada 2 Nov 2026 setelah seminggu tanpa sinyal PR."
+    },
+    {
+      "author_login": "atharvasalunke1267",
+      "quote": "/assign",
+      "issue_number": 4963,
+      "issue_url": "https://github.com/career-ops-hq/career-ops/issues/4963",
+      "outcome": "Segera '/unassign' setelah menyatakan 'Already resolved by #5014, lib/clean.mjs is on main'; klaimnya berhenti tanpa PR."
+    },
+    {
+      "author_login": "Pok8TheCoder",
+      "quote": "/assign",
+      "issue_number": 4963,
+      "issue_url": "https://github.com/career-ops-hq/career-ops/issues/4963",
+      "outcome": "Di-assign bot lalu '/unassign' sekitar 17 menit kemudian tanpa PR."
+    }
+  ],
+  "steps": [
+    "Cari issue lewat query yang dipakai bot sendiri di komentar penolakan, label 'good first issue' tanpa assignee, lalu periksa dulu timeline/comments dan cross-referenced PR: beberapa issue sampel ternyata sudah dikerjakan PR langsung orang lain atau sudah ada di main (pola #6907 PR#6922 dan #4963 PR#5014), jadi verifikasi pekerjaan di commit yang disebut body issue sebelum mengklaim.",
+    "Klaim dengan satu komentar persis '/assign' (bukan kalimat ajakan kerja), dan pastikan kamu belum memegang issue lain karena bot menerapkan aturan satu-issue dan menolak bila issue sudah ter-assign; setelah bot replies 'It's yours', jaga sinyal aktif di dalam jendela 7 hari lewat PR terkait atau komentar, pakai '/extend' bila butuh waktu, dan '/unassign' bila mundur agar issue segera bebas.",
+    "Kerjakan scope persis seperti tertulis di body issue santifer (header Time/Difficulty/Area dengan path file, nomor baris, dan file test yang ditunjuk) dan buka PR yang menyebut nomor issue di judul/isi; pola merged yang terbukti adalah PR kecil satu scope, termasuk jalur tanpa assign bila kamu langsung membuka PR yang mengimplementasikan issue tersebut.",
+    "Untuk issue sweep multi-provider, pecah pekerjaan per provider seperti pola #6908 dan follow-on #7180/#6906 (satu PR per provider/provider-group, masing-masing me-referensikan issue induknya) alih-alih menunggu satu PR raksasa; maintainer santifer me-merge dan menutup issue per PR yang masuk.",
+    "Selama PR terbuka, balas ping bot dan permintaan review di issue/PR dengan komentar status yang menyebut PR-nya; kegagalan #4963 dan #6425 menunjukkan assignee yang hanya berjanji bekerja akhirnya dibebaskan bot dan tempatnya bisa diambil PR orang lain yang justru merged."
+  ],
+  "caveats": [
+    "Seluruh sampel homogen dan sangat terstruktur: ke-20 issue dibuat santifer (MEMBER) dengan template audit presisi (Time/Difficulty/Area, tautan baris kode, file test yang disebut), sehingga pola ini terbukti untuk batch issue audit semacam itu dan belum tentu untuk issue organik dari pelapor eksternal.",
+    "Sampel terkonsentrasi pada batch pembuatan yang sama (#7173-#7180 seputar 16 Nov 2026, #6751-#6758 dan #6906-#6913) dan author berulang (DeryFerd pada tiga PR langsung, shaktimaan00 pada tiga issue, abankar1 pada banyak PR follow-on), jadi observasi tidak sepenuhnya independen antar-issue.",
+    "Label 'good first issue' praktis mendominasi sampel: label beginner lain yang dicari menghasilkan 0, 'first-timers-only' menempel pada mayoritas issue yang sama, dan 'help wanted' hanya menyumbang #6908 di 20 terbaru; total_count label Search API (247/101/53) tumpang-tindih dan union halaman pertama berjumlah 174, bukan jumlah unik seluruh riwayat repo.",
+    "Identifikasi core memakai author_association dan aktor timeline (santifer MEMBER sebagai merger/closer, github-actions[bot] untuk assign, career-ops-release[bot] untuk PR rilis #6838, coderabbitai[bot] hanya sebagai aktor cross-reference); endpoint collaborators tidak dapat dibaca PAT ini karena butuh push access (403 'Must have push access').",
+    "Ada noise cross-reference yang dikeluarkan secara semantik: PR rilis bot #6838, PR santifer sendiri #7309 pada #6908 (core self-merge), PR fork di repo lain oleh scottshao-dev untuk #6908, dan cross-reference antar-issue oleh bot yang bukan PR pelaksana.",
+    "Sampel sangat baru menurut timestamp API (issue dibuat/di-update sekitar Oktober-Desember 2026) dan terkonsentrasi pada batch audit santifer, sehingga pola bot '/assign' 7 hari ini terbukti untuk periode itu; durasi nyata sebuah issue bisa jauh lebih lama dari 7 hari karena siklus unassign/reassign (#4963 berputar selama sekitar tujuh minggu, #6425 assignee awalnya diam tanpa PR hingga digantikan PR orang lain)."
+  ]
+}

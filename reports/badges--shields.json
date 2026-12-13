@@ -1,0 +1,193 @@
+{
+  "version": 4,
+  "repo": "badges/shields",
+  "sample_scope": "20 issue tertutup terbaru (diperbarui desc) hasil Search API repo:badges/shields is:issue is:closed label:\"good first issue\"; label lain yang dicari (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted) tidak menghasilkan issue, jadi fallback closed-umum tidak dipakai. Per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference same-repo.",
+  "sampled_issue_numbers": [
+    6814,
+    6078,
+    6016,
+    8750,
+    9096,
+    6837,
+    6038,
+    6047,
+    10162,
+    9588,
+    1497,
+    7581,
+    9838,
+    6236,
+    9514,
+    11283,
+    2271,
+    9453,
+    1664,
+    1324
+  ],
+  "confidence": "medium-high",
+  "narrative": "Pola dominan di sampel: KLAIM TANPA ASSIGNMENT lalu PR-FIRST, lalu MERGE OLEH MAINTAINER — bukan assign formal. Ke-20 issue memiliki assignees kosong dan nol event ASSIGNED di timeline; klaim berbentuk komentar ('I'd like to work on this', 'can I work on it?', 'berminat?') dan maintainer (chris48s/calebcartwright/PyvesB) biasanya membalas dengan pointer ke doc/TUTORIAL.md dan lokasi kode, bukan assign. Permintaan assign eksplisit pun tidak berbuah: mahek395 (#10162) dan yutongc4 (#1497) meminta assign, tak ada ASSIGNED, dan PR mereka tidak/tidak-pernah merge. Karena klaim tak dilindungi, klaim bisa disalip diam-diam: Abdifatah2023 menarik klaimnya di #6047 setelah sadar OLAMIDE100 sudah WIP; mahek395 disalip azizu06; brenoma (#8750, 2023) dan Monika731 (#8750, 2026) sama-sama tak jadi PR sebelum KesleyDavid merge. Banyak issue lama (2018-2023) baru selesai 2026 lewat PR-first tanpa komentar klaim sama sekali oleh kontributor eksternal produktif (KesleyDavid: #6814/#6016/#8750/#9096; LuxologyGG: #6078/#6837/#9588) yang di-merge PyvesB — PR mereka menyebut 'Drafted with AI assistance' (KesleyDavid) dan timeline LuxologyGG dipenuhi referenced cursor[bot]. Kegagalan khas: (a) PR pertama stuck lalu ditutup — reporter yspreen (#6016/PR6051), reeceappling (#9096/PR9472), manzil-infinity180 (#9588/PR9629, salah pendekatan dynamic-JSON menurut reporter), jaas666 (#1497), sidhyatikku (#1497), rajat19 (#2271/PR6096), nyurik reporter-fix (#9453/PR9454, issue akhirnya ditutup PyvesB dengan menyebut #9949); (b) PR pertama penulis sama ditutup lalu PR kedua yang merge (ashif323: #9514 PR11777→11782 dan #11283 PR11746→11781); (c) PR duplikat balapan — LuxologyGG #11950 dibuka 2 hari setelah PR azizu06 #11945 di #10162 dan ditutup tak-merge sehari setelah PR azizu06 merge; Shaz666 #11807 (#9588) ditutup tak-merge di hari yang sama LuxologyGG #11936 merge; (d) klaim bertabrakan dengan penutupan upstream — Khy9 (#9838) mengklaim di hari yang sama LitoMore menutup not_planned karena deno.land/x diarsipkan. Kasus core yang DIKELUARKAN dari klaim sukses: PyvesB self-merge PR #6911 (komentar di #6837) dan PR #11590 yang menutup #2271; LitoMore self-merge PR #11947 yang menutup #1497 dan PR yutongc4 #11920; calebcartwright self-merge PR #7021 yang ter-cross-reference di #6236 (PR itu Resolves #4867, bukan penyelesaian langsung). Bot berperan sebagai noise dan eksekutor: repo-ranger[bot] me-merge PR PaulaBarszcz #8537 dan menutup #6236; pull[bot]/cursor[bot]/github-merge-queue[bot] muncul sebagai referenced; snyk-bot mengotori cross-reference #1497; github-actions[bot] mengomentari pengujian badge di #9453. Umbrella #6038 bersifat ramai-paralel: maintainer menyambut banyak kontributor docstring sekaligus (pr7prashant dipuji chris48s), PR menautkan 'Contributes to #6038' bukan Closes, dan PyvesB akhirnya menutupnya dengan mengeluh stream AI low-value — dua PR coyaSONG (#12014/#12015) ditutup tak-merge setelahnya. Penutupan issue umumnya aksi maintainer saat merge (PyvesB di mayoritas; LitoMore di #9838/#1497/#1324) atau karena upstream mati (Pyup→Safety #1664, Bountysource bangkrut #1324), bukan karena pencabut klaim.",
+  "how_take": {
+    "claim": "Berkomentar klaim/ketersediaan di issue sebelum membuka PR, tetapi jangan mengandalkan 'assign': di 20/20 issue sampel assignees kosong dan tidak ada event ASSIGNED, termasuk saat kontributor secara eksplisit meminta assign. Klaim hanya sinyal niat; perlindungan sesungguhnya adalah PR yang sudah terbuka dan menautkan issue (bukti: Abdifatah2023 mundur di #6047 karena PR OLAMIDE100 sudah WIP, dan mahek395 #10162 tak pernah dapat assign/PR).",
+    "assign": "Tidak ada mekanisme assign formal yang teramati di repo ini untuk issue beginner/service-badge. Maintainer merespons klaim dengan arahan (tutorial doc/TUTORIAL.md, file service yang relevan, contoh queryParam schema) — lihat calebcartwright di #8750 dan chris48s di #6016 — bukan dengan assignment. Satu-satunya 'kepemilikan' adalah penulis PR pertama yang sesuai pola; PR duplikat berikutnya berisiko ditutup tak-merge (#11950, #11807).",
+    "pr": "Buka PR yang (1) menautkan issue: 'Closes/Fixes #N' untuk badge tunggal, 'Contributes to #6038' untuk umbrella docstring; (2) mengikuti pola service existing terdekat — file services/<service>/*.service.js + .tester.js (dan .spec.js bila service target punya), mempertahankan default route/queryParam lama; (3) membuktikan endpoint publik di badan PR (contoh URL badge, catatan rate-limit/API, endpoint terdokumentasi — syarat yang menunda #6078/#7581 bertahun-tahun); (4) siap diiterasi: PR pertama ashif323 ditutup lalu PR kedua yang lebih sempit yang merge.",
+    "close": "Issue tertutup ketika PR contributor di-merge maintainer (dominan PyvesB sebagai merger; kadang bot repo-ranger[bot], mis. #6236) — atau, untuk kasus tak-lanjut, ditutup maintainer karena upstream mati/diarsipkan (#9838 not_planned oleh LitoMore; #1664 dan #1324 oleh PyvesB) atau dinyatakan efektif selesai lewat PR lain (#9453 via #9949 menurut PyvesB). PR core self-merge (PyvesB #11590 untuk #2271; LitoMore #11947 untuk #1497) menutup issue tanpa jalur klaim eksternal."
+  },
+  "successful_claims": [
+    {
+      "author_login": "OLAMIDE100",
+      "quote": "I am open to extending the 'answered/unanswered' variants of the discussions badge.",
+      "issue_number": 6047,
+      "issue_url": "https://github.com/badges/shields/issues/6047",
+      "pr_number": 11951,
+      "pr_url": "https://github.com/badges/shields/pull/11951"
+    },
+    {
+      "author_login": "azizu06",
+      "quote": "I'd like to work on this issue if it's still available and no one else is working on it.",
+      "issue_number": 10162,
+      "issue_url": "https://github.com/badges/shields/issues/10162",
+      "pr_number": 11945,
+      "pr_url": "https://github.com/badges/shields/pull/11945"
+    },
+    {
+      "author_login": "Shaz666",
+      "quote": "Hey this looks simple, can I work on it? I am a first-time contributor",
+      "issue_number": 7581,
+      "issue_url": "https://github.com/badges/shields/issues/7581",
+      "pr_number": 11806,
+      "pr_url": "https://github.com/badges/shields/pull/11806"
+    },
+    {
+      "author_login": "ashif323",
+      "quote": "I'd like to work on this.",
+      "issue_number": 9514,
+      "issue_url": "https://github.com/badges/shields/issues/9514",
+      "pr_number": 11782,
+      "pr_url": "https://github.com/badges/shields/pull/11782"
+    },
+    {
+      "author_login": "ashif323",
+      "quote": "I'd like to work on this using the GraphQL approach suggested above.",
+      "issue_number": 11283,
+      "issue_url": "https://github.com/badges/shields/issues/11283",
+      "pr_number": 11781,
+      "pr_url": "https://github.com/badges/shields/pull/11781"
+    },
+    {
+      "author_login": "ChloeVPin",
+      "quote": "Documented in #11988:",
+      "issue_number": 6038,
+      "issue_url": "https://github.com/badges/shields/issues/6038",
+      "pr_number": 11988,
+      "pr_url": "https://github.com/badges/shields/pull/11988"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "yspreen",
+      "quote": "Are you suggesting I'd try and give a PR a shot?",
+      "issue_number": 6016,
+      "issue_url": "https://github.com/badges/shields/issues/6016",
+      "outcome": "PR #6051 ditutup tanpa merge (2021-07-11); issue baru selesai 2026 lewat PR #12105 oleh KesleyDavid, bukan klaim ini."
+    },
+    {
+      "author_login": "brenoma",
+      "quote": "I'll start to implement here, how do you suggest me to name the new branch?",
+      "issue_number": 8750,
+      "issue_url": "https://github.com/badges/shields/issues/8750",
+      "outcome": "Tidak ada PR dari brenoma di timeline; issue diselesaikan KesleyDavid lewat PR #12099 (2026)."
+    },
+    {
+      "author_login": "Monika731",
+      "quote": "I'd like to work on this issue.",
+      "issue_number": 8750,
+      "issue_url": "https://github.com/badges/shields/issues/8750",
+      "outcome": "Klaim Juni 2026 tanpa PR dari Monika731; PR merge berikutnya oleh KesleyDavid (#12099)."
+    },
+    {
+      "author_login": "reeceappling",
+      "quote": "Put together a small PR that should resolve this. Let me know if any changes need to be made.",
+      "issue_number": 9096,
+      "issue_url": "https://github.com/badges/shields/issues/9096",
+      "outcome": "PR #9472 ditutup tanpa merge (2024-07-03); sisa masalah halted diselesaikan KesleyDavid lewat PR #12098 (2026)."
+    },
+    {
+      "author_login": "grooverdan",
+      "quote": "My first nodejs app in 2 hrs - https://github.com/badges/shields/compare/master...grooverdan:buildbot?expand=1",
+      "issue_number": 6837,
+      "issue_url": "https://github.com/badges/shields/issues/6837",
+      "outcome": "Hanya tautan compare eksternal, tidak ada PR shields; badge selesai lewat PR #11938 oleh LuxologyGG (2026)."
+    },
+    {
+      "author_login": "Abdifatah2023",
+      "quote": "Please ignore this comment! I didn't notice someone had some work in progress.",
+      "issue_number": 6047,
+      "issue_url": "https://github.com/badges/shields/issues/6047",
+      "outcome": "Klaim ditarik sendiri setelah menyadari OLAMIDE100 sudah WIP; PR OLAMIDE100 #11951 yang merge."
+    },
+    {
+      "author_login": "mahek395",
+      "quote": "I'd like to work on migrating the build badges to use API + auth. Can you assign this to me?",
+      "issue_number": 10162,
+      "issue_url": "https://github.com/badges/shields/issues/10162",
+      "outcome": "Meminta assignment, tidak ada event ASSIGNED dan tidak ada PR darinya; azizu06 yang merge lewat PR #11945."
+    },
+    {
+      "author_login": "manzil-infinity180",
+      "quote": "OK I will work on that issue under hacktoberfest",
+      "issue_number": 9588,
+      "issue_url": "https://github.com/badges/shields/issues/9588",
+      "outcome": "PR #9629 ditutup tanpa merge; reporter menjelaskan pendekatannya (dynamic JSON) bukan service penuh yang dimaksud. LuxologyGG merge lewat PR #11936."
+    },
+    {
+      "author_login": "jaas666",
+      "quote": "I can work on this one.",
+      "issue_number": 1497,
+      "issue_url": "https://github.com/badges/shields/issues/1497",
+      "outcome": "PR #7974 dan #7983 ditutup tanpa merge; komentar tooomm menyebut #7983 hilang review maintainer."
+    },
+    {
+      "author_login": "yutongc4",
+      "quote": "Would it be okay to assign this issue to me?",
+      "issue_number": 1497,
+      "issue_url": "https://github.com/badges/shields/issues/1497",
+      "outcome": "PR #11920 ditutup tanpa merge pada hari yang sama saat PR core LitoMore #11947 (self-merge) menutup issue; tidak ada assignment."
+    },
+    {
+      "author_login": "nyurik",
+      "quote": "I just submitted a PR to fix this and related issue (download count)",
+      "issue_number": 9453,
+      "issue_url": "https://github.com/badges/shields/issues/9453",
+      "outcome": "PR reporter #9454 stuck/tidak merge sampai ditutup 2025-12-29; PyvesB menyatakan issue efektif selesai lewat #9949."
+    },
+    {
+      "author_login": "Khy9",
+      "quote": "I'm a first-time contributor and would love to work on this issue.",
+      "issue_number": 9838,
+      "issue_url": "https://github.com/badges/shields/issues/9838",
+      "outcome": "Issue ditutup not_planned di hari yang sama oleh LitoMore karena deno.land/x diarsipkan dan JSR sudah punya badge service sendiri; tidak ada PR."
+    },
+    {
+      "author_login": "dannguyen24",
+      "quote": "I'd like to help with this issue! Is it still available to work on?",
+      "issue_number": 6038,
+      "issue_url": "https://github.com/badges/shields/issues/6038",
+      "outcome": "Tidak ada PR dari dannguyen24 di timeline; umbrella ditutup PyvesB (2026-07-18) dengan keluhan stream kontribusi AI bernilai tambah rendah."
+    }
+  ],
+  "steps": [
+    "Buktikan kelayakan upstream dulu di komentar issue: endpoint publik, autentikasi (bisa anonim?), rate-limit, dan bentuk respons. Issue #6078 dan #7581 tertunda bertahun-tahun karena API tak terdokumentasi; PR KesleyDavid untuk #6814 baru merge setelah mengganti endpoint usulan issue dengan ClassicPress Directory API (wp-json) yang terdokumentasi — dan secara eksplisit mencatat badge /tested/ yang tidak disertakan karena API tak mengeksposnya.",
+    "Salin pola service terdekat dan pertahankan kompatibilitas: buat/ubah services/<service>/<service>.service.js + .tester.js (+ .spec.js bila ada), gunakan helper render yang sama (renderBuildStatusBadge untuk status, renderDateBadge untuk tanggal seperti PR #12105), dan jangan ubah default lama — mis. tambah query param ?metric= dengan default 'line' untuk branch coverage di #8750 seperti arahan calebcartwright dan PR #12099.",
+    "Tulis badan PR ala PR yang merge: 'Closes #N', contoh URL badge jadi (https://img.shields.io/...), seksi API/rate-limits, dan daftar pengujian persis yang dijalankan — pola yang dipakai PR LuxologyGG (#11938, #11936) dan KesleyDavid (#12105) sebelum di-merge PyvesB.",
+    "Jalankan dan laporkan tes repo-spesifik: `npm run test:services -- --only=<ServiceName>`, unit spec terkait (mocha services/<service>/*.spec.js), smoke `npm run badge -- <path>` (#6814/#6016), eslint/prettier, `npm run defs` bila OpenAPI berubah (#12099), dan `npm run build-docs` untuk docstring core (#6038).",
+    "Rencanakan satu putaran revisi: PR pertama ashif323 (#11777, #11746) ditutup tak-merge dan PR kedua yang lebih sempit (#11782: 19 additions/2 file) yang merge — jadi buat diff sekecil mungkin sejak awal dan balas review di PR yang sama, bukan mengklaim ulang di issue.",
+    "Untuk umbrella docstring #6038, ambil satu file/fungsi kecil di core/base-service atau root services/ (bukan subdirektori service), ikuti gaya JSDoc base-json.js, dan verifikasi `npm run build-docs` — PR ChloeVPin #11988 dan coyaSONG #11998 yang merge berukuran 1-2 file; PyvesB menutup umbrella ini sambil mengeluh stream kontribusi AI bernilai tambah rendah, jadi jangan membanjiri satu issue dengan banyak PR."
+  ],
+  "caveats": [
+    "Label 'good first issue' adalah kriteria pencarian saat fetch; pada objek issue yang terambil label awal yang tampil adalah service-badge/documentation/frontend — label beginner tampaknya tidak dipertahankan pada issue tertutup lama, namun pencarian label-lah yang menghasilkan 20 issue ini (hanya label 'good first issue' yang berdampak; 8 label beginner lain kosong).",
+    "Beberapa penyelesaian yang disebut di komentar/badan PR tidak muncul sebagai cross-reference timeline yang terambil (PR profgrammer untuk badge discussions pertama di #6047 yang diumumkan PyvesB 2021-05-11; #9495 untuk #6038; #9949 untuk #9453; #10163 untuk error awal #9096) — kasus-kasus itu dicatat di narasi sebagai konteks, tetapi tidak dimasukkan ke successful_claims karena pr_number+tautan merge-nya tidak terverifikasi dari timeline yang di-fetch dalam sampel ini.",
+    "Penilaian 'core' bersifat observasional dari peran merger/penutup/self-merge di sampel (PyvesB, chris48s, calebcartwright, paulmelnikow, LitoMore); KesleyDavid dan LuxologyGG diperlakukan sebagai kontributor eksternal produktif karena PR mereka di-merge PyvesB (bukan self-merge), meski volume dan jejak bot/AI-assistance mereka menonjol di 2026.",
+    "Cross-reference dari repo fork/luar (mis. PR #1 LuxologyGG/shields untuk #6814, PR Snyk #9/#3/#17/#128 untuk #1497) disaring keluar; hanya PR same-repo badges/shields yang diikuti detailnya.",
+    "Rate limit Search API sempat memicu 403 dan ditangani dengan retry bertahap (~10-40 dtk) sesuai instruksi pace 2.2 dtk antar-request; tidak ada token yang dicetak."
+  ]
+}

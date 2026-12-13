@@ -1,0 +1,151 @@
+{
+  "version": 4,
+  "repo": "forem/forem",
+  "sample_scope": "Search API per-label (closed, updated desc, per_page=30, pacing 2.2s, retry 403): good first issue total=215 (30 diambil), good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union=30 karena hanya label good first issue yang terisi. Tanpa fallback karena union >=8. Dibaca penuh 20 issue terbaru dari union: 24791,24805,1228,2799,21624,28,21154,19869,19710,19594,19643,16506,11500,4002,12835,3777,1446,15500,7397,12017 (updated 2021-09-09 s/d 2026-12-01; created 2017-2026). Per issue dibaca semua komentar (paginate), timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-referenced (kecuali #3777 yang detail PR-nya terpotong timeout, lihat caveats).",
+  "sampled_issue_numbers": [
+    24791,
+    24805,
+    1228,
+    2799,
+    21624,
+    28,
+    21154,
+    19869,
+    19710,
+    19594,
+    19643,
+    16506,
+    11500,
+    4002,
+    12835,
+    3777,
+    1446,
+    15500,
+    7397,
+    12017
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan historis (2019-2023) di sampel adalah klaim lewat komentar yang dijawab assignment oleh maintainer yang menyelia OSS (PhilipHow, cmgorton, rhymes, citizen428, Ridhwana), lalu PR eksternal di-merge maintainer lain (maestromac, dukegreene, aitchiss) dan issue ditutup merger/penyelia — contoh utuh anthonyn60 di #19594, vishaldeepak di #4002, Zappat0n di #11500. Gerbang aslinya bukan label good first issue melainkan rotasi assignment: assignee yang diam atau gagal setup lokal di-unassign dalam hitungan minggu lalu issue diputar ke orang berikutnya (#19594 dua kali, #19710, #19643, #1446 dua kali, #11500), sehingga banyak klaim gagal bukan karena PR ditolak melainkan berhenti di setup bin/setup (Postgres/Redis/GitPod berulang muncul). Ada juga pemenang PR diam tanpa klaim (yheuhtozr di #16506, jerinkc di #19710) dan reporter-fix (Infinity-Intellect di #15500) yang tidak dihitung sebagai klaim eksternal. Dua issue terbaru Nov-Des 2026 menunjukkan pergeseran: tidak ada assignment sama sekali — FrancisTRdev mengumumkan bekerja lalu PR-nya di-merge benhalpern di #24805, sedangkan Voyagerroc yang meminta go-ahead di #24791 tidak dijawab dan kalah oleh PR #24945 ywt-helloworld yang juga di-merge benhalpern. Closed tidak selalu berarti resolved: #1228 ditutup not_planned 2026 setelah PR nee-k #22099 tidak di-merge, #2799 ditutup 2026 sebagai low-priority/stale padahal tiga PR eksternal tidak di-merge, dan #21624 adalah pekerjaan core berantai mikeydorje/benhalpern, bukan jalur newcomer.",
+  "how_take": {
+    "claim": "Historis: komentar klaim singkat yang men-tag maintainer/author issue ('I'd like to take this on @PhilipHow' anthonyn60 #19594; 'I'd like to try this, can I be assigned' vishaldeepak #4002). Penyelia biasanya membalas dengan menanyakan kapan PR siap (PhilipHow di #19594/#19710/#19643). Sejak 2025-2026 klaim melemah menjadi pengumuman 'Working on this now' (FrancisTRdev #24805) atau permintaan go-ahead yang bisa tidak dibalas (Voyagerroc #24791); bot github-actions menulis bug selalu up for grabs dan feature request menunggu label Ready for Dev.",
+    "assign": "Assignment manual oleh manusia, bukan bot: PhilipHow/cmgorton/rhymes/citizen428/Ridhwana meng-assign setelah komentar klaim, kadang pada hari yang sama (jss530 #19643, SAMAN547/NAMAN547 #19710). Assignment bersifat rotasional dan tidak stabil — assignee diam/gagal setup di-unassign lalu diputar (#19594: SamantaTarun→JohnCarterGonzalez→anthonyn60; #1446: redencion→alicenstar; #11500: pawelborkar→Zappat0n). Pada dua issue terbaru 2026 tidak ada event ASSIGNED sama sekali; mikeydorje hanya memasang label Ready for Dev + good first issue.",
+    "pr": "PR eksternal di-merge maintainer (maestromac, benhalpern, dukegreene, aitchiss, Ridhwana), umumnya menautkan/menutup issue; merger sering sekaligus penutup atau ditutup penyel QS. Kegagalan lazim adalah PR tidak pernah di-merge (#2799 tiga PR, #1446 tiga PR, #12017 dua PR) dan issue tetap dibiarkan bertahun-tahun sampai ditutup stale/deprecate, bukan ditolak eksplisit. Untuk issue payung #3777, koordinasi per-file di komentar menggantikan claim tunggal — puluhan PR lint kecil dari banyak kontributor, sebagian di-merge, sebagian ditutup, sampai nickytonline menutupnya dengan PR core #9100. PR pertama tidak selalu menang di pola baru: PR diam ywt-helloworld #24945 memenangkan #24791 atas pengklaim yang menunggu izin.",
+    "close": "Penutupan oleh manusia: merger PR (benhalpern di #24805/#24791, maestromac di #4002/#19643) atau penyel ia OSS (cmgorton, PhilipHow, dukegreene). 'Closed' campuran: resolved via merged PR, tetapi juga not_planned (#1228, 2026), stale/low-priority (#2799 ditutup mikeydorje 2026-02-06 dengan alasan eksplisit PR-prnya tidak di-merge), deprekasi fitur (#12017 Connect), dan penutupan proses RFC (#7397 cmgorton). Komentar lama pasca-close di #28 menunjukkan close 2017 oleh benhalpern tanpa PR cross-ref (pengerjaan core)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "FrancisTRdev",
+      "quote": "Thank Star. Working on this now. Standby for PR",
+      "issue_number": 24805,
+      "issue_url": "https://github.com/forem/forem/issues/24805",
+      "pr_number": 24871,
+      "pr_url": "https://github.com/forem/forem/pull/24871"
+    },
+    {
+      "author_login": "anthonyn60",
+      "quote": "I'd like to take this on @PhilipHow",
+      "issue_number": 19594,
+      "issue_url": "https://github.com/forem/forem/issues/19594",
+      "pr_number": 19830,
+      "pr_url": "https://github.com/forem/forem/pull/19830"
+    },
+    {
+      "author_login": "vishaldeepak",
+      "quote": "I'd like to try this, can I be assigned, thank you",
+      "issue_number": 4002,
+      "issue_url": "https://github.com/forem/forem/issues/4002",
+      "pr_number": 14381,
+      "pr_url": "https://github.com/forem/forem/pull/14381"
+    },
+    {
+      "author_login": "Zappat0n",
+      "quote": "I would like to work on this issue. Thank you very much.",
+      "issue_number": 11500,
+      "issue_url": "https://github.com/forem/forem/issues/11500",
+      "pr_number": 14609,
+      "pr_url": "https://github.com/forem/forem/pull/14609"
+    },
+    {
+      "author_login": "narender2031",
+      "quote": "Can i take this issue please?",
+      "issue_number": 19869,
+      "issue_url": "https://github.com/forem/forem/issues/19869",
+      "pr_number": 20006,
+      "pr_url": "https://github.com/forem/forem/pull/20006"
+    },
+    {
+      "author_login": "Kireeti-28",
+      "quote": "@PhilipHow You assign this to me as I opened [PR #19654](https://github.com/forem/forem/pull/19654).",
+      "issue_number": 19643,
+      "issue_url": "https://github.com/forem/forem/issues/19643",
+      "pr_number": 19654,
+      "pr_url": "https://github.com/forem/forem/pull/19654"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Voyagerroc",
+      "quote": "I'd like to work on this, if that's okay with the maintainers. I'm a contributor working with Claude Code (an AI coding assistant). My plan is to pluralise the",
+      "issue_number": 24791,
+      "issue_url": "https://github.com/forem/forem/issues/24791",
+      "outcome": "Tidak ada respons/assign; PR diam-diam oleh ywt-helloworld (#24945) di-merge benhalpern dan issue ditutup 2026-12-01 — klaim yang meminta go-ahead kalah dari PR tanpa klaim."
+    },
+    {
+      "author_login": "NAMAN547",
+      "quote": "I would like to work on this issue!",
+      "issue_number": 19710,
+      "issue_url": "https://github.com/forem/forem/issues/19710",
+      "outcome": "Di-assign PhilipHow 2023-07-12, lalu mengundurkan diri 2023-07-22 karena personal issues dan di-unassign; issue akhirnya diselesaikan PR jerinkc #19858 tanpa klaim dari jerinkc."
+    },
+    {
+      "author_login": "alicenstar",
+      "quote": "Is this still an issue? If so, I would like to take a crack at it.",
+      "issue_number": 1446,
+      "issue_url": "https://github.com/forem/forem/issues/1446",
+      "outcome": "Di-assign cmgorton 2021-05-04, PR #13751 ditutup tanpa merge, mengundurkan diri 2021-05-27 karena waktu/GitPod dan di-unassign; issue ditutup cmgorton tanpa PR merged."
+    },
+    {
+      "author_login": "jss530",
+      "quote": "if this issue is still unassigned, would love to take it on!",
+      "issue_number": 19643,
+      "issue_url": "https://github.com/forem/forem/issues/19643",
+      "outcome": "Di-assign PhilipHow 2023-06-27, menyerah karena gagal menjalankan Forem lokal (termasuk Docker/Apple Silicon) dan di-unassign 2023-06-29; Kireeti-28 mengambil alih lewat PR."
+    },
+    {
+      "author_login": "sirius93",
+      "quote": "I would like to work on it, if no one has taken it up yet.",
+      "issue_number": 12835,
+      "issue_url": "https://github.com/forem/forem/issues/12835",
+      "outcome": "Di-assign cmgorton 2021-03-03, tidak ada PR/komentar hampir setahun, di-unassign nickytonline 2022-03-09 setelah mengaku tidak bisa melanjutkan; issue ditutup tanpa PR penyelesaian."
+    },
+    {
+      "author_login": "sammychinedu2ky",
+      "quote": "Please can you assign me this issue",
+      "issue_number": 12017,
+      "issue_url": "https://github.com/forem/forem/issues/12017",
+      "outcome": "Di-assign cmgorton 2021-03-26, PR #13271 ('changed div to buttons') ditutup tanpa merge; issue ditutup 2021-09-09 karena Connect dideprecate."
+    },
+    {
+      "author_login": "KSSaiTeja",
+      "quote": "i fixed the issue but i don't know why it's not being merged",
+      "issue_number": 2799,
+      "issue_url": "https://github.com/forem/forem/issues/2799",
+      "outcome": "PR #20112 miliknya (sebagai assignee terakhir issue) ditutup tanpa merge karena checks gagal; dua PR eksternal lain (#22100 nee-k, #22130 prabhjeet127s) juga tidak di-merge dan issue ditutup mikeydorje 2026-02-06 sebagai low-priority/stale."
+    }
+  ],
+  "steps": [
+    "Periksa label Ready for Dev selain good first issue: bot forem menyatakan issue berlabel bug selalu up for grabs, tetapi feature request jangan dikerjakan sebelum label Ready for Dev terpasang (pola label ini di #24805/#24791 dipasang mikeydorje, di era PhilipHow/cmgorton selalu didahului label ready for dev).",
+    "Klaim lewat komentar yang men-tag penyelia/author issue, sebut rencana singkat dan — jika ditanya maintainer (PhilipHow rutin bertanya 'When do you think you could have a PR ready?') — beri perkiraan tanggal PR; di pola 2026 tanpa assignment, pengumuman 'Working on this now' yang men-tag mikeydorje langsung diikuti PR dalam 1 hari (#24805).",
+    "Assignment bersifat rotasional: assignee yang diam atau mentok di setup lokal di-unassign dalam ~2-3 minggu dan issue diputar (#19594, #19710, #11500) — laporkan blocker bin/setup (DATABASE_URL Postgres, Redis, APP_DOMAIN GitPod) di issue secara aktif, jangan diam; blocker setup adalah penyebab gagal terbanyak di sampel (#2799, #1446, #19643).",
+    "Jangan menunda membuka PR setelah diklaim: klaim tidak mengunci issue di pola terbaru — Voyagerroc menunggu go-ahead di #24791 lalu dikalahkan PR diam ywt-helloworld #24945; Kireeti-28 di #19643 justru membuka PR dulu lalu meminta assignment retroaktif dan PR-nya di-merge.",
+    "Untuk issue payung per-file seperti #3777, klaim file spesifik di komentar dan sinkronkan dengan daftar file yang dikelola rhymes/nickytonline sebelum membuka PR, agar tidak mengerjakan file yang sudah diambil orang lain (dhanoz #3777, AC 3b3ziz ditolak karena file sudah ada PR-nya)."
+  ],
+  "caveats": [
+    "Skew sampel besar: ordering updated desc menaikkan issue tua yang di-bump/di-tutup bot pada 2025-2026 (#1228 ditutup not_planned 2026, #2799 ditutup stale 2026, #21624 core 2025) — hanya 2 dari 20 issue (24791, 24805) yang benar-benar segar dari 2026; sisanya created 2017-2024 sehingga pola assignment historis mendominasi narrative.",
+    "Hanya label 'good first issue' yang menghasilkan hasil (215 closed); label beginner/help wanted/easy/starter/first-timers-only dll. mengembalikan 0 pada pencarian individual, meskipun timeline #3777 menunjukkan label 'help wanted' pernah dipakai historis dan kemudian hilang — jadi label lama tidak lagi dapat diandalkan sebagai sinyal saat ini.",
+    "Status core disimpulkan secara perilaku (actor label/assign/merge berulang: mikeydorje, benhalpern, PhilipHow, cmgorton, rhymes, maestromac) karena author_association di API sebagian besar berbunyi CONTRIBUTOR bahkan untuk staf; PR author==merged_by (benhalpern #21159, #24796) dan rangkaian PR core mikeydorje untuk #21624 dikeluarkan dari successful_claims.",
+    "Detail PR untuk issue payung #3777 (39 PR cross-referenced) tidak tersimpan penuh karena fetch pertama kehabisan waktu; status merged/unmerged PR-PR awal dibaca dari output fetch tersebut, sedangkan komentar dan timeline #3777 diambil lengkap pada fetch ulang — klaim sukses dari #3777 sengaja tidak dimasukkan agar tidak tanpa verifikasi quote.",
+    "Pemenang PR diam (yheuhtozr #16506 PR18582, jerinkc #19710 PR19858) dan reporter-fix Infinity-Intellect (#15500, author issue = author PR15596) dicatat di narrative/how_take tetapi tidak dihitung sebagai successful_claims eksternal sesuai aturan evidence-only.",
+    "Beberapa referensi lama menunjuk repo pendahulu thepracticaldev/dev.to (sebelum rename ke forem/forem) di komentar; PR yang diverifikasi selalu di forem/forem."
+  ]
+}

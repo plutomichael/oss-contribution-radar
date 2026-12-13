@@ -1,0 +1,39 @@
+{
+  "version": 4,
+  "repo": "mdx-js/mdx",
+  "sample_scope": "Search API per-label (closed, updated desc, paced 2.2s, 403 retry): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0 (after 403 retries), easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union=0 (<8) so fallback to newest 20 closed overall (search total_count=687). Sampled issues read in full: all comments, ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED timeline, assignees, and every in-repo cross-referenced/mentioned PR fetched. Sample numbers are updated-desc newest 20 at fetch time.",
+  "sampled_issue_numbers": [2628, 2690, 2657, 2671, 2493, 2666, 2533, 2659, 2487, 2310, 2649, 2579, 2646, 2574, 2634, 2627, 2630, 2638, 2512, 2600],
+  "confidence": "low",
+  "narrative": "Di 20 issue closed terbaru (fallback karena tidak ada closed issue berlabel pemula), tidak ditemukan satu pun pola claim->assign->PR eksternal yang merged: nol event ASSIGNED/UNASSIGNED, semua assignees kosong, dan tidak ada komentar klaim dari outsider yang berujung PR merged miliknya. Alur dominannya adalah triage oleh maintainer core (wooorm, remcohaszing, ChristianMurphy, semuanya MEMBER): maintainer menilai apakah masalahnya nyata dan disengaja (banyak ditutup wontfix/invalid/duplicate/not_planned), lalu fix — bila ada — dikerjakan core sendiri lewat commit langsung (#2533, #2634) atau PR core yang di-merge sendiri/dimerge core lain (#2657 lewat PR #2672/#2680 oleh remcohaszing, #2671 lewat PR #2672, #2310 lewat PR #2328 oleh remcohaszing yang dimerge wooorm). Bot github-actions hanya memberi label/ikut menandai 'ready to be worked on' dan meminta tim menambah label semver/type/area serta phase/solved atau no/* saat penutupan; bot tidak me-assign. Satu-satunya PR outsider yang menyentuh issue sampel, PR #2631 oleh Mohit5Upadhyay untuk #2630, dibuka tanpa komentar klaim di issue dan ditutup unmerged setelah wooorm/remcohaszing tidak sepakat masalahnya perlu diperbaiki. Penutup issue didominasi wooorm dan remcohaszing; sebagian kecil reporter menutup sendiri setelah diskusi (#2649, #2579, #2646). Closed di repo ini sering berarti wontfix/duplicate/external, bukan resolved.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang teramati di 20/20 issue sampel: tidak ada outsider yang menulis klaim di issue lalu di-assign. Satu-satunya upaya outsider, Mohit5Upadhyay pada #2630, langsung membuka PR #2631 tanpa komentar klaim di issue; itu bukan successful claim dan dicatat sebagai failed attempt tanpa klaim. Master-Hash (#2671) dan fuma-nama (#2649) hanya berdiskusi/berdebat desain dengan maintainer, bukan mengklaim assign.",
+    "assign": "Assignment tidak dipakai: nol event ASSIGNED/UNASSIGNED dan assignees kosong di semua 20 issue. Penggantinya adalah label triage maintainer dan sinyal bot: pada #2657 bot github-actions menulis 'This was marked as ready to be worked on!' dan meminta tim memakai label area/*, platform/*, semver/*, type/*, serta 'If this is first-timers friendly, add `good first issue`' — jadi kesiapan dikerjakan adalah keputusan label maintainer, bukan assign ke orang.",
+    "pr": "Fix yang land di sampel hampir semuanya core: commit langsung wooorm menutup #2533 dan #2634; remcohaszing mengauthor sekaligus memerge PR #2672/#2680 untuk #2657 dan #2671 (PR #2673 miliknya sendiri ditutup unmerged lalu digantikan #2680); PR #2328 untuk #2310 diauthor remcohaszing dan dimerge wooorm — semuanya dikeluarkan dari successful_claims sebagai core self-merge/core resolver. PR outsider #2631 ditutup unmerged karena maintainer menolak premis masalahnya ('I don't think scrolling is a problem'), bukan karena race atau CI. PR #2629 oleh markdalgleish yang dimention di #2657 adalah PR penyebab regresi, bukan PR penyelesaian.",
+    "close": "Penutup didominasi maintainer MEMBER: wooorm menutup belasan issue (termasuk wontfix #2574/#2630, invalid #2627, duplicate #2659) dan remcohaszing menutup #2657/#2671/#2666/#2600; reporter menutup sendiri hanya setelah konsensus diskusi (#2579 oleh talatkuyuk, #2646 oleh Asjas, #2649 oleh fuma-nama). Bot github-actions[bot] menutup #2628 dan pada hampir semua penutupan memasang komentar post-closed yang meminta tim menambah phase/solved atau label no/*. Karena label no/wontfix, no/duplicate, no/invalid, no/external dan state_reason not_planned mendominasi sampel, 'closed' tidak berarti selesai diperbaiki."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "Mohit5Upadhyay",
+      "quote": "fix: resolve horizontal overflow on table of components page",
+      "issue_number": 2630,
+      "issue_url": "https://github.com/mdx-js/mdx/issues/2630",
+      "pr_number": 2631,
+      "outcome": "Quote is verbatim from the author's PR #2631 title (no claim comment on the issue; silent PR). PR closed unmerged: wooorm disagreed the overflow is a problem needing a fix and remcohaszing wanted a no-media-query approach; wooorm then closed issue #2630 as wontfix."
+    }
+  ],
+  "steps": [
+    "Jangan mencari tombol/assign: pantau label maintainer (area/*, platform/*, semver/*, type/*, phase) — bot hanya mengumumkan 'ready to be worked on' setelah maintainer menandai issue; tidak ada klaim/assign yang bisa diamankan.",
+    "Sebelum menulis kode, yakinkan maintainer MEMBER (wooorm/remcohaszing/ChristianMurphy di sampel) bahwa masalahnya nyata dan bukan perilaku disengaja: gate repo ini adalah penolakan desain (wontfix #2574, #2628, #2638, #2630), jadi argumen 'ini disengaja karena MDX adalah bahasa yang divereksi' harus dijawab eksplisit.",
+    "Sediakan repro minimal yang runnable dengan dependensi tak relevan dibuang: maintainer berulang kali meminta penyusutan repro (#2627 'There is barely any info', #2512, #2646) dan menutup issue yang tidak bisa direproduksi/diperkecil.",
+    "Jika membuka PR sebagai outsider, harapkan PR bisa ditutup unmerged bila premisnya ditolak maintainer (#2631) dan harapkan core mengambil alih/mengganti PR (remcohaszing menutup PR-nya sendiri #2673 lalu merge #2680) — diskusikan pendekatan di issue/PR lebih dulu, jangan race diam-diam.",
+    "Setelah maintainer setuju, kaitkan PR dengan jelas ke issue dan siapkan test; di luar itu kontributor eksternal di sampel hanya muncul sebagai promotor plugin eksternal (talatkuyuk dengan recma-mdx-interpolate di #2493/#2600), bukan sebagai pemilik fix in-repo."
+  ],
+  "caveats": [
+    "Fallback wajib: union label pemula = 0 dari 9 label (beginner sempat 403 dua kali lalu retry kembali 0), sehingga sampel adalah 20 closed terbaru secara umum (bukan kohort good-first-issue); confidence low untuk konteks newcomer.",
+    "Updated-desc skew: banyak issue lama yang hidup lagi karena komentar bertahun-tahun setelah closed (mis. #2487, #2512, #2533, #2628) dan cross-reference bot/codecov/coderabbit, jadi urutan sampel bukan issue yang baru selesai dikerjakan.",
+    "Cross-reference lintas-repo (facebook/docusaurus pada #2628, vitejs/vite pada #2657, rollup/plugins pada #2671, withastro/astro pada #2574) dikeluarkan sebagai bukti penyelesaian in-repo.",
+    "Status core disimpulkan dari author_association MEMBER/CONTRIBUTOR dan pola author=merged_by/closer yang berulang (wooorm, remcohaszing, ChristianMurphy), bukan dari daftar kolaborator terverifikasi.",
+    "Tidak ada timeline yang terpotong pada sampel ini (semua <=100 events satu halaman), tetapi komentar pasca-closed yang panjang (mis. promosi plugin eksternal talatkuyuk) tetap dibaca sebagai konteks, bukan klaim."
+  ]
+}

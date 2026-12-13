@@ -1,0 +1,158 @@
+{
+  "version": 4,
+  "repo": "tensorflow/tensorflow",
+  "sample_scope": "20 issue closed berlabel 'good first issue' (label pertama yang menghasilkan >=8; label beginner lain tidak terambil karena Search API rate-limit 403 setelah 6 query). Diurutkan updated desc via Search API, dibaca langsung via REST: comments, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference (state/author_association/merged/mergedBy). Sampel didominasi issue lama TF 2.0 docs sprint 2019 dan check-fail C++ 2022-2023; bukan cerminan eksklusif newcomer 2026.",
+  "sampled_issue_numbers": [
+    22926,
+    58270,
+    26276,
+    58261,
+    58106,
+    26270,
+    38349,
+    37323,
+    25802,
+    25794,
+    20402,
+    30802,
+    36146,
+    25988,
+    34947,
+    26197,
+    26211,
+    25959,
+    24815,
+    25846
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan: assignment formal BUKAN gerbang take-issue di TensorFlow. Timeline ASSIGNED umumnya diisi bot triage (google-ml-butler[bot]/tensorflowbutler) atau maintainer yang menunjuk diri sendiri/orang lain secara bergilir (mis. #58270 tiruk007 lalu sushreebarsa lalu sachinprasadhs; #58261 pola sama; docs 2019 hampir selalu dynamicwebpaige self-assign), bukan menunjuk pengklaim yang berkomentar. Klaim newcomer berbentuk komentar izin singkat ('can I work on this?', 'please assign me'), dan yang menentukan adalah balasan maintainer/CONTRIBUTOR berpengalaman ('Sure, feel free', 'Please send a PR', 'anyone can pick it up') plus PR yang benar-benar merge — sering ada beberapa pengklaim paralel dan yang tercepat merge yang menang, pengklaim awal tidak dilindungi assignment. Merge eksternal hampir selalu dicatat sebagai mergedBy bot Copybara (tensorflow-copybara/copybara-service[bot]), jadi mergedBy manusia bukan sinyal; self-merge bot #92702 di #25959 dan PR MEMBER yongtang #33310 di #30802 dikecualikan dari pola newcomer. Penutup issue juga bukan pengklaim: copybara bot saat merge (#58270, #58261), maintainer berbulan-bulan kemudian (#26197 Saduf2019, #26211 yashk2810, #25846 MarkDaoust), reporter sendiri (#25959 RajeshThallam menutup karena link sudah diperbaiki commit lain; #22926 mattn menutup lalu melaporkan PR frreiss #26682 di-revert), atau bot stale google-ml-butler (#58106). Reporter-fix juga nyata: pelapor #26211 BlackHoundNate membuka PR sendiri #26257 yang closed unmerged sebelum Williscool13 merge; pelapor #22926 adalah beneficiary yang menutup. Kegagalan umum: PR draft/stale tidak pernah dirawat sampai merge (shogohida #58998, maadeshsivakumar #38467), pengklaim hilang setelah janji 2 hari (sakshiganeriwal), dan klaim datang setelah issue keburu selesai (Joey155 di #34947).",
+  "how_take": {
+    "claim": "Komentar izin singkat di issue, idealnya sudah menyebut file/baris yang ditelusuri (mattbahr menyebut lstm_ops_gpu.cu.cc L269-L283 di #58270; shogohida/shijy16 membuka dengan reproducer). Tidak ada format 'assign me' resmi yang mengikat; banyak komentar 'please assign me' di #58270 tidak berujung assignment ke orangnya.",
+    "assign": "Terjadi terpisah dari klaim: bot triage/maintainer men-assign diri sendiri atau kontributor existing untuk triage, sering berganti orang sebelum ada PR newcomer. Jangan menunggu ASSIGNED atas nama sendiri — di sampel, izin komentar maintainer + PR yang merge lebih menentukan daripada assignee di sidebar.",
+    "pr": "PR sempit ke master dengan Fixes #nomor; untuk check-fail C++ polanya mengganti TF_CHECK_OK/CHECK_EQ yang crash dengan OP_REQUIRES_OK/OP_REQUIRES_OK_ASYNC agar error menjadi Status yang bisa dibaca user (bimbingan bhack/mihaimaruseac di #58270/#58261), untuk docs polanya edit docstring Python atau .pbtxt base_api sesuai arahan maintainer area. PR draft yang dibiarkan berbulan-bulan rawan closed unmerged/stale.",
+    "close": "Merge mendahului close dan dicatat Copybara bot; issue bisa ditutup otomatis detik yang sama oleh copybara-service[bot] (#58270/#58261), atau dibiarkan terbuka berminggu/bulan sampai maintainer/reporter menutup manual, atau ditutup bot stale bila tak ada aktivitas (#58106). Pastikan membedakan mergedBy bot Copybara (normal) dari close oleh manusia."
+  },
+  "successful_claims": [
+    {
+      "author_login": "mattbahr",
+      "quote": "Hi @mihaimaruseac @bhack would it be alright if I worked on this?",
+      "issue_number": 58270,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/58270",
+      "pr_number": 59534,
+      "pr_url": "https://github.com/tensorflow/tensorflow/pull/59534"
+    },
+    {
+      "author_login": "lsgrep",
+      "quote": "Hi, can I take on this issue?",
+      "issue_number": 24815,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/24815",
+      "pr_number": 33553,
+      "pr_url": "https://github.com/tensorflow/tensorflow/pull/33553"
+    },
+    {
+      "author_login": "Williscool13",
+      "quote": "Will try my hand at this issue",
+      "issue_number": 26211,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/26211",
+      "pr_number": 33632,
+      "pr_url": "https://github.com/tensorflow/tensorflow/pull/33632"
+    },
+    {
+      "author_login": "punndcoder28",
+      "quote": "Hey! I would like to work on this. Could you guide me?",
+      "issue_number": 36146,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/36146",
+      "pr_number": 36186,
+      "pr_url": "https://github.com/tensorflow/tensorflow/pull/36186"
+    },
+    {
+      "author_login": "tonytonev",
+      "quote": "@punndcoder28 Do you mind if I submit this as my first pull request? You already had your changes accepted",
+      "issue_number": 36146,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/36146",
+      "pr_number": 38283,
+      "pr_url": "https://github.com/tensorflow/tensorflow/pull/38283"
+    },
+    {
+      "author_login": "Harsh188",
+      "quote": "Looks like the changes made to `tf.math.acos` and `tf.math.add` were not merged with the previous PRs. I have opened a new PR to address this.",
+      "issue_number": 25802,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/25802",
+      "pr_number": 42496,
+      "pr_url": "https://github.com/tensorflow/tensorflow/pull/42496"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "shogohida",
+      "quote": "Hi @mihaimaruseac, can I work on this issue? I will need clues to solve it but I would like to contribute to Tensorflow!",
+      "issue_number": 58261,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/58261",
+      "outcome": "Izin diberikan mihaimaruseac dengan clue tensor_shape.cc/OP_REQUIRES_OK, PR #58998 dibuka sebagai draft lalu closed unmerged 2023-02-16; issue akhirnya ditutup oleh merge PR nrwahl2 #59703 via copybara-service[bot], bukan PR shogohida."
+    },
+    {
+      "author_login": "maxcopeland",
+      "quote": "Hi @mihaimaruseac -- ok if I work on this?",
+      "issue_number": 58106,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/58106",
+      "outcome": "Dijawab 'Sure, feel free. It's labeled as good first issue, anyone can pick it up', tetapi tidak ada PR dari maxcopeland di cross-reference; issue ditutup google-ml-butler[bot] sebagai stale 2023-01-22."
+    },
+    {
+      "author_login": "sakshiganeriwal",
+      "quote": "@lsgrep I am working on it. Will send a PR in 2 days.",
+      "issue_number": 24815,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/24815",
+      "outcome": "Klaimnya diakui lsgrep ('great then'), tetapi PR yang merge adalah milik lsgrep #33553 setelah ia bertanya lagi ke saxenasaurabh dan mendapat 'Sure.'; sakshiganeriwal tidak muncul sebagai penulis PR merged."
+    },
+    {
+      "author_login": "kunakl07",
+      "quote": "I would like to solve this issue.Can I contribute?",
+      "issue_number": 26276,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/26276",
+      "outcome": "Tidak ada PR dari kunakl07; issue ditutup dynamicwebpaige (assignee/maintainer) pada 2019-03-05 setelah ia menambahkan label, dan PR F20170604 #26317 baru merge belakangan pada 2019-05-23."
+    },
+    {
+      "author_login": "Praneet460",
+      "quote": "I would be happy to do that. Soon I will update you with my work.",
+      "issue_number": 26197,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/26197",
+      "outcome": "Disambut dynamicwebpaige, tetapi ia tidak menemukan file docs dan tidak ada PR darinya; PR merged adalah milik drakegens #33443, issue lalu ditutup Saduf2019 pada 2020-02-10."
+    },
+    {
+      "author_login": "Joey155",
+      "quote": "Hello! I would love to work on this. Could you guide me?",
+      "issue_number": 34947,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/34947",
+      "outcome": "Komentar itu datang 2020-02-12, hari yang sama saat PR rushabh-v #36597 sudah merge dan issue ditutup tensorflow-copybara; Joey155 sendiri mengakui 'the issue is closed now'."
+    },
+    {
+      "author_login": "ilhamfp",
+      "quote": "@mdanatg I'm interested in working on this! I'm confused on how to get started.",
+      "issue_number": 30802,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/30802",
+      "outcome": "mdanatg memberi pointer py_builtins, ilhamfp membuka PR #31036/#31038 yang di GitHub closed unmerged; issue ditutup mdanatg dengan merujuk perilaku sebelum #31038, dan PR merged terverifikasi di sampel justru milik MEMBER yongtang #33310 (dikecualikan dari pola newcomer)."
+    },
+    {
+      "author_login": "maadeshsivakumar",
+      "quote": "@mdanatg I have added the change and raised a PR #38467",
+      "issue_number": 38349,
+      "issue_url": "https://github.com/tensorflow/tensorflow/issues/38349",
+      "outcome": "PR #38467 closed unmerged (mdanatg menyebut 'closed due to staleness'); upaya docs berikutnya #41721 kosong/bermasalah SSH menurut komentar, dan issue akhirnya ditutup mihaimaruseac 2020-10-02 tanpa PR merged terverifikasi atas nama maadeshsivakumar."
+    }
+  ],
+  "steps": [
+    "Pilih dari dua jalur yang terbukti di sampel, bukan fitur baru besar: (a) docs — docstring Python atau tensorflow/core/api_def/base_api/*.pbtxt seperti #25802/#26211/#25846, atau (b) C++ check-fail kernel — ganti TF_CHECK_OK yang crash dengan OP_REQUIRES_OK seperti #58270/#58261. Verifikasi dulu issue belum fixed di nightly/link sudah benar, seperti pelajaran #25959.",
+    "Tulis komentar klaim singkat yang menyebut file/baris/hasil reproducer yang sudah Anda baca dan minta izin ke maintainer area (mis. pola mattbahr di #58270), lalu kerjakan tanpa menunggu ASSIGNED — assignee timeline di repo ini umumnya hasil triage bot/maintainer, bukan pengklaim.",
+    "Ikuti pointer maintainer secara harfiah dan beri update progres di issue: bhack mengarahkan mattbahr dari TF_CHECK_OK ke OP_REQUIRES_OK lalu ke file test cudnn_rnn_ops_test.cc; mihaimaruseac mengarahkan shogohida ke tensor_shape.cc lalu OP_REQUIRES_OK di gru_ops.cc. PR yang berhenti di draft tanpa update (pola #58998) berakhir closed unmerged.",
+    "Kirim PR sempit ke master dengan 'Fixes #<nomor>', batasi diff sesuai area yang dibimbingkan (Harsh188 membatasi diri ke .pbtxt untuk PR pertamanya di #25802), dan minta review maintainer yang berkomentar di issue.",
+    "Asumsikan merge akan tercatat sebagai tensorflow-copybara/copybara-service[bot] dan issue bisa tertutup otomatis atau malah dibiarkan terbuka sampai maintainer menutup — jangan klaim ulang issue yang PR-nya sudah merge, dan cek status issue tepat sebelum mulai karena beberapa klaim di sampel datang setelah issue keburu ditutup (#34947).",
+    "Jika maintainer mengatakan 'anyone can pick it up' (mihaimaruseac di #58106), anggap tidak ada eksklusivitas: kerjakan cepat dan kirim PR, karena pengklaim paralel lain bisa mendahului dan PR Anda tertutup unmerged tanpa negosiasi assignment."
+  ],
+  "caveats": [
+    "Search API rate-limit (403) menghentikan pengambilan label beginner lain setelah 'good first issue' menghasilkan 20 issue; label yang tidak terambil (first-timers-only, starter, help wanted) tidak diverifikasi kosong — sampel hanya diklaim untuk label 'good first issue'.",
+    "Sampel 'newest by updated desc' untuk label ini ternyata didominasi issue 2018-2023 (TF 2.0 docs sprint 2019 dan seri check-fail 2022-2023); generalisasi ke alur newcomer TensorFlow 2026 terbatas. Cross-reference bot 2025-2026 (#92702, #124034) muncul di issue lama dan tidak diperlakukan sebagai pola klaim awal.",
+    "Comments dan timeline dibatasi per_page=100; #22926 mencapai batas komentar sehingga klaim-klaim akhir tidak terbaca penuh. Beberapa timeline memuat cross-reference lintas-repo (nomor kecil tak dikenal, PR fetch 404) yang diabaikan.",
+    "Beberapa PR disebut 'landed' di komentar tetapi di GitHub closed unmerged (mis. #43366 di #37323, #31038 di #30802, #41775 yang disebut di #38349) — kemungkinan ekspor internal Copybara; PR semacam itu tidak dimasukkan ke successful_claims karena merged=false/tidak terverifikasi via REST. Sebaliknya PR frreiss #26682 di #22926 memang merged tetapi kemudian dilaporkan reporter sebagai di-revert, sehingga dikecualikan dari successful_claims bersih.",
+    "Author association CONTRIBUTOR/NONE di GitHub tidak membuktikan status newcomer secara definitif; klasifikasi dilakukan dengan membaca urutan komentar/timeline per issue, bukan regex, dan self-merge/member (yongtang #33310, copybara-service[bot] #92702) dikecualikan dari pola newcomer."
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "version": 4,
+  "repo": "mlflow/mlflow",
+  "sample_scope": "good_first_issue_labelled_closed_newest_by_updated",
+  "sampled_issue_numbers": [
+    20703,
+    24871,
+    23061,
+    24028,
+    24684,
+    24257,
+    3908,
+    13327,
+    18435,
+    21530,
+    19776,
+    12145,
+    19037,
+    17583,
+    18322,
+    18320,
+    18323,
+    18321,
+    17905,
+    12404
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan: klaim komentar saja hampir tidak pernah menjadi penentu; yang menentukan adalah apakah PR langsung menembus review/merge sebelum klaim sebelumnya menumpuk. Dari 20 issue berlabel 'good first issue' terbaru (total label 311 di Search API; label beginner lain dalam kosakata tugas 0 hasil, 'help wanted' 192 hasil tetapi tidak dipakai karena sampel beginner utama sudah mencapai 20), 11 issue ditutup PR eksternal yang merged, 5 issue diselesaikan core/Copilot/self-merge, 2 issue keamanan publik ditutup tanpa PR dengan arahan ke GHSA (#24028, #24684), dan 2 issue (#20703, #23061) ditutup not_planned setelah banjir PR duplikat yang closed unmerged. Assignment terjadi hanya di 6 issue: aminehd sukses setelah reporter Arhorn menyerahkan pekerjaan secara eksplisit (#24257), zhouyou9505 sukses dengan menyebut harupy lebih dulu sesuai permintaan harupy 'Please mention me before creating a PR.' (#12145), kct-git sukses setelah di-reassign dari rohitkrishna03 (#17905), sedangkan admin1-saurabh di-assign tetapi PR-nya #13328 closed unmerged dan pekerjaannya pecah ke banyak PR parsial (#13327). Sisa penyelesaian oleh orang dalam/bot harus dikeluarkan dari klaim sukses eksternal: Copilot di-assign harupy dan PR #24872-nya di-merge harupy untuk #24871, Copilot juga untuk #19037, daniellok-db self-merge #19734 untuk #19776, B-Step62 self-merge #18609 untuk #17583, serena-ruan self-merge #18474 untuk #18322, serta harupy self-merge dokumentasi #25022 setelah menolak #23061. Banjir duplikat adalah risiko utama: #20703 menarik 22 PR cross-reference (20 closed unmerged, 2 open saat dibaca) dari belasan pengklaim tanpa satu pun assignee, dan #23061 menarik belasan PR yang semuanya closed unmerged sebelum harupy menolak premisnya. Kegagalan lain yang tercatat adalah klaim tanpa PR (#24028, #19776, #17583, #18323), assignee yang digantikan (#17905), PR reporter yang stuck lalu digantikan orang lain (#12404), dan peringatan harupy kepada ManasVardhan soal bot/agent auto-file PR pada #18435 meski PR terakhirnya #21063 akhirnya merged.",
+  "how_take": {
+    "claim": "Klaim ada di komentar, tetapi nilainya bervariasi dan tidak mengikat. Pola sukses paling bersih adalah serah terima dari reporter: aminehd bertanya 'are you planing to pick it up? if not I am happy to pick it up', reporter Arhorn menjawab tidak punya kapasitas, lalu aminehd meminta assign 'to avoid duplicate pr?' dan membuka #24278 keesokan harinya (#24257). Pola kedua adalah PR langsung tanpa klaim di issue: marijncv membuka #6526 lalu berkomentar 'I created #6526 to address this FR' (#3908), elliotllliu dan ritoban23 sama sekali tidak berkomentar di issue sebelum PR merged mereka (#21530, #18320). Sebaliknya klaim berantai tanpa assign/PR yang diproses terlihat di #20703 (belasan komentar 'I'd like to work on this'/'Claiming this'), #24028 (tiga pengklaim keamanan publik, nol PR), dan #13327 (puluhan pengklaim selama 2024-2026).",
+    "assign": "Assignment tidak otomatis dari klaim dan sering tidak terjadi sama sekali: 14 dari 20 issue sampel berakhir tanpa assignee eksternal, dan yang pernah di-assign eksternal hanya aminehd (#24257 oleh joshuawong-db), zhouyou9505 (#12145 oleh harupy), admin1-saurabh (#13327 oleh B-Step62), serta rohitkrishna03 lalu kct-git (#17905 oleh WeichenXu123). Assign bukan jaminan selesai — admin1-saurabh tetap stuck dengan PR #13328 closed unmerged, dan rohitkrishna03 di-unassign setelah kct-git menyatakan sudah menyiapkan fix. Dua assignment lain adalah internal/bot: harupy meng-assign Copilot dan dirinya pada #24871, dan harupy meng-assign Copilot pada #19037. Bot github-actions[bot] hanya memposting permintaan assign-maintainer (#13327, #12145, #12404), bukan meng-assign pengklaim.",
+    "pr": "PR langsung dari fork dengan 'Closes/Fixes #N' di body adalah jalur sukses yang teramati: aminehd #24278 (merged joshuawong-db dalam 6 hari), marijncv #6526 (merged harupy), elliotllliu #21533 (normalisasi audio LangChain mengikuti pola anthropic/chat.py, merged kriscon-db), ritoban23 #18332, NJAHNAVI2907 #18334 yang menutup dua issue sekaligus #18323 dan #18321, kct-git #17927, ManasVardhan #21063, clarachristiansen #14197, dan shivamshinde123 #21556 sebagai penutup akhir #13327. Lawannya nyata dan besar: semua PR untuk #20703 dan #23061 closed unmerged, PR #12405 milik reporter bwalheim1205 stuck karena conflict lalu digantikan clarachristiansen, dan rangkaian PR parsial #13327 hanya merged sebagian (#13942 krishnaplwl untuk warning deprecation) sementara PR lain seperti #13328, #14261, #15784 closed unmerged. PR dummy di fork pengklaim (mis. 64johnlee/mlflow#1, paulxg12/mlflow#1 pada #23061) tidak dihitung sebagai PR repo.",
+    "close": "Penutupan didominasi maintainer yang me-merge PR pemenang: harupy menutup 8 issue, daniellok-db dan B-Step62 masing-masing menutup 3, joshuawong-db dan serena-ruan masing-masing 2, semuanya adalah COLLABORATOR/MEMBER. Penutupan tanpa merge eksternal terjadi pada #24871 dan #19037 (PR Copilot di-merge harupy), #19776/#17583/#18322 (PR core self-merge), #24028/#24684 (ditutup B-Step62 dengan arahan GHSA, state_reason completed di API meski tanpa PR), #20703 (ditutup not_planned oleh reporter b-a0 sendiri setelah menyatakan '8 months, a dozen commenters \"claiming the work\", 21 PR's later'), dan #23061 (ditutup not_planned oleh harupy dengan PR dokumentasi #25022 sebagai tindak lanjut)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "aminehd",
+      "quote": "@joshuawong-db  could you please assign it to me to avoid duplicate pr?",
+      "issue_number": 24257,
+      "issue_url": "https://github.com/mlflow/mlflow/issues/24257",
+      "pr_number": 24278,
+      "pr_url": "https://github.com/mlflow/mlflow/pull/24278"
+    },
+    {
+      "author_login": "marijncv",
+      "quote": "Hey @dbczumar, I created #6526 to address this FR.",
+      "issue_number": 3908,
+      "issue_url": "https://github.com/mlflow/mlflow/issues/3908",
+      "pr_number": 6526,
+      "pr_url": "https://github.com/mlflow/mlflow/pull/6526"
+    },
+    {
+      "author_login": "zhouyou9505",
+      "quote": "hi sir , I'm interested in this one. @harupy",
+      "issue_number": 12145,
+      "issue_url": "https://github.com/mlflow/mlflow/issues/12145",
+      "pr_number": 12161,
+      "pr_url": "https://github.com/mlflow/mlflow/pull/12161"
+    },
+    {
+      "author_login": "elliotllliu",
+      "quote": "Closes #21530",
+      "issue_number": 21530,
+      "issue_url": "https://github.com/mlflow/mlflow/issues/21530",
+      "pr_number": 21533,
+      "pr_url": "https://github.com/mlflow/mlflow/pull/21533"
+    },
+    {
+      "author_login": "NJAHNAVI2907",
+      "quote": "@B-Step62 I am working on this and will file a PR shortly for this",
+      "issue_number": 18321,
+      "issue_url": "https://github.com/mlflow/mlflow/issues/18321",
+      "pr_number": 18334,
+      "pr_url": "https://github.com/mlflow/mlflow/pull/18334"
+    },
+    {
+      "author_login": "ritoban23",
+      "quote": "<!-- Resolve --> #18320",
+      "issue_number": 18320,
+      "issue_url": "https://github.com/mlflow/mlflow/issues/18320",
+      "pr_number": 18332,
+      "pr_url": "https://github.com/mlflow/mlflow/pull/18332"
+    },
+    {
+      "author_login": "kct-git",
+      "quote": "I noticed this issue has been assigned, but I had already prepared a fix for it.",
+      "issue_number": 17905,
+      "issue_url": "https://github.com/mlflow/mlflow/issues/17905",
+      "pr_number": 17927,
+      "pr_url": "https://github.com/mlflow/mlflow/pull/17927"
+    },
+    {
+      "author_login": "ManasVardhan",
+      "quote": "I'd like to contribute the documentation fix for Amazon Nova bedrock examples.",
+      "issue_number": 18435,
+      "issue_url": "https://github.com/mlflow/mlflow/issues/18435",
+      "pr_number": 21063,
+      "pr_url": "https://github.com/mlflow/mlflow/pull/21063"
+    },
+    {
+      "author_login": "clarachristiansen",
+      "quote": "Close #12404.",
+      "issue_number": 12404,
+      "issue_url": "https://github.com/mlflow/mlflow/issues/12404",
+      "pr_number": 14197,
+      "pr_url": "https://github.com/mlflow/mlflow/pull/14197"
+    },
+    {
+      "author_login": "shivamshinde123",
+      "quote": "I am interested in working on this issue if it is still open.",
+      "issue_number": 13327,
+      "issue_url": "https://github.com/mlflow/mlflow/issues/13327",
+      "pr_number": 21556,
+      "pr_url": "https://github.com/mlflow/mlflow/pull/21556"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "LeonxLJX",
+      "quote": "Claiming this. I'll take a look and submit a fix PR soon! 🙏",
+      "issue_number": 20703,
+      "issue_url": "https://github.com/mlflow/mlflow/issues/20703",
+      "outcome": "PR #27708 dari LeonxLJX closed unmerged; tidak ada PR eksternal yang merged untuk #20703 (22 PR cross-reference, 20 closed unmerged, 2 masih open saat dibaca). Issue ditutup not_planned oleh reporter b-a0 setelah 8 bulan klaim berulang."
+    },
+    {
+      "author_login": "r69shabh",
+      "quote": "I'd like to work on this issue. I have a fix ready — PR: #23071",
+      "issue_number": 23061,
+      "issue_url": "https://github.com/mlflow/mlflow/issues/23061",
+      "outcome": "PR #23071 dan belasan PR duplikat sesudahnya closed unmerged. harupy menutup issue not_planned pada 2026-08-12 dengan alasan version specifiers mengekspresikan compatibility, bukan security; satu-satunya PR merged terkait adalah PR dokumentasi harupy sendiri #25022."
+    },
+    {
+      "author_login": "harshavardhan194",
+      "quote": "I would like to work on this issue",
+      "issue_number": 24028,
+      "issue_url": "https://github.com/mlflow/mlflow/issues/24028",
+      "outcome": "Tidak ada assign, tidak ada PR dari harshavardhan194 maupun dua pengklaim lain (#24028 diklaim prithivprakash dan yashpanchal01). B-Step62 menutup issue completed sambil menjelaskan laporan keamanan kini terpusat ke GHSA dan volume laporan AI menyulitkan dedup."
+    },
+    {
+      "author_login": "admin1-saurabh",
+      "quote": "I’m interested in working on this issue. Could you please assign it to me?",
+      "issue_number": 13327,
+      "issue_url": "https://github.com/mlflow/mlflow/issues/13327",
+      "outcome": "Meski di-assign B-Step62 pada 2024-10-07, PR #13328 closed unmerged dan AHB102 harus bertanya 'Are you still working on this ?'. Pekerjaan pecah menjadi banyak PR parsial sesudahnya (hanya #13942 dan penutup #21556 yang merged)."
+    },
+    {
+      "author_login": "bot150",
+      "quote": "I'd like to work on this issue and add the Amazon Nova documentation examples.",
+      "issue_number": 18435,
+      "issue_url": "https://github.com/mlflow/mlflow/issues/18435",
+      "outcome": "PR #18619 dari bot150 closed unmerged, diikuti PR-PR eksternal lain yang juga closed unmerged sampai ManasVardhan #21063 yang merged. harupy kemudian secara eksplisit menegur ManasVardhan soal bot/agent auto-file PR."
+    },
+    {
+      "author_login": "DavidReque",
+      "quote": "Hey, can i take this?",
+      "issue_number": 19776,
+      "issue_url": "https://github.com/mlflow/mlflow/issues/19776",
+      "outcome": "Tidak di-assign dan tidak membuka PR yang ter-cross-reference. daniellok-db (COLLABORATOR) menjawab pekerjaan sudah diimplementasikan di #19734 dan menutup issue dengan PR-nya sendiri yang di-merge sendiri."
+    },
+    {
+      "author_login": "0NSingh",
+      "quote": "@daniellok-db can i contribute to this issue",
+      "issue_number": 17583,
+      "issue_url": "https://github.com/mlflow/mlflow/issues/17583",
+      "outcome": "Tidak di-assign dan tidak ada PR darinya. B-Step62 meminta maaf pesan terlewat dan menyatakan tim membuat overlapping effort; PR #18609 milik B-Step62 di-merge dan issue ditutup olehnya sendiri."
+    },
+    {
+      "author_login": "bwalheim1205",
+      "quote": "#12405 has been rebased onto main to resolve conflicts.",
+      "issue_number": 12404,
+      "issue_url": "https://github.com/mlflow/mlflow/issues/12404",
+      "outcome": "Reporter-fix gagal: PR #12405 milik reporter sendiri closed unmerged meski direbase. Issue baru selesai hampir setahun kemudian lewat PR #14197 clarachristiansen yang merged oleh harupy."
+    },
+    {
+      "author_login": "rohitkrishna03",
+      "quote": "I’d like to work on this issue and can submit a fix for the deprecation warning in the MLflow docs.",
+      "issue_number": 17905,
+      "issue_url": "https://github.com/mlflow/mlflow/issues/17905",
+      "outcome": "Di-assign WeichenXu123 lalu di-unassign di hari yang sama dan di-assign ulang ke kct-git yang sudah menyiapkan fix; PR pemenang adalah #17927 milik kct-git (juga reporter issue ini)."
+    },
+    {
+      "author_login": "Priyanshi248",
+      "quote": "hi, can i contribute to this issue? i am a first time contributor and would like to take up this opportunity, thankyou!",
+      "issue_number": 18323,
+      "issue_url": "https://github.com/mlflow/mlflow/issues/18323",
+      "outcome": "Tidak di-assign dan tidak ada PR yang ter-cross-reference darinya sebelum issue ditutup. PR #18334 NJAHNAVI2907 merged oleh daniellok-db pada hari yang sama dan menutup #18323 sekaligus #18321."
+    }
+  ],
+  "steps": [
+    "Sebut maintainer/reporter di issue sebelum membuka PR dan tanyakan kapasitasnya bila reporter masih aktif: harupy secara eksplisit meminta 'Please mention me before creating a PR.' di #12145, dan satu-satunya jalur assign yang mulus di sampel adalah serah terima aminehd dari reporter Arhorn di #24257 disusul permintaan assign 'to avoid duplicate pr?'. Ini mencegah nasib PR duplikat yang closed unmerged beramai-ramai di #20703 dan #23061.",
+    "Periksa PR yang sudah ter-cross-reference di timeline issue sebelum menulis kode: pada #20703 ada 22 PR dengan judul hampir identik untuk perubahan scaling yang sama dan pada #23061 ada belasan PR floor-versi yang sama, semuanya berakhir closed unmerged. Bila sudah ada PR sejenis yang open/stuck, perbaiki PR itu atau ambil scoped berbeda (satu komponen/tes) daripada membuka PR baru dengan judul sama.",
+    "Isi template PR repo secara penuh dan tautkan penutupan secara eksplisit ('Closes #N' di Related Issues/PRs, bagian What changes dan How is this PR tested), mengikuti PR merged elliotllliu #21533 yang menormalisasi `mlflow/langchain/utils/chat.py` dengan mengikuti pola `anthropic/chat.py`, dan aminehd #24278 yang memindahkan fokus modal `ModelsNextUIPromoModal` ke tombol utama. Untuk UI, PR yang hanya mengklaim manual test tanpa tes komponen adalah pola yang berulang kali stuck di #20703; tambahkan/ikuti tes komponen yang ada (mis. `ShowArtifactImageView.enzyme.test.tsx`) bila menyentuh artifact view.",
+    "Persempit lingkup pada pekerjaan sisa yang dikonfirmasi maintainer, bukan seluruh issue: di #13327 B-Step62 mengonfirmasi perubahan spesifik `examples/transformers/conversational.py` ke `input_example` untuk kaungmyat-htet, tetapi issue yang sama tetap pecah menjadi banyak PR parsial selama dua tahun karena 'cleanup' global tanpa daftar file yang disepakati. Ajukan daftar file yang akan disentuh di issue dan minta konfirmasi sebelum PR.",
+    "Jangan ajukan PR publik untuk menaikkan minimum dependency floors demi CVE atau untuk laporan keamanan publik: harupy menutup #23061 not_planned dan me-merge catatan penolakannya di #25022 via `dev/pyproject.py`, dan #24684 menyatakan laporan keamanan terpusat ke GHSA di SECURITY.md. Untuk isu dependensi, jalur yang konsisten dengan keputusan itu adalah catatan/penjelasan di issue, bukan perubahan `pyproject.toml`/`uv.lock`.",
+    "Tindak lanjuti PR secara aktif dengan menyebut maintainer yang relevan sampai merge: pola sukses yang berulang adalah ping singkat pasca-PR (marijncv 'Curious to hear what you think!', zhouyou9505 'please check', kct-git follow-up review dua minggu setelah PR #17927), sedangkan PR yang senyap/stuck berakhir closed unmerged seperti #12405 milik reporter yang fallen behind main."
+  ],
+  "caveats": [
+    "Sampel adalah 20 closed issue berlabel 'good first issue' terbaru menurut updated_at (total_count 311). Label beginner lain dalam daftar tugas menghasilkan 0 (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter; sempat ada HTTP 403 secondary rate-limit pada pencarian beginner/easy pickings yang berhasil setelah retry) dan 'help wanted' menghasilkan 192 hasil; karena sampel beginner utama sudah 20 (>8), fallback 'newest 20 closed overall' tidak dipakai dan issue help-wanted-only tidak dimasukkan.",
+    "Karena diurutkan updated_at, sampel memuat issue lama yang baru disentuh/ditutup (#3908 dibuka 2020 ditutup 2022 tetapi dikomentari lagi sampai 2026; #12404 dibuka 2024 ditutup 2025; klaster #18320-#18323 dari 2025-10) di samping issue 2026, jadi pola klaim lintas waktu bisa berbeda dari kohort issue yang baru dibuka.",
+    "Cross-reference dari fork luar repo (mis. 64johnlee/mlflow#1 dan paulxg12/mlflow#1 pada #23061, PR opendatahub-io pada #24871) dibaca sebagai konteks klaim, bukan PR mlflow/mlflow, dan tidak dihitung dalam hitungan PR. Quote untuk pengklaim tanpa komentar di issue (elliotllliu, ritoban23, clarachristiansen) diambil verbatim dari body PR pemenangnya.",
+    "Keberhasilan dihitung per PR eksternal yang merged dan menutup issue; PR parsial yang merged tanpa menutup issue (krishnaplwl #13942 pada #13327) disebutkan di narasi tetapi tidak dihitung sebagai successful_claims. ManasVardhan adalah CONTRIBUTOR eksternal yang PR-nya merged, tetapi ia ditegur harupy karena penggunaan bot/agent auto-scan issue pada #18435 — dicatat sebagai sukses yang terbotisasi, bukan klaim manual bersih.",
+    "Dua issue keamanan (#24028, #24684) berlabel 'good first issue' tetapi tampaknya salah label untuk pekerjaan publik; keduanya ditutup completed tanpa PR mengarah ke GHSA, sehingga tidak boleh dibaca sebagai bukti bahwa klaim keamanan publik adalah jalur yang diterima."
+  ]
+}

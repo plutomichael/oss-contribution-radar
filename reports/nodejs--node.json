@@ -1,0 +1,117 @@
+{
+  "version": 4,
+  "repo": "nodejs/node",
+  "sample_scope": "20 issue closed unik dari union pencarian label beginner-labelled (label 'good first issue' total_count=489 dan 'help wanted' total_count=296, masing-masing 20 item terbaru; label good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter semuanya total_count=0), diurut updated desc dari union 40 issue, dibaca penuh komentar + timeline ASSIGNED/CLOSED/CROSS_REFERENCED + detail PR cross-reference nodejs/node. Karena union >=8, tidak memakai fallback closed umum. Hampir semua issue adalah issue lama 2018-2022 yang label 'help wanted'-nya dibubuhkan massal 2020-06-26 dan yang ter-update pada 2026 terutama karena gelombang stale-bot, bukan kohor beginner baru.",
+  "sampled_issue_numbers": [
+    39137,
+    25505,
+    22448,
+    56531,
+    25952,
+    45761,
+    40091,
+    39030,
+    21358,
+    19060,
+    19433,
+    19452,
+    19729,
+    20256,
+    21653,
+    22492,
+    23169,
+    23282,
+    23688,
+    23736
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel ini bukan take-issue, melainkan claim tanpa reservasi yang berujung stale dan PR-PR outsider yang ditutup unmerged: 18 dari 20 issue berakhir not_planned, mayoritas ditutup github-actions[bot] setelah label stale 90 hari + 30 hari, atau ditutup manual lebih awal oleh member avivkeller ('This issue slipped through the cracks... so maintainer's can focus on new code-and-learn PRs'), dan satu oleh Renegade334. Tidak ada assignment yang berfungsi: 19 dari 20 issue tidak pernah punya assignee di timeline, satu-satunya ASSIGNED adalah targos di #39030 yang langsung UNASSIGNED 4 detik kemudian; permintaan eksplisit zeazad-hub 'Can you assign this issue to me?' di #39030 dan WolffM 'can i be assigned to work on this?' di #56531 tidak menghasilkan assignment. Komentar klaim menumpuk tanpa efek reservasi (di #56531 saja zhanglinqian, WolffM, AaradhyAdhikari, HesamDanaee, jaydaVis04, LeonxLJX silih berganti menyatakan ingin mengerjakan), dan PR outsider yang bersaing untuk issue yang sama berkali-kali ditutup unmerged/stale (#56531: #61978, #64873, #65544, #65791; #45761: #49964, #50193, #62585, #62825; #39030: #41164, #45835, #48772). Mengecualikan PR member/collaborator dan resolver core, hanya satu PR outsider yang merged dan menutup issue-nya: harjothkhara #64548 di #25952, di-merge oleh nodejs-github-bot (bukan self-merge), setelah PR parsial ChloeVPin #64235 ditutup unmerged. Jalur penutupan lain: reporter menutup sendiri karena tidak bisa direproduksi lagi di versi kini (#39137 oleh not-implemented, yang juga reporter-fix berupa draft PR #39295 yang stuck), dan issue lama yang memang sudah tidak reproducible di main saat ini (#25505, #23282).",
+  "how_take": {
+    "claim": "Komentar 'Can i take this up?' / 'I would like to work on this issue' adalah sinyal niat, bukan reservasi: di #39030 mcollina menjawab 'Go for it!' dua kali (megs-p, Svanazar) tanpa ada ASSIGNED, dan di #56531 klaim bertumpuk dari banyak akun tetap diabaikan. Bukti paling langsung: zeazad-hub bertanya 'Can you assign this issue to me?' di #39030 dan tidak pernah di-assign; PR-nya #45835 ditutup unmerged. Klaim yang bekerja di sampel adalah PR itu sendiri, dan itu pun hanya 1 kali berhasil (#64548).",
+    "assign": "Praktis tidak dipakai di nodejs/node untuk sampel ini: assignees kosong di 20 dari 20 issue pada payload akhir, dan satu-satunya event ASSIGNED di seluruh timeline adalah targos yang meng-assign lalu meng-unassign dirinya sendiri dalam 4 detik di #39030 (2021-08-09). Jangan menunggu assignment; tidak ada maintainer yang memasangkannya untuk newcomer.",
+    "pr": "Buka PR langsung dengan body 'Fixes #<issue>' / 'Closes #<issue>' (pola #64548, #61978, #49964), dengan label indem kompeten PR seperti cpplint, needs-ci, author ready, stalled, stale yang terlihat di timeline. Outsider tidak self-merge: satu-satunya PR outsider merged di sampel, #64548 oleh harjothkhara (CONTRIBUTOR), merged_by nodejs-github-bot pada 2026-08-14, artinya membutuhkan review + landing oleh collaborator/commit-queue. PR yang dibiarkan tanpa tindak lanjut review/CI berakhir stalled/stale lalu closed unmerged (mis. #19566 label wip+stalled oleh reporter laino sendiri di #19433; #36205 stalled di #23169). Banyak PR pesaing untuk satu issue sama-sama closed unmerged, jadi PR pertama bukanlah kunci — PR yang bertahan melewati review collaborator-lah yang menang.",
+    "close": "Penutupan dominan bukan karena merge: 18 issue not_planned, ditutup otomatis github-actions[bot] setelah stale 90 hari + 30 hari inaktivitas (mis. #25505, #19433, #19452, #19729, #20256, #21653, #22492, #23169, #23282, #23688, #23736), atau ditutup manual oleh avivkeller mendahului bot stale pada 2026-08-09 (#45761, #40091, #39030, #21358, #19060), atau oleh Renegade334 (#56531). Hanya #25952 yang tertutup oleh merge PR outsider pada timestamp yang sama dengan merged_at #64548, dan #39137 ditutup reporternya sendiri karena sudah tidak reproducible di Node kini. Sisa PR yang masih open saat issue ditutup (#66478, #63862, #65458) menunjukkan issue bisa tertutup stale lebih dulu daripada PR-nya selesai."
+  },
+  "successful_claims": [
+    {
+      "author_login": "harjothkhara",
+      "quote": "documents all 86 exported `HTTP2_HEADER_*` constants;",
+      "issue_number": 25952,
+      "issue_url": "https://github.com/nodejs/node/issues/25952",
+      "pr_number": 64548,
+      "pr_url": "https://github.com/nodejs/node/pull/64548"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "not-implemented",
+      "quote": "I tried a (draft) PR for further discussion/tips: #39295",
+      "issue_number": 39137,
+      "issue_url": "https://github.com/nodejs/node/issues/39137",
+      "outcome": "Reporter-fix: draft PR #39295 (label stale) ditutup unmerged selama bertahun-tahun; issue akhirnya ditutup reporter sendiri pada 2026-12-07 karena tidak lagi reproducible di Node versi kini, bukan karena PR-nya di-merge."
+    },
+    {
+      "author_login": "shriyaagg",
+      "quote": "i would like to work on this issue, thank you",
+      "issue_number": 25505,
+      "issue_url": "https://github.com/nodejs/node/issues/25505",
+      "outcome": "Klaim tanpa PR dan tanpa assignment; issue ditutup otomatis github-actions[bot] sebagai stale/not_planned pada 2026-10-26."
+    },
+    {
+      "author_login": "zeazad-hub",
+      "quote": "Can you assign this issue to me?",
+      "issue_number": 39030,
+      "issue_url": "https://github.com/nodejs/node/issues/39030",
+      "outcome": "Permintaan assignment tidak dipenuhi (tidak ada event ASSIGNED); PR-nya #45835 ditutup unmerged, issue kemudian ditutup manual avivkeller (stale/not_planned) pada 2026-08-09."
+    },
+    {
+      "author_login": "dhruv7539",
+      "quote": "Opened a fix PR here: https://github.com/nodejs/node/pull/61978",
+      "issue_number": 56531,
+      "issue_url": "https://github.com/nodejs/node/issues/56531",
+      "outcome": "PR #61978 ditutup unmerged dengan label stale; tiga PR pesaing lain untuk issue yang sama (#64873, #65544, #65791) juga closed unmerged, dan issue ditutup Renegade334 sebagai not_planned pada 2026-09-25 tanpa ada yang di-merge."
+    },
+    {
+      "author_login": "ChloeVPin",
+      "quote": "Opened https://github.com/nodejs/node/pull/64235 to address the confusing Compatibility API intro example",
+      "issue_number": 25952,
+      "issue_url": "https://github.com/nodejs/node/issues/25952",
+      "outcome": "PR parsial #64235 (hanya contoh Compatibility API, dokumentasi konstanta HTTP2_HEADER_* sengaja ditunda) ditutup unmerged; issue baru tertutup setelah PR lanjutan harjothkhara #64548 di-merge."
+    },
+    {
+      "author_login": "DivyanshuX9",
+      "quote": "@anonrig could you please view my PR its been a long time i have opened it",
+      "issue_number": 45761,
+      "issue_url": "https://github.com/nodejs/node/issues/45761",
+      "outcome": "PR #62585 berlabel stale dan ditutup unmerged tanpa review (penulisnya sendiri mengeluh PR menunggu lama); dua PR TonyRippy (#49964, #50193) dan PR maruthang #62825 untuk issue sama juga closed unmerged; issue ditutup manual avivkeller pada 2026-08-09."
+    },
+    {
+      "author_login": "laino",
+      "quote": "Fix close not being emitted when calling process.disconnect()",
+      "issue_number": 19433,
+      "issue_url": "https://github.com/nodejs/node/issues/19433",
+      "outcome": "Reporter-fix: PR #19439 lalu #19566 (label wip, stalled) keduanya ditutup unmerged; issue dibiarkan bertahun-tahun lalu ditutup otomatis stale-bot pada 2026-07-28, masih dengan satu PR baru #65665 yang sudah closed unmerged sesudahnya."
+    },
+    {
+      "author_login": "Sayanc93",
+      "quote": "Feel free to review my change and add your suggestions https://github.com/nodejs/node/pull/23887",
+      "issue_number": 23736,
+      "issue_url": "https://github.com/nodejs/node/issues/23736",
+      "outcome": "PR #23887 ditutup unmerged; PR lanjutan fru1tworld #63002 juga closed unmerged berlabel stale; issue ditutup otomatis stale-bot pada 2026-07-28 sebagai not_planned."
+    }
+  ],
+  "steps": [
+    "Saring labelnya dulu secara semantik: di repo ini 'help wanted' mayoritas adalah label massal 2020-06-26 oleh jasnell pada issue 2018-2019, bukan kurasi beginner; dan 'good first issue' di sampel pun tetap berat (#56531 C++ V8, #40091 ICU/TextDecoder, #39030 berlabel semver-major, #45761 cpplint). Sebelum klaim, reproduksi issue pada main/versi kini—banyak issue sampel ternyata sudah tidak reproducible (#39137, #25505, #23282) dan akhirnya ditutup karena itu, bukan karena PR.",
+    "Jangan menunggu assignment (tidak pernah terjadi untuk newcomer di sampel) dan jangan mengandalkan komentar klaim: legimitasi datang dari PR. Komentar singkat berisi hasil reproduksi di versi kini lebih bernilai daripada 'can I take this?' yang bertumpuk tanpa respons di #56531.",
+    "Buka PR dengan body 'Fixes/Closes #<issue>', perubahan sesempit mungkin, dan pisahkan bagian yang masih diperdebatkan seperti yang dilakukan ChloeVPin pada #64235 (bagian contoh didahulukan, konstanta menyusul)—meski PR parsial itu unmerged, kerangka follow-up-nya (#64548) yang akhirnya merged.",
+    "Kejar review collaborator sampai landing, karena outsider tidak bisa self-merge: satu-satunya sukses (#64548) di-merge nodejs-github-bot; PR tanpa tindak lanjut diberi label stalled/stale lalu closed unmerged (#19566, #36205, #61978). Balas CI (needs-ci) dan ping reviewer yang relevan per subsystem (mis. @nodejs/http2, @nodejs/streams seperti pola cc di issue) daripada membuka PR pesaing baru.",
+    "Jaga issue tetap hidup dari siklus stale: github-actions[bot] menandai stale setelah 90 hari tanpa aktivitas dan menutup otomatis 30 hari sesudahnya (12 issue sampel ditutup otomatis oleh bot dengan cara ini dan 5 lagi ditutup manual avivkeller mendahului bot, termasuk yang PR-nya masih open seperti #22448/#66478). Komentar substantif berkala (hasil reproduksi lintas versi) sebelum ambang 90 hari adalah satu-satunya penahan yang terlihat di sampel (#25952 dihidupkan kembali oleh komentar member boneskull 'This is still valid')."
+  ],
+  "caveats": [
+    "Sampel adalah union 20 item terbaru per label yang diurutkan ulang menurut updated desc, sehingga didominasi issue 2018-2022 yang baru ter-update pada 2026 karena gelombang stale-bot/avivkeller—bukan kohor 'good first issue' yang baru dibuka; kesimpulan 'tidak ada assignment' berlaku untuk sampel closed ini, bukan klaim bahwa assignment dilarang resmi oleh kebijakan repo.",
+    "Hanya 1 PR outsider merged yang ditemukan (#64548), sehingga pola sukses adalah n=1 dan confidence keseluruhan medium; PR member/collaborator yang merged atau commit langsung oleh member (mis. #57591/#22448 oleh dario-piotrowicz) sengaja dikeluarkan sesuai instruksi, padahal mereka menyelesaikan sebagian issue.",
+    "Status merged dibaca dari merged_at/merged_by API PR; PR lama nodejs/node yang di-land lewat commit langsung tanpa merged_at dapat tampak closed-unmerged (mis. beberapa PR di #19060), namun penulisnya member sehingga tidak memengaruhi himpunan successful_claims outsider.",
+    "Timeline dua issue terpanjang (#21358, #19060) melebihi 100 event sehingga halaman 2 ikut diambil; timeline lain <=100 event pada halaman pertama.",
+    "Kutipan diverifikasi verbatim terhadap komentar/body PR sumber dan dipotong <=160 karakter; beberapa di antaranya berasal dari body PR, bukan komentar issue."
+  ]
+}

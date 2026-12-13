@@ -1,0 +1,153 @@
+{
+  "version": 4,
+  "repo": "react/create-react-app",
+  "sample_scope": "Search API closed beginner-labelled (9 label dicari satu per satu, sort=updated desc, pace 2.2s retry 403): hanya 'good first issue' menghasilkan hasil (total_count=11 closed); good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted semuanya 0. Karena labelled=11 (>=8) tidak ada fallback closed-overall, dan sampel adalah sensus ke-11 issue berlabel tersebut (bukan 20 terbaru dari pool lebih besar). Untuk tiap issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference; tiga PR resolver yang hanya dirujuk di komentar (#11292, #5917, #6082) diambil terpisah. Metadata repo saat fetch: archived=false, pushed_at=2025-02-15T01:32:11Z, open_issues_count=2405, default_branch=main.",
+  "sampled_issue_numbers": [
+    7519,
+    11293,
+    7422,
+    7411,
+    7517,
+    6698,
+    6322,
+    5953,
+    6273,
+    5915,
+    5805
+  ],
+  "confidence": "medium",
+  "narrative": "Repo ini praktis dorman untuk jalur beginner: dari 11 issue closed berlabel pemula, yang terbaru menurut updated adalah #7519 (ditutup not_planned 2024-01-08, issue 2019 yang dibersihkan), lalu #11293 (2021-08-18); sembilan sisanya selesai 2018-2020, dan tidak ada satu pun issue berlabel closed yang ter-update pada 2025-2026. Metadata repo archived=false tetapi pushed_at terakhir 2025-02-15 (per tanggal percakapan Desember 2026 itu ~22 bulan lalu) dengan 2405 open issues, sehingga pola di bawah adalah pola historis 2018-2021, bukan bukti bahwa claim saat ini akan direspons. Di dalam sampel historis itu polanya jelas: 9 dari 11 issue selesai oleh PR eksternal yang merged oleh maintainer lain (author != merged_by), 1 oleh core self-merge, dan 1 not_planned. Lima resolver merged punya komentar klaim eksplisit di issue sebelum PR (#7411 ashr81, #5953 clickclickonsal, #6273 kostadriano, #5915 jayantbh yang diundang maintainer, #5805 attaradev lewat PR kedua #6082 setelah PR pertamanya #5885 macet), sedangkan empat lagi direct PR tanpa klaim (#7517 GrooChu, #6698 bakuzan, #6322 monish001, #11293 fguitton). Assignment GitHub sering tidak tercatat permanen: klaim yang dinyatakan lisan oleh maintainer ('Yes, it's all yours!' di #5953, 'Sure!' di #6273) tidak menghasilkan event ASSIGNED maupun assignee akhir, sementara #7519 dan #7422 menunjukkan assign formal yang justru berakhir gagal/diambil alih core. Kegagalan didominasi PR macet [WIP] (#7816), kalah balapan PR (#11317/#11306 vs #11292), dan takeover core (#7422); satu-satunya bot yang berperan adalah stale[bot] yang menutup #5915 sebulan setelah PR resolvernya merged.",
+  "how_take": {
+    "claim": "Bentuk klaim historis yang berhasil adalah komentar singkat yang men-tag maintainer/triager yang relevan, bukan klaim generik: ashr81 men-tag bugzpodder di #7411, clickclickonsal men-tag gaearon di #5953, kostadriano bertanya 'Can I work on this one? :)' di #6273 lalu dijawab 'Sure!' oleh Timer, dan attaradev meminta izin di #5805. Sejumlah resolver sama sekali tidak mengklaim dan langsung membuka PR yang merged (#6698 dibalas maintainer dengan undangan docs lalu bakuzan membuka PR; #6322 iansu mengundang reporter frederikhors mengerjakan PR tetapi monish001 yang membuka PR). Di #7519 klaim beruntun dalam hitungan hari (dscanlan, kartik-budhiraja, kushthedude) menunjukkan klaim pertama tidak mengunci pekerjaan kecuali maintainer menindaklanjuti.",
+    "assign": "Dua mode terlihat. (a) Assignment formal oleh maintainer/triager: bugzpodder meng-assign dscanlan lalu sagarnasit (#7519, #7422), ianschmitz meng-assign kartik-budhiraja setelah dscanlan melepas diri, bugzpodder meng-assign ashr81 di #7411; label 'contributions: claimed' menyertai beberapa issue ini. (b) Persetujuan lisan tanpa assignment: iansu menjawab 'Yes, it's all yours!' di #5953 dan Timer 'Sure!' di #6273, tetapi timeline tidak punya event ASSIGNED dan assignees akhir kosong untuk keduanya (juga #5915, #5805, #7517, #6698, #11293). Jadi assignee GitHub akhir adalah sinyal lemah di repo ini; yang menentukan adalah balasan maintainer dan PR yang terikat.",
+    "pr": "PR eksternal yang merged hampir selalu menautkan diri ke issue secara eksplisit di body atau komentar (body #7687 'Fixes #7411', #7521 'fixes issue #7517', #6786 'Closes #6698', #5960 '#5953 - ...', #6712 menautkan URL issue #6322), dibuka tidak lama setelah klaim lisan (#6273 PR pada hari yang sama; #5953 klaim 2018-12-03, PR cross-reference 2018-12-04 walau baru merged 2019-03-12), dan dishepherd lewat komentar issue. Pengecualian penting: #5917 (jayantbh, #5915) merged 2018-12-04 tanpa tautan penutup sehingga issue tidak tertutup oleh merge dan akhirnya ditutup stale[bot] pada 2019-01-06; #6082 (attaradev, #5805) membutuhkan percobaan kedua setelah PR pertamanya #5885 closed tanpa merge.",
+    "close": "Umumnya issue ditutup manual oleh maintainer setelah PR merged, bukan otomatis oleh kata kunci merge: ianschmitz menutup #6698 pada timestamp yang sama dengan merge #6786, mrmckeb menutup #7411 saat #7687 merged, iansu berkomentar 'Closed via #5960' di #5953 dan menutupnya tiga hari setelah merge, Timer menutup #5805 'in favor of PR #6082'. Penutup adalah maintainer (iansu, ianschmitz, mrmckeb, Timer, bugzpodder), dengan satu pengecualian bot: stale[bot] menutup #5915. Issue #7422 ditutup mrmckeb bersamaan dengan self-merge PR core-nya #9359 yang juga menutup PR eksternal #7452. Issue #7519 ditutup not_planned oleh ianschmitz pada 2024 setelah PR satu-satunya #7816 closed tanpa merge pada 2022."
+  },
+  "successful_claims": [
+    {
+      "author_login": "ashr81",
+      "quote": "hey @bugzpodder , I would like to contribute to this issue.",
+      "issue_number": 7411,
+      "issue_url": "https://github.com/react/create-react-app/issues/7411",
+      "pr_number": 7687,
+      "pr_url": "https://github.com/react/create-react-app/pull/7687"
+    },
+    {
+      "author_login": "GrooChu",
+      "quote": "Here's the fix for the issue #7521 .",
+      "issue_number": 7517,
+      "issue_url": "https://github.com/react/create-react-app/issues/7517",
+      "pr_number": 7521,
+      "pr_url": "https://github.com/react/create-react-app/pull/7521"
+    },
+    {
+      "author_login": "bakuzan",
+      "quote": "I took a stab at clarifying the vendor output wording/file names.",
+      "issue_number": 6698,
+      "issue_url": "https://github.com/react/create-react-app/issues/6698",
+      "pr_number": 6786,
+      "pr_url": "https://github.com/react/create-react-app/pull/6786"
+    },
+    {
+      "author_login": "monish001",
+      "quote": "Just created a [PR](https://github.com/facebook/create-react-app/pull/6712) with the fix in the documentation. Please review.",
+      "issue_number": 6322,
+      "issue_url": "https://github.com/react/create-react-app/issues/6322",
+      "pr_number": 6712,
+      "pr_url": "https://github.com/react/create-react-app/pull/6712"
+    },
+    {
+      "author_login": "clickclickonsal",
+      "quote": "Hey @gaearon! I really love this tool & would really love to start contributing to it. Could I grab this to try & get my feet wet with the project?",
+      "issue_number": 5953,
+      "issue_url": "https://github.com/react/create-react-app/issues/5953",
+      "pr_number": 5960,
+      "pr_url": "https://github.com/react/create-react-app/pull/5960"
+    },
+    {
+      "author_login": "kostadriano",
+      "quote": "Can I work on this one? :)",
+      "issue_number": 6273,
+      "issue_url": "https://github.com/react/create-react-app/issues/6273",
+      "pr_number": 6276,
+      "pr_url": "https://github.com/react/create-react-app/pull/6276"
+    },
+    {
+      "author_login": "jayantbh",
+      "quote": "@iansu sure! Will do!",
+      "issue_number": 5915,
+      "issue_url": "https://github.com/react/create-react-app/issues/5915",
+      "pr_number": 5917,
+      "pr_url": "https://github.com/react/create-react-app/pull/5917"
+    },
+    {
+      "author_login": "attaradev",
+      "quote": "I would like to take it up then",
+      "issue_number": 5805,
+      "issue_url": "https://github.com/react/create-react-app/issues/5805",
+      "pr_number": 6082,
+      "pr_url": "https://github.com/react/create-react-app/pull/6082"
+    },
+    {
+      "author_login": "fguitton",
+      "quote": "this PR updated the version to `6.2.0`",
+      "issue_number": 11293,
+      "issue_url": "https://github.com/react/create-react-app/issues/11293",
+      "pr_number": 11292,
+      "pr_url": "https://github.com/react/create-react-app/pull/11292"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "dscanlan",
+      "quote": "@ianschmitz I'll take a look at this if no one else is currently looking.",
+      "issue_number": 7519,
+      "issue_url": "https://github.com/react/create-react-app/issues/7519",
+      "outcome": "Klaim pertama diterima dan dscanlan di-assign bugzpodder (2019-08-13), tetapi ia melepas assignment sendiri sebulan kemudian ('Sorry i've not got round to this..') tanpa PR; tidak ada PR darinya di timeline."
+    },
+    {
+      "author_login": "kartik-budhiraja",
+      "quote": "I would love to take this issue if you are not working on it. @dscanlan",
+      "issue_number": 7519,
+      "issue_url": "https://github.com/react/create-react-app/issues/7519",
+      "outcome": "Klaim kedua diterima ianschmitz dan kartik-budhiraja di-assign (2019-09-19); PR #7816 berstatus [WIP] macet di masalah parser TypeScript, ditutup tanpa merge 2022-09-13, dan issue akhirnya ditutup not_planned oleh ianschmitz 2024-01-08. Ia sempat menyerahkan PR-nya untuk diambil alih dananya pada 2020, tanpa hasil."
+    },
+    {
+      "author_login": "kushthedude",
+      "quote": "I would love to work on it @ianschmitz",
+      "issue_number": 7519,
+      "issue_url": "https://github.com/react/create-react-app/issues/7519",
+      "outcome": "Klaim saingan sehari setelah kartik-budhiraja diterima: ianschmitz memilih kartik-budhiraja ('If not @kushthedude can take it'), kushthedude tidak pernah di-assign dan tidak membuka PR yang terikat ke issue."
+    },
+    {
+      "author_login": "danangan",
+      "quote": "I would love to continue working at the existing PR if no one is looking at it right now.",
+      "issue_number": 7519,
+      "issue_url": "https://github.com/react/create-react-app/issues/7519",
+      "outcome": "Tawaran takeover PR #7816 pada 2020-07-08 dibalas kartik-budhiraja 'feel free to take over the PR', tetapi tidak ada assign/PR baru darinya di timeline; issue tetap menggantung sampai ditutup not_planned 2024."
+    },
+    {
+      "author_login": "eliyamelamed1",
+      "quote": "This is my first issue mind if I take it?",
+      "issue_number": 11293,
+      "issue_url": "https://github.com/react/create-react-app/issues/11293",
+      "outcome": "Tidak pernah di-assign; raix mengarahkan ke PR lain (#11292). PR miliknya #11317 ditutup tanpa merge 2021-08-20, kalah balapan dari PR langsung fguitton #11292 yang merged dan menutup issue pada hari yang sama. PR saingan ikondrat #11306 juga ditutup tanpa merge."
+    },
+    {
+      "author_login": "sagarnasit",
+      "quote": "Hey @mrmckeb, I would like to contribute with this good first issue. Can you guide me on how to start with this?",
+      "issue_number": 7422,
+      "issue_url": "https://github.com/react/create-react-app/issues/7422",
+      "outcome": "Klaim diterima mrmckeb dan sagarnasit di-assign bugzpodder, PR #7452 dibuka, tetapi setahun kemudian core mrmckeb mengambil alih: PR self-merge-nya #9359 (author=merged_by=mrmckeb) merged 2020-07-29, menutup issue dan menutup PR #7452 tanpa merge. Ini dikeluarkan dari successful_claims sebagai core self-merge/core resolver."
+    }
+  ],
+  "steps": [
+    "Jangan menargetkan label 'good first issue' sebagai sinyal aktif saat ini: sensus fetch ini hanya menemukan 11 closed berlabel itu, terakhir ter-update 2024-01-08 (cleanup #7519) dan terakhir selesai oleh PR pada 2021 (#11293), dengan pushed_at repo 2025-02-15 dan 2405 open issues menumpuk. Periksa dulu apakah ada maintainer yang masih merespons klaim dalam beberapa minggu terakhir sebelum menginvestasikan pekerjaan; seluruh pola claim->assign->PR di bawah adalah pola 2018-2021.",
+    "Klaim dengan men-tag maintainer/triager spesifik yang sudah aktif di issue itu dan minta izin secara eksplisit (pola ashr81 @bugzpodder #7411, clickclickonsal @gaearon #5953), lalu tunggu balasan lisan maintainer; di #7519 tiga klaim beruntun kalah karena maintainer hanya mengunci klaim yang ia pilih, dan persetujuan lisan seperti 'Yes, it's all yours!' (#5953) / 'Sure!' (#6273) tidak otomatis membuat Anda assignee GitHub.",
+    "Cek PR pesaing dan issue terkait sebelum mulai: #11293 selesai oleh PR langsung fguitton #11292 yang merged pada hari yang sama issue ditutup, sementara klaim eliyamelamed1 (#11317) dan PR ikondrat (#11306) keduanya closed tanpa merge; untuk tugas sekecil bump versi workbox-webpack-plugin atau klarifikasi docs (#6698, #7517), direct PR yang cepat dan tertaut eksplisit justru yang merged.",
+    "Tautkan PR ke issue dengan kata kunci penutup yang benar (Fixes/Closes #N) sejak PR dibuka: PR #5917 untuk #5915 merged tetapi issue-nya tidak tertutup oleh merge dan malah ditutup stale[bot] sebulan kemudian, sedangkan PR tertaut seperti #7687/#7521/#6786 ditutup maintainer bersamaan dengan merge.",
+    "Jaga PR tetap hidup dan terlihat di komentar issue: PR [WIP] #7816 untuk #7519 macet di error parser TypeScript sejak 2019, ditinggalkan penulisnya, ditawarkan untuk takeover pada 2020, lalu closed tanpa merge 2022 dan issue-nya not_planned 2024; klaim sagarnasit di #7422 juga kalah karena PR #7452 dibiarkan menggantung setahun sampai core mrmckeb mengambil alih dengan self-merge #9359. Kalau macet, minta review/penyerahan secara eksplisit di issue, jangan diam.",
+    "Untuk pekerjaan docs/template yang sempit (pola #6698, #6322, #7517, #5915), sasar undangan maintainer di komentar issue: ianschmitz secara eksplisit meminta PR docs yang melonggarkan nama file output di #6698, iansu mengundang PR SASS_PATH di #6322/#5915, dan keempatnya merged oleh maintainer lain dalam hari yang sama sampai beberapa hari, jauh lebih cepat daripada pekerjaan kode di #7519/#7422."
+  ],
+  "caveats": "Sampel adalah sensus 11 issue closed berlabel pemula yang ada (semua 'good first issue'; delapan label lain 0), bukan 20 issue: karena itu confidence medium — pembacaan per issue lengkap (semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees akhir, detail PR cross-reference, ditambah fetch terpisah untuk PR resolver yang hanya dirujuk di komentar: #11292 fguitton, #5917 jayantbh, #6082 attaradev), tetapi relevansi temporalnya rendah untuk take-issue hari ini karena dormansi repo (archived=false, pushed_at 2025-02-15, tidak ada labelled closed ter-update setelah 2024-01-08). Kutipan successful untuk direct-PR tanpa komentar klaim (#7517 GrooChu, #6698 bakuzan yang tidak berkomentar di issue, #11293 fguitton yang tidak berkomentar di issue) adalah teks pengumuman/PR body yang verbatim, bukan komentar klaim; diverifikasi sebagai substring komentar issue atau body PR. PR core self-merge #9359 milik mrmckeb (author=merged_by, sekaligus author issue #7422) dan klaim sagarnasit di atasnya dikeluarkan dari successful_claims dan dicatat sebagai core takeover di failed_claims. Association 'CONTRIBUTOR'/'NONE' pada aktor historis tidak dipakai sebagai satu-satunya penentu core; penentu yang dipakai adalah peran maintainer yang terlihat di timeline/komentar (iansu, ianschmitz, mrmckeb, gaearon, Timer, bugzpodder) dan relasi author/merged_by. Satu-satunya bot di sampel adalah stale[bot] (#5915 ditutup, #5805 ditandai stale sebelum ditutup manual Timer). Reporter-fix murni tidak ditemukan: pola terdekat adalah undangan maintainer kepada pihak yang melaporkan fix (jayantbh di #5915, berhasil merged tetapi issue ditutup stale bot; frederikhors di #6322, diwakili monish001 untuk PR yang merged)."
+}

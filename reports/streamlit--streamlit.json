@@ -1,0 +1,88 @@
+{
+  "version": 4,
+  "repo": "streamlit/streamlit",
+  "sample_scope": "Fallback (bukan labelled): Search API per label is:issue is:closed sort updated desc, pace 2.2s + retry 403 — total_count good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0 (union 0 <8), sehingga diambil 20 issue closed terbaru overall (total_count=5223), updated 2026-11-12 s.d. 2026-12-09. Daftar label repo (200 label, 2 halaman) juga tidak menunjukkan label beginner tersebut.",
+  "sampled_issue_numbers": [
+    18263,
+    18252,
+    8822,
+    1839,
+    7062,
+    17329,
+    18146,
+    18071,
+    12425,
+    12084,
+    16859,
+    13145,
+    12265,
+    17856,
+    18066,
+    18027,
+    18018,
+    17888,
+    9786,
+    12805
+  ],
+  "confidence": "medium-low: tinggi untuk pola claim/assign/PR/close di dalam 20 issue ini (semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, dan detail PR cross-ref dibaca langsung via API), tetapi rendah sebagai panduan beginner-labelling karena sampel adalah fallback umum, bukan issue berlabel pemula; ditambah CONTRIBUTING.md saat ini secara eksplisit men-pause PR eksternal.",
+  "narrative": "Pola dominan: tidak ada jalur eksternal claim->assign->PR->merge yang berhasil di sampel. CONTRIBUTING.md menyatakan: 'We have paused accepting pull requests from outside the Streamlit maintainer team' karena volume PR dari AI coding tools, dan kontribusi yang diminta adalah issue terperinci. Selaras dengan itu, 16/20 issue memiliki event assigned tetapi assignee-nya hampir selalu resolver core sendiri (mayagbarnes, lukasmasuch/sfc-gh-lmasuch, sfc-gh-lwilby-1), dan assignment sering terjadi setelah atau menjelang PR core dibuat, bukan respons terhadap klaim eksternal: #18263 mayagbarnes self-assign lalu self-merge #18267/#18269/#18301 dan menutup issue; pola self-assign->self-PR->self-merge->close yang sama pada #8822 (PR #18122/#18123/#18218/#18241 oleh mayagbarnes), #1839/#7062 (#18144/#18163), #17329 (#18176), #18146 (#18164), #12425, #12084, #16859, #13145, #12265 (semua mayagbarnes), #18066/#17888 (lukasmasuch self-merge), #18018 (lukasmasuch/#18022, merged_by sfc-gh-lmasuch), dan #9786 (lukasmasuch #17997). Dua resolver lain juga self-merge sehingga dikeluarkan sesuai kriteria: raethlein pada #17856 (#18087, merged_by=raethlein sendiri, padahal assignee adalah sfc-gh-lwilby-1) dan sfc-gh-lwilby-1 pada #18071 (#18160, self-merged, tanpa assigned event). Klaim eksternal yang gagal/stuck terbaca jelas: CarlosDomingues menawarkan diri untuk #1839/#7062 pada 2023 tanpa pernah di-assign dan kedua issue baru ditutup 2026-12-03 oleh PR core mayagbarnes; pada #12805, Prhmma membuka PR #12817 yang closed unmerged (stale, label status:needs-product-approval), lalu Jesseman-418 (#14539, do-not-merge/stale), garytheveganbot (#14914, closed dalam ~1,5 jam) dan kimjune01 (#15105, stale) juga closed unmerged, klaim komentar Mohsalam/dvdthr5/kimimgo tidak menghasilkan assign maupun PR merged, dan issue akhirnya ditutup PR core mayagbarnes #17493/#17972. MuhammadUsman-Khan pada #17329 adalah kasus paling dekat dengan sukses: ia memposting root-cause lengkap plus diff di fork dan secara eksplisit menunda PR mengikuti pause CONTRIBUTING, tetapi PR pemenang tetap #18176 oleh mayagbarnes (self-merged) tanpa kredit kepadanya pada body PR yang dibaca, sehingga tidak dihitung sebagai successful_claim dan dicatat sebagai klaim tertunda/gagal. Tidak ada reporter-fix terminal: reporter hanya memberi repro/workaround (#9786 michue-work menulis workaround callback, maintainer sfc-gh-bnisco menyatakan gap AppTest tidak akan segera diperbaiki; #18018 tabedzki hanya bertanya soal AI-generated issue dan berterima kasih atas fix lukasmasuch). Pengecualian non-fix: #18252 ditutup mayagbarnes karena laporan tanpa konteks ('unable to investigate'), dan #18027 ditutup reporternya sendiri (parthkale275) dalam 5 menit tanpa komentar/PR. Bot yang berperan adalah triase/penjelas otomatis github-actions[bot] (termasuk satu 'AI Triage Failed' pada #18071) dan opensource-fork-sync[bot] sebagai referenced setelah close; tidak ditemukan bot yang claim/assign untuk kontributor eksternal. Banyak issue lama (2020-2025: #1839, #8822, #7062, #9786, #12805, #12265) baru ditutup pada Nov-Des 2026 oleh gelombang kerja core tersebut, sehingga sampel updated-desc condong ke resolusi maintainer, bukan alur newcomer.",
+  "how_take": {
+    "claim": "Jangan mengklaim lalu membuka PR eksternal: CONTRIBUTING.md men-pause PR dari luar tim maintainer. Klaim tekstual di sampel tidak menghasilkan assign — CarlosDomingues (#1839/#7062) dan Mohsalam/dvdthr5/kimimgo (#12805) tidak pernah di-assign; MuhammadUsman-Khan (#17329) memilih memposting root-cause + diff fork di thread issue dan menunda PR secara eksplisit mengikuti pause tersebut.",
+    "assign": "Assignment adalah alat internal maintainer, bukan gerbang newcomer: pada sampel assignee hampir selalu resolver core itu sendiri (mayagbarnes/lukasmasuch/sfc-gh-lwilby-1) dan event assigned kerap muncul setelah PR core dibuka atau sesaat sebelum close (#18263, #18146, #12425, #13145), jadi menunggu assignment tidak terlihat sebagai jalur masuk.",
+    "pr": "PR eksternal saat ini tidak diterima menurut CONTRIBUTING.md; PR pemenang di sampel adalah PR core dengan judul bertanda kurung seperti '[fix] ...', '[feature] ...', '[spec] ...', body '## Describe your changes' + testing plan (mis. path lib/tests/...), dan merged_by author sendiri. PR eksternal pada #12805 (#12817, #14539, #14914, #15105) semuanya closed unmerged/stale/do-not-merge sebelum fix core #17493/#17972 merged.",
+    "close": "Issue ditutup manual oleh resolver core yang sama (commit_id kosong) setelah PR-nya merged, mis. mayagbarnes menutup #18263/#8822/#1839/#7062/#17329/#12084/#12805, lukasmasuch/sfc-gh-lmasuch menutup #18066/#18018/#17888/#9786; tanpa PR, issue dapat ditutup karena laporan kurang konteks (#18252 oleh mayagbarnes) atau oleh reporter sendiri (#18027 parthkale275)."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "CarlosDomingues",
+      "quote": "I'm interested in developing this feature. Are Streamlit's maintainers ok with that?",
+      "issue_number": 7062,
+      "issue_url": "https://github.com/streamlit/streamlit/issues/7062",
+      "outcome": "Tidak pernah di-assign (assignee akhir mayagbarnes via event 2026-08-28 oleh sfc-gh-lmasuch); issue yang sama ia tawarkan juga pada #1839. Kedua issue baru ditutup 2026-12-03 oleh PR core mayagbarnes #18144/#18163 (self-merged), bukan PR CarlosDomingues."
+    },
+    {
+      "author_login": "MuhammadUsman-Khan",
+      "quote": "happy to open a PR if/when outside contributions reopen, or maintainers can lift the change from there.",
+      "issue_number": 17329,
+      "issue_url": "https://github.com/streamlit/streamlit/issues/17329",
+      "outcome": "Klaim tertunda secara sadar mengikuti pause PR eksternal di CONTRIBUTING.md: root-cause dan diff fork `develop...fix/17329-app-run-env-vars` diposting di komentar sejak 2026-10-11, tanpa PR upstream dan tanpa assign kepadanya. Penyelesaian tetap PR core mayagbarnes #18176 (self-merged, closed_by mayagbarnes), sehingga tidak memenuhi kriteria successful_claim eksternal."
+    },
+    {
+      "author_login": "Prhmma",
+      "quote": "I made a PR for this. I would appreciate it if someone could run it on their machine and make sure the visuals are as expected per theme.",
+      "issue_number": 12805,
+      "issue_url": "https://github.com/streamlit/streamlit/issues/12805",
+      "outcome": "PR #12817 closed unmerged pada 2026-01-28 dengan label stale-era status:awaiting-user-response/status:needs-product-approval; kimimgo mencatat PR itu ditutup karena terlalu luas dan merusak perilaku gradient. Fix akhirnya oleh core mayagbarnes #17493/#17972."
+    },
+    {
+      "author_login": "Mohsalam",
+      "quote": "I’m interested in working on this issue and can start investigating right away.",
+      "issue_number": 12805,
+      "issue_url": "https://github.com/streamlit/streamlit/issues/12805",
+      "outcome": "Klaim tanpa assign dan tanpa PR dari pengklaim; empat PR eksternal lain pada issue yang sama (#12817, #14539, #14914, #15105) semuanya closed unmerged, lalu issue ditutup PR core mayagbarnes #17493/#17972 pada 2026-11-12."
+    },
+    {
+      "author_login": "dvdthr5",
+      "quote": "Hi, I would love to tackle this issue if it is still available. I don't see a linked PR",
+      "issue_number": 12805,
+      "issue_url": "https://github.com/streamlit/streamlit/issues/12805",
+      "outcome": "Klaim tanpa assign/PR merged; pada hari yang sama Jesseman-418 membuka #14539 yang kemudian stale/do-not-merge dan closed unmerged, dan penyelesaian akhir datang dari core mayagbarnes (#17493/#17972)."
+    }
+  ],
+  "steps": [
+    "Baca CONTRIBUTING.md di root repo sebelum berkontribusi: PR dari luar tim maintainer sedang di-pause, jadi jangan buka PR eksternal — siapkan kontribusi dalam bentuk issue/komentar terperinci yang bisa diangkat maintainer (preseden MuhammadUsman-Khan pada #17329: root-cause `lib/streamlit/config.py`, tabel verifikasi, dan link compare fork `develop...fix/17329-app-run-env-vars`).",
+    "Untuk bug, pakai template bug_report.yml: judul deskriptif, langkah reproduksi bernomor, aplikasi Streamlit terkecil yang self-contained, serta versi Streamlit/Python, OS, dan browser untuk isu frontend; tambahkan traceback/log/screenshot bila ada — laporan tanpa konteks langsung ditutup pada #18252.",
+    "Untuk feature request, pakai template feature_request.yml dengan use case, API/mockup yang diinginkan, dan alternatif/workaround yang sudah dicoba; beri reaksi 👍 pada post awal issue yang didukung, bukan komentar '+1' (komentar +1 berulang masih terlihat pada #1839 dan diminta dihindari CONTRIBUTING).",
+    "Bantu triase existing issue secara konkret: tambahkan reproduksi baru, info environment, workaround terverifikasi, atau jawaban atas pertanyaan maintainer — komentar bot github-actions[bot] pada #18263/#18071/#17856 menunjukkan root-cause tingkat file (mis. `RangeDateInput.tsx`, `register_file_watchers()`) adalah unit kontribusi yang dihargai.",
+    "Untuk perubahan desain/API, ikut review spec terbuka berlabel `change:spec` (pada sampel, PR spec core seperti #13090/#18123 mendahului PR implementasi) dengan feedback use case/API/trade-off, bukan membuka PR implementasi eksternal selama pause berlaku.",
+    "Jika maintainer kemudian meminta PR: ikuti pola PR repo — judul '[fix]/[feature] ...', isi PR template tanpa placeholder, scope sempit/split PR kecil, testing plan yang menyebut path test konkret (mis. `lib/tests/streamlit/elements/map_test.py`), dan respon review/feedback dalam 14 hari sesuai 'Development guide for maintainers' di CONTRIBUTING.md."
+  ],
+  "caveats": [
+    "Sampel adalah fallback karena tidak ada satupun dari 9 label beginner yang dicari memiliki issue closed (masing-masing total_count=0), dan daftar label repo tidak memuat label tersebut; generalisasi ke 'good first issue' di repo ini karena itu lemah — pola yang terdeskripsi adalah pola penutupan issue umum terbaru, yang didominasi gelombang resolusi core Nov-Des 2026.",
+    "successful_claims sengaja kosong: semua PR pemenang di sampel adalah self-merge core (mayagbarnes, lukasmasuch/sfc-gh-lmasuch, raethlein, sfc-gh-lwilby-1) sehingga dikeluarkan sesuai kriteria; tidak ada klaim komentar eksternal yang diikuti PR merged miliknya sendiri.",
+    "Kredit 'mengangkat diff fork' tidak dapat diverifikasi dari body PR #18176 yang dibaca pada fetch ini (tidak menyebut MuhammadUsman-Khan), jadi kontribusinya dicatat sebagai klaim tertunda, bukan sukses.",
+    "'Core' disimpulkan dari author_association COLLABORATOR, login sfc-gh-*, merged_by=self, dan pola self-assign pada timeline, bukan dari daftar member resmi; atribusi raethlein/sfc-gh-lwilby-1 sebagai core mengikuti self-merge dan actor timeline tersebut.",
+    "Bot github-actions[bot] menulis komentar triase/root-cause yang panjang pada banyak issue; komentar itu dibaca sebagai konteks, bukan klaim manusia, dan satu kegagalan 'AI Triage Failed' tercatat pada #18071."
+  ]
+}

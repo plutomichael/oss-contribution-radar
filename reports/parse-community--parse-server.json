@@ -1,0 +1,66 @@
+{
+  "version": 4,
+  "repo": "parse-community/parse-server",
+  "sample_scope": "Search API per label (closed, updated desc, 2.2s pacing, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union=0 (<8) sehingga fallback ke 20 issue closed terbaru overall (updated desc). Rentang updated_at sampel: 2026-09-29 s.d. 2026-11-29, plus dua issue lama yang ter-necrobump ke atas (#942 dibuat 2016, #7705 dibuat 2021). Per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees saat ini, dan detail semua PR cross-referenced dalam repo ini (24 PR unik) plus PR yang disebut di komentar (#10671).",
+  "sampled_issue_numbers": [
+    942,
+    10839,
+    10853,
+    10837,
+    10840,
+    10824,
+    10826,
+    10762,
+    10754,
+    10630,
+    10749,
+    10684,
+    10705,
+    10707,
+    10711,
+    10722,
+    10726,
+    10721,
+    7705,
+    10681
+  ],
+  "confidence": "medium-low",
+  "narrative": "Pola dominan dalam 20 issue closed terbaru ini bukan claim-assign, melainkan PR-first tanpa assignment: tidak ditemukan satu pun event ASSIGNED/UNASSIGNED dan tidak ada assignee di semua thread, komentar pembuka hanya berasal dari bot parse-github-assistant yang berterima kasih dan, untuk issue bug, menyarankan membuka pull request dengan failing test. Sebagian besar penyelesaian adalah pekerjaan core: mtrezza (MEMBER) menulis issue umbrella dan sub-issue-nya sendiri (#10681, #10684, #10705, #10707, #10711, #10721, #10722, #10726) lalu men-merge PR miliknya sendiri dan menutup issue pada detik yang sama. Untuk laporan dari luar (#10762 AdrianCurtin, #10749 evtimmy, #10839 mahfuz-rahman007), mtrezza juga yang membuka dan men-merge PR penyelesaian, bukan pelapor dengan PR-nya sendiri. Upaya PR-first eksternal yang muncul (#10632 AdrianCurtin, #10755/#10751 ga262, #10701/#10702 kokokoXUY pada umbrella #10681) semuanya berakhir closed tanpa merge dan digantikan atau dikonsolidasikan menjadi PR core, dengan penolakan eksplisit terhadap PR setengah jadi untuk MongoDB 9. Karena itu successful_claims kosong secara jujur: tidak ada rantai claim eksternal menuju PR sendiri yang ter-merge dalam sampel ini.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang terbukti: tidak ada komentar 'saya kerjakan' yang berujung assignment/merge, tidak ada event ASSIGNED, dan assignees selalu kosong. Satu-satunya undangan tertulis adalah komentar bot parse-github-assistant bahwa kontributor dapat membantu lebih cepat dengan membuka pull request berisi failing test (muncul misalnya di #10630, #10762, #10837), bukan dengan klaim di thread.",
+    "assign": "Tidak ada assign oleh bot maupun maintainer dalam sampel: nol event ASSIGNED/UNASSIGNED di 20 timeline dan daftar assignee selalu kosong, termasuk pada issue lama #942 dan #7705. Jadi 'take' di repo ini berarti langsung mengerjakan PR, bukan menunggu ditugaskan.",
+    "pr": "PR-first dan tanpa perlombaan yang tercatat rapi: kontributor eksternal membuka PR yang menautkan Closes #N (AdrianCurtin #10632 untuk #10630, ga262 #10755 untuk #10754), tetapi keduanya closed unmerged dan digantikan PR core (mtrezza #10671 untuk cache TTL; untuk MongoDB 9 mtrezza menegaskan harus satu PR utuh, bukan ditambah setengah-setengah). Pola yang berhasil dalam sampel justru PR core self-authored self-merged oleh mtrezza (mis. #10851/#10852, #10860, #10752), yang menurut aturan analisis dikeluarkan sebagai bukan keberhasilan newcomer.",
+    "close": "Penutupan didominasi core: mtrezza menutup issue pada waktu yang sama dengan merge PR-nya (label state:released/state:released-alpha lalu menyusul, diikuti komentar rilis dari parseplatformorg). Close bukan selalu berarti PR pelapor yang merge: #10630 ditutup AdrianCurtin dengan merujuk PR core #10671, #10754 ditutup ga262 sendiri sebagai duplikat setelah PR-nya tidak dipakai, #10840 adalah duplikat yang ditutup pelapornya (mahfuz-rahman007), dan #942 (2016) ditutup pelapor setelah ia menemukan kesalahan konfigurasi sendiri (memakai API key alih-alih Sender ID), bukan karena ada fix yang di-merge."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "ga262",
+      "quote": "I'll move the driver upgrade to `mongodb@7.7.0` into #10751 so MongoDB 9 support lands in a single PR",
+      "issue_number": 10754,
+      "issue_url": "https://github.com/parse-community/parse-server/issues/10754",
+      "outcome": "PR eksternalnya sendiri #10755 (dan gabungan #10751 untuk #10750) closed unmerged; ia menutup #10754 sebagai duplikat setelah mtrezza menolak pendekatan setengah PR untuk MongoDB 9. Penyelesaian driver kemudian datang lewat jalur core, bukan merge PR-nya."
+    },
+    {
+      "author_login": "AdrianCurtin",
+      "quote": "Fixed by #10671, released in 9.10.1.",
+      "issue_number": 10630,
+      "issue_url": "https://github.com/parse-community/parse-server/issues/10630",
+      "outcome": "PR eksternalnya #10632 closed unmerged; issue diselesaikan dan di-merge lewat PR core mtrezza #10671 (self-merged), lalu AdrianCurtin menutup issue dengan merujuk PR tersebut. Reporter-fix yang digantikan core, bukan claim sukses."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu claim/assignment: di sampel tidak ada satu pun ASSIGNED; bot hanya menyarankan PR dengan failing test, jadi langsung kerjakan PR pertamanya dan tautkan 'Closes #N' sesuai template PR repo ini.",
+    "Kirim satu PR yang utuh dan selesai dalam satu perubahan: mtrezza secara eksplisit menolak PR setengah jadi untuk MongoDB 9 ('must be added in single PR, not half-added across various PR'), dan PR ga262 #10755/#10751 berakhir closed unmerged karenanya.",
+    "Sertakan failing test/spec yang mereproduksi issue sebagai bukti pembuka (sesuai saran bot parse-github-assistant di #10630/#10762); PR AdrianCurtin #10632 tetap tidak dipakai core, jadi reproduksi saja belum cukup tanpa satu PR yang lengkap dan siap merge.",
+    "Antisipasi PR eksternal dapat digantikan PR core dengan judul/deskripsi sejenis (#10632 digantikan #10671; #10701/#10702 kokokoXUY untuk umbrella #10681 digantikan #10704/#10708 mtrezza): jaga PR tetap hijau dan mutakhir, karena branch strict + dismiss_stale_reviews membuat PR yang tertinggal harus rebuild penuh (#10681).",
+    "Pantau penutupan oleh core dan label state:released: issue yang selesai lewat PR core ditutup mtrezza bersamaan dengan merge lalu dikomentari parseplatformorg saat rilis, bukan ditutup otomatis oleh PR kontributor eksternal."
+  ],
+  "caveats": [
+    "Sampel fallback: kesembilan label pemula menghasilkan 0 pada pencarian ulang setelah retry 403 (secondary rate limit di awal sesi), sehingga 20 closed terbaru overall dipakai; sampel ini tidak mewakili cohort beginner dan confidence diturunkan menjadi medium-low.",
+    "Skew sampel: 19 dari 20 issue terbaru didominasi issue/sub-issue core mtrezza pada Sep-Nov 2026 yang ia selesaikan sendiri, ditambah #942 (2016, ter-update 2026) dan #7705 (2021) yang necrobump; pola newcomer hampir tidak terwakili.",
+    "Status core disimpulkan dari authorAssociation MEMBER/CONTRIBUTOR dan perilaku self-merge/closer yang berulang (mtrezza), bukan dari daftar collaborator yang diverifikasi terpisah.",
+    "Cross-reference lintas repo dikecualikan sebagai bukti penyelesaian dalam repo ini (mis. Parse-SDK-JS #3173 dan parse-dashboard #3516 pada #10853/#10705); hanya PR ber-URL parse-community/parse-server/pull yang dihitung.",
+    "PR tanpa komentar claim apa pun (kokokoXUY #10701/#10702) dicatat sebagai upaya PR-first yang closed unmerged di narrative, tetapi tidak dimasukkan ke failed_claims karena tidak ada kutipan komentar issue dari autornya untuk diverifikasi."
+  ]
+}

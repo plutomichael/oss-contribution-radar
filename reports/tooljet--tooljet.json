@@ -1,0 +1,268 @@
+{
+ "version": 4,
+ "repo": "ToolJet/ToolJet",
+ "sample_scope": "Pencarian Search API untuk is:issue is:closed pada 2026-12-13 dengan sort updated desc per label beginner: hanya label 'good first issue' menghasilkan issue (30 item pada per_page=30), sedangkan good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, dan help wanted masing-masing 0. Karena labelled >=8, diambil 20 issue labelled terbaru berdasarkan updated_at; rentangnya melebar dari 2022 sampai 2026 karena issue lama terangkat oleh komentar/timeline terbaru. Semua komentar issue, event timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-referenced dibaca; PR yang hanya disebut di komentar tanpa cross-reference (10619, 10688, 11695, 11659, 12930) diambil terpisah, dan halaman kedua timeline diperiksa untuk issue bertanda >100 event (11044, 11798, 11552, 9204).",
+ "sampled_issue_numbers": [
+  11044,
+  2372,
+  7784,
+  11797,
+  6909,
+  6302,
+  11798,
+  10743,
+  10612,
+  6569,
+  6458,
+  11432,
+  11552,
+  10700,
+  10564,
+  9204,
+  10674,
+  11656,
+  10322,
+  10968
+ ],
+ "confidence": "medium",
+ "narrative": "Pola dominannya adalah antrean klaim yang dikunci satu assigner de facto, bukan PR bebas: komentar klaim singkat kepada PriteshKiri (atau tejakummarikuntla/shubh22/withshubh pada issue lama) dijawab dengan ASSIGNED eksplisit dan syarat CLA serta deadline 3-7 hari, lalu pengklaim lain ditolak dengan instruksi mencari label community contribution. Jalur ini keras tetapi rapuh: banyak issue berputar 3-5 assignee karena 'Unassigning due to lack of progress' (11044 therurouni->pcgit7->Ghanasree->bala0406; 11552 GovardhaneNitin->Ananmayd->naga1914->Yunus96->dennies-333; 10700 maxdiplogit->vikashsprem->mayank1236->DecoderRony; 11797 neelpatel19->FurquanAnwer), dan hanya assignee terakhir yang bertahan yang PR-nya akhirnya di-merge eksternal. Membuka PR sebelum assign ditegur berulang (DSY4444 di 6909, anku909 di 10612, GovardhaneNitin di 11552, Gowtz di 10743) dan PR semacam itu umumnya closed tanpa merge, kecuali ditoleransi satu kali secara eksplisit (SRIKARREDDY-dotorg di 10612: 'Were approving the PR this time'). Ada juga penyelesaian tanpa klaim yang dapat ditelusur: mslourens langsung merged PR 2406 untuk 2372 dengan 0 komentar, samiralibabic merged PR 7868 untuk 7784 padahal yang di-assign adalah lone-wolf45, dan akun terhapus 'ghost' merged PR 6383/6575/6578 serta duplikat 7880 setelah issue tutup; ketiganya tidak dihitung sebagai successful_claims karena tidak ada komentar klaim dari penulis PR (kecuali ghost di 6302). Merge lambat berminggu-minggu sampai berbulan-bulan setelah PR (shivankkunwar 11225 dibuat 2024-11-06 merged 2025-03-12; Dante-Nephilim 12696 dibuat 2025-04-24 merged 2025-09-05) dan penutupan issue adalah event terpisah oleh maintainer, kadang berminggu-minggu setelah merge atau justru karena fix internal/obsolete (10674 'fixed internally', 6909 dan 11798 ditutup karena UI berubah/fixed in component revamp). Reporter yang mengklaim sendiri tidak berhasil di sampel ini (Mudit-Jxin7 di 10612 dan ishsarin di 11432 sama-sama di-unassign tanpa merge). Template community (GrowwithNaveen) mengikuti jalur siklus deployment terpisah: persetujuan reporter tidak sama dengan merge, terbukti PR 9564 yashrajbothra dan PR 11659 bala0406 closed tanpa merged. Tidak ada bot sebagai resolver dalam sampel; pull[bot] hanya muncul sebagai actor referenced.",
+ "how_take": {
+  "claim": "Klaim harus berupa komentar singkat yang menyebut assigner (umumnya PriteshKiri) dan menunggu balasan; antrean klaim menumpuk dalam hitungan menit (10968: lima klaim pada 2024-10-15 sebelum satu yang pertama di-assign; 11044: belasan klaim berulang bertahun-tahun). Klaim kedua selalu dijawab 'already been assigned' dan diarahkan ke label community contribution, bukan antrean resmi, kecuali pemohon menunggu di komentar dan di-reassign setelah assignee sebelumnya di-unassign (monyishh di 10564, shivankkunwar di 10322).",
+  "assign": "Assign adalah gerbang utama dan sepenuhnya manual oleh maintainer/CONTRIBUTOR (PriteshKiri mendominasi sampel, didahului tejakummarikuntla, shubh22, withshubh, karan-rathod-316 untuk template), disertai pesan template: sign CLA after submitting your PR dan complete dalam 3, 5, atau 7 hari. Tanpa ASSIGNED, kontributor berulang kali ditegur untuk tidak mulai/PR dulu. Assign tidak stabil: maintainer meng-unassign karena lack of progress setelah ping berulang, dan slot diberikan ke penanya berikutnya di thread yang sama.",
+  "pr": "PR yang berhasil umumnya dibuka assignee yang sedang aktif setelah assign, lalu maintainer membalas terima kasih dan meminta menunggu review; tetapi PR sebelum assign atau tanpa tautan di issue berisiko ditutup tanpa merge (6981, 10613, 11581, 10750, 11824) dan pengecualian hanya dinyatakan eksplisit satu kali (10612, 11552). PR yang hanya disebut dengan nomor di komentar tanpa cross-reference tetap bisa merged (10688 monyishh, 11695 himanshudube97) setelah maintainer meminta tautannya. Beberapa PR merged tidak berasal dari assignee sama sekali (2406, 7868, 6383, 6575, 6578).",
+  "close": "Issue ditutup oleh maintainer/reporter dalam event CLOSED terpisah, sering berminggu-minggu setelah PR merged (11895 merged 2025-03-11, issue 11797 baru closed 2025-03-24; 11474 merged 2025-03-10, issue 10612 closed 2025-03-24) dan kadang ditutup tanpa merge apa pun karena sudah obsolete/fixed internally (6909, 10674, 11798, 9204). Penutupan oleh core/merger (gsmithun4, kavinvenkatachalam, johnsoncherian, Navaneeth-pk, adishM98) tidak dihitung sebagai jalur kontributor."
+ },
+ "successful_claims": [
+  {
+   "author_login": "FurquanAnwer",
+   "quote": "Can I raise PR @PriteshKiri ? I have already fixed it in my local setup.",
+   "issue_number": 11797,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/11797",
+   "pr_number": 11895,
+   "pr_url": "https://github.com/ToolJet/ToolJet/pull/11895"
+  },
+  {
+   "author_login": "FurquanAnwer",
+   "quote": "I would like to take this issue.",
+   "issue_number": 10743,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/10743",
+   "pr_number": 10806,
+   "pr_url": "https://github.com/ToolJet/ToolJet/pull/10806"
+  },
+  {
+   "author_login": "SRIKARREDDY-dotorg",
+   "quote": "Hi @PriteshKiri I would like to take this up, could you please assign me to this ?",
+   "issue_number": 10612,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/10612",
+   "pr_number": 11474,
+   "pr_url": "https://github.com/ToolJet/ToolJet/pull/11474"
+  },
+  {
+   "author_login": "dorkydhruv",
+   "quote": "Please assign.",
+   "issue_number": 10968,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/10968",
+   "pr_number": 10987,
+   "pr_url": "https://github.com/ToolJet/ToolJet/pull/10987"
+  },
+  {
+   "author_login": "shivankkunwar",
+   "quote": "this issue  still up for grabs?",
+   "issue_number": 10322,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/10322",
+   "pr_number": 11225,
+   "pr_url": "https://github.com/ToolJet/ToolJet/pull/11225"
+  },
+  {
+   "author_login": "DecoderRony",
+   "quote": "Hi @PriteshKiri,\nI would like to work on this issue.",
+   "issue_number": 10700,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/10700",
+   "pr_number": 12865,
+   "pr_url": "https://github.com/ToolJet/ToolJet/pull/12865"
+  },
+  {
+   "author_login": "Dante-Nephilim",
+   "quote": "@PriteshKiri, can I work on this?",
+   "issue_number": 11432,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/11432",
+   "pr_number": 12696,
+   "pr_url": "https://github.com/ToolJet/ToolJet/pull/12696"
+  },
+  {
+   "author_login": "monyishh",
+   "quote": "hello,\r\ni will be happy to solve this issue.",
+   "issue_number": 10564,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/10564",
+   "pr_number": 10688,
+   "pr_url": "https://github.com/ToolJet/ToolJet/pull/10688"
+  },
+  {
+   "author_login": "himanshudube97",
+   "quote": "@PriteshKiri Can I work on this issue?",
+   "issue_number": 11656,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/11656",
+   "pr_number": 11695,
+   "pr_url": "https://github.com/ToolJet/ToolJet/pull/11695"
+  },
+  {
+   "author_login": "ghost",
+   "quote": "May I take this?",
+   "issue_number": 6302,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/6302",
+   "pr_number": 6383,
+   "pr_url": "https://github.com/ToolJet/ToolJet/pull/6383"
+  }
+ ],
+ "failed_claims": [
+  {
+   "author_login": "therurouni",
+   "quote": "Hii @GrowwithNaveen .I would like to work on this.Can u assign me this?",
+   "issue_number": 11044,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/11044",
+   "outcome": "Di-assign 2024-10-22, lalu di-unassign 2024-11-04 karena tidak ada progres/PR; thread kemudian beralih ke pcgit7, Ghanasree, dan bala0406."
+  },
+  {
+   "author_login": "pcgit7",
+   "quote": "Hi @PriteshKiri ,  I came across this issue and would love to work on it as a first-time contributor.",
+   "issue_number": 11044,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/11044",
+   "outcome": "Di-assign 2024-11-25, meng-unassign diri sendiri 2024-12-01 tanpa PR."
+  },
+  {
+   "author_login": "bala0406",
+   "quote": "Hi @PriteshKiri. Can I work on this issue? It looks like the last assignee is inactive.",
+   "issue_number": 11044,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/11044",
+   "outcome": "Di-assign 2024-12-15 dan reporter GrowwithNaveen menyebut aplikasi 'looks good' untuk deployment, tetapi PR template 11659 closed tanpa merged; issue baru closed shubh22 pada 2026-10-12."
+  },
+  {
+   "author_login": "neelpatel19",
+   "quote": "Hey @abulka  @PriteshKiri  would love to work on this",
+   "issue_number": 11797,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/11797",
+   "outcome": "Di-assign 2025-01-17, di-unassign 2025-01-27 karena lack of progress; slot diberikan ke FurquanAnwer yang kemudian merged PR 11895."
+  },
+  {
+   "author_login": "dchobarkar",
+   "quote": "Hi there,\r\n\r\nI would like to work on this issue. Could you please assign it to me?\r\n\r\nThank you!\r\nDarshan",
+   "issue_number": 10564,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/10564",
+   "outcome": "Di-assign 2024-08-05, di-unassign 2024-08-26 karena lack of progress; monyishh yang sebelumnya ditolak kemudian di-assign dan merged PR 10688."
+  },
+  {
+   "author_login": "DSY4444",
+   "quote": "can someone assign this issue to me? I would like to work on it",
+   "issue_number": 6909,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/6909",
+   "outcome": "Membuka PR 6981 sebelum assign lalu ditegur; PR closed tanpa merged. Abhii-Agarwal09 kemudian di-assign tanpa PR, dan issue akhirnya ditutup RudraPratik30 pada 2026 karena fitur Local Data Source sudah tidak ada."
+  },
+  {
+   "author_login": "prabhjotlamba1655",
+   "quote": "Hi,\r\n\r\nI would like to work on this issue, I have a fairly good idea where the change should go.\r\n\r\nThank you",
+   "issue_number": 6569,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/6569",
+   "outcome": "Mengklaim tanpa ASSIGNED/PR; issue diselesaikan merged PR 6575 oleh akun terhapus ghost, sehingga klaim ini tidak berujung."
+  },
+  {
+   "author_login": "Zopsss",
+   "quote": "hey @Prasad-mutnale are you still working on this issue? If not, can you assign it to me?",
+   "issue_number": 6458,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/6458",
+   "outcome": "Di-assign 2023-05-28 setelah Prasad-mutnale melepas, lalu di-unassign 2023-06-01; merged PR 6578 berasal dari ghost, bukan Zopsss."
+  },
+  {
+   "author_login": "Mudit-Jxin7",
+   "quote": "If this issue is valid , can I work on this",
+   "issue_number": 10612,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/10612",
+   "outcome": "Reporter sekaligus assignee pertama; PR 10619 closed tanpa merged 2024-11-29 dan ia di-unassign karena lack of progress, digantikan SRIKARREDDY-dotorg."
+  },
+  {
+   "author_login": "GuntreddyHemanth",
+   "quote": "Hey @PriteshKiri can I work on this, please assign it to me !",
+   "issue_number": 11798,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/11798",
+   "outcome": "Di-assign dan membuka PR 11901 dengan 1888 changed files yang closed tanpa merged; Dante-Nephilim mengambil alih, tetapi PR 12369-nya juga masih open saat issue ditutup johnsoncherian dengan alasan fixed in component revamp."
+  },
+  {
+   "author_login": "ishsarin",
+   "quote": "Hi, I would like to work on this issue, please assign",
+   "issue_number": 11432,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/11432",
+   "outcome": "Reporter sekaligus assignee tanggal 2025-02-21; PR 12140 tidak merged dan ia di-unassign 2025-04-07, digantikan codebyNJ lalu Dante-Nephilim."
+  },
+  {
+   "author_login": "codebyNJ",
+   "quote": "@PriteshKiri \nYes, I would work on this issue. Could you assign it to me?",
+   "issue_number": 11432,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/11432",
+   "outcome": "Di-assign 2025-04-08 tetapi menyatakan setup Docker terlalu besar/tidak selesai; Dante-Nephilim mengambil alih dan merged PR 12696."
+  },
+  {
+   "author_login": "dennies-333",
+   "quote": "@PriteshKiri Hi, if possible i would like to work on this next.",
+   "issue_number": 11552,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/11552",
+   "outcome": "Giliran kelima setelah GovardhaneNitin, Ananmayd, naga1914, Yunus96; PR 12930 masih open/tidak merged saat issue closed GrowwithNaveen 2025-08-18, dan maintainer sempat menyatakan PR-nya terlewat karena tidak ter-link."
+  },
+  {
+   "author_login": "IWang20",
+   "quote": "Hi, are there any prerequisites needed to be assigned to an issue?\r\nIf not, can I be assigned to this?",
+   "issue_number": 10674,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/10674",
+   "outcome": "Di-assign lalu PR 10800 closed tanpa merged; di-unassign karena lack of progress pada 2024-11-26."
+  },
+  {
+   "author_login": "Aspireve",
+   "quote": "Heyy Hi!! @RudraPratik30,\r\nCould I work on this",
+   "issue_number": 10674,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/10674",
+   "outcome": "Pengganti IWang20; PR 11482 closed tanpa merged dan PriteshKiri menutup issue dengan alasan sudah fixed internally."
+  },
+  {
+   "author_login": "VishalMCF",
+   "quote": "@nechalmaggon @PriteshKiri \r\n\r\nCan you please assign this to me?",
+   "issue_number": 10322,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/10322",
+   "outcome": "PR 10465 dibuka sebelum/sesudah assign awal lalu closed tanpa merged; ia di-unassign 2024-11-04 dan shivankkunwar merged PR 11225."
+  },
+  {
+   "author_login": "adityarawat007",
+   "quote": "Hello @GrowwithNaveen  can you please assign this Issue to me",
+   "issue_number": 9204,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/9204",
+   "outcome": "Di-assign 2024-04-03 untuk template, meminta dialihkan ke orang lain pada 2024-04-14 tanpa PR."
+  },
+  {
+   "author_login": "yashrajbothra",
+   "quote": "Hey @karan-rathod-316 little new to this repo. Can I get my hands dirty starting with this issue?",
+   "issue_number": 9204,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/9204",
+   "outcome": "Di-assign dan membuka PR template 9564; reporter menyetujui untuk siklus deployment berikutnya, tetapi PR closed tanpa merged dan issue dinyatakan no longer active pada 2025-06-30."
+  },
+  {
+   "author_login": "maxdiplogit",
+   "quote": "Hey @PriteshKiri \r\nI would like to work on this issue, if its still available :smile:",
+   "issue_number": 10700,
+   "issue_url": "https://github.com/ToolJet/ToolJet/issues/10700",
+   "outcome": "Di-assign; PR 10750 closed tanpa merged dan di-unassign karena lack of progress. Penerusnya vikashsprem mengundurkan diri dan mayank1236 PR 11824 juga closed tanpa merged sebelum DecoderRony berhasil."
+  }
+ ],
+ "steps": [
+  "Klaim hanya kepada assigner yang sedang menangani label itu (di sampel era 2024-2026 terutama PriteshKiri; era 2023 tejakummarikuntla/shubh22) dengan satu komentar singkat, lalu berhenti: jangan mulai atau membuka PR sebelum ASSIGNED muncul, karena PR mendahului assign (6981, 10613, 11581) ditegur dan umumnya closed tanpa merged.",
+  "Patuhi deadline 3-7 hari yang ditulis dalam pesan assign dan kirim update progres sebelum maintainer mengejar: pola unassign 'lack of progress' adalah penyebab kegagalan terbanyak (11797, 10564, 10674, 11432, 11552), dan slotnya langsung diberikan ke penanya berikutnya di thread yang sama.",
+  "Tautkan PR secara eksplisit di issue (tautan pull atau Fixes #issue): PR yang hanya diklaim sudah dibuka tanpa link membuat maintainer salah satu menyatakan terlewat (dennies-333 di 11552), sedangkan monyishh/himanshudube97 diminta menautkan PR 10688/11695 sebelum review.",
+  "Selesaikan CLA setelah PR sesuai pesan assign ToolJet, lalu rawat PR berbulan-bulan: merge eksternal yang berhasil tetap menunggu 1-5 bulan (11225, 12696, 11895) hanya dengan follow-up sopan berisi tautan PR, bukan dengan membuka PR duplikat (duplikat SoloDevAbu 11995 dan Himanshu3141 11685 untuk 11656 sama-sama closed tanpa merged).",
+  "Untuk issue template/community dari GrowwithNaveen, bedakan persetujuan deployment dari merge: siapkan aplikasi sesuai wireframe dan ToolJet Database, tetapi PR 9564 dan 11659 membuktikan template yang disetujui pun dapat closed tanpa merged menunggu siklus deployment, jadi konfirmasi siklus dan tempat submit resmi sebelum menghabiskan pengerjaan penuh.",
+  "Jangan meniru pengecualian sekali jalan: SRIKARREDDY-dotorg dan GovardhaneNitin dinyatakan 'approving the PR this time' untuk PR sebelum assign, tetapi perlakuan yang sama tidak diberikan ke DSY4444, anku909, atau Gowtz pada issue lain."
+ ],
+ "caveats": [
+  "Sampel 'newest ~20 by updated desc' menyeret issue tua (2372, 6302, 6458, 6569, 6909, 7784) yang terangkat oleh aktivitas terbaru, sehingga pola assigner berubah antar era (tejakummarikuntla/shubh22/withshubh pada 2023, PriteshKiri mendominasi 2024-2026) dan tidak boleh dibaca sebagai kecepatan penanganan saat ini.",
+  "Akun 'ghost' adalah akun terhapus/terganti nama: PR 6383/6575/6578/7880 yang merged atas namanya tidak semuanya dapat disambungkan ke komentar klaim orang yang sama, sehingga hanya ghost di 6302 ('May I take this?') yang dimasukkan sebagai successful_claims; pemenang tanpa klaim mslourens (2372) dan samiralibabic (7784) sengaja dikeluarkan dari daftar itu tetapi dicatat di narrative.",
+  "Beberapa PR tidak muncul sebagai cross-reference timeline dan hanya diketahui dari komentar atau pencarian author (10619, 10688, 11695, 11659, 12930); pencarian author untuk DecoderRony di 11798 menghasilkan 0 PR, sejalan dengan tidak adanya PR darinya di timeline.",
+  "Timeline issue dengan >100 event (11044, 11798, 11552, 9204) dibaca sampai halaman kedua untuk event CLOSED/ASSIGNED terakhir; komentar akibatnya lengkap per_page=100 dan tidak ada issue sampel yang melampaui 100 komentar.",
+  "Resolver core (PriteshKiri sebagai assigner, serta merger gsmithun4, kavinvenkatachalam, johnsoncherian, Navaneeth-pk, adishM98, shubh22) dikeluarkan dari successful/failed claims; keberhasilan dihitung hanya dari penulis PR eksternal yang komentar klaimnya terbaca verbatim.",
+  "Tidak ditemukan bot sebagai pengambil issue atau merger dalam sampel; satu-satunya kemunculan pull[bot] adalah actor referenced pada PR merged 11225."
+ ]
+}

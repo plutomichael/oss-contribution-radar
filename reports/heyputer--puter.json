@@ -1,0 +1,160 @@
+{
+  "version": 4,
+  "repo": "HeyPuter/puter",
+  "sample_scope": "beginner-labelled closed (per-label Search API merged, deduped, newest 20 by updated desc): labels=['good first issue','good-first-issue','beginner-friendly','beginner','easy','easy pickings','first-timers-only','starter','help wanted']; combined OR query parse returned 0 so per-label queries used; merged deduped unique=118 from newest 100 per label; newest 20 by updated desc read in full (issue+all comments+timeline+cross-ref PRs). Labels present in repo actually found: 'good first issue' (247 closed) and 'help wanted' (220 closed); other searched labels 0.",
+  "sampled_issue_numbers": [
+    4329,
+    4346,
+    4228,
+    3638,
+    3379,
+    3409,
+    3649,
+    3601,
+    3334,
+    3519,
+    3561,
+    3558,
+    3323,
+    3408,
+    3284,
+    3333,
+    3283,
+    3287,
+    3297,
+    3132
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan BUKAN claim->assign yang rapi, melainkan balapan PR-first tanpa klaim: pada 6 dari 20 isu PR yang di-merge ditulis kontributor yang tidak pernah berkomentar klaim di isu — mahilsaily306-max #4329 (PR #4392 merged Salazareo setelah PR #4389 miliknya sendiri closed unmerged), rasadregmi #4346 (PR #4384 merged; pesaingnya mahilsaily306-max #4393 dan rasadregmi#4398 closed unmerged, lalu dafili #4411 juga merged sesudahnya), kunaaaalcodes #4228 (PR #4243), MannXo #3561 (PR #3575 mengalahkan PR senyap rowin-C #3577), Yashwarhade8010 #3558 (PR #3589 mengalahkan pengklaim floze-the-genius), dan MFA-G #3287 (PR #3288 mengalahkan alexbinary #3290). Jalur klaim eksplisit tetap ada dan berhasil pada #3649 (Leanderroshan07: klaim, diassign Salazareo, PR #3665 merged), #3379 (rowin-C: klaim 'can i pick this up ?', diassign, tetapi PR-PR pesaing #3468/#3530/#3811 closed unmerged dan PR rowin-C #3934 baru merged berminggu-minggu kemudian setelah soal CLA), dan #3638 (rupanjana15: klaim, diassign, mengumumkan PR #3845 yang merged oleh Salazareo 2026-09-28, meski isu lalu ditutup linear[bot] sebagai not_planned pada 2026-10-06). Klaim tanpa assign juga berhasil: Devblaze14 #3283 (PR #3309 merged ProgrammerIn-wonderland tanpa event ASSIGNED), rowin-C #3323 (pengumuman PR #3378 merged, tanpa assign), Aaryan-Dadu #3132 (mengumumkan PR #3178 dan baru meminta assign di komentar yang sama; isu semula self-assign ProgrammerIn-wonderland yang menyatakan terbuka untuk komunitas). Reporter-fix terbaca jelas: MrBobertus melaporkan #3297 lalu mengirim patch sendiri PR #3307 yang merged Salazareo (assign ke MrBobertus justru tercatat tepat sebelum penutupan/merge), dan reynaldichernando pada #3333 membuka lalu meng-merge sendiri isunya lewat PR #3336 (di-merge Salazareo); pada #3561 reporter weiwenying memasok kode workaround lengkap di badan isu dan MannXo yang mengimplementasikan PR-nya. Core self-merge yang disingkirkan dari successful_claims: ProgrammerIn-wonderland #3408 (PR #3422 self-merged, membatalkan PR eksternal Rajeev91691 #3410 yang closed unmerged) dan 404oops #3409 (PR #3815 self-merged, 'Supersedes #3514'). Klaim gagal nyata ada tujuh pola: kalah assign (#3638 sumo-07), ditunda maintainer (#3409 Ayush7614), di-unassign lalu digantikan core (#3409 Iyamokuma, #3334 tarunsaini04, #3519 dileep812 — pengalihan oleh linear[bot] ke 404oops), diarahkan ke isu lain karena tim sedang mengerjakan (#3284 omb-11), dan kalah balapan PR senyap (#3558 floze-the-genius). Isu #3601 adalah pengecualian diagnostik: MannXo mengklaim ('I can pick this up. Is it available?'), tidak di PR-kan di isu itu, tetapi membuktikan isu sama dengan #3561 yang sudah diperbaiki PR MannXo #3575 di main; reporter membangun dari main, berhasil login, MannXo meminta penutupan, Salazareo menutup sambil berjanji memotong release baru.",
+  "how_take": {
+    "claim": "Klaim berupa komentar pendek ber-tag maintainer/reporter ('Hi, I'd like to work on this issue. Could you please assign it to me?' Leanderroshan07 #3649; 'can i pick this up ?' rowin-C #3379), kadang langsung dibalas 'assigned!' (tarunsaini04 #3334 oleh reynaldichernando, dileep812 #3519 oleh Salazareo). Tetapi jalur terbanyak di sampel justru tanpa klaim: kontributor langsung membuka PR yang merujuk isu, dan PR senyap yang merged pertama yang memenangkan isu (#4329/#4392, #4346/#4384, #4228/#4243, #3561/#3575, #3558/#3589, #3287/#3288). Klaim bisa kalah oleh klaim lain di hari sama (#3638 sumo-07 sesudah rupanjana15) atau oleh PR senyap yang muncul kemudian (#3558).",
+    "assign": "Assign bersifat opsional, tidak konsisten, dan sering datang belakangan atau tidak sama sekali. Event ASSIGNED terbaca hanya pada subset: Salazareo mengassign rupanjana15 (#3638), rowin-C (#3379), Leanderroshan07 (#3649), dileep812 (#3519), dan MrBobertus (#3297, tepat sebelum merge); reynaldichernando mengassign tarunsaini04 (#3334); ProgrammerIn-wonderland mengassign Iyamokuma (#3409) lalu hak itu berpindah. Sebaliknya Devblaze14 (#3283), rowin-C (#3323), Aaryan-Dadu (#3132), MannXo (#3561) dan semua pemenang senyap tidak pernah diassign. Pengassign yang terlambat/stale bisa di-unassign linear[bot] dan dialihkan ke 404oops (#3334, #3519; juga #3409) sehingga assign awal bukan jaminan akan menyelesaikan isu.",
+    "pr": "PR pemenang umumnya kecil, satu area, menyebut Fixes/Closes #nomor dan di-merge orang lain (hampir selalu Salazareo, sekali ProgrammerIn-wonderland untuk Devblaze14 #3309): pola model provider AI meniru entri tetangga (Ideogram 4.0 pada pola together/models.ts yang dirujuk badan isu #3283; pembaruan model string docs #3558), perbaikan GUI start-menu (#4228), dan perbaikan self-host shell/docs (install.sh #4346, s3-init CORS #3379, subdomain offset #3561, Caddy #3323). Balapan PR adalah norma: #3379 punya empat PR pesaing closed-unmerged sebelum PR rowin-C #3934 merged; #4346 dan #4329 bahkan penulis yang sama mengirim PR kedua setelah PR pertamanya ditutup. Hambatan nyata yang terbaca: PR #3811 di #3379 dikomentari Salazareo 'closed your PR just cuz of missing CLA' (rowin-C menjawab PR itu bukan miliknya lalu membuka PR sendiri). Core self-merge (#3408 ProgrammerIn-wonderland PR #3422; #3409 404oops PR #3815) membatalkan PR eksternal yang sudah ada.",
+    "close": "Penutupan yang bersih terjadi pada detik yang sama dengan merge: closed_at isu = merged_at PR pemenang dan aktor penutup adalah merger (Salazareo pada #4329/#4392, #4346/#4384, #4228/#4243, #3649/#3665, #3561/#3575, #3558/#3589; ProgrammerIn-wonderland pada #3283/#3309; reynaldichernando pada #3287/#3288). Jalur lain: linear[bot] menutup isu tanpa PR merged pada timeline (#3519 completed, #3284 completed dari kerja internal daniel.salazar via Linear, #3638 not_planned delapan hari setelah PR #3845 rupanjana15 sebenarnya merged, #3334 not_planned setelah dinyatakan unfeasible), close/reopen cepat oleh linear[bot] (#3334), dan penutupan manual Salazareo pada isu diagnostik #3601 yang merujuk perbaikan di isu lain (#3561/#3575) sambil menunggu release."
+  },
+  "successful_claims": [
+    {
+      "author_login": "rupanjana15",
+      "quote": "Hi, I would like to explore and try fixing this issue",
+      "issue_number": 3638,
+      "issue_url": "https://github.com/HeyPuter/puter/issues/3638",
+      "pr_number": 3845,
+      "pr_url": "https://github.com/HeyPuter/puter/pull/3845"
+    },
+    {
+      "author_login": "rowin-C",
+      "quote": "can i pick this up ?",
+      "issue_number": 3379,
+      "issue_url": "https://github.com/HeyPuter/puter/issues/3379",
+      "pr_number": 3934,
+      "pr_url": "https://github.com/HeyPuter/puter/pull/3934"
+    },
+    {
+      "author_login": "Leanderroshan07",
+      "quote": "Hi, I'd like to work on this issue. Could you please assign it to me?",
+      "issue_number": 3649,
+      "issue_url": "https://github.com/HeyPuter/puter/issues/3649",
+      "pr_number": 3665,
+      "pr_url": "https://github.com/HeyPuter/puter/pull/3665"
+    },
+    {
+      "author_login": "rowin-C",
+      "quote": "I've submitted a PR for this — #3378 — and would appreciate a review when you get a chance. Thanks!",
+      "issue_number": 3323,
+      "issue_url": "https://github.com/HeyPuter/puter/issues/3323",
+      "pr_number": 3378,
+      "pr_url": "https://github.com/HeyPuter/puter/pull/3378"
+    },
+    {
+      "author_login": "Devblaze14",
+      "quote": "Hi! I'd like to work on this issue.",
+      "issue_number": 3283,
+      "issue_url": "https://github.com/HeyPuter/puter/issues/3283",
+      "pr_number": 3309,
+      "pr_url": "https://github.com/HeyPuter/puter/pull/3309"
+    },
+    {
+      "author_login": "MrBobertus",
+      "quote": "just took a peek and submitted a quick patch to sever those database links. check out the pull request here: #3307",
+      "issue_number": 3297,
+      "issue_url": "https://github.com/HeyPuter/puter/issues/3297",
+      "pr_number": 3307,
+      "pr_url": "https://github.com/HeyPuter/puter/pull/3307"
+    },
+    {
+      "author_login": "Aaryan-Dadu",
+      "quote": "Hi @ProgrammerIn-wonderland, I've opened PR #3178 to address this.",
+      "issue_number": 3132,
+      "issue_url": "https://github.com/HeyPuter/puter/issues/3132",
+      "pr_number": 3178,
+      "pr_url": "https://github.com/HeyPuter/puter/pull/3178"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "sumo-07",
+      "quote": "Hey i would like to work on this issue , if you could assign it to me?",
+      "issue_number": 3638,
+      "issue_url": "https://github.com/HeyPuter/puter/issues/3638",
+      "outcome": "Tidak diassign: rupanjana15 lebih dulu mengklaim dan diassign Salazareo pada 2026-09-10; sumo-07 berkomentar setelahnya di hari yang sama tanpa event ASSIGNED."
+    },
+    {
+      "author_login": "Ayush7614",
+      "quote": "I'd like to take this one.",
+      "issue_number": 3409,
+      "issue_url": "https://github.com/HeyPuter/puter/issues/3409",
+      "outcome": "Ditieunda: Salazareo menjawab tim masih menormalisasi input/output AI lintas provider sehingga 'probably can't grab this immediately'; tidak ada assign/PR darinya, isu kemudian diselesaikan PR core #3815."
+    },
+    {
+      "author_login": "Iyamokuma",
+      "quote": "Hi! I'd like to work on this issue. Could you please assign it to me?",
+      "issue_number": 3409,
+      "issue_url": "https://github.com/HeyPuter/puter/issues/3409",
+      "outcome": "Diassign ProgrammerIn-wonderland dan membuka PR #3514, tetapi PR itu closed unmerged 2026-08-25, ia di-unassign, lalu 404oops diassign dan self-merge PR #3815 yang menyatakan 'Supersedes #3514'."
+    },
+    {
+      "author_login": "tarunsaini04",
+      "quote": "I would love to pick this up. Could you please assign this issue to me?",
+      "issue_number": 3334,
+      "issue_url": "https://github.com/HeyPuter/puter/issues/3334",
+      "outcome": "Diassign reynaldichernando ('assigned!') dan membuka PR #3344, tetapi PR closed unmerged; linear[bot] meng-unassign-nya dan mengassign 404oops, isu ditutup not_planned setelah 404oops menyatakan integrasi 'unfeasible'."
+    },
+    {
+      "author_login": "dileep812",
+      "quote": "Hi, I would like to work on this issue.",
+      "issue_number": 3519,
+      "issue_url": "https://github.com/HeyPuter/puter/issues/3519",
+      "outcome": "Diassign Salazareo dan membuka PR #3544 keesokan harinya, tetapi PR closed unmerged; linear[bot] meng-unassign dileep812 ke 404oops dan menutup isu completed tanpa PR merged pada timeline."
+    },
+    {
+      "author_login": "omb-11",
+      "quote": "Hi! I'd be interested in helping with this issue.",
+      "issue_number": 3284,
+      "issue_url": "https://github.com/HeyPuter/puter/issues/3284",
+      "outcome": "Ditolak sopan: reynaldichernando menjawab 'the team is currently working on this issue'; tidak ada assign/PR, diskusi internal berjalanvia linear[bot] dari daniel.salazar dan isu ditutup linear[bot] completed."
+    },
+    {
+      "author_login": "floze-the-genius",
+      "quote": "I can take this.",
+      "issue_number": 3558,
+      "issue_url": "https://github.com/HeyPuter/puter/issues/3558",
+      "outcome": "Klaim diikuti PR #3559 beberapa menit kemudian, tetapi PR itu closed unmerged; PR senyap Yashwarhade8010 #3589 yang di-merge Salazareo lebih dulu menutup isu — klaim kalah balapan PR."
+    }
+  ],
+  "steps": [
+    "Sebelum klaim, periksa cross-reference/timeline isu secara manual: balapan PR senyap adalah pola dominan di repo ini (#3379 memiliki PR #3468/#3530/#3811 sebelum PR pemenang; #3558 pengklaim kalah oleh PR senyap #3589). Jika sudah ada PR terbuka yang masuk akal, jangan klaim ulang — pilih isu lain.",
+    "Klaim pendek yang men-tag pengassign yang terbaca aktif (Salazareo untuk isu good-first/help-wanted; pola sukses: Leanderroshan07 #3649, rowin-C #3379) DAN langsung siapkan PR di hari yang sama: floze-the-genius membuka PR beberapa menit setelah klaim tetapi tetap kalah, Devblaze14 membuka PR pada hari yang sama dengan klaimnya. Klaim tanpa PR cepat terbukti tidak mengunci isu.",
+    "Selesaikan CLA sebelum membuka PR pertama — bukti langsung di #3379: Salazareo menutup PR karena 'missing CLA' dan meminta penulis menandatanganinya lalu reopen. Jangan bergantung pada assign sebagai pelindung: assign bisa dicabut linear[bot] dan dialihkan ke 404oops (#3334 tarunsaini04, #3519 dileep812, #3409 Iyamokuma).",
+    "Ikuti pola tetangga yang sudah merged untuk area yang sama, bukan desain baru: untuk model AI baru tiru entri provider lama pada models.ts yang dirujuk isu (contoh ideogram-3.0 -> 4.0 pada #3283/PR #3309, dengan catatan harga dari halaman Together); untuk self-host tiru perbaikan shell/docs yang sudah merged (check_docker di install.sh #4346, bucket CORS di s3-init docker-compose #3379, offset dari config.domain #3561).",
+    "Validasi dengan cara yang terbaca di PR pemenang repo ini: 'sh -n install.sh' dan 'docker compose config' untuk perubahan installer/s3-init, build docs 'npm run build' di src/docs untuk perubahan model string docs (#3558), dan uji GUI manual share/unshare tanpa refresh untuk indikator file picker (#3649). Cantumkan 'Fixes #nomor' dan hasil validasi itu di badan PR.",
+    "Jika isu sudah terdiagnosis sebagai duplikat perbaikan yang merged di main tetapi belum rilis (pola #3601 -> #3561/PR #3575), jangan membuka PR duplikat: dokumentasikan diagnosisnya di isu (MannXo membandingkan curl Host terhadap main), minta reporter memverifikasi build from main, lalu minta penutupan dengan alasan menunggu release."
+  ],
+  "caveats": [
+    "Query OR gabungan Search API untuk sembilan label mengembalikan total_count 0 (salah-parse), jadi pencarian dilakukan per-label lalu digabung dan dideduplikasi (118 unik dari 100 terbaru per label yang ditemukan); label yang benar-benar ada hanya 'good first issue' dan 'help wanted'. Urutan sampel adalah updated desc dari hasil gabungan itu, bukan sensus semua closed beginner-labelled.",
+    "Status 'core' disimpulkan secara perilaku dari timeline/komentar (siapa yang mengassign, me-merge PR sendiri, menutup via linear[bot] atas nama daniel.salazar, atau berkomentar sebagai tim), bukan dari daftar collaborator resmi: endpoint /collaborators/{user}/permission mengembalikan HTTP 403 untuk semua pengguna yang diperiksa. Karena itu 404oops dan reynaldichernando diperlakukan sebagai core/resolver internal berdasarkan perilaku itu (404oops self-merge #3815 dan menjadi penerima pengalihan linear[bot]; reynaldichernando mengassign orang lain dan melaporkan banyak isu internal), tetapi klasifikasi ini tidak terverifikasi resmi.",
+    "Pemenang PR senyap tanpa komentar klaim (mahilsaily306-max #4329, rasadregmi/dafili #4346, kunaaaalcodes #4228, MannXo #3561, Yashwarhade8010 #3558, MFA-G #3287) sengaja TIDAK dimasukkan ke successful_claims karena skema menuntut quote klaim verbatim; mereka dicatat di narrative/how_take sebagai pola dominan. successful_claims karenanya adalah subset jalur klaim-eksplisit, bukan daftar semua PR pemenang.",
+    "Dua PR hanya disebut di komentar tanpa event cross-referenced pada timeline (rupanjana15 menyebut PR #3845 di #3638; MrBobertus menyebut #3307 di #3297) sehingga keduanya diambil langsung dari endpoint pulls; PR #3514 (Iyamokuma) juga diambil dengan cara yang sama. Tanpa langkah ini #3638 akan salah terbaca sebagai klaim gagal.",
+    "Inkonsistensi status tercatat apa adanya: PR #3845 rupanjana15 merged 2026-09-28 tetapi isu #3638 ditutup linear[bot] sebagai not_planned pada 2026-10-06; pada #4346 dua PR berbeda merged (rasadregmi #4384 menutup isu, dafili #4411 merged sesudah direferensikan Salazareo) sehingga 'PR pemenang tunggal' tidak berlaku bersih di isu itu.",
+    "Quote dibatasi <=160 karakter dan pada klaim panjang dipotong pada batas kalimat verbatim (mis. tarunsaini04, Ayush7614, Aaryan-Dadu); logika klasifikasi sepenuhnya pembacaan semantik atas komentar/timeline/PR, bukan regex, dan tidak ada klaim yang dihitung dari sekadar menyebut nomor isu."
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "version": 4,
+  "repo": "tauri-apps/tauri",
+  "sample_scope": "Search API repo:tauri-apps/tauri is:issue is:closed per label beginner (sort updated desc, per_page 20): 'good first issue'=84, 'help wanted'=28, tujuh label lain ('good-first-issue','beginner-friendly','beginner','easy','easy pickings','first-timers-only','starter')=0. Deduped 40 issue, diambil 20 terbaru berdasarkan updated_at. Bukan fallback closed-overall karena labelled >=8. Per issue dibaca semua komentar, timeline (assigned/unassigned/closed/cross-referenced/reopened), assignees, dan detail PR cross-reference (termasuk repo eksternal bila ada).",
+  "sampled_issue_numbers": [
+    15408,
+    15330,
+    14544,
+    14422,
+    13790,
+    13779,
+    13670,
+    13459,
+    13318,
+    13287,
+    13159,
+    12674,
+    12273,
+    12139,
+    11993,
+    11976,
+    11626,
+    10608,
+    8588,
+    6421
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan dalam 20 issue terbaru berlabel beginner/help-wanted ini BUKAN klaim-assign-resmi: hanya 4 event assigned yang terbaca di timeline (#13779 ke mhbagheri-99 oleh FabianLars, #13670 ke Sky-walkerX lalu ke NaamuKim oleh FabianLars, #11626 ke ShigrafS oleh Legend-Master), dan assign sering tidak muncul sama sekali. Lebih banyak perbaikan kecil digabung lewat PR eksternal tanpa komentar klaim/assign — contoh asdolo #13790->PR #13810 (docs trafficLightPosition), kingsword09 #13159->PR #13236 (LSHandlerRank) dan #13287->PR #13294 (target dir di distDir), AprilNEA #12139->PR #13735 (npmignore), xeodus #12273->PR #13918 setelah PR #13908 gagal — lalu issue ditutup pada detik yang sama dengan merge oleh FabianLars/Legend-Master/lucasfernog. Klaim komentar yang berhasil memang ada dan berurutan rapi (mhbagheri-99, Sky-walkerX, NaamuKim, ShigrafS), tetapi jumlahnya minoritas. Kegagalan yang terbaca: klaim tanpa tindak lanjut (EliasLeguizamon123 #11976), klaim terlambat setelah PR orang lain ada (Akhil-Rawat #11626), PR yang ditutup karena maintainer menilai masalah upstream (sharmis-tp #15330), reproducer eksternal yang tidak merge (ZIXT233 #16089 terhadap #15408), dan PR docs Nix yang macet bertahun-tahun sebelum issue ditutup not_planned (#8588). Penutupan tanpa PR Tauri juga umum: reporter menutup sendiri (#13318 pathetic, #14422 cjc-dev setelah workaround komunitas), maintainer menutup karena sudah fixed di tempat lain/di luar repo (pentamassiv #6421 mengarah ke enigo-rs/enigo#510 yang merged di repo enigo; #11993 dirujuk ke PR #12759 nekename; #14544 dan #13459 tanpa komentar/PR tertaut di sampel), atau menutup sebagai selesai tanpa bukti PR di timeline. Bot hanya muncul sebagai cross-reference (coderabbitai[bot] di #8588), bukan pengambil klaim. Legend-Master pada #15408 adalah pengecualian core: ia menulis PR #15411, menjadi merged_by sendiri, dan issue tertutup bersamaan — dikeluarkan dari klaim sukses eksternal sesuai aturan core self-merge; FabianLars sebagai MEMBER yang menutup/menugaskan juga diperlakukan sebagai core resolver, bukan claimant.",
+  "how_take": {
+    "claim": "Dua jalur terbaca. (a) Komentar klaim pendek yang ditujukan ke maintainer/reporter (mis. 'Hey, can I work on this ?', 'Working on it', 'Could you assign it to me?') — kadang dibalas dan berujung assign, kadang tidak. (b) Jalur dominan: langsung membuka PR kecil yang merujuk issue tanpa klaim/assign sama sekali. Klaim terlambat setelah PR lain sudah ada terbukti percuma (#11626).",
+    "assign": "Assign bersifat opsional dan tidak konsisten: hanya #13779, #13670 (dua kali, setelah PR pertama dinyatakan incomplete lalu issue reopened/unassigned), dan #11626 yang terbaca assigned di sampel. Issue #12674 justru berjalan tanpa assign meski FabianLars menjawab 'Yes' dan memberi pointer file. Jangan menunggu assign sebagai syarat mulai, tetapi minta assign eksplisit bila ingin mengunci issue (#13670 NaamuKim).",
+    "pr": "PR merged umumnya kecil dan terarah ke satu crate/area CLI/bundler/API-JS/docs (crates/tauri-cli, bundler resources/RPM, WindowOptions docs, npm package files, --no-sign). Penulis eksternal (CONTRIBUTOR) mengirim, maintainer core yang merge. PR pertama bisa ditutup tanpa merge dan diganti PR kedua oleh penulis sama (#12273). PR yang menyasar masalah upstream/platform tanpa repro kuat mudah ditolak/ditutup maintainer (#15330).",
+    "close": "Penutupan hampir selalu menyertai merge: closed_at issue sama detik dengan merged_at PR, actor penutup adalah maintainer (FabianLars, Legend-Master, lucasfernog), bukan otomatis GitHub. Tanpa PR, issue bisa ditutup reporter sendiri, ditutup maintainer sebagai upstream-fixed/not_planned/already-resolved, atau dibiarkan lalu ditutup bertahun kemudian (#8588, #10608)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "mhbagheri-99",
+      "quote": "Working on it 🙂",
+      "issue_number": 13779,
+      "issue_url": "https://github.com/tauri-apps/tauri/issues/13779",
+      "pr_number": 13811,
+      "pr_url": "https://github.com/tauri-apps/tauri/pull/13811"
+    },
+    {
+      "author_login": "Sky-walkerX",
+      "quote": "Hey, can I work on this ?",
+      "issue_number": 13670,
+      "issue_url": "https://github.com/tauri-apps/tauri/issues/13670",
+      "pr_number": 13830,
+      "pr_url": "https://github.com/tauri-apps/tauri/pull/13830"
+    },
+    {
+      "author_login": "NaamuKim",
+      "quote": "I'd like to work on this issue. Could you assign it to me?",
+      "issue_number": 13670,
+      "issue_url": "https://github.com/tauri-apps/tauri/issues/13670",
+      "pr_number": 14619,
+      "pr_url": "https://github.com/tauri-apps/tauri/pull/14619"
+    },
+    {
+      "author_login": "Sky-walkerX",
+      "quote": "Is the issue still open to work ?",
+      "issue_number": 12674,
+      "issue_url": "https://github.com/tauri-apps/tauri/issues/12674",
+      "pr_number": 13618,
+      "pr_url": "https://github.com/tauri-apps/tauri/pull/13618"
+    },
+    {
+      "author_login": "ShigrafS",
+      "quote": "Hi @Legend-Master  \nI'm working on this.",
+      "issue_number": 11626,
+      "issue_url": "https://github.com/tauri-apps/tauri/issues/11626",
+      "pr_number": 14052,
+      "pr_url": "https://github.com/tauri-apps/tauri/pull/14052"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "sharmis-tp",
+      "quote": "Hi, I'd like to work on this. I'll fix the RTL text scroll jump issue.",
+      "issue_number": 15330,
+      "issue_url": "https://github.com/tauri-apps/tauri/issues/15330",
+      "outcome": "PR #16512 dibuat dan ditutup tanpa merge pada hari yang sama; FabianLars (MEMBER) menutup issue sebagai upstream-fixed karena OP tidak bereaksi terhadap riset ketidakterreproan di versi macOS lain."
+    },
+    {
+      "author_login": "Akhil-Rawat",
+      "quote": "Hey @ShaunSHamilton @Legend-Master \nCan I work on this . ?",
+      "issue_number": 11626,
+      "issue_url": "https://github.com/tauri-apps/tauri/issues/11626",
+      "outcome": "Klaim terlambat: Legend-Master membalas sudah ada PR #14052 yang siap merge; tidak ada PR/assign untuk Akhil-Rawat, dan PR ShigrafS yang merged menutup issue."
+    },
+    {
+      "author_login": "EliasLeguizamon123",
+      "quote": "Hi @FabianLars i can check this one ?",
+      "issue_number": 11976,
+      "issue_url": "https://github.com/tauri-apps/tauri/issues/11976",
+      "outcome": "Tidak ada assign/PR dari pemohon; issue ditutup FabianLars berbulan-bulan kemudian setelah AprilNEA menunjukkan contoh dokumentasi sudah diperbarui, tanpa PR tertaut di timeline sampel."
+    },
+    {
+      "author_login": "ZIXT233",
+      "quote": "I can reproduce corruption through public runtime-handle cloning without a WebView, custom protocol, IPC callback, or runtime shutdown racing the workers.",
+      "issue_number": 15408,
+      "issue_url": "https://github.com/tauri-apps/tauri/issues/15408",
+      "outcome": "PR reproducer #16089 ditutup tanpa merge sekitar 10 menit setelah dibuat; issue akhirnya ditutup bersama merge PR #15411 milik Legend-Master (core self-merge, dikeluarkan dari klaim sukses eksternal)."
+    },
+    {
+      "author_login": "xeodus",
+      "quote": "Hey there, opened a PR regarding the improvement in error messages as mentioned in this issue above (#12273).",
+      "issue_number": 12273,
+      "issue_url": "https://github.com/tauri-apps/tauri/issues/12273",
+      "outcome": "Percobaan pertama PR #13908 ditutup tanpa merge, lalu penulis yang sama mengirim PR #13918 yang merged dan menutup issue — pola stuck/retry, bukan klaim komentar."
+    },
+    {
+      "author_login": "eveeifyeve",
+      "quote": "Hey Good News I am working on a PR that will fix this issue.",
+      "issue_number": 8588,
+      "issue_url": "https://github.com/tauri-apps/tauri/issues/8588",
+      "outcome": "PR docs di tauri-docs #2413 (dan #1801 milik JanotLeLapin) berakhir closed tanpa merge pada 2025-08-18; issue #8588 ditutup not_planned pada 2025-09-03 dengan arahan dokumentasi NixOS kini di wiki komunitas."
+    }
+  ],
+  "steps": [
+    "Pantau label yang benar-benar hidup di repo ini: 'good first issue' (84 closed dalam pencarian) dan 'help wanted' (28); label beginner lain semuanya 0. FabianLars di #11993 secara eksplisit memperingatkan label good-first-issue sering ia lupa dan cepat diambil bahkan oleh team — jadi kecepatan klaim penting, dan ia mengarahkan pemula juga ke plugins repo.",
+    "Bila mengambil jalur klaim, tulis komentar klaim singkat yang menyebut maintainer/reporter (pola mhbagheri-99/ShigrafS/NaamuKim) dan langsung hubungkan PR; bila takut disalip, minta assign eksplisit seperti NaamuKim di #13670. Jangan mengklaim issue yang sudah punya PR berjalan (#11626 Akhil-Rawat).",
+    "Bila jalur dominan PR-langsung dipilih, buat PR sekecil mungkin pada satu area (contoh terbukti merged: docs WindowOptions #13790, validasi identifier di crates/tauri-cli/src/build.rs #12674, flag --no-sign bundler #11626, npmignore paket CLI #12139) dengan judul merujuk nomor issue.",
+    "Bila bingung menavigasi monorepo, minta pointer file konkret ke maintainer di issue — bukti #12674: FabianLars menunjuk crates/tauri-cli/src/build.rs#L132-L151 dan memberi arahan perilaku (warn semua platform, exit(1) khusus macOS), lalu PR Sky-walkerX merged keesokan harinya. Ini lebih efektif daripada bertanya umum/ke Discord (eveeifyeve sempat mengarahkan ke Discord, maintainer menolaknya).",
+    "Sediakan repro dan versi yang jelas untuk bug platform (macOS WKWebView/WebKit, Windows WebView2, Linux/Nix): kegagalan #15330 dan #15408 menunjukkan maintainer menutup/menolak bila repro lemah atau akar masalah di upstream (WebKit/enigo/tao), dan perbaikan bisa jadi harus di repo hulu, bukan di tauri-apps/tauri.",
+    "Harapkan maintainer yang merge dan menutup bersamaan; jangan count self-merge core (Legend-Master #15411) sebagai bukti jalur eksternal, dan bila PR pertama ditolak/tutup tanpa merge, perbaiki dan kirim ulang seperti xeodus #13908->#13918 alih-alih menumpuk klaim baru."
+  ],
+  "caveats": [
+    "Label tidak homogen: sampel adalah gabungan 'good first issue' dan 'help wanted' (banyak bug kompleks berkepanjangan seperti #15408, #8588, #6421 bukan pekerjaan pemula), jadi pola ini menggambarkan issue tertutup terbaru berlabel tersebut, bukan semua lowongan pemula saat ini.",
+    "Timeline cross-referenced sangat berisik: banyak PR/issue eksternal (aplikasi pengguna Tauri) merujuk issue yang sama, sehingga noise dibuang secara semantik dan hanya PR di tauri-apps/tauri (atau secara eksplisit tauri-docs/enigo untuk konteks) yang dihitung sebagai resolusi.",
+    "Beberapa penutupan tidak punya jejak PR di timeline sampel (#14544 tanpa komentar/timeline, #11993 yang menurut FabianLars ditutup oleh PR #12759 nekename meski PR itu tidak muncul sebagai cross-reference, #11976 tanpa PR) — verifikasi merged_by untuk #12759 dilakukan terpisah, tetapi pola 'closed by PR tak tertaut' tetap jadi keterbatasan atribusi.",
+    "Assignee akhir issue tidak selalu mencerminkan penulis PR yang merged (banyak issue assignees kosong meski PR eksternal merged), dan author_association GitHub (CONTRIBUTOR) tidak membedakan maintainer selapis Legend-Master dari kontributor luar — klasifikasi core didasarkan pada peran terbaca (MEMBER FabianLars, self-merge Legend-Master, penutup/merge berulang), bukan association semata.",
+    "Tidak ada klaim oleh bot yang ditemukan; coderabbitai[bot] hanya muncul sebagai cross-reference automatis di #8588. Reporter-fix yang terbaca semantik: pathetic #13318 menutup issue sendiri tanpa komentar, cjc-dev #14422 menutup setelah workaround komunitas/Discord, dan jmetz #12273 mengklarifikasi lalu issue diperbaiki xeodus."
+  ]
+}

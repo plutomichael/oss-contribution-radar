@@ -1,0 +1,179 @@
+{
+ "version": 4,
+ "repo": "zulip/zulip",
+ "sample_scope": "20 issue closed terbaru per updated desc dari GitHub Search API label beginner (good first issue total_count=1248 dan help wanted total_count=3645; label good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter tidak menghasilkan item pada fetch ini, sebagian kena 403 rate-limit lalu retry). Karena label beginner sempit tidak muncul di urutan terbaru, sampel efektif didominasi help wanted. Semua komentar issue dibaca (pagination 100), timeline ASSIGNED/CLOSED/CROSS_REFERENCED dibaca termasuk halaman 2-3 untuk issue panjang, dan detail PR cross-referenced diverifikasi merged/tidak.",
+ "sampled_issue_numbers": [
+  5553,
+  39432,
+  33276,
+  40887,
+  40026,
+  24228,
+  9395,
+  38594,
+  33416,
+  17428,
+  24244,
+  33571,
+  32115,
+  21160,
+  29272,
+  6296,
+  24877,
+  22121,
+  35224,
+  38264
+ ],
+ "confidence": "medium",
+ "narrative": "Pola dominan di Zulip adalah klaim terpusat oleh zulipbot, bukan klaim bebas: kontributor menulis '@zulipbot claim' pada issue berlabel help wanted, bot menolak klaim bila label belum ada, issue sudah dikerjakan orang lain, atau pengklaim sudah mengerjakan 1 issue lain, dan bot melepas assignee setelah 14 hari tanpa update (peringatan di hari ke-10 terlihat pada #38594). Akibatnya satu issue sering berganti claimant dan PR duplikat dalam waktu lama — #5553, #40026, #38594, #33276, #21160, #6296, dan #9395 semuanya mengalami siklus claim-unassign-reclaim. Penyelesaian yang bertahan umumnya datang dari claimant yang reclaim setelah sempat dilepas (sakshammittal77 #5553/PR #40442, Sarvesh-ml #6296/PR #40376) atau dari handoff manual maintainer (alya menugaskan apoorvapendse di #32115 setelah klaim bot-nya ditolak; whilstsomebody memberi izin bersyarat kepada Anushlinux di #33571 dan PR-nya merge keesokan hari). Sebagian closure sama sekali bukan hasil claimant terakhir: #40026 diselesaikan PR core laurynmm #40670, #33276 oleh PR amanagr #40895, #39432 oleh PR oceankumar #40320 tanpa komentar klaim, #24877 oleh PR Yogesh-Shivaji365 #39835, #22121 akhirnya oleh PR sahil839 #40130 setelah PR VinayChauhan-06 #38118 direvert karena regresi, #24228 ditutup laurynmm karena bug tidak lagi bisa direproduksi setelah redesign recipient bar, #38264 ditutup karena kemungkinan sudah teratasi oleh #35691, #17428 ditutup not planned, dan #9395 ditutup karena produk eksternal Codebase tidak lagi menerima pelanggan. PR yang sangat lama pun masih bisa merge bila penulis bertahan dan menanggapi review (pratik-pc #33416 PR #35281 dari Juli 2025 ke November 2026 dan santhoshh-kumar #35224 PR #37212 dari klaim Desember 2025 ke merge September 2026, keduanya tidak memiliki komentar klaim awal yang bersih di issue sehingga dikeluarkan dari successful_claims), sedangkan PR tanpa klaim yang pernah merge lalu direvert tidak dihitung sukses permanen.",
+ "how_take": {
+  "claim": "Tulis '@zulipbot claim' hanya pada issue berlabel 'help wanted' yang belum ada assignee-nya; zulipbot menolak klaim tanpa label itu (#39432, #40887, #33571), bila sudah dikerjakan orang lain (#40026, #33416), bila pengklaim masih mengerjakan 1 issue lain (#33276 santhoshh-kumar, #38594 anishs1207), dan menambah sendiri label 'help wanted' via bot ditegur sebagai penyalahgunaan (#40887). Jalur manual yang terbukti: minta izin/penugasan maintainer area — alya menugaskan apoorvapendse (#32115) dan Ddharmani3 (#24244), emilysutherlin menugaskan isatyamks setelah PR-nya muncul (#39432), whilstsomebody memberi syarat 1-2 hari kepada Anushlinux (#33571).",
+  "assign": "Untuk klaim bot, zulipbot yang melakukan ASSIGNED di timeline dan memberi instruksi 'Prior to picking up your first issue' plus undangan kolaborator; pengklaim pertama kali wajib menyelesaikan bagian itu dan memposting rencana di issue (mis. rencana buddy_data.ts sakshammittal77 di #5553). Penugasan manual oleh maintainer juga tercatat: alya pada #24244/#32115, emilysutherlin pada #39432, laurynmm pada #40026, pratik-pc sendiri pada #38594.",
+  "pr": "Buka PR yang menautkan/memperbaiki issue tersebut, lalu ikuti review maintainer sampai merge; pola yang terlihat adalah squash menjadi satu commit bersih dan CI hijau atas permintaan reviewer (hemasree1516 mengikuti ini pada #5553 tetapi PR-nya tetap tidak merge), menambah test terkait (buddy_data.test.cjs pada #5553, query-count test pada #33276), dan PR dapat berada di maintainer review berbulan-bulan (#40442 ditugaskan ke Evy, #35281 dan #32362 berumur panjang sebelum merge). PR tanpa klaim bot sama sekali juga terbukti merge dan menutup issue (#40320 oceankumar, #40130 sahil839, #39835 Yogesh-Shivaji365), tetapi pola resminya tetap claim-dulu.",
+  "close": "Umumnya issue tertutup tepat saat PR kontributor eksternal di-merge (merged_at PR berjarak ~1 detik dari closed_at issue, mis. #40442, #40376, #40398, #32362, #33991). Closure lain yang terbukti: ditutup core sebagai sudah teratasi redesign/PR lain (#24228 oleh laurynmm, #38264 oleh laurynmm merujuk #35691), not planned (#17428 oleh laurynmm), usang karena produk eksternal berhenti (#9395), dan proposal yang salah prosedur (#40887 oleh apoorvapendse). PR core self-merge (laurynmm #40670, amanagr #40895) dan resolver core dikeluarkan dari successful_claims."
+ },
+ "successful_claims": [
+  {
+   "author_login": "sakshammittal77",
+   "quote": "@zulipbot claim I am still working on it.",
+   "issue_number": 5553,
+   "issue_url": "https://github.com/zulip/zulip/issues/5553",
+   "pr_number": 40442,
+   "pr_url": "https://github.com/zulip/zulip/pull/40442"
+  },
+  {
+   "author_login": "Sarvesh-ml",
+   "quote": "@zulipbot claim",
+   "issue_number": 6296,
+   "issue_url": "https://github.com/zulip/zulip/issues/6296",
+   "pr_number": 40376,
+   "pr_url": "https://github.com/zulip/zulip/pull/40376"
+  },
+  {
+   "author_login": "Tanaya-2007",
+   "quote": "@zulipbot claim",
+   "issue_number": 21160,
+   "issue_url": "https://github.com/zulip/zulip/issues/21160",
+   "pr_number": 40398,
+   "pr_url": "https://github.com/zulip/zulip/pull/40398"
+  },
+  {
+   "author_login": "santhoshh-kumar",
+   "quote": "@zulipbot claim",
+   "issue_number": 35224,
+   "issue_url": "https://github.com/zulip/zulip/issues/35224",
+   "pr_number": 37212,
+   "pr_url": "https://github.com/zulip/zulip/pull/37212"
+  },
+  {
+   "author_login": "apoorvapendse",
+   "quote": "Hey @alya, I am actively working on this in #32362.",
+   "issue_number": 32115,
+   "issue_url": "https://github.com/zulip/zulip/issues/32115",
+   "pr_number": 32362,
+   "pr_url": "https://github.com/zulip/zulip/pull/32362"
+  },
+  {
+   "author_login": "Anushlinux",
+   "quote": "@whilstsomebody can I give it a go as my exams are over now and can get back on this issue on priority basis",
+   "issue_number": 33571,
+   "issue_url": "https://github.com/zulip/zulip/issues/33571",
+   "pr_number": 33991,
+   "pr_url": "https://github.com/zulip/zulip/pull/33991"
+  }
+ ],
+ "failed_claims": [
+  {
+   "author_login": "hemasree1516",
+   "quote": "@zulipbot claim",
+   "issue_number": 5553,
+   "issue_url": "https://github.com/zulip/zulip/issues/5553",
+   "outcome": "PR #37570 dan #37556 ditutup tanpa merge; zulipbot melepasnya karena >14 hari tanpa update (2026-02-09), lalu sakshammittal77 yang menyelesaikan lewat PR #40442."
+  },
+  {
+   "author_login": "BistNaveenSingh",
+   "quote": "@zulipbot claim",
+   "issue_number": 40887,
+   "issue_url": "https://github.com/zulip/zulip/issues/40887",
+   "outcome": "Ditolak karena belum ada label help wanted; ia menambah label sendiri via zulipbot, PR #40890 ditutup tanpa merge dan issue ditutup apoorvapendse di hari yang sama sebagai proposal yang tidak sesuai contributing guide."
+  },
+  {
+   "author_login": "adityas27",
+   "quote": "@zulipbot claim",
+   "issue_number": 40026,
+   "issue_url": "https://github.com/zulip/zulip/issues/40026",
+   "outcome": "Dilepas zulipbot dua kali karena >14 hari tanpa update; PR #40032 tidak merge dan issue akhirnya diselesaikan PR core laurynmm #40670."
+  },
+  {
+   "author_login": "GAURAVSVNIT",
+   "quote": "@zulipbot claim",
+   "issue_number": 33276,
+   "issue_url": "https://github.com/zulip/zulip/issues/33276",
+   "outcome": "Klaim berulang dan beberapa kali dilepas karena >14 hari tanpa update; PR #37092/#37863/#38271 tidak merge, issue ditutup setelah PR amanagr #40895 merge."
+  },
+  {
+   "author_login": "singhaditya73",
+   "quote": "@zulipbot claim",
+   "issue_number": 17428,
+   "issue_url": "https://github.com/zulip/zulip/issues/17428",
+   "outcome": "PR #38826 tidak merge dan ia dilepas karena >14 hari tanpa update; issue ditutup laurynmm sebagai not planned (manfaat sort keys dinilai minimal)."
+  },
+  {
+   "author_login": "tnmkr",
+   "quote": "@zulipbot claim",
+   "issue_number": 29272,
+   "issue_url": "https://github.com/zulip/zulip/issues/29272",
+   "outcome": "PR #29307 lama tidak merge dan ia dilepas zulipbot pada 2026-09-13; issue kemudian diselesaikan PR Aadyot1 #38601 yang tidak diawali komentar klaim di issue ini."
+  },
+  {
+   "author_login": "BasitAliTariq",
+   "quote": "@zulipbot claim",
+   "issue_number": 6296,
+   "issue_url": "https://github.com/zulip/zulip/issues/6296",
+   "outcome": "PR #38029 tidak merge (masih open saat dibaca) dan ia dilepas karena >14 hari tanpa update; Sarvesh-ml kemudian menyelesaikan side server lewat PR #40376."
+  },
+  {
+   "author_login": "pavitar-bhargav",
+   "quote": "@zulipbot claim",
+   "issue_number": 9395,
+   "issue_url": "https://github.com/zulip/zulip/issues/9395",
+   "outcome": "Dilepas setelah >14 hari tanpa update lalu reclaim; issue ditutup laurynmm karena CodebaseHQ tidak lagi menerima pelanggan baru, bukan karena PR-nya merge."
+  },
+  {
+   "author_login": "VinayChauhan-06",
+   "quote": "@zulipbot claim",
+   "issue_number": 22121,
+   "issue_url": "https://github.com/zulip/zulip/issues/22121",
+   "outcome": "PR #38118 sempat merge 2026-03-04 tetapi direvert alya pada 2026-03-06 karena regresi besar (missing logo in navbar) dan issue dibuka lagi; penyelesaian akhir PR sahil839 #40130."
+  },
+  {
+   "author_login": "isatyamks",
+   "quote": "Hey @jpcastberg, I was looking into this issue and took a shot at a possible fix in #39620.",
+   "issue_number": 39432,
+   "issue_url": "https://github.com/zulip/zulip/issues/39432",
+   "outcome": "PR #39620 naik ke integration review tetapi tidak merge dan ia dilepas zulipbot; emilysutherlin lalu mengarahkan kontributor lanjutan ke panduan continuing unfinished work, dan PR oceankumar #40320 yang merge."
+  },
+  {
+   "author_login": "raja-lovescoding",
+   "quote": "@zulipbot claim",
+   "issue_number": 38594,
+   "issue_url": "https://github.com/zulip/zulip/issues/38594",
+   "outcome": "PR #38612 tidak merge dan ia dilepas karena >14 hari tanpa update; beberapa claimant/PR lain menyusul sebelum pratik-pc menyelesaikan lewat PR #40378."
+  },
+  {
+   "author_login": "Adarsh-Me",
+   "quote": "@zulipbot claim",
+   "issue_number": 38264,
+   "issue_url": "https://github.com/zulip/zulip/issues/38264",
+   "outcome": "PR #40065 dan #40118 tidak merge; issue ditutup laurynmm sebagai kemungkinan sudah teratasi oleh fix #35691, bukan oleh PR claimant terakhir."
+  }
+ ],
+ "steps": [
+  "Sebelum claim, periksa label 'help wanted', tidak ada assignee, dan tidak ada PR terbuka/penyelesaian kandidat: pada #38594 emilysutherlin mengarahkan pendatang baru untuk mereview PR yang ada, dan pada #39432 ia mengarahkan ke umpan balik #39620 plus panduan continuing unfinished work, bukan membuat PR duplikat.",
+  "Selesaikan seluruh bagian 'Prior to picking up your first issue', terima undangan kolaborator Zulip, lalu posting rencana spesifik file/fungsi (contoh pola yang diterima: menyebut compare_function di buddy_data.ts dan buddy_data.test.cjs untuk #5553, atau zerver/lib/response.py dan orjson.OPT_SORT_KEYS untuk #17428) — bot hanya mengassign setelah klaim, tetapi maintainer area yang menilai kesiapan.",
+  "Jangan biarkan 14 hari tanpa update: zulipbot memberi peringatan hari ke-10 dan melepas pada hari ke-14 (#38594, #5553, #6296). Pembuktian yang berhasil adalah reclaim eksplisit sesudah dilepas, mis. sakshammittal77 menulis '@zulipbot claim I am still working on it.' dan Sarvesh-ml reclaim pada 2026-10-17 tiga hari sebelum PR-nya merge.",
+  "Untuk issue priority: high atau tanpa 'help wanted', jangan memaksa bot (klaim Pranjal095 di #33571 dan palashb01 di #24244 sama-sama ditolak); minta izin maintainer area dan tunjukkan reproduksi/solusi dulu — Anushlinux mendapat izin 1-2 hari dari whilstsomebody di #33571 lalu merge keesokan hari, dan apoorvapendse meminta alya menugaskan manual di #32115.",
+  "Rawat PR dengan satu commit squash yang bersih, test yang relevan dengan area (frontend buddy_data/left-sidebar screenshot sebelum-sesudah dituntut pada #38264 — ravisharma-09 melepas klaim karena tidak bisa mereproduksi sehingga tidak bisa membuat screenshot valid — dan backend query-count pada #33276), lalu sebutkan status review secara eksplisit (sakshammittal77: '#40442 is in maintainer review, assigned to Evy.') alih-alih ping kosong."
+ ],
+ "caveats": "Sampel adalah 20 closed terbaru menurut updated_at yang didominasi label 'help wanted', bukan 'good first issue' murni; label beginner lain menghasilkan 0 pada fetch ini dan sebagian query kena 403 rate-limit sebelum retry, jadi temuan tidak boleh digeneralisasi sebagai perilaku seluruh label beginner. Timeline issue panjang melebihi 100 event sehingga halaman 2-3 dibaca terpisah untuk #39432/#24877/#22121/#33276/#29272/#38264; detail PR hanya untuk PR yang muncul sebagai cross-reference timeline (PR forward-repo yang disebut di komentar seperti milik arnavarya001 di #40026 tidak diverifikasi). successful_claims sengaja hanya berisi kontributor eksternal dengan komentar klaim/handoff yang jelas mengarah ke PR yang merge dan tidak direvert; resolver tanpa komentar klaim (oceankumar #40320, sahil839 #40130, Yogesh-Shivaji365 #39835, Aadyot1 #38601), PR merge-lalu-revert (VinayChauhan-06 #38118), serta PR lama pratik-pc (#35281, #40378) dikeluarkan dari daftar itu dan hanya dibahas di narrative. Beberapa issue lama menerima komentar claim baru dari bot setelah closed (mis. #33571/#32115 pada 2026-11-11) yang diabaikan sebagai noise pasca-closure. Tidak ada pemeriksaan isi diff PR; status merge diverifikasi dari field merged/merged_at endpoint PR."
+}

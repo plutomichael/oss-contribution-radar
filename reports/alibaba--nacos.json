@@ -1,0 +1,123 @@
+{
+  "version": 4,
+  "repo": "alibaba/nacos",
+  "sample_scope": "Labelled (bukan fallback): Search API `repo:alibaba/nacos is:issue is:closed` per label, sort updated desc, per_page=20, pace 2.2s + retry 403. Total_count: good first issue=81, help wanted=82, good-first-issue/beginner/beginner-friendly/easy/easy pickings/first-timers-only/starter=0 (beginner-friendly dan easy pickings sempat 403 secondary rate-limit berulang sebelum retry mengembalikan 0). Union labelled dari 20 terbaru per label =40 (tanpa overlap di halaman pertama), sehingga diambil 20 union terbaru berdasarkan updated_at; rentang updated_at sampel kira-kira 2026-01-12 s.d. 2026-12-09. Hanya 4/20 berlabel good first issue (#4477, #8354, #9004, #14882), sisanya help wanted.",
+  "sampled_issue_numbers": [
+    16091,
+    4477,
+    8354,
+    15617,
+    11861,
+    15248,
+    14911,
+    9004,
+    14882,
+    14516,
+    9574,
+    11931,
+    10179,
+    10331,
+    10572,
+    10741,
+    10879,
+    10901,
+    11790,
+    14011
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan terbelah dua. Sebelas dari 20 issue adalah issue help wanted lama (mayoritas pertanyaan dukungan LDAP/Docker/plugin, mis. #9574, #11931, #10179, #10331, #10572, #10741, #10879, #10901, #11790, #14011, plus #14516 yang baru Maret 2026) yang ditutup github-actions[bot] sebagai expired pada Januari-Maret 2026 tanpa klaim, tanpa assignee, dan tanpa PR sama sekali; #11861 serupa tetapi ditutup manual KomachiSion 2026-07-07 tanpa PR. Pada 8 issue yang benar-benar terimplementasi (#16091, #4477, #8354, #15617, #15248, #14911, #9004, #14882), terminalnya selalu PR merged oleh KomachiSion (satu-satunya merger/agent penutup pada sampel implementasi) lalu issue ditutup oleh KomachiSion atau reporter, dan seluruh PR utama berbasis branch develop. Klaim tekstual yang berhasil selalu konkret dan langsung diikuti PR: haoyann pada #4477 berkomentar singkat lalu PR #4486 dibuka dan merged hari yang sama; neoLsH pada #8354 secara eksplisit menanyakan status assign kepada KomachiSion (2026-08-26), KomachiSion menjawab masih bisa karena PR sebelumnya gagal CI, meng-assign pada 2026-08-31, dan PR neoLsH #15793 merged 2026-09-08 menggantikan PR EvanYao826 #15212 yang stuck/closed unmerged karena CI gagal dan konflik; Zhengcy05 pada #15617 mengklaim plugin-family pertama, di-assign KomachiSion dengan syarat PR di nacos-group/nacos-plugin, lalu enam PR plugin #165-#170 semuanya merged KomachiSion; elnafateh pada #15248 mengklaim setelah KomachiSion mengarahkan implementasi ke nacos-group/nacos-plugin (bukan repo utama), di-assign 2026-06-05, dan PR plugin #157 merged menit-menit sebelum issue ditutup KomachiSion. Pada #14911 urutannya PR-dulu-baru-assign: elnafateh membuka PR #15118 (2026-05-09), KomachiSion mengarahkan refactor split LDAP ke modul ldap-plugin-impl, elnafateh berkomitmen merework PR, baru di-assign 2026-05-19, lalu #15118 dan follow-up #15199 merged KomachiSion sementara PR pesaing daguimu #15127 closed unmerged. Dua terminal lain adalah PR langsung tanpa klaim tekstual: iyuan7 #16104 untuk #16091 (reporter linghengqian sendiri yang menutup setelah KomachiSion bertanya) dan ViperThanks #15110 untuk #14882 enam hari setelah shiyiyue1102 menandai good first issue; EvanYao826 pada #9004 juga tanpa klaim, PR repo utama #15213 closed unmerged, tetapi PR docs-nya di nacos-group/nacos-group.github.io #1082 merged KomachiSion dan issue ditutup bersamanya. Klaim generik gagal: stone-98 pada #8354 diminta KomachiSion membuat desain dulu (2022) dan tidak pernah membuka PR terminal; tysoncung memakai template minat generik identik pada #8354 dan #9004 tanpa assign/PR; dengjuan0721 pada #11861 meminta assign tanpa hasil. Tidak ditemukan core self-merge (author==merged_by) pada PR terminal; KomachiSion adalah core resolver merangkap author community-task (#15617, #15248), labeler, assigner, dan merger, sehingga issue-issue buatannya dikeluarkan dari successful_claims sebagai jalur eksternal sebagaimana mestinya dibaca, bukan sebagai klaim pihak ketiga.",
+  "how_take": {
+    "claim": "Klaim hanya terbukti bekerja bila spesifik dan segera diikuti PR atau rencana repo yang benar: neoLsH #8354 bertanya 'apakah bisa di-assign' lalu PR hari yang sama; Zhengcy05 #15617 menyebut plugin-family pertama yang akan dikerjakan; elnafateh #15248 mengklaim setelah mengonfirmasi implementasi harus di nacos-plugin. Sebaliknya template minat generik (tysoncung #8354/#9004) dan permintaan assign generik (dengjuan0721 #11861, stone-98 #8354 sebelum diminta desain) menghasilkan nol PR.",
+    "assign": "Assign diberikan personal oleh KomachiSion, hanya 4/20 snapshot ber-assignee (#8354 neoLsH, #15617 Zhengcy05, #15248 elnafateh, #14911 elnafateh), dan sering formalitas setelah arah jelas: pada #15617 KomachiSion menulis akan meng-assign setelah Zhengcy05 submit PR nacos-plugin; pada #14911 assign (2026-05-19) menyusul PR elnafateh (2026-05-09) dan diskusi steering desain; pada #15248 assign menyusul pengarahan repo. Tanpa respons/steering KomachiSion, assign tidak terjadi pada sampel ini.",
+    "pr": "Jalur dominan: PR ke alibaba/nacos dengan base develop dan '[ISSUE #<n>]'/'Fixes #<n>' di title/body (haoyann #4486, neoLsH #15793 yang eksplisit 'Supersedes #15212', elnafateh #15118/#15199), atau — bila KomachiSion mengarahkan — PR pertama di repo grup yang benar: nacos-group/nacos-plugin untuk plugin task (#165-#170 untuk #15617, #157 untuk #15248) dan nacos-group/nacos-group.github.io untuk dokumentasi (#1082 untuk #9004, setelah PR repo utama #15213 closed unmerged). PR yang stuck karena CI/konflik digantikan, bukan ditunggu (#15212 oleh #15793).",
+    "close": "Issue terimplementasi ditutup bersamaan merged PR oleh KomachiSion, atau oleh reporter setelah konfirmasi (linghengqian pada #16091 setelah ditanya KomachiSion). Issue tanpa aktivitas publik ditutup massal oleh github-actions[bot] dengan label expired (11/20, Jan-Mar 2026) — penutupan ini bukan kegagalan klaim melainkan tidak adanya jalur take sama sekali pada issue dukungan lama tersebut."
+  },
+  "successful_claims": [
+    {
+      "author_login": "haoyann",
+      "quote": "@i will solve it@",
+      "issue_number": 4477,
+      "issue_url": "https://github.com/alibaba/nacos/issues/4477",
+      "pr_number": 4486,
+      "pr_url": "https://github.com/alibaba/nacos/pull/4486"
+    },
+    {
+      "author_login": "neoLsH",
+      "quote": "@KomachiSion 想确认下，这个 issue 目前是否处于可以被 assign 的状态？如果可以，我会在近期给出解决方案并提交 PR。",
+      "issue_number": 8354,
+      "issue_url": "https://github.com/alibaba/nacos/issues/8354",
+      "pr_number": 15793,
+      "pr_url": "https://github.com/alibaba/nacos/pull/15793"
+    },
+    {
+      "author_login": "elnafateh",
+      "quote": "I can rework the PR #15118 to aligned with this intent.",
+      "issue_number": 14911,
+      "issue_url": "https://github.com/alibaba/nacos/issues/14911",
+      "pr_number": 15118,
+      "pr_url": "https://github.com/alibaba/nacos/pull/15118"
+    },
+    {
+      "author_login": "Zhengcy05",
+      "quote": "I'd like to work on it.Please assign to me. I'll work on the config change plugin-family first",
+      "issue_number": 15617,
+      "issue_url": "https://github.com/alibaba/nacos/issues/15617",
+      "pr_number": 165,
+      "pr_url": "https://github.com/nacos-group/nacos-plugin/pull/165"
+    },
+    {
+      "author_login": "elnafateh",
+      "quote": "kindly Assign this issue to me..",
+      "issue_number": 15248,
+      "issue_url": "https://github.com/alibaba/nacos/issues/15248",
+      "pr_number": 157,
+      "pr_url": "https://github.com/nacos-group/nacos-plugin/pull/157"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "stone-98",
+      "quote": "@KomachiSion Can I take a stab at solving the problem?",
+      "issue_number": 8354,
+      "issue_url": "https://github.com/alibaba/nacos/issues/8354",
+      "outcome": "KomachiSion (2022-09-22) meminta desain dokumen dulu sebelum implementasi; stone-98 membuka diskusi #8816 tetapi tidak ada PR darinya. Issue baru selesai 2026 oleh neoLsH (PR #15793 merged KomachiSion) setelah PR EvanYao826 #15212 stuck CI/konflik."
+    },
+    {
+      "author_login": "tysoncung",
+      "quote": "I'm interested in working on this issue. Could you provide more context about what you're looking for?",
+      "issue_number": 8354,
+      "issue_url": "https://github.com/alibaba/nacos/issues/8354",
+      "outcome": "Template minat generik yang sama persis juga diposting pada #9004 (2025-12-11); tidak ada assign, tidak ada PR darinya pada kedua issue. Terminal #8354 adalah neoLsH dan terminal #9004 adalah EvanYao826 via PR docs nacos-group.github.io #1082."
+    },
+    {
+      "author_login": "dengjuan0721",
+      "quote": "@KomachiSion could you assign it to me so i can start working on it ；）",
+      "issue_number": 11861,
+      "issue_url": "https://github.com/alibaba/nacos/issues/11861",
+      "outcome": "Permintaan assign tanpa PR susulan dan tanpa event assigned; issue ditutup KomachiSion 2026-07-07 tanpa PR merged terkait."
+    },
+    {
+      "author_login": "daguimu",
+      "quote": "I agree that splitting LDAP out of `default-plugin-impl` is the cleaner long-term direction.",
+      "issue_number": 14911,
+      "issue_url": "https://github.com/alibaba/nacos/issues/14911",
+      "outcome": "Menawarkan rework dan membuka PR pesaing #15127, tetapi PR itu closed unmerged (2026-05-18); yang merged dan menutup issue adalah rangkaian PR elnafateh #15118/#15199 (merged KomachiSion), yang di-assign KomachiSion 2026-05-19."
+    }
+  ],
+  "steps": [
+    "Hindari 11/20 pola expired: jangan ambil issue help wanted lama berlabel expired/area-plugin yang hanya berisi pertanyaan dukungan (mis. #9574, #10572, #10901) karena github-actions[bot] menutupnya sebagai expired tanpa pernah ada klaim/PR; utamakan issue yang KomachiSion/shiyiyue1102 tandai baru-baru ini dengan arah fix eksplisit (model #14882: diagnosis oklch→rgb/hsl lalu label good first issue, PR merged 6 hari kemudian).",
+    "Tulis klaim model neoLsH pada #8354: tanya eksplisit kepada KomachiSion apakah issue masih bisa di-assign, sebutkan solusi yang akan disubmit sebagai PR, lalu buka PR di hari yang sama; jangan pakai template minat generik tysoncung pada #8354/#9004 yang dalam sampel selalu berakhir tanpa assign/PR.",
+    "Untuk community/plugin task buatan KomachiSion (model #15617, #15248), konfirmasi dulu repo targetnya: KomachiSion mengarahkan implementasi ke nacos-group/nacos-plugin terlebih dahulu dan baru assign setelah rencana/repo jelas; PR plugin pertama-tanpa-usecase di alibaba/nacos berisiko diarahkan ulang seperti #15248.",
+    "Buka PR ke alibaba/nacos dengan base develop (seluruh PR terminal main-repo pada sampel memakai base develop), judul '[ISSUE #<n>] ...' dan 'Fixes #<n>' di body (pola #4486, #15118, #15793); untuk issue dokumentasi, siapkan PR di nacos-group/nacos-group.github.io sejak awal — PR repo utama EvanYao826 #15213 untuk #9004 closed unmerged sebelum versi docs #1082 yang merged.",
+    "Siapkan PR untuk di-steering dan di-rework oleh KomachiSion sebagai satu-satunya merger terminal pada sampel: pada #14911 desain PR elnafateh #15118 diubah total menjadi split modul ldap-plugin-impl plus precondition check, dan pada #8354 PR #15212 yang CI-nya gagal/stuck digantikan PR baru #15793 — respons cepat terhadap pengarahan dan CI menentukan siapa yang merged, bukan siapa yang pertama membuka PR.",
+    "Bila issue adalah issue buatan core (author KomachiSion, mis. #15617/#15248), perlakukan klaim sebagai persetujuan pengerjaan eksternal yang dinegosiasikan di komentar, bukan jalur beginner biasa: sebutkan plugin-family/bagian pertama yang dikerjakan (Zhengcy05 #15617) dan tautkan setiap PR nacos-plugin kembali ke issue alibaba/nacos."
+  ],
+  "caveats": [
+    "Search API kena 403 secondary rate-limit pada label beginner-friendly dan easy pickings (retry 2.2s berlapis sebelum akhirnya total_count=0 dilaporkan) dan rawan pada label lain; angka good first issue=81 dan help wanted=82 diperoleh bersih, tetapi label 0 pada label langka bisa terpengaruh rate-limit. Union labelled=40 (>8) sehingga fallback closed-overall tidak dipakai.",
+    "Sampel miring: hanya 4/20 good first issue dan 11/20 adalah issue expired yang ditutup bot github-actions[bot] Jan-Mar 2026, sehingga pola dominan sampel adalah separuh 'bot-expired tanpa jalur take' dan separuh 'PR merged KomachiSion'. Kesimpulan claim->assign->PR hanya berlaku untuk 8 issue terimplementasi tersebut.",
+    "Status core disimpulkan dari peran berulang KomachiSion sebagai author issue community-task, labeler awal hampir semua issue sampel, assigner, dan merged_by seluruh PR terminal, serta shiyiyue1102 sebagai pemberi diagnosis/label pada #14882/#14911; bukan dari membership API. Tidak ada PR terminal dengan author==merged_by pada sampel, jadi pengecualian core self-merge tidak menghilangkan entri mana pun; PR tanpa klaim tekstual (iyuan7 #16104, ViperThanks #15110, EvanYao826 via docs #1082) sengaja tidak dimasukkan ke successful_claims karena tidak ada kutipan klaim, melainkan dicatat di narasi.",
+    "Cross-repo diperlakukan sebagai terminal hanya bila repo-nya repo grup resmi yang diarahkan KomachiSion (nacos-group/nacos-plugin untuk #15617/#15248/#14911-docs, nacos-group/nacos-group.github.io untuk #9004) dan PR-nya terverifikasi merged oleh KomachiSion; cross-reference ke nacos-docker #532 pada #16091 hanya konteks investigasi reporter dan tidak dihitung sebagai PR terminal.",
+    "Komentar auto-reply libur reporter qq670176019 pada #9004 (2026-05) dan komentar zakdokoni-lgtm 2026-12 pada #4477 yang muncul setelah issue lama closed adalah noise pasca-close dan tidak dihitung sebagai klaim/aktivitas take; bot github-actions[bot] pada sampel hanya menutup expired dan tidak pernah mengklaim, meng-assign, atau membuka PR terminal.",
+    "Kutipan successful_claims untuk elnafateh #14911 dan #15248 adalah substring verbatim <=160 karakter dari komentar klaim yang lebih panjang, dan satu entri Zhengcy05 mewakili enam PR plugin merged (#165-#170 closure #15617) dengan PR pertama sebagai wakil."
+  ]
+}

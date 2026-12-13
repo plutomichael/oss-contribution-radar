@@ -1,0 +1,166 @@
+{
+  "version": 4,
+  "repo": "TeamNewPipe/NewPipe",
+  "sample_scope": "20 issue closed terbaru berdasarkan updated_at dari pencarian label beginner: good first issue (89 total closed) dan help wanted (35 total closed) mendominasi; label good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter bernilai 0 pada pencarian ulang. Sampel bukan 20 issue terbaru berdasarkan created_at, melainkan yang paling baru diperbarui/ditutup.",
+  "sampled_issue_numbers": [
+    6747,
+    7865,
+    6254,
+    8888,
+    6815,
+    3042,
+    4779,
+    9169,
+    12355,
+    3319,
+    10135,
+    12126,
+    12016,
+    10746,
+    2414,
+    9025,
+    8080,
+    6381,
+    8504,
+    8615
+  ],
+  "confidence": "medium-high: seluruh komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference dibaca untuk 20 issue; beberapa pencarian label sempat 403 secondary rate-limit tetapi easy dan starter kemudian dicoba ulang dan bernilai 0. Beberapa timeline sangat panjang memerlukan halaman lanjutan agar event penutupan terbaca.",
+  "narrative": "Pola dominan dalam sampel ini bukan satu jalur tunggal. Jalur klaim eksplisit ke assign ke PR yang di-merge memang bekerja dan terlihat bersih pada #6747 (singulardot meminta assign untuk proyek kelompok ANU, di-assign TobiGr pada hari yang sama, PR #13979 di-merge), #6254 (L1ly-Hou meminta assign karena tugas kuliah, di-assign ShareASmile, PR #13942 di-merge), #8888 (Elitenotavailable meminta assign, di-assign hari yang sama, PR #13732 di-merge sekitar tiga minggu kemudian), dan #8080 (ChevyLevi bertanya prosesnya, dibimbing ktprograms dan Stypox ke contoh HistoryRecordManagerTest, PR database test #8456 akhirnya di-merge lebih dari setahun kemudian). Namun setidaknya sama seringnya, kontributor non-core mengirim PR langsung tanpa komentar klaim dan tanpa pernah di-assign, lalu PR itu di-merge: #6815 oleh iampopovich (#13030), #9169 oleh dev-victoria (#12356 setelah investigasi panjang soal API <29 dan MIME application/json), #10135 oleh Thompson3142 (#11789), #12016 oleh Thompson3142 (#12035, didahului komentar workaround WebView), dan #3319 oleh dev-victoria (#12325, didahului komentar singkat I work on this). Artinya di repo ini assign adalah sinyal koordinasi, bukan syarat merge. Sebaliknya assign juga bukan jaminan selesai: panoreak di #9025, laksh-21 di #6381, dan ChevyLevi yang akhirnya berhasil setelah lama menunjukkan PR dari assignee bisa macet atau ditinggalkan. Pada #9025 dan #4779 penyelamatan oleh kontributor kedua terbukti efektif: HatakeKakashri secara eksplisit menyebut PR lama ditinggalkan lalu PR barunya di-merge (#10427 untuk #9025, #12821 untuk #4779). Pada #3042 (IAmSSH/#3482 tidak di-merge, digantikan krlvm/#5927) dan #8504 (Poslovitch/#8566 tidak di-merge, ditutup PR reporter/member Stypox #9501) pola penyelamatan atau penggantian serupa terlihat. Klaim yang terlambat tanpa mengecek PR yang sudah ada langsung ditolak secara prosedural: Manishpandey11 di #8615 sempat di-assign lalu di-unassign menit kemudian karena PR shivambeohar #8743 sudah terbuka, dan Anjali2312-Thombare di #9025 diminta menunggu pemilik PR #9060. Sejumlah issue berlabel help wanted dalam sampel sama sekali bukan jalur klaim pemula: #7865 ditutup TobiGr setelah PR core #13990 dan laporan tester, bukan PR idealist1508 yang hanya berupa commit branch pribadi; #12355 ditutup setelah haggaie menguji dengan mobil asli dan tidak bisa mereproduksi (lalu bot github-actions sempat me-reopen sebelum Stypox menutup lagi); #12126 soal SABR/ekstraktor diarahkan Stypox ke issue instruksi #12248 dan ditutup tanpa PR di repo ini; #10746 soal build F-Droid ditutup reporter licaon-kter setelah konfirmasi di fdroiddata; #2414 yang sudah bertahun-tahun akhirnya ditutup dengan PR channel tabs #9182 dari Theta-Dev. Reporter yang ikut memperbaiki juga ada, misalnya Stypox sebagai reporter sekaligus pengirim PR penutup di #8504, sehingga kasus core/self-merge tersebut dikeluarkan dari daftar klaim sukses.",
+  "how_take": {
+    "claim": "Tulis klaim eksplisit di thread issue dan akhiri dengan permintaan assign bila memang membutuhkannya, seperti pola singulardot di #6747, L1ly-Hou di #6254, dan Elitenotavailable di #8888. Sebelum klaim, sebutkan sudah bisa mereproduksi bila relevan (L1ly-Hou di #6254). Klaim singkat tanpa konteks berisiko tidak diproses.",
+    "assign": "Assign dilakukan maintainer (TobiGr, ShareASmile, opusforlife2, triallax dalam sampel), sering pada hari yang sama dengan klaim yang jelas. Assign bukan syarat merge: banyak PR non-core yang di-merge tanpa assign sama sekali (#6815, #9169, #10135). Jangan klaim issue yang timeline-nya sudah menunjukkan PR terbuka aktif; contoh penolakan prosedural ada di #8615 dan #9025.",
+    "pr": "Targetkan branch dev (ktprograms menjelaskan alur ini secara eksplisit di #8080). Ikuti arahan scope dari maintainer di thread, misalnya petunjuk Stypox soal gaya toolbar di #3042 dan contoh HistoryRecordManagerTest untuk database test di #8080. Lampirkan bukti pengujian perangkat/emulator atau video dalam diskusi PR seperti shivambeohar di #8615 dan dev-victoria di #9169, karena maintainer berulang kali meminta pengujian APK/nightly dari pelapor (#7865, #12016).",
+    "close": "Issue umumnya ditutup maintainer tepat setelah PR di-merge (TobiGr, ShareASmile, Stypox, Isira-Seneviratne dalam sampel). Jika PR macet lama, kontributor lain boleh membuka PR penyelamat dengan menyebut eksplisit PR lama ditinggalkan, seperti HatakeKakashri di #9025; maintainer juga bisa menutup tanpa merge bila PR assignee direkomendasikan ditutup (#6381) atau bila pengujian menunjukkan bukan bug repo (#12355)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "singulardot",
+      "quote": "is it still available, and could i be assigned to it on behalf of our group?",
+      "issue_number": 6747,
+      "issue_url": "https://github.com/TeamNewPipe/NewPipe/issues/6747",
+      "pr_number": 13979,
+      "pr_url": "https://github.com/TeamNewPipe/NewPipe/pull/13979"
+    },
+    {
+      "author_login": "L1ly-Hou",
+      "quote": "Would it be possible to assign this issue to me?",
+      "issue_number": 6254,
+      "issue_url": "https://github.com/TeamNewPipe/NewPipe/issues/6254",
+      "pr_number": 13942,
+      "pr_url": "https://github.com/TeamNewPipe/NewPipe/pull/13942"
+    },
+    {
+      "author_login": "Elitenotavailable",
+      "quote": "Hi! I would love to tackle this as my first good issue. Could you please assign this to me?",
+      "issue_number": 8888,
+      "issue_url": "https://github.com/TeamNewPipe/NewPipe/issues/8888",
+      "pr_number": 13732,
+      "pr_url": "https://github.com/TeamNewPipe/NewPipe/pull/13732"
+    },
+    {
+      "author_login": "ChevyLevi",
+      "quote": "I would like to work on this issue. I'm new to open source, so can someone walk me through the process ?",
+      "issue_number": 8080,
+      "issue_url": "https://github.com/TeamNewPipe/NewPipe/issues/8080",
+      "pr_number": 8456,
+      "pr_url": "https://github.com/TeamNewPipe/NewPipe/pull/8456"
+    },
+    {
+      "author_login": "HatakeKakashri",
+      "quote": "Created #10427 because existing PR #9060 appears to have been abandoned for a year.",
+      "issue_number": 9025,
+      "issue_url": "https://github.com/TeamNewPipe/NewPipe/issues/9025",
+      "pr_number": 10427,
+      "pr_url": "https://github.com/TeamNewPipe/NewPipe/pull/10427"
+    },
+    {
+      "author_login": "dev-victoria",
+      "quote": "I work on this.",
+      "issue_number": 3319,
+      "issue_url": "https://github.com/TeamNewPipe/NewPipe/issues/3319",
+      "pr_number": 12325,
+      "pr_url": "https://github.com/TeamNewPipe/NewPipe/pull/12325"
+    },
+    {
+      "author_login": "Thompson3142",
+      "quote": "I have found (a rather ugly) workaround following https://issuetracker.google.com/issues/37124582 .",
+      "issue_number": 12016,
+      "issue_url": "https://github.com/TeamNewPipe/NewPipe/issues/12016",
+      "pr_number": 12035,
+      "pr_url": "https://github.com/TeamNewPipe/NewPipe/pull/12035"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "panoreak",
+      "quote": "Hello! I would like to work on this :)",
+      "issue_number": 9025,
+      "issue_url": "https://github.com/TeamNewPipe/NewPipe/issues/9025",
+      "outcome": "Di-assign dan membuka PR #9060, tetapi PR itu tidak pernah di-merge dan dinyatakan ditinggalkan sekitar satu tahun; issue akhirnya ditutup oleh PR penyelamat #10427 dari HatakeKakashri yang di-merge."
+    },
+    {
+      "author_login": "Anjali2312-Thombare",
+      "quote": "please assign me this issue",
+      "issue_number": 9025,
+      "issue_url": "https://github.com/TeamNewPipe/NewPipe/issues/9025",
+      "outcome": "Meminta assign pada 2023-04-05, tetapi maintainer meminta menunggu jawaban panoreak tentang PR #9060 yang masih terbuka; tidak di-assign dan tidak menjadi pengirim PR yang di-merge."
+    },
+    {
+      "author_login": "laksh-21",
+      "quote": "Hi. @skyGtm can I do this one? :)",
+      "issue_number": 6381,
+      "issue_url": "https://github.com/TeamNewPipe/NewPipe/issues/6381",
+      "outcome": "Di-assign oleh triallax dan membuka PR #7259, tetapi PR tidak di-merge; issue ditutup SameenAhnaf pada 2022-12-29 sesuai rekomendasi di PR tersebut."
+    },
+    {
+      "author_login": "IAmSSH",
+      "quote": "May I work on this bug?",
+      "issue_number": 3042,
+      "issue_url": "https://github.com/TeamNewPipe/NewPipe/issues/3042",
+      "outcome": "Klaim disetujui Stypox dan PR #3482 dibuka, tetapi tidak di-merge; satu tahun kemudian issue ditutup oleh PR #5927 dari krlvm."
+    },
+    {
+      "author_login": "Poslovitch",
+      "quote": "I'll work on it this week-end. Seems like an easy task for onboarding.",
+      "issue_number": 8504,
+      "issue_url": "https://github.com/TeamNewPipe/NewPipe/issues/8504",
+      "outcome": "Mengumumkan akan mengerjakan dan membuka PR #8566, tetapi PR itu tidak di-merge; issue ditutup oleh PR #9501 dari Stypox (MEMBER, juga reporter issue)."
+    },
+    {
+      "author_login": "Manishpandey11",
+      "quote": "Hello all, I want to work on this issue",
+      "issue_number": 8615,
+      "issue_url": "https://github.com/TeamNewPipe/NewPipe/issues/8615",
+      "outcome": "Sempat di-assign oleh opusforlife2 lalu langsung di-unassign beberapa menit kemudian setelah diketahui sudah ada PR terbuka #8743 dari shivambeohar; PR itu kemudian di-merge."
+    },
+    {
+      "author_login": "idealist1508",
+      "quote": "It's a really frustrating bug on Samsung DeX.",
+      "issue_number": 7865,
+      "issue_url": "https://github.com/TeamNewPipe/NewPipe/issues/7865",
+      "outcome": "Mengusulkan perbaikan lewat commit di branch pribadinya dan mengakui belum production-ready; tidak ada assign atau PR in-repo yang di-merge atas namanya. Issue ditutup TobiGr setelah PR core #13990 dan laporan pengujian."
+    },
+    {
+      "author_login": "chouhanyang",
+      "quote": "I'm new to this project. However, my daily routine relies on the \"enqueue\" to background player heavily",
+      "issue_number": 4779,
+      "issue_url": "https://github.com/TeamNewPipe/NewPipe/issues/4779",
+      "outcome": "Membuka PR #5850 setelah dorongan Stypox, tetapi PR itu tidak di-merge dan macet bertahun-tahun; PR lanjutan lain juga tidak di-merge, issue baru ditutup oleh PR #12821 dari HatakeKakashri pada 2025-12-20."
+    }
+  ],
+  "steps": [
+    "Pilih issue good first issue, bukan sekadar help wanted: dalam sampel, #12126 (SABR/ekstraktor), #2414 (channel tabs lintas ekstraktor), dan #10746 (reproducible build F-Droid) diselesaikan lewat jalur core/ekstraktor/eksternal, bukan klaim pemula di thread.",
+    "Sebelum klaim, baca timeline cross-reference untuk memastikan belum ada PR terbuka dari orang lain; kegagalan prosedural #8615 dan antrean penunggu di #9025 menunjukkan maintainer melindungi PR yang sudah jalan.",
+    "Minta arahan implementasi spesifik repo di thread sebelum menulis kode besar, misalnya file gaya/tema untuk GUI di #3042 dan pola androidTest HistoryRecordManagerTest untuk database di #8080.",
+    "Kirim PR ke branch dev dengan bukti uji yang bisa diverifikasi maintainer: emulator/API level untuk permission dan SAF di #9169, video interaksi di layar rounded untuk miniplayer di #8615, serta kesiapan menguji APK/nightly saat diminta seperti di #7865 dan #12016.",
+    "Jika PR dari assignee sebelumnya macet, jangan rebut diam-diam: buat PR penyelamat dan nyatakan alasannya secara eksplisit seperti HatakeKakashri di #9025 yang menyebut PR #9060 ditinggalkan sekitar satu tahun."
+  ],
+  "caveats": [
+    "Sampel adalah 20 closed beginner-labelled dengan updated_at terbaru, sehingga issue lama yang baru-baru ini ditutup mendominasi dan issue pemula yang masih terbuka tidak terwakili.",
+    "Label help wanted ikut dipakai sesuai daftar label tugas; label ini mencakup issue berat seperti SABR pada #12126 dan channel tabs pada #2414, sehingga keberhasilan jalur klaim pemula pada subset help wanted lebih rendah daripada subset good first issue.",
+    "Daftar successful_claims hanya memuat klaim atau pengumuman kerja eksplisit dengan kutipan verbatim; kontributor yang PR-nya di-merge tanpa komentar klaim (#6815, #9169, #10135) sengaja tidak dipaksa masuk daftar itu dan hanya dibahas di naratif.",
+    "Kasus yang diselesaikan core/member sendiri dikeluarkan dari jawaban klaim sukses, misalnya PR penutup Stypox pada #8504 dan penutupan TobiGr pada #7865; resolver core tetap dicatat sebagai konteks penyelamatan.",
+    "Bot tercatat pada #12355 (github-actions me-reopen setelah penutupan pertama) dan tidak ada klaim sukses berbasis bot dalam sampel.",
+    "Satu cross-reference timeline mengarah ke PR di repo lain sehingga detail PR-nya tidak tersedia dari API repo ini; hal itu tidak memengaruhi klasifikasi klaim pada issue sampel."
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "version": 4,
+  "repo": "chatwoot/chatwoot",
+  "sample_scope": "good_first_issue_labelled",
+  "sampled_issue_numbers": [
+    2683,
+    2641,
+    10914,
+    7862,
+    1887,
+    7907,
+    6261,
+    12383,
+    3624,
+    823,
+    8504,
+    9083,
+    9177,
+    5344,
+    6866,
+    8507,
+    3205,
+    3038,
+    4338,
+    1960
+  ],
+  "confidence": "medium",
+  "narrative": "Dari 20 issue tertutup berlabel Good first issue (terbaru menurut updated; label lain dalam daftar tidak menghasilkan tambahan unik selain batch Good first issue) pola dominan untuk klaim komunitas yang berhasil adalah komentar klaim eksplisit, core menjawab 'please go ahead'/'Sure, go ahead', assignment formal oleh sojan-official/pranavrajs/muhsin-k/vishnu-narayanan kadang segera menyusul kadang berganti orang, lalu PR pengklaim di-merge oleh core berbeda dan issue ditutup core. Ditemukan 7 klaim berhasil non-core yang PR-nya sendiri merged (jsobralgitpush #7951, FranciscoJBrito #9117, Exenula dua kali #8895/#8559, MJRT #9087, surabhisuman #7856, shivamkb17 #11705) dan 10 klaim gagal/stuck/tergantikan seperti Patil2099 dan DaniyalSaffi di #2683, dua klaim tak ter-assign di #2641, serta rantai himavarshini28->maishivamhoo123->kojish2018 di #10914 yang akhirnya diselesaikan shivamkb17 bukan assignee terakhir. Di luar jalur klaim ada PR komunitas merged tanpa komentar klaim (Lomuzord #12928 untuk #1887, xamimran #16350 untuk #2683), reporter-fix Aman-14 #12435 untuk #12383 setelah maintainer menawarkan PR, beberapa core self-merge yang sengaja dikeluarkan (sojan-official #3624/#7631, muhsin-k #8425 untuk #3038, vishnu-narayanan #3812 untuk #823), penutupan stale/kolektif Desember 2023 oleh pranavrajs (#6261 bot-assigned ke muhsin-k, #3205, #3038, #4338), penutupan reporter/psifertex untuk #1960 yang diubah ke discussion, dan penutupan sadar tanpa fix untuk #9177; github-actions[bot] hanya mengunci issue lama setelah tertutup, bukan penutup utama. Sampel lama dan didominasi updated_at 2023-2026 sehingga klaim lama yang menggantung tetap terlihat sebagai kegagalan, bukan bukti mekanisme saat ini semata.",
+  "how_take": {
+    "claim": "Komentar publik eksplisit di issue: minta assign ('could you assign this issue to me?', 'Please assign it to me') atau pernyataan mengambil ('I'll have a crack at this :)', 'I am happy to do the PR'); klaim kuat sering menyertakan rencana file/fitur spesifik sebelum core merestui.",
+    "assign": "Assignment formal adalah gerbang nyata di Chatwoot: sojan-official/pranavrajs/muhsin-k/vishnu-narayanan (dan kadang chatwoot-bot untuk tracking core) meng-assign setelah komentar, tetapi assignment tidak stabil — #10914 dan #4338 berganti assignee, #7862 sempat assign/unassign dalam menit yang sama, dan banyak klaim #2641 tidak pernah di-assign sama sekali.",
+    "pr": "Pengklaim membuka PR dengan Fixes/Ref nomor issue; PR yang berhasil di-merge core (sojan-official, pranavrajs, muhsin-k, scmmishra, sony-mathew) bukan self-merge. PR pengklaim yang closed-unmerged (#2693 Patil2099, #8557 lauriejefferson, #16349 versi pertama xamimran) menandai jalur stuck, sedangkan PR tanpa klaim bisa tetap merged bila core menilai isinya.",
+    "close": "Issue umumnya ditutup manual oleh core yang me-merge/menilai (sojan-official, pranavrajs, muhsin-k, scmmishra), oleh reporter pada kasus khusus (iammattmartin #2641, psifertex #1960 lalu diubah ke discussion), atau secara stale/kolektif; github-actions[bot] hanya mengunci thread setelah closed."
+  },
+  "successful_claims": [
+    {
+      "author_login": "jsobralgitpush",
+      "quote": "Can i work on this issue?",
+      "issue_number": 7862,
+      "issue_url": "https://github.com/chatwoot/chatwoot/issues/7862",
+      "pr_number": 7951,
+      "pr_url": "https://github.com/chatwoot/chatwoot/pull/7951"
+    },
+    {
+      "author_login": "FranciscoJBrito",
+      "quote": "This issue is still open? I would like to work on it",
+      "issue_number": 7907,
+      "issue_url": "https://github.com/chatwoot/chatwoot/issues/7907",
+      "pr_number": 9117,
+      "pr_url": "https://github.com/chatwoot/chatwoot/pull/9117"
+    },
+    {
+      "author_login": "Exenula",
+      "quote": "I am happy to do the PR. Could I be assigned to this, thank you.",
+      "issue_number": 8504,
+      "issue_url": "https://github.com/chatwoot/chatwoot/issues/8504",
+      "pr_number": 8895,
+      "pr_url": "https://github.com/chatwoot/chatwoot/pull/8895"
+    },
+    {
+      "author_login": "MJRT",
+      "quote": "Hi @vishnu-narayanan, I would like to start contributing for chatwoot, could you assign this issue to me?",
+      "issue_number": 9083,
+      "issue_url": "https://github.com/chatwoot/chatwoot/issues/9083",
+      "pr_number": 9087,
+      "pr_url": "https://github.com/chatwoot/chatwoot/pull/9087"
+    },
+    {
+      "author_login": "surabhisuman",
+      "quote": "Hello @pranavrajs, I can take this up to contribute. Can you please assign this issue to me if there isn't any active development.",
+      "issue_number": 6866,
+      "issue_url": "https://github.com/chatwoot/chatwoot/issues/6866",
+      "pr_number": 7856,
+      "pr_url": "https://github.com/chatwoot/chatwoot/pull/7856"
+    },
+    {
+      "author_login": "Exenula",
+      "quote": "@pranavrajs I'll have a crack at this :)",
+      "issue_number": 8507,
+      "issue_url": "https://github.com/chatwoot/chatwoot/issues/8507",
+      "pr_number": 8559,
+      "pr_url": "https://github.com/chatwoot/chatwoot/pull/8559"
+    },
+    {
+      "author_login": "shivamkb17",
+      "quote": "Is this one is preferable?\nIf Yes, I will create a pull request.",
+      "issue_number": 10914,
+      "issue_url": "https://github.com/chatwoot/chatwoot/issues/10914",
+      "pr_number": 11705,
+      "pr_url": "https://github.com/chatwoot/chatwoot/pull/11705"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Patil2099",
+      "quote": "I would love to work on this",
+      "issue_number": 2683,
+      "issue_url": "https://github.com/chatwoot/chatwoot/issues/2683",
+      "outcome": "PR #2693 by claimant closed unmerged; issue much later closed by core sojan-official after PR #16350 by xamimran merged"
+    },
+    {
+      "author_login": "DaniyalSaffi",
+      "quote": "Hi, I would like to work on this.",
+      "issue_number": 2683,
+      "issue_url": "https://github.com/chatwoot/chatwoot/issues/2683",
+      "outcome": "No PR by claimant; core narrowed scope to public pages in #16350 and claimant deferred to follow that work"
+    },
+    {
+      "author_login": "himavarshini28",
+      "quote": "I would like to work on this. Please assign it to me.",
+      "issue_number": 2641,
+      "issue_url": "https://github.com/chatwoot/chatwoot/issues/2641",
+      "outcome": "Never assigned; no PR by claimant, three open PRs by others, issue closed by reporter iammattmartin without merged claimant PR"
+    },
+    {
+      "author_login": "PSKK-Git",
+      "quote": "I would like to work on this if this is still open.Please assign it to me so that I can start working on it immediately",
+      "issue_number": 2641,
+      "issue_url": "https://github.com/chatwoot/chatwoot/issues/2641",
+      "outcome": "Never assigned; no PR by claimant, issue closed by reporter"
+    },
+    {
+      "author_login": "himavarshini28",
+      "quote": "I would like to work on this. Please assign it to me.",
+      "issue_number": 10914,
+      "issue_url": "https://github.com/chatwoot/chatwoot/issues/10914",
+      "outcome": "Assigned by sojan-official then unassigned/replaced by maishivamhoo123 then kojish2018; fixing PR #11705 was by shivamkb17"
+    },
+    {
+      "author_login": "kojish2018",
+      "quote": "Is this issue still open for contributions?",
+      "issue_number": 10914,
+      "issue_url": "https://github.com/chatwoot/chatwoot/issues/10914",
+      "outcome": "Assigned last but core nudged for progress; no PR by claimant, fixing PR #11705 was by shivamkb17"
+    },
+    {
+      "author_login": "lauriejefferson",
+      "quote": "Is this issue still open? I would like to contribute.",
+      "issue_number": 5344,
+      "issue_url": "https://github.com/chatwoot/chatwoot/issues/5344",
+      "outcome": "Assigned after proposal discussion; PR #8557 closed unmerged and claimant asked to close issue since PR closed"
+    },
+    {
+      "author_login": "gvdseype",
+      "quote": "Hi, I would like to contribute to this feature. (This would be my first open source contribution)",
+      "issue_number": 3038,
+      "issue_url": "https://github.com/chatwoot/chatwoot/issues/3038",
+      "outcome": "Assigned but no PR by claimant; core muhsin-k PR #8425 merged and issue closed by pranavrajs citing it"
+    },
+    {
+      "author_login": "Narcos101",
+      "quote": "Hi @vishnu-narayanan if this issue is still open. Please assign it to me!",
+      "issue_number": 4338,
+      "issue_url": "https://github.com/chatwoot/chatwoot/issues/4338",
+      "outcome": "Assigned replacing ptdatta but no PR by claimant; closed by pranavrajs saying feature now says enabled"
+    },
+    {
+      "author_login": "apraditya",
+      "quote": "I'm interested taking this issue.",
+      "issue_number": 3205,
+      "issue_url": "https://github.com/chatwoot/chatwoot/issues/3205",
+      "outcome": "Assigned by sojan-official but unassigned at closure; issue moved to internal tech debt by pranavrajs with no claimant PR"
+    }
+  ],
+  "steps": [
+    "Sebelum klaim, baca label pendamping Good first issue — terutama '🏋️ accepting-community-prs' dan '🐗 Need Product Spec' (#6261); issue tanpa label accepting-community-prs sering berakhir core-fix/stale-close, bukan jalur newcomer.",
+    "Tulis komentar klaim yang menyebut pendekatan file spesifik seperti jsobralgitpush pada #7862 (TimeAgo.vue -> conversation.json di 39 locale) atau FranciscoJBrito pada #7907 (lib/active_storage/migrator.rb + lib/tasks/storage_migrations.rake), lalu tunggu 'please go ahead' core; klaim generik berulang di #2641 tidak menghasilkan assign.",
+    "Setelah di-assign, laporkan PR segera dan sebutkan nomor issue dengan Fixes #... di body; tanpa PR, kursi assignee direbut seperti #10914 (himavarshini28->maishivamhoo123->kojish2018->shivamkb17) dan #4338 (ptdatta->Narcos101, keduanya tanpa PR).",
+    "Ikuti penyempitan scope core secara literal: pada #2683 core menolak hapus sesi total (masih perlu Super Admin/Sidekiq/SSO) dan mengarahkan ke PR sempit #16350; usulan DISABLE_CHATWOOT_SESSION DaniyalSaffi tidak dilanjutkan setelah pengarahan itu.",
+    "Jangan anggap komentar linear[bot] (mis. CW-4051 pada #10914, PR-974 pada #9083) sebagai assign; assign hanya sah bila event ASSIGNED oleh core muncul, dan PR tetap harus di-merge core — PR closed-unmerged seperti #2693/#8557 tidak menutup issue secara sukses."
+  ],
+  "caveats": [
+    "Sampel adalah newest ~20 closed Good first issue by updated_at, bukan cohort kronologis; issue tua yang baru disentuh ulang (#2683 dari 2021 ditutup 2026, #1887 dari 2021 ditutup 2026) mendistorsi pola waktu.",
+    "Core self-merge excluded dari successful_claims: sojan-official (#3624 via PR #7631 atas #4299, #3038 terkait), muhsin-k PR #8425 untuk #3038, vishnu-narayanan PR #3812 untuk #823, pranavrajs PR #2684 yang unmerged; resolver core tidak dihitung sebagai klaim komunitas.",
+    "Reporter-fix tidak dihitung klaim berhasil karena tanpa quote klaim: Aman-14 (reporter #12383) membuka PR #12435 setelah vishnu-narayanan bertanya apakah ia mau PR; psifertex (#1887, #1960) berkontribusi investigasi tetapi PR merged oleh Lomuzord/dikonversi ke discussion.",
+    "Beberapa PR merged tanpa komentar klaim ditemukan (Lomuzord #12928/#1887, xamimran #16350/#2683, Adam-Berger-Dev #14248 hanya Ref #2683) sehingga silent-PR adalah jalur nyata di luar hitungan klaim.",
+    "Bot yang terlihat: linear[bot] memposting tautan Linear, chatwoot-bot meng-assign tracking (#6261 ke muhsin-k, #6866 awal ke tejaswinichile), github-actions[bot] mengunci issue closed lama; tidak ada klaim bot yang dihitung.",
+    "Status core disimpulkan dari author_association MEMBER/CONTRIBUTOR dan peran merge/assign berulang di thread, bukan dari daftar anggota resmi; iamsivin/scmmishra/sony-mathew diperlakukan sebagai core-resolver untuk merge saja."
+  ]
+}

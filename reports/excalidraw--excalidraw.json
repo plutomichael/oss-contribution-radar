@@ -1,0 +1,233 @@
+{
+  "version": 4,
+  "repo": "excalidraw/excalidraw",
+  "sample_scope": "20 closed issues terbaru berdasarkan updated desc dari Search API (is:issue is:closed) untuk label pemula yang dicari: good first issue (119 total), good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter (masing-masing 0), help wanted (35 total). Gabungan unik 40; 19 dari 20 sampel berlabel good first issue dan 1 (#1026) hanya help wanted. Semua komentar, event timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference dibaca dari REST API repo ini (dengan halaman timeline ke-2 untuk #9527 yang mencapai 100 event).",
+  "sampled_issue_numbers": [
+    2910,
+    9467,
+    8657,
+    6577,
+    8672,
+    9281,
+    9541,
+    3376,
+    9527,
+    8518,
+    6746,
+    718,
+    10340,
+    10033,
+    6608,
+    10009,
+    9190,
+    8321,
+    9112,
+    1026
+  ],
+  "confidence": "sedang: pembacaan dilakukan per issue dari komentar+timeline+detail PR repo ini dan jalur merged diverifikasi pada html_url repo excalidraw/excalidraw, tetapi timeline memuat cross-reference dari fork/repo lain dengan nomor PR kecil yang bertabrakan sehingga beberapa PR tidak dapat diverifikasi sebagai PR repo ini, dan hubungan sebab-akibat penutupan untuk issue lama yang ditutup manual bertahun-tahun setelah PR merged bersifat inferensial dari komentar penutup.",
+  "narrative": "Pola dominannya bukan klaim->assign->PR->merge, melainkan klaim komentar yang tidak mengikat ditambah PR yang dibuka langsung. Hanya 4 dari 20 issue yang pernah punya event ASSIGNED (#2910 fakoredeDamilola lalu unassign sendiri, #6577 barnabasmolnar self-assign, #6608 codingmickey, #6746 pawel-domaradzki), dan dari yang di-assign secara eksplisit hanya jalur #6577 yang mulus sampai PR merged. Sebaliknya banyak issue menerima belasan komentar 'is this open / can I take it' yang tidak berujung assign maupun PR dari peminta (mis. #2910 bertahun-tahun, #9527, #9541), sementara PR pemula yang benar-benar merged oleh maintainer (dwelle/Mrazator/mtolmacs) sering dibuka tanpa klaim komentar sebelumnya sama sekali: johnrazeur #3376/PR3411, kodify-js #9281/PR9295, ashwintemkar #8672 (ditutup dwelle mengutip PR9047), cyforkk #9527/PR11782 setelah puluhan PR duplikat closed tanpa merge. Jalur klaim->PR->merge yang bersih mayoritas terjadi belakangan dan cepat (omareltomy #10033, ericvannunen #10009, gothamsidd #10340, augustocbx #6746, minato32 #8518). Kegagalan dominan berbentuk PR stuck terbuka bertahun-tahun (#3045 untuk #2910, #6627 untuk #6608, #9469 untuk #9467), PR closed tanpa merge yang ditinggalkan lalu issue diselesaikan core/kolaborator atau ditutup manual sebagai sudah-terfix/duplikat/di luar ruang lingkup (#8321 oleh Mrazator MEMBER self-merge, #6608 lewat PR9875 COLLABORATOR, #2910 lewat PR12654 dwelle, #8657/#8672/#9281 ditutup dwelle karena sudah diperbaiki sebelumnya, #9190 ditutup sebagai duplikat #9006, #1026 ditutup lipis sebagai out of scope, #9112 ditolak mtolmacs), serta reporter-fix (#718 GasimGasimzada) dan banjir PR duplikat dari kontributor baru/AI pada issue kosmetik yang sudah tidak reproducible (#9541 disebut logiclrd sebagai honeypot AI). Tidak ditemukan bot yang menjadi penentu klaim/assign/merge dalam sampel ini; bot hanya tidak tampak berperan, sedangkan penentu akhir hampir selalu MEMBER/COLLABORATOR yang men-merge PR orang lain atau menutup issue secara manual, sering jauh setelah PR merged.",
+  "how_take": {
+    "claim": "Klaim tertulis di thread issue ('Can I pick it up?', 'I would love to work on this', '/claim') adalah norma sosialnya tetapi tidak mengikat dan tidak otomatis memberi assign: banyak peminta tidak pernah di-assign dan PR orang lain tetap bisa masuk duluan (#10340 Karthikeya1500 kalah dari gothamsidd; #9527 Cheapstar ditolak ryan-di karena 'already a PR'). Klaim yang paling efektif menyebut sudah punya PR/implementasi ('I’ve pushed a fix... PR #10351' gothamsidd, 'I have a working implementation...' augustocbx) bukan sekadar meminta izin, tapi PR langsung tanpa klaim komentar pun sah dan kerap menjadi jalur sukses (#3376, #9281, #9527).",
+    "assign": "Assignment GitHub jarang dipakai untuk kontributor luar (4/20 issue pernah ter-assign). Bentuknya bermacam: di-assign maintainer setelah bersedia (#6608 codingmickey oleh dwelle, #6746 pawel-domaradzki oleh ad1992, #2910 fakoredeDamilola oleh lipis), self-assign (#6577 barnabasmolnar), atau hanya diminta lewat komentar tanpa pernah terjadi (#8657 Tiago-Davila, #10340 Karthikeya1500, #9527 Cheapstar). Pada #8321 COLLABORATOR mtolmacs secara eksplisit menjelaskan pengambilan dilihat dari komentar/PR terkait, bukan dari field assignee. Assignment lama tidak melindungi: #6746 assignee 2023 dibiarkan lalu diambil augustocbx 2026, dan #6608 assignee PR-nya dibiarkan open bertahun-tahun.",
+    "pr": "Bukti masuknya adalah PR yang terhubung ke issue dan bertahan sampai di-merge MEMBER/COLLABORATOR lain (dwelle, Mrazator, mtolmacs): PR kecil yang selesai/direct pada subsistem yang disebut issue (library multi-selection #10033/PR10034, race condition drag library #10009/PR10013, panning frame title #10340/PR10351, flowchart overlap #8518/PR11532, tipe NonDeleted #6746/PR11470). PR yang kalah cepat, mengulang PR orang lain secara kosmetik, atau menyentuh UX yang ditolak maintainer (toast #9541/PR9567, rename Align #8657/PR8674) closed tanpa merge; di #9527 dan #9281 belasan-tiga puluhan PR serupa dibuka bertahun-tahun di atas issue yang sebenarnya sudah fixed, semua tanpa merge kecuali PR terakhir yang dipilih maintainer.",
+    "close": "Issue hampir selalu ditutup manual (bukan otomatis oleh kata kunci merge): segera setelah PR merged pada kasus cepat (#10009/#10033/#10340), atau bertahun-tahun kemudian oleh dwelle/mtolmacs/Mrazator mengutip PR merged lama (#6577 ditutup 2026 mengutip #6581 dari 2023; #9281 ditutup 2026 mengutip #9295 dari 2025), atau ditutup sebagai sudah tersedia/diperbaiki sebelumnya (#8657, #8672), duplikat (#9190 -> #9006), out of scope (#1026 lipis), tidak reproducible (#9467 mtolmacs), tidak didukung (#9112 node@24), atau ditutup reporter sendiri (#718 reporter-fix, #9541 Davicamilo23)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "johnrazeur",
+      "quote": "fix #3376",
+      "issue_number": 3376,
+      "issue_url": "https://github.com/excalidraw/excalidraw/issues/3376",
+      "pr_number": 3411,
+      "pr_url": "https://github.com/excalidraw/excalidraw/pull/3411"
+    },
+    {
+      "author_login": "barnabasmolnar",
+      "quote": "Implements https://github.com/excalidraw/excalidraw/issues/6577, adds a `fitToViewport` option to the `scrollToContent` API. `fitToViewport` does not constrain",
+      "issue_number": 6577,
+      "issue_url": "https://github.com/excalidraw/excalidraw/issues/6577",
+      "pr_number": 6581,
+      "pr_url": "https://github.com/excalidraw/excalidraw/pull/6581"
+    },
+    {
+      "author_login": "augustocbx",
+      "quote": "I'd like to pick this one up — the previous assignment and PR #11088 both appear abandoned (no activity / closed without review).",
+      "issue_number": 6746,
+      "issue_url": "https://github.com/excalidraw/excalidraw/issues/6746",
+      "pr_number": 11470,
+      "pr_url": "https://github.com/excalidraw/excalidraw/pull/11470"
+    },
+    {
+      "author_login": "minato32",
+      "quote": "I'd like to work on this.",
+      "issue_number": 8518,
+      "issue_url": "https://github.com/excalidraw/excalidraw/issues/8518",
+      "pr_number": 11532,
+      "pr_url": "https://github.com/excalidraw/excalidraw/pull/11532"
+    },
+    {
+      "author_login": "ashwintemkar",
+      "quote": "This update addresses Excalidraw issue #9045 by refining the appearance of nodes within the diagram. The changes include adjustments to the stroke style,",
+      "issue_number": 8672,
+      "issue_url": "https://github.com/excalidraw/excalidraw/issues/8672",
+      "pr_number": 9047,
+      "pr_url": "https://github.com/excalidraw/excalidraw/pull/9047"
+    },
+    {
+      "author_login": "kodify-js",
+      "quote": "fix for - CTRL + S opens browser 'save as html webpage' if a text field is selected instead of saving as .excalidraw #9281",
+      "issue_number": 9281,
+      "issue_url": "https://github.com/excalidraw/excalidraw/issues/9281",
+      "pr_number": 9295,
+      "pr_url": "https://github.com/excalidraw/excalidraw/pull/9295"
+    },
+    {
+      "author_login": "cyforkk",
+      "quote": "When users enter an invalid hex color code in the color picker input, they now receive clear feedback explaining why their input was rejected",
+      "issue_number": 9527,
+      "issue_url": "https://github.com/excalidraw/excalidraw/issues/9527",
+      "pr_number": 11782,
+      "pr_url": "https://github.com/excalidraw/excalidraw/pull/11782"
+    },
+    {
+      "author_login": "ericvannunen",
+      "quote": "Investigated the root of the problem and it is indeed a race condition in the suggested code block",
+      "issue_number": 10009,
+      "issue_url": "https://github.com/excalidraw/excalidraw/issues/10009",
+      "pr_number": 10013,
+      "pr_url": "https://github.com/excalidraw/excalidraw/pull/10013"
+    },
+    {
+      "author_login": "omareltomy",
+      "quote": "I would love to work on this feature",
+      "issue_number": 10033,
+      "issue_url": "https://github.com/excalidraw/excalidraw/issues/10033",
+      "pr_number": 10034,
+      "pr_url": "https://github.com/excalidraw/excalidraw/pull/10034"
+    },
+    {
+      "author_login": "gothamsidd",
+      "quote": "I’ve pushed a fix for this in PR #10351.",
+      "issue_number": 10340,
+      "issue_url": "https://github.com/excalidraw/excalidraw/issues/10340",
+      "pr_number": 10351,
+      "pr_url": "https://github.com/excalidraw/excalidraw/pull/10351"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "fakoredeDamilola",
+      "quote": "I will like to give this a try.",
+      "issue_number": 2910,
+      "issue_url": "https://github.com/excalidraw/excalidraw/issues/2910",
+      "outcome": "Di-assign oleh lipis (MEMBER) lalu unassign sendiri 3 hari kemudian tanpa PR; PR #3045 orang lain yang terkait lalu stuck open bertahun-tahun dan issue akhirnya ditutup dwelle (MEMBER) yang mengutip PR core #12654 sendiri (ganti ke 404), bukan PR pengklaim."
+    },
+    {
+      "author_login": "codingmickey",
+      "quote": "I want to try this out!",
+      "issue_number": 6608,
+      "issue_url": "https://github.com/excalidraw/excalidraw/issues/6608",
+      "outcome": "Di-assign dwelle dan membuka PR #6627, tetapi PR itu masih open/stuck sejak 2023 tanpa merge; issue ditutup 2025 oleh dwelle karena fitur sudah diimplementasikan lewat PR #9875 oleh COLLABORATOR, dan PR #9872 dari levi42x juga closed tanpa merge."
+    },
+    {
+      "author_login": "pawel-domaradzki",
+      "quote": "Can I pick it up?",
+      "issue_number": 6746,
+      "issue_url": "https://github.com/excalidraw/excalidraw/issues/6746",
+      "outcome": "Di-assign ad1992 (MEMBER) pada 2023 tetapi tidak ada PR darinya di timeline; assignment lama dibiarkan dan issue baru selesai 2026 lewat PR #11470 augustocbx yang merged oleh mtolmacs."
+    },
+    {
+      "author_login": "vedang685",
+      "quote": "Is this Issue up for grab?",
+      "issue_number": 8321,
+      "issue_url": "https://github.com/excalidraw/excalidraw/issues/8321",
+      "outcome": "Diminta mtolmacs (COLLABORATOR) mengirim PR, membuka PR #8582, tetapi PR closed tanpa merge; issue akhirnya ditutup lewat PR #9605 buatan Mrazator (MEMBER) yang di-merge sendiri."
+    },
+    {
+      "author_login": "its-kunal",
+      "quote": "I am interested in contributing to this issue.",
+      "issue_number": 8518,
+      "issue_url": "https://github.com/excalidraw/excalidraw/issues/8518",
+      "outcome": "Menyatakan minat tanpa PR dari dirinya; PR orang lain #8573/#8609 closed tanpa merge dan issue baru selesai lewat PR #11532 minato32 yang merged oleh mtolmacs."
+    },
+    {
+      "author_login": "Tiago-Davila",
+      "quote": "could you please assign it to me? 🙂",
+      "issue_number": 8657,
+      "issue_url": "https://github.com/excalidraw/excalidraw/issues/8657",
+      "outcome": "Meminta assignment pada 2026 tetapi tidak ada assign/PR darinya; dwelle (MEMBER) menutup issue dengan alasan fitur distribute sudah tersedia sejak #2395 dan label Align sengaja tidak diganti, sementara PR rename #8674 pgautame juga closed tanpa merge."
+    },
+    {
+      "author_login": "sri-c9",
+      "quote": "I'd like to work on this as part of Hacktoberfest",
+      "issue_number": 8672,
+      "issue_url": "https://github.com/excalidraw/excalidraw/issues/8672",
+      "outcome": "Menyatakan ingin mengerjakan tanpa PR darinya; PR #8673/#8698/#8720 orang lain closed tanpa merge dan dwelle menutup issue mengutip PR #9047 ashwintemkar yang sudah merged sebelumnya."
+    },
+    {
+      "author_login": "dennyzain",
+      "quote": "i have updated the code to node v24, please check it",
+      "issue_number": 9112,
+      "issue_url": "https://github.com/excalidraw/excalidraw/issues/9112",
+      "outcome": "PR #9187 closed tanpa merge; mtolmacs (COLLABORATOR) menutup issue dengan pernyataan tidak ada rencana mendukung node@24 saat ini."
+    },
+    {
+      "author_login": "MawsFr",
+      "quote": "I tried to fix the bug but I only managed to fix it partially so I'll put here my investigation results if someone else wants to take the issue (as I have no",
+      "issue_number": 9190,
+      "issue_url": "https://github.com/excalidraw/excalidraw/issues/9190",
+      "outcome": "Investigasi parsial lalu menyerahkan ke orang lain tanpa PR darinya; mtolmacs menutup issue sebagai penutup/favor duplikat #9006 (PR terkait #9071 disebut dwelle belum diperiksa)."
+    },
+    {
+      "author_login": "MD-Mushfiqur123",
+      "quote": "The root cause is in the \\onKeyDown\\ handler in \\App.tsx\\ — when the event target is a writable element (e.g. contenteditable text), the handler bails out",
+      "issue_number": 9281,
+      "issue_url": "https://github.com/excalidraw/excalidraw/issues/9281",
+      "outcome": "Mengklaim dan membuka PR pada 2026 saat issue sebenarnya sudah diperbaiki PR #9295 kodify-js yang merged pada 2025-03-25; PR-PRs 2026 (termasuk miliknya #11326/#11356) tidak merge dan dwelle baru menutup issue pada 2026-09-26 mengutip #9295."
+    },
+    {
+      "author_login": "Guo-Yixin",
+      "quote": "/claim I’d like to work on this issue. I’ll add a regression test for the two-client cancellation path and submit a minimal fix so the deletion is broadcast",
+      "issue_number": 9467,
+      "issue_url": "https://github.com/excalidraw/excalidraw/issues/9467",
+      "outcome": "Klaim /claim pada 2026-09 tanpa PR darinya; banyak PR terkait (#9469 masih open, #11090/#11346/#11584/#12043/#12159/#12233 closed tanpa merge) dan mtolmacs menutup issue sebagai tidak dapat direproduksi."
+    },
+    {
+      "author_login": "Cheapstar",
+      "quote": "can you assign this to me",
+      "issue_number": 9527,
+      "issue_url": "https://github.com/excalidraw/excalidraw/issues/9527",
+      "outcome": "Meminta assign tetapi ryan-di (MEMBER) menjawab sudah ada PR dan mempersilakan issue lain; puluhan PR berikutnya closed tanpa merge sampai PR #11782 cyforkk yang akhirnya merged oleh mtolmacs pada 2026-07-30."
+    },
+    {
+      "author_login": "itsknk",
+      "quote": "i’ve linked a pr addressing this issue. could you please review it when you have time? let me know if there’s anything i can adjust. thanks for your help!",
+      "issue_number": 9541,
+      "issue_url": "https://github.com/excalidraw/excalidraw/issues/9541",
+      "outcome": "PR #9567 closed tanpa merge setelah dwelle (MEMBER) mempertanyakan tujuan toast-nya; PR-PR toast/hint berikutnya juga closed tanpa merge, issue ditutup reporter Davicamilo23 pada 2026 setelah diperingatkan sudah tidak dapat direproduksi/dibiarkan terbuka karena kelalaian."
+    },
+    {
+      "author_login": "Karthikeya1500",
+      "quote": "Could you please assign this issue to me? I’d like to work on it.",
+      "issue_number": 10340,
+      "issue_url": "https://github.com/excalidraw/excalidraw/issues/10340",
+      "outcome": "Meminta assign sehari sebelum gothamsidd mengumumkan PR #10351; tidak ada assign/PR darinya dan PR gothamsidd yang merged oleh dwelle keesokan harinya."
+    }
+  ],
+  "steps": [
+    "Sebelum berkomentar, periksa seluruh thread dan PR cross-referenced yang masih open pada issue good first issue itu: pada #9527, #9281, dan #9541 issue yang tampak terbuka sebenarnya sudah fixed oleh PR merged lama (kodify-js #9295, cyforkk #11782) atau sudah punya belasan PR duplikat, sehingga klaim baru hanya menambah antrean; reproduksi dulu di master terkini dan tulis hasil reproduksinya di issue.",
+    "Jangan menaruh harapan pada tombol assign: kirim klaim singkat yang menyebut rencana teknis spesifik pada file/subsistem yang disebut maintainer (mis. App::pasteFromClipboard dan Store::commit pada #8321, flowchart.ts pada #8518, ColorInput/normalizeInputColor pada #9527), lalu langsung buka PR (draft pun diterima mtolmacs pada #8321) karena PR-lah yang membuat klaim terlihat dan terhubung di timeline.",
+    "Pilih issue dengan jalur subsistem sempit dan reproduksi deterministik seperti library drag/selection (#10009, #10033), frame-title panning (#10340), atau flowchart child overlap (#8518): pola suksesnya adalah satu PR kecil yang di-merge dwelle/mtolmacs dalam hitungan hari, bukan perubahan UX terbuka yang butuh keputusan desain (toast #9541 dan rename Align #8657 ditolak/dibiarkan maintainer).",
+    "Jika PR pertamamu closed tanpa merge, jangan membuka PR kembar berikutnya di issue yang sama tanpa perubahan pendekatan yang jelas: pada #9527 puluhan PR validasi hex yang serupa semuanya closed, dan yang akhirnya merged adalah PR cyforkk dengan error state + aria-invalid + i18n + test suite; pada #8672 tiga PR flowchart closed beruntun sebelum pendekatan clone-style #9047 yang dikutip dwelle.",
+    "Rawat PR sampai merge: PR #6627 (codingmickey, #6608), #3045 (#2910), dan #9469 (#9467) dibiarkan open bertahun-tahun tanpa tindak lanjut reviewer dan akhirnya issue diselesaikan lewat PR lain atau ditutup core, jadi balas komentar maintainer, rebase, dan sebutkan dengan sopan di issue bila PR-mu menunggu review lebih dari beberapa minggu.",
+    "Harapkan penutupan issue oleh MEMBER/COLLABORATOR (dwelle, mtolmacs, Mrazator) dan bisa sangat terlambat setelah PR merged (#6577: merged 2023, issue ditutup 2026; #9281: merged Mar 2025, ditutup Sep 2026): setelah PR merged, tinggalkan komentar singkat yang mengutip PR merged itu agar issue bisa ditutup maintainer, dan jangan mengklaim ulang issue seperti itu."
+  ],
+  "caveats": [
+    "Sampel adalah 20 closed issue terbaru menurut updated desc, bukan sampel acak: issue lama yang baru dikomentari/ditutup manual (mis. #2910, #718, #1026) masuk karena aktivitas terbaru, sehingga proporsi keterlambatan penutupan tidak dapat digeneralisasi ke seluruh repo.",
+    "Timeline CROSS_REFERENCED memuat PR dari fork/repo lain (aktivitas Owner LennyMalcolm0 pada Juli 2026 menyalin PR ke fork dengan nomor kecil 1-817) yang nomornya bertabrakan dengan PR lama excalidraw/excalidraw; untuk klaim sukses/gagal di atas hanya PR yang html_url-nya terverifikasi di repo excalidraw/excalidraw yang dipakai, dan PR-P fork itu tidak dihitung.",
+    "Quotes sukses untuk johnrazeur, barnabasmolnar, ashwintemkar, kodify-js, dan cyforkk diambil verbatim dari body PR mereka karena tidak ada komentar klaim oleh penulisnya di thread issue (PR itu sendiri adalah tindakan pengambilan jalurnya); success lain dikutip dari komentar klaim/pengumuman PR di issue.",
+    "Resolution oleh MEMBER/COLLABORATOR sengaja dikeluarkan dari successful_claims sesuai tugas (core self-merge/self-resolve): #8321 (Mrazator), #6608 (Brikaa COLLABORATOR via #9875), #2910 (dwelle via #12654), reporter-fix #718 (GasimGasimzada); keberhasilan jalur-jalur itu dicatat di narrative/how_take, bukan sebagai klaim kontributor luar.",
+    "#9527 memiliki >100 event timeline sehingga halaman timeline ke-2 dibaca secara khusus untuk menemukan PR merged penutup #11782; issue lain dalam sampel <100 event sehingga tidak ada halaman lanjutan.",
+    "Tanggal data adalah keadaan GitHub saat pengambilan (lingkungan bertanggal Desember 2026); beberapa PR yang disebut masih open (#3045, #6627, #9469) adalah open per saat itu dan dapat berubah."
+  ]
+}

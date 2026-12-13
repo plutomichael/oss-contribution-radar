@@ -1,0 +1,98 @@
+{
+  "version": 4,
+  "repo": "microsoft/vcpkg",
+  "sample_scope": "GitHub Search API via terminal python3 (PAT_GITHUB dari env, tidak dicetak), repo:microsoft/vcpkg is:issue is:closed sort=updated order=desc per label, pace 2.2s dengan retry 403/429: 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0 (sempat 403 lima kali lalu berhasil 0), 'first-timers-only'=0, 'starter'=0, 'help wanted'=0 (sempat 403 empat kali lalu berhasil 0). Union berlabel resep = 0 (<8) sehingga dipakai fallback 20 closed issue terbaru secara keseluruhan menurut updated_at (bukan kohort beginner). Untuk tiap issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED/referenced (termasuk halaman 2 timeline 43454), assignees, dan detail + body + komentar PR cross-reference di microsoft/vcpkg (merged, author, merged_by); PR 369 pada 55235 ternyata di repo NeurodataWithoutBorders/aqnwb sehingga fetch di vcpkg 404, dan PR 1555 pada 39935 ternyata di microsoft/vcpkg-tool.",
+  "sampled_issue_numbers": [
+    55370,
+    55122,
+    54898,
+    53104,
+    54349,
+    55235,
+    51369,
+    39935,
+    55409,
+    55189,
+    55353,
+    51451,
+    53441,
+    53039,
+    47030,
+    54858,
+    55302,
+    43454,
+    55193,
+    55371
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di 20 closed issue terbaru (fallback, bukan berlabel beginner resep) adalah PR-first tanpa klaim dan tanpa assign: dari PR eksternal yang merged dan ter-cross-reference (x-labb 55460/55458/55457, ChaseKnowlden 55639/55605, SunBlack 55484 dan 55496 untuk empat issue WinReg reporter GiovanniDicanio, madhav-gfn 55541, bansan85 54809, ajtribick 53254), hanya madhav-gfn dan bansan85 yang meninggalkan komentar pengambilalihan/pengumuman PR di issue; sisanya 0 komentar sebelum cross-referenced lalu issue langsung ditutup di detik yang sama oleh BillyONeal (atau Blackhex untuk 55496) begitu merged_by core terjadi. Assignment formal untuk eksternal tidak teramati: assignee akhir kosong pada 19/20 issue, satu-satunya yang terisi JonLiu1993 pada 43454 (ditetapkan LilyWangLL) dan issue itu akhirnya ditutup BillyONeal dengan PR 55298 miliknya sendiri (self-merge core, dikesampingkan). Reporter-fix hanya bansan85 (53441, PR 54809 merged BillyONeal setelah diskusi panjang soal PoseLib vendored dilarang) dan ajtribick (51451, PR 53254 merged BillyONeal sebagai 'one step towards' issue-nya, tetapi issue baru ditutup ajtribick sendiri berbulan-bulan kemudian). Upaya yang gagal/stuck: JackBoosY PR 51650 untuk 51451 closed tanpa merge setelah reporter mempertanyakan build CMake harfbuzz yang 'unofficial'; vbalyasnyy PR 55389 untuk 55371 ditutup BillyONeal/dg0yt sebagai perubahan yang salah lalu reporter ixSci menutup issue dan mengarahkan ke issue upstream libdwarf #390; ChaseKnowlden PR 55589 untuk issue-nya sendiri 55370 ia tutup karena butuh pembaruan CI yang tidak bisa ia lakukan; magnesj pada 43454 hanya menautkan branch compare (bukan PR) dan setelah belasan bump anti-stale dari komunitas issue ditutup BillyONeal via PR core-nya. Bot terlihat sebagai github-actions[bot] peringatan stale berulang (39935, 47030, 51369, 51451, 43454) dan microsoft-github-policy-service CLA pada thread PR, serta azure-pipelines[bot] pada PR 55639; penutupan tanpa PR terjadi pada 51369 oleh reporter bc-lee (workaround mematikan Smart App Control), 55409 oleh reporter saullo tanpa komentar/PR, 55189 oleh BillyONeal karena repo upstream onnxruntime muncul lagi, dan 39935 oleh reporter cenit setelah menunggu PR vcpkg-tool.",
+  "how_take": {
+    "claim": "Tidak ada komentar klaim 'saya ambil issue ini' yang mengunci pekerjaan dalam sampel. Yang ada adalah pengumuman pasca-PR di issue (madhav-gfn pada 54898: 'I've tried to address this issue and have opened a PR with my proposed solution.'; bansan85 pada 53441 mengajak mencoba #54809) dan tautan branch oleh reporter magnesj pada 43454. Kontributor yang PR-nya merged tanpa pernah berkomentar di issue: x-labb (53104, 54349, 55193), ChaseKnowlden (55122, 55235), SunBlack (55353 dan empat issue WinReg 47030/53039/54858/55302 yang PR 55496-nya menutup keempatnya sekaligus).",
+    "assign": "Assignment formal praktis absen untuk kontributor eksternal: assignee akhir kosong pada 19/20 issue. Dua event ASSIGNED yang teramati keduanya bukan untuk pengklaim eksternal — FrankXie05 menetapkan jimwang118 pada 39935 lalu jimwang118 sendiri me-unassign sehari kemudian, dan LilyWangLL menetapkan JonLiu1993 (resolver yang kemudian disebut-sebut di thread 43454) yang tetap menjadi assignee akhir. Tidak ada contoh maintainer berkata 'assigned to you' kepada pengambil eksternal di sampel.",
+    "pr": "PR-lah unit pekerjaan yang dinilai: PR eksternal merged oleh core (BillyONeal untuk 55484/55460/55458/55457/55639/55605/55541/54809/53254; Blackhex untuk 55496) dan issue ditutup core pada detik merged. PR yang gagal tertinggal closed tanpa merge (51650 JackBoosY setelah ajtribick menolak arah CMake; 55389 vbalyasnyy ditolak dg0yt/BillyONeal sebagai 'wrong' untuk libdwarf/zlib; 55589 ChaseKnowlden ditutup sendiri karena butuh CI). Pada 43454 fix datang dari PR 55298 author sekaligus merged_by BillyONeal (self-merge core, dikesampingkan) dengan atribusi Gemini pada body PR. Cross-reference lintas repo juga muncul: PR 369 di NeurodataWithoutBorders/aqnwb untuk 55235 (reporter oruebel) dan PR vcpkg-tool 1555 untuk 39935 yang menurut reporter cenit sudah abandoned.",
+    "close": "Issue ditutup manual sesaat setelah merged oleh merger core (BillyONeal pada 53104/54349/54898/55122/55235/55353/55193/53441; Blackhex pada 47030/53039/54858/55302), oleh BillyONeal sebagai penjelasan pada 55189 (repo upstream muncul lagi) dan 43454 ('Fixed in' PR core-nya), oleh reporter sendiri pada 51369 (bc-lee), 55409 (saullo), 55371 (ixSci, mengalihkan ke upstream libdwarf), 55370 (ChaseKnowlden), 39935 (cenit), dan 51451 (ajtribick berbulan-bulan setelah PR-nya merged). github-actions[bot] hanya memberi peringatan stale berulang (14 hari menuju penutupan otomatis setelah 180 hari, atau 28 hari untuk 43454) dan tidak terlihat menutup issue mana pun di sampel ini."
+  },
+  "successful_claims": [
+    {
+      "author_login": "madhav-gfn",
+      "quote": "I've tried to address this issue and have opened a PR with my proposed solution.",
+      "issue_number": 54898,
+      "issue_url": "https://github.com/microsoft/vcpkg/issues/54898",
+      "pr_number": 55541,
+      "pr_url": "https://github.com/microsoft/vcpkg/pull/55541"
+    },
+    {
+      "author_login": "bansan85",
+      "quote": "@yantaozhao You can try #54809 if you want to give some feedback about the new colmap port.",
+      "issue_number": 53441,
+      "issue_url": "https://github.com/microsoft/vcpkg/issues/53441",
+      "pr_number": 54809,
+      "pr_url": "https://github.com/microsoft/vcpkg/pull/54809"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "JackBoosY",
+      "quote": "Okay, I'm curious why harfbuzz doesn't use cmake. I can close this PR.",
+      "issue_number": 51451,
+      "issue_url": "https://github.com/microsoft/vcpkg/issues/51451",
+      "outcome": "PR 51650 '[harfbuzz] Try to use cmake' closed tanpa merge setelah reporter ajtribick mengutip peringatan upstream bahwa build CMake harfbuzz tidak resmi/tidak didukung dan dg0yt mengingatkan port pernah sengaja diganti ke meson; issue kemudian diselesaikan lewat PR 53254 milik ajtribick sendiri yang merged BillyONeal. Kutipan dari thread PR 51650 karena JackBoosY tidak berkomentar di issue."
+    },
+    {
+      "author_login": "vbalyasnyy",
+      "quote": "Fixes #55371.",
+      "issue_number": 55371,
+      "issue_url": "https://github.com/microsoft/vcpkg/issues/55371",
+      "outcome": "PR 55389 closed tanpa merge: dg0yt ('I believe this change is wrong. libdwarf isn't broken.') dan BillyONeal menolak perubahan interface zlib statis itu; reporter ixSci menutup issue dan membuka issue upstream davea42/libdwarf-code #390. Kutipan adalah satu-satunya body PR 55389."
+    },
+    {
+      "author_login": "ChaseKnowlden",
+      "quote": "Closing this PR, since getting this to work needs some CI updates which I cannot do right now.",
+      "issue_number": 55370,
+      "issue_url": "https://github.com/microsoft/vcpkg/issues/55370",
+      "outcome": "PR reporter-fix 55589 '[kholidays] Fix build with latest flex' ia tutup sendiri tanpa merge karena butuh pembaruan CI; issue 55370 kemudian juga ia tutup. ChaseKnowlden pada issue lain di sampel yang sama berhasil (PR 55639 untuk 55122 dan 55605 untuk 55235, keduanya merged BillyONeal) tanpa komentar klaim di issue. Kutipan dari thread PR 55589."
+    },
+    {
+      "author_login": "magnesj",
+      "quote": "I have a branch where the `/Z7` flag is removed from release builds.",
+      "issue_number": 43454,
+      "issue_url": "https://github.com/microsoft/vcpkg/issues/43454",
+      "outcome": "Tidak ada PR dari magnesj di vcpkg, hanya tautan branch compare; issue yang di-assign ke JonLiu1993 oleh LilyWangLL ini bertahan lewat belasan bump anti-stale dari komunitas lalu ditutup BillyONeal sebagai 'Fixed' oleh PR 55298 milik BillyONeal sendiri (self-merge core, dikesampingkan dari keberhasilan eksternal)."
+    }
+  ],
+  "steps": [
+    "Langsung buka PR yang terhubung ke issue (tulis 'Fixes #<nomor>' seperti PR merged x-labb 55460/55458/55457 dan ChaseKnowlden 55639/55605) daripada menunggu klaim/assign: pada 53104, 54349, 55193 dan 55122 issue-nya 0 komentar dan 0 assignee sebelum PR merged lalu ditutup BillyONeal. Untuk new port berlabel kategori 'category:new-port' + 'info:good-first-issue' (53104 cpp-rotor, 54349 raw-pdb, 54898 Q), PR berisi ports/<nama>/portfile.cmake + vcpkg.json, uji `--enforce-port-checks`, dan update version database lewat `./vcpkg x-add-version` sesuai checklist template PR.",
+    "Balas bot CLA di PR: microsoft-github-policy-service meminta pernyataan agree (teramati pada PR x-labb 55458 dan madhav-gfn 55541) sebelum PR diproses lebih lanjut.",
+    "Jangan menunda respons review: BillyONeal men-draft PR 55460 dan 55458 x-labb dengan alasan 'Drafting due to no response for a while' dan meminta author menandai ready-for-review; pada PR colmap 54809 milik bansan85, review panjang menuntut patch upstream (PoseLib/colmap) dikirim dulu dan dependensi vendored dilarang oleh maintainer guide.",
+    "Untuk port bug, sertakan reproduksi consumer CMake minimal dan perbaiki di lapisan port/wrapper-nya: 55235 ditutup lewat penggantian add_compile_definitions dengan set_property pada vcpkg-cmake-wrapper hdf5, 55122 lewat penambahan feature ssl pada dependensi boost-asio di port boost-redis, 55193 lewat penghapusan '-lm' dari file .pc fftw3 pada triplet MSVC statis.",
+    "Hindari dua arah yang terbukti ditolak di sampel: mengganti build system port yang sudah dipilih maintainer (PR CMake harfbuzz 51650 ditolak karena port sengaja memakai meson) dan memperbaiki di vcpkg hal yang keputusannya di upstream (PR zlib/libdwarf 55389 ditolak dg0yt/BillyONeal; reporter diarahkan membuka issue di repo upstream libdwarf).",
+    "Jaga PR/issue tetap aktif di hadapan bot stale: github-actions[bot] memperingatkan penutupan otomatis setelah 180 hari tanpa aktivitas (28 hari pada issue 43454), dan issue 43454 hanya selamat berbulan-bulan lewat bump komentar berulang dari komunitas sebelum akhirnya ditangani core."
+  ],
+  "caveats": [
+    "Sampel adalah fallback 20 closed issue terbaru menurut updated_at karena kesembilan label resep (termasuk 'good first issue' dan 'help wanted') masing-masing total_count=0; label 'easy pickings' dan 'help wanted' sempat 403 berulang dengan retry sebelum berhasil 0, jadi nol untuk dua label itu sedikit kurang pasti. Sampel fallback didominasi batch penutupan Desember 2026 (port update/new port) sehingga pola PR-first ini menggambarkan cara issue port ditutup di vcpkg saat ini, bukan kohort beginner yang baru dibuka; tiga issue fallback memang kebetulan berlabel 'info:good-first-issue' (53104, 54349, 54898) — label aktual repo yang tidak termasuk daftar resep — dan ketiganya selesai lewat PR pertama tanpa klaim/assign.",
+    "confidence=low untuk generalisasi 'cara mengambil issue beginner': tidak ada satu pun issue berlabel resep di sampel, dan hanya dua successful_claims yang memenuhi syarat quote verbatim dari komentar issue; lima PR eksternal merged lain (x-labb, ChaseKnowlden, SunBlack) tidak memiliki komentar autor di issue sehingga tidak dimasukkan ke successful_claims, yang membuktikan klaim formal tidak diperlukan di repo ini, bukan bahwa klaim dilarang.",
+    "Identitas core disimpulkan semantik dari peran teramati (merged_by BillyONeal/Blackhex, penutup manual, assign oleh LilyWangLL, self-merge PR 55298 oleh BillyONeal yang dikesampingkan); dg0yt secara eksplisit menyatakan dirinya 'only a community member' pada 43454 sehingga tidak diperlakukan sebagai core meski komentarnya menentukan pada 55371. ChaseKnowlden muncul berulang sebagai autor PR eksternal yang merged core, bukan core.",
+    "Cross-reference lintas repo tidak terfetch sebagai PR vcpkg: PR 369 pada 55235 berada di NeurodataWithoutBorders/aqnwb (fetch di microsoft/vcpkg 404) dan PR untuk 39935 berada di microsoft/vcpkg-tool (1555, disebut reporter sudah abandoned); penilaian merged/gagal dibatasi pada PR di microsoft/vcpkg. Timeline 43454 melebihi 100 event sehingga halaman 2 ikut dibaca (temasuk PR 53025 dan penutup PR 55298).",
+    "Quote failed_claims untuk JackBoosY, vbalyasnyy, dan ChaseKnowlden diambil dari body/thread PR terkait karena ketiganya tidak menulis komentar pengambilalihan di issue; quote magnesj dari komentar issue-nya sendiri."
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "version": 4,
+  "repo": "mui/material-ui",
+  "sample_scope": "20 closed issue berlabel 'good first issue' terbaru menurut updated-desc dari Search API (label lain yang dicari: good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted — semuanya 0 hasil pada saat pengambilan; 1000 hasil untuk 'good first issue' sehingga ambang <8 tidak terpicu). Karena updated-desc didominasi pembaruan massal Mei 2026, 18 dari 20 issue sebenarnya ditutup 2017-2021 dan hanya #48875 yang baru ditutup 2026-07-30; sampel dibaca sebagai arsip pola take-issue historis, bukan potret penutupan terbaru semata.",
+  "sampled_issue_numbers": [
+    48875,
+    18335,
+    4830,
+    9407,
+    11502,
+    18587,
+    20297,
+    22602,
+    24611,
+    20023,
+    25644,
+    13137,
+    13485,
+    13623,
+    15269,
+    16565,
+    16574,
+    16631,
+    16927,
+    17082
+  ],
+  "confidence": "sedang: rantai claim->PR->merge->close terbukti pada issue yang PR-nya terverifikasi merged oleh member dan menutup issue pada timestamp yang sama, tetapi (a) sampel miring ke era 2017-2021 Chip/Slider/Alert akibat updated-desc Mei 2026, (b) tidak ada contributor yang pernah muncul di event ASSIGNED pada sampel, dan (c) beberapa cross-reference timeline berasal dari repo lain dengan nomor PR yang bertabrakan sehingga hanya PR yang judul/merged_by/Closes-nya cocok dengan issue yang dipakai sebagai bukti.",
+  "narrative": "Pola dominan di mui/material-ui bukan assignment formal melainkan klaim komentar yang divalidasi verbal oleh maintainer. Pada 20 issue sampel tidak ada satu pun contributor eksternal yang tercatat di timeline sebagai ASSIGNED; event assigned yang muncul hanya menunjuk oliviertassinari sendiri (#13485 2019-05-08 lalu unassigned 2020-09-08, #13623 2019-05-08 lalu unassigned 2020-05-16, #17082 hanya sesaat 2019-08-21). Urutan tipikalnya: maintainer memberi label 'good first issue' (pada #48875 juga 'ready to take'), calon pengambil menulis satu komentar pendek — 'I can work on this', 'Can I take this one?', 'Working on this.', 'I would like to work on it.' — lalu maintainer menjawab dengan frasa izin seperti 'Feel free to go ahead' (#20023 ke developerKumar), \"It's all yours\" (#15269 ke bh1505), 'I think that you are free to go' (#18587 ke suliskh), atau 'you are free to go' (#13485 ke suliskh). PR kemudian dibuka sangat cepat, umumnya pada hari yang sama sampai dua hari setelah izin, dan issue tertutup persis pada detik merge oleh member yang sama yang memberi izin (mis. #48875 ditutup ZeeshanTamboli 1 detik setelah PR #48880 merged 2026-07-30T09:12:48Z; #18587, #20297, #22602, #11502, #20023, #25644, #15269, #16574, #16631, #16927, #17082 semuanya closed_timestamp == merged_at PR penutupnya). Persetujuan bukan sekadar izin: pada mayoritas kasus maintainer sudah menaruh diff jadi di komentar (‘What do you think of this diff?’ pada #18335, #18587, #20297, #25644, #17082, #13485, #16565), dan PR yang merged pada dasarnya mengimplementasikan diff itu — kontribusi pertama dengan bimbingan langsung, bukan desain mandiri. Reporter-fix adalah jalur sukses berulang: pelapor sendiri yang membuka PR penutup pada #4830 (blmarket membalas ‘I'll make a PR to make containerElement configurable’ lalu PR #6237 merged), #22602 (cansin: ‘let me fork and send a PR’ lalu PR #22603 merged), #13137 (mat4n reporter membuka PR docs #13181), #16927 (mahoganykilo reporter membuka PR #16957), dan #17082 (elmeerr reporter membuka PR #17085 dalam hitungan menit setelah maintainer menerima usulannya). Sebaliknya klaim tanpa tindak lanjut cepat kalah: Rajjoshi77 pada #48875 menulis ‘Could you assign it to me?’ beberapa jam setelah kalayciburak sudah membuka PR #48880, dan tidak pernah mendapat assignment maupun PR; pajaydev bertanya ‘Can I create the pull request?.’ pada #9407 lalu member mbrookes sendiri yang membuka dan meng-merged PR #9501; munybt pada #18335 bertanya cara mencoba perbaikan tetapi weslenng yang membuka PR #18338 dan merged hari itu juga; Falieson pada #15269 menunda sampai akhir minggu dan bh1505 mengambil alih dengan PR #15478 yang merged. PR yang stuck juga nyata: jayesh-kaza membuka PR #17868 untuk #16565, tetapi maintainer mengklarifikasi diff yang dipajang ‘isn't meant to be the actual solution’, PR itu ditutup tanpa merge keesokan harinya, dan collaborator leMaik menyelesaikan lewat PR #17941; xdshivani menutup PR pertamanya #25648 tanpa merge lalu menggantinya dengan PR #25654 yang merged. Kasus #24611 menunjukkan pola ketiga: reporter asjustis mengusulkan diff klarifikasi docs, maintainer menyetujuinya, tetapi PR #24645 yang merged dibuka KarimOurrai tanpa komentar klaim yang terlihat di issue. Bot hanya muncul di tepi (support[bot] menutup lalu issue dibuka lagi pada #13137; github-actions[bot] memasang komentar penutup pada #48875; cross-reference 2026 dari coderabbitai[bot]/socket-security[bot] adalah noise nomor PR lintas-repo), bukan sebagai pengambil issue. Resolver yang merupakan core/member secara konsisten dikecualikan dari klaim sukses eksternal di laporan ini: PR #9501 oleh mbrookes (MEMBER) untuk #9407 dan PR #15703/#9829 oleh oliviertassinari dengan merged_by dirinya sendiri dicatat sebagai resolusi core, bukan keberhasilan claimant eksternal.",
+  "how_take": {
+    "claim": "Klaim dilakukan lewat komentar publik satu-dua kalimat setelah label 'good first issue' (dan pada kasus terbaru #48875 label 'ready to take') dipasang maintainer; tidak ada formulir atau assignment. Bukti frasa yang berhasil: 'I can work on the this PR?', 'Can I take this one?', 'Working on this.', 'I would like to work on it.', 'Is there any ongoing work or PR? If no, I would be happy to contribute to this issue'. Klaim yang kalah selalu kalah soal waktu: komentar ditunda (Falieson #15269), kalah cepat dari PR orang lain (Rajjoshi77 #48875, pajaydev #9407), atau hanya berupa pertanyaan tanpa PR (munybt #18335, kmhigashioka #20023, suliskh #13485).",
+    "assign": "Assignment GitHub praktis tidak dipakai untuk contributor eksternal pada sampel ini: tidak ada event ASSIGNED ke non-member pada 20 issue. Penggantinya adalah izin verbal maintainer di komentar yang sama — 'Feel free to go ahead' (#20023), \"It's all yours :)\" (#15269), 'you are free to go' (#13485, #18587). Satu-satunya permintaan assignment eksplisit, ‘Could you assign it to me?’ dari Rajjoshi77 di #48875, tidak dikabulkan dan yang bersangkutan tidak mengambil issue itu. Event assigned yang ada hanya untuk oliviertassinari sendiri dan kemudian di-unassign (#13485, #13623).",
+    "pr": "PR dibuka cepat setelah izin (sering hari yang sama: kalayciburak #48875->PR #48880 dalam ±2 jam setelah komentarnya; elmeerr #17082->PR #17085 ±14 menit setelah menyanggupi; bh1505 #15269->PR #15478 dalam ±1,5 jam setelah ‘It's all yours’) dengan judul berpola '[component] ...' dan badan berisi 'Closes #<issue>'. Maintainer sebelumnya biasanya sudah memasang diff lengkap di komentar issue, sehingga PR pertama yang mengimplementasikan diff itu yang merged; pengecualian #16565 membuktikan diff pajangan bisa dinyatakan eksploratif oleh maintainer dan PR literal atasnya (#17868) ditutup tanpa merge. PR pertama yang gagal tidak selalu akhir: xdshivani mengganti PR #25648 yang ditutup tanpa merge dengan PR #25654 yang merged untuk #25644.",
+    "close": "Issue tertutup otomatis oleh merge: pada hampir semua kasus sukses, closed_at issue sama detik dengan merged_at PR penutup dan actor penutup adalah member yang me-merge (oliviertassinari pada #4830, #18335, #18587, #20297, #20023, #13137, #13485, #13623, #15269, #16565, #16574, #16631, #16927, #17082; ZeeshanTamboli pada #48875; mnajdova pada #22602 dan #25644; mbrookes pada #11502). Tidak ada penutupan manual terpisah oleh claimant; bot github-actions hanya menambahkan komentar penutup setelahnya (#48875)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "kalayciburak",
+      "quote": "I'll open a PR to document the Grid `direction` `column` / `column-reverse` removal in the Upgrade to v9 migration guide.",
+      "issue_number": 48875,
+      "issue_url": "https://github.com/mui/material-ui/issues/48875",
+      "pr_number": 48880,
+      "pr_url": "https://github.com/mui/material-ui/pull/48880"
+    },
+    {
+      "author_login": "weslenng",
+      "quote": "I'll send a PR in a few hours, so in the next versions of the package this problem should be solved :)",
+      "issue_number": 18335,
+      "issue_url": "https://github.com/mui/material-ui/issues/18335",
+      "pr_number": 18338,
+      "pr_url": "https://github.com/mui/material-ui/pull/18338"
+    },
+    {
+      "author_login": "blmarket",
+      "quote": "Sounds great to make a contribution! I'll make a PR to make `containerElement` configurable.",
+      "issue_number": 4830,
+      "issue_url": "https://github.com/mui/material-ui/issues/4830",
+      "pr_number": 6237,
+      "pr_url": "https://github.com/mui/material-ui/pull/6237"
+    },
+    {
+      "author_login": "vilvaathibanpb",
+      "quote": "@oliviertassinari  I agree as that will be a better way. I have created a PR for the same. Please review and provide your comments:",
+      "issue_number": 11502,
+      "issue_url": "https://github.com/mui/material-ui/issues/11502",
+      "pr_number": 11613,
+      "pr_url": "https://github.com/mui/material-ui/pull/11613"
+    },
+    {
+      "author_login": "suliskh",
+      "quote": "Is there any ongoing work or PR? If no, I would be happy to contribute to this issue",
+      "issue_number": 18587,
+      "issue_url": "https://github.com/mui/material-ui/issues/18587",
+      "pr_number": 18708,
+      "pr_url": "https://github.com/mui/material-ui/pull/18708"
+    },
+    {
+      "author_login": "chaudharykiran",
+      "quote": "I can work on the this PR? cc @oliviertassinari  @bunste",
+      "issue_number": 20297,
+      "issue_url": "https://github.com/mui/material-ui/issues/20297",
+      "pr_number": 20368,
+      "pr_url": "https://github.com/mui/material-ui/pull/20368"
+    },
+    {
+      "author_login": "cansin",
+      "quote": "@mnajdova sure, let me fork and send a PR your way. Thanks for the quick response!",
+      "issue_number": 22602,
+      "issue_url": "https://github.com/mui/material-ui/issues/22602",
+      "pr_number": 22603,
+      "pr_url": "https://github.com/mui/material-ui/pull/22603"
+    },
+    {
+      "author_login": "developerKumar",
+      "quote": "Someone working on it? Or I can start?",
+      "issue_number": 20023,
+      "issue_url": "https://github.com/mui/material-ui/issues/20023",
+      "pr_number": 20490,
+      "pr_url": "https://github.com/mui/material-ui/pull/20490"
+    },
+    {
+      "author_login": "xdshivani",
+      "quote": "I would like to work on it.",
+      "issue_number": 25644,
+      "issue_url": "https://github.com/mui/material-ui/issues/25644",
+      "pr_number": 25654,
+      "pr_url": "https://github.com/mui/material-ui/pull/25654"
+    },
+    {
+      "author_login": "bh1505",
+      "quote": "Hi, I see that a PR hasn't been submitted to add this demo yet. Can I take this one?",
+      "issue_number": 15269,
+      "issue_url": "https://github.com/mui/material-ui/issues/15269",
+      "pr_number": 15478,
+      "pr_url": "https://github.com/mui/material-ui/pull/15478"
+    },
+    {
+      "author_login": "netochaves",
+      "quote": "Working on this.",
+      "issue_number": 16574,
+      "issue_url": "https://github.com/mui/material-ui/issues/16574",
+      "pr_number": 19158,
+      "pr_url": "https://github.com/mui/material-ui/pull/19158"
+    },
+    {
+      "author_login": "mark-tate",
+      "quote": "I started to look at this and hopefully can combine with #17215",
+      "issue_number": 16631,
+      "issue_url": "https://github.com/mui/material-ui/issues/16631",
+      "pr_number": 17714,
+      "pr_url": "https://github.com/mui/material-ui/pull/17714"
+    },
+    {
+      "author_login": "mahoganykilo",
+      "quote": "Sure - I'll try and submit one this evening",
+      "issue_number": 16927,
+      "issue_url": "https://github.com/mui/material-ui/issues/16927",
+      "pr_number": 16957,
+      "pr_url": "https://github.com/mui/material-ui/pull/16957"
+    },
+    {
+      "author_login": "elmeerr",
+      "quote": "@oliviertassinari Sure...I'll do in a few minutes",
+      "issue_number": 17082,
+      "issue_url": "https://github.com/mui/material-ui/issues/17082",
+      "pr_number": 17085,
+      "pr_url": "https://github.com/mui/material-ui/pull/17085"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Rajjoshi77",
+      "quote": "Hi! I'd like to work on this documentation improvement. Could you assign it to me?",
+      "issue_number": 48875,
+      "issue_url": "https://github.com/mui/material-ui/issues/48875",
+      "outcome": "Klaim terlambat: kalayciburak sudah membuka PR #48880 ±7 jam sebelumnya; tidak ada ASSIGNED untuk Rajjoshi77, tidak ada PR darinya, PR kalayciburak merged oleh ZeeshanTamboli dan issue ditutup."
+    },
+    {
+      "author_login": "pajaydev",
+      "quote": "@oliviertassinari  Can I create the pull request?.",
+      "issue_number": 9407,
+      "issue_url": "https://github.com/mui/material-ui/issues/9407",
+      "outcome": "Tidak ada PR dari pajaydev; member mbrookes membuka PR #9501 yang merged oleh oliviertassinari dan menutup issue (resolusi core, dikecualikan dari successful_claims)."
+    },
+    {
+      "author_login": "munybt",
+      "quote": "@oliviertassinari Can you please explain how I can test your modification or try to fix this bug myself?",
+      "issue_number": 18335,
+      "issue_url": "https://github.com/mui/material-ui/issues/18335",
+      "outcome": "Reporter tidak mengambil perbaikan; weslenng membuka PR #18338 ±25 menit kemudian dan itu yang merged oleh oliviertassinari pada hari yang sama."
+    },
+    {
+      "author_login": "Falieson",
+      "quote": "Looks good - I'd like to figure out how to contribute - if you give me until end of the week I Will. Did an allnighter last night.",
+      "issue_number": 15269,
+      "issue_url": "https://github.com/mui/material-ui/issues/15269",
+      "outcome": "Klaim reporter ditunda sepekan tanpa PR; bh1505 mengambil alih setelah bertanya 'Can I take this one?' dan PR #15478 miliknya merged keesokan harinya."
+    },
+    {
+      "author_login": "jayesh-kaza",
+      "quote": "@oliviertassinari  is this resolved? Can i work on this?",
+      "issue_number": 16565,
+      "issue_url": "https://github.com/mui/material-ui/issues/16565",
+      "outcome": "PR #17868 miliknya ditutup tanpa merge sehari setelah dibuka, setelah maintainer menyatakan diff pajangan 'isn't meant to be the actual solution'; collaborator leMaik menyelesaikan lewat PR #17941 yang merged."
+    },
+    {
+      "author_login": "suliskh",
+      "quote": "Is there anyone working on this?",
+      "issue_number": 13485,
+      "issue_url": "https://github.com/mui/material-ui/issues/13485",
+      "outcome": "Tidak ada PR dari suliskh pada issue ini meski maintainer menjawab 'you are free to go'; issue akhirnya ditutup PR #22548 oleh youjingwong yang merged 2020-09-11 (suliskh kemudian berhasil mengambil #18587 lewat jalur klaim yang sama)."
+    },
+    {
+      "author_login": "kmhigashioka",
+      "quote": "Is this up for PR?",
+      "issue_number": 20023,
+      "issue_url": "https://github.com/mui/material-ui/issues/20023",
+      "outcome": "Tidak ada PR darinya; developerKumar mendapat izin 'Feel free to go ahead' dan PR #20490 miliknya merged keesokan harinya."
+    },
+    {
+      "author_login": "xdshivani",
+      "quote": "I would like to work on it.",
+      "issue_number": 25644,
+      "issue_url": "https://github.com/mui/material-ui/issues/25644",
+      "outcome": "Percobaan pertama stuck: PR #25648 ditutup tanpa merge pada hari yang sama; penulis yang sama kemudian berhasil lewat PR pengganti #25654 yang merged (dicatat di successful_claims lewat PR kedua)."
+    }
+  ],
+  "steps": [
+    "Pantau issue berlabel 'good first issue' — pada kasus terbaru #48875 maintainer juga memasang 'ready to take' sebelum membuka ruang klaim; label itu sinyal maintainer sudah menyetujui arah perbaikan dan mengundang PR, persis seperti ZeeshanTamboli menulis \"Would you be interested in opening a PR...? I'd be happy to review it.\"",
+    "Klaim dalam satu komentar pendek yang menyebut komponen/aksi spesifik (bukan 'assign me'), lalu tunggu frasa izin member seperti 'Feel free to go ahead', \"It's all yours\", atau 'you are free to go' — race dimenangkan komentar+PR tercepat: Rajjoshi77 kalah dari kalayciburak di #48875 pada hari yang sama meskipun meminta assignment secara eksplisit.",
+    "Kerjakan diff yang sudah dipajang maintainer di komentar (mis. diff Chip pada #18587, diff Alert pada #25644, diff Slider pada #13485) di path komponen terkait (packages/material-ui/src/<Component>/), kecuali maintainer menyatakan diff itu eksploratif seperti pada #16565 — di sana PR literal #17868 ditutup tanpa merge dan solusi akhir datang dari redesign SwipeableDrawer oleh collaborator.",
+    "Buka PR segera setelah izin dengan judul '[component] <perubahan>' dan badan 'Closes #<nomor>' (pola PR #48880, #20368, #22603, #15478); mayoritas PR penutup pada sampel dibuka dalam hitungan jam sampai ≤2 hari setelah komentar klaim/izin.",
+    "Untuk jalur reporter-fix, balas usulan maintainer dengan komitmen PR eksplisit (blmarket #4830, cansin #22602, elmeerr #17082) — kelima reporter-fix pada sampel semuanya merged lewat pola ini, sedangkan reporter yang hanya bertanya cara mencoba (#18335) atau menunda (#15269) kehilangan issue-nya.",
+    "Harapkan issue tertutup otomatis pada timestamp merge oleh member yang memberi izin (bukan olehmu); jangan membuka PR kedua tanpa menutup PR pertama — pola sukses xdshivani pada #25644 adalah menutup PR #25648 yang stuck lalu membuka PR #25654 pengganti yang merged."
+  ],
+  "caveats": [
+    "Bias waktu sampel: updated-desc memungut pembaruan massal label Mei 2026, sehingga 18/20 issue adalah issue lama yang ditutup 2017-2021 (Chip/Alert/Slider era oliviertassinari) dan hanya #48875 yang merepresentasikan praktik 2026; pola 'izin verbal + diff maintainer' bisa jadi sudah berubah di era sekarang.",
+    "Sepuluh dari sembilan label beginner yang dicari (termasuk 'help wanted' yang historis pernah terpasang di #16631) mengembalikan 0 hasil Search API saat pengambilan, jadi temuan ini sepenuhnya tentang 'good first issue'.",
+    "Timeline issue lama memuat cross-reference lintas-repo ber-nomor sama (mis. PR #56 dan #1078 dari repo lain yang muncul di #18587/#20297); hanya PR yang terverifikasi merged_by member dan berisi Closes ke issue terkait yang dipakai sebagai bukti sukses, kandidat tanpa komentar klaim (KarimOurrai #24611, mikhalev-im #13623, youjingwong #13485, mat4n #13137) sengaja tidak dimasukkan ke successful_claims karena tidak ada kutipan klaim yang dapat diverifikasi.",
+    "leMaik pada #16565 berasosiasi COLLABORATOR dan mbrookes pada #9407 berasosiasi MEMBER: keduanya diperlakukan sebagai resolusi core/collaborator dan dikecualikan dari klaim sukses eksternal, mengikuti pengecualian core self-merge (author==merged_by, mis. PR #15703 dan #9829 oleh oliviertassinari).",
+    "Kutipan klaim dibatasi ≤160 karakter dan diverifikasi sebagai substring komentar asli; beberapa komentar asli memuat CRLF dan spasi ganda yang dipertahankan apa adanya dalam kutipan."
+  ]
+}

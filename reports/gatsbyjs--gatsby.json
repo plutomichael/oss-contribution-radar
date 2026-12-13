@@ -1,0 +1,175 @@
+{
+  "version": 4,
+  "repo": "gatsbyjs/gatsby",
+  "sample_scope": "20 issue closed terbaru (updated desc) berlabel 'good first issue'/'help wanted' dari Search API per label (total_count: good first issue 397, help wanted 951; label beginner lain/easy/starter/first-timers-only 0; 34 unik, diambil 20)",
+  "sampled_issue_numbers": [
+    26751,
+    23755,
+    14872,
+    37936,
+    34042,
+    25740,
+    8560,
+    13210,
+    5824,
+    4125,
+    8210,
+    34325,
+    21193,
+    21866,
+    33748,
+    14952,
+    20413,
+    37942,
+    37722,
+    21995
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel dormant/maintenance ini BUKAN claim->assign formal: tidak ada satu pun pengklaim eksternal yang di-assign. Event ASSIGNED hanya menunjuk maintainer untuk dirinya sendiri (vladar di #26751 oleh vladar, m-allanson di #5824, johno+laurieontech di #21866 oleh freiksenet, wardpeet dua kali di #33748 oleh wardpeet setelah pranav0281999 meminta assign, blainekasten di payung #21995). Jalur yang benar-benar selesai adalah klaim informal di komentar -> PR eksternal merged oleh maintainer (danedavid #21866/PR24194 merged laurieontech, frinyvonnick #13210/PR13225 merged wardpeet, martingtheodo #14952/PR15046 merged gatsbybot, seanparmelee #34042/PR34772 merged wardpeet sebagai kelanjutan PR34077 pranav0281999 yang closed tanpa merge) atau reporter-fix (thescientist13 #5824/PR5881 dan surjithctly #8210/PR8215). Sebaliknya 7 dari 20 issue sampel terakhir ditutup github-actions[bot] (termasuk #23755, #37936, #34325, #21193, #25740, #37942, #37722) dan beberapa ditutup maintainer sebagai stale/duplicate tanpa fix (#26751 oleh LekoArts, #20413 oleh LekoArts ke #23729, #8560 oleh reporter lalu ditutup ke #17914 oleh LekoArts), sementara komentar 'masih terjadi' terus datang bertahun-tahun setelah close. PR contributor yang stuck/closed tanpa merge berulang: han-so1omon #25740/PR26558, iChenLei #33748/PR34224, jquense #8560/PR8092, lukeparkinson #14872/PR28982 (dibuka 2021, issue sudah closed 2019), xSyki sang reporter #37722/PR37724. Core self-merge/core resolver sengaja dikeluarkan dari successful_claims (mis. m-allanson #8560/PR8581, sidharthachatterjee #4125/PR25828 yang menutup #4125, jlkiri #4125/PR21518 merged tanpa kutipan klaim di thread).",
+  "how_take": {
+    "claim": "Klaim informal di komentar thread dengan menyebut file/paket spesifik atau 'I'd like to take a shot' (#21866 danedavid, #21995 mottox2), kadang langsung berupa pengumuman PR (frinyvonnick #13210, martingtheodo #14952); permintaan assign eksplisit berulang kali tidak berujung assign (#33748 pranav0281999, #37936 ranjanmangla1, #37942 dennisgon).",
+    "assign": "Assignment formal praktis tidak diberikan ke kontributor luar: semua ASSIGNED di sampel ke maintainer itu sendiri (lihat narrative). Yang terjadi di luar itu maintainer memberi arahan ruang lingkup di komentar (vladar menunjuk fungsi di query-compiler.js #26751, LekoArts menunjuk URL README gatsby-plugin-gatsby-cloud #37942) atau menugaskan sesama core (freiksenet menugaskan johno+laurieontech #21866, bertepatan setelah PR danedavid diajukan).",
+    "pr": "Buka PR yang menautkan issue (Related/Fixes) dan pertahankan sampai maintainer merge: wardpeet, pieh, laurieontech, atau gatsbybot yang tercatat sebagai merged_by pada PR sukses sampel. PR yang ditinggalkan/terduplikasi ditutup tanpa merge (pranav0281999 #34077 digantikan seanparmelee #34772; puluhan PR TS tumpang-tindih di payung #21995, sebagian besar merged per-file oleh mottox2/danielkov/MichaelDeBoey, sebagian closed tanpa merge seperti #22027 herecydev).",
+    "close": "Penutupan terbagi tiga yang harus dibedakan: (1) merged oleh maintainer lalu issue ditutup maintainer/reporter (wardpeet #34042, lannonbr #13210, reporter thescientist13 #5824), (2) stale manual maintainer tanpa fix (LekoArts #26751/#20413), (3) otomatis github-actions[bot] setelah inaktif (#23755 ditutup 2020-07-27, #37936 2024-04-07, #37722 2023-05-06) — kategori (2)/(3) bukan berarti masalah selesai, buktinya komentar pasca-close bertahun-tahun di #26751, #14872, #21193."
+  },
+  "successful_claims": [
+    {
+      "author_login": "danedavid",
+      "quote": "Hey, I'd like to take a shot at this as my first contribution to the gatsby codebase.",
+      "issue_number": 21866,
+      "issue_url": "https://github.com/gatsbyjs/gatsby/issues/21866",
+      "pr_number": 24194,
+      "pr_url": "https://github.com/gatsbyjs/gatsby/pull/24194"
+    },
+    {
+      "author_login": "frinyvonnick",
+      "quote": "Regarding of your discussion I made a first implementation that seems to solve this issue.",
+      "issue_number": 13210,
+      "issue_url": "https://github.com/gatsbyjs/gatsby/issues/13210",
+      "pr_number": 13225,
+      "pr_url": "https://github.com/gatsbyjs/gatsby/pull/13225"
+    },
+    {
+      "author_login": "thescientist13",
+      "quote": "Will be happy to look into taking both of these tasks on (docs and _pages.json_)!",
+      "issue_number": 5824,
+      "issue_url": "https://github.com/gatsbyjs/gatsby/issues/5824",
+      "pr_number": 5881,
+      "pr_url": "https://github.com/gatsbyjs/gatsby/pull/5881"
+    },
+    {
+      "author_login": "ascorbic",
+      "quote": "I've gone ahead and created a PR (#6304) to add the empty `pages.json` as that seems to be the simplest fix.",
+      "issue_number": 5824,
+      "issue_url": "https://github.com/gatsbyjs/gatsby/issues/5824",
+      "pr_number": 6304,
+      "pr_url": "https://github.com/gatsbyjs/gatsby/pull/6304"
+    },
+    {
+      "author_login": "surjithctly",
+      "quote": "Done #8215",
+      "issue_number": 8210,
+      "issue_url": "https://github.com/gatsbyjs/gatsby/issues/8210",
+      "pr_number": 8215,
+      "pr_url": "https://github.com/gatsbyjs/gatsby/pull/8215"
+    },
+    {
+      "author_login": "martingtheodo",
+      "quote": "@freiksenet I did it a try!",
+      "issue_number": 14952,
+      "issue_url": "https://github.com/gatsbyjs/gatsby/issues/14952",
+      "pr_number": 15046,
+      "pr_url": "https://github.com/gatsbyjs/gatsby/pull/15046"
+    },
+    {
+      "author_login": "seanparmelee",
+      "quote": "This is a continuation of #34077, where the goal was to bump `@graphql-tools/links` to pull in some newer transitive dependencies",
+      "issue_number": 34042,
+      "issue_url": "https://github.com/gatsbyjs/gatsby/issues/34042",
+      "pr_number": 34772,
+      "pr_url": "https://github.com/gatsbyjs/gatsby/pull/34772"
+    },
+    {
+      "author_login": "mottox2",
+      "quote": "I'd like to try `src/commands/build-javascript.js`.",
+      "issue_number": 21995,
+      "issue_url": "https://github.com/gatsbyjs/gatsby/issues/21995",
+      "pr_number": 22028,
+      "pr_url": "https://github.com/gatsbyjs/gatsby/pull/22028"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "machineghost",
+      "quote": "I _might_ take a shot ... but no promises (as you noted, it's low impact).",
+      "issue_number": 26751,
+      "issue_url": "https://github.com/gatsbyjs/gatsby/issues/26751",
+      "outcome": "Reporter sendiri; tidak ada PR. vladar (yang meng-assign dirinya) menunjuk lokasi fix di query-compiler.js, lalu LekoArts menutup sebagai stale 2022-07-15; komentar mengonfirmasi bug masih ada sampai 2025-06-26."
+    },
+    {
+      "author_login": "jzabala",
+      "quote": "Hi, I would like to give this one a try but, I where would the timeout option be, an env, in the `gatsby-config`?",
+      "issue_number": 23755,
+      "issue_url": "https://github.com/gatsbyjs/gatsby/issues/23755",
+      "outcome": "Berdiskusi soal desain dengan ehrencrona, tidak membuka PR; github-actions[bot] menutup 2020-07-27. Permintaan reopen berlanjut 2021-2025 tanpa PR."
+    },
+    {
+      "author_login": "ranjanmangla1",
+      "quote": "can someone assign me this issue? would love to work on it!",
+      "issue_number": 37936,
+      "issue_url": "https://github.com/gatsbyjs/gatsby/issues/37936",
+      "outcome": "Tidak di-assign, tidak ada PR (pengklaim lain quantumflo/VineeTagarwaL-code/yacxn juga tanpa PR); github-actions[bot] menutup 2024-04-07. LekoArts sejak awal menyatakan tidak akan menulis glue code Storybook."
+    },
+    {
+      "author_login": "dennisgon",
+      "quote": "can you assigned this issue to me? I will try to solved this issues",
+      "issue_number": 37942,
+      "issue_url": "https://github.com/gatsbyjs/gatsby/issues/37942",
+      "outcome": "Meminta assign setelah LekoArts menunjuk README packages/gatsby-plugin-gatsby-cloud, tetapi tidak ada assign/PR; github-actions[bot] menutup 2023-06-23."
+    },
+    {
+      "author_login": "pranav0281999",
+      "quote": "Hi @LekoArts , can I be assigned to this issue? Will be trying to create a PR within the next few days.",
+      "issue_number": 33748,
+      "issue_url": "https://github.com/gatsbyjs/gatsby/issues/33748",
+      "outcome": "Wardpeet justru meng-assign dirinya sendiri, bukan pengklaim. PR34224 dari iChenLei closed tanpa merge; LekoArts menutup 2022-09-14 menyatakan sudah fixed di commit lain. Pengklaim yang sama juga gagal di #34042 (PR34077 closed tanpa merge)."
+    },
+    {
+      "author_login": "pranav0281999",
+      "quote": "I am creating a PR updating the dependency.",
+      "issue_number": 34042,
+      "issue_url": "https://github.com/gatsbyjs/gatsby/issues/34042",
+      "outcome": "PR34077 closed tanpa merge 2022-02-09; issue akhirnya diselesaikan PR34772 seanparmelee (kelanjutan PR34077) yang merged oleh wardpeet."
+    },
+    {
+      "author_login": "han-so1omon",
+      "quote": "I'd like to hop on this. I'll comment back after I do some digging.",
+      "issue_number": 25740,
+      "issue_url": "https://github.com/gatsbyjs/gatsby/issues/25740",
+      "outcome": "PR26558 closed tanpa merge enam hari setelah dibuka; issue ditutup github-actions[bot] 2020-11-11, masalah validator masih dilaporkan 2024."
+    },
+    {
+      "author_login": "xSyki",
+      "quote": "@LekoArts Thanks for the quick reply. I will gladly take this task, I will take care of it today.",
+      "issue_number": 37722,
+      "issue_url": "https://github.com/gatsbyjs/gatsby/issues/37722",
+      "outcome": "Reporter-fix: PR37724 closed tanpa merge (body PR menyatakan butuh rilis gatsby-core-utils versi baru dan validasi URL tidak identik); github-actions[bot] menutup issue 2023-05-06."
+    },
+    {
+      "author_login": "herecydev",
+      "quote": "I'll happily pick up gatsby-link. Been meaning to learn some more around there!",
+      "issue_number": 21995,
+      "issue_url": "https://github.com/gatsbyjs/gatsby/issues/21995",
+      "outcome": "BlaineKasten menyambut dan mengarahkan definisi tipe globals secara lokal, tetapi PR22027 closed tanpa merge; payung TS #21995 memang menghasilkan banyak PR per-file merged dari kontributor lain, bukan PR ini."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign: buka PR tetap jalan setelah klaim informal, karena di sampel assign hanya ke maintainer itu sendiri (wardpeet meng-assign dirinya di #33748 sesudah pranav0281999 meminta assign; freiksenet menugaskan johno/laurieontech di #21866 mendekati merge PR danedavid). Sebut file/paket spesifik dalam klaim seperti mottox2 di #21995 atau danedavid di #21866.",
+    "Sertakan minimal reproduction dan live URL sejak komentar awal: vladar berulang kali meminta repro di #26751, wardpeet meminta live URL di #21193, dan LekoArts meminta minimal reproduction di #34042 — tanpa itu thread berhenti di triase dan rawan stale.",
+    "Untuk issue docs, kerjakan file exact yang ditunjuk maintainer dan kaitkan PR-nya: LekoArts menunjuk README.md packages/gatsby-plugin-gatsby-cloud di #37942, kakadiadarpan menunjuk www/src/pages/docs/index.js di #8210 sehingga PR surjithctly #8215 merged oleh KyleAMathews.",
+    "Untuk PR dependensi/plugin, tulis eksplisit pasangan peer/transitive-nya dan antisipasi langkah rilis maintainer: PR34772 seanparmelee membawa @apollo/client karena itu peer dependency @graphql-tools/links, sedangkan PR37724 xSyki gagal karena gatsby-core-utils harus dirilis dulu sebelum package dependent dapat diupdate.",
+    "Di payung TS #21995 ambil tepat satu file per PR dan cek dulu file itu belum diklaim/dikerjakan orang lain di thread: blainekasten/MichaelDeBoey berulang kali mengarahkan pembagian file, dan PR tumpang-tindih (mis. seri danielkov #22040-#22057, PR22027 herecydev) banyak yang closed tanpa merge.",
+    "Verifikasi mode repo sebelum mulai: bedakan issue yang masih hidup dari yang sudah ditutup github-actions[bot]/stale maintainer (7 sampel terakhir ditutup bot, mis. #37936 2024-04-07 dan #37722 2023-05-06) — klaim pada issue yang sudah dormant seperti #37936 dennisgon/ranjanmangla1 tidak menghasilkan assign maupun PR; pantau thread agar tidak kena stale-close 30 hari seperti #23755."
+  ],
+  "caveats": "Sampel mengikuti metode yang diminta (Search API label per label, updated desc, pace 2,2 detik + retry 403; terjadi 403 rate-limit sesaat pada pencarian label yang pulih setelah retry): 34 issue closed unik berlabel good first issue/help wanted, diambil 20 terbaru; label beginner/beginner-friendly/good-first-issue/easy/easy-pickings/first-timers-only/starter menghasilkan 0. Mayoritas issue sampel berasal dari 2018-2024 dan repo dalam mode maintenance/dormant, sehingga pola ini menggambarkan praktik historis dan penutupan stale/bot, bukan jaminan triase saat ini; komentar pasca-close sampai 2025 tidak mengubah status fix. Timeline #21995 melebihi 100 event (terpotong di halaman pertama, aktor penutup terakhir tidak terverifikasi dari timeline) dan komentarnya mencapai batas per_page=100 yang diminta. Cross-reference eksternal (PR/issue repo lain) dikeluarkan; hanya PR same-repo gatsbyjs/gatsby yang diambil detailnya. Penentuan 'core' memakai bukti tindakan di thread (assign diri sendiri, merge, triase oleh LekoArts/wardpeet/pieh/vladar/freiksenet/m-allanson/laurieontech/blainekasten/KyleAMathews); author_association CONTRIBUTOR di GitHub tidak membuktikan status staff. Kutipan seanparmelee diambil dari body PR34772 (tidak ada komentar klaim di issue), dan kutipan surjithctly adalah pengumuman PR-nya sebagai reporter-fix #8215."
+}

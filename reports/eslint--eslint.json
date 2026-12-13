@@ -1,0 +1,257 @@
+{
+  "version": 4,
+  "repo": "eslint/eslint",
+  "sample_scope": "20 isu closed terbaru berlabel beginner dari Search API (repo:eslint/eslint is:issue is:closed label:\"good first issue\" total_count=167 dan label:\"help wanted\" total_count=179, sort updated desc, per_page 25 per label, digabung unik lalu diambil 20 terbaru berdasarkan updated_at; pace 2.2s dengan retry untuk 403). Label beginner lain yang dicari (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter) tidak ada pada daftar label repo eslint/eslint sehingga tidak menghasilkan isu. Query gabungan OR 9 label pernah mengembalikan 0 (sintaks), karena itu dua label yang benar-benar ada dipakai pada Search API dan sisanya diverifikasi lewat daftar label repo. Bukan fallback overall karena hasil labelled >= 8. Tiap isu dibaca penuh: semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference termasuk author, merged_at, dan merged_by.",
+  "sampled_issue_numbers": [
+    19240,
+    20046,
+    19848,
+    19229,
+    18921,
+    17143,
+    16666,
+    16212,
+    16051,
+    16030,
+    15997,
+    15670,
+    15518,
+    14939,
+    15098,
+    14855,
+    14953,
+    11989,
+    12758,
+    14572
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan berbasis bukti: klaim adalah komentar singkat berisi niat ('I'll work on this', 'I'd like to implement this', 'can i work on this issue ?'), lalu maintainer/core mengonfirmasi dan kadang me-assign, tetapi assignment formal bukan syarat untuk PR yang digabung. Bukti assign yang bekerja: TKDev7 di-assign nzakas pada #19848 lalu PR #19865 digabung mdjermanovic; MahendraBishnoi29 di-assign pada #16212 tetapi gagal tanpa PR dan digantikan jugalthakkar; amareshsm self-assign pada #19240 di hari isu dibuat dan pada #18921 lalu unassign sendiri tanpa PR pada kasus kedua. Banyak keberhasilan justru tanpa assign dan tanpa klaim panjang: olgashi pada #15518 membuka PR #15522 yang digabung nzakas tanpa satu pun komentar di isu, siva-kannan3 pada #16666 mengumumkan PR-nya di komentar, dan RobinTail pada #19229 mengklaim lalu langsung membuka PR #19306 yang digabung nzakas pada hari yang sama. Repo menerapkan antrean eksplisit: pada #19229 nzakas menyatakan untuk isu 'help wanted' tim menunggu 30 hari sebelum mengambil alih, dan pada #15098/#11989/#12758 sukarelawan kedua disuruh menunggu sukarelawan pertama/first-timer (LilCthulu didahulukan atas The-x-Theorist, snitin315 disuruh menunggu seminggu untuk first-timer). Penyelesaian sering berupa PR kecil yang digabung core (nzakas, mdjermanovic, fasttime, aladdin-add): docs (amareshsm #16051, harish-sethuraman #16030, tewarig #15670, snitin315 #15997/#14572), rule (RobinTail #19229, The-x-Theorist #15098, JoshuaKGoldberg #14855), dan fix CLI (TKDev7 #19848). Ada reporter-fix: Brian-Bartels melaporkan #14953 lalu PR #14995-nya digabung nzakas setelah menandatangani CLA, dan stbischof melaporkan #17143 lalu PR #17165-nya digabung nzakas; sebaliknya reporter lain secara eksplisit menolak/menyerahkan (MikeMcC399 #18921 merasa tidak cukup terampil, jramstedt #14572 tidak punya waktu, milahu #16666 menjawab 'nope' untuk PR). Isu mega #19240 diselesaikan bukan satu klaim melainkan belasan PR docs kecil dari banyak kontributor (amareshsm, Tanujkanti4441, ruddnjs3769, ThiagoG8, ravi-kolla, mastajeje, dan lain-lain) yang hampir semuanya digabung mdjermanovic, dengan beberapa PR tidak digabung (Maryyeruva24 #19335, larkceresin #19480, reel-dev #19526). Kegagalan paling sering bukan penolakan maintainer, melainkan sukarelawan menghilang/menyerah setelah klaim: LilCthulu #15098, MahendraBishnoi29 #16212, eyeamkd/Gautam-Arora24 #14939, JoaoDsv/cmal #12758, harsha0609 #11989, serta deretan sukarelawan #18921 (Jay-Karia, Danesh-md, VISHESH0932) yang ujungnya diselesaikan core sendiri lewat PR #19103 nzakas (dikeluarkan dari successful_claims). Bot berperan sebagai pengumum, bukan pengambil: eslint-github-bot mengumumkan PR terkait pada #20046, dan eslint-deprecated[bot] berulang kali menutup #11989/#12758 lalu dibuka lagi oleh manusia (ljharb/g-plane). Isu-isu yang diselesaikan core sendiri (mis. #18921 oleh nzakas, sebagian #19240 oleh anggota tim) dan self-merge oleh maintainer tidak dihitung sebagai successful_claims eksternal.",
+  "how_take": {
+    "claim": "Komentar niat 1 kalimat di isu adalah gerbang sosialnya, sering tanpa format khusus: 'I'll work on this.' (TKDev7 #19848), \"I'd like to implement this.\" (RobinTail #19229), 'can i work on this issue ?' (tewarig #15670). Maintainer menjawab dengan go-ahead dan/atau petunjuk file; bila sudah ada sukarelawan lain, sukarelawan berikutnya secara eksplisit disuruh menunggu (#15098, #14939, #12758). Reporter yang mau mengerjakan boleh langsung PR, tetapi reporter juga sering ditawari PR oleh maintainer dan bebas menolak (#18921, #14572, #16666).",
+    "assign": "Assign formal bersifat opsional dan tidak konsisten. Ada jalur assign oleh nzakas (TKDev7 #19848 berhasil; MahendraBishnoi29 #16212 gagal tanpa PR), self-assign (amareshsm #19240 dan #18921), dan mayoritas PR tergabung tanpa assignee sama sekali (#19229, #16051, #15518, #15670, #14855). Jangan menunggu assign; yang menentukan adalah go-ahead maintainer dan PR yang digabung core. Pengecualian antrean: untuk isu help wanted, anggota tim menunggu 30 hari (#19229), dan first-timer mendapat prioritas menunggu dari sukarelawan lain (#11989).",
+    "pr": "PR kecil dan spesifik yang menautkan isu dan digabung oleh nzakas/mdjermanovic/fasttime/aladdin-add. Pola file yang ditunjuk maintainer: lib/rules/<rule>.js + tests/lib/rules/<rule>.js untuk rule (disampaikan nzakas pada #19229 dan #15098), docs/src/... untuk docs. Untuk kasus multi-PR seperti #19240, satu PR per batch rule/halaman terpisah adalah pola yang terbukti digabung berulang kali oleh mdjermanovic.",
+    "close": "Isu tertutup otomatis/bersamaan saat PR digabung core (closed_at sama dengan merged_at pada #19848, #19229, #16666, #16030, #12758), kadang ditutup manual oleh core sesudahnya. Pada isu mega #19240 penutupan terjadi setelah rangkaian PR sampai 2025-03-27 ditutup snitin315 dengan merujuk pencarian kode docs/src/rules, bukan oleh satu PR tunggal."
+  },
+  "successful_claims": [
+    {
+      "author_login": "TKDev7",
+      "quote": "I'll work on this.",
+      "issue_number": 19848,
+      "issue_url": "https://github.com/eslint/eslint/issues/19848",
+      "pr_number": 19865,
+      "pr_url": "https://github.com/eslint/eslint/pull/19865"
+    },
+    {
+      "author_login": "RobinTail",
+      "quote": "I'd like to implement this.",
+      "issue_number": 19229,
+      "issue_url": "https://github.com/eslint/eslint/issues/19229",
+      "pr_number": 19306,
+      "pr_url": "https://github.com/eslint/eslint/pull/19306"
+    },
+    {
+      "author_login": "amareshsm",
+      "quote": "I would like to work on this. I will send a PR.",
+      "issue_number": 16051,
+      "issue_url": "https://github.com/eslint/eslint/issues/16051",
+      "pr_number": 16052,
+      "pr_url": "https://github.com/eslint/eslint/pull/16052"
+    },
+    {
+      "author_login": "harish-sethuraman",
+      "quote": "I'd like to work on this issue 😄",
+      "issue_number": 16030,
+      "issue_url": "https://github.com/eslint/eslint/issues/16030",
+      "pr_number": 16039,
+      "pr_url": "https://github.com/eslint/eslint/pull/16039"
+    },
+    {
+      "author_login": "tewarig",
+      "quote": "can i work on this issue ?",
+      "issue_number": 15670,
+      "issue_url": "https://github.com/eslint/eslint/issues/15670",
+      "pr_number": 15688,
+      "pr_url": "https://github.com/eslint/eslint/pull/15688"
+    },
+    {
+      "author_login": "snitin315",
+      "quote": "I can take it if there are no objections.",
+      "issue_number": 14572,
+      "issue_url": "https://github.com/eslint/eslint/issues/14572",
+      "pr_number": 14578,
+      "pr_url": "https://github.com/eslint/eslint/pull/14578"
+    },
+    {
+      "author_login": "JoshuaKGoldberg",
+      "quote": "I'm still willing & able to send a PR - just got confused by the process!",
+      "issue_number": 14855,
+      "issue_url": "https://github.com/eslint/eslint/issues/14855",
+      "pr_number": 15000,
+      "pr_url": "https://github.com/eslint/eslint/pull/15000"
+    },
+    {
+      "author_login": "The-x-Theorist",
+      "quote": "I'd like to make my first open source contribution by updating this rule. 😄",
+      "issue_number": 15098,
+      "issue_url": "https://github.com/eslint/eslint/issues/15098",
+      "pr_number": 15140,
+      "pr_url": "https://github.com/eslint/eslint/pull/15140"
+    },
+    {
+      "author_login": "boutahlilsoufiane",
+      "quote": "I'm going to do this, give me two weeks.",
+      "issue_number": 12758,
+      "issue_url": "https://github.com/eslint/eslint/issues/12758",
+      "pr_number": 14238,
+      "pr_url": "https://github.com/eslint/eslint/pull/14238"
+    },
+    {
+      "author_login": "siva-kannan3",
+      "quote": "@nzakas , I have created and tested a basic example. Here is the screenshot. Would love to give a PR for the same. <img width=\"1497\" alt=\"image\"",
+      "issue_number": 16666,
+      "issue_url": "https://github.com/eslint/eslint/issues/16666",
+      "pr_number": 16789,
+      "pr_url": "https://github.com/eslint/eslint/pull/16789"
+    },
+    {
+      "author_login": "jugalthakkar",
+      "quote": "I am keen to pick this up as well, please let me know if it is ok with you @MahendraBishnoi29 @nzakas",
+      "issue_number": 16212,
+      "issue_url": "https://github.com/eslint/eslint/issues/16212",
+      "pr_number": 16252,
+      "pr_url": "https://github.com/eslint/eslint/pull/16252"
+    },
+    {
+      "author_login": "snitin315",
+      "quote": "It is currently being implemented in https://github.com/eslint/eslint/pull/15346.",
+      "issue_number": 14939,
+      "issue_url": "https://github.com/eslint/eslint/issues/14939",
+      "pr_number": 15346,
+      "pr_url": "https://github.com/eslint/eslint/pull/15346"
+    },
+    {
+      "author_login": "Brian-Bartels",
+      "quote": "Well I think I messed up a few things about the title. But I just signed the CLA and hopefully fixed the title #14995",
+      "issue_number": 14953,
+      "issue_url": "https://github.com/eslint/eslint/issues/14953",
+      "pr_number": 14995,
+      "pr_url": "https://github.com/eslint/eslint/pull/14995"
+    },
+    {
+      "author_login": "stbischof",
+      "quote": "its just an issue because eclipse foundation has to manually check it. https://gitlab.eclipse.org/eclipsefdn/emo-team/iplab/-/issues/8043",
+      "issue_number": 17143,
+      "issue_url": "https://github.com/eslint/eslint/issues/17143",
+      "pr_number": 17165,
+      "pr_url": "https://github.com/eslint/eslint/pull/17165"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "kr-vaibhav",
+      "quote": "@nzakas @rakleed I'd like to work on this issue and make the required changes. Please let me know if you'd like me to proceed with this.",
+      "issue_number": 19240,
+      "issue_url": "https://github.com/eslint/eslint/issues/19240",
+      "outcome": "Klaim 2024-12-17; nzakas meminta daftar rule per checkbox, tetapi tidak ada PR darinya di cross-reference; amareshsm dan kontributor lain menjalankan pekerjaan (banyak PR kecil digabung mdjermanovic)."
+    },
+    {
+      "author_login": "RichardLitt",
+      "quote": "I have run into more time constraints and am going to back away from helping for now. Wish I had a million of me. :)",
+      "issue_number": 19240,
+      "issue_url": "https://github.com/eslint/eslint/issues/19240",
+      "outcome": "Mencoba mengubah tests/lib/rules.js lalu mundur 2025-02-05 karena kendala waktu; tidak ada PR-nya yang digabung pada isu ini."
+    },
+    {
+      "author_login": "nmhen",
+      "quote": "Fixed #20046 #### Prerequisites checklist - [x] I have read the [contributing guidelines](https://github.com/eslint/eslint/blob/HEAD/CONTRIBUTING.md). ####",
+      "issue_number": 20046,
+      "issue_url": "https://github.com/eslint/eslint/issues/20046",
+      "outcome": "PR #20148 dibuka 2025-09-22 (eslint-github-bot mengumumkannya di isu) tetapi closed tanpa merge; isu akhirnya diselesaikan PR #20268 Tanujkanti4441 yang digabung fasttime. Stuck/superseded, bukan di-klaim ulang secara eksplisit di komentar isu."
+    },
+    {
+      "author_login": "LilCthulu",
+      "quote": "@nzakas Sorry for the delay it is fine if someone else grabs this",
+      "issue_number": 15098,
+      "issue_url": "https://github.com/eslint/eslint/issues/15098",
+      "outcome": "Klaim pertama disambut nzakas dengan petunjuk file rule+test, lalu menyerah karena lambat; The-x-Theorist yang sebelumnya disuruh menunggu akhirnya mengirim PR #15140 yang digabung."
+    },
+    {
+      "author_login": "MahendraBishnoi29",
+      "quote": "can you assign it to me :)",
+      "issue_number": 16212,
+      "issue_url": "https://github.com/eslint/eslint/issues/16212",
+      "outcome": "Di-assign nzakas 2022-08-24, berulang kali minta panduan, tidak menghasilkan PR; jugalthakkar mengambil alih dan PR #16252 digabung nzakas."
+    },
+    {
+      "author_login": "eyeamkd",
+      "quote": "Using the same @nzakas, and yeah won't be copy-pasting anyone else's work",
+      "issue_number": 14939,
+      "issue_url": "https://github.com/eslint/eslint/issues/14939",
+      "outcome": "Mengambil alih dari thisiskartikgupta yang mundur, berjanji 'will place a PR soon', tetapi tidak ada PR darinya; Gautam-Arora24 lalu snitin315 yang menyelesaikan."
+    },
+    {
+      "author_login": "Gautam-Arora24",
+      "quote": "If no one is working on this issue, can I start with it? 🙂",
+      "issue_number": 14939,
+      "issue_url": "https://github.com/eslint/eslint/issues/14939",
+      "outcome": "PR #15206 darinya closed tanpa merge; penyelesaian akhir PR #15346 snitin315 digabung nzakas."
+    },
+    {
+      "author_login": "JoaoDsv",
+      "quote": "Working on this issue.",
+      "issue_number": 12758,
+      "issue_url": "https://github.com/eslint/eslint/issues/12758",
+      "outcome": "PR #12935 closed tanpa merge; maintainer/diskusi menyebut perbaikan tidak lengkap sehingga PR lain dibuat."
+    },
+    {
+      "author_login": "cmal",
+      "quote": "I think I've fixed this bug in https://github.com/eslint/eslint/pull/13180 Can anyone help review my code?",
+      "issue_number": 12758,
+      "issue_url": "https://github.com/eslint/eslint/issues/12758",
+      "outcome": "PR #13180 closed tanpa merge (duplikat atas #12935); isu baru selesai lewat PR #14238 boutahlilsoufiane pada 2021-06-04."
+    },
+    {
+      "author_login": "harsha0609",
+      "quote": "@nzakas went through the code, guess won't be able to work on this. Sorry for the inconvenience.",
+      "issue_number": 11989,
+      "issue_url": "https://github.com/eslint/eslint/issues/11989",
+      "outcome": "Maju setelah snitin315 disuruh menunggu first-timer lain, lalu mundur 2021-05-04; pmcelhaney dan snitin315 melanjutkan diskusi, tanpa PR gabungan yang tampak pada timeline."
+    },
+    {
+      "author_login": "Jay-Karia",
+      "quote": "Ok, will open after #18784 gets merged, to avoid conflicts.",
+      "issue_number": 18921,
+      "issue_url": "https://github.com/eslint/eslint/issues/18921",
+      "outcome": "Menunda PR sampai #18784 merge untuk menghindari konflik, lalu menyatakan tidak bisa menyelesaikan; tidak ada PR-nya untuk isu ini."
+    },
+    {
+      "author_login": "Danesh-md",
+      "quote": "Can u assign me @MikeMcC399 ?? And can you tell what I need to know to fix this issue?",
+      "issue_number": 18921,
+      "issue_url": "https://github.com/eslint/eslint/issues/18921",
+      "outcome": "Minta di-assign ke reporter (yang tidak bisa assign); MikeMcC399/meluruskan dan mdjermanovic memberi panduan PR; tidak ada PR darinya."
+    },
+    {
+      "author_login": "Tanujkanti4441",
+      "quote": "I'll take this.",
+      "issue_number": 19229,
+      "issue_url": "https://github.com/eslint/eslint/issues/19229",
+      "outcome": "Ditegur nzakas: untuk isu help wanted tim menunggu 30 hari agar kontributor luar dapat kesempatan; PR yang digabung akhirnya RobinTail #19306. Ini klaim anggota tim yang ditahan antrean, bukan kontributor eksternal yang gagal."
+    },
+    {
+      "author_login": "VISHESH0932",
+      "quote": "I am unable to understand the issue as i am new to it. @JP-sDEV go ahead btw thanks @amareshsm.",
+      "issue_number": 18921,
+      "issue_url": "https://github.com/eslint/eslint/issues/18921",
+      "outcome": "Menyatakan tidak paham isu dan mempersilakan JP-sDEV maju; tidak ada PR darinya, isu akhirnya diselesaikan PR core #19103 nzakas."
+    }
+  ],
+  "steps": [
+    "Pilih hanya isu closed/open berlabel good first issue atau help wanted yang sudah berlabel accepted dan, untuk bug, repro:yes; baca seluruh diskusi desain lebih dulu karena isu rule/enhancement di ESLint butuh championing core sampai disepakati sebelum PR diterima (#19229 dan #14939 menunjukkan pola menunggu keputusan maintainer, bukan langsung coding dari judul).",
+    "Tulis klaim satu kalimat di isu ('I'll work on this' adalah pola persis TKDev7/RobinTail yang berhasil) lalu tunggu go-ahead maintainer; hormati antrean: bila sudah ada sukarelawan, maintainer akan menyuruh menunggu (The-x-Theorist #15098) dan anggota tim sendiri menunggu 30 hari pada isu help wanted (#19229). Jangan minta reporter untuk meng-assign (#18921: reporter tidak bisa assign).",
+    "Ikuti file yang ditunjuk maintainer: untuk rule, lib/rules/no-console.js beserta tests/lib/rules/no-console.js (nzakas #19229) atau lib/rules/max-lines-per-function.js + testsnya (#15098); untuk docs mega-issue #19240, kerjakan satu batch halaman rule per PR dan sebutkan rule mana yang diambil agar tidak duplikasi.",
+    "Tandatangani CLA sebelum PR dinilai (Brian-Bartels #14953 menandatangani CLA lalu PR #14995 digabung nzakas hari yang sama) dan tautkan PR dengan fixes/closes ke nomor isu; bot eslint-github-bot akan mengumumkan kaitan PR di isu (#20046) sebagai tanda PR terbaca maintainer.",
+    "Jawab review core dengan commit/PR push alih-alih membuka PR duplikat: pelajaran dari #12758 adalah PR #12935 dan #13180 dari dua orang sama-sama tidak digabung karena pekerjaan terpecah; satu PR yang dirawat (boutahlilsoufiane #14238, ditegur mdjermanovic soal menambah test di tests/lib/rules/no-duplicate-imports.js dan perintah menjalankannya) akhirnya digabung."
+  ],
+  "caveats": "Sampel adalah 20 isu labelled terbaru berdasarkan updated_at pada Search API, sehingga bias ke isu lama yang ramai aktivitas (koreksi: rentang isu #11989-#20046, banyak dari 2021-2024, dan label good first issue di ESLint jarang dipakai untuk isu yang sangat baru) — pola klaim itu adalah praktik yang teramati selama periode tersebut, bukan janji kebijakan saat ini. Timeline diambil dari halaman pertama (per_page=100); pada isu mega #19240 (>100 event, 27 PR cross-reference) event penutupan akhir tidak muncul di halaman pertama timeline sehingga penutupan diverifikasi dari closed_at pada payload isu dan komentar penutup snitin315. Status keanggotaan core tidak dinyatakan eksplisit oleh API untuk semua login: klasifikasi core (nzakas, mdjermanovic, fasttime, aladdin-add, btmills) disimpulkan dari peran champion/assigner/merger yang berulang, dan Tanujkanti4441 ditempatkan sebagai anggota tim berdasarkan pernyataan nzakas pada #19229; bila klasifikasi itu keliru, beberapa entri di failed_claims (Tanujkanti4441) dan pengecualian successful_claims pada #19240/#20046 bisa bergeser. Penilaian 'kegagalan' sukarelawan didasarkan pada tidak adanya PR tergabung dari mereka pada isu tersebut, bukan konfirmasi bahwa mereka tidak pernah mencoba di luar GitHub."
+}

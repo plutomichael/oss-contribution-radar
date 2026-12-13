@@ -1,0 +1,151 @@
+{
+  "version": 4,
+  "repo": "serverless/serverless",
+  "sample_scope": "20 issue closed unik terbaru (updated desc) dari union 31 issue berlabel beginner-labelled serverless/serverless: 'good first issue' total_count=298 dan 'help wanted' total_count=777 pada pencarian pertama; label good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter semuanya total_count=0. Karena labelled >=8 tidak memakai fallback closed umum. Tiap issue dibaca penuh: semua komentar, timeline (termasuk halaman lanjutan untuk #3212/#2780/#4638 yang >100 event), assignees, dan detail PR cross-reference; PR dari repo lain (#3714, #3696) dicatat sebagai bukan penyelesaian di repo ini.",
+  "sampled_issue_numbers": [
+    3212,
+    9347,
+    9215,
+    7740,
+    11268,
+    11920,
+    3696,
+    3964,
+    2780,
+    12022,
+    7087,
+    3993,
+    3714,
+    9812,
+    5061,
+    10791,
+    7085,
+    4638,
+    2638,
+    11614
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan terbagi dua menurut umur dan besarnya cakupan. Pada issue lama berlabel 'help wanted' saja (#2780, #3696, #3714, #3964, #3993, #4638, #5061, #7085, #7087, #7740, #11268, #2638), penutupan lazimnya manual oleh core (pmuens/medikoo/pgrzesik) dengan alasan stale, sulit direproduksi, masalah AWS/lingkungan lokal, atau sudah tertangani plugin/rilis lain, tanpa klaim newcomer yang berujung merge; contoh penyelesaian core adalah #3964 oleh PR self-merge pgrzesik #10306/#10317 dan #7087 oleh PR fredericbarthelet #8157/#8198/#8199 setelah reporter master-of-null sempat di-assign lalu di-unassign. Pada issue 2021-2023 yang lebih sempit, jalur yang bekerja adalah klaim eksplisit reporter/kontributor di komentar, kadang diikuti event ASSIGNED oleh maintainer, lalu PR kecil yang di-merge maintainer lain: ghost/Android3000 menyelesaikan #9347 (PR #9363, mergedBy medikoo) dan #9215 (PR #9318, mergedBy pgrzesik) sebagai reporter-fix; tie624 mengerjakan #12022 setelah berkata akan membuat fix (PR #12030 mergedBy medikoo); d-fay membuka PR #10798 untuk #10791 setelah diskusi schema; rmidhun23 meminta bekerja pada #11614, di-assign medikoo, lalu PR #11779 mergedBy medikoo. Pola gagalnya juga jelas: klaim tanpa PR/assignment yang tuntas (reshab48 pada migrasi besar #11920; exoego reporter #7740 yang di-assign tetapi menutup karena plugin komunitas sudah menutup kebutuhan), PR docs-only yang ditolak saat keputusan desain berubah (#9239 dari Ruhrpottattacke pada #9215), dan PR reporter JamesKyburz #9814 untuk #9812 yang ditutup tanpa merge serta issue akhirnya ditutup sendiri oleh reporter pada 2024. Kasus sangat lama #3212 menunjukkan umbrella issue tidak selesai lewat assignment awal (medikoo meng-assign pgrzesik pada 2021 lalu unassign) melainkan sembilan tahun kemudian lewat PR sempit wippa-studios #13901 yang di-merge czubocha. Tidak ditemukan bot yang memberi assignment di sampel ini.",
+  "how_take": {
+    "claim": "Klaim bekerja bila ditulis singkat setelah maintainer menyepakati scope, dan lebih kuat bila pengklaim adalah reporter atau sudah mengajukan solusi konkret: ghost menjawab tawaran pgrzesik pada #9347, tie624 menulis 'I can work on a fix.' pada #12022, rmidhun23 menulis ingin mengerjakan #11614. Sebaliknya klaim pada pekerjaan umbrella (#11920 migrasi AWS SDK v3 oleh reshab48) dan #7740 oleh exoego tidak menghasilkan PR yang merged. Template PR repo secara eksplisit melarang PR tanpa kesepakatan sebelumnya di issue terkait, kecuali dokumentasi/perbaikan jelas.",
+    "assign": "Assignment dipakai nyata tetapi tidak otomatis: pgrzesik melempar pertanyaan 'Should I assign this task to you then?' sebelum event assigned pada #9347 dan #9215 (payload assignee pada event tersebut null di API karena akun reporter kini tampil sebagai ghost); medikoo meng-assign rmidhun23 lima menit setelah klaimnya pada #11614, meng-assign reporter exoego pada #7740, meng-assign lalu meng-unassign master-of-null pada #7087, dan meng-assign pgrzesik lalu meng-unassign pada #3212. Jadi assign adalah sinyal maintainer setelah klaim/scope jelas, bukan hak yang melekat pada komentar pertama.",
+    "pr": "PR yang merged umumnya kecil dan terikat keputusan di thread: menambah provider.iam.role.path (#9363), mengganti nama permissionBoundary menjadi permissionsBoundary sambil tetap mendukung nama lama (#9318), memakai role fungsi untuk scheduler custom-role (#12030), mengizinkan provisionedConcurrency=0 di schema (#10798), dan memperbaiki pesan deploy function (#11779). Drive-by tanpa klaim juga ada pada kasus lama/terarah (nicka #2983 untuk #2780, fredericbarthelet #8157/#8198/#8199 untuk #7087, wippa-studios #13901 untuk sisa bug #3212), tetapi semuanya tetap di-merge oleh maintainer lain, bukan self-merge. PR dokumentasi saja (#9239) gagal ketika maintainer meminta perubahan implementasi penuh.",
+    "close": "Penutupan yang sehat terjadi pada timestamp yang sama dengan merged_at PR: #9347/#9363, #9215/#9318, #12022/#12030, #10791/#10798, #11614/#11779, #2638/#4951, dan #3212/#13901. Jalur penutup lain di sampel adalah manual oleh core/reporter: stale/kurang informasi (#5061, #3714, #3993, #4638), digantikan plugin komunitas (#7740 ditutup exoego), tersedia di rilis lain (#11920 ditutup czubocha sebagai tersedia sejak v4.19.0), atau PR merged oleh core sendiri (#3964 oleh pgrzesik, dikeluarkan dari klaim sukses)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "ghost",
+      "quote": "That sounds great @pgrzesik , I will try to get a PR in this weekend. Thanks!",
+      "issue_number": 9347,
+      "issue_url": "https://github.com/serverless/serverless/issues/9347",
+      "pr_number": 9363,
+      "pr_url": "https://github.com/serverless/serverless/pull/9363"
+    },
+    {
+      "author_login": "ghost",
+      "quote": "I can try to take a look at that full change this weekend unless @Ruhrpottattacke responds before then",
+      "issue_number": 9215,
+      "issue_url": "https://github.com/serverless/serverless/issues/9215",
+      "pr_number": 9318,
+      "pr_url": "https://github.com/serverless/serverless/pull/9318"
+    },
+    {
+      "author_login": "tie624",
+      "quote": "I can work on a fix.",
+      "issue_number": 12022,
+      "issue_url": "https://github.com/serverless/serverless/issues/12022",
+      "pr_number": 12030,
+      "pr_url": "https://github.com/serverless/serverless/pull/12030"
+    },
+    {
+      "author_login": "d-fay",
+      "quote": "I've opened PR #10798 with the suggested change I've documented in this issue.",
+      "issue_number": 10791,
+      "issue_url": "https://github.com/serverless/serverless/issues/10791",
+      "pr_number": 10798,
+      "pr_url": "https://github.com/serverless/serverless/pull/10798"
+    },
+    {
+      "author_login": "rmidhun23",
+      "quote": "I would like to work on this if you don't mind. Thanks",
+      "issue_number": 11614,
+      "issue_url": "https://github.com/serverless/serverless/issues/11614",
+      "pr_number": 11779,
+      "pr_url": "https://github.com/serverless/serverless/pull/11779"
+    },
+    {
+      "author_login": "vt-cwalker",
+      "quote": "@iDVB yes, the PR is here #4951",
+      "issue_number": 2638,
+      "issue_url": "https://github.com/serverless/serverless/issues/2638",
+      "pr_number": 4951,
+      "pr_url": "https://github.com/serverless/serverless/pull/4951"
+    },
+    {
+      "author_login": "wippa-studios",
+      "quote": "**What is still broken is the name resolution.**",
+      "issue_number": 3212,
+      "issue_url": "https://github.com/serverless/serverless/issues/3212",
+      "pr_number": 13901,
+      "pr_url": "https://github.com/serverless/serverless/pull/13901"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Ruhrpottattacke",
+      "quote": "Hi! I will update documentation :smile:",
+      "issue_number": 9215,
+      "issue_url": "https://github.com/serverless/serverless/issues/9215",
+      "outcome": "PR dokumentasi #9239 dibuka, lalu pgrzesik meminta implementasi penuh (deprecate permissionBoundary, dukung permissionsBoundary); PR #9239 ditutup tanpa merge dan issue diselesaikan ghost lewat PR #9318."
+    },
+    {
+      "author_login": "reshab48",
+      "quote": "Can you please assign it to me?",
+      "issue_number": 11920,
+      "issue_url": "https://github.com/serverless/serverless/issues/11920",
+      "outcome": "Meminta assignment untuk migrasi AWS SDK v3, medikoo menyambut tetapi tidak ada event assigned dan tidak ada PR dari reshab48 di timeline; empat tahun kemudian czubocha menutup issue sebagai sudah tersedia sejak v4.19.0 (SLS_AWS_SDK=3)."
+    },
+    {
+      "author_login": "JamesKyburz",
+      "quote": "Thanks, will send a `PR`.",
+      "issue_number": 9812,
+      "issue_url": "https://github.com/serverless/serverless/issues/9812",
+      "outcome": "Reporter mengirim PR #9814 (fix: aws-s3-accelerate for package fixes #9812) dan menyatakan sudah memverifikasi dengan npm link, tetapi PR ditutup tanpa merge pada 2023-04-06; reporter sendiri menutup issue pada 2024-08-04 tanpa PR merged pengganti di timeline."
+    },
+    {
+      "author_login": "exoego",
+      "quote": "If the limitation (`LATEST` work only for layers created within same AWS account) is fine, I will open a PR.",
+      "issue_number": 7740,
+      "issue_url": "https://github.com/serverless/serverless/issues/7740",
+      "outcome": "Reporter di-assign medikoo dan sempat prototipe listLayerVersions, lalu menutup issue sendiri dengan alasan plugin komunitas serverless-latest-layer-version sudah menutup kebutuhan; issue dibuka lagi oleh medikoo, lama tanpa PR, dan akhirnya ditutup exoego pada 2025-12-26 tanpa PR di timeline."
+    },
+    {
+      "author_login": "nkeating-mutualofenumclaw",
+      "quote": "I've written a workaround for this issue and created a plugin which will resolve AWS resources",
+      "issue_number": 7087,
+      "issue_url": "https://github.com/serverless/serverless/issues/7087",
+      "outcome": "Mengusulkan plugin/PR #7147 'Addresses #7087'; PR tersebut ditutup tanpa merge pada hari yang sama medikoo menutup issue sebagai sudah ditangani PR fredericbarthelet #8157/#8198."
+    },
+    {
+      "author_login": "ltvolks",
+      "quote": "Closes #2638",
+      "issue_number": 2638,
+      "issue_url": "https://github.com/serverless/serverless/issues/2638",
+      "outcome": "PR #2999 'Customize stack name' dari ltvolks ditutup tanpa merge (2017-04-27); kebutuhan custom stackName baru selesai lewat PR vt-cwalker #4951 yang di-merge horike37 pada 2018-06-21, setelah PR vt-cwalker sebelumnya #4931 juga ditutup tanpa merge."
+    }
+  ],
+  "steps": [
+    "Pilih issue berlabel 'good first issue'/'help wanted' yang scope-nya sudah dipersempit maintainer di thread (pola #11614 hanya pesan deploy-function, #10791 hanya schema provisionedConcurrency=0, #9347 hanya provider.iam.role.path); hindari umbrella lama seperti migrasi AWS SDK v3 #11920 atau global ARN parser awal #3212.",
+    "Tulis klaim satu-dua kalimat di issue dan minta assignment secara eksplisit bila mau ditugaskan (pola rmidhun23 pada #11614, ghost pada #9347); bila rancangan belum sepakat, minta keputusan maintainer tentang nama properti/schema dulu seperti diskusi permissionsBoundary pada #9215 sebelum menulis kode.",
+    "Implementasikan di titik yang disebut maintainer (mis. schema di lib/plugins/aws/provider.js dan lib/cli/commands-schema/aws-service.js untuk opsi CLI, naming/getStackName untuk stack name, logika role scheduler untuk custom IAM role) dan lengkapi test terkait; verifikasi lokal saja tidak cukup seperti pada PR #9814 yang tidak pernah di-merge.",
+    "Buka PR hanya setelah kesepakatan di issue, isi template PR repo, tulis Closes #<issue> di body, dan tautkan perubahan ke keputusan thread; bila maintainer meminta perluasan scope (mis. docs-only #9239 diminta menjadi deprecation penuh #9318), kerjakan perluasan itu alih-alih mempertahankan PR awal.",
+    "Tunggu merge oleh maintainer lain (medikoo/pgrzesik/czubocha/horike37 pada contoh sukses) dan pastikan merged_at PR sama dengan closed_at issue; jangan mengandalkan self-merge, karena contoh core self-merge seperti pgrzesik pada #3964 bukan jalur newcomer."
+  ],
+  "caveats": [
+    "Sampel didominasi issue lama 'help wanted' (banyak dari 2016-2020) yang meskipun berlabel beginner-friendly pada pencarian, isinya bukan tugas pemula yang actionable; hanya sub-himpunan 2021-2026 yang sempit yang menunjukkan jalur klaim->PR->merge newcomer.",
+    "Akun reporter #9347/#9215 kini tampil sebagai 'ghost' di API (pengguna terhapus/berganti), sehingga event ASSIGNED oleh pgrzesik pada kedua issue berpayload assignee null; identitas reporter Android3000 terlihat dari sapaan maintainer di komentar.",
+    "Timeline #3212, #2780, dan #4638 melebihi satu halaman API (100 event) sehingga dibaca sampai halaman terakhir; tanpa itu PR penutup #3212 (#13901 oleh wippa-studios, mergedBy czubocha) akan terlewat.",
+    "Resolver core yang dikeluarkan dari klaim sukses: pgrzesik sebagai author sekaligus mergedBy pada #3964 (#10306/#10317); medikoo, pmuens, dan pgrzesik adalah penutup/merge rutin di sampel. PR dari repo lain yang ter-cross-reference (#3714 oleh freeCodeCamp/open-api#138 yang self-merge, #3696 oleh Enterprise-CMCS/macpro-quickstart-serverless#267) tidak dihitung sebagai penyelesaian di repo ini.",
+    "Tidak ada bukti assignment oleh bot di 20 issue ini; setiap ASSIGNED yang terlihat berasal dari maintainer manusia (pgrzesik/medikoo)."
+  ]
+}

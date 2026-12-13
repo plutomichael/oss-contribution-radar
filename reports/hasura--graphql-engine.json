@@ -1,0 +1,144 @@
+{
+  "version": 4,
+  "repo": "hasura/graphql-engine",
+  "sample_scope": "Labelled (bukan fallback): Search API `repo:hasura/graphql-engine is:issue is:closed` per label, sort updated desc, pace 2.2s + retry 403. Total_count: good first issue=129, help wanted=87, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0 (setelah retry 403), easy pickings=0, first-timers-only=0, starter=0. Union dari fetch top-20 per label = 29 issue distinct (>=8), diambil 20 union terbaru berdasarkan updated_at (2022-10-04 s.d. 2026-10-20; sebagian besar isi 2018-2022 dan penutupan bersih 2022-2023). Per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees snapshot, dan detail PR cross-reference.",
+  "sampled_issue_numbers": [
+    2004,
+    2113,
+    1064,
+    3806,
+    2092,
+    289,
+    583,
+    4805,
+    5980,
+    353,
+    4874,
+    4847,
+    1532,
+    2326,
+    7571,
+    6158,
+    8998,
+    2643,
+    4818,
+    4704
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan: klaim tekstual tanpa assign resmi, lalu race ke PR pertama — dan PR eksternal itu mayoritas closed tanpa merge. Maintainer berulang menyatakan tidak assign: marionschleifer pada #3806 “we don't assign issues” dan “feel free to take it up and link a PR”, Stefmore02 pada #3806 “We don't assign issues. The PR that is submitted first will also be the one to be reviewed first”, serta pola sama pada #6158 (“Feel free to open a PR. The first PR that is submitted will be reviewed first”) dan #8998. Assignment yang ada bersifat historis pra-2020 dan sering dicabut (marionschleifer assign lalu unassign pada #2004, #1064, #2092; gagandeepp di-assign lalu unassign sehari kemudian pada #2092), atau core itu sendiri (marionschleifer, shahidhk, rikinsk, 0x777 pada #2113/#289/#1532/#2643). Pengecualian nyata adalah #4818: kolharsam di-assign beerose (“I'll assign you to this issue”) dan membuka PR #4856, tetapi PR itu closed tanpa merge dan issue ditutup 2022 karena Voyager tidak lagi ditautkan di Console. Dari PR eksternal yang cross-referenced di sampel, hanya satu yang bersih merged dengan author != merged_by: 1u0 #3264 pada #2004 (merged rikinsk). Sisanya closed unmerged — tacoelho #2975 dan core marionschleifer #2984 pada #2092, aggmoulik #762 dan ghost #886 pada #583, fumblehool #6005 pada #5980, aloks98 #5969 pada #4874, Azanul #9064 pada #7571, akarsh-jain-790 #9090/#9141 dan BajajAyush #9148 pada #8998, aniketh-varma #9052 pada #4805 menurut API (merged=false) meski issue ditutup hasura-bot dengan commit, dan TheTalesman #6731 pada #6158 yang masih open/stuck saat fetch. Penutupan issue didominasi core/bot bertahun-tahun kemudian dengan alasan outdated/sudah ada/sudah diperbaiki di tempat lain: marionschleifer menutup #2092 sebagai outdated dan #3806 karena tests /explain sudah ditambahkan (tanpa PR eksternal), manasag menutup #289/#583, seanparkross #4847, soupi #2113 dengan dukungan CIDR via Hasura v3, Stefmore02 #4874 karena copy-button sudah ada sejak migrasi Docusaurus, NoriSte #4818/#4704. Core self-merge/core resolver dikeluarkan dari klaim sukses (mis. shahidhk menutup #1532 setelah menambahkan endpoint /healthz sendiri; PR core marionschleifer #2984 juga unmerged). Reporter-fixes tidak ditemukan sebagai pola sukses di sampel: claimant yang benar-benar menyelesaikan hanyalah 1u0 lewat PR docs tanpa komentar klaim di issue; kreempuff reporter #5980 justru menutup issue-nya sendiri 2023 setelah PR fumblehool tidak merged. Tidak ada bukti bot membuka PR penyelamat eksternal; hasura-bot hanya muncul sebagai penutup issue by commit pada #4805/#8998.",
+  "how_take": {
+    "claim": "Komentar klaim (“I would like to take this issue…”, “kindly assign the issue to me”) tidak menghasilkan assign sejak era Hacktoberfest; maintainer menjawab modelnya adalah pick-up bebas dan PR pertama yang diajukan direview lebih dulu (#3806, #6158, #8998). Klaim hampir tidak melindungi dari pengklaim paralel (#5980: kreempuff, SaravgiYash, fumblehool semua berebut; #8998: droid31 klaim, akarsh-jain-790 dan BajajAyush tetap mengirim PR).",
+    "assign": "Tidak ada assign yang dapat diandalkan. Assign 2019 oleh marionschleifer sering diikuti unassign (#2004, #1064, #2092, #2326), dan assignees snapshot yang tersisa didominasi core (rikinsk pada #289/#583/#5980, 0x777 pada #2113). Satu-satunya assign eksternal yang bermakna di sampel adalah kolharsam pada #4818 oleh beerose — dan itu pun tidak berujung merge.",
+    "pr": "Jalur nyata adalah langsung membuka PR, idealnya dengan `(close #<issue>)`/`(fix #<issue>)` di judul/body (pola template yang dikutip PR #7571/#9064), dan untuk issue docs perubahan berupa halaman/build docs (.mdx, mis. enable-https.mdx pada #7571, guide performance pada #4805). PR yang hanya diklaim di komentar tanpa PR hampir selalu mati; PR pertama yang masuk mendapat prioritas review, tetapi prioritas itu tidak menjamin merge (hampir semua PR sampel closed unmerged).",
+    "close": "Penutupan jarang terjadi lewat merge PR pengklaim. Pola dominan adalah penutupan manual core/bot bertahun-tahun sesudahnya sebagai outdated, sudah diperbaiki di versi lain (v3/Docusaurus/Hasura Docs enterprise), atau tidak lagi relevan (#2092, #2113, #289, #583, #4847, #2326, #4874, #4818, #4704), kadang oleh hasura-bot via commit pada issue docs (#4805, #8998). Jangan berasumsi issue yang masih open lama berarti belum dikerjakan di tempat lain."
+  },
+  "successful_claims": [
+    {
+      "author_login": "1u0",
+      "quote": "add manual to reload metadata in docs (close #2004)",
+      "issue_number": 2004,
+      "issue_url": "https://github.com/hasura/graphql-engine/issues/2004",
+      "pr_number": 3264,
+      "pr_url": "https://github.com/hasura/graphql-engine/pull/3264"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "jmakhack",
+      "quote": "@marionschleifer, I'd like work on this issue. Can you assign it to me?",
+      "issue_number": 3806,
+      "issue_url": "https://github.com/hasura/graphql-engine/issues/3806",
+      "outcome": "Ditolak assign secara halus (“we don't assign issues… feel free to take it up and link a PR”); ia kemudian menyatakan berhenti karena masalah resolusi dependensi cabal. Tidak ada PR darinya; issue ditutup marionschleifer 2024 karena tests untuk /explain API sudah ditambahkan di jalur lain."
+    },
+    {
+      "author_login": "aggmoulik",
+      "quote": "Hy I want to work on this issue but can you please guide me how to get docker image of graphql-engine",
+      "issue_number": 583,
+      "issue_url": "https://github.com/hasura/graphql-engine/issues/583",
+      "outcome": "PR #762 (dan PR #886 dari ghost) closed tanpa merge. Issue tetap terbuka bertahun-tahun melewati klaim kabirbaidhya, lalu ditutup manasag 2023 dengan menunjuk guide Fargate di Hasura Docs enterprise, bukan PR pengklaim."
+    },
+    {
+      "author_login": "kabirbaidhya",
+      "quote": "Hey @shahidhk @marionschleifer is this still available? If yes - I'm willing to help. Thanks!",
+      "issue_number": 583,
+      "issue_url": "https://github.com/hasura/graphql-engine/issues/583",
+      "outcome": "Disambut “sure, go ahead” setelah PR #762, tetapi ia mengakui belum menulis guideline dan terhenti karena sibuk; tidak ada PR docs darinya di timeline. Terminal sama: penutupan core manasag 2023."
+    },
+    {
+      "author_login": "tacoelho",
+      "quote": "@marionschleifer assign this to me please.",
+      "issue_number": 2092,
+      "issue_url": "https://github.com/hasura/graphql-engine/issues/2092",
+      "outcome": "PR #2975 miliknya closed tanpa merge; PR core marionschleifer #2984 yang dimaksudkan menjadi struktur guide juga closed tanpa merge. Issue ditutup marionschleifer 2023 sebagai outdated karena fokus pindah ke Hasura DDN."
+    },
+    {
+      "author_login": "SaravgiYash",
+      "quote": "@kreempuff I would like to work on this issue.",
+      "issue_number": 5980,
+      "issue_url": "https://github.com/hasura/graphql-engine/issues/5980",
+      "outcome": "Tersalip: kreempuff (reporter) sudah mengklaim “Sweet, I can take this on then” dan fumblehool sudah membuka PR #6005; SaravgiYash mundur (“I will take some other issue”). PR #6005 sendiri closed tanpa merge dan issue ditutup reporter kreempuff 2023."
+    },
+    {
+      "author_login": "fumblehool",
+      "quote": "I'm more than happy to delete the PR if you want to work on this issue.",
+      "issue_number": 5980,
+      "issue_url": "https://github.com/hasura/graphql-engine/issues/5980",
+      "outcome": "Confident claim lewat PR #6005 yang sudah terlanjur dibuka saat issue masih unassigned, tetapi PR itu closed tanpa merge; tidak ada PR lanjutan yang merged dan issue akhirnya ditutup reporter 2023."
+    },
+    {
+      "author_login": "aniketh-varma",
+      "quote": "Hi @rikinsk @Stefmore02, I would like to take this issue if it is still available.",
+      "issue_number": 4805,
+      "issue_url": "https://github.com/hasura/graphql-engine/issues/4805",
+      "outcome": "Disambut “feel free to pick this up”, PR #9052 menurut API closed tanpa merge (merged=false), namun issue ditutup hasura-bot dengan commit_id — penutupan by commit, bukan merge PR pengklaim yang terverifikasi; ia juga pengklaim gagal-pola-sama pada #6158 tanpa PR."
+    },
+    {
+      "author_login": "Azanul",
+      "quote": "I want to give this a shot, please assign this to me.",
+      "issue_number": 7571,
+      "issue_url": "https://github.com/hasura/graphql-engine/issues/7571",
+      "outcome": "Dijawab “Feel free to pick this up” (tanpa assign), PR #9064 closed tanpa merge, issue ditutup robertjdominguez 2022 tanpa welcoming PR eksternal yang merged atas namanya."
+    },
+    {
+      "author_login": "TheTalesman",
+      "quote": "I'm working on this",
+      "issue_number": 6158,
+      "issue_url": "https://github.com/hasura/graphql-engine/issues/6158",
+      "outcome": "PR #6731 masih open/stuck saat fetch; issue ditutup Stefmore02 2022 sebagai “This issue is solved” setelah BrunoGabrielGodoi menunjukkan screenshot versi 2.12, bukan lewat merge PR-nya."
+    },
+    {
+      "author_login": "droid31",
+      "quote": "Hi, I would like to work on this issue as part of Hacktoberfest. I have taken a look at the docs, kindly assign the issue to me.",
+      "issue_number": 8998,
+      "issue_url": "https://github.com/hasura/graphql-engine/issues/8998",
+      "outcome": "Dijawab model first-PR-first-reviewed; tidak ada PR darinya. Tiga PR paralel (akarsh-jain-790 #9090/#9141, BajajAyush #9148) semuanya closed tanpa merge menurut API dan issue ditutup hasura-bot."
+    },
+    {
+      "author_login": "kolharsam",
+      "quote": "@beerose I think I'd like to work on this. Is anyone else working on it?",
+      "issue_number": 4818,
+      "issue_url": "https://github.com/hasura/graphql-engine/issues/4818",
+      "outcome": "Pengecualian assign nyata: beerose menjawab “I'll assign you to this issue” dan timeline mencatat ASSIGNED, lalu ia membuka PR #4856 — tetapi PR itu closed tanpa merge dan issue ditutup NoriSte 2022 karena Voyager tidak lagi ditautkan di Console."
+    },
+    {
+      "author_login": "KKVANONYMOUS",
+      "quote": "@rikinsk I would like to work on this issue. Could you please assign this to me",
+      "issue_number": 2643,
+      "issue_url": "https://github.com/hasura/graphql-engine/issues/2643",
+      "outcome": "Tidak ada assign/PR darinya di timeline (assignees adalah core marionschleifer/0x777/rakeshkky); issue ditutup Stefmore02 2022 dengan pernyataan docs sudah jelas, bukan lewat PR pengklaim."
+    }
+  ],
+  "steps": [
+    "Saring issue `c/docs` berlabel `good first issue`/`help wanted` yang komentar terakhir maintainer-nya secara eksplisit menyatakan kosong — pola sinyal aman di sampel adalah “so far, nobody has raised a PR on this” (marionschleifer/Stefmore02 pada #3806/#4805/#7571), bukan sekadar issue lama yang masih open.",
+    "Jangan menunggu assign: tulis claim satu baris lalu langsung buka PR, karena yang direview lebih dulu adalah PR pertama yang submitted (#3806, #6158, #8998) — klaim verbal tidak mengunci issue dari pengklaim paralel (#5980, #8998).",
+    "Untuk issue docs, kerjakan sebagai perubahan halaman docs (.mdx) mengikuti wiki docs yang dirujuk Stefmore02 pada #4805, dan akhiri judul PR dengan `(fix #<issue>)`/`(close #<issue>)` sesuai template yang dipakai PR sampel agar penutupan otomatis/backlink bekerja — sampel yang gagal umumnya berhenti di PR docs yang closed unmerged (pola kegagalan #7571/#8998).",
+    "Verifikasi dulu bahwa area/fitur issue masih ada sebelum menulis kode: #4818 gagal karena Voyager dihapus dari Console, #4704 ditutup karena sudah terimplementasi di master, #4874 ditutup karena sudah solved sejak migrasi Docusaurus — cek screenshot/versi terbaru seperti yang dilakukan BrunoGabrielGodoi pada #6158 sebelum menghabiskan usaha.",
+    "Hindari issue server Haskell untuk kontribusi pertama: #3806 (tests `/explain` API) membuat jmakhack berhenti karena dependensi cabal dan cocob-23 tersandung SQLAlchemy/pytest, dan issue akhirnya ditutup core karena tests sudah ada. Pilih jalur docs/CLI yang PR-nya bisa ditinjau sebagai diff kecil, seperti satu-satunya sukses eksternal sampel, PR docs #3264 pada #2004."
+  ],
+  "caveats": [
+    "Sampel sangat miring historis: union terbaru berdasarkan updated_at didominasi issue Hacktoberfest/docs 2018-2022 yang baru dibersihkan core/bot pada 2022-2024, termasuk #2004 yang updated_at-nya 2026-10-20 meski closed 2019. Ini lebih menggambarkan nasib klaim-era-Hacktoberfest daripada kecepatan triase Hasura saat ini.",
+    "Label `easy` sempat terkena HTTP 403 pada percobaan pertama dan baru selesai setelah retry; total akhirnya dilaporkan 0, konsisten dengan tidak adanya label plain `easy` (repo memakai `e/easy`/`e/quickfix` pada issue sampel), tetapi angka 0 untuk label yang terkena 403 saat fetch awal perlu dibaca dengan kehati-hatian.",
+    "Dua penutupan ambigu: #4805 dan #8998 ditutup hasura-bot (dengan commit_id pada #4805) sementara PR pengklaim tercatat merged=false di API. Laporan ini memperlakukan keduanya sebagai bukan sukses terverifikasi pengklaim, bukan mengklaim pasti tidak ada cherry-pick core.",
+    "Timeline untuk #2092 memuat cross-reference PR #1 yang nomornya bertabrakan dengan PR fork tak terkait (author arvi3411301); PR itu dikeluarkan dari analisis karena judul/isi tidak berkaitan dengan issue. Beberapa cross-reference lain (mis. pada #1532) adalah issue/PR yang hanya terkait lewat healthcheck, bukan fix untuk issue sampel."
+  ]
+}

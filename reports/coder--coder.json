@@ -1,0 +1,103 @@
+{
+  "version": 4,
+  "repo": "coder/coder",
+  "sample_scope": "Search API per label (closed, sort updated desc, pace 2.2s, retry 403): good first issue=90, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union=90, tanpa fallback. Sampel 20 issue labelled terbaru by updated_at (2025-06-03 s.d. 2026-12-07 updated; dibuat 2024-02-15 s.d. 2026-11-11). Per issue dibaca semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-reference/ter-sebut di komentar.",
+  "sampled_issue_numbers": [
+    32066,
+    24238,
+    18913,
+    13634,
+    18103,
+    18201,
+    20817,
+    20289,
+    14130,
+    16804,
+    20398,
+    18878,
+    15798,
+    18364,
+    13508,
+    17791,
+    18207,
+    12157,
+    17859,
+    18137
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel 20 issue good-first-issue coder/coder BUKAN claim-asosiasi-eksternal: mayoritas diselesaikan core yang self-assign lalu self-merge atau mengambil alih (mis. mtojek di #16804/#15798/#18364, johnstcn #24238, ericpaulsen #18137, kacpersaw #18207/#17791), ditambah bot blink-so[bot]/robo-coderai dan penutupan 'sudah terfix' tanpa PR (#13634) atau not_planned (#18201). Klaim eksternal di komentar tidak mengunci atau meng-assign issue: dami0806 (#20289) dan Ilhan-Personal (#12157) meminta izin/tugas, tidak pernah di-assign, dan tidak menghasilkan PR atas nama mereka; maintainer hanya mengatakan silakan kerjakan. Kemenangan eksternal yang terverifikasi sebagian besar senyap tanpa klaim di issue (mykyta-protsenko #20817/#20936 di-merge dannykopping; AloofBuddha #20289/#20875 di-merge ethanndickson), sehingga tidak dihitung sebagai successful_claims. Satu-satunya rantai eksternal dengan jejak komentar di issue adalah breadface di #14130. PR eksternal yang macet/tak merge nyata dan digantikan core/bot (Keerthi421 #17859, joobisb #12157, krikera #18201). Jadi gate sebenarnya adalah PR yang mergeable dan direspons reviewer core, bukan penguncian via klaim/assign.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang mengunci issue untuk eksternal. Pengklaim menulis komentar meminta izin/tugas (dami0806 di #20289, Ilhan-Personal di #12157, sriganeshres di #14130), tetapi komentar itu tidak menghasilkan assign maupun reservasi; issue tetap bisa diselesaikan PR orang lain atau core. breadface (#14130) bahkan langsung mendorong PR lalu mengumumkan 'I pushed a fix' di issue.",
+    "assign": "Assign dilakukan maintainer/core untuk dirinya sendiri atau sesama core (self-assign mtojek, johnstcn, zedkipp, ericpaulsen), atau oleh linear-code[bot] ke hwang251 di #32066 yang akhirnya PR robo-coderai yang merge sendiri. Tidak ditemukan bot /assign untuk pemula dan tidak ada deadline/unassign untuk pengklaim eksternal karena mereka memang tidak di-assign (Ilhan-Personal dijawab 'feel free to work on this' tanpa assign).",
+    "pr": "PR yang merge menyelesaikan issue biasanya di-merge maintainer berbeda (mykyta-protsenko oleh dannykopping, AloofBuddha oleh ethanndickson, breadface oleh BrunoQuaresma) atau self-merge core/bot. PR eksternal yang ditutup tak merge adalah pola kegagalan nyata: Keerthi421 #17890, joobisb #14760 (commit-nya dipakai ulang cstyan di #17777), krikera #18209, matifali #18369 untuk #18364 — digantikan PR core/bot yang kemudian merge.",
+    "close": "Issue ditutup oleh penulis/merger PR saat merge, oleh maintainer yang menyatakan fix (spikecurtis menutup #20817, matifali menutup #18103 dengan menunjuk PR #18514, closing #13634 sebagai 'looks resolved'), atau bot/core. Closed tidak selalu berarti PR eksternal merge: #18201 closed not_planned tanpa fix yang ter-merge dari PR terkait, #13634 ditutup tanpa PR sama sekali."
+  },
+  "successful_claims": [
+    {
+      "author_login": "breadface",
+      "quote": "I pushed a fix for it. https://github.com/coder/coder/pull/20481",
+      "issue_number": 14130,
+      "issue_url": "https://github.com/coder/coder/issues/14130",
+      "pr_number": 20481,
+      "pr_url": "https://github.com/coder/coder/pull/20481"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "dami0806",
+      "quote": "If no one is currently assigned, may I start working on a PR for it?",
+      "issue_number": 20289,
+      "issue_url": "https://github.com/coder/coder/issues/20289",
+      "outcome": "Klaim tidak berakhir assign maupun PR atas namanya; issue selesai lewat PR #20875 oleh AloofBuddha (pemenang senyap tanpa komentar klaim di issue, di-merge ethanndickson)."
+    },
+    {
+      "author_login": "Ilhan-Personal",
+      "quote": "Hey @mafredri can I be assigned this issue?",
+      "issue_number": 12157,
+      "issue_url": "https://github.com/coder/coder/issues/12157",
+      "outcome": "Maintainer mafredri menjawab silakan kerjakan dan PR akan diterima, tetapi tidak ada assign ke Ilhan-Personal di timeline dan tidak ada PR atas namanya; PR joobisb ditutup tak merge lalu cstyan (core) membuat PR sendiri #17777 yang di-merge sendiri."
+    },
+    {
+      "author_login": "sriganeshres",
+      "quote": "@BrunoQuaresma I want to work on this issue. Can you guide me through the process.",
+      "issue_number": 14130,
+      "issue_url": "https://github.com/coder/coder/issues/14130",
+      "outcome": "Dibantu memperjelas reproduksi oleh BrunoQuaresma, tetapi tidak ada PR darinya; issue baru selesai sekitar setahun kemudian lewat breadface #20481."
+    },
+    {
+      "author_login": "Keerthi421",
+      "quote": "This PR adds the ability to export templates directly from the Coder UI",
+      "issue_number": 17859,
+      "issue_url": "https://github.com/coder/coder/issues/17859",
+      "outcome": "Quote dari body PR #17890 (bukan komentar klaim di issue); PR ditutup tak merge, lalu PR bot blink-so[bot] #18214 yang di-merge kylecarbs menyelesaikan issue."
+    },
+    {
+      "author_login": "krikera",
+      "quote": "This PR fixes issue #18201  by implementing proper handling of OIDC session expiry:",
+      "issue_number": 18201,
+      "issue_url": "https://github.com/coder/coder/issues/18201",
+      "outcome": "Quote dari body PR #18209; PR ditutup tak merge bersama dua PR blink-so[bot] lain, issue ditutup not_planned setelah dannykopping menyatakan masalah tampaknya sudah terfix di sela waktu."
+    },
+    {
+      "author_login": "joobisb",
+      "quote": "This PR fixes https://github.com/coder/coder/issues/12157",
+      "issue_number": 12157,
+      "issue_url": "https://github.com/coder/coder/issues/12157",
+      "outcome": "Quote dari body PR #14760; PR ditutup tak merge, cstyan membuat PR #17777 berbasis commit joobisb lalu merge sendiri dan menutup issue."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign untuk label good first issue: di sampel pengklaim eksternal tidak di-assign (Ilhan-Personal #12157, dami0806 #20289); langsung buka PR yang menautkan Fixes/Closes issue tersebut seperti breadface #20481, karena hanya PR mergeable yang menggerakkan issue.",
+    "Tulis komentar klaim singkat tetap berguna sebagai jejak niat, tetapi anggap itu bukan reservasi — jaga momentum sampai PR terbuka, karena AloofBuddha menyelesaikan #20289 padahal dami0806 yang lebih dulu berkomentar ingin mengambilnya.",
+    "Untuk regresi UI (area site/), buktikan reproduksi di issue sebelum PR: pola #14130 berhasil setelah falmaz memberi langkah versi Edit files lalu breadface mendorong fix hari yang sama; sertakan QA before/after seperti PR AloofBuddha #20875 untuk perubahan site.",
+    "Responsif terhadap review dan CI agar PR tidak macet lalu digantikan core/bot: Keerthi421 #17890 dan joobisb #14760 ditutup tak merge dan digantikan PR lain (blink-so[bot] #18214; cstyan #17777 berbasis commit joobisb).",
+    "Periksa komentar penutup/maintainer sebelum membuka PR duplikat pada issue lama: #13634 ditutup karena sudah resolved di deployment internal dan #18103 sudah selesai via PR #18514 yang hanya disebut di komentar penutup, bukan cross-reference PR eksternal yang menang."
+  ],
+  "caveats": [
+    "Sampel adalah 20 terbaru by updated_at dari union 90 labelled (semua dari label good first issue; sembilan label lain 0), sehingga skew issue lama yang ter-update/ter-close belakangan dan bukan kohort pemula terbaru.",
+    "Core vs eksternal disimpulkan dari author_association (MEMBER/COLLABORATOR/CONTRIBUTOR/NONE) dan perilaku assign/merge/close di thread; status keanggotaan formal tidak diverifikasi lewat endpoint collaborators.",
+    "mykyta-protsenko (#20817) dan AloofBuddha (#20289) adalah pemenang PR eksternal senyap tanpa komentar klaim di issue; sengaja tidak dimasukkan successful_claims sesuai aturan, hanya disebut di narrative.",
+    "Beberapa PR disebut hanya di komentar penutup (mis. #18514 untuk #18103 oleh johnstcn MEMBER self-merge) dan satu cross-reference lintas-repo (#729 di #20817) dikeluarkan dari bukti PR repo ini.",
+    "Kutipan Keerthi421, krikera, dan joobisb berasal dari body PR mereka (ditandai di outcome), bukan komentar klaim di issue; kutipan lain verbatim dari komentar penulis di issue terkait."
+  ]
+}

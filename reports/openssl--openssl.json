@@ -1,0 +1,161 @@
+{
+  "version": 4,
+  "repo": "openssl/openssl",
+  "sample_scope": "Search API per-label (is:issue is:closed, sort updated desc, per_page 20 per label, pace 2.2s, retry 403) digabung-dedupe lalu diurutkan updated desc: 'good first issue'=287 closed, 'help wanted'=1098 closed, 7 label lain dalam daftar tugas (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter)=0. Query OR gabungan mengembalikan 0 secara tidak benar, jadi dipakai merge per-label terverifikasi; 20 teratas semuanya berlabel 'help wanted'. Dibaca penuh: semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference (plus PR yang dikreditkan di komentar penutup).",
+  "sampled_issue_numbers": [
+    14641,
+    31836,
+    32752,
+    32741,
+    29854,
+    32579,
+    33170,
+    20229,
+    25395,
+    33354,
+    33680,
+    29584,
+    29586,
+    28721,
+    17548,
+    22753,
+    32284,
+    32291,
+    32223,
+    32295
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan (20 issue dibaca penuh): tidak ada ritual claim-then-assign. 19/20 issue tidak pernah ter-assign; satu-satunya ASSIGNED adalah #32741 kepada idrassi (reporter sendiri, author_association MEMBER) oleh t8m. Label 'help wanted' mayoritas dipasang lewat template massal t8m/mattcaswell/igus68 ('Please note we are looking for community help implementing this issue... The issue will be closed after 1 year otherwise.') pada Nov-Des 2026, lalu backlog ditutup massal 10-12 Des 2026 oleh quarckster/esyr/openssl-machine sebagai completed/duplicate dengan merujuk PR/commit yang sudah landed. Jalur non-core yang berhasil: kontributor CONTRIBUTOR/NONE (sering reporter sendiri: rsbeckerca #29854, dpr78 #33170) membuka PR langsung, kadang setelah core menyuruh secara eksplisit di komentar (nhorman 'open a PR please' untuk rsbeckerca; t8m '@dpr78 Could you please submit a PR with a fix? + backport PR for the 4.0 branch'; bbbrumley menyetujui tawaran jauler123 di #29586), atau tanpa klaim tertulis sama sekali (saggl, rootvector2, 007bsd, CloudFellowMartin). Semua PR yang dikreditkan di komentar penutup berstatus merged=false/closed di API karena OpenSSL mendaratkan commit langsung/cherry-pick per branch (event 'referenced' oleh openssl-machine, komentar 'Fixed by #<PR>' + hash commit + catatan rilis per branch), bukan GitHub merge — jadi merged=false bukan bukti gagal. Resolusi oleh MEMBER dikeluarkan sesuai aturan: idrassi (#31836 via PR #31846, #32752/#32741 via PR #32743) dan beldmit (#32579 via PR #30937) tidak dihitung sebagai successful claim; quarckster/esyr/openssl-machine adalah penutup/pencatat, bukan claimant. Kegagalan yang terlihat: PR pesaing tersupersesi (bbbrumley #34265 kalah dari PR MEMBER #32743; kovan #29787/#29890 kalah dari jauler123 #30405), PR macet masih open saat issue ditutup duplicate/dikreditkan ke orang lain (isaacsamual994-lang #33384 & #33473, pag-crypto #32523), dan seri issue AI massal LiD0209 (#32284/#32291/#32295/#32223) ditutup duplicate setelah t8m menegur pelaporan massal. Bot: openssl-machine menutup dan mereferensikan commit; github-actions[bot] muncul sebagai cross-reference weekly report di #32741.",
+  "how_take": {
+    "claim": "Opsional dan tidak mengikat: tidak ditemukan frasa claim standar. Bukti yang ada adalah tawaran/solicitation di thread — 'I can work on adding a clarification...' (jauler123), core meminta reporter membuka PR (t8m ke dpr78, nhorman ke rsbeckerca), atau kontributor langsung membuka PR tanpa komentar klaim (saggl, rootvector2, 007bsd). Template 'help wanted' dari maintainer bukan reservasi tugas.",
+    "assign": "Praktis tidak ada: 19 dari 20 issue sampel tanpa event ASSIGNED dan tanpa assignee. Satu-satunya pengecualian #32741 di-assign t8m kepada idrassi yang merupakan MEMBER sekaligus reporter. Jangan menunggu assignment; lanjutkan lewat PR.",
+    "pr": "Buka PR ke master dengan 'Fixes #<n>' dan regression test bila bug; sertakan CLA yang terdaftar (dpr78: 'I'm signing the v1.1 CLA now, so the PRs may wait on the CLA check') dan trailer 'Assisted-by:' pada commit yang dibantu AI sesuai kebijakan repo. Backport dilakukan sebagai PR terpisah per branch (dpr78: PR master #33185 + PR [4.0] #33186; rsbeckerca meminta 3.3-3.6), mengikuti label branch:* pada issue. PR yang landed tampil closed dengan merged=false; bukti sukses adalah komentar penutup core yang mengkreditkan nomor PR/hash commit.",
+    "close": "Issue ditutup oleh core/maintainer (quarckster, esyr, atau bot openssl-machine setelah commit direferensikan), sering bersamaan dengan landing commit/cherry-pick ke branch-branch aktif, atau ditutup duplicate ke issue/PR payung. Penutupan massal Des 2026 menunjukkan issue lama bisa selesai tanpa pernah di-assign."
+  },
+  "successful_claims": [
+    {
+      "author_login": "saggl",
+      "quote": "Document that a nonzero return means the condition holds and show the boolean test.",
+      "issue_number": 14641,
+      "issue_url": "https://github.com/openssl/openssl/issues/14641",
+      "pr_number": 34250,
+      "pr_url": "https://github.com/openssl/openssl/pull/34250"
+    },
+    {
+      "author_login": "rsbeckerca",
+      "quote": "I have a candidate PR ready, If acceptable, this needs to go to 3.3, 3.4, 3.5, 3.6, and 4.0",
+      "issue_number": 29854,
+      "issue_url": "https://github.com/openssl/openssl/issues/29854",
+      "pr_number": 29882,
+      "pr_url": "https://github.com/openssl/openssl/pull/29882"
+    },
+    {
+      "author_login": "dpr78",
+      "quote": "Sure, I'll submit both: a PR against master with the fix and a test in test/sslapitest.c, and a backport PR for openssl-4.0.",
+      "issue_number": 33170,
+      "issue_url": "https://github.com/openssl/openssl/issues/33170",
+      "pr_number": 33185,
+      "pr_url": "https://github.com/openssl/openssl/pull/33185"
+    },
+    {
+      "author_login": "rootvector2",
+      "quote": "`key_to_spki_der_pub_bio` never frees the `str` algorithm-parameters blob when `key_to_pubkey` returns NULL",
+      "issue_number": 25395,
+      "issue_url": "https://github.com/openssl/openssl/issues/25395",
+      "pr_number": 31841,
+      "pr_url": "https://github.com/openssl/openssl/pull/31841"
+    },
+    {
+      "author_login": "CloudFellowMartin",
+      "quote": "ct_extract_ocsp_response_scts() treated a NULL result from OCSP_SINGLERESP_get1_ext_d2i() as an error.",
+      "issue_number": 33354,
+      "issue_url": "https://github.com/openssl/openssl/issues/33354",
+      "pr_number": 33779,
+      "pr_url": "https://github.com/openssl/openssl/pull/33779"
+    },
+    {
+      "author_login": "007bsd",
+      "quote": "so the peer can repeat this without limit and grow the server's",
+      "issue_number": 33680,
+      "issue_url": "https://github.com/openssl/openssl/issues/33680",
+      "pr_number": 33718,
+      "pr_url": "https://github.com/openssl/openssl/pull/33718"
+    },
+    {
+      "author_login": "jauler123",
+      "quote": "I can work on adding a clarification of the options in the pod file.",
+      "issue_number": 29586,
+      "issue_url": "https://github.com/openssl/openssl/issues/29586",
+      "pr_number": 30405,
+      "pr_url": "https://github.com/openssl/openssl/pull/30405"
+    },
+    {
+      "author_login": "mbroz",
+      "quote": "ignore long-term standing issue with INVALID_SOCKET defined as unsigned in MINGW",
+      "issue_number": 22753,
+      "issue_url": "https://github.com/openssl/openssl/issues/22753",
+      "pr_number": 30616,
+      "pr_url": "https://github.com/openssl/openssl/pull/30616"
+    },
+    {
+      "author_login": "Trust-Worthy",
+      "quote": "`EVP_Cipher()` takes AAD as input with a NULL output, and the other AEADs handle it that way.",
+      "issue_number": 32741,
+      "issue_url": "https://github.com/openssl/openssl/issues/32741",
+      "pr_number": 33312,
+      "pr_url": "https://github.com/openssl/openssl/pull/33312"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "bbbrumley",
+      "quote": "this is an alternative to #32743",
+      "issue_number": 32752,
+      "issue_url": "https://github.com/openssl/openssl/issues/32752",
+      "outcome": "PR alternatif #34265 ditutup tanpa merge (closed, merged=false); perbaikan yang dikreditkan pada penutupan issue adalah PR #32743 milik idrassi (author_association MEMBER, dikeluarkan dari successful)."
+    },
+    {
+      "author_login": "isaacsamual994-lang",
+      "quote": "A server can staple a successful OCSP response whose `SingleResponse` does not contain the optional certificate-transparency SCT extension.",
+      "issue_number": 33354,
+      "issue_url": "https://github.com/openssl/openssl/issues/33354",
+      "outcome": "PR #33384 masih open saat sampel dibaca; issue ditutup completed dengan kredit ke PR #33779 milik CloudFellowMartin, bukan PR ini."
+    },
+    {
+      "author_login": "isaacsamual994-lang",
+      "quote": "TLS 1.3 servers can offer a SHA-1-signed leaf or intermediate when the peer has not advertised SHA-1 certificate support.",
+      "issue_number": 32223,
+      "issue_url": "https://github.com/openssl/openssl/issues/32223",
+      "outcome": "PR #33473 masih open; issue ditutup duplicate oleh quarckster tanpa kredit ke PR ini."
+    },
+    {
+      "author_login": "pag-crypto",
+      "quote": "via `tls_validate_no_unknown_extensions()`, for extension types it does not recognise — but the latter only ran for ServerHello and HelloRetryRequest.",
+      "issue_number": 32295,
+      "issue_url": "https://github.com/openssl/openssl/issues/32295",
+      "outcome": "PR #32523 masih open; issue ditutup duplicate (diarahkan ke #32294/#32289) tanpa kredit ke PR ini."
+    },
+    {
+      "author_login": "kovan",
+      "quote": "- Changed \"trusted certificates\" to \"CA certificates\" for clarity across `-verifyCAfile`, `-verifyCApath`, and `-verifyCAstore` options",
+      "issue_number": 29584,
+      "issue_url": "https://github.com/openssl/openssl/issues/29584",
+      "outcome": "PR #29787 dan #29890 ditutup tanpa merge; komentar penutup mengkreditkan PR #30405 milik jauler123 untuk rewording yang sama."
+    }
+  ],
+  "steps": [
+    "Filter issue closed/open berlabel 'help wanted' + 'branch: master'/branch lain, lalu baca komentar solicitation maintainer di thread (t8m/mattcaswell/bbbrumley/nhorman): bila core sudah meminta orang tertentu membuka PR, ikuti arahan itu; bila tidak, langsung siapkan PR tanpa menunggu assign.",
+    "Tandatangani CLA OpenSSL (v1.1) sebelum membuka PR agar tidak tertahan CLA check, dan tambahkan trailer 'Assisted-by: <tool>' pada commit bantu-AI sesuai preseden PR #33185/#34265.",
+    "Buka PR master terlebih dahulu dengan 'Fixes #<issue>' plus regression test spesifik subsistem (preseden: test/sslapitest.c untuk TLS cleanse #33170, cek stderr 'openssl x509 -noout -text' untuk #31836, 70-test_quic_tserver.t untuk QUIC); untuk issue dokumentasi ubah file .pod.in dan verifikasi render dokumen seperti PR #30405/#34250.",
+    "Siapkan backport sebagai PR terpisah per branch yang diminta label issue (format judul '[4.0] ...' seperti #33186), bukan berasumsi cherry-pick otomatis; sebutkan perbedaan per branch di body PR (mis. guard NULL di 4.0 pada #33186).",
+    "Setelah PR ditutup, jangan simpulkan gagal dari merged=false: verifikasi komentar penutup maintainer ('Fixed by #<PR>', hash commit, daftar branch/rilis) dan event 'referenced' oleh openssl-machine pada timeline issue."
+  ],
+  "caveats": [
+    "Query Search API gabungan dengan OR atas label mengembalikan total_count=0 padahal per-label terverifikasi 'good first issue'=287 dan 'help wanted'=1098; sampel memakai merge per-label (20 per_page per label, dedupe, urut updated desc) — 20 teratas seluruhnya 'help wanted' karena issue berlabel itu yang paling baru diperbarui.",
+    "Seluruh PR yang dikreditkan di sampel bermerged=false di API (workflow direct-commit/cherry-pick OpenSSL via openssl-machine); keberhasilan dinilai dari komentar penutup yang mengkreditkan nomor PR/commit dan status PR closed, bukan flag merged.",
+    "Penyelesaian oleh author_association MEMBER dikeluarkan dari successful_claims (idrassi untuk #31836/#32752/#32741, beldmit untuk #32579); penutup quarckster/esyr/openssl-machine tidak dihitung sebagai claimant. author_association dibaca dari endpoint PR (/pulls/<n>) saat analisis.",
+    "Beberapa quote successful berasal dari body PR, bukan komentar klaim, karena penulis tidak pernah berkomentar klaim di issue (saggl, rootvector2, 007bsd, CloudFellowMartin, mbroz, Trust-Worthy); semuanya terverifikasi verbatim terhadap teks yang diambil dari GitHub.",
+    "Cross-reference keliru dikeluarkan: PR #3372 pada #33680 adalah PR di repo lain milik 010011110 (404 di openssl/openssl), dan PR #1401 pada #28721 adalah PR lama repo lain yang tertaut karena nomor; keduanya bukan klaim atas issue sampel.",
+    "Sampel miring ke penutupan massal 10-12 Des 2026 oleh quarckster/esyr/openssl-machine, sehingga banyak issue 'completed' sebenarnya selesai via PR/commit lama, dokumentasi di issue lain (#20229), atau ditutup duplicate (#17548, #22753, seri LiD0209) — 'closed completed' tidak selalu berarti PR baru pada issue itu."
+  ]
+}

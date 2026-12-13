@@ -1,0 +1,207 @@
+{
+  "version": 4,
+  "repo": "storybookjs/storybook",
+  "sample_scope": "20 isu closed terbaru berdasarkan updated_at dari kumpulan berlabel beginner di storybookjs/storybook: pencarian per label (good first issue total_count 326, help wanted 707, label beginner lain 0 pada respons yang berhasil setelah retry 403) menghasilkan 38 nomor unik, lalu diambil 20 terbaru. Bukan fallback 20 closed umum karena kandidat berlabel >=8. Semua komentar, timeline REST (ASSIGNED/CLOSED/CROSS_REFERENCED terfilter secara semantik dari event timeline), assignee, dan detail PR cross-reference (24 PR unik dari timeline, termasuk repo lain, plus PR #34918 yang disebut di komentar #30705) dibaca.",
+  "sampled_issue_numbers": [
+    22474,
+    30705,
+    21662,
+    21306,
+    24627,
+    22213,
+    31559,
+    37340,
+    37341,
+    37338,
+    21746,
+    21911,
+    21893,
+    21886,
+    21847,
+    21818,
+    21804,
+    21766,
+    21701,
+    21520
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel ini bukan klaim-pemula yang berhasil, melainkan penutupan massal 2026 atas isu help-wanted/good-first-issue lama: 10 isu (#21911, #21893, #21886, #21847, #21818, #21804, #21766, #21701, #21520, dan sebagian #21746) ditutup valentinpalkovic pada 2026-10-28 dalam hitungan menit dengan penjelasan sudah-fixed-di-versi-baru, not-planned, atau masalah package-manager/plugin pihak ketiga, tanpa PR merged dari pengklaim di timeline isu tersebut. Hanya 5 keberhasilan eksternal non-core yang PR-nya merged dan terhubung ke isu: shubham-cpp #21662->PR #37515, NishitaUpreti #21306->PR #37640, shivastuu #22213->PR #37445, subhwastaken #31559->PR #37044 (menggantikan PR-nya sendiri #35275 yang closed unmerged), dan gitstart-storybook #21804->PR #23110 (merged 2023, isu baru ditutup 2026). Tidak satu pun dari kelimanya didahului komentar klaim di isu; semuanya PR-first. Sebaliknya klaim komentar berulang kali gagal: LeonxLJX berkomentar 'I'd like to take this one.' dengan templat yang sama di #30705, #24627, #31559, dan #21746 tanpa PR merged dari namanya; ssingh3856 (#22474), aliassar (#21662), shubhranka dan viditkbhatnagar (#21746), tmueller (#21766), dan MartinFerret (#31559) juga tidak menghasilkan PR merged. Kegagalan PR eksternal yang closed unmerged lalu digantikan orang lain berulang: MHJahanbakhsh #35912 digantikan NishitaUpreti #37640 untuk #21306; harshit-d3v #34524 dan jesustorres-code #34861 untuk #24627 tidak pernah merged dan isu akhirnya diselesaikan PR core self-merge AriPerkkio #36247 (dikeluarkan dari successful_claims); wyf027 #34918 untuk #30705 kalah oleh PR MEMBER yatishgoel #35237 (juga dikeluarkan sebagai core); viditkbhatnagar #34354, suzunn #34900, dan TT-Wang #36275 untuk #21746 semuanya closed unmerged karena perilaku yang dilaporkan sudah diperbaiki commit sebelumnya, lalu isu ditutup core sebagai sudah bekerja di 11.0.0-beta.1. Penutupan sandbox #37340/#37341/#37338 adalah rangkaian core ndelangen: bot github-actions sempat menutup ketiga isu karena tidak ada link reproduksi lalu ndelangen membuka kembali (reopened) dan menutupnya keesokan hari tanpa PR di timeline, sehingga dikeluarkan sebagai core self-resolution. Assignment lama juga terbengkalai: JReinhold diassign di #21893 dan #21818 pada 2023 (di #21893 kemudian unassigned) tanpa PR dari namanya, kasperpeulen (MEMBER) mengassign dirinya sendiri di #21766, dan gitstart-storybook diassign ke #21911/#21804 oleh shilman dengan tiket GitStart eksternal. Reporter-fix/workaround muncul di #21847 (D3strukt0r menemukan sendiri penyebab vite-plugin-symfony dan menulis workaround viteFinal, lalu menyimpulkan tidak ada yang perlu ditangani tim Storybook) dan #21911 (gitstart-storybook menganalisis hoisting pnpm tetapi tidak bisa membuka PR karena butuh izin tulis di repo status-page). Bot yang terlihat: github-actions[bot] (penutup repro + pengumuman good first issue yang eksplisit melarang perlu meminta assignment), storybook-contribution-review[bot] (melabeli/menambahkan ke project), github-project-automation[bot] (status project), greptile-apps[bot] di #31559, dan coderabbitai[bot] sebagai cross-reference noise dari repo lain (mis. trezor-suite#16929, vikejs/bati#761).",
+  "how_take": {
+    "claim": "Klaim komentar tidak mengikat dan tidak terbukti berhasil di sampel: bot good-first-issue di #37340/#37341/#37338 menulis 'There is no need to ask to be assigned or for permission (e.g. \"can I work on this?\")' dan kelima keberhasilan eksternal semuanya PR-first tanpa komentar klaim. Klaim berulang LeonxLJX (templat sama di 4 isu), ssingh3856, aliassar, shubhranka, viditkbhatnagar, tmueller, dan MartinFerret tidak menghasilkan PR merged dari pengklaim.",
+    "assign": "Assignment tidak menentukan: assignee akhir hanya ada di 4/20 isu (#24627 AriPerkkio MEMBER yang menugaskan dirinya sendiri lalu self-merge; #21911 dan #21804 gitstart-storybook dari era GitStart 2023; #21766 kasperpeulen MEMBER self-assign; plus #21818 JReinhold dari 2023 yang tidak menghasilkan PR). Permintaan assignment shubhranka di #21746 dan ssingh3856 di #22474 tidak pernah menghasilkan assignment maupun PR.",
+    "pr": "Jalur yang bekerja adalah membuka PR langsung ke branch next dengan 'Closes/Fixes #<isu>' di body (mis. #37515, #37445, #37640), menyertakan reproduksi manual berbasis sandbox dan test regresi bila ada area test-nya. PR pertama yang closed unmerged bukan akhir: pola suksesnya adalah PR pengganti/supersede di atas next terkini (#37044 menggantikan #35275 oleh penulis yang sama; #37640 menggantikan #35912 oleh penulis lain). PR test-only untuk bug yang sudah diperbaiki commit lain (#34354/#34900/#36275 untuk #21746) tetap closed unmerged, jadi verifikasi 'masih repro di next' harus didahulukan.",
+    "close": "Isu umumnya ditutup core (valentinpalkovic, Sidnioulz) segera setelah PR merged (mis. #22213, #21306, #21662), atau ditutup massal oleh valentinpalkovic pada 2026-10-28 untuk isu lama yang sudah fixed di rilis kemudian, not-planned, atau di luar kendali Storybook (package-manager/plugin), sering dengan ajakan membuka isu baru bila masih repro di Storybook 10. Isu sandbox #37340/#37341/#37338 ditutup ndelangen sendiri sehari setelah dibuka, sesudah bot sempat menutupnya karena tidak ada link reproduksi lalu dibuka kembali olehnya."
+  },
+  "successful_claims": [
+    {
+      "author_login": "shubham-cpp",
+      "quote": "Closes #21662",
+      "issue_number": 21662,
+      "issue_url": "https://github.com/storybookjs/storybook/issues/21662",
+      "pr_number": 37515,
+      "pr_url": "https://github.com/storybookjs/storybook/pull/37515"
+    },
+    {
+      "author_login": "NishitaUpreti",
+      "quote": "Closes #21306.",
+      "issue_number": 21306,
+      "issue_url": "https://github.com/storybookjs/storybook/issues/21306",
+      "pr_number": 37640,
+      "pr_url": "https://github.com/storybookjs/storybook/pull/37640"
+    },
+    {
+      "author_login": "shivastuu",
+      "quote": "Closes #22213",
+      "issue_number": 22213,
+      "issue_url": "https://github.com/storybookjs/storybook/issues/22213",
+      "pr_number": 37445,
+      "pr_url": "https://github.com/storybookjs/storybook/pull/37445"
+    },
+    {
+      "author_login": "subhwastaken",
+      "quote": "Related: #31559",
+      "issue_number": 31559,
+      "issue_url": "https://github.com/storybookjs/storybook/issues/31559",
+      "pr_number": 37044,
+      "pr_url": "https://github.com/storybookjs/storybook/pull/37044"
+    },
+    {
+      "author_login": "gitstart-storybook",
+      "quote": "Issue: https://github.com/storybookjs/storybook/issues/21804",
+      "issue_number": 21804,
+      "issue_url": "https://github.com/storybookjs/storybook/issues/21804",
+      "pr_number": 23110,
+      "pr_url": "https://github.com/storybookjs/storybook/pull/23110"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "ssingh3856",
+      "quote": "Can this be assigned to me?",
+      "issue_number": 22474,
+      "issue_url": "https://github.com/storybookjs/storybook/issues/22474",
+      "outcome": "Tidak ada assignment dan tidak ada PR dari ssingh3856; PR eksternal Syogo-Suganoya #37758 juga closed tanpa merge, lalu isu ditutup valentinpalkovic pada 2026-11-30."
+    },
+    {
+      "author_login": "Syogo-Suganoya",
+      "quote": "Closes #22474",
+      "issue_number": 22474,
+      "issue_url": "https://github.com/storybookjs/storybook/issues/22474",
+      "outcome": "PR #37758 berstatus closed tetapi merged=False (stuck/closed unmerged) lima hari sebelum isu ditutup core tanpa commit penghubung di timeline."
+    },
+    {
+      "author_login": "wyf027",
+      "quote": "Fixes #30705",
+      "issue_number": 30705,
+      "issue_url": "https://github.com/storybookjs/storybook/issues/30705",
+      "outcome": "PR #34918 closed tanpa merge; isu akhirnya ditutup setelah PR MEMBER yatishgoel #35237 merged (dikeluarkan dari successful_claims sebagai core)."
+    },
+    {
+      "author_login": "LeonxLJX",
+      "quote": "I'd like to take this one.",
+      "issue_number": 30705,
+      "issue_url": "https://github.com/storybookjs/storybook/issues/30705",
+      "outcome": "Klaim templat yang sama juga muncul di #24627, #31559, dan #21746; tidak ada PR merged dari LeonxLJX di keempat isu, dan di #30705 PR yang merged adalah milik yatishgoel (MEMBER)."
+    },
+    {
+      "author_login": "aliassar",
+      "quote": "Can I work on this?",
+      "issue_number": 21662,
+      "issue_url": "https://github.com/storybookjs/storybook/issues/21662",
+      "outcome": "Tidak ada PR dari aliassar sesudah komentar itu; perbaikan merged lewat PR-first shubham-cpp #37515 dua minggu kemudian."
+    },
+    {
+      "author_login": "MHJahanbakhsh",
+      "quote": "Closes #21306",
+      "issue_number": 21306,
+      "issue_url": "https://github.com/storybookjs/storybook/issues/21306",
+      "outcome": "PR #35912 closed tanpa merge; versi dengan cakupan sama oleh NishitaUpreti #37640 yang merged tiga bulan kemudian."
+    },
+    {
+      "author_login": "harshit-d3v",
+      "quote": "Closes #24627.",
+      "issue_number": 24627,
+      "issue_url": "https://github.com/storybookjs/storybook/issues/24627",
+      "outcome": "PR #34524 closed tanpa merge; bersama #34861 dari jesustorres-code menjadi upaya eksternal yang stuck, isu akhirnya diselesaikan PR core self-merge AriPerkkio #36247."
+    },
+    {
+      "author_login": "jesustorres-code",
+      "quote": "Set `publicDir: false` in Storybook's shared Vite config (`vite-config.ts`) so Storybook owns all static file copying.",
+      "issue_number": 24627,
+      "issue_url": "https://github.com/storybookjs/storybook/issues/24627",
+      "outcome": "PR #34861 closed tanpa merge; pendekatan yang sama akhirnya merged sebagai PR MEMBER AriPerkkio #36247 yang menugaskan dan menutup isu sendiri."
+    },
+    {
+      "author_login": "MartinFerret",
+      "quote": "If there's no PR in progress, I'd be glad to pick it up.",
+      "issue_number": 31559,
+      "issue_url": "https://github.com/storybookjs/storybook/issues/31559",
+      "outcome": "Tidak ada PR dari MartinFerret; PR subhwastaken #37044 yang merged (menggantikan #35275 miliknya sendiri) sudah membuktikan skema lama tidak ada lagi di next, lalu isu ditutup sebagai sudah-fixed/stale."
+    },
+    {
+      "author_login": "viditkbhatnagar",
+      "quote": "Hi! I'd like to work on this.",
+      "issue_number": 21746,
+      "issue_url": "https://github.com/storybookjs/storybook/issues/21746",
+      "outcome": "PR test-only #34354 closed tanpa merge karena body-nya sendiri menyatakan bug sudah diperbaiki commit sebelumnya; isu ditutup core pada 2026-11-10 tanpa PR merged di timeline."
+    },
+    {
+      "author_login": "suzunn",
+      "quote": "Closes #21746",
+      "issue_number": 21746,
+      "issue_url": "https://github.com/storybookjs/storybook/issues/21746",
+      "outcome": "PR #34900 closed tanpa merge; upaya test regresi yang sama oleh TT-Wang #36275 juga closed tanpa merge, dan isu ditutup core sebagai sudah bekerja."
+    },
+    {
+      "author_login": "TT-Wang",
+      "quote": "Closes #21746",
+      "issue_number": 21746,
+      "issue_url": "https://github.com/storybookjs/storybook/issues/21746",
+      "outcome": "PR #36275 closed tanpa merge meskipun body-nya mengakui perilaku underlying sudah bekerja di next; tidak ada PR pengganti yang merged untuk isu ini."
+    },
+    {
+      "author_login": "shubhranka",
+      "quote": "Could you assign me the issue?",
+      "issue_number": 21746,
+      "issue_url": "https://github.com/storybookjs/storybook/issues/21746",
+      "outcome": "Tidak ada assignment dan tidak ada PR dari shubhranka; isu ditutup core enam bulan kemudian sebagai sudah-fixed."
+    },
+    {
+      "author_login": "gitstart-storybook",
+      "quote": "we would need `write` permission on `status-page` repo to raise a PR.",
+      "issue_number": 21911,
+      "issue_url": "https://github.com/storybookjs/storybook/issues/21911",
+      "outcome": "Diassign oleh shilman (2023) dan menganalisis akar masalah pnpm-hoisting, tetapi terhenti karena butuh izin tulis di repo lain; isu baru ditutup 2026-10-28 dengan merujuk penghapusan alias di rilis kemudian, bukan PR dari gitstart-storybook untuk isu ini."
+    },
+    {
+      "author_login": "tmueller",
+      "quote": "Let's see, if I can land a PR in the next few days.",
+      "issue_number": 21766,
+      "issue_url": "https://github.com/storybookjs/storybook/issues/21766",
+      "outcome": "Tidak ada PR dari tmueller; PR eksternal NotWoods #28472 juga closed tanpa merge, lalu isu (milik MEMBER kasperpeulen yang self-assign) ditutup core dengan merujuk rilis 10.3.0."
+    },
+    {
+      "author_login": "NotWoods",
+      "quote": "Closes #21766",
+      "issue_number": 21766,
+      "issue_url": "https://github.com/storybookjs/storybook/issues/21766",
+      "outcome": "PR #28472 closed tanpa merge; penutupan isu pada 2026-10-28 merujuk shipped-nya StoryObj Preact di #33828, bukan PR ini."
+    }
+  ],
+  "steps": [
+    "Jangan meniru klaim komentar: pengumuman bot good-first-issue di sampel menyuruh langsung membuka PR dengan 'Fixes #<nomor>' di body yang menargetkan branch next, dan kelima keberhasilan eksternal di sampel semuanya PR-first tanpa klaim/assignment.",
+    "Sebelum menulis kode, reproduksi di next terkini dengan sandbox repo ('yarn task --task sandbox --start-from auto --template <framework>/<template>', seperti pada manual testing PR #37640/#37445), karena banyak isu lama di sampel ternyata sudah fixed/stale di next (#21746, #31559, #21818) dan PR atas perilaku yang sudah-fixed berakhir closed unmerged.",
+    "Cantumkan test regresi di area yang sama dan sebutkan persis di checklist PR: unit test untuk instrumenter/schema (mis. schemas.test.ts pada #37044 meniru pola ini), story play-function untuk Docs block (#37445), atau update path e2e create-storybook/addon-mcp bila mengubah nama file template hasil scaffold seperti pada #37640.",
+    "Untuk isu builder-vite soal static asset/publicDir, buktikan perilaku di vite-config builder dan staticDirs (kasus #24627: publicDir Vite menimpa index.json hasil Storybook), dan bedakan PR docs jangka-pendek (seperti #33438 yang merged tetapi tidak menutup isu) dari fix perilaku yang benar-benar menutup isu.",
+    "Bila PR pertama closed unmerged, buat PR pengganti/supersede di atas next terbaru dengan menyebut PR lama di body (pola #37044 'Supersedes #35275' dan penggantian #35912 oleh #37640), bukan berkomentar klaim ulang; PR yang stuck tanpa tindak lanjut di sampel selalu kalah oleh pengganti atau oleh PR core.",
+    "Sertakan disclosure AI assistance di body PR bila memakai alat AI, mengikuti praktik PR merged di sampel (#37758/#37515/#37044/#37445), dan isi checklist maintainer pada template PR Storybook (label ci sesuai sandbox yang terpengaruh) sebelum meminta review."
+  ],
+  "caveats": [
+    "Sampel bias berat ke penutupan massal 2026-10-28 oleh valentinpalkovic atas isu help-wanted 2023: 10 dari 20 isu tidak punya PR closing sama sekali di timeline dan ditutup sebagai completed/not-planned dengan merujuk rilis atau PR lain bertahun-tahun kemudian (#31344, #35944, #29423, #33828 yang tidak ikut di-fetch sebagai PR cross-reference melainkan hanya disebut di komentar penutup).",
+    "Klasifikasi 'core' memakai author_association MEMBER pada PR/isu (yatishgoel MEMBER untuk #35237 dan #33703, AriPerkkio MEMBER untuk self-merge #36247, ndelangen MEMBER untuk rangkaian sandbox #37340/#37341/#37338, kasperpeulen MEMBER untuk #21766) dan mereka dikeluarkan dari successful_claims; Sidnioulz (CONTRIBUTOR) yang PR docs-nya #33438 merged untuk #24627 tidak dimasukkan ke successful_claims karena PR itu sendiri menyatakan fix jangka pendek dan isu tetap terbuka sampai PR core #36247.",
+    "gitstart-storybook diperlakukan eksternal (CONTRIBUTOR, jalur GitStart) untuk PR #23110 yang merged oleh ndelangen, tetapi akun yang sama pada #21911 dicatat sebagai upaya terhenti karena izin repo lain; ini bukan kontributor individu biasa.",
+    "Untuk jalur PR-first, field quote pada successful_claims/failed_claims adalah baris penghubung verbatim dari body PR ('Closes/Fixes/Related/Issue: ...'), bukan komentar klaim, karena tidak ada komentar klaim di isu tersebut; untuk klaim komentar quote berasal dari komentar isu.",
+    "Detail PR cross-reference diambil via REST untuk 24 PR unik dari timeline (termasuk repo lain seperti trezor-suite#16929 dan vikejs/bati#761 yang merupakan noise bot coderabbitai) plus #34918 yang disebut di komentar #30705 tetapi tidak muncul sebagai cross-referenced di timeline; PR yang hanya disebut di komentar penutup (#31344/#35944/#29423/#33828) tidak di-fetch.",
+    "Pencarian per label sempat terkena 403 secondary rate-limit (terutama label good-first-issue) dan diulang dengan jeda 2,2 detik plus backoff; total_count 0 untuk label beginner lain berasal dari respons berhasil setelah retry, dan kandidat unik 38 berasal dari good first issue (326) dan help wanted (707)."
+  ]
+}

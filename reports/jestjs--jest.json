@@ -1,0 +1,175 @@
+{
+  "version": 4,
+  "repo": "jestjs/jest",
+  "sample_scope": "Search API per-label (good first issue:20, good-first-issue:0, beginner-friendly:0, beginner:0, easy:0, easy pickings:0, first-timers-only:0, starter:0, help wanted:20; is:issue is:closed, sort=updated order=desc, per_page=20), deduped n=39, newest 20 by updated_at taken. Per issue fetched all returned comments, timeline (ASSIGNED/CLOSED/CROSS_REFERENCED etc.), and jestjs/jest cross-referenced PR details via GitHub REST with PAT_GITHUB, 2.2s pacing. Labelled >=8 so no overall-closed fallback.",
+  "sampled_issue_numbers": [
+    10520,
+    6441,
+    12827,
+    13576,
+    13869,
+    9959,
+    16290,
+    14040,
+    9267,
+    9021,
+    16161,
+    2726,
+    15923,
+    14623,
+    15888,
+    14375,
+    4278,
+    5167,
+    6694,
+    5274
+  ],
+  "confidence": "medium",
+  "narrative": "Dominant pattern in evidence (20 issues read semantically): formal assignment is absent - 0 ASSIGNED/UNASSIGNED timeline events and final assignees empty on all 20 - yet external PRs still land. Maintainer SimenB repeatedly uses short invitations such as 'PR very much welcome', 'PR welcome!', 'Happy to take a PR'. Successful external resolvers usually skip an in-issue claim and open a direct PR with Fixes/Closes #issue, which SimenB merges and closes the issue (10520 soltonigiri/PR16322, 6441 ahnpnl/PR16155, 16161 jon-zawada/PR16167, 13869 JasonColapietro/PR16295, 14623 ragini-pandey/PR15951, 9267 KirtiRamchandani/PR16213, 4278 ahnpnl/PR16141). Two explicit in-issue claims did convert (14040 KhaledElmorsy after mrazauskas discussion, 14375 mhughes2012 'I'll work on this.'). Failure modes are concrete: (a) claim with no PR/assignment - 12827 SebasQuirogaUCP, 15888 bas0N explicitly asking to be assigned, 4278 borela stalling on Windows test failures - the issue later closes via core/upstream with no credit to the claimer; (b) competing duplicate PRs where one merges and the other closes unmerged - 6441 AlpianPPLG/PR16178 vs ahnpnl, 16161 stellhub/PR16165 vs jon-zawada, 13869 Zenith00/PR14533 (Jan 2024) vs JasonColapietro (2026); (c) PR made moot by upstream fix - 15923 KirtiRamchandani/PR16215 closed unmerged the same day JounQin closed the issue after reporter confirmed newer unrs-resolver fixed it; (d) no taker at all and github-actions[bot] stale-close - 9021, 2726, 5167, 6694, 5274, plus long-lived Help Wanted/Pinned issues (2726 since 2017, 5167/5274/6694) where comments are bumps/workarounds, not claims. Core self-resolves excluded from successes: 12827 SimenB/PR16338 (SimenB author+merger), 9959 reporter+closer SimenB closing as 'fixed at some point' with upstream Node issue, 16290 SimenB closed with no PR in timeline. Partial multi-PR ageing also seen on 13576 (barbados-clemens/PR14180 and jeremiah-snee-openx/PR14768 merged for individual options, munirapp/PR15318 closed unmerged, issue limped to 2026). Reporter-fixes are not the pattern: reporters mainly supply repros/bumps (15923 reporter confirmed upstream override, 9021 reporter found own config workaround), external/non-reporter PR authors resolve.",
+  "how_take": {
+    "claim": "Claim in issue comments only sometimes; direct PR is common. Explicit claims observed: KhaledElmorsy '@mrazauskas I can take a crack at this' (14040) and mhughes2012 'I'll work on this.' (14375). Most merged external PRs (10520, 6441, 16161, 13869, 14623, 9267) have no preceding claim comment - author opened the PR directly after maintainer 'PR welcome' signals. Failed explicit claims: SebasQuirogaUCP 'Dear, I would like to take it.' (12827, no PR ever), bas0N asking SimenB to assign him (15888, no assignment/PR).",
+    "assign": "Do not expect assignment: 0 ASSIGNED events and empty assignees on all 20 sampled issues. No evidence assignment gates work; bas0N's direct 'could you please assign me' received no assignment. Maintainers instead invite a PR (SimenB on 10520/6441/14623/16161/5167).",
+    "pr": "Open PR referencing the issue (Fixes/Closes #N in body - used by 16322, 16155, 16295, 15951, 16213, 15952, 16141), scoped to the named package (jest-circus, jest-console/CustomConsole, jest-resolve, jest-haste-map watcher, jest-runtime isTornDown, @jest/expect-utils iterableEquality, expect/jest-util node: revert). Check timeline cross-references/open PRs first: competing PRs on 6441 and 16161 raced and the loser closed unmerged. SimenB merges external PRs and closes the issue at merge time.",
+    "close": "Three closes seen: (1) merged PR auto-closes issue, actor SimenB (majority of resolved); (2) maintainer closes as fixed upstream / no fix needed (9959 SimenB 'This was fixed at some point', 15888 SimenB after Node stopped throwing + core PR #16086 test, 15923 JounQin after unrs-resolver update confirmed by reporter); (3) github-actions[bot] stale-close after 30 days inactivity (9021, 2726, 5167, 6694, 5274) - bumps/'Not stale' comments only delay it."
+  },
+  "successful_claims": [
+    {
+      "author_login": "KhaledElmorsy",
+      "quote": "@mrazauskas I can take a crack at this",
+      "issue_number": 14040,
+      "issue_url": "https://github.com/jestjs/jest/issues/14040",
+      "pr_number": 14297,
+      "pr_url": "https://github.com/jestjs/jest/pull/14297"
+    },
+    {
+      "author_login": "mhughes2012",
+      "quote": "I'll work on this.",
+      "issue_number": 14375,
+      "issue_url": "https://github.com/jestjs/jest/issues/14375",
+      "pr_number": 15952,
+      "pr_url": "https://github.com/jestjs/jest/pull/15952"
+    },
+    {
+      "author_login": "soltonigiri",
+      "quote": "Closes #10520.",
+      "issue_number": 10520,
+      "issue_url": "https://github.com/jestjs/jest/issues/10520",
+      "pr_number": 16322,
+      "pr_url": "https://github.com/jestjs/jest/pull/16322"
+    },
+    {
+      "author_login": "ahnpnl",
+      "quote": "Fixes #6441",
+      "issue_number": 6441,
+      "issue_url": "https://github.com/jestjs/jest/issues/6441",
+      "pr_number": 16155,
+      "pr_url": "https://github.com/jestjs/jest/pull/16155"
+    },
+    {
+      "author_login": "jon-zawada",
+      "quote": "PR #16077 introduced the `unicorn/prefer-node-protocol` rule which changed bare specifiers (e.g. `'path'`) to use the `node:` prefix",
+      "issue_number": 16161,
+      "issue_url": "https://github.com/jestjs/jest/issues/16161",
+      "pr_number": 16167,
+      "pr_url": "https://github.com/jestjs/jest/pull/16167"
+    },
+    {
+      "author_login": "JasonColapietro",
+      "quote": "Fixes #13869.",
+      "issue_number": 13869,
+      "issue_url": "https://github.com/jestjs/jest/issues/13869",
+      "pr_number": 16295,
+      "pr_url": "https://github.com/jestjs/jest/pull/16295"
+    },
+    {
+      "author_login": "ragini-pandey",
+      "quote": "Fixes #14623",
+      "issue_number": 14623,
+      "issue_url": "https://github.com/jestjs/jest/issues/14623",
+      "pr_number": 15951,
+      "pr_url": "https://github.com/jestjs/jest/pull/15951"
+    },
+    {
+      "author_login": "KirtiRamchandani",
+      "quote": "Fixes #9267.",
+      "issue_number": 9267,
+      "issue_url": "https://github.com/jestjs/jest/issues/9267",
+      "pr_number": 16213,
+      "pr_url": "https://github.com/jestjs/jest/pull/16213"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "SebasQuirogaUCP",
+      "quote": "Dear, I would like to take it.",
+      "issue_number": 12827,
+      "issue_url": "https://github.com/jestjs/jest/issues/12827",
+      "outcome": "Claim July 2022, no PR and no assignment followed; issue closed Aug 2026 by core SimenB's own PR16338 (excluded as core self-merge)."
+    },
+    {
+      "author_login": "bas0N",
+      "quote": "I’d be happy to take this one on and prepare a fix",
+      "issue_number": 15888,
+      "issue_url": "https://github.com/jestjs/jest/issues/15888",
+      "outcome": "Asked SimenB 'could you please assign me to this issue?' (full comment continues with that request); no ASSIGNED event and no PR found; closed May 2026 by SimenB citing upstream Node fix and core test PR #16086."
+    },
+    {
+      "author_login": "AlpianPPLG",
+      "quote": "Closes #6441",
+      "issue_number": 6441,
+      "issue_url": "https://github.com/jestjs/jest/issues/6441",
+      "outcome": "Competing PR16178 (same CustomConsole buffering approach, opened 3 days after ahnpnl/PR16155) closed unmerged Sep 2026; ahnpnl's PR merged and closed the issue."
+    },
+    {
+      "author_login": "stellhub",
+      "quote": "- revert runtime `node:` imports in `jest-util` back to plain built-in module specifiers",
+      "issue_number": 16161,
+      "issue_url": "https://github.com/jestjs/jest/issues/16161",
+      "outcome": "PR16165 opened first but closed unmerged Jun 2026; jon-zawada/PR16167 merged the next morning and closed the issue."
+    },
+    {
+      "author_login": "Zenith00",
+      "quote": "Fixes #13869 to prevent watch mode from breaking on windows during git maintenance",
+      "issue_number": 13869,
+      "issue_url": "https://github.com/jestjs/jest/issues/13869",
+      "outcome": "PR14533 closed unmerged Jan 2024 and stalled (Windows EPERM watcher lstat); issue stayed open until JasonColapietro/PR16295 merged Aug 2026 with a narrower EPERM-tolerance fix."
+    },
+    {
+      "author_login": "KirtiRamchandani",
+      "quote": "Fixes #15923.",
+      "issue_number": 15923,
+      "issue_url": "https://github.com/jestjs/jest/issues/15923",
+      "outcome": "PR16215 closed unmerged 31 May 2026, the same minute JounQin closed the issue: reporter had confirmed newer unrs-resolver@1.12.2 (upstream) fixed the mounted-volume path, so no Jest PR was needed."
+    },
+    {
+      "author_login": "munirapp",
+      "quote": "This patch will fix some issues about `collectCoverage` warning message",
+      "issue_number": 13576,
+      "issue_url": "https://github.com/jestjs/jest/issues/13576",
+      "outcome": "PR15318 (collectCoverage in project config) closed unmerged Dec 2024; earlier partial external merges PR14180/PR14768 fixed only some warned options and the umbrella issue dragged to Aug 2026."
+    },
+    {
+      "author_login": "borela",
+      "quote": "Is anybody working on this?",
+      "issue_number": 4278,
+      "issue_url": "https://github.com/jestjs/jest/issues/4278",
+      "outcome": "thymikee replied 'Nope, feel free to grab it :)'; borela then stalled reporting Windows test failures, no PR from borela in timeline; issue finally resolved by ahnpnl/PR16141 in May 2026."
+    }
+  ],
+  "steps": [
+    "Treat 'Help Wanted'/'good first issue' + SimenB 'PR welcome/PR very much welcome/Happy to take a PR' as the green light - assignment does not happen (0 ASSIGNED events in sample), so either post a one-line claim or open the PR directly; claiming alone without a PR within days matches the failed 12827/15888 pattern.",
+    "Before coding, scan the issue timeline CROSS_REFERENCED PRs: 6441 and 16161 each had two rival PRs for the same fix and one closed unmerged, and 13869's first PR sat unmerged from 2024 to 2026 - check for an open/competing PR and differentiate or coordinate instead of duplicating.",
+    "Anchor the design on maintainer comments in-thread, not just the issue body: 10520 only landed after SimenB specified an `entireDescribe` option on retryTimes in jest-circus; 14623 after SimenB pointed at the runtime `isTornDown` check. Re-reading those threads is what made soltonigiri/PR16322 and ragini-pandey/PR15951 mergeable.",
+    "Write the PR body with 'Fixes/Closes #N' and package-specific tests (e.g. jest-console CustomConsole buffer tests + DefaultReporter verbose handling for 6441; @jest/expect-utils exotic-iterable regression for 14375; jest-haste-map NodeWatcher win32 EPERM for 13869). Jest's template also asks for CHANGELOG entry - several merged external PRs in sample include it, core reviewers merge rather than assign.",
+    "Check upstream first when the stack trace points outside Jest: 15923 was unrs-resolver (reporter confirmed 1.12.2 override worked, PR16215 then closed unmerged) and 15888/9959 were Node.js localStorage/SourceTextModule behaviour - comment the upstream fix instead of forcing a Jest PR that will be closed.",
+    "Keep the issue alive deliberately: github-actions[bot] stale-closes after 30 days (closed 9021, 2726, 5167, 6694, 5274 that way); substantive updates/repros delay it, bare 'bump'/'activity' comments (5167, 5274, 2726) do not prevent eventual bot closure across years."
+  ],
+  "caveats": [
+    "Sample is biased old/long-lived Help Wanted+Pinned issues sorted by recent update, many closed in the Aug 2026 batch (v30.5.0-era cleanup by SimenB); only 16161 carries 'good first issue' among the 20, so beginner-label behaviour is inferred mostly from Help Wanted.",
+    "Core vs external classification inferred from in-sample maintainer actions (merging, labelling, closing, self-authored PRs such as SimenB/PR16338, cpojer, mrazauskas, robhogan, JounQin closing 15923); this API payload set does not include membership roles, so ahnpnl and similar frequent contributors are treated as external because SimenB merged their PRs.",
+    "Where no in-issue claim comment exists (most direct-PR successes), quote is taken verbatim from the merged PR body (e.g. 'Closes #10520.', 'Fixes #6441'); the two claim-comment successes use issue comments verbatim. All quotes <=160 chars.",
+    "Issue 13576 returned 100 comments (first page cap) and a >100-event timeline in this fetch, so its tail beyond the returned page was not classified comment-by-comment; its PR outcomes (14180/14768 merged, 15318 unmerged) are from timeline cross-references and fetched PR records.",
+    "Cross-referenced PRs from other repositories share numbers with jestjs/jest PRs and returned 404s on /repos/jestjs/jest/pulls/{n}; only cross-references whose source_url is jestjs/jest were treated as Jest PRs.",
+    "Comment pagination: issues with exactly 100 returned comments may be truncated (see 13576); all other sampled issues returned <100 comments. Timeline was paginated only to 2 pages."
+  ]
+}

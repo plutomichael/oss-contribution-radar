@@ -1,0 +1,82 @@
+{
+  "version": 4,
+  "repo": "lysine-dev/retrofit",
+  "sample_scope": "newest 20 closed overall (labelled <8); all 9 beginner labels searched returned 0: good first issue, good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted",
+  "sampled_issue_numbers": [
+    4818,
+    4817,
+    4816,
+    4815,
+    4295,
+    4785,
+    4778,
+    4195,
+    3410,
+    3434,
+    3266,
+    3496,
+    3626,
+    3262,
+    3380,
+    3399,
+    3395,
+    3203,
+    3158,
+    3187
+  ],
+  "confidence": "low",
+  "narrative": "Dari 20 issue tertutup terbaru, pola dominan bukan take-issue pemula melainkan penutupan massal oleh JakeWharton: ke-20 issue ditutup aktor yang sama, tidak ada satu pun assignee dan tidak ada event ASSIGNED/UNASSIGNED di timeline mana pun. Sembilan label pemula/help wanted yang dicari semuanya 0 hasil, sehingga sampel dialihkan ke 20 issue tertutup keseluruhan. Sebagian besar issue adalah pertanyaan dukungan, laporan tanpa reproduksi, atau kosong/spam (#4815, #4816, #4817, #4778 ditutup tanpa komentar) yang ditutup JakeWharton dengan penjelasan bahwa masalahnya di OkHttp/DNS/timeout pengguna, bukan Retrofit (#3380, #3399), atau hanya meminta sampel yang dapat dieksekusi (#3626, #3496, #3266). Banyak penutupan lama terjadi serentak pada 2026-09-29. Hanya satu jalur kontribusi eksternal yang terbukti merge di sampel ini: PR #4761 oleh iVamsi (CONTRIBUTOR) untuk #4295, dibuat 2026-09-08, digabung JakeWharton 2026-10-20 dengan body 'Fixes #4295', tanpa komentar klaim dan tanpa assignment di issue. Upaya lain berupa komentar kode atau PR yang disebut tanpa bukti merged di timeline (#3434, #3262) tidak berujung merge yang terlihat. Cross-reference bot/lintas-repo juga muncul sebagai noise, misalnya coderabbitai[bot] menautkan PR #94 repo lain ke #3626.",
+  "how_take": {
+    "claim": "Tidak ada klaim formal yang terbukti di 20 sampel: tidak ada komentar 'saya kerjakan' yang diikuti assignment, dan semua assignees kosong. Jalur yang terbukti hanya PR langsung: iVamsi membuka PR #4761 untuk #4295 tanpa komentar klaim di issue; cross-reference di timeline adalah satu-satunya penanda, bukan assignment.",
+    "assign": "Assignment tidak dipakai dalam sampel ini: 0 event assigned/unassigned dan 0 assignee pada seluruh 20 issue. Jangan menunggu ditugaskan atau label beginner; kesembilan label beginner/help wanted memberi 0 issue tertutup.",
+    "pr": "PR eksternal yang merge hanya #4761 (iVamsi, branch iVamsi:trunk ke trunk, body 'Fixes #4295', checklist CHANGELOG Unreleased diklik). PR yang hanya disebut dalam komentar (#3398 pada #3262) atau usulan kode tanpa PR (#3434) tidak muncul sebagai PR merged di timeline issue ini. Cross-reference lintas-repo (#3626 ke PR DDD-Community #94 oleh coderabbitai[bot], #3158 ke PR OpenAPITools #6998) bukan PR untuk repo ini dan tidak dihitung.",
+    "close": "Ke-20 issue ditutup oleh JakeWharton (COLLABORATOR): sebagian besar 2026-09-29 dalam sapuan massal tanpa PR, beberapa dengan komentar penjelasan (#4818, #4785, #3380), dan #4295 tepat setelah PR #4761 digabung JakeWharton (bukan self-merge; author iVamsi, merged_by JakeWharton). Tidak ada successful claim dari core self-merge (author==mergedBy) yang dihitung."
+  },
+  "successful_claims": [
+    {
+      "author_login": "iVamsi",
+      "quote": "Fixes #4295",
+      "issue_number": 4295,
+      "issue_url": "https://github.com/lysine-dev/retrofit/issues/4295",
+      "pr_number": 4761,
+      "pr_url": "https://github.com/lysine-dev/retrofit/pull/4761"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "ctlove0523",
+      "quote": "I make a pull request[#3398](https://github.com/square/retrofit/pull/3398),can this helpful?",
+      "issue_number": 3262,
+      "issue_url": "https://github.com/lysine-dev/retrofit/issues/3262",
+      "outcome": "PR #3398 disebut di komentar (repo square lama), tetapi tidak ada cross-referenced/merged PR untuk #3262 di timeline lysine-dev/retrofit ini; issue ditutup JakeWharton 2026-09-29 dengan 'The website has the version now', bukan bukti merge PR tersebut."
+    },
+    {
+      "author_login": "ctlove0523",
+      "quote": "@filipconsulteer oh I'm sorry,CALL timeout is a property of OkHttpClient,dynamic change the value may be hard,but I like to work with you to find a way.",
+      "issue_number": 3434,
+      "issue_url": "https://github.com/lysine-dev/retrofit/issues/3434",
+      "outcome": "Usulan interceptor tanpa PR dan tanpa assignment; diskusi berlanjut tanpa implementasi merged, lalu ditutup JakeWharton 2026-09-29 dengan penjelasan cara OkHttp kini, bukan merge."
+    },
+    {
+      "author_login": "leobert-lan",
+      "quote": "I notice that the interface `okhttp3.Call` has exposed a api function called `fun timeout(): Timeout`, maybe it's works to invoke",
+      "issue_number": 3434,
+      "issue_url": "https://github.com/lysine-dev/retrofit/issues/3434",
+      "outcome": "Usulan kode yang diakui 'not unit tested' dalam komentar yang sama; tidak ada PR/assignment/merge di timeline, dan issue ditutup JakeWharton pada 2026-09-29."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu label pemula atau assignee: di repo ini kesembilan label beginner/help wanted menghasilkan 0 issue tertutup dan 20 sampel tidak memiliki assignee; buka PR langsung dari fork dengan 'Fixes #<issue>' di body seperti PR #4761 (head iVamsi:trunk ke base trunk).",
+    "Untuk isu keep-rules/proguard seperti #4295, kerjakan sesuai pola PR #4761: marker interface opsional plus aturan tertanam di consumer rules Retrofit (META-INF/proguard/retrofit2.pro), dan centang pembaruan CHANGELOG.md bagian Unreleased di body PR.",
+    "Sediakan sampel yang dapat dieksekusi sendiri atau failing test sebelum berharap ditanggapi: JakeWharton berulang kali menutup/menahan #3626, #3496, dan #3266 dengan permintaan test case/sampel minimal yang bisa dijalankan, bukan hanya stack trace atau screenshot.",
+    "Periksa batas Retrofit vs OkHttp/pengguna sebelum membuka PR: #4818 dan #4785 dijawab bahwa OkHttp di-update sendiri oleh pengguna tanpa menunggu release Retrofit, #3380 soal DNS adalah OkHttp, dan #3399 soal timeout adalah OkHttp.",
+    "Harapkan review dan merge oleh JakeWharton sebagai gatekeeper tunggal dalam sampel ini: PR #4761 dibuka 2026-09-08 dan baru digabung JakeWharton 2026-10-20; semua 20 penutupan sampel juga oleh JakeWharton."
+  ],
+  "caveats": [
+    "Scope adalah fallback, bukan sampel beginner: 0 issue untuk setiap label good first issue, good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, dan help wanted, sehingga confidence rendah dan pola take-issue pemula tidak dapat disimpulkan dari repo ini.",
+    "Sebagian besar penutupan adalah sapuan massal JakeWharton pada 2026-09-29 untuk issue lama (2019-2024), sehingga tanggal tutup tidak mencerminkan waktu penyelesaian kontribusi.",
+    "Cross-reference lintas-repo adalah noise dan dikecualikan: #3626 ditautkan coderabbitai[bot] ke PR #94 di repo DDD-Community (pengambilan nomor yang sama di repo ini menghasilkan PR lama tidak relevan), dan #3158 ditautkan ke PR #6998 OpenAPITools yang 404 bila diambil dari repo retrofit ini.",
+    "Tidak ada core self-merge (author==mergedBy) dan tidak ada resolver core yang dihitung; satu-satunya successful claim adalah PR eksternal #4761 oleh iVamsi yang digabung JakeWharton.",
+    "Komentar ctlove0523 pada #3262 menautkan PR #3398 di square/retrofit lama; tidak adanya PR itu di timeline lysine-dev/retrofit diperlakukan sebagai tidak terbukti merge di sampel ini, bukan bukti absolut PR lama tidak pernah digabung di repo asal."
+  ]
+}

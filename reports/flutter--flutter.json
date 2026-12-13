@@ -1,0 +1,190 @@
+{
+  "version": 4,
+  "repo": "flutter/flutter",
+  "sample_scope": "20 issue closed terbaru (updated desc) yang cocok dengan pencarian Search API berlabel 'good first issue' di flutter/flutter; label beginner lain yang dicoba (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted) masing-masing menghasilkan 0 pada fetch ini, sehingga sampel tidak jatuh ke 20 closed umum. Total_count label 'good first issue' saat search adalah 279.",
+  "sampled_issue_numbers": [
+    143479,
+    44834,
+    168765,
+    185142,
+    167595,
+    184437,
+    179572,
+    182820,
+    183105,
+    97280,
+    160591,
+    72267,
+    174366,
+    181662,
+    173899,
+    180161,
+    179668,
+    166822,
+    180162,
+    180318
+  ],
+  "confidence": "sedang: 20 issue dibaca penuh beserta semua komentar, event ASSIGNED/CLOSED/CROSS-REFERENCED/REFERENCED, dan detail PR cross-reference yang merged/closed; tetapi label 'good first issue' tidak tampak pada payload label sebagian besar issue saat fetch diambil (diduga label dicabut/berubah setelah triage/close), dan beberapa resolver merged tidak pernah berkomentar klaim di issue sehingga tidak dimasukkan ke successful_claims.",
+  "narrative": "Pola dominan pada sampel ini BUKAN claim->assign->PR yang rapi, melainkan PR-first atau silent-PR yang di-merge queue, dengan assignment sering absen, datang belakangan, atau tidak menentukan. Bukti klaim sukses yang terverifikasi komentar+PR merged semuanya eksternal dan tidak bergantung pada assignment awal: mahi-ma menyatakan akan segera membuka PR dan PR #184555 merged tanpa event assigned padanya di #184437; mozammal-hossain membuka PR #184051 lebih dulu, baru loic-sharma meng-assign dan menulis 'Assigned!' di #167595; ahmedsameha1 adalah reporter sekaligus author PR #183106 yang merged di #183105; SpiralMomentum membuka #183070 setelah menyatakan tidak ada aktivitas dari pengklaim sebelumnya di #181662. Sejumlah merge eksternal lain terjadi tanpa komentar klaim sama sekali di issue — JhonaCodes #182663 untuk #168765, NamanGoyalK #183375 untuk #182820 (mengalahkan PR ldak #183376 yang closed tanpa merge), MaironLucas #164102 untuk #160591, brahim-guaali #179848 untuk #166822, nathannewyen #180165 untuk #179668, AnishTiwari5077 #180367 untuk #180162, iamvikashtiwari #181238 untuk #180161 setelah PR pertamanya #180955 closed tanpa merge, dan saurabh-mirajkar #185403 untuk #185142 yang self-assign di hari yang sama — sehingga orang-orang ini sengaja tidak dimasukkan ke successful_claims yang menuntut kutipan klaim. Assignment formal justru sering berakhir gagal: crackedhandle di-assign untuk #44834 tetapi PR #181240 closed tanpa merge dan issue ditutup sebagai duplikat; AffanShaikhsurab di-assign untuk #160591, PR #161483 closed, lalu ia di-unassign; divyaTyagi123 di-assign untuk #160591 padahal masalah sudah diperbaiki PR #164102. Balapan dan PR saingan adalah ciri kuat sampel: pada #167595, #184437, #179572, #180161, #182820, dan #72267 ada PR-PR pesaing yang closed tanpa merged_at, hanya satu yang merged. Pada #72267 dan #174366 pemenang bukan pengklaim awal — issue ditutup wontfix karena Material 3, atau ditutup oleh merge PR QuncCccccc #181402 setelah klaim sumit2393 dan PR-PR docs lain closed. Resolver core dikeluarkan dari hitungan sukses eksternal: mbcorona (MEMBER) merged #183514 untuk #97280, AbdeMohlbi (MEMBER) merged #180722 untuk #180318, dan jason-simmons merged #184377 untuk #179572 setelah PR eksternal zendy199x #184285 closed. Penutupan issue yang merged hampir selalu oleh auto-submit[bot] sesaat setelah merged_at PR, sedangkan penutupan manual oleh Renzo-Olivares/QuncCccccc umumnya menandai duplikat, sudah-fixed, atau wontfix — dan github-actions[bot] kemudian mengunci thread. Reporter-fix juga nyata: ahmedsameha1 (#183105) dan sophiebremer, yang menutup sendiri #173899 setelah PR packages-nya tidak merged dan memilih implementasi kustom.",
+  "how_take": {
+    "claim": "Klaim paling efektif berbentuk komentar singkat berisi niat + rencana/PR, bukan sekadar 'assign me': mahi-ma menyebut file dan pola refactor, mozammal-hossain dan SpiralMomentum langsung menautkan PR yang sudah dibuka, ahmedsameha1 sebagai reporter langsung menautkan PR-nya. Klaim kosong seperti 'Can I take it?' (alighelejbeigi, vaishak343, akshayhat) mudah tersalip PR orang lain.",
+    "assign": "Assignment tidak wajib dan sering tertinggal dari pekerjaan: PR merged untuk #184437, #181662, #183105, #168765 terjadi tanpa assignee eksternal yang mengunci issue. Bila maintainer meng-assign, itu bisa sesudah PR dibuka (mozammal-hossain di #167595) atau tidak menyelamatkan PR yang closed (AffanShaikhsurab di #160591, crackedhandle di #44834). flutter-triage-bot juga meng-unassign assignee lama yang tidak ada update (#143479), jadi assignment yang diam berisiko dicabut.",
+    "pr": "Jalur yang terbukti adalah membuka PR yang merujuk issue dan membiarkannya masuk merge queue; penutupan oleh auto-submit[bot] mengikuti merged_at. Pada sampel, beberapa PR pesaing untuk masalah yang sama dibuka hampir bersamaan dan yang closed tanpa merge harus rela ditinggalkan guru/dikelola maintainer — contoh #180161 (tiga PR closed, satu merged) dan #184437 (PR mahi-ma merged, PR mohitjoshi-hey closed). PR reporter yang sudah dibuka duluan (ahmedsameha1) praktis menutup ruang klaim orang lain.",
+    "close": "Issue tertutup terutama karena (a) PR merged lalu auto-submit[bot] menutup, (b) ditutup manual sebagai duplikat (Renzo-Olivares: #143479 ke #132047, #44834 ke #133953), sudah-fixed (#160591 oleh QuncCccccc setelah #164102 merged lama sebelumnya), atau wontfix (#72267 ditutup QuncCccccc karena Material 3 tidak lagi memakai splash radius). Jadi 'closed' pada sampel tidak selalu berarti PR pengklaim merged."
+  },
+  "successful_claims": [
+    {
+      "author_login": "mahi-ma",
+      "quote": "I am working on it, will raise a PR shortly",
+      "issue_number": 184437,
+      "issue_url": "https://github.com/flutter/flutter/issues/184437",
+      "pr_number": 184555,
+      "pr_url": "https://github.com/flutter/flutter/pull/184555"
+    },
+    {
+      "author_login": "mozammal-hossain",
+      "quote": "As this has not been continuing, I've given a PR on this.",
+      "issue_number": 167595,
+      "issue_url": "https://github.com/flutter/flutter/issues/167595",
+      "pr_number": 184051,
+      "pr_url": "https://github.com/flutter/flutter/pull/184051"
+    },
+    {
+      "author_login": "ahmedsameha1",
+      "quote": "I have already opened a PR to handle this. #183106",
+      "issue_number": 183105,
+      "issue_url": "https://github.com/flutter/flutter/issues/183105",
+      "pr_number": 183106,
+      "pr_url": "https://github.com/flutter/flutter/pull/183106"
+    },
+    {
+      "author_login": "SpiralMomentum",
+      "quote": "I went ahead and submitted a PR (#183070) since there hasn't been activity.",
+      "issue_number": 181662,
+      "issue_url": "https://github.com/flutter/flutter/issues/181662",
+      "pr_number": 183070,
+      "pr_url": "https://github.com/flutter/flutter/pull/183070"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "glitchfl",
+      "quote": "I'd really like to work on this issue",
+      "issue_number": 143479,
+      "issue_url": "https://github.com/flutter/flutter/issues/143479",
+      "outcome": "Tidak pernah di-assign dan tidak ada PR darinya di issue ini; issue ditutup Renzo-Olivares sebagai duplikat #132047."
+    },
+    {
+      "author_login": "anazr9",
+      "quote": "I can reproduce this on current `main` and I’m investigating a fix with a regression test.",
+      "issue_number": 143479,
+      "issue_url": "https://github.com/flutter/flutter/issues/143479",
+      "outcome": "Tidak ada PR darinya di cross-reference issue ini; issue ditutup sebagai duplikat #132047."
+    },
+    {
+      "author_login": "crackedhandle",
+      "quote": "Hi, I’d like to work on this.",
+      "issue_number": 44834,
+      "issue_url": "https://github.com/flutter/flutter/issues/44834",
+      "outcome": "Di-assign justinmc dan membuka PR #181240, tetapi PR itu closed tanpa merge; issue lalu ditutup Renzo-Olivares sebagai duplikat #133953."
+    },
+    {
+      "author_login": "alighelejbeigi",
+      "quote": "Hi! I'd like to work on this issue. Can I take it?",
+      "issue_number": 167595,
+      "issue_url": "https://github.com/flutter/flutter/issues/167595",
+      "outcome": "Tidak ada PR atau assignment darinya; tiga calon lain muncul, dan yang merged adalah PR mozammal-hossain #184051."
+    },
+    {
+      "author_login": "pythonsst",
+      "quote": "Hi! @alighelejbeigi, I'm working on it.",
+      "issue_number": 167595,
+      "issue_url": "https://github.com/flutter/flutter/issues/167595",
+      "outcome": "PR #175483 darinya closed tanpa merged_at; assignment dan merge pergi ke mozammal-hossain."
+    },
+    {
+      "author_login": "mohitjoshi-hey",
+      "quote": "I'd like to work on this.",
+      "issue_number": 184437,
+      "issue_url": "https://github.com/flutter/flutter/issues/184437",
+      "outcome": "PR saingannya #184563 closed tanpa merged_at, kalah balapan dari PR mahi-ma #184555 yang merged."
+    },
+    {
+      "author_login": "momshaddinury",
+      "quote": "Hi — I’d like to work on this.",
+      "issue_number": 179572,
+      "issue_url": "https://github.com/flutter/flutter/issues/179572",
+      "outcome": "Tidak ada PR darinya yang merged; PR zendy199x #184285 closed tanpa merge dan fix merged datang dari jason-simmons #184377 (resolver internal, dikeluarkan dari klaim sukses eksternal)."
+    },
+    {
+      "author_login": "hariom-hp",
+      "quote": "Hi I would like to work on this issue Can you assign it to me?",
+      "issue_number": 183105,
+      "issue_url": "https://github.com/flutter/flutter/issues/183105",
+      "outcome": "Reporter ahmedsameha1 sudah membuka PR #183106 sebelum klaim ini dan PR itu merged; tidak ada assignment untuk hariom-hp."
+    },
+    {
+      "author_login": "AffanShaikhsurab",
+      "quote": "can you assign me , I would loved to work on it",
+      "issue_number": 160591,
+      "issue_url": "https://github.com/flutter/flutter/issues/160591",
+      "outcome": "Di-assign maheshj01, tetapi PR #161483 miliknya closed tanpa merge lalu ia di-unassign dengan alasan linked PR closed; fix akhirnya merged lewat PR MaironLucas #164102."
+    },
+    {
+      "author_login": "divyaTyagi123",
+      "quote": "Hi, I’d like to work on this issue. Can I be assigned?",
+      "issue_number": 160591,
+      "issue_url": "https://github.com/flutter/flutter/issues/160591",
+      "outcome": "Di-assign tirth-patel-nc lalu segera di-unassign; issue sudah diperbaiki PR #164102 dan akhirnya ditutup manual QuncCccccc, tanpa PR merged darinya."
+    },
+    {
+      "author_login": "Hassnaa9",
+      "quote": "I’ve opened a PR to address this issue: [#175347]",
+      "issue_number": 72267,
+      "issue_url": "https://github.com/flutter/flutter/issues/72267",
+      "outcome": "PR #175347 closed tanpa merged_at; issue kemudian ditutup QuncCccccc dengan alasan Material 3 tidak lagi menampilkan splash radius."
+    },
+    {
+      "author_login": "vaishak343",
+      "quote": "I’d like to work on this as my first contribution.",
+      "issue_number": 181662,
+      "issue_url": "https://github.com/flutter/flutter/issues/181662",
+      "outcome": "Ia menunda/mengalah setelah SpiralMomentum membuka PR #183070 dengan alasan tidak ada aktivitas dua minggu; PR SpiralMomentum yang merged."
+    },
+    {
+      "author_login": "srivats22",
+      "quote": "Can I work on this?",
+      "issue_number": 180161,
+      "issue_url": "https://github.com/flutter/flutter/issues/180161",
+      "outcome": "PR #180896 darinya closed tanpa merged_at; beberapa PR saingan lain juga closed dan hanya PR iamvikashtiwari #181238 yang merged."
+    },
+    {
+      "author_login": "sumit2393",
+      "quote": "I’d like to work on this issue because it affects core Flutter behavior and user experience.",
+      "issue_number": 174366,
+      "issue_url": "https://github.com/flutter/flutter/issues/174366",
+      "outcome": "Tidak ada PR merged darinya; QuncCccccc menyatakan PR-nya sendiri dan PR #181402 milik QuncCccccc yang merged untuk menutup issue."
+    },
+    {
+      "author_login": "akshayhat",
+      "quote": "Hi, I'd like to work on this issue.",
+      "issue_number": 180318,
+      "issue_url": "https://github.com/flutter/flutter/issues/180318",
+      "outcome": "Tidak di-assign; reporter victorsanni meng-assign AbdeMohlbi, yang author_association PR-nya MEMBER dan PR #180722 merged (resolver core, dikeluarkan)."
+    }
+  ],
+  "steps": [
+    "Sebelum klaim, periksa cross-reference dan PR terbuka pada issue (event cross-referenced/referenced): pada #167595, #180161, dan #184437 sudah ada PR pesaing, dan pengklaim yang hanya berkomentar tanpa PR tersalip. Cari juga label team-* (team-design, team-framework, team-ios, team-engine) untuk tahu tim reviewer yang relevan.",
+    "Tulis klaim satu-dua baris yang menyebut file/fungsi target dan, bila sudah siap, tautan PR pada komentar pertama — pola inilah yang menang pada #184437 (mahi-ma), #167595 (mozammal-hossain), dan #183105 (reporter ahmedsameha1), bukan sekadar meminta assignment.",
+    "Perlakukan assignment sebagai sinyal, bukan kunci eksklusivitas: assignment bisa menyusul setelah PR dibuka (mozammal-hossain) dan bot triage bisa mencabut assignee yang tidak memberi update (Renzo-Olivares di #143479), jadi kirim update progres atau PR draft segera setelah klaim dan respons reviewer.",
+    "Buka PR dengan merujuk nomor issue secara eksplisit agar PR masuk cross-reference timeline dan merge-queue/auto-submit dapat menutup issue saat merged; bila PR pertama closed tanpa merge (pola iamvikashtiwari #180955 lalu #181238), buat PR lanjutan yang bersih daripada mempertahankan PR yang sudah ditutup.",
+    "Untuk issue docs/API-docs seperti #183105 dan #185142, perubahan kecil pada doc comment/example yang lulus analisis/reviewer team terkait terbukti cukup untuk merged; cek dulu apakah reporter sudah membuka PR sendiri sebelum mengklaim."
+  ],
+  "caveats": [
+    "Label 'good first issue' tidak muncul pada daftar label payload sebagian besar dari 20 issue saat diambil ulang, meskipun Search API dengan label itu mengembalikan 279 hasil dan 20 teratasnya dipakai; ini dapat berarti label dicabut setelah triage/close atau payload search dan issue berbeda waktu, jadi keanggotaan sampel bergantung pada hasil search saat fetch.",
+    "Search API sempat terkena 403 rate-limit pada label 'beginner-friendly' dan berhasil pada retry berikutnya dengan hasil 0; hitungan 0 untuk label beginner lain bergantung pada momen fetch tersebut.",
+    "Archive date bersifat 2026 dan satu anomali tercatat: PR nicolinx #185206 yang cross-referenced ke #143479 memiliki merged_at September 2026, setelah issue itu ditutup sebagai duplikat pada Mei 2026; PR tersebut tidak dihitung sebagai klaim sukses maupun kegagalan pengklaim di issue.",
+    "Tidak semua pemenang merged dapat dibuktikan sebagai 'klaim' karena mereka membuka PR tanpa komentar klaim di issue (misalnya JhonaCodes, NamanGoyalK, MaironLucas, AnishTiwari5077); mereka dicatat di narasi tetapi dikeluarkan dari successful_claims agar setiap entri memiliki kutipan komentar verbatim.",
+    "Penilaian core vs eksternal memakai author_association pada PR dan peran yang tampak di timeline/komentar: mbcorona dan AbdeMohlbi berasosiasi MEMBER sehingga dikeluarkan, sedangkan QuncCccccc dan jason-simmons berasosiasi CONTRIBUTOR tetapi bertindak sebagai resolver yang menutup/menyelesaikan issue orang lain, sehingga PR mereka tidak dihitung sebagai sukses klaim eksternal."
+  ]
+}

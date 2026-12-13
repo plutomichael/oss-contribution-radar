@@ -1,0 +1,125 @@
+{
+  "version": 4,
+  "repo": "redux-saga/redux-saga",
+  "sample_scope": "good_first_issue_and_help_wanted_labelled_closed_newest_updated",
+  "sampled_issue_numbers": [
+    2088,
+    1760,
+    1250,
+    1171,
+    1592,
+    1796,
+    2110,
+    2215,
+    2235,
+    2100,
+    1805,
+    2105,
+    883,
+    907,
+    904,
+    1238,
+    2172,
+    2202,
+    2205,
+    2283
+  ],
+  "confidence": "medium",
+  "narrative": "Dari 20 issue tertutup terbaru berlabel good first issue (21 tertutup) atau help wanted (47 tertutup; 58 unik, label beginner lain semuanya 0), pola dominan bukan klaim-assign-PR ala kontributor baru: tidak ada satu pun event ASSIGNED di timeline ke-20 issue itu, dan 13 dari 20 ditutup neurosnap dalam batch inactivity 2022 (terutama 2022-10-10 dan 2022-12-15), 5 oleh yelouafi pada revival 2026-05-08/07-21, 1 oleh Andarist (#1805), dan 1 oleh reporternya sendiri setelah dibantu di komentar (#2283 james-filtness). Klaim bersifat informal (SeregaSE 'I can try do this', Kirill486 'I'm honored to take this issue.' di #1250) dan balasan core hanyalah undangan diskusi/PR ('go ahead, if you need any help - please just ask' Andarist di #1250; 'If you prepare a PR with a test and the fix - I would be happy to merge it' di #2205), bukan assignment. Hanya 2 penyelesaian non-core yang benar-benar digabung: lourd lewat PR #2297 untuk createMockTask (#2205, digabung neurosnap) dan Zish19 yang langsung mengirim PR #2757 tanpa komentar klaim untuk crash babel-plugin (#2088, digabung yelouafi 2026-07-21). Sisanya adalah pertanyaan/diskusi yang ditutup core tanpa PR (#2110 tanpa repro runnable, #2215, #2100, #907, #904, #2172, #2202) atau klaim macet tanpa PR/merge (JatinRanka #1760, rifler reporter-fix PR #2106 #2105, philippotto PR #2707 #1592, Alxandr #1796). Perbaikan oleh core sendiri dikecualikan: neurosnap menulis PR #2340 (#1805, digabung Andarist) dan yelouafi menulis sekaligus menggabung PR #2727 untuk #1592/#1171. Tidak ada bot yang menjadi resolver; cross-reference hanya berisi PR repo eksternal (mis. webknossos/celo pada #1592/#907).",
+  "how_take": {
+    "claim": "Klaim cukup komentar satu-dua kalimat di issue, tanpa perlu menunggu izin formal: SeregaSE 'I can try do this' dan Kirill486 'I'm honored to take this issue.' di #1250, JatinRanka di #1760 menanyakan pendekatan q10 di packages/core/src/internal/sagaHelpers/retry.js sebelum menulis kode. Zish19 bahkan langsung membuka PR #2757 tanpa komentar klaim di #2088. Balasan khas core adalah membuka ruang PR/diskusi, bukan mengambil alih: Andarist di #1250 'go ahead, if you need any help - please just ask'.",
+    "assign": "Jangan menunggu assignment: di ke-20 timeline sampel tidak ada event assigned/unassigned sama sekali dan semua issue berassignees kosong. 'Diambil' hanya berarti core merespons dan tidak ada PR saingan yang terlihat; untuk isu API baru (safe effect #1250, retry condition #1760, multicast takeLatest #1796) core justru menahan keputusan API — Andarist menolak API retry yang breaking dan neurosnap di #1796 menutup karena inactivity, bukan meng-assign.",
+    "pr": "Jalur sukses adalah PR sempit dari non-core dengan Fixes/Closes #N digabung core yang berbeda dari penulis: PR #2297 (lourd, createMockTask isAborted/joiners) digabung neurosnap, PR #2757 (Zish19, guard nilai primitif di babel-plugin + fixture effect-primitive-yield) digabung yelouafi. PR besar atau eksperimental di inti scheduler gagal: PR #2707 philippotto dan cabang flatten-stack mshustov untuk #1592 tidak digabung, PR draft #2392 Kirill486 hanya berisi red tests. PR reporter sendiri pun tidak otomatis digabung: PR #2106 rifler untuk #2105 ditutup tanpa merge.",
+    "close": "Merge dan penutupan dilakukan core, sering terpisah jauh dari PR-nya: PR #2297 digabung lalu issue #2205 ditutup neurosnap 2022-06-27; #1805 ditutup Andarist 2022-12-07 setelah PR core #2340. Mayoritas sampel ditutup core tanpa PR sama sekali dalam batch 'closing due to inactivity' oleh neurosnap (2022-10-10 untuk #883/#907/#904/#1238/#2172, 2022-12-15 untuk #2110/#2215/#2235/#2100) — komentar terakhir core sering kalimat penutup generik yang menawarkan reopen. Satu-satunya penutupan non-core adalah reporter #2283 (james-filtness) yang menutup sendiri setelah solusinya dikonfirmasi di komentar."
+  },
+  "successful_claims": [
+    {
+      "author_login": "lourd",
+      "quote": "Also just ran into this issue myself.",
+      "issue_number": 2205,
+      "issue_url": "https://github.com/redux-saga/redux-saga/issues/2205",
+      "pr_number": 2297,
+      "pr_url": "https://github.com/redux-saga/redux-saga/pull/2297"
+    },
+    {
+      "author_login": "Zish19",
+      "quote": "This PR fixes a runtime crash in `babel-plugin-redux-saga` when a yielded call or logical expression evaluates to a primitive value.",
+      "issue_number": 2088,
+      "issue_url": "https://github.com/redux-saga/redux-saga/issues/2088",
+      "pr_number": 2757,
+      "pr_url": "https://github.com/redux-saga/redux-saga/pull/2757"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Kirill486",
+      "quote": "I'm honored to take this issue.",
+      "issue_number": 1250,
+      "issue_url": "https://github.com/redux-saga/redux-saga/issues/1250",
+      "outcome": "Draft PR #2392 ditutup tanpa merge (hanya red tests); issue ditutup yelouafi 2026-05-08 tanpa PR pengganti yang digabung."
+    },
+    {
+      "author_login": "SeregaSE",
+      "quote": "I can try do this",
+      "issue_number": 1250,
+      "issue_url": "https://github.com/redux-saga/redux-saga/issues/1250",
+      "outcome": "Tidak ada PR dari SeregaSE; diskusi API safe effect berlanjut bertahun-tahun lalu klaim lain (Kirill486) juga gagal."
+    },
+    {
+      "author_login": "JatinRanka",
+      "quote": "I would like to contribute to this issue if there are still plans to add this feature.",
+      "issue_number": 1760,
+      "issue_url": "https://github.com/redux-saga/redux-saga/issues/1760",
+      "outcome": "Tidak ada PR; yelouafi menutup 2026-05-08 dengan 'this can be implemented in user land'."
+    },
+    {
+      "author_login": "rifler",
+      "quote": "Also, it would be nice to create dual commonjs/es module",
+      "issue_number": 2105,
+      "issue_url": "https://github.com/redux-saga/redux-saga/issues/2105",
+      "outcome": "Reporter-fix: PR #2106 milik rifler ditutup tanpa merge; neurosnap menutup issue 2022-10-10 karena menunggu React mengadopsi ESM."
+    },
+    {
+      "author_login": "philippotto",
+      "quote": "I created https://github.com/redux-saga/redux-saga/pull/2707 to at least fix the silent stopping that occurs when the callstack overflows.",
+      "issue_number": 1592,
+      "issue_url": "https://github.com/redux-saga/redux-saga/issues/1592",
+      "outcome": "PR #2707 ditutup tanpa merge; issue akhirnya ditutup PR core #2727 (yelouafi, self-merge) 2026-05-06."
+    },
+    {
+      "author_login": "twiggler",
+      "quote": "I will give it a shot",
+      "issue_number": 1805,
+      "issue_url": "https://github.com/redux-saga/redux-saga/issues/1805",
+      "outcome": "Tidak ada PR dari twiggler; issue sempat ditutup neurosnap karena inactivity, dibuka lagi 2022-09-01, lalu diselesaikan core (PR neurosnap #2340)."
+    },
+    {
+      "author_login": "isc30",
+      "quote": "I'm also happy to drop a PR sometime tomorrow if that helps",
+      "issue_number": 1805,
+      "issue_url": "https://github.com/redux-saga/redux-saga/issues/1805",
+      "outcome": "Tawaran PR non-core tidak dipakai: neurosnap (MEMBER) menjadi penulis PR #2340 yang digabung Andarist, sehingga dikecualikan dari klaim sukses non-core."
+    },
+    {
+      "author_login": "Alxandr",
+      "quote": "It would likely only be a few lines of change; so I can probably look at it later today if I remember",
+      "issue_number": 1796,
+      "issue_url": "https://github.com/redux-saga/redux-saga/issues/1796",
+      "outcome": "Tidak ada PR; neurosnap menutup 2022-02-27 karena inactivity ('Closing for now due to inactivity')."
+    }
+  ],
+  "steps": [
+    "Tulis komentar klaim singkat yang menyebut pendekatan file sasaran (pola JatinRanka #1760 pada retry.js, Kirill486 #1250), lalu jangan menunggu assignment — tidak ada assignment di sampel; teruskan langsung ke PR kecuali core meminta diskusi API dulu.",
+    "Untuk issue fitur/API (safe effect, custom effects, retry condition), sepakati bentuk API dengan Andarist/neurosnap/yelouafi di issue sebelum implementasi: ketiga proposal breaking di #1250/#1760/#1796 macet bertahun-tahun karena API belum disepakati, bukan karena kode.",
+    "Pilih irisan sempit yang terbukti digabung core, bukan inti scheduler: perbaikan babel-plugin pada nilai primitif (PR #2757/#2088) atau tambahan kecil createMockTask seperti isAborted/joiners (PR #2297/#2205) dengan fixture/test pendamping; hindari stack-flattening proc.js (#1592) yang gagal digabung selama bertahun-tahun meski dicoba beberapa kontributor.",
+    "Sertakan repro runnable minimal di issue/PR: #2110 ditutup neurosnap karena tidak ada contoh yang bisa dijalankan, sedangkan repro sandbox sempit lourd di #2205 dan contoh 'yield 20' di #2088 membuat PR bisa dinilai core.",
+    "Isi template PR repo (Fixed Issues dengan kata penutup/Closes #N, centang Patch/Major/Minor, Tests Added) seperti pada PR #2297/#2757, dan ekspektasikan core lain yang menggabung (neurosnap/Andarist/yelouafi) — jangan mengandalkan self-merge.",
+    "Jaga thread tetap aktif setelah klaim: batch penutupan neurosnap 2022-10-10/2022-12-15 menutup belasan issue 'due to inactivity' meski berlabel help wanted, jadi laporkan progres/PR draft secara berkala agar tidak ikut ter-sweep."
+  ],
+  "caveats": [
+    "Sampel adalah 20 terbaru berdasarkan updated_at di antara label good first issue (21 tertutup) dan help wanted (47 tertutup) per pencarian 2026-12-13; tujuh label beginner lain (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter) terverifikasi 0 issue tertutup. Urutan updated menarik #1796 (komentar 2024) ke dalam sampel meski ditutup 2022.",
+    "Sebagian besar sampel bukan tugas pemula sungguhan melainkan pertanyaan/diskusi berlabel help wanted yang ditutup core tanpa PR, sehingga confidence hanya medium: struktur tanpa-assignment dan batch-close terbukti kuat di 20/20 timeline, tetapi klaim sukses non-core hanya 2 contoh.",
+    "Dua PR penutup 2026 (#2757 Zish19 digabung yelouafi, #2727 yelouafi self-merge) berasal dari revival maintainer 2026 dan mungkin tidak mencerminkan norma era 2022; PR #2727 dan PR #2340 (neurosnap) dikecualikan sebagai penyelesaian core sesuai aturan, bukan dihitung klaim sukses.",
+    "Quote Zish19 diambil dari body PR #2757 karena ia tidak menulis komentar klaim di issue #2088; quote lain verbatim dari badan komentar issue. Cross-reference ke PR repo lain (webknossos, celo, thefrontside) diabaikan sebagai non-resolver."
+  ]
+}

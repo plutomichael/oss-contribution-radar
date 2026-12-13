@@ -1,0 +1,106 @@
+{
+  "version": 4,
+  "repo": "apache/skywalking",
+  "sample_scope": "Fallback (bukan labelled): Search API repo:apache/skywalking is:issue is:closed dengan gabungan label good first issue/good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter/help wanted menghasilkan 0 issue, sehingga diambil 20 issue closed terbaru overall (sort updated desc, per_page 20): 14289, 14294, 14288, 14282, 14168, 14285, 14287, 14104, 14280, 14284, 13989, 14278, 14210, 14270, 14268, 14269, 14249, 14217, 14218, 14241. Per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference (termasuk repo satelit dari URL sumber). Pace 2.2s, retry saat 403.",
+  "sampled_issue_numbers": [
+    14289,
+    14294,
+    14288,
+    14282,
+    14168,
+    14285,
+    14287,
+    14104,
+    14280,
+    14284,
+    13989,
+    14278,
+    14210,
+    14270,
+    14268,
+    14269,
+    14249,
+    14217,
+    14218,
+    14241
+  ],
+  "confidence": "medium",
+  "narrative": "Dominan bukan pola claim-assign komunitas untuk pemula: label beginner 0 pada pencarian gabungan. Dari 20 issue fallback, jalur eksternal yang terbukti adalah reporter-fix langsung ke repo satelit yang di-merge core (hanahmily/wu-sheng) lalu issue mono-repo ditutup merger — soujasK #14289→banyandb#1512 dan #14287→banyandb#1509 (kedua PR dibuka menit setelah issue dibuat dan ditautkan sebelum klaim RjyavardhanSingh dibalas), Asthenia0412/atharrva01 #14104→banyandb#1381/#1496, toffentoffen reporter #14278→banyandb-helm#79, ElliotXue-crypto reporter #14268→skywalking-java#850 (PR sempat ditutup sendiri karena belum teruji lalu dibuka ulang dan di-merge wu-sheng). Jalur claim tekstual murni gagal: RjyavardhanSingh dua kali meminta assign dengan kalimat identik dan ditolak reporter yang sudah pegang PR; Anurag-S1ngh #13989 diarahkan ke testing oleh Sruhvx-jpg yang sedang mengerjakan desain. Banyak sampel adalah core self-assign/self-merge yang dikecualikan dari bukti komunitas: hanahmily #14288/#14282/#14285/#14168 dan wu-sheng #14294/#14270/#14269 (author==merged_by), serta #14217/#14218 di mana wu-sheng/hanahmily saling terkait lewat banyak PR satelit. Reporter-fix bisa gagal: milkshakeuk #14241→eyes#296 ditutup unmerged oleh wu-sheng ('nothing needs to be changed'), dan rayulumukku #14210→skywalking#14220 closed unmerged sementara implementasi helm oleh hanahmily #78 di-merge wu-sheng. Penutupan tanpa PR juga ada: #14280/#14284 ditutup wu-sheng karena laporan tanpa log, #14249 ditutup sebagai by-design. Bot hanya muncul sebagai referenced (opensource-fork-sync[bot] pada #14294), bukan pengambil issue. Tidak ada contoh eksternal yang menunggu assignee lalu diselesaikan; assignee yang muncul hampir selalu core itu sendiri.",
+  "how_take": {
+    "claim": "Klaim tekstual tidak mengunci apa pun: RjyavardhanSingh meminta assign pada #14289 dan #14287 tanpa pernah di-assign dan tanpa PR, karena reporter soujasK sudah membuka PR satelit dalam hitungan menit. Klaim yang berhasil justru berupa pernyataan reporter/penulis PR bahwa pekerjaan sudah dimulai (soujasK, ElliotXue-crypto yang membuka ulang PR-nya, Sruhvx-jpg yang menyatakan sedang mengerjakan desain #13989). Untuk feature desain besar, diskusi pertanyaan spesifik berbulan-bulan dengan hanahmily mendahului PR (#13989, Sept–Nov 2026).",
+    "assign": "Assignee bukan mekanisme komunitas di sampel ini: yang ter-assign adalah hanahmily (#14288, #14282, #14285, #14217, #14218) atau wu-sheng (#14270), yaitu core yang juga menjadi author/merger. Tidak ada issue sampel di mana kontributor eksternal di-assign oleh maintainer lalu membuka PR pemenang. Jangan menunggu assign; periksa apakah reporter sudah menautkan PR satelit sebelum mengklaim.",
+    "pr": "PR pemenang eksternal sering tidak berada di apache/skywalking melainkan di repo satelit pemilik komponen: apache/skywalking-banyandb (bug convert/timestamp/stream), apache/skywalking-banyandb-helm (#14278), apache/skywalking-java (#14268), apache/skywalking-eyes (#14241, ditolak). Di mono-repo sendiri, PR eksternal rayulumukku #14220 closed unmerged dan kalah dari PR helm core. Bukti: design docs (#13989→banyandb#1493) dan test-only (#14104→banyandb#1496) pun bisa di-merge core, jadi slice kecil yang terverifikasi diterima.",
+    "close": "Penutupan dilakukan merger core (hanahmily untuk BanyanDB/helm, wu-sheng untuk mono-repo/java/eyes) segera setelah merge PR satelit, bukan otomatis dari repo yang sama; cross-reference dari PR satelit itulah yang membuat timeline issue mono-repo tercatat. Issue tanpa PR ditutup manual core sebagai by-design/tidak cukup bukti (#14249, #14280, #14284). Pada #13989 issue ditutup saat design PR #1493 merge, tetapi pekerjaan lanjut lewat tracker #14283 dan PR #1526/#1528 masih open — penutupan issue tidak berarti feature selesai."
+  },
+  "successful_claims": [
+    {
+      "author_login": "soujasK",
+      "quote": "Actually i am planning to work on this and have started working on this",
+      "issue_number": 14289,
+      "issue_url": "https://github.com/apache/skywalking/issues/14289",
+      "pr_number": 1512,
+      "pr_url": "https://github.com/apache/skywalking-banyandb/pull/1512"
+    },
+    {
+      "author_login": "soujasK",
+      "quote": "I had reported this issue and have started to work on this",
+      "issue_number": 14287,
+      "issue_url": "https://github.com/apache/skywalking/issues/14287",
+      "pr_number": 1509,
+      "pr_url": "https://github.com/apache/skywalking-banyandb/pull/1509"
+    },
+    {
+      "author_login": "ElliotXue-crypto",
+      "quote": "Yes. I closed https://github.com/apache/skywalking-java/pull/850 because the change sits on every gRPC server `close`",
+      "issue_number": 14268,
+      "issue_url": "https://github.com/apache/skywalking/issues/14268",
+      "pr_number": 850,
+      "pr_url": "https://github.com/apache/skywalking-java/pull/850"
+    },
+    {
+      "author_login": "Sruhvx-jpg",
+      "quote": "Hi, I'm currently working on the design. I hope to land a PR in upcoming weeks or so.",
+      "issue_number": 13989,
+      "issue_url": "https://github.com/apache/skywalking/issues/13989",
+      "pr_number": 1493,
+      "pr_url": "https://github.com/apache/skywalking-banyandb/pull/1493"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "RjyavardhanSingh",
+      "quote": "Hi, I'd like to work on this. Could you assign it to me? I'll open a PR soon.",
+      "issue_number": 14289,
+      "issue_url": "https://github.com/apache/skywalking/issues/14289",
+      "outcome": "Klaim ditolak reporter soujasK yang sudah mengerjakan dan sudah menautkan PR; tidak ada event assigned untuk RjyavardhanSingh dan tidak ada PR darinya. PR reporter soujasK #1512 di apache/skywalking-banyandb di-merge hanahmily 2026-12-08, lalu hanahmily menutup issue."
+    },
+    {
+      "author_login": "RjyavardhanSingh",
+      "quote": "Hi, I'd like to work on this. Could you assign it to me? I'll open a PR soon.",
+      "issue_number": 14287,
+      "issue_url": "https://github.com/apache/skywalking/issues/14287",
+      "outcome": "Klaim identik pada issue kedua ditolak reporter soujasK dengan alasan sudah mulai mengerjakan; tidak ada assigned/PR darinya. PR reporter #1509 di apache/skywalking-banyandb di-merge hanahmily 2026-12-02 dan issue ditutup hanahmily."
+    },
+    {
+      "author_login": "Anurag-S1ngh",
+      "quote": "Hi, can I work on this? I saw the earlier thread with Sruhvx-jpg. If the design work is not already taken, I can start with the research comparison",
+      "issue_number": 13989,
+      "issue_url": "https://github.com/apache/skywalking/issues/13989",
+      "outcome": "Sruhvx-jpg menjawab desain S3 lifecycle sedang dikerjakannya dan menawarkan Anurag-S1ngh berkontribusi lewat testing; tidak ada PR dari Anurag-S1ngh di timeline. Sruhvx-jpg kemudian mendapatkan merge #1493 (design) dan #1511, sedangkan #1526/#1528 masih open setelah issue #13989 ditutup dan pekerjaan dilanjutkan lewat tracker #14283."
+    }
+  ],
+  "steps": [
+    "Tentukan repo pemilik dari komponen issue sebelum menulis kode: banyak issue tracker apache/skywalking diselesaikan lewat PR di apache/skywalking-banyandb, apache/skywalking-banyandb-helm, atau apache/skywalking-java — buka PR ke repo satelit tersebut dan tautkan URL-nya dari issue mono-repo agar CROSS_REFERENCED tercatat.",
+    "Periksa komentar dan timeline dalam jam pertama: jika reporter sudah menautkan PR satelit (pola soujasK pada #14289/#14287 dalam menit-menit pertama), anggap issue sudah diambil dan jangan klaim; cari slice lain seperti test reproduksi (pola atharrva01 #1496 pada #14104) yang masih diterima hanahmily.",
+    "Untuk bug BanyanDB, sertakan reproduksi kode/test yang bisa dijalankan pada paket terkait (convert.ParseSize, timestamp.ParseDuration) dan sebutkan nomor issue di PR satelit; penutupan oleh hanahmily mengikuti merge dalam jam yang sama pada contoh saukses.",
+    "Untuk feature/desain besar (mis. lifecycle S3 #13989), ajukan pertanyaan desain spesifik kepada hanahmily dan kirimkan design-doc PR terlebih dahulu sebelum implementasi; Sruhvx-jpg melewati dialog Sept–Nov 2026 sebelum #1493 di-merge, sedangkan usulan tanpa jawaban desain membuat diskusi mandek.",
+    "Jika PR terpaksa ditutup sendiri karena belum teruji (pola ElliotXue-crypto #850: jalur grpc-1.x TracingServerCall belum punya test), tulis alasan itu di issue, buka ulang PR yang sama, dan nyatakan kesiapan mengikuti review — pola itu berakhir di-merge wu-sheng, bukan dibiarkan.",
+    "Jangan meniru laporan tanpa bukti pada #14280/#14284/#14249: issue ditutup wu-sheng tanpa PR karena log/repro tidak diberikan atau perilaku memang by-design; sertakan log, versi, dan langkah reproduksi sejak komentar pertama."
+  ],
+  "caveats": [
+    "Sampel fallback karena pencarian gabungan 9 label beginner menghasilkan 0 closed issue; tidak ada jalur beginner-labelled yang bisa diverifikasi pada snapshot ini, jadi kesimpulan tidak boleh digeneralisasi sebagai jalur 'good first issue' SkyWalking.",
+    "20 issue terbaru overall didominasi BanyanDB dan repo satelit pada Nov–Des 2026 serta banyak core self-assign/self-merge (hanahmily/wu-sheng) yang dikecualikan dari successful_claims; pola reporter-fix satelit mungkin tidak berlaku untuk area OAP/agent mono-repo yang lebih tua.",
+    "Cross-reference dapat berasal dari repo pemilik lain (hanahmily/graphloom pada #14217) dan PR satelit yang masih open (#13989→#1526/#1528) tetap tercatat setelah issue ditutup; merged_by/author dibaca dari payload PR repo asalnya, bukan diasumsikan apache/skywalking.",
+    "Kutipan dibatasi <=160 karakter dan hanya dari komentar yang memang menyatakan niat mengerjakan/melanjutkan; kontributor tanpa komentar klaim (Asthenia0412, atharrva01, toffentoffen) dibahas di narrative tetapi tidak dimasukkan ke successful_claims agar tidak mengarang kutipan."
+  ]
+}

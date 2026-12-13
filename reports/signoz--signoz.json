@@ -1,0 +1,173 @@
+{
+  "version": 4,
+  "repo": "SigNoz/signoz",
+  "sample_scope": "20 issue tertutup terbaru (updated desc) dari pencarian per-label terpisah yang digabung: label 'good first issue' total_count=140 dan 'help wanted' total_count=22; label lain yang dicoba (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter) total_count=0. Karena gabungan label >=8, tidak memakai fallback closed overall. Nomor sampel: 7170,5256,919,7011,8210,5875,1321,7484,9368,9369,9370,9417,9446,10741,9402,10740,9399,9401,9403,270. Untuk tiap issue dibaca semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-referenced.",
+  "sampled_issue_numbers": [
+    7170,
+    5256,
+    919,
+    7011,
+    8210,
+    5875,
+    1321,
+    7484,
+    9368,
+    9369,
+    9370,
+    9417,
+    9446,
+    10741,
+    9402,
+    10740,
+    9399,
+    9401,
+    9403,
+    270
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan dalam sampel 20 ini bukan 'klaim lalu langsung merge', melainkan klaim berantai, PR bertumpuk yang ditutup tanpa merge, lalu penutupan oleh core pada gelombang bersih-bersih 2026 (mis. H4ad, YounixM, AshwinBhatkal, SagarRajput-7) dengan alasan sudah diperbaiki di perubahan lain, tidak lagi relevan, atau digantikan PR baru. Buktinya: dari cross-reference, 54 PR tertutup tanpa merge berbanding 15 PR merged (termasuk 2 cross-ref lama tidak terkait, PR#10 di #919 dan PR#1 di #9402). #7170 berpindah SamirSaji->yashbhangale->manishdoley23 lalu ditutup ahrefabhi dengan klaim 'this is fixed in Dashboards v2' tanpa PR merged terkait; PR#8228 manishdoley23 tertutup tanpa merge dan tiga PR lain masih open. #7011: AdityaPimpalkar di-assign dan PR#7126 tertutup tanpa merge, aks07 lalu di-assign tanpa PR, enam PR eksternal lain tertutup tanpa merge, dan issue ditutup SagarRajput-7 yang juga men-merge PR#11522 miliknya sendiri (core self-merge, dikeluarkan). #8210: harshitrajsinha mengerjakan PR#8766 (masih open) tetapi core meminta desain ulang memakai Preference Store, bukan kolom pinned di data dashboard; issue akhirnya ditutup lewat PR namanv3 (#11219 di-merge therealpandey, #11643 self-merge namanv3) sehingga dikeluarkan sebagai core. #5875 dan #7484 menunjukkan claimant yang di-assign/aktif kalah oleh PR silent tanpa komentar klaim di issue (masing-masing #11247 AshutoshSharma-pixel dan #11011 Mrsandeep27, di-merge H4ad) setelah PR claimant awal tertutup tanpa merge. Self-merge core lain yang dikeluarkan: AshwinBhatkal #5256/PR#11996, H4ad #9417/PR#10802 dan #10741/PR#10733, vikrantgupta25 #9446/PR#10775. Tidak ditemukan reporter-fix eksternal yang di-merge; reporter yang menjadi fixer adalah core sendiri (H4ad pada #10741/#10740). Bot yang muncul hanya welcome[bot] dengan salam CONTRIBUTING generik (#7011,#9368,#10740). Satu-satunya pola klaim eksplisit di komentar issue yang berakhir PR eksternal merged oleh core dalam sampel adalah debopam-roy di #9399; beberapa merged eksternal lain (#9403 VeerShah41, #9369 Dasmat13, #9402 xi7ang, #10741 pauln17) tidak memiliki komentar klaim di issue sehingga tidak dimasukkan ke successful_claims secara ketat.",
+  "how_take": {
+    "claim": "Komentari issue dengan menyebut reporter/maintainer yang aktif di thread (mis. YounixM, makeavish, ahmadshaheer, srikanthccv, shivanshuraj1333) dan minta di-assign secara eksplisit, atau umumkan langsung PR yang sudah dibuka seperti debopam-roy di #9399 dan #9403. Klaim tanpa assign juga sering terjadi, tetapi tidak menjamin merge.",
+    "assign": "Assign dilakukan maintainer/reporter lewat timeline GitHub, bukan otomatis dari komentar. Assign bisa dicabut/dipindah bila diam: #7170 tiga kali pergantian, #5875 Sachin-chaurasiya di-unassign lalu Sjefke03, #5256 beberapa kali pergantian sebelum AshwinBhatkal. Selalu cek assignee dan PR open terkait terbaru sebelum mulai, karena issue lama bisa sudah fixed di v2/komponen pengganti.",
+    "pr": "Buka PR yang merujuk issue (Fixes #nomor) dan tautkan diri lewat cross-reference; periksa dulu PR-PRs yang sudah ada di timeline issue agar tidak membuat duplikat (mis. #9403 menumpuk 11 PR, #7011 dan #7484 masing-masing banyak PR tertutup tanpa merge). Untuk tugas berdimensi desain seperti pinning dashboard #8210, samakan dulu pendekatan data (Preference Store per-user vs kolom dashboard) dengan reviewer core sebelum implementasi penuh.",
+    "close": "Issue umumnya ditutup core (H4ad/YounixM/AshwinBhatkal/SagarRajput-7) setelah PR terkait di-merge, atau ditutup tanpa PR claimant karena sudah fixed di perubahan lain/Dashboards v2/tidak reproduksi/duplikat (#1321, #9368, #9370, #9401, #10740). Jangan menganggap komentar 'sudah fixed' dari claimant sebagai penutupan; penutupan resmi oleh core yang tercatat di timeline."
+  },
+  "successful_claims": [
+    {
+      "author_login": "debopam-roy",
+      "quote": "Submitted PR waiting for review:\nFeat/external api hover style left tab #9415",
+      "issue_number": 9399,
+      "issue_url": "https://github.com/SigNoz/signoz/issues/9399",
+      "pr_number": 9415,
+      "pr_url": "https://github.com/SigNoz/signoz/pull/9415"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "SamirSaji",
+      "quote": "Hi @shivanshuraj1333 - could you please assign this to me. I'll try this one as my first contribution :)",
+      "issue_number": 7170,
+      "issue_url": "https://github.com/SigNoz/signoz/issues/7170",
+      "outcome": "Di-assign lalu menyerahkan ke yashbhangale karena komitmen pribadi; tidak ada PR merged darinya."
+    },
+    {
+      "author_login": "yashbhangale",
+      "quote": "Hi @shivanshuraj1333, could you please assign this issue to me?",
+      "issue_number": 7170,
+      "issue_url": "https://github.com/SigNoz/signoz/issues/7170",
+      "outcome": "Di-assign menggantikan SamirSaji, ditanya update oleh YounixM, lalu di-unassign dan digantikan manishdoley23 tanpa PR merged."
+    },
+    {
+      "author_login": "manishdoley23",
+      "quote": "@YounixM hey, if this is not fixed yet can I be assigned?",
+      "issue_number": 7170,
+      "issue_url": "https://github.com/SigNoz/signoz/issues/7170",
+      "outcome": "Di-assign oleh YounixM, PR#8228 tertutup tanpa merge; issue ditutup core sebagai fixed di Dashboards v2."
+    },
+    {
+      "author_login": "heykartikey",
+      "quote": "Hey! Assign this to me.",
+      "issue_number": 919,
+      "issue_url": "https://github.com/SigNoz/signoz/issues/919",
+      "outcome": "Di-assign oleh pranay01 lalu unassign diri sendiri pada 2022-09-25 tanpa PR."
+    },
+    {
+      "author_login": "vg18gupta",
+      "quote": "@palashgdev if this is not picked yet, I would like to work.",
+      "issue_number": 919,
+      "issue_url": "https://github.com/SigNoz/signoz/issues/919",
+      "outcome": "Di-assign oleh palashgdev, PR#1634 tertutup tanpa merge; issue ditutup makeavish dengan alasan fixed di update berikutnya."
+    },
+    {
+      "author_login": "AdityaPimpalkar",
+      "quote": "Hi @prashant-shahi I'd like to give this a try, can you assign it to me? :) Thanks!",
+      "issue_number": 7011,
+      "issue_url": "https://github.com/SigNoz/signoz/issues/7011",
+      "outcome": "Di-assign, kesulitan setup query-service lokal, PR#7126 tertutup tanpa merge."
+    },
+    {
+      "author_login": "harshitrajsinha",
+      "quote": "@YounixM, please check the PR #8766, is as per the expected requirement",
+      "issue_number": 8210,
+      "issue_url": "https://github.com/SigNoz/signoz/issues/8210",
+      "outcome": "PR#8766 masih open; core meminta perubahan ke Preference Store per-user. Issue akhirnya diselesaikan lewat PR core namanv3, bukan PR ini. Tidak pernah tercatat sebagai timeline assignee."
+    },
+    {
+      "author_login": "Sachin-chaurasiya",
+      "quote": "Hello @YounixM , I would like to work on this issue, could you please assign it to me?",
+      "issue_number": 5875,
+      "issue_url": "https://github.com/SigNoz/signoz/issues/5875",
+      "outcome": "Di-assign oleh YounixM dan membuka PR#6279, tetapi PR tertutup tanpa merge dan ia di-unassign."
+    },
+    {
+      "author_login": "Sjefke03",
+      "quote": "@makeavish could you assign this issue to me? I took up this issue and created a pull request #7441.",
+      "issue_number": 5875,
+      "issue_url": "https://github.com/SigNoz/signoz/issues/5875",
+      "outcome": "Di-assign oleh makeavish, PR#7441 tertutup tanpa merge, lalu di-unassign; issue diselesaikan PR silent #11247."
+    },
+    {
+      "author_login": "gdhyani",
+      "quote": "Can I work on it ? @pranay01",
+      "issue_number": 1321,
+      "issue_url": "https://github.com/SigNoz/signoz/issues/1321",
+      "outcome": "Di-assign oleh pranay01, menyimpulkan issue sudah fixed dengan UI baru ('Its already fixed. I guess with the new ui it got fixed.'), tanpa PR; issue baru ditutup core bertahun-tahun kemudian."
+    },
+    {
+      "author_login": "saravadeo",
+      "quote": "I've opened a fix for this in #10411.",
+      "issue_number": 7484,
+      "issue_url": "https://github.com/SigNoz/signoz/issues/7484",
+      "outcome": "PR#10411 yang diumumkannya tertutup tanpa merge; issue diselesaikan PR silent #11011 Mrsandeep27."
+    },
+    {
+      "author_login": "Om7035",
+      "quote": "@ahmadshaheer can i work on this issue?",
+      "issue_number": 9368,
+      "issue_url": "https://github.com/SigNoz/signoz/issues/9368",
+      "outcome": "PR#9633 masih open saat YounixM menutup issue sebagai resolved dalam cleanup; tidak ada assign timeline untuknya."
+    },
+    {
+      "author_login": "AlexandreJr16",
+      "quote": "I'd like to work on this!",
+      "issue_number": 9402,
+      "issue_url": "https://github.com/SigNoz/signoz/issues/9402",
+      "outcome": "Di-assign oleh ahmadshaheer, PR#9410 tertutup tanpa merge; issue diselesaikan PR silent #10544 xi7ang."
+    },
+    {
+      "author_login": "arnab2001",
+      "quote": "Hey @therealpandey , I'd like to take this up. Plan is to enable both `staticcheck` and `godot` in the config",
+      "issue_number": 9446,
+      "issue_url": "https://github.com/SigNoz/signoz/issues/9446",
+      "outcome": "Mengumumkan rencana PR tunggal, tetapi tidak ada PR darinya di cross-reference; issue ditutup vikrantgupta25 lewat self-merge PR#10775 (core, dikeluarkan)."
+    },
+    {
+      "author_login": "shrutipandya3",
+      "quote": "If this issue is still open can i work on this?",
+      "issue_number": 5256,
+      "issue_url": "https://github.com/SigNoz/signoz/issues/5256",
+      "outcome": "Tidak di-assign dan tidak membuka PR terkait; issue ditutup AshwinBhatkal lewat self-merge PR#11996 (core, dikeluarkan)."
+    },
+    {
+      "author_login": "debopam-roy",
+      "quote": "Added a PR for this issue. Waiting for review.",
+      "issue_number": 9403,
+      "issue_url": "https://github.com/SigNoz/signoz/issues/9403",
+      "outcome": "PR#9408 untuk #9403 tertutup tanpa merge (orang yang sama berhasil di #9399/PR#9415); #9403 akhirnya diselesaikan PR silent #10654."
+    }
+  ],
+  "steps": [
+    "Sebelum klaim, baca seluruh komentar dan timeline issue tersebut dan cek apakah sudah fixed di perubahan pengganti (Dashboards v2 pada #7170, alur /password-reset?token= pasca PR#10600 pada #7011, komponen Quick filter pada #9401) — banyak issue sampel ditutup sebagai sudah-fixed tanpa PR claimant.",
+    "Minta assign ke maintainer/reporter yang benar-benar aktif di thread itu (mis. YounixM/makeavish/ahmadshaheer) dan konfirmasi di timeline; bila tidak ada jawaban atau assignee lama diam, ping maintainer untuk reassignment seperti pola #7170, bukan langsung mengklaim diam-diam lalu membuka PR duplikat.",
+    "Periksa daftar PR cross-referenced/open di issue itu sebelum coding; hindari menumpuk PR duplikat untuk fix sepele yang sama (kasus #9403 sebelas PR, #7011/#7484 banyak PR tertutup tanpa merge).",
+    "Untuk issue yang bukan fix satu baris, validasi desain dengan reviewer core lebih dulu (mis. pinning #8210 harus user preference lewat Preference Store, bukan kolom 'pinned' di data dashboard) dan lampirkan screenshot/video sebelum-sesudah di PR.",
+    "Buka PR dengan 'Fixes #nomor', sebutkan file/komponen spesifik yang diubah, dan respons cepat ke review core (H4ad/YounixM/SagarRajput-7); PR yang dibiarkan tanpa update berisiko digantikan PR lain atau issue ditutup cleanup."
+  ],
+  "caveats": [
+    "Sampel adalah 20 closed labelled terbaru per updated_at, yang didominasi gelombang cleanup/penutupan massal Mar-Jul 2026; pola ini belum tentu mewakili issue yang masih open atau periode sebelumnya.",
+    "Label gabungan lewat satu query OR mengembalikan 0 padahal pencarian per-label menemukan 'good first issue'=140 dan 'help wanted'=22, jadi penggabungan dilakukan per-label lalu diurutkan ulang menurut updated_at.",
+    "Cross-reference timeline mencakup sebutan PR lama yang tidak terkait langsung (PR#10 pada #919, PR#1 pada #9402) dan PR dari fork/sebutan di komentar (PR#8766 pada #8210, PR#11522 pada #7011) yang diverifikasi manual; beberapa PR yang disebut di komentar tidak selalu muncul sebagai cross-reference timeline.",
+    "Klasifikasi core/self-merge dibaca secara semantik dari author_association, peran penutup/penge-merge berulang, dan merged_by==author; batas core vs contributor eksternal aktif (mis. H4ad, SagarRajput-7, namanv3) bersifat penilaian dari bukti thread, bukan daftar member resmi.",
+    "successful_claims sengaja ketat: hanya claimant dengan komentar klaim eksplisit di issue yang PR-nya merged oleh non-author. PR eksternal merged tanpa komentar klaim (#11011, #10999, #10544, #10654, #10748, #11247) dicatat di narrative sebagai PR-first silent, bukan dimasukkan sebagai successful claim."
+  ]
+}

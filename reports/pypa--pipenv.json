@@ -1,0 +1,153 @@
+{
+  "version": 4,
+  "repo": "pypa/pipenv",
+  "sample_scope": "Closed issues berlabel beginner dari Search API (label: good first issue, good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted), sort updated desc, 20 issue terbaru dari dedup 35 unik pada potongan 20-per-label; karena labelled >=8, fallback closed-overall tidak dipakai. Dibaca penuh: semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail cross-reference PR.",
+  "sampled_issue_numbers": [
+    3693,
+    5131,
+    3616,
+    3615,
+    3586,
+    6186,
+    1862,
+    4141,
+    2588,
+    3119,
+    6130,
+    6126,
+    3491,
+    2092,
+    5440,
+    2538,
+    2596,
+    3343,
+    2660,
+    2816
+  ],
+  "confidence": "medium-high",
+  "narrative": "Dominan bukan pola claim->assign->PR melainkan PR senyap atau intervensi core: dari 20 issue, hanya 2 klaim eksplisit non-core yang berujung PR merged dari pengklaimnya (sanspareilsmyn #6130->PR #6156 merged matteius; trallard #2816->PR #2930 merged uranusjr). Sejumlah perbaikan merged lain datang tanpa klaim di thread (nitintecg #6126->PR #6135; noo0nee #4141->PR #4554; 0xkhass #3586->PR #6516; tapaswenipathak #3491->PR #3934, pengumumannya 'Hi folks: Writing a PR.' justru tertulis di issue #2660). Assign formal jarang dan tidak menjamin hasil: aidencullo #5440 ditugaskan oz123 tetapi fix dikerjakan oz123 sendiri di plette dan masuk lewat vendor PR #5539 (self-merge), lalu aidencullo unassign diri. Banyak penutupan adalah self-merge/resolusi core atau stale-closure matteius tanpa PR pengklaim: #3615 (PR #6596 matteius), #6186 (PR #6487 matteius), #1862 (PR docs gabungan #6483 matteius), #2538 (PR #5533 matteius, BeanBagBob hanya mendiagnosis/menguji), #3693 dan #3616 ditutup sebagai sudah-terfix/stale pada batch 2026; #2092, #2588, #3119, #2660 ditutup core tanpa PR eksternal yang menyelesaikan. Reporter-fix yang nyata hanya parsial pada #1862 (acdha, PR #1864 merged tetapi issue tetap terbuka sampai 2025). Bot hanya muncul sebagai jejak referensi (mis. github-merge-queue[bot] pada #6126, wip-sync pada #4141), bukan pengklaim. Artinya di pipenv klaim bersifat opsional dan lemah: yang menentukan adalah membuka PR yang benar (dengan news fragment dan tautan issue) lalu reviewer core (matteius/frostming/oz123/uranusjr/techalchemy) meng-merge dan menutup issue.",
+  "how_take": {
+    "claim": "Klaim cukup satu komentar singkat di issue ('May I deep dive...', 'I'd like to be assigned it') dan maintainer boleh menjawab minimal ('feel free to open a pull request' - matteius di #6130; 'There you go' - oz123 di #5440); tetapi bukti menunjukkan klaim tidak mengunci issue dan banyak PR merged tanpa klaim sama sekali, jadi klaim lebih berfungsi sebagai sinyal minat, bukan reservasi.",
+    "assign": "Assign formal jarang: pada sampel, assign eksternal yang terlihat terutama aidencullo di #5440 oleh oz123 (berakhir unassign diri tanpa PR), sisanya self-assign core (uranusjr di #2092 lalu unassign) atau tanpa assign sama sekali (#6130, #6126, #4141 semua tanpa assignee). Jangan menunggu assign; buka PR.",
+    "pr": "PR harus menautkan issue ('Fixes #3615', 'This PR fixes issue #6126'), mengisi checklist template termasuk news fragment di news/ dengan ekstensi .bugfix/.feature/.behavior/.doc/.vendor/.trivial yang dinamai nomor issue/PR, dan untuk bug extras seperti #5440 perbaikan sebenarnya di sarugaku/plette (prototype di pipenv/vendor/plette, PR upstream, lalu vendor bump) bukan langsung di pipenv.",
+    "close": "Issue umumnya ditutup maintainer setelah PR merged (frostming menutup #4141/#3491, matteius menutup mayoritas; uranusjr meng-merge PR docs #2930), atau ditutup tanpa PR penyelesaian sebagai stale/sudah-terfix (batch matteius 2022-08/09 dan 2026-03). Pengklaim sebaiknya berkomentar 'this issue can be closed' setelah merge (sanspareilsmyn di #6130) daripada mengandalkan auto-close."
+  },
+  "successful_claims": [
+    {
+      "author_login": "sanspareilsmyn",
+      "quote": "@matteius @RicNord Hi there! May I deep dive on this issue if you don't mind? Have a great day:)",
+      "issue_number": 6130,
+      "issue_url": "https://github.com/pypa/pipenv/issues/6130",
+      "pr_number": 6156,
+      "pr_url": "https://github.com/pypa/pipenv/pull/6156"
+    },
+    {
+      "author_login": "trallard",
+      "quote": "Hi @uranusjr I just created a PR on this, let me know if you find this suitable",
+      "issue_number": 2816,
+      "issue_url": "https://github.com/pypa/pipenv/issues/2816",
+      "pr_number": 2930,
+      "pr_url": "https://github.com/pypa/pipenv/pull/2930"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "aidencullo",
+      "quote": "If this issue hasn't been resolved, I'd like to be assigned it. Especially considering it is a good first issue :)",
+      "issue_number": 5440,
+      "issue_url": "https://github.com/pypa/pipenv/issues/5440",
+      "outcome": "Ditugaskan oz123 pada 2022-10-25, lalu unassigned sendiri 2022-12-14; perbaikan justru dikerjakan oz123 di plette dan masuk lewat vendor bump PR #5539 (self-merge oz123), issue ditutup matteius. Klaim+assign tidak berujung PR dari pengklaim."
+    },
+    {
+      "author_login": "ghost",
+      "quote": "Thanks. I'm on it.",
+      "issue_number": 3343,
+      "issue_url": "https://github.com/pypa/pipenv/issues/3343",
+      "outcome": "Mengklaim 2018-12-04, sempat menyerah 2018-12-25, lalu membuka dummy PR #3539 (closed, tidak merged); issue baru ditutup matteius 2022-08-22 tanpa PR pengklaim yang merged."
+    },
+    {
+      "author_login": "avirlrma",
+      "quote": "Can I work on this?",
+      "issue_number": 3586,
+      "issue_url": "https://github.com/pypa/pipenv/issues/3586",
+      "outcome": "Tidak ada assign/PR lanjutan di thread; issue akhirnya diperbaiki lewat PR senyap #6516 oleh 0xkhass yang merged oleh matteius pada 2026-03-18."
+    },
+    {
+      "author_login": "tejaswini4996",
+      "quote": "Can I work  on this issue?",
+      "issue_number": 3586,
+      "issue_url": "https://github.com/pypa/pipenv/issues/3586",
+      "outcome": "Tidak ada PR dari pengklaim di thread; penutup issue adalah PR #6516 milik 0xkhass (silent PR, merged matteius), bukan milik pengklaim ini."
+    },
+    {
+      "author_login": "darshanip",
+      "quote": "I'm happy to draft a PR for this. @techalchemy @oz123",
+      "issue_number": 3586,
+      "issue_url": "https://github.com/pypa/pipenv/issues/3586",
+      "outcome": "oz123 menjawab 'Feel free', tetapi tidak ada PR dari darshanip di timeline; fix merged datang dari 0xkhass lewat PR #6516."
+    },
+    {
+      "author_login": "Karthik-PM",
+      "quote": "can i help with this ?",
+      "issue_number": 1862,
+      "issue_url": "https://github.com/pypa/pipenv/issues/1862",
+      "outcome": "matteius menjawab 'That would be great!', tetapi tidak ada PR darinya; azizHakim kemudian bertanya apakah ia masih mengerjakan, dan issue ditutup lewat PR docs gabungan core #6483 (matteius self-merge) pada 2025-12-10."
+    },
+    {
+      "author_login": "azizHakim",
+      "quote": "@Karthik-PM are you still working on it? If not I can help",
+      "issue_number": 1862,
+      "issue_url": "https://github.com/pypa/pipenv/issues/1862",
+      "outcome": "matteius meminta menunda sampai PR docs besar #5621 merged; tidak ada PR dari azizHakim, penutup tetap PR core #6483."
+    },
+    {
+      "author_login": "laksh-krishna-sharma",
+      "quote": "Hello @acdha , may i work on this issue with a bit of your guidance",
+      "issue_number": 1862,
+      "issue_url": "https://github.com/pypa/pipenv/issues/1862",
+      "outcome": "Reporter acdha memberi izin ('You have my blessings') tetapi tanpa assign/PR; issue ditutup core lewat PR #6483."
+    },
+    {
+      "author_login": "clabe45",
+      "quote": "I don't see the issue anymore, but I can make a PR If it still needs to be fixed",
+      "issue_number": 4141,
+      "issue_url": "https://github.com/pypa/pipenv/issues/4141",
+      "outcome": "Tidak ada PR dari clabe45; perbaikan merged justru dari silent PR #4554 oleh noo0nee (merged frostming, 2021-01-21)."
+    },
+    {
+      "author_login": "GilbertoCS",
+      "quote": "Hi @uranusjr as you request I create an PR #3046.",
+      "issue_number": 2816,
+      "issue_url": "https://github.com/pypa/pipenv/issues/2816",
+      "outcome": "PR #3046 closed tanpa merged; yang merged adalah PR #2930 milik trallard (oleh uranusjr). PR saingan yang kalah."
+    },
+    {
+      "author_login": "lukesmurray",
+      "quote": "@uranusjr I would like to help out with this if at all possible.",
+      "issue_number": 2596,
+      "issue_url": "https://github.com/pypa/pipenv/issues/2596",
+      "outcome": "Tidak berujung PR resolver dari pengklaim; thread menjadi diskusi arsitektur resolver (backtracking/passa) dan issue ditutup matteius sebagai stale pada 2022-09-13."
+    },
+    {
+      "author_login": "acdha",
+      "quote": "I'll work on a pull request for the missing executables.",
+      "issue_number": 1862,
+      "issue_url": "https://github.com/pypa/pipenv/issues/1862",
+      "outcome": "Reporter-fix parsial: PR miliknya #1864 memang merged (techalchemy, 2018-04-19) tetapi issue TIDAK tertutup; baru tertutup 2025-12-10 lewat PR docs gabungan core #6483 (matteius self-merge)."
+    }
+  ],
+  "steps": [
+    "Pilih issue berlabel 'good first issue'/'help wanted'/'Contributor Candidate' yang sudah ter-triage (contoh pola #6130/#6126 dilabeli matteius beserta 'Contributor Candidate'), lalu tulis klaim satu baris yang menyebut rencana perubahan spesifik (bukan sekadar 'can I work on this?') karena klaim generik di #3586/#1862 berulang kali tidak berujung PR.",
+    "Reproduksi dengan artefak proyek minimal khas pipenv sebelum coding: Pipfile tanpa [[source]] untuk #4141, Pipfile dengan extras string 'broker' lalu cek 'pipenv lock' + output 'pipenv requirements' untuk #5440, atau bandingkan 'pipenv shell' vs '--fancy' untuk #3615 — maintainer merespons lebih cepat pada bukti reproduksi daripada niat.",
+    "Kerja di fork dengan 'pip install -e .' dari root repo pipenv dan 'pipenv install --dev' (panduan yang dipakai ghost di #3343), jalankan test terkait sebelum PR; bila akar masalah di library vendored (plette untuk validasi extras/Pipfile), buat PR di repo sarugaku/plette lalu vendor-bump PR di pipenv/vendor/plette seperti #5539.",
+    "Buka PR bertaut 'Fixes #<issue>', centang checklist template, dan sertakan news fragment news/<nomor>.bugfix.rst (atau .feature/.doc/.vendor/.trivial sesuai jenis) dengan semantic line breaks — checklist ini muncul di semua PR sukses sampel (#4554, #6135, #6156).",
+    "Setelah PR merged oleh reviewer core, komentari 'This issue can be closed' (pola sanspareilsmyn di #6130) dan jangan berharap auto-close: banyak issue sampel tetap terbuka bertahun-tahun setelah PR fix-nya merged (#1862, #2816) sampai ditutup manual maintainer."
+  ],
+  "caveats": [
+    "Search API bucket 30/menit habis di tengah pencarian label (403 berulang, retry dengan jeda >=12s sampai reset); dedup 35 unik berasal dari potongan 20-per-label yang berhasil diambil, bukan total populasi label (total_count 'good first issue' saja 62). Sampel adalah 20 terbaru menurut updated desc, sehingga bias ke issue lama yang baru disentuh batch penutupan 2026.",
+    "Timeline untuk #2538 dan #2596 melebihi 100 event pada halaman pertama; event penutupan diverifikasi dari halaman kedua, tetapi urutan event tengah tidak dipakai untuk klaim.",
+    "Klasifikasi 'core' memakai peran maintainer yang terlihat di timeline (matteius, oz123, uranusjr, frostming, techalchemy); PR self-merge core (#6487, #6596, #6483, #5539, #5533) sengaja dikeluarkan dari successful_claims, sehingga angka sukses eksternal tampak lebih kecil daripada total PR merged yang menutup issue.",
+    "Dua cross-reference timeline adalah isu non-PR yang berujung 404 saat diminta sebagai pull (#9251 di #3615, #53/#828 di #2596); keduanya diabaikan sebagai PR.",
+    "successful_claims hanya memuat klaim eksplisit di thread issue yang sama; PR sukses tanpa klaim (nitintecg, noo0nee, 0xkhass, tapaswenipathak) dicatat di narrative tetapi tidak dimasukkan agar kutipan tetap berupa klaim verbatim dari pengklaim."
+  ]
+}

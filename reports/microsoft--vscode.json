@@ -1,0 +1,159 @@
+{
+  "version": 4,
+  "repo": "microsoft/vscode",
+  "sample_scope": "good_first_issue_labelled",
+  "sampled_issue_numbers": [
+    188535,
+    129487,
+    129665,
+    130083,
+    168195,
+    217974,
+    219183,
+    227452,
+    228781,
+    44135,
+    97328,
+    104154,
+    103679,
+    165207,
+    212599,
+    175118,
+    176401,
+    180918,
+    194902,
+    196483
+  ],
+  "confidence": "medium-high",
+  "narrative": "Dari 20 issue closed terbaru berlabel beginner/help-wanted, 8 issue diselesaikan lewat PR newcomer yang digabung pemilik area (soreavis, dobbydobap, yogeshwaran-c, arham766, kakiuwang-ui, GauravB159), 3 lewat PR self-merge staf (amunger, aiday-mar) yang dikeluarkan dari pola newcomer, dan 7 ditutup staf merujuk commit langsung atau pembaruan layanan upstream tanpa PR newcomer yang tergabung. Klaim eksplisit hanya tampak pada minoritas sukses seperti soreavis di #44135 dan GauravB159 di #165207, sedangkan yogeshwaran-c serta soreavis di #176401 langsung membuka PR tanpa komentar klaim dan tanpa pernah menjadi assignee. Pola gagalnya berupa PR newcomer yang macet lalu closed tanpa merge, misalnya bpceee di #130083, swinder0161 di #129665, dan Copilot di #217974, sementara assignment timeline hampir selalu dipegang staf atau Copilot. Penutupan akhir umumnya dilakukan pemilik area, sering dengan label bot insiders-released atau verified, dan satu issue (#217974) ditutup not planned serta satu (#103679) ditutup sendiri oleh reporter.",
+  "how_take": {
+    "claim": "Minoritas newcomer berhasil berkomentar klaim eksplisit ke pemilik area (soreavis '@aeschli I'd like to take this' di #44135, GauravB159 di #165207); mayoritas sukses justru langsung membuka PR berisi 'Fixes #...' tanpa komentar klaim (#228781, #212599, #176401, #175118).",
+    "assign": "Assignment tidak berpindah ke pengklaim newcomer pada kasus sukses yang teramati: assignee tetap staf pemilik area (aeschli, meganrogge, lszomoru, dmitrivMS sebagai merger) atau staf lain, dan Copilot pernah menjadi assignee di #217974/#180918 tanpa PR-nya tergabung.",
+    "pr": "PR newcomer yang sukses digabung oleh pemilik area dengan akun berbeda dari penulis (mis. #326706 oleh aeschli, #324571 oleh meganrogge, #310207/#304793 oleh dmitrivMS); untuk CSS/JSON dan process-tree, perbaikan PR masuk lebih dulu di repo satelit microsoft/vscode-css-languageservice atau microsoft/vscode-windows-process-tree lalu dibundel/dibump ke vscode.",
+    "close": "Issue ditutup oleh pemilik area saat PR tergabung atau dengan merujuk commit langsung/layanan upstream yang sudah shipped, diikuti label bot vs-code-engineering/vs-code-issue-moderation (insiders-released, verification-needed, verified); PR newcomer yang stuck ditutup tanpa merge dan issue tetap menunggu perbaikan staf."
+  },
+  "successful_claims": [
+    {
+      "author_login": "soreavis",
+      "quote": "@aeschli I'd like to take this.",
+      "issue_number": 44135,
+      "issue_url": "https://github.com/microsoft/vscode/issues/44135",
+      "pr_number": 326706,
+      "pr_url": "https://github.com/microsoft/vscode/pull/326706"
+    },
+    {
+      "author_login": "dobbydobap",
+      "quote": "Fixes #175118. Regression from #132916 (dccb659), which made rerun re-resolve the shell instead of reusing the cached config.",
+      "issue_number": 175118,
+      "issue_url": "https://github.com/microsoft/vscode/issues/175118",
+      "pr_number": 324571,
+      "pr_url": "https://github.com/microsoft/vscode/pull/324571"
+    },
+    {
+      "author_login": "soreavis",
+      "quote": "`Git: Open Changes`, `Git: Open File` and `Git: Open File (HEAD)` do nothing for notebooks when invoked from a keybinding",
+      "issue_number": 176401,
+      "issue_url": "https://github.com/microsoft/vscode/issues/176401",
+      "pr_number": 326468,
+      "pr_url": "https://github.com/microsoft/vscode/pull/326468"
+    },
+    {
+      "author_login": "yogeshwaran-c",
+      "quote": "When invoking `editor.removeManualFoldingRanges` with an empty selection (cursor only):",
+      "issue_number": 212599,
+      "issue_url": "https://github.com/microsoft/vscode/issues/212599",
+      "pr_number": 304793,
+      "pr_url": "https://github.com/microsoft/vscode/pull/304793"
+    },
+    {
+      "author_login": "yogeshwaran-c",
+      "quote": "The `code serve-web` CLI accepts `--enable-proposed-api EXTENSION_ID` but never propagated the allowlist to the workbench environment service",
+      "issue_number": 228781,
+      "issue_url": "https://github.com/microsoft/vscode/issues/228781",
+      "pr_number": 310207,
+      "pr_url": "https://github.com/microsoft/vscode/pull/310207"
+    },
+    {
+      "author_login": "arham766",
+      "quote": "I'd like to pick this up.",
+      "issue_number": 219183,
+      "issue_url": "https://github.com/microsoft/vscode/issues/219183",
+      "pr_number": 324283,
+      "pr_url": "https://github.com/microsoft/vscode/pull/324283"
+    },
+    {
+      "author_login": "kakiuwang-ui",
+      "quote": "keyframe selectors like `0%` / `100%` were only accepted in a couple of special-cased contexts",
+      "issue_number": 227452,
+      "issue_url": "https://github.com/microsoft/vscode/issues/227452",
+      "pr_number": 502,
+      "pr_url": "https://github.com/microsoft/vscode-css-languageservice/pull/502"
+    },
+    {
+      "author_login": "GauravB159",
+      "quote": "I'd love to help out with this, or even assist on a smaller part of it if someone more experienced picks it up.",
+      "issue_number": 165207,
+      "issue_url": "https://github.com/microsoft/vscode/issues/165207",
+      "pr_number": 306,
+      "pr_url": "https://github.com/microsoft/vscode-css-languageservice/pull/306"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "tabaddor",
+      "quote": "I'd like to work on this issue, is it still open?",
+      "issue_number": 97328,
+      "issue_url": "https://github.com/microsoft/vscode/issues/97328",
+      "outcome": "Dijawab sandy081 bahwa issue masih terbuka, tetapi tidak ada PR atau assignment kepada tabaddor; issue akhirnya ditutup lewat PR #323847 milik aiday-mar yang di-merge sendiri (core, dikeluarkan dari pola newcomer)."
+    },
+    {
+      "author_login": "swinder0161",
+      "quote": "@deepak1556 @meganrogge  please help to review and merge the PR #129987 to solve this problem.",
+      "issue_number": 129665,
+      "issue_url": "https://github.com/microsoft/vscode/issues/129665",
+      "outcome": "PR #129987 closed tanpa merge; percobaan lanjutan PranjalManhgaye (#306086/#306089) dan Diode11-Alt (#307865) juga closed tanpa merge, lalu deepak1556 menutup issue merujuk commit langsung bfb7af52."
+    },
+    {
+      "author_login": "bpceee",
+      "quote": "I just created a PR for this.",
+      "issue_number": 130083,
+      "issue_url": "https://github.com/microsoft/vscode/issues/130083",
+      "outcome": "PR #130349 closed tanpa merge setelah diskusi dipindah ke PR; issue baru ditutup 2026 oleh roblourens merujuk commit dd86be1a pada list/tree views."
+    },
+    {
+      "author_login": "Copilot",
+      "quote": "Screen readers were announcing \"space\" instead of meaningful text when focusing on icons in the hover accessible view toolbar.",
+      "issue_number": 217974,
+      "issue_url": "https://github.com/microsoft/vscode/issues/217974",
+      "outcome": "PR #252347 (Copilot) dan PR #319327 yogeshwaran-c closed tanpa merge; aiday-mar menutup issue sebagai not planned."
+    },
+    {
+      "author_login": "yogeshwaran-c",
+      "quote": "Closes #180918",
+      "issue_number": 180918,
+      "issue_url": "https://github.com/microsoft/vscode/issues/180918",
+      "outcome": "PR #305720 closed tanpa merge (PR Copilot #252346 juga tanpa merge); issue diselesaikan lewat PR #323724 milik aiday-mar yang di-merge sendiri (core, dikeluarkan dari pola newcomer)."
+    },
+    {
+      "author_login": "PranjalManhgaye",
+      "quote": "plz review @deepak1556",
+      "issue_number": 129665,
+      "issue_url": "https://github.com/microsoft/vscode/issues/129665",
+      "outcome": "PR #306086 dan #306089 closed tanpa merge; issue ditutup deepak1556 merujuk commit langsung, bukan PR newcomer tersebut."
+    }
+  ],
+  "steps": [
+    "Baca area label sekaligus timeline assignment untuk menemukan staf pemilik area yang akan me-merge (mis. aeschli untuk css-less-scss/json, lszomoru untuk git), karena pada sampel assignee staf itulah yang menutup issue, bukan pengklaim sebelumnya.",
+    "Untuk issue CSS/JSON, lacak apakah implementasi hidup di microsoft/vscode-css-languageservice atau vscode-json-languageservice: #165207 dan #227452 diselesaikan lewat PR satelit (#306, #502) yang kemudian dibundel, jadi PR di repo yang salah hanya akan macet.",
+    "Saat berklaim ke pemilik area, sebut titik perubahan dan keputusan desain yang dibutuhkan seperti soreavis di #44135 (jsonClient.ts harus menyerahkan folderUri agar ${workspaceFolder} bisa di-expand di client), bukan sekadar 'ingin mengerjakan'.",
+    "Buka satu PR yang jelas menutup issue dan hindari PR paralel untuk pendekatan yang sama, seperti kegagalan #129665 (tiga PR tak tergabung) dan #212599 (PR #304808 tak tergabung di samping #304793 yang tergabung).",
+    "Setelah PR tergabung, pantau label bot insiders-released di issue dan verifikasi di build Insiders sebelum menanggapi permintaan /verified dari vs-code-engineering[bot]."
+  ],
+  "caveats": [
+    "Sampel adalah 20 issue closed terbaru yang diurutkan updated_at lintas label yang diminta; label 'help wanted' (2478 closed) mendominasi hasil sehingga hanya 1 dari 20 (#129665) yang membawa label 'good first issue' (627 closed), dan label beginner lain berjumlah 0 pada pencarian ini.",
+    "Dua dari delapan 'sukses' adalah PR di repo satelit (vscode-css-languageservice #502 dan #306) yang tergabung oleh aeschli lalu masuk VS Code lewat pembaruan dependensi; keduanya dihitung karena timeline issue vscode secara eksplisit merujuk PR tersebut sebagai perbaikan.",
+    "Tiga issue dengan PR self-merge staf (penulis PR = mergedBy: amunger #188535, aiday-mar #97328 dan #180918) serta berbagai penutupan oleh commit langsung staf dikeluarkan dari pola newcomer, sesuai aturan core-exclusion.",
+    "Kutipan sukses/failed diambil verbatim dari body komentar issue atau body PR yang diambil lewat API dan diverifikasi sebagai substring persis (maksimum 160 karakter), bukan dari ringkasan.",
+    "Search API beberapa kali membalas 403 karena kuota search bersama habis; pencarian diulang dengan jeda 2,2 detik antar-label dan backoff lebih panjang hingga berhasil untuk kesembilan label."
+  ]
+}

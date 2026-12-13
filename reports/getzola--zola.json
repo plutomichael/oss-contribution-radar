@@ -1,0 +1,158 @@
+{
+  "version": 4,
+  "repo": "getzola/zola",
+  "sample_scope": "Search API per label (closed, updated desc, per_page 30): 'good first issue'=59, 'help wanted'=69, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0; union 46 unik tanpa fallback (label >=8). Diambil newest ~20 by updated_at: [2360, 1435, 1112, 2239, 1991, 2055, 2071, 2565, 2618, 3167, 3103, 2837, 2077, 515, 2847, 2246, 1925, 1686, 311, 2280]. Per issue dibaca semua comment (paginate), timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan setiap cross-referenced PR (author, merged/merged_by, title/body). Label 'beginner' dan 'help wanted' sempat 403 dan di-retry dengan backoff (2.2s pacing antar Search call) sebelum hasil diterima.",
+  "sampled_issue_numbers": [
+    2360,
+    1435,
+    1112,
+    2239,
+    1991,
+    2055,
+    2071,
+    2565,
+    2618,
+    3167,
+    3103,
+    2837,
+    2077,
+    515,
+    2847,
+    2246,
+    1925,
+    1686,
+    311,
+    2280
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominannya bukan claim→assign→PR, melainkan PR-first tanpa reservasi: dari 20 issue tertutup yang dibaca penuh, hanya satu assignment formal yang tercatat di timeline (#1686 leotsarev, diminta sendiri 'and please assign this issue to me' lalu Keats meng-assign), dan satu assignee tersisa tanpa event di #2618. Klaim berbentuk komentar informal ('Working on this', 'I will work on this one', 'I can take a stab at it') yang sering tidak mengikat — Keats menjawab secara percakapan, kadang menahan ('It depends if @argon17 still want to work on that. Otherwise yes' di #2360), kadang mengarahkan ke branch/PR lama, dan tidak pernah terlihat memakai assignment sebagai gerbang. Banyak PR eksternal yang di-merge justru senyap tanpa klaim sama sekali di issue (mis. senekor #2837/#2850, sinofp #2055/#2211, welpo #2280/#2287), sementara klaim yang jelas justru kerap gagal/stuck: PR ta-nishq #2601 disalip clarfonthey #2606, PR ISSOtm #2786/#2787 tidak pernah merge, PR bersaing chatman-media #3170 dan maksimtech #3187 untuk #3167 keduanya closed tanpa merge sebelum Keats menyatakan 'Aliases are exposed in 0.23'. Penutupan issue sering tertunda bertahun-tahun setelah PR merge dan dilakukan massal oleh Keats dalam satu sapuan (2026-08-05, 'Fixed a while ago'/'Shortcodes don't exist anymore'), sehingga 'closed' di repo ini bukan sinyal penyelesaian yang presisi. Reporter-fix juga nyata: senekor membuka (#2847) dan memperbaiki sendiri (#2851) lalu menutup sendiri, yang sengaja tidak dihitung sebagai klaim eksternal sukses.",
+  "how_take": {
+    "claim": "Klaim bersifat informal dan tidak terdaftar: komentar satu baris seperti 'Working on this' (ta-nishq, #2565), 'I will work on this one.' (Raymi306, #1925), atau pertanyaan izin 'I'd like to work on this as my first issue. @Keats Should I take this...' (argon17, #2360). Tidak ada bot claim/assign di sampel. Keats sebagai satu-satunya COLLABORATOR yang aktif menanggapi secara ad-hoc; jika ada orang lain yang lebih dulu menyatakan minat, ia menahan klaim berikutnya ('It depends if @argon17 still want to work on that', #2360) — tetapi penahanan itu tidak tercatat sebagai assignment dan mudah kedaluwarsa berbulan-bulan.",
+    "assign": "Assignment GitHub hampir tidak dipakai: hanya #1686 yang memiliki event ASSIGNED (Keats → leotsarev, setelah leotsarev meminta sendiri), dan #2618 menyisakan assignee kshitijaucharmal tanpa event assignment di timeline yang terambil. Klaim yang disetujui Keats secara lisan ('Go for it @deeferentleeg', #2360) tetap tidak menghasilkan event ASSIGNED. Artinya assignment bukan syarat dan bukan perlindungan: PR orang lain tetap bisa menyalip (clarfonthey #2606 menyalip ta-nishq #2601 di #2565 yang sama-sama tidak di-assign).",
+    "pr": "Jalur masuknya adalah membuka PR yang terhubung ke issue (Fixes/Closes #N atau teks 'For #N'), sering tanpa klaim sebelumnya; PR pertama yang dapat di-merge dan dipertahankanlah yang menang, bukan yang pertama mengklaim. Template PR berulang kali menekankan diskusi fitur dulu di forum Discourse dan, dari thread, PR sebaiknya ke branch `next` ('You would need to do it on the next branch' — Keats ke lazaroofarrill, #1991; PR #2400 yang outdated disebut Keats sebagai alasan tidak memakai pendekatan lama di #2360). Kegagalan lazimnya berupa PR closed tanpa merge setelah disalip versi lebih kecil/lebih baru (#2601→#2606, #2630→#2748 oleh orang yang sama di #515), PR ganda yang keduanya mati (#2786/#2787 ISSOtm; #3170/#3187 untuk #3167), atau PR yang menggantung bertahun-tahun hingga issue ditutup karena fiturnya dihapus/diselesaikan di jalur lain. Core self-merge (author == merged_by, didominasi Keats sebagai merger) dikecualikan dari klaim sukses.",
+    "close": "Issue hampir selalu ditutup manusia, dominan Keats, dan sering jauh setelah PR penyelesaian di-merge: sapuan 2026-08-05 menutup #2055, #2071, #2239, #1991, #2565, #2618, #3167 dengan catatan pendek seperti 'Fixed a while ago' atau 'Shortcodes don't exist anymore'; #1112 ditutup 2026-08-05 dengan 'We should be roughly ok' padahal PR #1272 sudah merge 2020. Sebaliknya PR yang merge tidak selalu menutup issue otomatis (#2850 merge, issue #2837 baru ditutup berbulan kemudian setelah Bogay bertanya). Ada juga penutupan non-resolusi: reporter menutup sendiri (#2246 oleh pelapor setelah Keats bilang 'never supported'; #2847 oleh senekor/reporter-fix-nya sendiri) dan #311 ditutup reporter demi issue #365 yang tidak pernah terwujud. Jadi close ≠ merged pada waktu yang sama; newcomer perlu mengecek merged_by dan kadang mem-ping penutupan secara eksplisit."
+  },
+  "successful_claims": [
+    {
+      "author_login": "deeferentleeg",
+      "quote": "I'd like to work on this issue if no one else is currently picking it up",
+      "issue_number": 2360,
+      "issue_url": "https://github.com/getzola/zola/issues/2360",
+      "pr_number": 3220,
+      "pr_url": "https://github.com/getzola/zola/pull/3220"
+    },
+    {
+      "author_login": "Raymi306",
+      "quote": "I will work on this one.",
+      "issue_number": 1925,
+      "issue_url": "https://github.com/getzola/zola/issues/1925",
+      "pr_number": 2209,
+      "pr_url": "https://github.com/getzola/zola/pull/2209"
+    },
+    {
+      "author_login": "Raymi306",
+      "quote": "If there is still interest in supporting these timestamps I can take a stab at it",
+      "issue_number": 2071,
+      "issue_url": "https://github.com/getzola/zola/issues/2071",
+      "pr_number": 2208,
+      "pr_url": "https://github.com/getzola/zola/pull/2208"
+    },
+    {
+      "author_login": "lazaroofarrill",
+      "quote": "I went ahead and added an allowed_missing for the function.",
+      "issue_number": 1991,
+      "issue_url": "https://github.com/getzola/zola/issues/1991",
+      "pr_number": 3153,
+      "pr_url": "https://github.com/getzola/zola/pull/3153"
+    },
+    {
+      "author_login": "ekse",
+      "quote": "I have opened a pull request to update the documentation.",
+      "issue_number": 3103,
+      "issue_url": "https://github.com/getzola/zola/issues/3103",
+      "pr_number": 3135,
+      "pr_url": "https://github.com/getzola/zola/pull/3135"
+    },
+    {
+      "author_login": "iamorphen",
+      "quote": "When I next have time I'll see how clean I can make it.",
+      "issue_number": 2077,
+      "issue_url": "https://github.com/getzola/zola/issues/2077",
+      "pr_number": 2503,
+      "pr_url": "https://github.com/getzola/zola/pull/2503"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "ta-nishq",
+      "quote": "Working on this",
+      "issue_number": 2565,
+      "issue_url": "https://github.com/getzola/zola/issues/2565",
+      "outcome": "PR #2601 ditutup tanpa merge; ia sendiri menulis 'Better fix by @clarfonthey -> #2606', dan PR clarfonthey #2606 yang di-merge Keats (supersedes #2601)."
+    },
+    {
+      "author_login": "ISSOtm",
+      "quote": "I have written a tentative fix in #2787; let me know what you think.",
+      "issue_number": 2618,
+      "issue_url": "https://github.com/getzola/zola/issues/2618",
+      "outcome": "PR #2786 dan #2787 keduanya closed tanpa merge; issue akhirnya ditutup Keats 2026-08-05 dengan 'Shortcodes don't exist anymore', tanpa PR ISSOtm yang land."
+    },
+    {
+      "author_login": "Kidsan",
+      "quote": "I would like to have a go at this but I'm not sure what approach to take",
+      "issue_number": 2077,
+      "issue_url": "https://github.com/getzola/zola/issues/2077",
+      "outcome": "Tidak ada PR darinya; diskusi pendekatan berhenti di 2023, lalu iamorphen yang mengerjakan dan PR #2503 miliknya di-merge Keats pada 2024."
+    },
+    {
+      "author_login": "Jieiku",
+      "quote": "I am still new to rust but could give it a try",
+      "issue_number": 1991,
+      "issue_url": "https://github.com/getzola/zola/issues/1991",
+      "outcome": "Beberapa bulan kemudian ia mengaku 'have not had time to try myself'; issue baru selesai lewat PR lazaroofarrill #3153 bertahun-tahun kemudian."
+    },
+    {
+      "author_login": "pqcfox",
+      "quote": "I can give this a shot, if this is still available?",
+      "issue_number": 1991,
+      "issue_url": "https://github.com/getzola/zola/issues/1991",
+      "outcome": "Tidak ada PR darinya; Keats menunda dengan 'I'll focus on releasing 0.17... maybe it's not that important', dan ia tidak muncul lagi di thread."
+    },
+    {
+      "author_login": "creikey",
+      "quote": "I will be more than willing to implement this once I am done with my current project.",
+      "issue_number": 515,
+      "issue_url": "https://github.com/getzola/zola/issues/515",
+      "outcome": "Ia kemudian menyatakan terlalu sibuk dan 'unlikely I'll start working on this in the near future'; tidak ada PR darinya, isu nested shortcodes baru diselesaikan lewat rangkaian PR orang lain hingga #2748 (2024)."
+    },
+    {
+      "author_login": "leotsarev",
+      "quote": "and please assign this issue to me",
+      "issue_number": 1686,
+      "issue_url": "https://github.com/getzola/zola/issues/1686",
+      "outcome": "Satu-satunya assignment formal di sampel (Keats meng-assign beberapa menit kemudian), tetapi PR #1987 miliknya closed tanpa merge dan ia gagal compile static-CRT; issue ditutup setelah codgician menambahkan Zola ke winget-pkgs (PR eksternal microsoft/winget-pkgs#106744), bukan lewat PR-nya."
+    },
+    {
+      "author_login": "argon17",
+      "quote": "I'd like to work on this as my first issue.",
+      "issue_number": 2360,
+      "issue_url": "https://github.com/getzola/zola/issues/2360",
+      "outcome": "Ia memposting observasi teknis dan Keats menyetujui arahnya, tetapi tidak membuka PR selama berbulan-bulan; Keats akhirnya memberi jalan ke deeferentleeg ('Go for it @deeferentleeg') yang PR #3220-nya di-merge."
+    }
+  ],
+  "steps": [
+    "Sebelum menulis kode, komentar klaim yang menyebut @Keats dan tanyakan apakah masih kosong — cek juga PR lama yang tertaut (Keats di #2360 mengarahkan argon17 ke PR outdated #2400) dan apakah ada peminat lain yang masih aktif; klaim yang diam berbulan-bulan akan dilewati ke orang berikut.",
+    "Untuk fitur baru, diskusikan dulu di forum Discourse Zola sesuai peringatan template PR, lalu dalam thread issue sebutkan pendekatan teknis yang akan dipakai dan minta persetujuan arahnya dari Keats persis seperti argon17→deeferentleeg di #2360 dan lazaroofarrill (allow_missing) di #1991 — persetujuan arah inilah gerbang sesungguhnya, bukan assignment.",
+    "Targetkan PR ke branch `next` (kecuali Keats menyetujui master untuk micro-release seperti #2606), pakai 'Fixes #N' eksplisit, dan jaga PR tetap kecil/devourable: PR #2606 menang karena merupakan versi lebih kecil dari #2581/#2601.",
+    "Asumsikan tidak ada reservasi: pantau issue untuk PR pesaing, dan jika PR-mu disalip PR penulis lain (ta-nishq #2601→#2606) atau branch target berubah, respons cepat di thread — PR yang dibiarkan outdated disebut Keats sebagai alasan menolak pendekatan lama.",
+    "Setelah PR di-merge Keats, jangan asumsikan issue tertutup: PR #2850/#2209/#1272 tidak menutup issue-nya saat merge; tulis komentar penutup yang menautkan PR merge (pola Bogay di #2837, csditchfield di #1925, ccjmne di #2077) agar issue tidak menggantung bertahun-tahun."
+  ],
+  "caveats": [
+    "Sampel sangat skew ke issue lama yang di-bump serentak: mayoritas issue ditutup Keats pada sapuan 2026-08-05, dan tanggal closed tidak mencerminkan tanggal merge PR penyelesaian; 'updated desc' juga menarik issue 2018-2020 (#311, #515, #1112).",
+    "Label 'beginner' dan 'help wanted' terkena 403 sekunder dan baru diterima setelah backoff retry; hitungan 0 untuk label lain berasal dari respons Search yang berhasil, tetapi union 46 hanya dari 'good first issue' (59) dan 'help wanted' (69) yang mendominasi.",
+    "Status core disimpulkan secara perilaku dari authorAssociation COLLABORATOR dan pola merged_by/closer (Keats); endpoint collaborators tidak dipakai, jadi klasifikasi core bersifat inferensial.",
+    "timeline #515 memuat cross-reference PR #377 yang tidak terambil detailnya lewat repo ini (kemungkinan nomor lintas repo/kolisi) — dikeluarkan dari bukti; beberapa cross-reference issue→issue (bukan PR) juga dicatat tetapi tidak dihitung sebagai PR penyelesaian.",
+    "Beberapa penyelesaian berjalan lewat jalur non-PR-GitHub yang terlihat di thread (#1686 selesai via PR microsoft/winget-pkgs oleh codgician; #3167 selesai karena Keats menyatakan aliases terekspos di 0.23 tanpa PR eksternal yang merge), sehingga ketiadaan PR merged di repo ini tidak selalu berarti gagal total.",
+    "Hanya komentar claim yang dapat diverifikasi verbatim sebagai substring yang memakai slot successful/failed_claims; pemenang senyap tanpa komentar klaim (senekor, sinofp, welpo) sengaja tidak dimasukkan ke successful_claims."
+  ]
+}

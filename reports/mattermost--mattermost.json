@@ -1,0 +1,201 @@
+{
+  "version": 4,
+  "repo": "mattermost/mattermost",
+  "sample_scope": "Labelled (bukan fallback): GitHub Search API via terminal python3 (PAT_GITHUB dari env, tidak dicetak), repo:mattermost/mattermost is:issue is:closed sort=updated order=desc per_page=30/label, pace 2.2s + retry 403 (403 secondary-rate-limit pada 'easy pickings' dan 'help wanted' diatasi dengan backoff lalu berhasil). Total_count: 'good first issue'=1251, 'help wanted'=3773, 'good-first-issue'/'beginner-friendly'/'beginner'/'easy'/'easy pickings'/'first-timers-only'/'starter'=0. Union berlabel dari 30 terbaru per label = 57 issue (>=8) sehingga diambil 20 union terbaru (updated 2026-12-04T10:59:31Z s.d. 2026-12-10T13:44:22Z), bukan fallback closed-overall. Untuk tiap issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED/referenced, assignees, dan detail PR cross-reference; PR yang URL timeline-nya menunjuk repo lain (mattermost-mobile/mattermost-webapp) diverifikasi ulang di repo aslinya karena nomornya bertabrakan dengan nomor PR di monorepo.",
+  "sampled_issue_numbers": [
+    16238,
+    30333,
+    20049,
+    21160,
+    15975,
+    28442,
+    18010,
+    21264,
+    29856,
+    27944,
+    25044,
+    26590,
+    26592,
+    24975,
+    26084,
+    26917,
+    26923,
+    26638,
+    24530,
+    26437
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan: klaim tekstual -> assign formal memang terjadi (32 event ASSIGNED di 20 timeline, dilakukan amyblais/larkox/hanzei/agnivade/marianunez/mickmister), tetapi rantai itu hampir selalu putus sebelum merge: assignee berganti atau diam bertahun-tahun tanpa PR (divineLush #27944, belkhoujaons #25044, tanmaythole #26592, ManishPJha #24975, hossain-sazzad #26923, darkLord19 #26437 — satu komentar klaim, satu assign, nol PR), atau PR pengklaim ditutup tanpa merge / dibiarkan open (gentcod #30333 PR 30345 masih open sejak 2025-02-26 dan amyblais menolak pnaskardev dengan alasan PR itu 'in progress'; TheInvincibleRalph #28442 menutup sendiri 6 PR parsialnya lalu PR konsolidasi 28549 juga closed tanpa merge; vriyashartama/kyeongsoosoo #18010, sk409 #21264, komik966 #15975 semua PR-nya closed merged=false, termasuk yang diverifikasi di repo mobile/webapp lama). Penutup akhir bukan merge melainkan sapuan maintainer: 17 dari 20 issue ditutup hanzei pada 2026-12-04 dengan komentar identik 'We're closing this ticket because the team will handle it internally, so it's no longer open for community contributions', ditambah #20049 ditutup hanzei sebagai resolved via mattermost-server#21049 (bukan PR pelapor doranych #20237 yang closed tanpa merge — satu-satunya reporter-fix parsial di sampel) dan #16238 ditutup hanzei 'per' komentar di PR devmalcevv #40481 yang terverifikasi closed merged=false dua menit setelah issue ditutup. Satu-satunya PR merged di monorepo yang menutup issue sampel adalah PR-first tanpa komentar klaim: shreyanshj10 #40511 untuk #30333 (merged_by BenCookie95, 2026-12-08), setelah klaim gentcod/Mirwinli/willypuzzle gagal; PR merged lain adalah PR cursor[bot] #40643 untuk #28442 (merged_by hanzei, 2026-12-07, setelah issue ditutup internal) yang dikeluarkan sebagai bot/core resolver. Karena itu tidak ada rantai claim->assign->PR merged milik pengklaim non-core yang bersih di sampel, sehingga successful_claims kosong. Bot lain: mattermod adalah reporter pembuat tiket Help Wanted (bukan pengklaim), dan tidak ada bot yang claim/assign.",
+  "how_take": {
+    "claim": "Klaim berupa komentar singkat meminta assign (mis. '@mattermod I would like to work on this issue.' adityasonel #29856; 'can i work on this?' ManishPJha #24975), kadang langsung dijawab maintainer 'All yours!' (larkox) atau ditolak/dialihkan bila ada PR berjalan (amyblais pada pnaskardev #30333 menunjuk PR 30345 gentcod). Klaim tanpa assign cepat tidak mengunci issue: #26590 dan #26917 memperlihatkan antrean pengklaim berganti selama 1-2 tahun.",
+    "assign": "Assign formal tercatat di timeline dan dilakukan orang (amyblais paling sering, juga larkox/hanzei/agnivade/marianunez/mickmister), bukan bot. Assign tidak menjamin penyelesaian dan bisa berpindah (Aryakoste->JaspalSingh1998->artemdev9 pada #26917; vriyashartama->alexpitsikoulis->kyeongsoosoo->prashu0705 pada #18010) atau ditinggal assignee tanpa unassign sampai sapuan penutup.",
+    "pr": "PR harus dibuka cepat dan sebagai satu PR konsolidasi: hanzei menyuruh TheInvincibleRalph menggabungkan PR-PR parsialnya pada #28442 (6 PR ditutupnya sendiri, konsolidasi 28549 tetap tidak merge), dan komik966/sk409 membuka PR terpisah di repo server/webapp/mobile lama untuk satu issue. PR yang hanya 'in progress' bertahun-tahun (gentcod 30345, dgrachev28 30621, AulakhHarsh 34948 — masih open merged=false) menjadi alasan maintainer menolak pengklaim lain.",
+    "close": "Close hampir selalu oleh hanzei (19 event closed di sampel): 17 sapuan internal 2026-12-04, #20049 sebagai resolved via PR repo lama mattermost-server#21049, #16238 per komentar PR 40481; pengecualian #30333 yang ditutup BenCookie95 bersamaan dengan merge PR-first shreyanshj10 #40511. Close karena merge PR pengklaim awal tidak ditemukan di sampel."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "gentcod",
+      "quote": "hello, I am interested in working on this task.",
+      "issue_number": 30333,
+      "issue_url": "https://github.com/mattermost/mattermost/issues/30333",
+      "outcome": "Di-assign amyblais 2025-02-26, PR 30345-nya masih open merged=false saat sampel dibaca; issue akhirnya ditutup BenCookie95 lewat PR-first shreyanshj10 #40511 yang merged 2026-12-08, bukan PR gentcod"
+    },
+    {
+      "author_login": "pnaskardev",
+      "quote": "@amyblais not sure if the current assignee is still working on this can I start working on this",
+      "issue_number": 30333,
+      "issue_url": "https://github.com/mattermost/mattermost/issues/30333",
+      "outcome": "Ditolak amyblais: PR 30345 gentcod disebut sedang in progress; pnaskardev tidak di-assign dan tidak membuka PR yang ter-cross-reference"
+    },
+    {
+      "author_login": "doranych",
+      "quote": "Mattermost-server v6.6. I would like to make PR fixing this",
+      "issue_number": 20049,
+      "issue_url": "https://github.com/mattermost/mattermost/issues/20049",
+      "outcome": "Reporter sekaligus pengklaim (reporter-fix): di-assign amyblais, PR 20237-nya ditutup 2023-07-26 merged=false; issue baru ditutup hanzei 2026-12-07 sebagai resolved via mattermost-server#21049 (form JSON env), bukan via PR doranych"
+    },
+    {
+      "author_login": "babinderrathi",
+      "quote": "I would like to work on this.",
+      "issue_number": 21160,
+      "issue_url": "https://github.com/mattermost/mattermost/issues/21160",
+      "outcome": "Di-assign amyblais 2022-09-30, tidak ada PR sama sekali; issue ditutup hanzei dalam sapuan internal 2026-12-07"
+    },
+    {
+      "author_login": "kishore007k",
+      "quote": "I would like to work on this issue.",
+      "issue_number": 15975,
+      "issue_url": "https://github.com/mattermost/mattermost/issues/15975",
+      "outcome": "Di-assign amyblais 2020-10-20, mundur karena ujian (2021-01-12) lalu issue dibuka lagi untuk orang lain; tidak ada PR merged atas namanya"
+    },
+    {
+      "author_login": "komik966",
+      "quote": "Yes, please assign me to this ticket",
+      "issue_number": 15975,
+      "issue_url": "https://github.com/mattermost/mattermost/issues/15975",
+      "outcome": "Di-assign amyblais 2021-06-03, PR 17749/18140 di monorepo serta PR mobile 5635/webapp 8804 (diverifikasi di repo aslinya) semuanya closed merged=false; unassign diri dan menutup PR-nya 2022-04-05"
+    },
+    {
+      "author_login": "TheInvincibleRalph",
+      "quote": "Hi, @hanzei. I am up for this.",
+      "issue_number": 28442,
+      "issue_url": "https://github.com/mattermost/mattermost/issues/28442",
+      "outcome": "Di-assign hanzei 2024-10-03; 6 PR parsial ditutupnya sendiri atas arahan hanzei, PR konsolidasi 28549 closed merged=false 2026-12-04; issue ditutup internal hanzei, yang merged kemudian PR cursor[bot] #40643 (dieksklusi sebagai bot)"
+    },
+    {
+      "author_login": "vriyashartama",
+      "quote": "Hello, I'm interested to this issue. May i take this up?",
+      "issue_number": 18010,
+      "issue_url": "https://github.com/mattermost/mattermost/issues/18010",
+      "outcome": "Di-assign amyblais 2021-07-27, PR 18013-nya closed merged=false 2022-04-26; kursi assignee berpindah ke alexpitsikoulis, kyeongsoosoo, lalu prashu0705, semuanya tanpa merge"
+    },
+    {
+      "author_login": "kyeongsoosoo",
+      "quote": "@mickmister Can I take this issue?",
+      "issue_number": 18010,
+      "issue_url": "https://github.com/mattermost/mattermost/issues/18010",
+      "outcome": "Di-assign 2023-05-01 (di-assign ulang 2024-02-05); PR 23402 dan 26253 keduanya closed merged=false"
+    },
+    {
+      "author_login": "sk409",
+      "quote": "I would like to work on this issue.",
+      "issue_number": 21264,
+      "issue_url": "https://github.com/mattermost/mattermost/issues/21264",
+      "outcome": "Di-assign amyblais 2022-10-10; PR webapp 11370 (diverifikasi di mattermost-webapp) dan PR monorepo 23382 keduanya closed merged=false; issue ditutup sapuan internal hanzei 2026-12-04"
+    },
+    {
+      "author_login": "adityasonel",
+      "quote": "@mattermod I would like to work on this issue.",
+      "issue_number": 29856,
+      "issue_url": "https://github.com/mattermost/mattermost/issues/29856",
+      "outcome": "Di-assign amyblais 2025-01-15, tidak membuka PR; PR satu-satunya di issue ini milik dgrachev28 #30621 yang masih open merged=false; ditutup sapuan internal hanzei"
+    },
+    {
+      "author_login": "Shayan12456",
+      "quote": "@mattermod i can solve this",
+      "issue_number": 29856,
+      "issue_url": "https://github.com/mattermost/mattermost/issues/29856",
+      "outcome": "Klaim tanpa assign dan tanpa PR; vasilybels menanyakannya 2025-03-31 tanpa kelanjutan dari Shayan12456"
+    },
+    {
+      "author_login": "divineLush",
+      "quote": "@mattermod Hey, can I try this?",
+      "issue_number": 27944,
+      "issue_url": "https://github.com/mattermost/mattermost/issues/27944",
+      "outcome": "Di-assign amyblais 2024-08-15, tidak ada PR; ditutup sapuan internal hanzei 2026-12-04"
+    },
+    {
+      "author_login": "belkhoujaons",
+      "quote": "Hello, i\"m interested in this ticket, I'll be working on it so please assign it to me",
+      "issue_number": 25044,
+      "issue_url": "https://github.com/mattermost/mattermost/issues/25044",
+      "outcome": "Di-assign amyblais 2023-10-20, tidak ada PR; ditutup sapuan internal hanzei 2026-12-04"
+    },
+    {
+      "author_login": "tanmaythole",
+      "quote": "I want to pick this",
+      "issue_number": 26592,
+      "issue_url": "https://github.com/mattermost/mattermost/issues/26592",
+      "outcome": "Di-assign larkox 2024-03-27 setelah komentar 'All yours @tanmaythole !', tidak ada PR; ditutup sapuan internal hanzei"
+    },
+    {
+      "author_login": "VishalB98",
+      "quote": "Hi @hanzei. I have codebase setup and previously contributed. I would like to work on this issue. Could you assign it to me?",
+      "issue_number": 26084,
+      "issue_url": "https://github.com/mattermost/mattermost/issues/26084",
+      "outcome": "Di-assign agnivade 2024-01-31, digantikan arthmis (2025-09-02) yang kemudian meminta dicopot, lalu AulakhHarsh (2025-12-01) yang PR 34948-nya masih open merged=false; ditutup sapuan internal hanzei"
+    },
+    {
+      "author_login": "arthmis",
+      "quote": "@amyblais can I be removed as an assignee. I won't be able to work on this anymore. Thank you",
+      "issue_number": 26084,
+      "issue_url": "https://github.com/mattermost/mattermost/issues/26084",
+      "outcome": "Pengunduran diri eksplisit 2025-10-21 setelah pertanyaan speknya (langkah 4 sorting private channels) dijawab amyblais dengan mengalihkan ke channel Contributors/Developers; tidak ada PR dari arthmis"
+    },
+    {
+      "author_login": "Aryakoste",
+      "quote": "Hello @mattermod @larkox. I would like to work on this issue.",
+      "issue_number": 26917,
+      "issue_url": "https://github.com/mattermost/mattermost/issues/26917",
+      "outcome": "Di-assign larkox 2024-05-03, macet di setup lokal/gradle/react-syntax-highlighter (@larkox menyarankan npm run clean); digantikan JaspalSingh1998 lalu artemdev9, tetap tanpa PR; ditutup sapuan internal hanzei"
+    },
+    {
+      "author_login": "pranavkasula",
+      "quote": "Hi I am interested in solving this issue, can I get it assigned to me?",
+      "issue_number": 26590,
+      "issue_url": "https://github.com/mattermost/mattermost/issues/26590",
+      "outcome": "Di-assign amyblais 2024-04-02; PR mobile 7923-nya (diverifikasi di mattermost-mobile) masih open merged=false bersama PR quick123-666 9746; pengklaim lain (lopadz, Sudarshan25092007, Rajvardhan-Singh-Rathore yang akhirnya di-assign larkox 2026-06-19) juga tanpa PR merged; ditutup sapuan internal hanzei"
+    },
+    {
+      "author_login": "sp6370",
+      "quote": "Can pick this up?",
+      "issue_number": 24530,
+      "issue_url": "https://github.com/mattermost/mattermost/issues/24530",
+      "outcome": "Di-assign amyblais 2023-09-28, mundur 2023-10-06 untuk fokus good-first-issues dan meminta di-unassign; digantikan ARodriguezHacks tanpa PR; ditutup sapuan internal hanzei"
+    },
+    {
+      "author_login": "hossain-sazzad",
+      "quote": "I want to work on this",
+      "issue_number": 26923,
+      "issue_url": "https://github.com/mattermost/mattermost/issues/26923",
+      "outcome": "Di-assign amyblais 2024-06-10, tidak ada PR; ditutup sapuan internal hanzei 2026-12-04"
+    }
+  ],
+  "steps": [
+    "Cek dulu nasib label Help Wanted per Desember 2026: 17 issue sampel ditutup hanzei dengan alasan 'team will handle it internally' dan hanzei pada #15975 menyatakan tim 'move away from GitHub as a tracker for Help Wanted tickets' menuju tracker internal/Jira (tiket MM-xxxxx yang dirujuk mickmister/hanzei, mis. MM-31208 pada #16238) — verifikasi issue target masih terbuka untuk komunitas dan bukan bagian sapuan itu sebelum klaim.",
+    "Klaim lewat komentar singkat ke maintainer yang terlihat meng-assign di repo ini (amyblais/larkox/hanzei; contoh respons 'All yours!' larkox pada #26592/#26917 atau haardikdharma10 pada #18010) dan tunggu event ASSIGNED di timeline; tanpa event itu kursi bisa berpindah ke pengklaim berikutnya seperti antrean #26590/#26917.",
+    "Buka PR segera setelah di-assign dan tautkan 'Fixes #<issue>': sampel didominasi assignee tanpa PR bertahun-tahun (27944, 25044, 26592, 26923) dan PR open yang menggantung justru dipakai amyblais untuk menolak pengklaim lain (#30333), jadi PR awal yang bisa direview lebih menentukan daripada komentar klaim.",
+    "Kirim satu PR konsolidasi server+webapp/mobile dalam monorepo, bukan PR parsial per-layar: hanzei meminta TheInvincibleRalph (#28442) menggabungkan 6 PR-nya, dan PR repo lama mattermost-server/webapp/mobile untuk #15975/#21264/#26590 tidak ter-merge di repo aslinya — cek repo target dari html_url cross-reference, bukan dari nomor PR saja.",
+    "Hindari noise formatter dan siapkan konteks reviewer: TheInvincibleRalph sendiri menandai perubahan tak terkait VS Code formatter di admin_definition.tsx (#28442), sedangkan komik966/sk409 yang aktif bertanya soal spek ke esethna/hmhealey/matthewbirtch di issue tetap gagal karena PR-nya tidak selesai — diskusi spek di issue/channel Contributors (community.mattermost.com/core/channels/tickets, disebut di badan tiket) tidak menggantikan PR yang tuntas.",
+    "Awasi komentar penutup core: penutupan sampel dilakukan hanzei/BenCookie95, termasuk penutupan 'per' komentar di PR (#16238) dan merge oleh maintainer non-author (BenCookie95 me-merge PR-first shreyanshj10 #40511 pada #30333) — respons cepat terhadap review maintainer, bukan sekadar assign, yang membedakan PR yang merged."
+  ],
+  "caveats": [
+    "Bias sampel akibat sapuan penutupan: 20 union terbaru berlabel semuanya updated/muncul sebagai closed pada gelombang 2026-12-04 s.d. 2026-12-10 (sapuan internal hanzei + dua penutupan lain), sehingga pola 'assign lalu ditutup internal' mendominasi secara artifisial; jangan generalisasi tanpa membaca caveat ini — klaim ini hanya soal sampel labelled terbaru itu.",
+    "PR cross-reference yang html_url-nya menunjuk mattermost-mobile/mattermost-webapp (mis. #26590: 7923/9625/9746; #15975: 5635/8804/10285; #21264: 11370) tidak dapat divalidasi dari endpoint pulls mattermost/mattermost karena nomornya bertabrakan dengan PR monorepo lain (endpoint itu mengembalikan PR tak terkait); ketiganya diverifikasi ulang di repo asal dan semuanya closed/open merged=false, kecuali catatan bahwa 9625 versi monorepo yang merged milik grundleborg adalah tabrakan nomor, bukan PR issue ini.",
+    "successful_claims kosong bukan berarti tidak ada PR eksternal yang merged: shreyanshj10 #40511 merged oleh BenCookie95 untuk #30333 tetapi shreyanshj10 tidak pernah berkomentar klaim di issue itu (PR-first), dan cursor[bot] #40643 merged oleh hanzei untuk #28442 tetapi bot; keduanya dikeluarkan sesuai aturan tugas (tanpa kutipan klaim / bot-core resolver).",
+    "Issue #16238 ditutup hanzei mengutip komentar di PR devmalcevv #40481, tetapi PR itu terverifikasi di API sebagai closed merged=false (2026-12-10T13:46:28Z, dua menit setelah issue closed); laporan mencatat ketidakselarasan ini apa adanya dan tidak menghitungnya sebagai merge.",
+    "Kutipan failed_claims adalah sub-string verbatim dari komentar pengklaim pada issue terkait (dipotong <=160 karakter, whitespace ternormalisasi saat validasi); outcome diringkas dari timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees akhir, dan status merged PR yang dibaca, bukan dari pencarian kata kunci.",
+    "Label 'easy pickings' dan 'help wanted' sempat terkena 403 secondary rate limit; setelah retry ber-backoff keduanya terverifikasi (easy pickings=0, help wanted=3773) sehingga tidak ada label yang tidak terverifikasi pada akhirnya."
+  ]
+}

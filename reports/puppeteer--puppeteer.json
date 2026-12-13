@@ -1,0 +1,174 @@
+{
+  "version": 4,
+  "repo": "puppeteer/puppeteer",
+  "sample_scope": "Closed issues labelled 'good first issue' (newest 20 by updated desc via Search API). Other beginner labels searched (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted) returned 0; labelled count was 30 unique, so no overall-closed fallback was needed. Per issue: all comments, timeline (assigned/cross-referenced/closed), assignees, and cross-referenced PR details were fetched; closing PRs mentioned only in comments (#14616, #14337, #14128, #14129, #15045) were fetched additionally.",
+  "sampled_issue_numbers": [
+    11303,
+    13083,
+    5505,
+    12631,
+    10160,
+    11518,
+    13371,
+    14080,
+    13912,
+    13937,
+    13625,
+    13678,
+    13705,
+    2685,
+    13037,
+    13515,
+    13238,
+    13084,
+    2996,
+    11037
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan: klaim verbal di komentar, bukan assignment GitHub. Dua maintainer yang berulang membalas adalah Lightning00Blade dan OrKoN dengan persetujuan sangat singkat untuk membuka PR, misalnya 'Feel free to submit a PR and I am happy to review the change.' (#11303, chiefkana) dan 'Happy to review a PR.' (#13238, satyamkale27); satyamkale27 kemudian PR #13277-nya di-merge OrKoN. Hampir semua issue sampel berakhir dengan assignees kosong; event 'assigned' yang ada justru pada core sendiri (OrKoN meng-assign dirinya di #12631 lalu unassign, dan di #13083 di-assign pada menit yang sama dengan penutupan oleh PR core-nya #15045). Jadi assignment formal bukan mekanisme take-issue, dan klaim lisan tidak mengunci issue: chiefkana (#11303) tidak membuat PR dan issue diselesaikan jmolz lewat PR #15075 setelah maintainer mengarahkan bentuk API dari LaunchOptions.locale ke page-level emulateLocale; bablukup (#12631) dijawab OrKoN 'yeah, this task is available' tetapi tidak ada PR darinya dan issue ditutup Lightning00Blade dengan alasan dokumentasi sudah lengkap; uzairabid1 (#13083) diarahkan ke install.ts tetapi delapan PR eksternal (termasuk #13356, #14716, #14765, #14813, #14863, #15012, #15020) semuanya closed tanpa merge dan issue ditutup PR core OrKoN #15045. Jalur sukses eksternal adalah klaim singkat + PR ke main yang direview dan di-merge maintainer: jmolz #11303->PR15075 (merge Lightning00Blade), NasehFaraj #5505->PR14756 (di-merge zyzyzyryxy tanpa balasan maintainer sebelumnya), ishaan1091 #13625->PR13683 (merge Lightning00Blade setelah follow-up), satyamkale27 #13238->PR13277. Ada juga sukses PR-first tanpa klaim di issue: soumyakantamitra #13937 membuat PR #13940 (closed tanpa merge, mengedit website/versioned_docs) lalu PR #13947 yang di-merge OrKoN; dan reporter-fix: tukusejssirs (#13515) mengusulkan desain paperFormats cm/in, maintainer menyetujui, lalu PR #13516-nya di-merge di hari yang sama; emilefokkema sebagai reporter #13084 menyelesaikan sendiri lewat PR #13231 setelah PR ritk20 #13111 closed tanpa merge. Kegagalan lazim berupa PR eksternal yang tidak di-merge lalu digantikan PR core: kingpranav21 #14080 (PR14128/14129 closed tanpa merge, ditutup PR core Lightning00Blade #14252) dan jonhermansen #13037 (PR13612 closed tanpa merge pada hari PR core #13658 di-merge dan menutup issue). Issue yang ditutup core sendiri tanpa klaim eksternal yang berhasil dikeluarkan dari daftar sukses: #10160 dan #11518/#13371 (PR Jules yang dimulai Lightning00Blade, sebagian self-merge), #13083, #13037, #14080, #11037 (OrKoN). Bot berperan menutup tanpa resolusi: github-actions[bot] menutup #13912 sebagai unconfirmed setelah stale, stale[bot] menandai #5505/#11037; #2996 ditutup Lightning00Blade pada 2024 dengan alasan sudah ditangani @puppeteer/browsers / issue #12583, bukan oleh PR dari pengklaim bdurrani (2018).",
+  "how_take": {
+    "claim": "Komentar singkat menyatakan ingin mengerjakan dan, untuk issue API/fitur, minta konfirmasi bentuk solusi ke maintainer (Lightning00Blade/OrKoN) sebelum coding: jmolz #11303 minta konfirmasi LaunchOptions.locale vs page-level sebelum PR; ishaan1091 #13625 menanyakan dugaan perubahan DisposableStack dulu; tukusejssirs #13515 mengusulkan tipe paperFormats cm/in dan maintainer menyetujui. Untuk banyak issue maintainer tidak membalas sama sekali sebelum PR (NasehFaraj #5505) atau tidak ada klaim sama sekali (soumyakantamitra #13937).",
+    "assign": "Hampir tidak pernah ada assignment GitHub kepada kontributor eksternal pada sampel ini. Persetujuan lisan maintainer ('Happy to review a PR', 'this task is available') tidak disertai event assigned, assignees tetap kosong, dan tidak menghalangi orang lain/core mengambil alih (#11303 chiefkana->jmolz, #12631 bablukup->ditutup core). Event assigned yang tercatat adalah core meng-assign dirinya sendiri (#12631 OrKoN, lalu unassigned; #13083 OrKoN sesaat sebelum close).",
+    "pr": "Buka PR dari fork ke repo puppeteer/puppeteer branch main (bukan PR fork-ke-fork sendiri seperti kesalahan awal madhuradivekar di #13678 yang ditegur Lightning00Blade), tautkan Fixes/Closes #issue, dan iterasi dengan maintainer yang sama yang memberi arahan desain. PR di-merge oleh Lightning00Blade/OrKoN (pada #5505 oleh zyzyzyryxy); PR eksternal yang tidak searah arahan atau hanya mengedit hasil generate cenderung closed tanpa merge lalu digantikan PR core (#13940 vs #13947, #13612 vs #13658, #14128/#14129 vs #14252).",
+    "close": "Issue tertutup otomatis oleh merge PR eksternal yang menyebut Closes/Fixes, atau ditutup manual maintainer dengan komentar 'Closed by <PR>' / 'Fixed by <PR>' (#13083 oleh PR15045 core, #11518 oleh PR14616 core, #13678 oleh PR13703). Penutupan tanpa PR juga terjadi: bot stale/unconfirmed (#13912 oleh github-actions[bot]) dan close manual core karena sudah tercakup di tempat lain (#2996 dirujuk ke #12583, #12631 dinyatakan dokumentasi sudah lengkap)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "jmolz",
+      "quote": "I’d like to help with this if it’s still open.",
+      "issue_number": 11303,
+      "issue_url": "https://github.com/puppeteer/puppeteer/issues/11303",
+      "pr_number": 15075,
+      "pr_url": "https://github.com/puppeteer/puppeteer/pull/15075"
+    },
+    {
+      "author_login": "NasehFaraj",
+      "quote": "Hi everyone, I would love to pick this up as my first contribution to this project!",
+      "issue_number": 5505,
+      "issue_url": "https://github.com/puppeteer/puppeteer/issues/5505",
+      "pr_number": 14756,
+      "pr_url": "https://github.com/puppeteer/puppeteer/pull/14756"
+    },
+    {
+      "author_login": "ishaan1091",
+      "quote": "Hey team / @Lightning00Blade , I would like to work on this issue.",
+      "issue_number": 13625,
+      "issue_url": "https://github.com/puppeteer/puppeteer/issues/13625",
+      "pr_number": 13683,
+      "pr_url": "https://github.com/puppeteer/puppeteer/pull/13683"
+    },
+    {
+      "author_login": "satyamkale27",
+      "quote": "I want to work on this issue please assign it to me.",
+      "issue_number": 13238,
+      "issue_url": "https://github.com/puppeteer/puppeteer/issues/13238",
+      "pr_number": 13277,
+      "pr_url": "https://github.com/puppeteer/puppeteer/pull/13277"
+    },
+    {
+      "author_login": "tukusejssirs",
+      "quote": "I have opened PR #13516.",
+      "issue_number": 13515,
+      "issue_url": "https://github.com/puppeteer/puppeteer/issues/13515",
+      "pr_number": 13516,
+      "pr_url": "https://github.com/puppeteer/puppeteer/pull/13516"
+    },
+    {
+      "author_login": "madhuradivekar",
+      "quote": "@Lightning00Blade - Thank you for the response. Have created new PR https://github.com/puppeteer/puppeteer/pull/13703",
+      "issue_number": 13678,
+      "issue_url": "https://github.com/puppeteer/puppeteer/issues/13678",
+      "pr_number": 13703,
+      "pr_url": "https://github.com/puppeteer/puppeteer/pull/13703"
+    },
+    {
+      "author_login": "gueejla",
+      "quote": "@shion2333 @Lightning00Blade  Please review my PR when you get a chance, thank you!",
+      "issue_number": 13705,
+      "issue_url": "https://github.com/puppeteer/puppeteer/issues/13705",
+      "pr_number": 13724,
+      "pr_url": "https://github.com/puppeteer/puppeteer/pull/13724"
+    },
+    {
+      "author_login": "kaveet",
+      "quote": "@aslushnikov Ready for your review, thanks!",
+      "issue_number": 2685,
+      "issue_url": "https://github.com/puppeteer/puppeteer/issues/2685",
+      "pr_number": 2821,
+      "pr_url": "https://github.com/puppeteer/puppeteer/pull/2821"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "chiefkana",
+      "quote": "Hi, if this one is open, I would love to be of help!",
+      "issue_number": 11303,
+      "issue_url": "https://github.com/puppeteer/puppeteer/issues/11303",
+      "outcome": "Maintainer mempersilakan PR, tetapi tidak ada PR dari chiefkana di timeline; issue kemudian diselesaikan jmolz lewat PR #15075 yang di-merge Lightning00Blade. Klaim sebelumnya szy1840 (PR #14753) juga closed tanpa merge (disebut jmolz sebagai stale)."
+    },
+    {
+      "author_login": "uzairabid1",
+      "quote": "I would like to work on this issue, took a quick look at the `makeProgressCallback()` in CLI.js I think we can add a condition there to log this info!",
+      "issue_number": 13083,
+      "issue_url": "https://github.com/puppeteer/puppeteer/issues/13083",
+      "outcome": "Diarahkan maintainer ke packages/browsers/src/install.ts, tidak ada PR darinya; delapan PR eksternal tentang unpacking indicator semuanya closed tanpa merge dan issue ditutup PR core OrKoN #15045."
+    },
+    {
+      "author_login": "aarishshahmohsin",
+      "quote": "Can I be assigned this issue?",
+      "issue_number": 11518,
+      "issue_url": "https://github.com/puppeteer/puppeteer/issues/11518",
+      "outcome": "Tidak ada balasan maintainer, tidak ada assignment, tidak ada PR; diskusi berlanjut tanpa hasil dan issue akhirnya ditutup PR core Lightning00Blade #14616 (dibuat via Jules) pada 2026."
+    },
+    {
+      "author_login": "bablukup",
+      "quote": "Hi, I’d like to work on this issue.",
+      "issue_number": 12631,
+      "issue_url": "https://github.com/puppeteer/puppeteer/issues/12631",
+      "outcome": "OrKoN menjawab task tersedia, tetapi tidak ada assignment dan tidak ada PR dari bablukup; issue ditutup Lightning00Blade dengan alasan semua tempat sudah terdokumentasi. Klaim serupa bablukup di #13371 juga tidak berujung PR darinya (diselesaikan PR core #14337)."
+    },
+    {
+      "author_login": "lballard625015",
+      "quote": "Can I work on this one?",
+      "issue_number": 13084,
+      "issue_url": "https://github.com/puppeteer/puppeteer/issues/13084",
+      "outcome": "Tidak ada PR darinya dan tidak ada assignment; PR ritk20 #13111 closed tanpa merge, issue diselesaikan reporter emilefokkema sendiri lewat PR #13231 yang di-merge OrKoN."
+    },
+    {
+      "author_login": "kingpranav21",
+      "quote": "Solved :\n1)  first issue here : https://github.com/puppeteer/puppeteer/pull/14128\n2) second one here : https://github.com/puppeteer/puppeteer/pull/14129",
+      "issue_number": 14080,
+      "issue_url": "https://github.com/puppeteer/puppeteer/issues/14080",
+      "outcome": "Kedua PR eksternal closed tanpa merge; issue ditutup PR core Lightning00Blade #14252 yang menutup #14128, #14129, dan #14080 sekaligus."
+    },
+    {
+      "author_login": "jonhermansen",
+      "quote": "I took a pass at implementing this, but I couldn't find a simple way to work with yargs to extract the additional arguments.",
+      "issue_number": 13037,
+      "issue_url": "https://github.com/puppeteer/puppeteer/issues/13037",
+      "outcome": "PR #13612 darinya closed tanpa merge di hari yang sama saat PR core Lightning00Blade #13658 di-merge dan menutup issue (Closes #13612, #13037)."
+    },
+    {
+      "author_login": "bdurrani",
+      "quote": "@aslushnikov Do you mind if I take a stab at this? can you give me some pointers on were would be a good place to start? Thanks",
+      "issue_number": 2996,
+      "issue_url": "https://github.com/puppeteer/puppeteer/issues/2996",
+      "outcome": "Diskusi berhenti setelah pertanyaan desain os.arch(); tidak ada PR. Issue ditutup Lightning00Blade pada 2024 dengan alasan sudah ditangani @puppeteer/browsers dan dirujuk ke issue #12583."
+    }
+  ],
+  "steps": [
+    "Konfirmasi bentuk API/solusi ke Lightning00Blade atau OrKoN di issue sebelum coding untuk fitur/API: pada #11303 maintainer menolak arah LaunchOptions.locale dan mengarahkan page-level page.emulateLocale() yang cocok dengan Emulation.setLocaleOverride CDP/BiDi; pada #13515 maintainer menyetujui paperFormats terpisah per unit cm/in di packages/puppeteer-core/src/common/util.ts; pada #13625 maintainer mengonfirmasi dugaan ishaan1091 tentang pengumpulan error DisposableStack. Klaim tanpa konfirmasi bentuk berisiko PR tidak di-merge.",
+    "Buka PR dari fork langsung ke puppeteer/puppeteer:main dengan 'Fixes/Closes #<issue>' di body. Jangan membuka PR di fork sendiri: madhuradivekar (#13678) awalnya PR di fork pribadinya sehingga tidak diperhatikan maintainer dan harus membuka ulang sebagai PR #13703 ke repo ini. jmolz menyebut PR pendahulunya #14994 withdrawn karena Google CLA blocker, jadi siapkan penyelesaian CLA bila diminta saat PR dibuka.",
+    "Untuk dokumentasi/TSDoc, edit sumber TSDoc di packages/puppeteer-core/src/api/*.ts lalu jalankan npm run docs (pola #13683, dan arahan eksplisit Lightning00Blade di #13678 untuk api/Frame.ts). Jangan edit website/versioned_docs/versioned_*/: PR soumyakantamitra #13940 yang mengedit versioned_docs/version-24.10.1 closed tanpa merge dan diganti PR #13947 dari sumber yang benar. Untuk contoh TSDoc terkait #11037, verifikasi dengan npm run doctest seperti diarahkan OrKoN.",
+    "Untuk @puppeteer/browsers (CLI install/launch), ikuti pola progress-reporting yang sudah ada: Lightning00Blade mengarahkan uzairabid1 (#13083) ke makeProgressCallback()/downloadProgressCallback dan install.ts, dan OrKoN pada #10160 mengimplementasikan flag --format untuk output install. Tetap antisipasi bahwa PR eksternal di area ini berulang kali tidak di-merge dan digantikan implementasi core (#13037 PR13612->core PR13658; #13083 delapan PR eksternal->core PR15045), jadi samakan desain dengan arahan maintainer sebelum membuka PR.",
+    "Pertahankan PR sampai di-merge maintainer: sukses datang setelah follow-up eksplisit (ishaan1091 dua kali meminta review #13683; jmolz membuka #15075 di hari sama setelah arahan API; tukusejssirs membuka #13516 beberapa jam setelah desain disetujui dan di-merge hari yang sama). Merge dan penutupan issue dilakukan Lightning00Blade/OrKoN, bukan oleh pengklaim."
+  ],
+  "caveats": [
+    "Sampel efektif hanya label 'good first issue': delapan label beginner lain yang dicari menghasilkan 0 issue closed, dan tidak ada fallback overall-closed karena jumlah labelled unik = 30 (>=8). Seluruh 20 issue sampel membawa label itu, mayoritas juga P3/feature/documentation/@puppeteer/browsers.",
+    "successful_claims hanya memuat kontributor eksternal yang PR-nya terverifikasi merged_at terisi dan yang jejak klaim/pengumumannya ada sebagai komentar di issue. Sukses tanpa komentar klaim dikeluarkan dari daftar meski berhasil: soumyakantamitra #13937 (PR #13947 merged, nol komentar di issue) dan reporter-fix emilefokkema #13084 (PR #13231 merged oleh OrKoN, tanpa komentar klaim).",
+    "Core self-merge dan resolusi oleh core dikeluarkan dari successful_claims: Lightning00Blade (#10160 PR14657 via Jules self-merge, #13371 PR14337 self-merge, #14080 PR14252 self-merge, #13037 PR13658 self-merge, #11518 PR14616 via Jules di-merge OrKoN) dan OrKoN (#13083 PR15045 self-merge, #11037 PR12199). Penutupan #12631 oleh Lightning00Blade tanpa PR penutup terkait di timeline dan penutupan bot #13912 oleh github-actions[bot] juga bukan resolusi pengklaim.",
+    "Dua cross-reference timeline menunjuk PR di repo lain (#3843 di CodeceptJS untuk #11303, #825 di git-warp untuk #13037) dan satu fetch PR keliru untuk cross-ref lintas-repo (#1/#825 pada percobaan awal) diabaikan; klasifikasi hanya memakai PR puppeteer/puppeteer yang terverifikasi. Klaim tentang PR #14753 'closed as stale' dan #14994 'withdrawn karena Google CLA blocker' bersumber dari komentar jmolz di #11303, bukan verifikasi independen atas kedua PR tersebut.",
+    "Batas 'core' disimpulkan dari perilaku merge diamati di sampel (Lightning00Blade, OrKoN, aslushnikov historis, zyzyzyryxy sebagai merger #14756); tidak ada daftar maintainer resmi yang diambil.",
+    "Confidence medium: bukti komentar+timeline+PR lengkap untuk 20 issue, tetapi beberapa closing PR hanya disebut di komentar (diverifikasi dengan fetch tambahan) dan tidak ada pemeriksaan review thread di dalam PR eksternal yang gagal selain status merged/closed."
+  ]
+}

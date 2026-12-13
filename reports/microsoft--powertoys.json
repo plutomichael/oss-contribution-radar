@@ -1,0 +1,77 @@
+{
+  "version": 4,
+  "repo": "microsoft/PowerToys",
+  "sample_scope": "20 issue closed terbaru hasil union Search API label beginner (sort=updated, order=desc): 'good first issue' total_count=51 closed, 'help wanted'=272 closed, good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter semuanya 0; karena union >=8, fallback closed-overall tidak dipakai. Di antara 20 teratas hanya #41922 yang juga berlabel 'Good first issue', sisanya terutama 'Help Wanted'. Semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan PR cross-reference dibaca langsung via REST (pace 2.2 detik, retry 403).",
+  "sampled_issue_numbers": [
+    11383,
+    19287,
+    25063,
+    11810,
+    11812,
+    23724,
+    14863,
+    36491,
+    26513,
+    9313,
+    35061,
+    18406,
+    9324,
+    26586,
+    35713,
+    15970,
+    6151,
+    41922,
+    34304,
+    26760
+  ],
+  "confidence": "medium",
+  "narrative": "Dari 20 sampel, tidak satu pun issue memiliki assignee atau event ASSIGNED, sehingga jalur formal claim->assign tidak pernah terjadi; 'Status-In progress' pada #11383/#25063 bukan assignment. Hanya dua klaim eksplisit yang terlacak sampai PR merged oleh pengklaim non-core, yaitu Dubey404aasutosh pada #11383 (PR #51965 merged oleh moooyo) dan lemonyte pada #23724 (PR #38052 merged oleh shuaiyuanxx, walau CIE LCH yang juga diminta belum ada). Pola dominan justru PR senyap tanpa komentar klaim: Salehnaz #45540/#41922, ruthiesun #42986/#14863, octastylos-pseudodipteros #40164/#36491 setelah htcfreek mempersilakan membuka PR, dan matthudson #50757/#34304 setelah crutkas mengundang PR penyesuaian top bar; keempatnya merged oleh core/collaborator. Sebaliknya PR senyap LE0-Lin #50055 (#25063) dan mwsundberg #38186 (#6151) closed tanpa merge, dan issue-nya ditutup niels9001 dengan alasan lain. Klaim gagal yang eksplisit hanya reginald160 pada #15970 yang tidak membuka PR dan issue-nya ditutup sebagai duplikat #296. Penutupan didominasi satu aktor: niels9001 menutup 16 dari 20 issue dalam sapuan manual Nov-Des 2026, sering berbulan-bulan setelah PR merged (misalnya #23724, #14863, #36491) atau sebagai duplikat/obsolete pasca-porting WPF ke WinUI 3; hanya #11383, #41922, dan #34304 yang tertutup tepat saat PR-nya merged. Tidak ditemukan pola reporter-fix: yang ada reporter menutup issuanya sendiri setelah implementasi dilaporkan (#26760 oleh marnason) dan reporter #25063 mengonfirmasi bug tetapi tetap ditutup resolved. Bot hanya muncul sebagai similar-issues-ai[bot]/github-actions[bot] pada cross-reference/komentar, bukan penutup.",
+  "how_take": {
+    "claim": "Klaim bersifat informal: komentar eksplisit 'I'd like to work on this issue/PR' (Dubey404aasutosh #11383, lemonyte #23724), pengumuman/persetujuan di umbrella contributor #28769 yang muncul sebagai cross-reference pada beberapa PR merged, undangan maintainer di thread ('Feel free to open a PR' htcfreek #36491; 'If you would like to submit a PR adjusting the top bar, happy to push it through' crutkas #34304), atau sama sekali tanpa klaim dengan langsung membuka PR yang mencantumkan Closes di checklist.",
+    "assign": "Tidak ada assignment formal di 20 sampel: 0 assignee aktif dan 0 event ASSIGNED/responded assignment pada timeline yang dibaca; persetujuan maintainer sebatas komentar/verbal, dan label seperti 'Status-In progress' tidak diikuti penugasan.",
+    "pr": "Pengklaim atau kontributor senyap membuka PR terhubung (Closes: #nomor pada checklist) dengan deskripsi wajib ditulis manusia sesuai template repo; PR dinilai lalu di-merge core (moooyo, shuaiyuanxx, zadjii-msft, vanzue, MuyuanMS, LegendaryBlair). PR senyap juga bisa stuck dan closed unmerged (#50055 oleh LE0-Lin, #38186 oleh mwsundberg) tanpa assign atau claim yang menyelamatkannya.",
+    "close": "Dua jalur: (a) tertutup otomatis tepat saat PR merged oleh merger (#11383 oleh moooyo, #41922 oleh MuyuanMS, #34304 oleh LegendaryBlair); (b) dominan, ditutup manual belakangan oleh niels9001 (16/20) dalam sapuan Nov-Des 2026 sebagai completed dengan mengutip PR yang sudah merged/version, duplicate (7 issue), atau obsolete/not_planned pasca WinUI 3 (#11810, #11812), plus satu penutupan oleh reporter sendiri (#26760 oleh marnason)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Dubey404aasutosh",
+      "quote": "I’d like to work on this issue",
+      "issue_number": 11383,
+      "issue_url": "https://github.com/microsoft/PowerToys/issues/11383",
+      "pr_number": 51965,
+      "pr_url": "https://github.com/microsoft/PowerToys/pull/51965"
+    },
+    {
+      "author_login": "lemonyte",
+      "quote": "I'd like to work on a PR for this issue.",
+      "issue_number": 23724,
+      "issue_url": "https://github.com/microsoft/PowerToys/issues/23724",
+      "pr_number": 38052,
+      "pr_url": "https://github.com/microsoft/PowerToys/pull/38052"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "reginald160",
+      "quote": "I want to work on this issue",
+      "issue_number": 15970,
+      "issue_url": "https://github.com/microsoft/PowerToys/issues/15970",
+      "outcome": "Tidak membuka PR dari timeline cross-reference maupun komentar lanjutan; sekitar 10 bulan kemudian niels9001 menutup issue sebagai duplikat #296 (bukan karena PR pengklaim)."
+    },
+    {
+      "author_login": "DepthDeluxe",
+      "quote": "I'm also going to take a look at WPF Triggers to see if they could be used as an alternative here.",
+      "issue_number": 11812,
+      "issue_url": "https://github.com/microsoft/PowerToys/issues/11812",
+      "outcome": "Reporter mengajukan rencana investigasi WPF Triggers tetapi tidak membuka PR; PR cross-reference #16475 milik mshtang adalah pekerjaan lain (export/delete colors) dan issue akhirnya ditutup niels9001 sebagai obsolete/not_planned setelah kode WPF ColorEditorView dihapus dalam porting WinUI #49174."
+    }
+  ],
+  "steps": [
+    "Tulis klaim singkat di issue dengan ruang lingkup persis seperti pola Dubey404aasutosh #11383 (tombol Delete hanya saat history row fokus, tombol i untuk picking, keduanya nonaktif saat mengetik di kotak HEX/RGB) dan jangan menunggu assignment, karena 20/20 sampel tidak memiliki assignee/event ASSIGNED.",
+    "Bila maintainer seperti crutkas (#34304) atau htcfreek (#36491) mempersilakan PR di thread, atau peranmu diumumkan di umbrella #28769, langsung buat PR dengan checklist 'Closes: #nomor' dan bagian Communication yang merujuk undangan/pengumuman itu; deskripsi Summary/Validation harus ditulis manusia sendiri sesuai peringatan keras template PR repo karena maintainer dapat menutup PR yang tampak ditulis AI.",
+    "Untuk Quick Accent, kerjakan set karakter di PowerAccent.Common\\CharacterMappings.cs (pola VI pada #36491/PR #40164 dan ROM pada #26513) dan periksa dulu ketersediaan Unicode per karakter, sesuai catatan noraa-junker pada #41922 bahwa tidak semua huruf subscript/superscript ada di Unicode.",
+    "Untuk Color Picker format baru atau specifier (pola Oklab/Oklch #23724/PR #38052 dan integer 'i' CIELab #14863/PR #42986), pusatkan perubahan pada definisi format/default di ColorFormatHelper.cs dan uji dampak settings.json lama, karena lemonyte/dcog989 melaporkan format baru tidak muncul setelah upgrade sampai settings dihapus/ditambah manual.",
+    "Sebelum membuka PR, verifikasi issue belum duplikat kanonis dan masih terjadi di versi terbaru WinUI 3 (v0.102): tujuh sampel ditutup duplikat oleh niels9001 (#296, #2686, #9073, #10999, #15446, #33100, #34585) dan #11810/#11812 obsolete karena target WPF-nya hilang; cantumkan bukti reproduksi versi terbaru agar tidak tersapu sapuan tutup manual serupa."
+  ],
+  "caveats": "Sampel 'newest 20 updated desc' dari union label beginner didominasi 'Help Wanted' lama yang baru ditutup dalam sapuan manual Nov-Des 2026 (terutama oleh niels9001), sehingga tanggal updated bukan tanggal penyelesaian asli dan pola ini dapat mencerminkan sapuan tutup, bukan aktivitas kontributor harian. Hanya #41922 yang berlabel 'Good first issue' di dalam 20 teratas. Empat PR merged senyap (Salehnaz #45540, ruthiesun #42986, octastylos-pseudodipteros #40164, matthudson #50757) sengaja tidak dimasukkan ke successful_claims karena tidak ada kutipan klaim verbatim dari author di komentar issue; skema sukses karena itu meremehkan jalur 'PR langsung'. Dua PR senyap stuck closed-unmerged (#50055, #38186) dicatat di narrative/how_take, bukan failed_claims, karena pengklaimnya tidak pernah berkomentar klaim. Beberapa PR yang dikutip komentar penutup tetapi tidak ada sebagai cross-reference timeline (#31905 untuk #26513, #39653/#41728 untuk #6151, #50020 untuk #26760) tidak diambil detailnya karena protokol hanya mengambil PR cross-reference; klaim completed untuk issue tersebut bersumber pada komentar penutup. DepthDeluxe adalah reporter #11812 dan kutipannya adalah rencana investigasi, dicatat sebagai klaim lemah/gagal, bukan klaim pengerjaan penuh. Tidak ditemukan reporter-fix maupun bot penutup di sampel ini."
+}

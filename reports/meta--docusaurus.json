@@ -1,0 +1,249 @@
+{
+  "version": 4,
+  "repo": "meta/docusaurus",
+  "sample_scope": "20 issue closed terbaru berdasarkan updated_at hasil pencarian terlabel beginner ('good first issue' dan 8 label lain yang diminta: good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted). Hanya 'good first issue' yang menghasilkan hit (total_count 245); tidak ada fallback ke closed umum karena labelled >= 8. Per issue diambil semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference via GitHub API.",
+  "sampled_issue_numbers": [
+    1208,
+    7991,
+    11253,
+    11086,
+    7667,
+    10748,
+    2410,
+    7818,
+    9197,
+    8568,
+    6185,
+    9639,
+    9465,
+    9239,
+    9194,
+    8887,
+    9181,
+    1169,
+    9110,
+    9098
+  ],
+  "confidence": "medium-high: 20/20 issue dibaca penuh beserta komentar, timeline, dan PR terkait; tetapi urutan 'newest' adalah updated_at sehingga sampel condong ke issue lama yang baru disentuh bot/komentar 2025-2026, dan beberapa keberhasilan bersifat direct-PR tanpa komentar klaim sehingga sengaja tidak dimasukkan ke successful_claims",
+  "narrative": "Pola dominan di sampel ini bukan klaim lalu di-assign, melainkan kirim PR langsung. Hampir semua issue berakhir dengan assignees kosong, timeline ASSIGNED nyaris tidak muncul (hanya #2410 di era awal), dan maintainer berulang kali menegaskan aturan yang sama: di #9239 slorber menulis 'Don't claim: first draft PR gets assigned the issue', di #8887 '(please don't ask to claim the issue, the first draft PR au...' (truncated di komentar aslinya), di #7818 'We don't claim issues here. The first to submit a decent draft' dan di #9194 'just submit a PR directly'. Karena itu komentar klaim ('I would like to work on this') adalah sinyal lemah: ia hanya berhasil bila langsung atau segera diikuti PR yang sesuai scope maintainer (ayan-b #1208 membuka dua PR v1/v2 di hari yang sama; enumura1 #11253, andrmaz #8568, FlorinaPacurar #8887). Banyak klaim berakhir silent dan digantikan orang lain (#7818: heysujal, YashasviChaurasia, Jaya-sys silent/gagal sebelum ZarakiKanzaki dan bharateshwq berhasil pada potongan berbeda; #1169 cyberShaw silent, EricPonvelle yang merge; #9197 caramelmelmel hanya investigasi, Xebec19 yang merge). Kegagalan terbesar bukan teknis melainkan desain yang belum diputuskan maintainer: #7991 (cleanUrls serve) menelan dua PR yang tidak merge dan ditutup not_planned, #7667 (a11y toggle) berputar 2022-2025 lalu ditutup PR core slorber sendiri, dan #9098 PR perluasan thedevwonder ditolak karena scope-nya diperluas melampaui perbaikan sempit yang diminta. Sebaliknya PR direct tanpa klaim yang dikirim segera setelah maintainer membuka jalan sering merge di hari yang sama (#9181, #9110, #9239 oleh qwerzl, #9099 oleh homotechsual), sementara PR yang stuck berbulan-bulan (#9252 dibuka 2023-08, merge 2024-08) tetap bisa menang bila maintainer memang menyetujui arahnya. Kasus yang diselesaikan core sendiri (#6185 oleh Josh-Cena, #9639 oleh Josh-Cena, penutupan #7667 oleh slorber) serta bot/cross-reference lintas-repo dikeluarkan dari hitungan keberhasilan eksternal. Reporter yang memperbaiki sendiri juga muncul: choeqq (#9465) dan homotechsual mengirim PR pertama yang sempit pada #9098 setelah slorber mencatat PR itu sudah ada.",
+  "how_take": {
+    "claim": "Jangan mengandalkan komentar klaim atau meminta assignment: maintainer Docusaurus berulang kali menyatakan issue tidak di-claim ('first draft PR gets assigned the issue', #9239; 'just submit a PR directly', #9194). Klaim hanya masuk akal sebagai pengumuman singkat saat PR sudah siap atau dikirim hari yang sama (ayan-b #1208, enumura1 #11253).",
+    "assign": "Assignment hampir tidak dipakai pada sampel (assignees kosong di semua issue yang diambil; satu-satunya ASSIGNED adalah #2410 tahun 2020 dan orangnya tetap bukan yang mengerjakan). Perlakukan 'siapa membuka draft PR yang layak lebih dulu' sebagai penentu, bukan siapa berkomentar lebih dulu.",
+    "pr": "Buka draft PR langsung begitu scope dari maintainer jelas, dan buktikan lewat Netlify deploy preview / dogfood page situs: slorber menolak membantu tak-lanjut #10748 tanpa 'submit a draft PR and we'll review your attempt ... how it renders in the Netlify preview', dan #9194 secara eksplisit meminta dogfood page agar perilaku slug emoji bisa diverifikasi di deploy preview. Ikuti potongan scope yang tersisa persis seperti di #7818 (description di sidebars.js, _category_.json, dan fallback ke frontmatter doc tertaut), jangan perluas (pelajaran #9098).",
+    "close": "Issue umumnya ditutup maintainer saat PR merge (atau dinyatakan selesai sebagian lalu dibuka lagi, seperti #1208 yang ditutup-buka-ditutup pada hari yang sama untuk v1 lalu v2). Bila PR-mu bukan yang merge padahal issue tertutup, cek apakah itu PR core (penutup #7667 adalah PR slorber #10987) atau PR pengganti orang lain, bukan PR-mu yang hilang."
+  },
+  "successful_claims": [
+    {
+      "author_login": "ayan-b",
+      "quote": "I would like to work on this issue.",
+      "issue_number": 1208,
+      "issue_url": "https://github.com/meta/docusaurus/issues/1208",
+      "pr_number": 3101,
+      "pr_url": "https://github.com/meta/docusaurus/pull/3101"
+    },
+    {
+      "author_login": "enumura1",
+      "quote": "I'd like to work on this issue.",
+      "issue_number": 11253,
+      "issue_url": "https://github.com/meta/docusaurus/issues/11253",
+      "pr_number": 11271,
+      "pr_url": "https://github.com/meta/docusaurus/pull/11271"
+    },
+    {
+      "author_login": "shreedharbhat98",
+      "quote": "I would like to contribute to this issue and this is my first contribution to Docusaurus.",
+      "issue_number": 11086,
+      "issue_url": "https://github.com/meta/docusaurus/issues/11086",
+      "pr_number": 11138,
+      "pr_url": "https://github.com/meta/docusaurus/pull/11138"
+    },
+    {
+      "author_login": "ZarakiKanzaki",
+      "quote": "I would love to contribute to this issue",
+      "issue_number": 7818,
+      "issue_url": "https://github.com/meta/docusaurus/issues/7818",
+      "pr_number": 8236,
+      "pr_url": "https://github.com/meta/docusaurus/pull/8236"
+    },
+    {
+      "author_login": "bharateshwq",
+      "quote": "Hey, i would like to take up this issue.",
+      "issue_number": 7818,
+      "issue_url": "https://github.com/meta/docusaurus/issues/7818",
+      "pr_number": 10324,
+      "pr_url": "https://github.com/meta/docusaurus/pull/10324"
+    },
+    {
+      "author_login": "andrmaz",
+      "quote": "@slorber I'll deal with this",
+      "issue_number": 8568,
+      "issue_url": "https://github.com/meta/docusaurus/issues/8568",
+      "pr_number": 10080,
+      "pr_url": "https://github.com/meta/docusaurus/pull/10080"
+    },
+    {
+      "author_login": "choeqq",
+      "quote": "created a PR for `CI Score` removal:",
+      "issue_number": 9465,
+      "issue_url": "https://github.com/meta/docusaurus/issues/9465",
+      "pr_number": 9542,
+      "pr_url": "https://github.com/meta/docusaurus/pull/9542"
+    },
+    {
+      "author_login": "yosukekato165",
+      "quote": "Please review when you have time.",
+      "issue_number": 9194,
+      "issue_url": "https://github.com/meta/docusaurus/issues/9194",
+      "pr_number": 9202,
+      "pr_url": "https://github.com/meta/docusaurus/pull/9202"
+    },
+    {
+      "author_login": "FlorinaPacurar",
+      "quote": "I would like to work on this if possible",
+      "issue_number": 8887,
+      "issue_url": "https://github.com/meta/docusaurus/issues/8887",
+      "pr_number": 9152,
+      "pr_url": "https://github.com/meta/docusaurus/pull/9152"
+    },
+    {
+      "author_login": "thedevwonder",
+      "quote": "@slorber, I have created a PR",
+      "issue_number": 9181,
+      "issue_url": "https://github.com/meta/docusaurus/issues/9181",
+      "pr_number": 9184,
+      "pr_url": "https://github.com/meta/docusaurus/pull/9184"
+    },
+    {
+      "author_login": "EricPonvelle",
+      "quote": "I created a section on Google Fonts.",
+      "issue_number": 1169,
+      "issue_url": "https://github.com/meta/docusaurus/issues/1169",
+      "pr_number": 1852,
+      "pr_url": "https://github.com/meta/docusaurus/pull/1852"
+    },
+    {
+      "author_login": "thedevwonder",
+      "quote": "@slorber Sending a PR using fs module",
+      "issue_number": 9110,
+      "issue_url": "https://github.com/meta/docusaurus/issues/9110",
+      "pr_number": 9112,
+      "pr_url": "https://github.com/meta/docusaurus/pull/9112"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "rashidmya",
+      "quote": "can I try doing this?",
+      "issue_number": 7991,
+      "issue_url": "https://github.com/meta/docusaurus/issues/7991",
+      "outcome": "Tidak ada PR darinya; dua PR berikutnya oleh ZumiFlores (#10552) dan HD787 (#10842) sama-sama tertutup tanpa merge, issue ditutup not_planned oleh slorber"
+    },
+    {
+      "author_login": "afrinashar",
+      "quote": "I would like to work on this.",
+      "issue_number": 7991,
+      "issue_url": "https://github.com/meta/docusaurus/issues/7991",
+      "outcome": "slorber menjawab sudah ada PR #10552; issue kemudian ditutup not_planned tanpa implementasi"
+    },
+    {
+      "author_login": "noobyogi0010",
+      "quote": "I would like to work on this issue if no one else is already working on it.",
+      "issue_number": 7667,
+      "issue_url": "https://github.com/meta/docusaurus/issues/7667",
+      "outcome": "Dapat izin mencoba dan sempat mengusulkan aria-pressed, tetapi tidak ada PR darinya yang ter-cross-reference; issue akhirnya ditutup lewat PR core slorber #10987 (dikeluarkan dari analisis)"
+    },
+    {
+      "author_login": "aravind0543",
+      "quote": "i would like to work on this .Is there anyone working on it or would you assign it to me",
+      "issue_number": 7667,
+      "issue_url": "https://github.com/meta/docusaurus/issues/7667",
+      "outcome": "Tidak ada PR darinya; issue ditutup lewat PR core slorber #10987 (dikeluarkan dari analisis)"
+    },
+    {
+      "author_login": "Rajvardhan222",
+      "quote": "I want to contribute to this is it still open ?",
+      "issue_number": 10748,
+      "issue_url": "https://github.com/meta/docusaurus/issues/10748",
+      "outcome": "Mengaku sudah mengubah kode tetapi tidak bisa memverifikasi tampilannya dan tidak membuka PR; PR WillBlack403 #10782 yang kemudian merge"
+    },
+    {
+      "author_login": "jsjoeio",
+      "quote": "This one sounds good to me, sure!",
+      "issue_number": 2410,
+      "issue_url": "https://github.com/meta/docusaurus/issues/2410",
+      "outcome": "Pernah di-assign lewat timeline, tetapi tidak ada PR darinya; PR ZachJW34 #2417 yang merge (tanpa komentar klaim yang tercatat)"
+    },
+    {
+      "author_login": "heysujal",
+      "quote": "I want to work on this issue , but I am new to this project.",
+      "issue_number": 7818,
+      "issue_url": "https://github.com/meta/docusaurus/issues/7818",
+      "outcome": "slorber menyarankan membiasakan diri dulu dengan Docusaurus; tidak ada PR darinya, klaim-klaim lain yang silent menyusul"
+    },
+    {
+      "author_login": "YashasviChaurasia",
+      "quote": "I would like to work on this issue.",
+      "issue_number": 7818,
+      "issue_url": "https://github.com/meta/docusaurus/issues/7818",
+      "outcome": "Disetujui slorber ('go ahead then') lalu silent; ZarakiKanzaki yang kemudian mengirim PR #8236 yang merge"
+    },
+    {
+      "author_login": "Jaya-sys",
+      "quote": "Hey can you assign this issue to me?",
+      "issue_number": 7818,
+      "issue_url": "https://github.com/meta/docusaurus/issues/7818",
+      "outcome": "Dijawab ZarakiKanzaki bahwa maintainer tidak lagi mengklaim issue melainkan membuka PR langsung; tidak ada PR darinya"
+    },
+    {
+      "author_login": "caramelmelmel",
+      "quote": "can I take this issue? Is there any prerequisite knowledge to taking this issue?",
+      "issue_number": 9197,
+      "issue_url": "https://github.com/meta/docusaurus/issues/9197",
+      "outcome": "Minta waktu investigasi seminggu, tidak ada PR darinya; Xebec19 mengirim PR langsung #9252 yang merge hampir setahun kemudian"
+    },
+    {
+      "author_login": "cyberShaw",
+      "quote": "I'm interested in contributing, could you provide me with more information?",
+      "issue_number": 1169,
+      "issue_url": "https://github.com/meta/docusaurus/issues/1169",
+      "outcome": "Sempat menyanggupi membuat styling guide dan bertanya lokasi file, tetapi tidak ada PR darinya; EricPonvelle yang merge lewat PR #1852"
+    },
+    {
+      "author_login": "Xebec19",
+      "quote": "I'd like to work on this",
+      "issue_number": 8887,
+      "issue_url": "https://github.com/meta/docusaurus/issues/8887",
+      "outcome": "Klaim datang 2023-08-01, setelah PR FlorinaPacurar #9152 sudah merge 2023-07-28 dan issue ditutup di hari yang sama; dua PR NotHr (#8893/#8894) dan morsko1 (#9147) sebelumnya juga tidak merge"
+    },
+    {
+      "author_login": "thedevwonder",
+      "quote": "I have created a PR for Solution 2",
+      "issue_number": 9098,
+      "issue_url": "https://github.com/meta/docusaurus/issues/9098",
+      "outcome": "PR perluasannya (#9109) ditolak slorber karena scope clsx dianggap berlebihan; yang merge adalah PR sempit homotechsual #9099. Penulis yang sama berhasil di #9181 dan #9110"
+    },
+    {
+      "author_login": "ruchikamuddinagiri",
+      "quote": "Hi, can I take this?",
+      "issue_number": 9465,
+      "issue_url": "https://github.com/meta/docusaurus/issues/9465",
+      "outcome": "slorber menjawab 'yes', tetapi tidak ada PR darinya; reporter choeqq sendiri yang membuka PR #9542 yang merge"
+    }
+  ],
+  "steps": [
+    "Baca seluruh utas sampai komentar maintainer terakhir sebelum menyentuh kode: di sampel ini batas scope final selalu ada di komentar slorber/Josh-Cena (mis. #7818 dipersempit menjadi description pada sidebars.js, _category_.json, dan fallback frontmatter; #9194 diminta dogfood page untuk memverifikasi slug emoji di deploy preview).",
+    "Jangan minta claim/assignment; langsung kirim draft PR. Bukti fail berulang: Jaya-sys ditolak saat meminta assign (#7818), afrinashar diberitahu PR sudah ada (#7991), sedangkan PR hari-yang-sama dari qwerzl (#9239), thedevwonder (#9181, #9110) langsung merge.",
+    "Buktikan hasilmu di Netlify preview / halaman dogfood situs Docusaurus sendiri dan tautkan di PR; tanpa itu maintainer (#10748) tidak akan melanjutkan review, dan #9194 secara eksplisit mensyaratkan dogfood page.",
+    "Jaga PR tetap sesempit rumusan maintainer: perbaikan sempit homotechsual #9099 merge, sedangkan perluasan clsx thedevwonder (#9109, issue sama) ditolak slorber sebagai over-optimizing.",
+    "Untuk issue docs lintas versi, kirim pasangan PR v1+v2 dalam satu kesempatan seperti ayan-b pada #1208 (#3098 dan #3101, keduanya merge hari yang sama); membuka satu versi saja membuat issue dibuka lagi oleh maintainer.",
+    "Hindari issue yang desainnya belum diputuskan (pola #7991 cleanUrls dan #7667 a11y toggle: banyak PR tidak merge bertahun-tahun lalu ditutup not_planned atau oleh PR core); tunggu komentar maintainer yang mengunci API sebelum menulis kode."
+  ],
+  "caveats": [
+    "Urutan sampel adalah updated_at dari Search API; beberapa issue lama (mis. #1208, #1169) masuk karena disentuh cross-reference bot/komentar bertahun-tahun kemudian, dan timeline penuh mengandung noise cross-reference lintas-repo dari era 2026 (coderabbitai/snyk-bot dan PR bernomor kecil dari repo lain) yang disaring secara semantik, bukan regex.",
+    "Core dan self-merge dikeluarkan dari successful_claims: PR Josh-Cena #6216 (penutup #6185) dan #9648 (penutup #9639), serta penutupan #7667 oleh PR slorber #10987 sendiri, tidak dihitung sebagai keberhasilan eksternal.",
+    "Keberhasilan direct-PR tanpa komentar klaim yang dapat dikutip sengaja tidak dimasukkan ke successful_claims agar kutipan tetap berupa klaim/pengumuman penulis di issue; yang terdokumentasi di narasi antara lain ZachJW34 #2417 (issue #2410), WillBlack403 #10782 (issue #10748), Xebec19 #9252 (issue #9197), qwerzl #9309 (issue #9239), dan homotechsual #9099 (issue #9098).",
+    "Pada #11086, PR pertama shreedharbhat98 (#11091) tertutup tanpa merge dan issue ditutup 2025-04-30, sedangkan PR refactor #11138 baru merge 2025-05-15; keberhasilan dicatat pada jalur PR finalnya, bukan PR pertamanya.",
+    "Pada #1169 komentar EricPonvelle menautkan PR #1849 sementara PR yang akhirnya merge untuk v1 adalah #1852; kutipan komentar dipertahankan apa adanya.",
+    "Kutipan komentar slorber pada #8887 terpotong di teks aslinya ('the first draft PR au...'), sehingga hanya artefak teks yang ada yang dikutip di narasi."
+  ]
+}

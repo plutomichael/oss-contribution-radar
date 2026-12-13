@@ -1,0 +1,123 @@
+{
+  "version": 4,
+  "repo": "jina-ai/serve",
+  "sample_scope": "Search API per label (repo:jina-ai/serve is:issue is:closed, sort updated desc, per_page 30, pacing 2.2 detik, retry 403 dengan backoff): 'good first issue'=54, semua label beginner lain (good-first-issue, beginner-friendly, beginner, easy pickings, first-timers-only, starter, help wanted)=0; label 'easy' mengembalikan 0 setelah 3 retry 403 sehingga tidak terverifikasi penuh. Union terlabel=30 (semua dari 'good first issue'), >=8 sehingga tidak ada fallback ke closed overall. Sampel 20 issue teratas dari union yang terambil. Untuk tiap issue dibaca semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees saat ini, dan detail semua PR cross-referenced di repo ini (3632, 3635, 3390, 4023, 3806). Rentang updated sampel: 2021-10-27 s.d. 2022-07-01 (repo lama bernama jina-ai/jina; tautan lama di komentar masih ke jina-ai/jina).",
+  "sampled_issue_numbers": [
+    4462,
+    4457,
+    4479,
+    4480,
+    4458,
+    1161,
+    4456,
+    3643,
+    3538,
+    3645,
+    3641,
+    3656,
+    3642,
+    3644,
+    3378,
+    3149,
+    3647,
+    4008,
+    3661,
+    2827
+  ],
+  "confidence": "low",
+  "narrative": "Dominan dalam sampel ini bukan jalur klaim-assign-PR-merged, melainkan klaim informal lalu penutupan stale oleh bot. Pendatang baru biasanya menulis komentar sederhana seperti 'I would like to work on this issue' atau 'I am interested'; pada issue kode JoanFM (dan pada issue komunitas/blog joeyouss serta alexcg1) sering membalas lalu meng-assign secara manual, misalnya JoanFM meng-assign bharatr21 di #3149 dan rajathpatel23 di #3378. Namun tidak satu pun rantai eksternal klaim ke PR sendiri yang merged ditemukan dalam 20 issue ini: PR dari pengklaim (#3632/#3635 rajathpatel23, #3390 bharatr21, #4023 Stubatiger) semuanya closed tanpa merge, dan klaim lain tidak menghasilkan PR sama sekali. Sebagian besar issue berlabel 'good first issue' di sampel sebenarnya adalah project idea/blog Hacktoberfest/OpenForce 2022 yang deliverable-nya berupa tautan eksternal di thread (blog Hashnode/Medium pada #3642/#3643/#3656, repo sendiri pada #1161), bukan PR, sehingga penutupannya datang berbulan-bulan kemudian oleh jina-bot karena stale setelah 90 hari tanpa aktivitas plus 14 hari, bukan karena resolusi. Pada #3149, #3378, #3538, #3645 dan #4457 pola yang sama terlihat: assign terjadi, pengerjaan macet atau PR tidak pernah merge, lalu bot menutup issue. Jadi 'closed' di repo ini untuk sampel berlabel pemula hampir selalu berarti ditutup karena tidak aktif, dipindahkan (misalnya ke docarray pada #4008/#3661), atau deliverable eksternal selesai lama sebelumnya, bukan berarti fix ter-merge.",
+  "how_take": {
+    "claim": "Klaim dilakukan dengan komentar singkat di issue, bukan dengan perintah bot: 'I would like to work on this issue' (gauthamsuresh09 #3538), 'I am interested' (codeswithroh #3643), 'Can I work on this issue?' (Priyanshi-Sharma-142 #3642), atau menanyakan proses bila ragu seperti bharatr21 di #3149: 'should I ask to be assigned or I can directly submit a PR?'. Penerima jawaban/reporter kadang yang menyetujui (thanusree182 menjawab 'Yes' untuk SHIKHER09 di #4456) tanpa assign formal.",
+    "assign": "Assign manual oleh manusia setelah klaim, paling sering JoanFM untuk issue kode (#3149 ke bharatr21, #3378 ke rajathpatel23, #3538 ke gauthamsuresh09, semuanya sesaat setelah balasan di thread) dan joeyouss/alexcg1 untuk issue komunitas (#3643, #3645, #3642, #1161). Tidak ada bukti assignment otomatis atau deadline unassign formal; satu-satunya unassign eksplisit adalah jacobowitz me-unassign aminoxix di #2827 pada hari yang sama sambil meminta menunggu pekerjaan lain. Banyak klaim bahkan tidak pernah di-assign (#4457, #4456, #4462). Status core disimpulkan secara perilaku dari author_association (CONTRIBUTOR/MEMBER) dan peran assign/close JoanFM, joeyouss, alexcg1.",
+    "pr": "Jalur PR hanya terlihat pada issue kode dan tidak ada yang berhasil merge dalam sampel: rajathpatel23 membuka dua PR (#3632, #3635) untuk #3378, bharatr21 membuka #3390 untuk #3149, Stubatiger membuka #4023 untuk #4008; kelima PR itu closed tanpa merged_by. Untuk issue blog/project/examples, PR memang bukan jalurnya: alexcg1 di #1161 secara eksplisit meminta membuat repo sendiri dan membagikan tautan di thread alih-alih PR, dan issue blog meminta tautan Hashnode/Medium di komentar. PR core alexcg1 #3806 untuk issue-nya sendiri #3661 juga closed tanpa merge dan issue ditutup dengan catatan dipindahkan ke docarray.",
+    "close": "Penutupan didominasi jina-bot: komentar 'This issue is stale because it has been open 90 days with no activity ... closed in 14 days' lalu bot menutup puluhan issue antara Januari-Juli 2022, termasuk yang sudah ada deliverable blog-nya (#3643) dan yang PR-nya macet (#3149). Penutupan manusia terjadi lewat JoanFM/alexcg1, sering dengan alasan memindahkan issue ke docarray (#4008, #3661) atau tanpa komentar resolusi sama sekali (#3538 setelah reopen). Karena itu closed bukan bukti resolved."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "rajathpatel23",
+      "quote": "Hi All, anybody working on this issue, if not I would like to work on this one",
+      "issue_number": 3378,
+      "issue_url": "https://github.com/jina-ai/serve/issues/3378",
+      "outcome": "PR #3635 (dan kedua #3632) dibuka oleh penulis klaim tetapi keduanya closed tanpa merge; issue kemudian ditutup JoanFM setelah komentar stale jina-bot (2022-01-27), tanpa PR eksternal yang merged."
+    },
+    {
+      "author_login": "bharatr21",
+      "quote": "I would like to take on this issue but I'm unaware of the process here, should I ask to be assigned or I can directly submit a PR?",
+      "issue_number": 3149,
+      "issue_url": "https://github.com/jina-ai/serve/issues/3149",
+      "outcome": "Di-assign JoanFM dan membuka PR #3390 'refactor: support path inputs'; PR closed tanpa merge pada 2021-11-02 dan issue ditutup jina-bot sebagai stale pada 2022-01-26."
+    },
+    {
+      "author_login": "Stubatiger",
+      "quote": "Sure, ill give it a try on the weekend :o)",
+      "issue_number": 4008,
+      "issue_url": "https://github.com/jina-ai/serve/issues/4008",
+      "outcome": "Reporter-fix: reporter sendiri di-assign CatStark dan membuka PR #4023, tetapi PR closed tanpa merge pada 2022-01-05; JoanFM menutup issue dengan catatan akan dipindahkan ke docarray."
+    },
+    {
+      "author_login": "gauthamsuresh09",
+      "quote": "Hi @JoanFM, I would like to work on this issue",
+      "issue_number": 3538,
+      "issue_url": "https://github.com/jina-ai/serve/issues/3538",
+      "outcome": "Di-assign JoanFM pada 2021-10-01; tidak ada PR cross-referenced di timeline. Issue ditutup jina-bot sebagai stale, dibuka lagi sebentar oleh JoanFM lalu ditutup JoanFM tanpa komentar resolusi."
+    },
+    {
+      "author_login": "sadab-halim",
+      "quote": "I would like to work on this issue. I would be making a PR as soon as I am done with resolving the issue.",
+      "issue_number": 4457,
+      "issue_url": "https://github.com/jina-ai/serve/issues/4457",
+      "outcome": "Tidak ada ASSIGNED di timeline dan tidak ada PR; issue ditutup jina-bot sebagai stale pada 2022-06-30."
+    },
+    {
+      "author_login": "Abbhiishek",
+      "quote": "i am a mentee of OpenForce2022 . I would like to work on it .",
+      "issue_number": 4462,
+      "issue_url": "https://github.com/jina-ai/serve/issues/4462",
+      "outcome": "Reporter mengarahkan untuk meminta mentor ke joeyouss; tidak ada ASSIGNED dan tidak ada PR; issue ditutup jina-bot sebagai stale pada 2022-07-01."
+    },
+    {
+      "author_login": "SHIKHER09",
+      "quote": "hello, Can I work on it",
+      "issue_number": 4456,
+      "issue_url": "https://github.com/jina-ai/serve/issues/4456",
+      "outcome": "Reporter menjawab boleh, tetapi tidak ada ASSIGNED di timeline dan tidak ada PR; issue ditutup sebagai stale pada 2022-06-13."
+    },
+    {
+      "author_login": "codeswithroh",
+      "quote": "I am interested",
+      "issue_number": 3643,
+      "issue_url": "https://github.com/jina-ai/serve/issues/3643",
+      "outcome": "Di-assign joeyouss dan tautan blog eksternal diposting di thread pada hari yang sama; tetapi tidak ada PR (deliverable memang di luar repo) dan issue baru ditutup jina-bot sebagai stale berbulan-bulan kemudian, bukan karena merge."
+    },
+    {
+      "author_login": "Priyanshi-Sharma-142",
+      "quote": "Can I work on this issue?",
+      "issue_number": 3642,
+      "issue_url": "https://github.com/jina-ai/serve/issues/3642",
+      "outcome": "Di-assign joeyouss dan blog eksternal diposting di thread; tidak ada PR, dan penutupan oleh alexcg1 pada 2022-02-02 bertepatan dengan peringatan stale jina-bot, bukan merge."
+    },
+    {
+      "author_login": "aminoxix",
+      "quote": "Can I give a shot here? It's seems interesting, to work with `worflows.`",
+      "issue_number": 2827,
+      "issue_url": "https://github.com/jina-ai/serve/issues/2827",
+      "outcome": "Di-assign jacobowitz lalu di-unassign pada hari yang sama dengan catatan menunggu pekerjaan yang sedang berjalan; tidak ada PR dan issue ditutup jina-bot sebagai stale."
+    }
+  ],
+  "steps": [
+    "Klaim dengan komentar singkat di issue dan sebut maintainer yang aktif di thread itu (misalnya JoanFM untuk issue bug/core, joeyouss untuk issue komunitas/blog pada era sampel ini), lalu tunggu assign manual; jangan menganggap komentar reporter saja sebagai assignment.",
+    "Untuk issue blog/project/examples, kerjakan deliverable-nya di luar repo (blog Hashnode/Medium atau repo contoh sendiri) dan posting tautannya di thread; alexcg1 menegaskan di #1161 bahwa jalur inilah yang diminta, bukan PR.",
+    "Untuk issue kode, setelah di-assign langsung buka PR yang menautkan issue (misalnya PR #4023 yang menulis 'fixes #4008') dan beri tanggapan aktif pada review; ketiga PR eksternal dalam sampel (#3390, #3632/#3635, #4023) berakhir closed tanpa merge setelah pengerjaan/review macet.",
+    "Jaga aktivitas di issue sebelum batas stale 90 hari + 14 hari tercapai (komentar progres atau PR), karena jina-bot menutup issue secara massal setelahnya terlepas dari sudah ada klaim, assign, atau blog yang selesai.",
+    "Bila issue menyebut akan dipindahkan (misalnya 'Move to docarray' di #3661), jangan menutup sendiri atau mengklaim selesai; ikuti repo tujuan bila masih relevan."
+  ],
+  "caveats": [
+    "Sampel historis dan terdistorsi bot: 20 issue teratas dari union 'good first issue' (54 closed) semuanya berakhir 2021-2022 dan sebagian besar ditutup jina-bot sebagai stale; urutan updated-desc untuk label ini tidak menghasilkan kohort yang segar, sehingga pola ini menggambarkan era jina-ai/jina (Hacktoberfest/OpenForce 2022), bukan tentu kondisi jina-ai/serve saat ini.",
+    "Label 'easy' mengembalikan 0 setelah retry 403 (3 kali backoff) dan tidak dapat diverifikasi penuh; label beginner lain terverifikasi 0. Union tetap 30 dari 'good first issue' sehingga ambang >=8 terpenuhi tanpa fallback.",
+    "Hanya 30 dari 54 issue 'good first issue' yang terambil oleh Search API per_page=30, lalu 20 teratas dipakai; issue terlabel di luar irisan ini tidak dibaca.",
+    "Tidak ada PR eksternal yang merged di antara PR cross-referenced sampel, sehingga successful_claims kosong adalah hasil jujur dari sampel ini, bukan bukti bahwa repo tidak pernah menerima PR pemula; PR yang disebut hanya dalam komentar tanpa cross-reference bisa luput, meski komentar sampel sudah dibaca penuh.",
+    "Status core (JoanFM, joeyouss, alexcg1, CatStark, jacobowitz) disimpulkan dari pola perilaku assign/close dan author_association CONTRIBUTOR/MEMBER yang tersedia, bukan dari daftar kolaborator yang terverifikasi.",
+    "Repo ini berganti nama (komentar lama menaut ke jina-ai/jina); URL issue/PR dilaporkan di bawah jina-ai/serve sesuai nama repo yang diminta."
+  ]
+}

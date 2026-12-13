@@ -1,0 +1,217 @@
+{
+  "version": 4,
+  "repo": "sequelize/sequelize",
+  "sample_scope": "newest 20 closed beginner-labelled (deduped across labels ['good first issue', 'good-first-issue', 'beginner-friendly', 'beginner', 'easy', 'easy pickings', 'first-timers-only', 'starter', 'help wanted']) updated desc; labelled pool=20 | per-label total_count: good first issue=91, semua label beginner lain dalam daftar=0; deduped pool dari halaman pertama per label=20",
+  "sampled_issue_numbers": [
+    18260,
+    9838,
+    6134,
+    4494,
+    11669,
+    11041,
+    11734,
+    11774,
+    12273,
+    14955,
+    7433,
+    13429,
+    7359,
+    13288,
+    8981,
+    4997,
+    13000,
+    12406,
+    11834,
+    13302
+  ],
+  "confidence": "medium-low",
+  "narrative": "Pola dominan dari 20 issue 'good first issue' tertutup yang diambil (updated desc, 2015–2026, mayoritas lama): klaim bersifat informal lewat komentar ('I would like to take this up', 'would love to take this on', 'I am working on it'), bukan assignment — tidak ada satu pun pengklaim eksternal non-core yang terlihat di-assign di sampel; penugasan ASSIGNED di timeline hanya ke core (papb, Keimeno, ephys, frostzt) dan sebagian langsung di-unassign. Dari pengklaim eksplisit, yang PR-nya benar-benar merged hanya 3: drorheller (#11834→#13254), oscarr-reyes (#7433→#8753, reporter sekaligus fixer), dan micksatana (#7359→#7943, reporter sekaligus fixer, sempat dibantu janmeier me-reopen issue yang ditutup stale-bot). Sebaliknya 20 entri klaim gagal: banyak yang tidak pernah membuka PR (DevilsAutumn, GAURAV1-ui, evanrittenhouse, ravihidayat, bera5186, Avizacherman), ada yang PR-nya ditutup tanpa merged dan digantikan orang lain bertahun-tahun kemudian (Tolsee #9927→pemenang mixelburg #18125 tanpa klaim; walkerps/radiohertz→jn-aman #13589 tanpa klaim; Patil2099 #13303→aryem #13477 tanpa klaim eksplisit; nassimmoussa #11885→core frostzt), dan ada yang 'menang' semu (aryem #13478 merged tetapi me-reopen karena tesnya cacat). Pola kedua yang sama kuatnya: banyak PR merged tanpa komentar klaim sama sekali (OMD-123 #18548, mixelburg #18125, mmahalwy #13678, jn-aman #13589, Mhashh #15741 setelah PR pertamanya #15586 stuck open) — jadi jalur 'langsung buka PR' yang di-cross-reference timeline sama nyatanya dengan jalur klaim verbal. Closure akhir sering dilakukan core (sushantdhiman, ephys, WikiRik, sdepold) dan beberapa self-merge core dikeluarkan dari hitungan sukses: sushantdhiman #9033, ephys #15598/#13983/#14280, fzn0x #14993, frostzt #15119/#15261. Bot berperan di pinggir: stale[bot]/github-actions[bot] menutup-me-reopen beberapa issue (#4997 ditutup stale, #6134/#4494 stale-reopen) dan semantic-release mengumumkan rilis, tetapi tidak ada bot yang menyelesaikan issue beginner dalam sampel. Siklusnya lambat: beberapa klaim baru berbuah PR merged bertahun-tahun kemudian setelah issue di-bookmark kembali oleh core (mis. #9838 2018→2026, #11834 klaim 2020 ankitsood kalah oleh drorheller 2021).",
+  "how_take": {
+    "claim": "Komentar publik berisi niat eksplisit ('I'd like to take this up', 'would love to take this on', 'I am working on it', 'I began working on this issue') di issue itu sendiri; tidak ada template, label, atau persetujuan maintainer yang tercatat, dan reporter yang menyatakan niat ('I’d like to work on this issue and submit a PR' — VinodKumarGgithub #18260) tidak otomatis yang mengerjakan.",
+    "assign": "Hampir tidak dipakai untuk kontributor eksternal: ASSIGNED di timeline sampel hanya ke core (papb→papb lalu unassigned #11041/#11734, Keimeno→Keimeno #13429, ephys→ephys #13288/#11734, ephys→frostzt #12273). Pengklaim sukses drorheller, oscarr-reyes, micksatana tidak pernah ter-assign di timeline.",
+    "pr": "PR dibuka dan ter-cross-reference otomatis ke issue (micksatana #7943, oscarr-reyes #8753, drorheller #13254, walkerps-penerus radiohertz #12526, Patil2099 #13303); PR pertama yang ditutup tanpa merged itu umum dan biasanya diganti PR lain bertahun kemudian, kadang oleh orang yang tidak pernah berkomentar klaim.",
+    "close": "Issue tertutup ketika PR non-core di-merge oleh maintainer (drorheller #13254 merged sdepold; oscarr-reyes #8753 merged sushantdhiman; micksatana #7943 merged sushantdhiman) lalu semantic-release bot menandai released; jalur lain: core me-merge PR-nya sendiri, core menutup manual ('Looks like it's fixed' #8981, tidak repro di main #11669), atau stale-bot menutup (#4997)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "drorheller",
+      "quote": "hi, I'd like to take this up",
+      "issue_number": 11834,
+      "issue_url": "https://github.com/sequelize/sequelize/issues/11834",
+      "pr_number": 13254,
+      "pr_url": "https://github.com/sequelize/sequelize/pull/13254"
+    },
+    {
+      "author_login": "oscarr-reyes",
+      "quote": "i will make my own PR now",
+      "issue_number": 7433,
+      "issue_url": "https://github.com/sequelize/sequelize/issues/7433",
+      "pr_number": 8753,
+      "pr_url": "https://github.com/sequelize/sequelize/pull/8753"
+    },
+    {
+      "author_login": "micksatana",
+      "quote": "@janmeier can you help re-open? I finish coding the feature for MySQL with unit tests but can't send a pull request.",
+      "issue_number": 7359,
+      "issue_url": "https://github.com/sequelize/sequelize/issues/7359",
+      "pr_number": 7943,
+      "pr_url": "https://github.com/sequelize/sequelize/pull/7943"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "jaydaVis04",
+      "quote": "I’d like to investigate this issue.",
+      "issue_number": 18260,
+      "issue_url": "https://github.com/sequelize/sequelize/issues/18260",
+      "outcome": "Tidak ada PR dari pengklaim; PR gabungan akhir #18548 oleh OMD-123 (merged oleh SippieCup), tanpa komentar klaim dari OMD-123."
+    },
+    {
+      "author_login": "LeonxLJX",
+      "quote": "I'd like to take this one.",
+      "issue_number": 18260,
+      "issue_url": "https://github.com/sequelize/sequelize/issues/18260",
+      "outcome": "Tidak ada PR dari pengklaim; ditutup oleh PR #18548 oleh OMD-123 yang tidak memiliki komentar klaim."
+    },
+    {
+      "author_login": "VinodKumarGgithub",
+      "quote": "I’d like to work on this issue and submit a PR.",
+      "issue_number": 18260,
+      "issue_url": "https://github.com/sequelize/sequelize/issues/18260",
+      "outcome": "Reporter sendiri bertanya apakah boleh lanjut; PR yang merged adalah #18548 dari OMD-123, bukan dari reporter."
+    },
+    {
+      "author_login": "Tolsee",
+      "quote": "I am working on it..",
+      "issue_number": 9838,
+      "issue_url": "https://github.com/sequelize/sequelize/issues/9838",
+      "outcome": "PR #9927 ditutup tanpa merged (2020-05-16); issue baru ditutup 2026 oleh PR #18125 mixelburg yang tidak memiliki komentar klaim."
+    },
+    {
+      "author_login": "iaptsiauri",
+      "quote": "@janmeier is this still a bug? If so I will try to give it a shot, any tips where it is better to start?",
+      "issue_number": 6134,
+      "issue_url": "https://github.com/sequelize/sequelize/issues/6134",
+      "outcome": "Dua PR #8582 dan #8619 ditutup tanpa merged; penutupan akhir oleh PR core #9033 sushantdhiman (self-merge, dikeluarkan dari klaim sukses)."
+    },
+    {
+      "author_login": "rscottlundgren",
+      "quote": "Is this issue still \"up for grabs\"? It's been open for awhile and it would be cool for me to have my first issue be something that's both older and seemingly",
+      "issue_number": 4494,
+      "issue_url": "https://github.com/sequelize/sequelize/issues/4494",
+      "outcome": "Hanya bertanya status; tidak ada PR dari pengklaim; closure akhir oleh PR core ephys #15598 (self-merge, dikeluarkan)."
+    },
+    {
+      "author_login": "DevilsAutumn",
+      "quote": "i would like to work on this issue, but a little guidance for \"how to start\" would be appreciable. :)",
+      "issue_number": 11669,
+      "issue_url": "https://github.com/sequelize/sequelize/issues/11669",
+      "outcome": "Tidak ada PR; issue ditutup core ephys setelah shubham-sharmas melaporkan tidak bisa direproduksi di main."
+    },
+    {
+      "author_login": "GAURAV1-ui",
+      "quote": "I would like to work on this issue.",
+      "issue_number": 11669,
+      "issue_url": "https://github.com/sequelize/sequelize/issues/11669",
+      "outcome": "Tidak ada PR; issue ditutup tanpa PR setelah dilaporkan tidak repro di main."
+    },
+    {
+      "author_login": "evanrittenhouse",
+      "quote": "@papb would love to take this on if it's still an issue.",
+      "issue_number": 11734,
+      "issue_url": "https://github.com/sequelize/sequelize/issues/11734",
+      "outcome": "Tidak ada PR dari pengklaim; closure oleh PR core ephys #15599 (merged oleh WikiRik, resolusi core dikeluarkan)."
+    },
+    {
+      "author_login": "nassimmoussa",
+      "quote": "i would like to work on this, can you give any suggestions or just go for it on my own ?",
+      "issue_number": 11774,
+      "issue_url": "https://github.com/sequelize/sequelize/issues/11774",
+      "outcome": "PR #11885 ditutup tanpa merged (2021-01-28); dukungan akhir datang dari PR core frostzt #15119/#15261 dua tahun kemudian."
+    },
+    {
+      "author_login": "ravihidayat",
+      "quote": "Looks interesting, although I might need some guidance on how to approach this before I start.",
+      "issue_number": 14955,
+      "issue_url": "https://github.com/sequelize/sequelize/issues/14955",
+      "outcome": "Tidak ada PR; closure oleh PR core fzn0x #14993 (merged oleh ephys, resolusi core dikeluarkan)."
+    },
+    {
+      "author_login": "bera5186",
+      "quote": "Hey @Keimeno !! I would like to work on this issue. Please guide me with next steps.",
+      "issue_number": 13429,
+      "issue_url": "https://github.com/sequelize/sequelize/issues/13429",
+      "outcome": "Tidak ada PR dari pengklaim; ditutup oleh refactor core ephys #14280 'migrate associations to TypeScript'."
+    },
+    {
+      "author_login": "aryem",
+      "quote": "I have added additional tests to ensure nested column in where option in #13478",
+      "issue_number": 13288,
+      "issue_url": "https://github.com/sequelize/sequelize/issues/13288",
+      "outcome": "PR #13478 merged dan menutup issue, lalu ephys me-reopen karena tes flawed (model tanpa atribut, TAttributes=any); closure final oleh PR core ephys #13983 self-merge — kemenangan tes-only tidak bertahan."
+    },
+    {
+      "author_login": "Avizacherman",
+      "quote": "If nobody has done this yet would love to contribute (it'd be my first open source contribution).",
+      "issue_number": 8981,
+      "issue_url": "https://github.com/sequelize/sequelize/issues/8981",
+      "outcome": "Tidak ada PR; issue ditutup core sushantdhiman dengan pernyataan 'Looks like it's fixed' tanpa PR terkait di timeline."
+    },
+    {
+      "author_login": "paulmowat",
+      "quote": "Seems like this one still hasn't been done. I'll take a look and do a PR for it.",
+      "issue_number": 8981,
+      "issue_url": "https://github.com/sequelize/sequelize/issues/8981",
+      "outcome": "Tidak ada PR cross-reference dari pengklaim; issue ditutup core tanpa PR (lihat Avizacherman)."
+    },
+    {
+      "author_login": "rafaelalmeidatk",
+      "quote": "I began working on this issue and the database is already using the `BINARY(16)` format, but it shows the binary format to the user.",
+      "issue_number": 4997,
+      "issue_url": "https://github.com/sequelize/sequelize/issues/4997",
+      "outcome": "Tidak ada PR merged dari pengklaim; PR terkait bradennapier #10290 ditutup tanpa merged dan issue akhirnya ditutup stale-bot github-actions[bot]."
+    },
+    {
+      "author_login": "walkerps",
+      "quote": "I would like to take a stab at this issue.",
+      "issue_number": 12406,
+      "issue_url": "https://github.com/sequelize/sequelize/issues/12406",
+      "outcome": "Tidak ada PR dari pengklaim; follow-up radiohertz #12526 dan LaurentVB #13180 juga tidak merged; yang merged jn-aman #13589 tanpa komentar klaim."
+    },
+    {
+      "author_login": "radiohertz",
+      "quote": "@JuarezLustosa I went ahead and raised a fix. Do review it",
+      "issue_number": 12406,
+      "issue_url": "https://github.com/sequelize/sequelize/issues/12406",
+      "outcome": "PR #12526 ditutup tanpa merged (2021-08-11); digantikan PR jn-aman #13589 yang merged tanpa komentar klaim."
+    },
+    {
+      "author_login": "ankitsood",
+      "quote": "do you mind if i pick this up ?",
+      "issue_number": 11834,
+      "issue_url": "https://github.com/sequelize/sequelize/issues/11834",
+      "outcome": "Tidak ada PR; klaim didahului drorheller setahun kemudian yang PR #13254-nya merged."
+    },
+    {
+      "author_login": "Patil2099",
+      "quote": "I would love to take up this issue @Keimeno.",
+      "issue_number": 13302,
+      "issue_url": "https://github.com/sequelize/sequelize/issues/13302",
+      "outcome": "PR #13303 ditutup tanpa merged (2021-09-04); closure akhir oleh PR aryem #13477 yang tanpa komentar klaim eksplisit 'take'."
+    }
+  ],
+  "steps": [
+    "Tulis klaim satu-dua kalimat di issue (pola yang benar-benar berbuah merged: drorheller 'hi, I'd like to take this up' #11834; micksatana #7359 bahkan menyatakan PR-nya sudah jadi) — jangan menunggu di-assign, karena assignment di repo ini hanya untuk core.",
+    "Buktikan dulu di main dengan SSCCE/tes yang terdeklarasi penuh sebelum mengklaim fix: WikiRik menyarankan tes dulu pada #11669 dan issue itu akhirnya ditutup karena tidak repro di main; sebaliknya tes aryem pada #13288 ditolak ephys karena modelnya tidak mendeklarasikan atribut (TAttributes jatuh ke any), sehingga PR yang sudah merged pun me-reopen issue-nya.",
+    "Langsung buka PR yang me-referensikan issue dan siap di-cross-reference timeline, dan antisipasi PR pertama ditolak/ditutup tanpa merged: pola #12406 (tiga PR berturut-turut: radiohertz #12526 → LaurentVB #13180 → jn-aman #13589 merged), #11834 (drorheller mengulang #13253 sebelum #13254 merged), dan #11041 (Mhashh #15586 stuck open, diganti #15741 merged) — revisi PR yang sama lebih baik daripada menghilang setelah klaim.",
+    "Untuk issue bertipe TypeScript/docs (banyak di sampel: #13302, #13288, #13000, #14955, #13429), sertakan tes kompilasi dengan model ber-atribut nyata dan path spesifik yang disebut maintainer (mis. ephys menunjuk src/associations/base.d.ts#L37 untuk ForeignKeyOptions pada #13429; Keimeno menyodorkan pola overload findAndCountAll pada #13302) — klaim generik tanpa arahan itu pada #14955 (ravihidayat) berhenti tanpa PR.",
+    "Jaga issue tetap hidup dari stale-bot selama PR berproses: beberapa issue GFI tertutup stale lalu di-reopen manual (#4494, #4997, #6134), dan #4997 akhirnya mati oleh stale-bot; reply seperlunya pada komentar maintainer (seperti drorheller yang menagih review pada #11834) terbukti membawa PR-nya sampai merged oleh sdepold."
+  ],
+  "caveats": [
+    "Sampel=20 'good first issue' tertutup newest by updated (satu-satunya label beginner yang berisi; 8 label lain total_count=0). Karena updated desc pada label lama, sampel condong ke issue historis 2015–2023 (hanya #18260 dan #9838 yang penutupannya 2026) — pola klaim modern bisa berbeda.",
+    "Klaim sukses dibatasi ketat pada pengklaim dengan komentar niat eksplisit DAN PR merged oleh orang lain; PR merged tanpa komentar klaim (OMD-123 #18548, mixelburg #18125, mmahalwy #13678, jn-aman #13589, aryem #13477, Mhashh #15741 yang komentarnya analisis bukan janji 'take') sengaja TIDAK dimasukkan ke successful_claims agar tidak mengarang quote — jalur 'tanpa klaim' itu dicatat di narrative.",
+    "Resolusi core dikeluarkan sesuai instruksi: self-merge/resolver MEMBER/CONTRIBUTOR-core (sushantdhiman #9033, ephys #15598/#13983/#14280, fzn0x #14993, frostzt #15119/#15261, WikiRik) tidak dihitung sebagai klaim sukses eksternal, termasuk closure manual tanpa PR (#8981, #11669, #12273).",
+    "Dua dari tiga sukses adalah reporter-fixers (oscarr-reyes #7433, micksatana #7359); sukses oleh non-reporter hanya drorheller (#11834). Cross-reference dari repo lain (PR fork drorheller #1/#2, PR sequelize-sscce #29, PR acak postmangovsg #330) muncul di timeline dan diabaikan sebagai noise.",
+    "Quote diambil verbatim dari komentar yang dikutip (whitespace dinormalisasi, ≤160 karakter); beberapa klaim gagal berbentuk pertanyaan ('Is this issue still up for grabs?' rscottlundgren) tetap dicatat karena niatnya jelas dari konteks thread."
+  ]
+}

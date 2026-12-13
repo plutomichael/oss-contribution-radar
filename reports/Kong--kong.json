@@ -1,0 +1,141 @@
+{
+  "version": 4,
+  "repo": "Kong/kong",
+  "sample_scope": "GitHub Search API via terminal python3 (PAT_GITHUB dari env, tidak dicetak), repo:Kong/kong is:issue is:closed sort=updated order=desc per label, pace 2.2s dengan retry 403: 'good first issue' total_count=66, 'help wanted'=5, label good-first-issue/beginner-friendly/beginner/easy/first-timers-only/starter=0; 'easy pickings' sempat 403 empat kali lalu 0. Union berlabel 23 issue sehingga >=8 dan diambil 20 terbaru (updated 2021-09 s.d. 2026-07; bukan fallback closed-overall). Untuk tiap issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED/reopened/referenced, assignees, dan detail tiap PR cross-reference di repo Kong/kong (merged, author, merged_by).",
+  "sampled_issue_numbers": [
+    12796,
+    14429,
+    13014,
+    9031,
+    6561,
+    12805,
+    9833,
+    1211,
+    8057,
+    1345,
+    9455,
+    9493,
+    6662,
+    5627,
+    5067,
+    9858,
+    9029,
+    9156,
+    7670,
+    2054
+  ],
+  "confidence": "medium",
+  "narrative": "Dari 20 issue tertutup berlabel beginner/help-wanted yang disampel, pola dominan bukan claim->assign formal: hanya 2 event ASSIGNED di timeline (12796 oleh StarlightIbuki dengan assignee terbaca null/ghost setelah ghost/GeetBoss meminta assign, dan 9858 self-assign StarlightIbuki sebagai core), dan assignee akhir hampir selalu kosong. Jalur yang benar-benar mengantar kontributor eksternal ke merge mayoritas PR-first tanpa komentar klaim di issue (13024 git-hulk, 9799 windmgc pada issue 0 komentar, 9503 jacksjm, 9280 pathak1515, 8387 limkevinkuan — semuanya merged oleh core seperti ADD-SP/hanshuebner/fffonion/dndx/mayocream), ditambah satu reporter-fix (dingjiayi pada 14429 membuka PR 14436/14437 sendiri setelah nowNick mempersilakan, merged samugi) dan hanya satu klaim eksplisit yang terlacak ke PR merged milik pengklaim (Niladri24dutta pada 5627). Klaim eksplisit justru sering gagal: ghost pada 12796, darshanip dan ranxuxin001 pada 6561, shettyh pada 8057, scorphus pada 5067, aj-ya pada 9029 (PR merged-nya milik jacksjm), dan rishabh-gupta2 pada 7670 (PR merged-nya milik limkevinkuan) tidak menghasilkan PR merged atas nama mereka; PR git-hulk 12867 untuk 12796 stuck karena 'pending decisions'/'check internally' lalu closed tanpa merge, dan PR 6565/6569/6727 serta 3380 mathematician juga closed tanpa merge. Penutupan sering dilakukan core sebagai penjelasan (chronolaw/raoxiaoyan/kikito/gszr/mayocream/dndx) atau bot stale (github-actions[bot] pada 12796/6561, stale[bot] pada 8057/1345/9493/5067), termasuk issue docs yang selesai di repo lain (6662 fixed by docs.konghq.com PR 5237 menurut kikito; 12805 diteruskan ke tiket internal KAG-4326 menurut chronolaw). Merge mandiri core dikesampingkan: subnetmarco PR 1432 untuk 1211 merged_by dirinya sendiri, dan thibaultcha PR 14 yang ter-cross-reference pada 6662 juga self-merge.",
+  "how_take": {
+    "claim": "Klaim berupa komentar eksplisit mengambil issue (Niladri24dutta 'I am working on this' pada 5627; aj-ya, darshanip, scorphus serupa), tetapi klaim semacam itu tidak mengunci pekerjaan: pada 9029 dan 7670 PR yang merged justru milik orang lain (jacksjm, limkevinkuan) yang tidak pernah berkomentar klaim di issue. nowNick pada 14429 dan locao pada 5627 lebih berperan sebagai pemberi izin/volunteer-call ('if you'd like to try a PR... please feel free', 'Yes, please. Open the PR') daripada assigner.",
+    "assign": "Assignment formal praktis absen untuk kontributor eksternal di sampel: 0 assignee akhir pada 19/20 issue, satu-satunya assignee akhir adalah StarlightIbuki (core) pada 9858 yang self-assign lalu issue ditutup mayocream sebagai versi kedaluwarsa. Pada 12796 StarlightIbuki tercatat melakukan event assigned setelah ghost meminta assign, tetapi field assignee pada timeline terbaca null dan tidak ada PR dari ghost yang menyusul; StarlightIbuki menegaskan perubahan bisa ditolak bila tidak cocok desain keseluruhan.",
+    "pr": "PR yang terhubung lewat cross-reference-lah yang dinilai dan di-merge core (samugi untuk 14436/14437, hanshuebner untuk 9799/10171, fffonion untuk 9503, dndx untuk 9280, mayocream untuk 8387, ADD-SP untuk 13024); PR tanpa merge (12867, 14777, 6565/6569/6727, 3380) tertinggal closed, dan pada kasus 6662 fix-nya datang dari PR docs.konghq.com 5237 bukan PR di repo ini.",
+    "close": "Issue ditutup manual oleh core setelah PR merged atau setelah penjelasan (samugi, fffonion, dndx, hanshuebner, mayocream, chronolaw, kikito, gszr), oleh StarlightIbuki pada 12796 setelah reporter tobiasehlert menyatakan workaround vary_headers cukup dan PR 12867 sudah closed, atau otomatis oleh github-actions[bot]/stale[bot] setelah 14 hari stale/3 minggu tanpa aktivitas (12796, 6561, 8057, 1345, 9493, 5067), dan oleh guanlan pada 1211 bertahun-tahun setelah PR 1432 merged."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Niladri24dutta",
+      "quote": "I am working on this in my branch under `bug` .",
+      "issue_number": 5627,
+      "issue_url": "https://github.com/Kong/kong/issues/5627",
+      "pr_number": 10171,
+      "pr_url": "https://github.com/Kong/kong/pull/10171"
+    },
+    {
+      "author_login": "dingjiayi",
+      "quote": "I've submitted a pull request that addresses this problem.",
+      "issue_number": 14429,
+      "issue_url": "https://github.com/Kong/kong/issues/14429",
+      "pr_number": 14436,
+      "pr_url": "https://github.com/Kong/kong/pull/14436"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "ghost",
+      "quote": "Hi! I’d like to work on this — please assign it to me.",
+      "issue_number": 12796,
+      "issue_url": "https://github.com/Kong/kong/issues/12796",
+      "outcome": "Tidak ada PR merged dari pengklaim; event ASSIGNED tercatat dengan assignee null/ghost, PR git-hulk 12867 stuck pada keputusan internal lalu closed tanpa merge, issue akhirnya ditutup StarlightIbuki setelah reporter menyatakan workaround cukup."
+    },
+    {
+      "author_login": "git-hulk",
+      "quote": "@StarlightIbuki @chronolaw Can you take a look at #12876 while you get time?",
+      "issue_number": 12796,
+      "issue_url": "https://github.com/Kong/kong/issues/12796",
+      "outcome": "PR 12867 miliknya approved tetapi tertahan 'pending decisions'/'check internally', lalu closed tanpa merge; issue sempat ditutup bot stale, dibuka lagi StarlightIbuki, dan akhirnya ditutup tanpa fix di repo."
+    },
+    {
+      "author_login": "darshanip",
+      "quote": "I'm picking this up. Will draft a PR shortly.",
+      "issue_number": 6561,
+      "issue_url": "https://github.com/Kong/kong/issues/6561",
+      "outcome": "Tidak ada PR dari pengklaim di timeline; PR yang ada (6565/6569 ranxuxin001 dan rebase 6727 locao) semuanya closed tanpa merge, issue ditutup github-actions[bot] setelah stale."
+    },
+    {
+      "author_login": "ranxuxin001",
+      "quote": "We have fixed this defect of kong 2.1.4 in pr #6569.",
+      "issue_number": 6561,
+      "issue_url": "https://github.com/Kong/kong/issues/6561",
+      "outcome": "PR 6569 (dan 6565) closed tanpa merge; rebase locao 6727 juga tidak merged, StarlightIbuki mencatat PR lama itu closed karena pending terlalu lama, issue akhirnya ditutup bot stale pada 2024."
+    },
+    {
+      "author_login": "shettyh",
+      "quote": "If nobody is already working on this, i would like to take a stab at it",
+      "issue_number": 8057,
+      "issue_url": "https://github.com/Kong/kong/issues/8057",
+      "outcome": "Pengklaim tidak bisa mereproduksi secara lokal dan meminta langkah reproduksi ke reporter; tidak ada PR, issue ditutup stale[bot]."
+    },
+    {
+      "author_login": "AmanSarraf",
+      "quote": "/assign",
+      "issue_number": 8057,
+      "issue_url": "https://github.com/Kong/kong/issues/8057",
+      "outcome": "Perintah klaim tidak menghasilkan assignee, PR, atau perkembangan; issue ditutup stale[bot] tanpa PR terkait."
+    },
+    {
+      "author_login": "scorphus",
+      "quote": "I'd like to fix this issue, I'll be grateful for any further tips on where to start.",
+      "issue_number": 5067,
+      "issue_url": "https://github.com/Kong/kong/issues/5067",
+      "outcome": "Tidak ada PR yang menyusul meski ditanya tindak lanjut; issue ditutup stale[bot] setelah hanshuebner bertanya apakah ada yang berminat membuat PR."
+    },
+    {
+      "author_login": "ghost",
+      "quote": "Is this feature still needed? I'm willing to try it if it's needed.",
+      "issue_number": 9031,
+      "issue_url": "https://github.com/Kong/kong/issues/9031",
+      "outcome": "Klaim bersyarat tanpa PR; issue ditutup raoxiaoyan sebagai masalah penggunaan (plugin kustom perlu didaftarkan di kong.conf), bukan dengan fix."
+    },
+    {
+      "author_login": "aj-ya",
+      "quote": "Hey! @mayocream I would like to work on this issue.",
+      "issue_number": 9029,
+      "issue_url": "https://github.com/Kong/kong/issues/9029",
+      "outcome": "Tersalip klaim tanpa komentar: PR 9503 milik jacksjm yang merged oleh fffonion dan menutup issue, tanpa PR dari aj-ya di timeline."
+    },
+    {
+      "author_login": "rishabh-gupta2",
+      "quote": "Will raise PR for this",
+      "issue_number": 7670,
+      "issue_url": "https://github.com/Kong/kong/issues/7670",
+      "outcome": "Reporter/pengumbar niat awal tidak membuka PR yang merged; PR 8387 limkevinkuan ('as requested by @rishabh-gupta2') yang merged oleh mayocream."
+    }
+  ],
+  "steps": [
+    "Baca petunjuk kode yang sudah ditulis core di issue sebelum mengklaim: StarlightIbuki menandai 13014 'good first issue' secara sengaja untuk siapa pun dengan menunjuk kong/router/atc.lua, aj-ya mengusulkan perubahan kong/api/endpoints.lua pada 9029, dan mayocream menunjuk kong/tracing/propagation.lua pada 9156 — klaim yang menyebut file/fungsi spesifik lebih mudah diarahkan core.",
+    "Tanya dulu ruang lingkup ke core lewat komentar seperti Niladri24dutta pada 5627 (bertanya izin membuka PR dan detail header WWW-Authenticate untuk respons 401 sebelum PR dibuat); pola ini yang teramati berujung merged, sedangkan klaim satu baris tanpa diskusi (darshanip, scorphus) tidak berujung PR.",
+    "Buka PR yang terhubung ke issue dan penuhi checklist template Kong yang terlihat pada PR merged 13024: sertakan test dan file changelog di changelog/unreleased/kong atau label skip-changelog bila tidak perlu; PR 10171 yang merged juga menyertakan kasus test baru untuk key-auth.",
+    "Jaga thread tetap hidup di bawah ambang bot: github-actions[bot] menandai stale setelah 14 hari dan menutup otomatis setelah tiga minggu, sehingga pada 12796/6561 dorongan review perlu dilakukan sebelum bot menutup (pada 12796 PR 12867 tetap stuck pada 'pending decisions' internal meski reporter menagih).",
+    "Sertakan versi Kong dan reproduksi yang bisa dicek di master terbaru: 9031 ditutup raoxiaoyan sebagai masalah konfigurasi kong.conf, 8057/9833/9493 macet pada tidak-terreproduksi/kurang info lalu ditutup stale/core, sedangkan issue yang bisa core verifikasi (14429, 5627, 13014) bergerak ke PR.",
+    "Periksa apakah fix yang relevan justru di repo saudara: 6662 ditutup kikito sebagai fixed oleh PR docs.konghq.com 5237, 12805 diteruskan chronolaw ke tiket internal KAG-4326 untuk repo EE, jadi issue docs/EE bisa selesai tanpa PR di Kong/kong."
+  ],
+  "caveats": [
+    "Sampel adalah 20 closed issue berlabel terbaru menurut updated_at, sehingga banyak issue lama yang baru saja dibersihkan bot/core (mis. 1211 dari 2016 ditutup 2023, 1345/5067/9493 ditutup stale[bot]) dan bukan kohort 'good first issue' yang baru dibuka; hanya satu klaim eksplisit eksternal yang terlacak ke PR merged miliknya sendiri, ditambah satu reporter-fix (dingjiayi) yang kuotanya berupa pengumuman PR, sehingga pola claim->merge tidak bisa digeneralisasi dari dua kasus itu.",
+    "Lima PR eksternal yang merged (13024, 9799, 9503, 9280, 8387) tidak memiliki komentar klaim dari autornya di issue, sehingga tidak dimasukkan ke successful_claims yang mensyaratkan quote verbatim; keberhasilan mereka membuktikan PR-first tanpa klaim bisa terjadi, bukan bahwa klaim formal diperlukan.",
+    "Identitas 'core' disimpulkan secara semantik dari peran yang teramati di thread (merged_by, penutup manual, penunjuk kode internal/tiket KAG, self-assign/self-merge), bukan dari daftar member resmi; kasus ambigu dicatat apa adanya, misalnya locao pada 6561 yang me-rebase PR ranxuxin001 (6727, tidak merged) tidak dihitung sebagai klaim eksternal berhasil, dan subnetmarco/thibaultcha dikesampingkan sebagai self-merge pada 1211/6662.",
+    "Label 'easy pickings' sempat HTTP 403 empat kali dengan retry sebelum akhirnya 0 (kemungkinan secondary rate-limit), jadi total_count=0 untuk label itu kurang pasti dibandingkan label lain; label 'help wanted' yang masuk sampel hanya lewat overlap, bukan label beginner khusus.",
+    "Event ASSIGNED pada 12796 terbaca actor StarlightIbuki dengan field assignee null dan komentar dari akun 'ghost' yang dibalas sebagai @GeetBoss, sehingga penulis assignment tidak bisa dipastikan dari API; PR 5237 pada 6662 berada di repo Kong/docs.konghq.com sehingga fetch PR di Kong/kong mengembalikan 404 dan hanya koreferensinya dari timeline/komentar kikito yang dipakai.",
+    "Penilaian merged/gagal dibatasi pada PR cross-reference di Kong/kong yang terfetch; fix lewat commit langsung core (mis. 2054 ditutup gszr dengan merujuk dua commit), tiket internal (12805), atau repo docs (6662) tidak dihitung sebagai keberhasilan klaim kontributor eksternal."
+  ]
+}

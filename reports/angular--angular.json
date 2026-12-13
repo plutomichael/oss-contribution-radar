@@ -1,0 +1,136 @@
+{
+  "version": 4,
+  "repo": "angular/angular",
+  "sample_scope": "GitHub Search API via terminal python3, repo:angular/angular is:issue is:closed, sort=updated order=desc, pace 2.2s dengan retry 403 (label 'easy' sempat 403 empat kali lalu berhasil). Sembilan label dicari satu per satu: 'good first issue' total_count=281 closed, 'help wanted'=31, tujuh label lain (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter) semuanya 0. Karena label berlabel jauh di atas 8, diambil 20 issue 'good first issue' terbaru menurut updated desc; tidak ada fallback overall. Akibat pengurutan updated desc, sampel mencampur issue docs terbaru yang selesai dalam hitungan hari dengan issue lama 2017-2024 yang baru ditutup maintainer pada 2025-2026 (#13993, #48167, #49128, #52649, #52659, #52665, #58061). Untuk tiap issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees akhir, dan detail tiap PR cross-reference.",
+  "sampled_issue_numbers": [13993, 69498, 48167, 67222, 67090, 49128, 66257, 54838, 52649, 65136, 65545, 53652, 65563, 65452, 52659, 65267, 61114, 58061, 52665, 65070],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel ini BUKAN claim-assign-PR, melainkan direct PR tanpa klaim pendahuluan, terutama untuk issue docs: #67090, #65267, #69498, #65070, #65136 (GastonLevy), dan #66257 semuanya dibuka sebagai PR oleh kontributor yang tidak pernah mengklaim di issue, lalu merged dan issue ditutup di hari yang sama atau berikutnya. Nama berulang yang menonjol adalah aparzi (CONTRIBUTOR), penulis PR merged di #69498/#67090/#66257/#65545/#65267/#61114, yang caranya menyelesaikan issue adalah membuka PR docs kecil secara langsung dan hanya sesudahnya menulis di issue misalnya 'Thia issue can be closed, the related PR has been merged' (#69498) atau memprotes penutupan reporter di #66257. Assign GitHub praktis tidak ada: hanya #52649 yang berakhir dengan assignee (josephperrott, meng-assign dirinya sendiri, lalu ditutup pkozlowski-opensource dengan commit langsung, tanpa PR cross-reference; ini jalur core/resolver sehingga dikeluarkan dari bukti sukses), ditambah assign lama 2023 di #52659 (leoortizz meng-assign tjkohli dan dirinya, dicabut twerske dua minggu kemudian) dan #52665 (leoortizz di-assign twerske, dicabut 17 hari kemudian). Klaim komentar justru kebanyakan menguap: di #58061 sedikitnya enam orang bertanya atau meminta assign (coreset, sriharshamittapalli, chettipallybabu50, madhusudhanan-jayaram, MohsenShahbazi, tysoncung) tanpa satu pun membuka PR, dan issue ditutup JeanMeche setelah EnricoVogt menunjukkan contoh ngComponentOutletContent sebenarnya sudah ada tersembunyi di usage-notes; pola yang sama di #52665 (rchod, sumitsingh1011, lalu aparzi yang mem-prompt bahwa fitur sudah terimplementasi) dan #48167 (sankeerth125, sitaramguduri, JoaoPauloLousada bergantian bertanya siapa yang mengerjakan, tanpa PR dari mereka). Balapan PR duplikat dalam hitungan jam-jam adalah pola kedua yang kuat: #54838 melahirkan empat PR dalam dua hari (axue3 #65993 dan #66010, baoqingg #65996/#65997) dan hanya retry axue3 yang merged; #65545 yousafravian membuka #65730 beberapa menit setelah aparzi #65586 dan menutup PR-nya sendiri setelah menyadari PR aparzi sudah ada; #65136 PR MeAkib #65146 closed tanpa merged dan digantikan GastonLevy #65732 yang merged; #61114 MeAkib #64794 closed tanpa merged dan digantikan aparzi #64841; #69498 PR Hazem-Alyaari #69567 dibuka enam hari setelah aparzi #69499 dan closed tanpa merged. PR yang macet/stuck berjangka panjang terlihat di issue non-docs lama: #13993 PR GrizzlyEnglish #46994 dari 2022 closed tanpa merged pada 2025 setelah phalgunv mengalah dan menyerah karena build Windows, lalu dua PR 2026 (swseverance #68551, sausi-7 #69350) juga closed tanpa merged dan JeanMeche menutup issue sebagai won't-fix karena tidak bisa log pesan duplikat tanpa false-positive radio button; #48167 kedua PR-nya (youssef3wi #51059, omatheusmesmo #67258) closed tanpa merged dan JeanMeche menutup dengan menyatakan tim tidak melihat use case untuk parser konfigurasi seaplikasi; #52659 PR proof-of-concept ali-toghiani #63113 closed tanpa merged setelah JeanMeche menilai tree explorer tidak seharusnya ditambahkan ke UI playground. Reporter-fixes dan penutupan oleh reporter juga terjadi: pg-sbb menutup sendiri #67222 lalu di-reopen alan-agius4 dan ditutup JeanMeche sambil menunjuk #67214, dan ziv menutup #66257 sebelum di-reopen sendiri setelah aparzi bertanya. Komentar klaim bergaya agen/bot juga muncul: LeonxLJX mengklaim #13993 tiga kali dalam satu hari dengan bunyi hampir identik ('claiming via @LeonxLJX') dan JeanMeche menjawab 'Seems like I'm talking to an agent'; tysoncung mengajukan kalimat 'Documentation improvements are always valuable! I'd be happy to help with this.' yang nyaris identik di #54838 dan #58061 tanpa berujung PR. Penutupan hampir selalu manual oleh MEMBER/Maintainer (JeanMeche menutup 13 dari 20 issue), bukan otomatis oleh commit, dan sesudahnya angular-automatic-lock-bot mengunci percakapan; pengecualian core-resolver #52649 (pkozlowski-opensource) dan #65452 ('Fixes by #65381' oleh JeanMeche) dikeluarkan dari klaim sukses sesuai aturan exclude core self-merge/resolver.",
+  "how_take": {
+    "claim": "Klaim formal nyaris tidak berfungsi di repo ini: komentar 'I'd like to work on this' / 'please assign it to me' di #58061, #52665, #48167 dan #54838 tidak dibalas dengan assign dan tidak berujung PR dari pengklaim. Jalur yang terbukti landed adalah direct PR tanpa klaim (aparzi di #67090/#65267/#69498, GastonLevy di #65136, RobinReinecke di #65070), atau pengumuman satu kalimat sesudah PR dibuka ('Just made a PR that attempts to address this issue' oleh axue3 di #54838). Komentar klaim berulang massal dan templatik (LeonxLJX tiga kali di #13993, tysoncung di dua issue) diabaikan maintainer.",
+    "assign": "Assignee GitHub bukan gerbang di angular/angular: 19 dari 20 issue sampel berakhir tanpa assignee, dan tidak ada assigned timeline yang menjadi prasyarat PR. Satu-satunya assigned timeline yang masih hidup adalah self-assign josephperrott di #52649 yang diselesaikan core dengan commit langsung (bukan PR komunitas). Assign lama 2023 di #52659/#52665 dicabut twerske dalam dua pekan. Secara praktis 'assign' digantikan oleh tidak adanya penolakan maintainer terhadap PR yang dibuka langsung, atau oleh arahan file spesifik dari MEMBER (JeanMeche menunjuk baris mermaid di #65070; dylhunn menunjuk template_driven_errors.ts dan contoh RuntimeError di #13993).",
+    "pr": "Satu PR docs kecil per issue yang menautkan nomor issue di judul/body sehingga timeline CROSS_REFERENCED muncul, misalnya 'docs: correct mermaid code block formatting' RobinReinecke #65073 untuk #65070, atau PR aparzi yang dibuka dan merged di hari yang sama dengan issue (#65267, #67090). PR duplikat pesaing adalah norma (empat PR untuk #54838; dua PR masing-masing untuk #69498, #65136, #65545, #61114), dan hanya satu yang merged. Landing dibaca dari field merged=true pada objek PR, BUKAN dari merge_commit_sha, karena banyak PR closed tanpa merged tetap memiliki merge_commit_sha terisi (mis. Hazem-Alyaari #69567, youssef3wi #51059, baoqingg #65996). PR merged=false yang closed adalah PR macet/kalah balapan dan kontributor yang serius membuka retry baru (axue3 #65993 menjadi #66010).",
+    "close": "Penutupan dilakukan manual oleh maintainer sesudah PR merged, paling sering JeanMeche (13 issue), atau crisbeto/pkozlowski-opensource/mattrbeck/thePunderWoman/kirjs; tidak ada close otomatis oleh commit pada jalur komunitas di sampel ini. Kadang kontributor harus mem-prompt penutupan ('Thia issue can be closed...' aparzi di #69498 dan #65070). Issue lama yang tidak jadi dikerjakan ditutup manual sebagai won't-fix/out-of-scope bertahun-tahun kemudian (#13993, #48167, #49128, #52659, #58061, #52665), lalu angular-automatic-lock-bot mengunci thread. Reporter juga bisa menutup sendiri (#67222 oleh pg-sbb, #66257 oleh ziv) sebelum di-reopen."
+  },
+  "successful_claims": [
+    {
+      "author_login": "axue3",
+      "quote": "Hey! Just made a PR that attempts to address this issue.",
+      "issue_number": 54838,
+      "issue_url": "https://github.com/angular/angular/issues/54838",
+      "pr_number": 66010,
+      "pr_url": "https://github.com/angular/angular/pull/66010"
+    },
+    {
+      "author_login": "aparzi",
+      "quote": "I opened a PR related to this issue. It has been analyzed.",
+      "issue_number": 65545,
+      "issue_url": "https://github.com/angular/angular/issues/65545",
+      "pr_number": 65586,
+      "pr_url": "https://github.com/angular/angular/pull/65586"
+    },
+    {
+      "author_login": "aparzi",
+      "quote": "Why was the issue closed if it was decided to update the documentation?",
+      "issue_number": 66257,
+      "issue_url": "https://github.com/angular/angular/issues/66257",
+      "pr_number": 66261,
+      "pr_url": "https://github.com/angular/angular/pull/66261"
+    },
+    {
+      "author_login": "aparzi",
+      "quote": "Thia issue can be closed, the related PR has been merged",
+      "issue_number": 69498,
+      "issue_url": "https://github.com/angular/angular/issues/69498",
+      "pr_number": 69499,
+      "pr_url": "https://github.com/angular/angular/pull/69499"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "phalgunv",
+      "quote": "I'd like to work on this issue.",
+      "issue_number": 13993,
+      "issue_url": "https://github.com/angular/angular/issues/13993",
+      "outcome": "Mengalah lalu macet di setup: mengaku stuck karena build Angular di Windows (dibuatkan issue terpisah #46771), diarahkan pakai yarn/WSL, lalu mempersilakan GrizzlyEnglish melanjutkan. PR GrizzlyEnglish #46994 closed tanpa merged pada 2025; dua PR 2026 berikutnya juga tidak merged dan JeanMeche menutup issue won't-fix."
+    },
+    {
+      "author_login": "LeonxLJX",
+      "quote": "I'd like to take this one (`Forms should throw error if two or more NgModels appear in f`)",
+      "issue_number": 13993,
+      "issue_url": "https://github.com/angular/angular/issues/13993",
+      "outcome": "Klaim agen massal: tiga klaim hampir identik dalam satu hari ('claiming via @LeonxLJX'), dijawab JeanMeche 'No need a for a PR, there is already one pending review. Edit: Seems like I'm talking to an agent.' Tidak ada PR darinya; issue ditutup won't-fix hari yang sama."
+    },
+    {
+      "author_login": "sankeerth125",
+      "quote": "Hi @sbr61, is this issue fixed? if not can I work on it?",
+      "issue_number": 48167,
+      "issue_url": "https://github.com/angular/angular/issues/48167",
+      "outcome": "Tanpa PR: pertanyaan serupa diajukan bergantian sitaramguduri dan JoaoPauloLousada tanpa assign. PR youssef3wi #51059 dan omatheusmesmo #67258 keduanya closed tanpa merged; JeanMeche menutup dengan menyatakan tim tidak melihat use case parser seaplikasi dan merekomendasikan interceptor."
+    },
+    {
+      "author_login": "kamaleshsk123",
+      "quote": "I'd like to work on this issue.",
+      "issue_number": 49128,
+      "issue_url": "https://github.com/angular/angular/issues/49128",
+      "outcome": "Tanpa PR dan permintaan konfirmasinya tidak dijawab: EswarBalasubramanian membuka PR #66162 yang closed tanpa merged, lalu JeanMeche menutup issue dengan alasan deployment SPA di GitHub Pages bukan hal spesifik Angular sehingga angular.dev hanya fokus pada yang spesifik Angular."
+    },
+    {
+      "author_login": "yousafravian",
+      "quote": "There is a file called `_reset.scss` that uses `all:revert` that messes up inline svgs.",
+      "issue_number": 65545,
+      "issue_url": "https://github.com/angular/angular/issues/65545",
+      "outcome": "Kalah balapan PR: membuka #65730 setelah aparzi #65586, lalu menutup PR-nya sendiri ('I'll close mine if yours get merged') dan meminta maaf tidak melihat PR aparzi. PR aparzi yang merged dan menutup issue."
+    },
+    {
+      "author_login": "ali-toghiani",
+      "quote": "I've implemented a proof-of-concept for adding a file explorer tree to the playground editor, addressing this feature.",
+      "issue_number": 52659,
+      "issue_url": "https://github.com/angular/angular/issues/52659",
+      "outcome": "PR macet lalu ditolak desainnya: draft PR #63113 dibuka atas undangan JeanMeche, sempat di-review MarkTechson dan diperbaiki ali-toghiani, tetapi JeanMeche akhirnya menilai tree explorer tidak pantas menambah keramaian UI playground; PR closed tanpa merged bersamaan dengan penutupan issue."
+    },
+    {
+      "author_login": "madhusudhanan-jayaram",
+      "quote": "I’m interested in working on this issue as my first contribution to Angular.",
+      "issue_number": 58061,
+      "issue_url": "https://github.com/angular/angular/issues/58061",
+      "outcome": "Klaim menguap di tengah antrean: coreset, sriharshamittapalli, surajy93, chettipallybabu50, MohsenShahbazi dan tysoncung juga meminta assign/bertanya tanpa ada yang membuka PR. JeanMeche menutup issue setelah EnricoVogt menunjukkan contohnya sudah ada di usage-notes."
+    },
+    {
+      "author_login": "sumitsingh1011",
+      "quote": "hey @twerske i want to contribute on this issue",
+      "issue_number": 52665,
+      "issue_url": "https://github.com/angular/angular/issues/52665",
+      "outcome": "Tanpa PR: rchod bertanya serupa setahun sebelumnya; akhirnya aparzi yang mem-prompt bahwa fitur command+click di Tutorials tampaknya sudah terimplementasi, dan JeanMeche menutup issue tanpa PR baru."
+    },
+    {
+      "author_login": "MeAkib",
+      "quote": "Working on my end.",
+      "issue_number": 65563,
+      "issue_url": "https://github.com/angular/angular/issues/65563",
+      "outcome": "Klaim tanpa PR pada issue ini: tidak ada cross-reference PR sama sekali dan JeanMeche menutup issue di hari yang sama. (Di #65136 PR MeAkib #65146 juga closed tanpa merged dan digantikan GastonLevy #65732.)"
+    },
+    {
+      "author_login": "Sanketh166",
+      "quote": "Hi I'm new to open source and would like to work on this issue. Could you please assign it to me?",
+      "issue_number": 54838,
+      "issue_url": "https://github.com/angular/angular/issues/54838",
+      "outcome": "Permintaan assign tidak berujung apa-apa; madrizr, Shamina05, Sathish36311, tysoncung dan arpitshukla9 juga mengklaim tanpa PR. Penyelesaian datang dari balapan empat PR, dan hanya retry axue3 #66010 yang merged."
+    }
+  ],
+  "steps": [
+    "Saring dulu dengan label 'open for contributions' + 'good first issue' + area: docs/docs-infra, lalu buka file sumbernya di adev/src/content/ (panduan di adev/src/content/guide/... seperti defining-dependency-providers.md pada #65070, atau styles tutorial untuk --primary-color pada #54838) untuk memastikan masalahnya masih ada; banyak issue lama di sampel ternyata sudah terimplementasi (#52665) atau contohnya sudah ada tersembunyi (#58061, usage-notes NgComponentOutlet).",
+    "Jangan menunggu assign: assignees kosong di 19 dari 20 issue sampel dan komentar klaim di #58061/#52665/#48167 dibiarkan berbulan-bulan. Pola yang terbukti landed adalah membuka PR kecil yang sama hari itu juga (aparzi: #65267 dan #67090 dibuka dan merged pada hari yang sama; RobinReinecke #65073 untuk #65070), dengan judul 'docs(...): ...' dan nomor issue disebut di body PR agar timeline CROSS_REFERENCED terbentuk.",
+    "Sebelum membuka PR, cari PR dengan judul/isi serupa: balapan duplikat adalah norma di repo ini (empat PR untuk #54838 dalam dua hari; #69498, #65136, #65545, #61114 masing-masing dua PR). Jika PR pesaing sudah terbuka, periksa apakah ia stuck tanpa merged berhari-hari; bila ya, kirim retry yang bersih seperti axue3 (#65993 menjadi #66010) atau GastonLevy (#65732 menggantikan #65146), bukan membuka PR ketiga yang tumpang tindih.",
+    "Untuk issue non-docs (forms, http, router), minta arahan file dan pendekatan dari MEMBER sebelum coding: dylhunn mengarahkan #13993 ke packages/forms/src/directives/template_driven_errors.ts plus contoh RuntimeError, dan kegagalan #48167 menunjukkan tim bisa menolak use case keseluruhan sesudah PR ditulis. Di jalur docs, arahan satu baris JeanMeche (mis. fenced code block mermaid harus tiga backticks di #65070) seringkali adalah seluruh isi perbaikan.",
+    "Siapkan repo dengan cara Angular sendiri, bukan npm polos: phalgunv di #13993 macet berbulan-bulan karena menjalankan npm install (peer dependency typescript) dan diarahkan memakai yarn serta WSL/Linux untuk build dari source. Untuk PR docs-infra/adev, verifikasi visual halaman terkait sebagai gantinya, karena bug sampel seperti #65545 dan #54838 adalah soal CSS/SVG yang tidak terlihat dari teks.",
+    "Sesudah PR merged, cek apakah issue tertutup otomatis oleh timeline CLOSED; di sampel ini penutupan hampir selalu manual oleh JeanMeche atau maintainer lain, sering di hari yang sama, dan bila belum tertutup kontributor yang merged-lah yang mem-prompt ('Thia issue can be closed, the related PR has been merged', aparzi #69498). Jangan mengandalkan angular-automatic-lock-bot: bot itu hanya mengunci thread sesudah penutupan."
+  ],
+  "caveats": [
+    "Label 'help wanted' (31 closed) ikut dicari tetapi 20 sampel yang diambil semuanya berlabel 'good first issue' karena label tersebut dicari lebih dulu dan sudah menghasilkan 20 terbaru; sampel ini tidak mewakili issue 'help wanted' murni.",
+    "Landing PR dibaca hanya dari field merged=true. Banyak PR di angular/angular yang closed tanpa merged tetap memiliki merge_commit_sha terisi (mis. #69567 Hazem-Alyaari, #51059 youssef3wi, #65996 baoqingg, #46994 GrizzlyEnglish), sehingga merge_commit_sha tidak dipakai sebagai bukti merged.",
+    "Dua penutupan menyebut PR yang tidak muncul sebagai cross-reference di timeline issue: JeanMeche menunjuk #67214 pada #67222 dan '#65381' pada #65452. PR-PR itu tidak di-fetch sebagai bukti klaim sukses, dan #65452 diperlakukan sebagai jalur core/resolver sehingga dikeluarkan.",
+    "#52649 (self-assign josephperrott, ditutup pkozlowski-opensource dengan commit langsung tanpa PR) dan amendemen commit langsung lain adalah jalur core yang disengaja dikeluarkan dari successful_claims; pola 'self-assign lalu commit oleh core' itu bukan jalur kontributor eksternal.",
+    "Pengurutan updated desc mengbias sampel ke issue yang baru ditutup maintainer: 13 issue ditutup JeanMeche, dan kontributor berulang aparzi muncul sebagai penulis PR merged di enam issue, sehingga pola direct-PR-docs ini lebih menggambarkan cara kontributor docs yang sudah berpengalaman menyelesaikan issue, bukan pengalaman pemula yang baru pertama kali mengklaim.",
+    "Komentar sampel mengandung klaim massal bergaya agen (LeonxLJX tiga komentar di #13993, templat tysoncung di dua issue); kutipan dipertahankan verbatim termasuk typo ('Thia issue can be closed') dan semua kutipan adalah substring verbatim <=160 karakter dari komentar aslinya."
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "version": 4,
+  "repo": "validatorjs/validator.js",
+  "sample_scope": "16 issue tertutup terbaru (updated desc) hasil Search API repo:validatorjs/validator.js is:issue is:closed label:\"good first issue\" — total populasi label itu hanya 16, jadi ~20 tidak tercapai dan fallback closed-umum tidak dipakai karena labelled >=8. Label lain yang dicari (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted) semuanya total 0. Per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference same-repo; PR yang hanya disebut di komentar (1420, 1449, 1746, 2019, 2474) diverifikasi terpisah ke endpoint pulls agar status merge-nya pasti.",
+  "sampled_issue_numbers": [1937, 2419, 1807, 1806, 704, 1684, 1731, 813, 1670, 654, 1549, 1417, 951, 952, 1045, 707],
+  "confidence": "medium-high",
+  "narrative": "Pola dominan: KLAIM INFORMAL TANPA ASSIGN -> PR-FIRST -> MERGE OLEH MAINTAINER. Di ke-16 issue assignees selalu kosong dan tidak ada satu pun event ASSIGNED/UNASSIGNED di timeline, meskipun #1417 memakai label '☑ assigned' — itu label, bukan assignment GitHub. Dua dari empat successful_claim eksternal yang memenuhi syarat claim-komentar->PR-merge justru lolos bukan lewat assign formal: Theta-Dev (#1807) hanya menyatakan 'I can fix this after clarification', icyice0217 (#1417) bertanya 'can i take this one?', lalu maintainer membalas 'sure, go for it!' (profnandaa) atau langsung menolak klaim saingan dengan alasan urutan klaim ('sorry but @Theta-Dev asked first', tux-tn di #1807) — jadi klaim pertama yang dibaca maintainer adalah satu-satunya 'perlindungan', dan itu pun lemah: TamannaBhasin27 dan fkashrafi (#1806), Tharunkumar1411 (#1807), sudhir512kj (#654, dapat 'sure, go for it!' tapi tak pernah PR), raxraj (#654, diberitahu 'in review' #1449), YASH3166 (#1684, PR sudah terangkat), h3llrais3r reporter (#1684, menawarkan PR tapi tak pernah membuat), dan NwaforAugustine321 (#1937, hanya bertanya apakah masih terbuka pada 2023) semua gagal tanpa PR dari mereka. Lebih banyak lagi penyelesaian PR-FIRST tanpa komentar klaim sama sekali — Ronqn (#1806/PR1809), ashut0shk (#1549/PR1554), luisrivas (#813/PR1689), AnnaMariaJansen (#1670/PR1679), Nicanor008 (#952/PR1096) — semuanya di-merge profnandaa; karena itu mereka dicatat di narasi ini tetapi tidak masuk successful_claims (tidak ada quote klaim di issue). Stuck-PR berulang: CristhianMotoche #704 PR1180 ditutup tak-merge lalu PR1474-nya yang merge (setelah fork lama terhapus, tulisnya di badan PR), CodingNagger #654 PR903 dan Hzbbaum PR1377 sama-sama tak-merge lalu PR core rubiin #1449 ('This fixes the stale pr #1377') yang merge dan tux-tn menutup issue 'Closed in #1449' — core self/resolver sehingga dikeluarkan dari successful_claims; NizarGhazouani #951 PR1034 (claim 'I'm working right now on isIBAN') ditutup tak-merge 2020-02-14, isBIC diselesaikan ezkemboi PR1071 dan isIBAN oleh PR-first hamzahejja PR1243 + fix GoMino PR1268; fase isLength #1937: Carlos-Gaxiola PR1938 dan bevatsal1122 PR2019 sama-sama tak-merge bertahun-tahun sampai Suven-p PR2474 menghidupkan kembali PR2019 ('Fix linting and merge errors for #2019') dan di-merge rubiin, baru issue ditutup rubiin 2026-02-24; Burnett01 #1670 PR1675 tak-merge di hari yang sama AnnaMariaJansen PR1679 merge; Heydad-Helfer #952 mengaku mulai bekerja tapi tak pernah PR same-repo (ezkemboi menagihnya enam bulan kemudian), fkm menaruh snippet isSlug di komentar lalu mengaku meninggalkannya; reporter-fix broofa #2419 membuka sendiri PR2421, di-approve rubiin, di-merge profnandaa, dan ditutup sendiri — dikeluarkan dari successful_claims walaupun merge; #1045 ditutup reporter sendiri setelah amrHassanAbdallah membuktikan commit lama sudah memperbaikinya (bukan PR sama sekali). Bot hanya muncul sebagai noise cross-reference lintas-repo di #2419 (fossabot/coderabbitai dari repo lain) dan tidak ada klaim bot yang relevan. Merger dominan adalah profnandaa (1810, 1809, 1420, 1746, 1748, 1554, 1689, 1679, 1071, 1243, 1268, 1096), ditambah chriso (901, era lama) dan rubiin (1449, 2474) — semuanya bukan penulis PR-nya, jadi jalur claim->assign/title->PR->merge->close terbaca, kecuali assign yang memang tidak ada.",
+  "how_take": {
+    "claim": "Berkomentar singkat menyatakan niat ('I can fix this after clarification', 'can i take this one?', \"I'll work on this...\") sebelum membuka PR, tetapi jangan mengandalkan assign: di 16/16 issue sampel assignees kosong dan nol event ASSIGNED, termasuk saat kontributor secara eksplisit menulis 'can you assign this issue for me?' / 'Please assign this to me.' (#1806/#1807) — klaim saingan ditolak maintainer hanya dengan dalih 'asked first' / 'a PR has already been raised'. Klaim pertama yang terlihat maintainer adalah sinyal urutan, bukan kunci; pelindung sebenarnya adalah PR same-repo yang sudah terbuka dan menautkan issue.",
+    "assign": "Tidak ada mekanisme assign formal yang teramati. Respons maintainer atas klaim berbentuk lampu hijau verbal — 'PR welcome!' (profnandaa #1549/#1045), 'sure, go for it!' (#1417, #1684 via tux-tn), 'sure, make a PR' (#1684) — atau penolakan klaim yang terlambat. Label '☑ assigned' pada #1417 dan 'pr-raised' pada #1806/#1807/#1684/#1731 adalah label triage maintainer, bukan event ASSIGNED GitHub. Satu-satunya kepemilikan yang terbukti adalah penulis PR pertama yang sesuai; PR duplikat/terlambat ditutup tak-merge (1675 vs 1679; 1746 mendahului YASH3166).",
+    "pr": "Buka PR yang (1) menautkan issue secara eksplisit — 'fix #1807', 'Fixes #1806', 'Closes #813', 'resolves #1731', 'Solves part of issue #951' untuk umbrella dua validator; (2) mengikuti checklist template repo apa adanya di badan PR (PR contains only changes related / README updated / Tests written) seperti PR1810, PR1809, PR1554, PR1689 — PR Ronqn sempat gagal cek karena lupa mengedit file validator.js hasil build, jadi periksa file-file pendamping yang biasa ikut berubah (src/lib/<validator>.js, test, README, dan file root validator.js); (3) mencantumkan bukti eksternal untuk regex locale — Wikipedia nomor telepon negara, Bundesnetzagentur untuk Jerman (#1670), RFC9562 untuk isUUID (#2421); (4) siap diiterasi sebagai PR pengganti: PR1474 menggantikan PR1180 setelah fork hilang, PR2474 menghidupkan PR2019 yang stale.",
+    "close": "Issue tertutup terutama ketika PR kontributor eksternal di-merge maintainer (dominan profnandaa; juga chriso untuk #707/PR901 dan rubiin untuk #2474/#1449), kadang dengan jeda: #704 baru ditutup reporter kachkaev setahun setelah PR1474 merge ('Closing as resolved in .../pull/1474'), #654 ditutup tux-tn dengan komentar 'Closed in #1449', #1684 ditutup tux-tn 'Closing since PR raised #1746 and merged'. Jalur non-PR: #1045 ditutup reporter setelah dibuktikan sudah diperbaiki commit lama; #1937 ditutup rubiin 2026 setelah abhu85 menunjukkan implementasi PR2474 sudah merge 2024. Penyelesaian oleh core sendiri (rubiin PR1449 untuk #654) dan reporter-fix (broofa PR2421 untuk #2419, ditutup sendiri) terjadi tetapi dikeluarkan dari successful_claims dalam laporan ini."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Theta-Dev",
+      "quote": "So should it accept both or only international passport numbers? I can fix this after clarification.",
+      "issue_number": 1807,
+      "issue_url": "https://github.com/validatorjs/validator.js/issues/1807",
+      "pr_number": 1810,
+      "pr_url": "https://github.com/validatorjs/validator.js/pull/1810"
+    },
+    {
+      "author_login": "icyice0217",
+      "quote": "@profnandaa can i take this one?",
+      "issue_number": 1417,
+      "issue_url": "https://github.com/validatorjs/validator.js/issues/1417",
+      "pr_number": 1420,
+      "pr_url": "https://github.com/validatorjs/validator.js/pull/1420"
+    },
+    {
+      "author_login": "divikshrivastava",
+      "quote": "@profnandaa @ezkemboi Can I raise a PR for this issue, I have verified the given regex with some random Belgian numbers I could find online.",
+      "issue_number": 1684,
+      "issue_url": "https://github.com/validatorjs/validator.js/issues/1684",
+      "pr_number": 1746,
+      "pr_url": "https://github.com/validatorjs/validator.js/pull/1746"
+    },
+    {
+      "author_login": "deepanshu2506",
+      "quote": "I'll work on this...",
+      "issue_number": 1731,
+      "issue_url": "https://github.com/validatorjs/validator.js/issues/1731",
+      "pr_number": 1748,
+      "pr_url": "https://github.com/validatorjs/validator.js/pull/1748"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Carlos-Gaxiola",
+      "quote": "I am currently working in this issue, to create a function that does this, I will create a Pull Request later when I complete the feature :)",
+      "issue_number": 1937,
+      "issue_url": "https://github.com/validatorjs/validator.js/issues/1937",
+      "outcome": "PR #1938 (isExact terpisah) ditutup tanpa merge 2025-03-27; fitur akhirnya masuk lewat PR #2474 oleh Suven-p dengan opsi discreteLengths di isLength, bukan PR ini."
+    },
+    {
+      "author_login": "bevatsal1122",
+      "quote": "Hello, I have added the required feature. If the string length falls in the range and if exact number/array/object is mentioned, then exact conditions",
+      "issue_number": 1937,
+      "issue_url": "https://github.com/validatorjs/validator.js/issues/1937",
+      "outcome": "PR #2019 ditutup tanpa merge; ia baru merge pada 2024-10-16 sebagai PR #2474 oleh Suven-p yang memperbaiki lint/merge error PR2019 — klaim bevatsal1122 sendiri stuck."
+    },
+    {
+      "author_login": "NwaforAugustine321",
+      "quote": "@guicompeng I want to know if this issue is still open for me to work on it. Thanks and look forward to hearing from you.",
+      "issue_number": 1937,
+      "issue_url": "https://github.com/validatorjs/validator.js/issues/1937",
+      "outcome": "Pertanyaan ketersediaan 2023 tanpa PR dari yang bersangkutan; tidak ada respons assign, issue ditutup rubiin 2026."
+    },
+    {
+      "author_login": "broofa",
+      "quote": "See the changes I made in the PR I put up.",
+      "issue_number": 2419,
+      "issue_url": "https://github.com/validatorjs/validator.js/issues/2419",
+      "outcome": "Reporter-fix yang dikeluarkan dari successful_claims: pelapor sendiri membuka PR #2421 (merge oleh profnandaa) dan menutup issue sendiri 2025-02-08 — bukan jalur claim eksternal."
+    },
+    {
+      "author_login": "Tharunkumar1411",
+      "quote": "can you assign this issue for me?",
+      "issue_number": 1807,
+      "issue_url": "https://github.com/validatorjs/validator.js/issues/1807",
+      "outcome": "Permintaan assign ditolak tux-tn karena Theta-Dev 'asked first'; tidak ada event ASSIGNED dan tidak ada PR darinya, PR1810 milik Theta-Dev yang merge."
+    },
+    {
+      "author_login": "TamannaBhasin27",
+      "quote": "Please assign this to me. I will fix this.",
+      "issue_number": 1806,
+      "issue_url": "https://github.com/validatorjs/validator.js/issues/1806",
+      "outcome": "Diberitahu tux-tn 'a PR has already been raised!' (PR1809 Ronqn, PR-first tanpa klaim); tidak ada assign dan tidak ada PR darinya."
+    },
+    {
+      "author_login": "fkashrafi",
+      "quote": "Please assign it to me.",
+      "issue_number": 1806,
+      "issue_url": "https://github.com/validatorjs/validator.js/issues/1806",
+      "outcome": "Meminta assign sehari setelah PR1809 terangkat; tidak direspons dengan assignment dan tidak ada PR darinya."
+    },
+    {
+      "author_login": "sudhir512kj",
+      "quote": "@profnandaa I would like to work on it.",
+      "issue_number": 654,
+      "issue_url": "https://github.com/validatorjs/validator.js/issues/654",
+      "outcome": "Dapat lampu hijau profnandaa ('sure, go for it!') tetapi tidak pernah membuka PR; blacklist_chars akhirnya di-merge lewat PR core rubiin #1449 (pengganti PR1377 yang stale)."
+    },
+    {
+      "author_login": "raxraj",
+      "quote": "Is this issue still open? I want to contribute to this.",
+      "issue_number": 654,
+      "issue_url": "https://github.com/validatorjs/validator.js/issues/654",
+      "outcome": "Diberitahu profnandaa bahwa issue sedang in-review (#1449) dan dipersilakan mencari issue lain; tidak ada PR darinya."
+    },
+    {
+      "author_login": "Heydad-Helfer",
+      "quote": "Hi, I'm starting to work on this, I'll send a PR in the near future.",
+      "issue_number": 952,
+      "issue_url": "https://github.com/validatorjs/validator.js/issues/952",
+      "outcome": "Tidak ada PR same-repo darinya; ezkemboi menagih enam bulan kemudian ('worked on this issue on your repository but have not raised a Pull request'), isSlug akhirnya merge lewat PR-first Nicanor008 #1096."
+    },
+    {
+      "author_login": "fkm",
+      "quote": "If someone wants to use my snipped for a PR, feel free.",
+      "issue_number": 952,
+      "issue_url": "https://github.com/validatorjs/validator.js/issues/952",
+      "outcome": "Menaruh implementasi isSlug sebagai snippet komentar lalu mengaku meninggalkannya ('Sorry for the abandonment!'); tidak pernah menjadi PR, PR1096 Nicanor008 yang merge."
+    },
+    {
+      "author_login": "NizarGhazouani",
+      "quote": "I'm working right now on isIBAN",
+      "issue_number": 951,
+      "issue_url": "https://github.com/validatorjs/validator.js/issues/951",
+      "outcome": "PR #1034 ditutup tanpa merge 2020-02-14; isIBAN diselesaikan PR1243 hamzahejja dan diperbaiki PR1268 GoMino, sementara isBIC oleh PR1071 ezkemboi."
+    },
+    {
+      "author_login": "Burnett01",
+      "quote": "Hey guys, I have submitted a PR #1675 for this issue, but the validation of german mobile phone numbers overall is still not correct.",
+      "issue_number": 1670,
+      "issue_url": "https://github.com/validatorjs/validator.js/issues/1670",
+      "outcome": "PR #1675 ditutup tanpa merge; PR-first AnnaMariaJansen #1679 (prefix '+49' atau '0', tanpa '+490') yang merge untuk issue yang sama."
+    },
+    {
+      "author_login": "h3llrais3r",
+      "quote": "@rubiin Yes, can make a PR if you want.",
+      "issue_number": 1684,
+      "issue_url": "https://github.com/validatorjs/validator.js/issues/1684",
+      "outcome": "Reporter menawarkan PR dan klarifikasi mobile-only terjawab, tetapi tidak pernah membuka PR; divikshrivastava mengambil alih dan merge lewat PR1746."
+    },
+    {
+      "author_login": "YASH3166",
+      "quote": "Can I raise a PR for this issue?",
+      "issue_number": 1684,
+      "issue_url": "https://github.com/validatorjs/validator.js/issues/1684",
+      "outcome": "Klaim terlambat: ezkemboi menjawab 'seems Pr has been raised' dan tux-tn menutup issue karena PR1746 sudah merge."
+    },
+    {
+      "author_login": "CristhianMotoche",
+      "quote": "I reviewed the issue described in #704 and I applied the solution suggested",
+      "issue_number": 704,
+      "issue_url": "https://github.com/validatorjs/validator.js/issues/704",
+      "outcome": "Upaya pertama PR #1180 ditutup tak-merge; PR pengganti #1474 oleh penulis yang sama baru merge 2020-11-15 sehingga tidak dihitung sebagai successful_claim berbasis klaim komentar (tidak ada klaim di issue), dan issue baru ditutup reporter kachkaev pada 2021-10-25."
+    }
+  ],
+  "steps": [
+    "Klaim satu baris lalu langsung buka PR: pola yang merge adalah komentar niat pendek ('I can fix this after clarification' #1807; \"I'll work on this...\" #1731) diikuti PR dalam hitungan jam — jangan menunggu assign, karena 16/16 issue sampel tidak punya event ASSIGNED dan permintaan assign eksplisit (#1806/#1807) ditolak/dikesampingkan maintainer. Sebutkan di komentar bila regex sudah diverifikasi pada contoh nyata (divikshrivastava #1684 memverifikasi nomor Belgia acak dari internet sebelum diberi lampu hijau).",
+    "Untuk perbaikan locale/regex (kasus terbanyak: isMobilePhone, isPassportNumber), sertakan sumber eksternal kredibel di badan PR — Wikipedia telephone numbers untuk negara terkait (#1670 Jerman via Bundesnetzagentur, #813 Vietnam, #1045 Egypt) atau RFC9562 untuk isUUID (#2421) — dan daftar contoh valid/invalid persis seperti PR1679 ('+491****6789', '015123456789' valid; '+490...' invalid) dan PR1554 (de-CH/fr-CH/it-CH sekaligus).",
+    "Ubah ketiga tempat yang selalu ikut dalam PR yang merge dan centang checklist template repo apa adanya di badan PR: src/lib/<validator>.js, test terkait, README.md — plus jangan lupa file root validator.js, kegagalan yang secara eksplisit diakui Ronqn di PR1809 ('First check failed because I forgot to edit the validator.js file'). Judul pakai format repo 'fix(isMobilePhone): ...' / 'feat(isSlug): ...' dan badan PR berisi 'Fixes #N' / 'Closes #N' (atau 'Solves part of issue #951' bila umbrella dua fungsi).",
+    "Untuk fitur opsi baru, jaga kompatibilitas mundur dan minta contoh pakai yang eksplisit: isLength menambah discreteLengths di samping min/max (PR2474, bukan validator isExact terpisah seperti PR1938 yang gagal), isURL menambah opsi penolakan auth (#707/PR901), isFQDN diperketat sesuai usulan chriso di #704 (tolak numeric TLD) bukan menambah validator host baru; tulis contoh hidup-mati di badan PR/komentar seperti abhu85 untuk discreteLengths.",
+    "Rencanakan PR pengganti bila PR pertama stuck: CristhianMotoche membuka ulang sebagai PR1474 setelah fork PR1180 terhapus, Suven-p menghidupkan PR2019 yang stale sebagai PR2474, dan rubiin mengganti PR1377 yang stale dengan PR1449 — jadi bila PR-mu didiamkan maintainer berbulan-bulan, buka PR baru yang bersih alih-alih menunggu, dan jangan membuka PR duplikat atas issue yang PR orang lain sudah merge (nasib PR1675 vs PR1679 dan penolakan YASH3166 di #1684)."
+  ],
+  "caveats": [
+    "Populasi label 'good first issue' tertutup hanya 16 issue (label beginner lain yang dicari semuanya 0), sehingga sampel adalah seluruh populasi label itu, bukan 20;#1937 dan #2419 adalah yang terbaru menurut updated desc, sisanya issue lama yang labelnya dipasang profnandaa/chriso pada 2017-2021.",
+    "successful_claims hanya memuat jalur claim-komentar -> PR merge oleh non-core; banyak penyelesaian nyata yang PR-first tanpa klaim komentar (Ronqn #1806/PR1809, ashut0shk #1549/PR1554, luisrivas #813/PR1689, AnnaMariaJansen #1670/PR1679, Nicanor008 #952/PR1096, hamzahejja #951/PR1243, CodingNagger #707/PR901) sengaja tidak masuk daftar itu, tetapi pola merge-nya (oleh profnandaa/chriso) dicatat di narasi dan how_take.",
+    "Penilaian 'core' bersifat observasional dari peran merger/closer/labeler di sampel (profnandaa, chriso, rubiin, tux-tn); penyelesaian rubiin PR1449 (#654) diperlakukan sebagai core-resolver dan dikeluarkan dari successful_claims. ezkemboi berfungsi sebagai kontributor/triage campuran (membuat PR1071 yang merge, tetapi juga melabeli dan menagih klaim orang lain) sehingga PR-nya tidak dimasukkan ke successful_claims maupun failed_claims.",
+    "Cross-reference lintas-repo yang tercampur di timeline (mis. PR af/envalid #55 pada #704; fossabot/coderabbitai PR dari repo lain pada #2419) disaring keluar; hanya PR same-repo validatorjs/validator.js yang diikuti. PR yang hanya disebut di komentar tanpa cross-reference timeline (1420, 1449, 1746, 2019, 2474) diverifikasi langsung ke endpoint pulls.",
+    "Rate limit Search API sempat memicu 403 dan ditangani dengan retry sesuai pace 2.2 detik antar-request; token tidak pernah dicetak."
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "version": 4,
+  "repo": "qmk/qmk_firmware",
+  "sample_scope": "Search API per label (repo:qmk/qmk_firmware is:issue is:closed sort=updated desc, 2.2s pacing, 403 retry): good first issue=90, help wanted=2048 (100 first-page returned), good-first-issue=0, beginner-friendly=0, beginner=0, easy pickings=0, first-timers-only=0, starter=0, easy=0 after paced retry (first attempt exhausted 403 retries). Union deduped=190, no fallback to closed-overall. Sampled newest 20 by updated_at (updated 2026-09-06..2026-12-01; created 2021-05-20..2026-11-08): [16651,24725,23226,26569,21678,26285,26507,25949,25881,25051,26486,26461,17477,26210,26219,23775,12963,26446,26445,19472]. Per issue read all comments, timeline (ASSIGNED/CLOSED/CROSS_REFERENCED), current assignees, and every same-repo cross-referenced PR (author/merged/merged_by/body).",
+  "sampled_issue_numbers": [
+    16651,
+    24725,
+    23226,
+    26569,
+    21678,
+    26285,
+    26507,
+    25949,
+    25881,
+    25051,
+    26486,
+    26461,
+    17477,
+    26210,
+    26219,
+    23775,
+    12963,
+    26446,
+    26445,
+    19472
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di 20 sampel: tidak ada klaim/assign sama sekali — 20/20 issue tanpa assignee dan 0 event assigned/unassigned di timeline — sehingga jalur yang terbukti adalah PR-first tanpa reservasi. Orang luar langsung membuka PR bertahun-tahun setelah issue ditutup bot (mis. silvinor #20643 dan ChrisGVE #24661 untuk #16651, keduanya closed/open tidak merged) atau reporter kembali jauh kemudian memperbaiki isu sendiri (normanr #25051: PR #26343 merged oleh zvecr 16 bulan setelah diskusi; ini satu-satunya merged PR eksternal di sampel dan sifatnya reporter-fix, bukan klaim eksternal atas isu orang lain). Sisanya didominasi penutupan maintainer/bot dan core self-merge yang dikecualikan (zvecr #26455 untuk #26461, drashna #26463 untuk #26219 meski diagnosis awal dari getreuer, filterpaper MEMBER #26076 untuk #25949). Gerbang keras yang berulang terbukti: maintainer menolak permintaan menambah keyboard secara eksplisit (zvecr di #26507/#26445 menyuruh pengusul membuka PR sendiri), dukungan MCU harus diupstream-kan ke ChibiOS/ChibiOS-Contrib dulu (#17477, #25881 ditutup not_planned), perubahan definisi keyboard butuh bukti dari pemilik lain (#25051), dan vendor di daftar license_violations diblokir (#26210 untuk MMD). Closed di sini sering bukan resolved: stale bot github-actions menutup #16651/#26285/#26210, dan banyak PR eksternal closed-unmerged (#25900, #23777, #12964, #26470).",
+  "how_take": {
+    "claim": "Tidak ditemukan mekanisme klaim di sampel: tidak ada komentar 'saya ambil' yang berujung assign/PR merged eksternal. Klaim praktisnya adalah membuka PR langsung tanpa pemberitahuan — silvinor dan ChrisGVE sama-sama cross-reference PR Globe key ke #16651 yang sudah ditutup bot, dan normanr baru membuka PR #26343 pada 2026-07 untuk isu 2025-nya sendiri setelah diskusi bisect di komentar.",
+    "assign": "Tidak ada assign: 20/20 sampel assignees kosong dan nol event ASSIGNED/UNASSIGNED. Maintainer juga menolak mengambil pekerjaan yang diminta: zvecr di #26507 ('Please refrain from asking maintainers to add support for specific keyboards -- it is unlikely they will have hardware available, and will not be able to help. Your best bet is to take the initiative, add support, then submit a PR yourself.') dan menutup #26445/#26569 dengan alasan serupa; tzarc di #17477 mengarahkan dukungan MCU ke upstream ChibiOS-Contrib terlebih dahulu.",
+    "pr": "PR-first dan sering mati tanpa merge: dari PR cross-referenced di sampel, yang merged hanya #26343 (normanr, reporter-fix, merged_by zvecr) plus core/member (#26076 filterpaper, #26455 zvecr self-merge, #26463 drashna self-merge) — ketiganya dikecualikan sebagai core. PR eksternal lain closed-unmerged atau stuck open: #20643, #24661 (open), #25900, #23777, #12964, #26470, #26100 (open, depend #26097 dan ChibiOS-Contrib). Diagnosis eksternal tanpa PR tidak menghasilkan merge untuk penulisnya: getreuer menemukan culprit Pixel Fractal di #26219, tetapi drashna yang membuka dan me-self-merge PR perbaikannya.",
+    "close": "Penutup bukan sinyal resolved. Penutup terbanyak maintainer (zvecr/tzarc/drashna) — kadang sedetik setelah core self-merge (#26461, #26219), kadang manual tanpa PR (#26507, #26446). Bot stale github-actions menutup #16651, #26285, #26210 setelah 90 hari tidak aktif + 30 hari. Reporter menutup sendiri #23226 (not_planned, workaround lokal debounce), #26486, dan #25949 (sebelum PR #26076 merged). #24725 ditutup reporter veypatch dengan menunjuk PR #26481 di komentar, bukan lewat cross-reference merged di timeline sampel."
+  },
+  "successful_claims": [
+    {
+      "author_login": "normanr",
+      "quote": "I'm using the prebuilt firmware supplied by VIA, so I was hoping that the fix could be made upstream in QMK",
+      "issue_number": 25051,
+      "issue_url": "https://github.com/qmk/qmk_firmware/issues/25051",
+      "pr_number": 26343,
+      "pr_url": "https://github.com/qmk/qmk_firmware/pull/26343"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "ryanm101",
+      "quote": "in progress https://github.com/ChibiOS/ChibiOS-Contrib/pull/437",
+      "issue_number": 17477,
+      "issue_url": "https://github.com/qmk/qmk_firmware/issues/17477",
+      "outcome": "Issue ditutup not_planned oleh tzarc pada 2022 dengan syarat upstream MCU ke ChibiOS-Contrib dulu; reporter melanjutkan sendiri bertahun-tahun kemudian (PR #26097, PR macropad #26100 masih open/unmerged, depend #26097) dan mengaku di isu yang sama PR-nya butuh banyak cleanup serta hardware-nya rusak/berbeda chip sehingga tidak bisa melanjutkan — stuck, bukan merged."
+    },
+    {
+      "author_login": "hitsmaxft",
+      "quote": "I've fixed the issue by config debounce to 3ms base on develop branch (which just updated annepro2' matrix scan code)",
+      "issue_number": 23226,
+      "issue_url": "https://github.com/qmk/qmk_firmware/issues/23226",
+      "outcome": "Reporter-fix lokal tanpa PR: workaround debounce justru menyebabkan input ganda (dikatakan di komentar berikutnya), maintainer zvecr/tzarc menyatakan tidak bisa reproduksi dan kemungkinan tidak akan menanganinya, lalu reporter sendiri menutup issue sebagai not_planned. Tidak ada PR merged."
+    }
+  ],
+  "steps": [
+    "Jangan meminta assign atau meminta maintainer menambahkan keyboard: zvecr di #26507/#26445 secara eksplisit menolak dan menyuruh membuka PR sendiri, jadi buka PR yang menautkan issue sejak awal tanpa menunggu reservasi.",
+    "Untuk keyboard/chip baru, buktikan dukungan upstream-nya dulu di ChibiOS/ChibiOS-Contrib dan buat PR QMK bergantung padanya — #17477 ditutup tzarc dengan syarat itu, dan #25881 (RP2350) ditutup not_planned karena 'Still unsupported by ChibiOS'.",
+    "Bawa bukti kepemilikan hardware dan reproduksi: lesshonor di #25051 menuntut 'receipts from other portico75 owners' sebelum perubahan definisi keyboard dipertimbangkan, dan hanya bisect + PR reporter bertahun-tahun kemudian yang akhirnya merged.",
+    "Cek daftar license_violations QMK sebelum mengerjakan keyboard vendor: drashna di #26210 menyatakan MMD/SmartPro berada di daftar itu sehingga pengusul 'probably SOL' meski punya source code resmi.",
+    "Jaga issue tetap hidup dari stale bot: github-actions menandai stale setelah 90 hari tanpa aktivitas dan menutup 30 hari kemudian (#16651, #26285, #26210) kecuali maintainer memberi label seperti bug/in progress/on hold/discussion/to do — tautkan PR/progress upstream sebelum tenggat itu.",
+    "Jangan berhenti pada diagnosis di komentar: getreuer mengidentifikasi culprit di #26219 tetapi drashna (MEMBER) yang membuka dan me-self-merge perbaikannya; jika core sudah mendiagnosis, tetap kirim PR sendiri secepatnya karena tidak akan ada assign yang melindungi pekerjaanmu."
+  ],
+  "caveats": [
+    "Sampel newest-20-by-updated didominasi issue lama berlabel help wanted (label generik, total 2048) yang ter-necrobump pada 2026, bukan kohort beginner yang segar; created range 2021-05-20..2026-11-08, dan beberapa updated_at berasal dari komentar pada issue yang sudah lama closed.",
+    "Label easy sempat menghabiskan retry 403 karena rate limit bersama, tetapi retry ter-pace terpisah kemudian memastikan total_count=0; label lain selain good first issue dan help wanted juga 0 pada pencarian individual.",
+    "Satu-satunya successful_claim bersifat reporter-fix (author issue = author PR) dan bukan klaim eksternal atas issue orang lain; tidak ada external-claim-to-own-merged-PR murni di sampel, dan PR eksternal lain yang closed-unmerged (silvinor, ChrisGVE, euwbah, rynfox13, itspngu, garmir) tidak dimasukkan ke failed_claims karena penulisnya tidak meninggalkan komentar klaim di issue — kegagalannya dicatat di narrative/how_take.",
+    "Status core disimpulkan secara behavioral dari author_association MEMBER/CONTRIBUTOR dan pola merged_by=self (zvecr, drashna, tzarc, filterpaper); endpoint collaborators tidak diverifikasi terpisah.",
+    "Cross-reference lintas repo dikecualikan sebagai bukti PR (mis. ChibiOS-Contrib #326 dari timeline #17477); hanya PR same-repo yang diverifikasi html_url-nya. PR #26481 yang disebut veypatch di komentar #24725 tidak muncul sebagai CROSS_REFERENCED event di timeline yang diambil, jadi tidak diverifikasi detailnya."
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "version": 4,
+  "repo": "casey/just",
+  "sample_scope": "Search API per label beginner yang diminta (repo:casey/just is:issue is:closed label:<label>, sort updated desc, per_page=30, pacing 2.2 dtk, retry 403): 'good first issue'=49 total_count (30 item halaman pertama), label lain 0 ('good-first-issue','beginner-friendly','easy','easy pickings','first-timers-only','starter','help wanted'); 'beginner' kena HTTP 403 empat kali berturut-turut lalu dilaporkan 0 pada run pertama sehingga tidak andal, tetapi tidak mengubah ambang karena 'good first issue' sendiri >=8. Dedup 30, diambil 20 terbaru menurut updated desc. Fallback newest-20-closed-overall tidak dipakai. Label 'good first issue' pada banyak item sampel sudah tidak tampil di labels terkini (tersisa enhancement/dll.), tetapi event labeled di timeline mengonfirmasi label itu dipasang casey.",
+  "sampled_issue_numbers": [1827, 2641, 733, 2629, 2275, 2359, 2273, 2243, 412, 851, 1657, 1314, 604, 1698, 1266, 1277, 1711, 1278, 451, 1389],
+  "confidence": "high untuk 20 issue tersampel (semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-ref dibaca; PR yang hanya disebut di komentar tetapi tidak di timeline seperti #1737/#1551/#1354/#2145/#2247 juga diverifikasi terpisah); medium untuk generalisasi karena sampel mencakup issue 2019-2025 dan label efektif hanya 'good first issue'.",
+  "narrative": "Pola dominan: PR-first tanpa assignment, dengan casey sebagai satu-satunya merger dan pemberi label. Dalam 20 issue tidak ada satu pun event assigned dan semua assignees kosong, jadi klaim formal tidak pernah terjadi di sampel. Dari 20 issue, resolusi terbanyak adalah PR yang dimerge tanpa komentar klaim sebelumnya di issue: Mijago #1827/#1922, Lun4m #733/#2785 (11 hari sesudah issue berumur ~4,5 tahun), R3ZV #2275/#2460, de1iza #1657/#1845, ngharrington #1314/#1819, miles170 #1389/#1393, hdhoang #412/#1002 dan #851/#1001. Reporter-fix yang berhasil tanpa klaim eksplisit: hyrious #2641/#2804 dan laniakea64 #2359/#2360. Klaim eksplisit yang berakhir PR-nya sendiri dimerge hanya 5 (lihat successful_claims): corvusrabus #2629, kykyi #1278, Hwatwasthat #1711, jmwoliver #2243 (pengumuman PR), nyurik reporter #2273/#2283 (pengumuman implementasi). Klaim eksplisit yang gagal/superseded ada 8 (lihat failed_claims): walla, a1russell (reporter #1314), xavdid (reporter #1657, menunda berbulan-bulan), BeatScherrer #1277, neunenak #1266 dan #2243, EdenEast (reporter #733), dharrigan (reporter #1698). PR stuck/tidak dimerge yang tercatat di timeline: sousajo-cc #1314/#1373 (closed tanpa merge 2023-10-09, digantikan ngharrington), neunenak #1266/#1272 (closed tanpa merge 2024-01-12, digantikan ids1024 #1551 yang disebut jraygauthier), Th3Whit3Wolf #451/#454 (closed tanpa merge hari yang sama 2019). Core yang dikecualikan dari klaim sukses: casey adalah author issue #412/#851/#604/#1266/#1277/#1278/#451, memasang label GFI, men-merge hampir semua PR resolver, dan menjadi resolver sendiri pada #1277 (PR #1737 oleh casey), sebagian #412 (PR tes #2145 oleh casey, 2024, sesudah hdhoang #1002), sebagian #2243 (PR #2244 spasi list dan #2282 dokumentasi oleh casey), serta penutup manual pada mayoritas issue. Contoh non-klaim lain: #604 ditutup casey 2022 sesudah anotasi pertama masuk lewat PR gokhanettin #1354 (disebut di komentar casey, bukan cross-ref timeline). Penutupan issue sering sangat telat sesudah fix: #412 PR merge 2021-10-19 baru closed 2024-06-11, #851 PR merge 2021-11-01 baru closed 2024-06-11, #1827 PR merge 2024-05-15 baru closed (oleh reporter sylvorg) 2024-07-02, #1698 ditutup reporter dharrigan sendiri. Tidak ada bot penutup di sampel; bot yang muncul hanya noise cross-reference coderabbitai[bot] bertahun-tahun kemudian (#17 pada #1827, #154 pada #604) yang PR-nya tidak berkaitan dan diabaikan, bukan bukti resolusi.",
+  "how_take": {
+    "claim": "Klaim bersifat opsional dan informal: komentar satu baris seperti 'Can I grab this one?' (#2629, dijawab casey 'Sure, go for it!' disertai sketsa teknis) atau 'i want to try' (#2275). Bukti sampel menunjukkan klaim tidak mengunci issue: walla mengklaim #2275 tetapi PR ter merge dari R3ZV; xavdid dan a1russell menyatakan niat/menunda lalu digantikan orang lain. Pola dominan adalah langsung membuka PR tanpa klaim sama sekali.",
+    "assign": "Assignment tidak ditemukan sama sekali: nol event assigned/unassigned di timeline 20 issue dan assignees selalu kosong, termasuk pada klaim yang dijawab 'Sure, go for it!'. Jangan menunggu di-assign; casey tidak memakai mekanisme itu di sampel ini.",
+    "pr": "Buka PR yang dirujuk dari issue (cross-reference timeline terlihat pada hampir semua resolver). Sebelum implementasi besar, baca sketsa maintainer di komentar: casey sering menyebut titik kode persis (Parser::parse_string_literal pada #2359; token ColonColon, Parser::parse_path, Parser::parse_alias pada #2629; load_dotenv pada #733) dan menyarankan draft PR berisi test gagal dulu dari direktori tests/ (#1314, #1277). Cek dulu PR stuck untuk issue sama (#1373, #1272) dan PR parsial core yang baru merge (#2244 pada #2243) agar tidak menduplikasi.",
+    "close": "Merge selalu oleh casey (merged_by pada semua PR resolver tersampel). Penutupan issue tidak otomatis tepat waktu: casey sering menutup manual berbulan-bulan sampai bertahun-tahun sesudah merge (#412, #851), kadang reporter yang menutup (#1827 oleh sylvorg, #1314 oleh a1russell sesudah diberitahu nogweii, #1698 oleh dharrigan). Sesudah PR dimerge, pantau status issue dan beri komentar merujuk PR merge bila belum tertutup."
+  },
+  "successful_claims": [
+    {
+      "author_login": "corvusrabus",
+      "quote": "Can I grab this one?",
+      "issue_number": 2629,
+      "issue_url": "https://github.com/casey/just/issues/2629",
+      "pr_number": 2632,
+      "pr_url": "https://github.com/casey/just/pull/2632"
+    },
+    {
+      "author_login": "kykyi",
+      "quote": "@casey can I open a PR for this issue? Would be a great first one 👌",
+      "issue_number": 1278,
+      "issue_url": "https://github.com/casey/just/issues/1278",
+      "pr_number": 1613,
+      "pr_url": "https://github.com/casey/just/pull/1613"
+    },
+    {
+      "author_login": "Hwatwasthat",
+      "quote": "I've had a look at this, I wondered about adding an attribute that would require confirmation for just the annotated recipe.",
+      "issue_number": 1711,
+      "issue_url": "https://github.com/casey/just/issues/1711",
+      "pr_number": 1723,
+      "pr_url": "https://github.com/casey/just/pull/1723"
+    },
+    {
+      "author_login": "jmwoliver",
+      "quote": "I have a potential fix for this in this PR: https://github.com/casey/just/pull/2263.",
+      "issue_number": 2243,
+      "issue_url": "https://github.com/casey/just/issues/2243",
+      "pr_number": 2263,
+      "pr_url": "https://github.com/casey/just/pull/2263"
+    },
+    {
+      "author_login": "nyurik",
+      "quote": "I hacked together an implementation  in #2283, but it is still missing the actual workdir setting.",
+      "issue_number": 2273,
+      "issue_url": "https://github.com/casey/just/issues/2273",
+      "pr_number": 2283,
+      "pr_url": "https://github.com/casey/just/pull/2283"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "walla",
+      "quote": "i want to try",
+      "issue_number": 2275,
+      "issue_url": "https://github.com/casey/just/issues/2275",
+      "outcome": "Tidak ada PR dari walla di timeline; R3ZV membuka PR #2460 yang dimerge casey 2024-11-23."
+    },
+    {
+      "author_login": "a1russell",
+      "quote": "Thank you for the reply @casey. If I were to create a PR for this, you would be willing to consider it, then?",
+      "issue_number": 1314,
+      "issue_url": "https://github.com/casey/just/issues/1314",
+      "outcome": "Reporter berjanji akan mengerjakan (2022-08-30) tetapi tidak pernah membuat PR; PR sousajo-cc #1373 closed tanpa merge, ngharrington #1819 yang dimerge 2024-01-09; a1russell menutup issue sendiri sambil mengakui tidak sempat mengerjakan."
+    },
+    {
+      "author_login": "xavdid",
+      "quote": "I won't have time to look at this for a few months (and I have to brush up on my Rust). But if it's still available then, I'll take a crack at it!",
+      "issue_number": 1657,
+      "issue_url": "https://github.com/casey/just/issues/1657",
+      "outcome": "Reporter menunda berbulan-bulan untuk belajar Rust; de1iza membuka PR #1845 (assert) yang dimerge casey 2024-05-15 tanpa komentar klaim dari de1iza."
+    },
+    {
+      "author_login": "BeatScherrer",
+      "quote": "I try to work up to this since that might already be useful for me.",
+      "issue_number": 1277,
+      "issue_url": "https://github.com/casey/just/issues/1277",
+      "outcome": "Tidak ada PR BeatScherrer di timeline; ia kemudian mengakui tersesat soal implementasi. Issue ditutup casey 2023-11-25 dengan 'Fixed in #1737', PR oleh casey sendiri (core, dikecualikan)."
+    },
+    {
+      "author_login": "neunenak",
+      "quote": "Hey @casey , I thought I'd take a crack at this.",
+      "issue_number": 1266,
+      "issue_url": "https://github.com/casey/just/issues/1266",
+      "outcome": "PR #1272 miliknya closed tanpa merge 2024-01-12 sesudah casey memberi arahan parser pada 2022; penyelesaian datang dari PR ids1024 #1551 (disebut jraygauthier), issue ditutup casey 2024-01-11."
+    },
+    {
+      "author_login": "neunenak",
+      "quote": "I'm working on a PR https://github.com/casey/just/pull/2247 that allows the doc attribute on modules;",
+      "issue_number": 2243,
+      "issue_url": "https://github.com/casey/just/issues/2243",
+      "outcome": "PR #2247 miliknya memang dimerge casey, tetapi itu bukan PR penyelesaian issue ini; resolver issue adalah jmwoliver #2263 (groups pada submodules), dengan kontribusi parsial core casey #2244/#2282. Untuk issue ini klaimnya tersuperseded."
+    },
+    {
+      "author_login": "EdenEast",
+      "quote": "I started to look into the code to see how to implement this and see that if this change was made it would break the current behaviour of `env_var`.",
+      "issue_number": 733,
+      "issue_url": "https://github.com/casey/just/issues/733",
+      "outcome": "Reporter mengeksplorasi implementasi pada 2020 tanpa PR; Lun4m membuka PR #2785 'Add dotenv-override setting' yang dimerge casey 2025-07-01, hampir lima tahun kemudian."
+    },
+    {
+      "author_login": "dharrigan",
+      "quote": "I don't mind doing the PR - already on it :-)",
+      "issue_number": 1698,
+      "issue_url": "https://github.com/casey/just/issues/1698",
+      "outcome": "Reporter menyatakan sedang mengerjakan PR, lalu menutup issue sendiri 2024-01-14 dengan komentar 'This has now been implemented'; tidak ada cross-reference PR di timeline tersampel sehingga nomor PR resolver tidak terverifikasi dari timeline (lihat caveats)."
+    }
+  ],
+  "steps": [
+    "Baca komentar desain casey di issue sebelum menulis kode: label 'good first issue' biasanya dipasang casey setelah ia menyetujui arah dan sering menyebut titik kode persis, misalnya Parser::parse_string_literal untuk escaping string (#2359), rangkaian ColonColon/Parser::parse_path/Parser::parse_alias untuk alias modul (#2629), atau load_dotenv untuk override .env (#733).",
+    "Tulis klaim singkat satu baris bila ingin menandai niat (pola terbukti: 'Can I grab this one?' pada #2629), tetapi jangan menunggu assignment: nol dari 20 issue tersampel memiliki event assigned, dan PR yang dimerge justru mayoritas datang tanpa klaim.",
+    "Ikuti pola yang disarankan casey pada #1314/#1277: mulai dari test di direktori tests/ (atau draft PR berisi test yang gagal) untuk mengunci perilaku yang diminta, misalnya kasus dependensi normal dan prior-dependency yang tidak boleh jalan saat flag skip aktif.",
+    "Sebelum membuka PR, periksa timeline issue untuk PR stuck pendahulu yang belum dimerge (#1373 untuk #1314, #1272 untuk #1266, #454 untuk #451) dan PR parsial core yang baru masuk (#2244 pada #2243), lalu buat PR baru yang menyelesaikan sisa scope alih-alih menduplikasi PR lama.",
+    "Jaga scope sekecil pola resolver tersampel: satu setting/fungsi/atribut baru mengikuti pola yang sudah ada (mis. allow-duplicate-variables untuk #1827, dotenv-override untuk #733, [confirm] untuk #1711) dan merge selalu dilakukan casey, jadi respons review casey adalah gerbang sebenarnya.",
+    "Sesudah PR dimerge, verifikasi status issue: penutupan manual oleh casey sering tertunda berbulan-bulan atau bertahun-tahun sesudah merge (#412 dan #851), jadi tinggalkan komentar singkat yang merujuk nomor PR merge bila issue belum tertutup."
+  ],
+  "caveats": [
+    "Label 'beginner' kena HTTP 403 rate-limit Search API empat kali pada run pertama lalu tercatat 0; sembilan label lain selain 'good first issue' ber-total 0, jadi tidak ada dedup antar-label yang berarti dan seluruh sampel berasal dari satu label.",
+    "Penilaian semantik manual dari komentar/timeline/PR; tidak ada regex untuk klaim. 'Klaim eksplisit' dibatasi pada komentar issue yang menyatakan niat mengambil/mengerjakan atau mengumumkan PR miliknya untuk issue tersebut; resolver PR-first tanpa komentar klaim (Mijago, Lun4m, R3ZV, de1iza, ngharrington, miles170, hdhoang, hyrious, laniakea64) sengaja tidak dimasukkan ke successful_claims meski PR-nya dimerge.",
+    "Core dalam sampel ini adalah casey (author issue #412/#851/#604/#1266/#1277/#1278/#451, satu-satunya merged_by di semua PR resolver, pemberi label GFI). PR resolver oleh casey sendiri (#1737 untuk #1277, #2145 untuk #412, #2244/#2282 parsial untuk #2243) dikecualikan dari successful_claims sesuai instruksi; PR gokhanettin #1354 untuk #604 bukan core tetapi juga bukan klaim karena tidak ada komentar klaimnya.",
+    "Cross-reference dari coderabbitai[bot] (#17 pada #1827, #154 pada #604, bertahun-tahun sesudah issue closed) adalah noise bot yang tidak berkaitan dengan resolusi dan diabaikan; tidak ditemukan bot yang menutup issue di sampel.",
+    "Resolver #1698 tidak terverifikasi nomor PR-nya: dharrigan menutup issue sendiri dengan menyatakan sudah diimplementasikan, tetapi timeline tidak memuat cross-reference PR; klaim reporter itu dicatat sebagai gagal/tidak terverifikasi, bukan sukses, karena tidak ada pr_number yang bisa dibuktikan dari data yang dibaca.",
+    "Tanggal closed_at issue tidak selalu tanggal fix: #412 dan #851 PR-nya merge 2021 tetapi issue baru closed 2024-06-11 oleh casey; urutan claim->PR->merge dibaca dari timeline dan merged_at PR, bukan hanya closed_at."
+  ]
+}

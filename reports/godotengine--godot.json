@@ -1,0 +1,220 @@
+{
+  "version": 4,
+  "repo": "godotengine/godot",
+  "sample_scope": "beginner_labelled_closed",
+  "sampled_issue_numbers": [
+    111571,
+    70768,
+    77586,
+    77830,
+    77638,
+    77944,
+    7400,
+    70141,
+    76334,
+    77219,
+    77214,
+    77030,
+    76971,
+    76337,
+    73336,
+    22299,
+    76454,
+    74705,
+    74453,
+    74439
+  ],
+  "confidence": "medium",
+  "narrative": "Sampel 20 issue closed terbaru berlabel beginner dari Search API (utama label good first issue, total 1201 saat pencarian; label lain yang dicek beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter/help wanted tidak menghasilkan item usable di sesi ini, sebagian karena 403 secondary rate limit). Pada 20/20 issue tidak ada event ASSIGNED di timeline dan assignees akhir selalu kosong, jadi tidak ada assignment formal. Pola dominan adalah PR langsung tanpa klaim: penulis PR membuka PR berisi Fixes/Closes #issue, PR merged oleh merger core (terutama akien-mga), dan issue ditutup pada menit yang sama oleh merger itu (actor closed = merged_by pada hampir semua kasus). Hanya 4/20 issue yang fixer-nya menyatakan niat secara eksplisit di komentar sebelum PR (jamesmintram di #70768, PeanutButterRat di #77586, allenwp di #76334, brno32 di #77830); sisanya silent direct-PR. Tidak ditemukan bot sebagai pengklaim/penutup dalam komentar/timeline sampel, dan tidak ada reporter-fix (penulis issue yang juga membuka PR penutup) pada 20 kasus; satu-satunya PR penutup oleh core sendiri adalah KoBeWi (MEMBER) untuk #7400 sehingga dikeluarkan dari successful_claims eksternal. #70141 adalah pengecualian penting: PR dokumentasi Damdahlf #76477 closed tanpa merge lalu diselamatkan core mhilbrunner lewat #77614, sementara PR pesan error sfrembling #70386 (berkaitan dengan issue yang sama) merged oleh YuriSizov setelah issue terlanjur ditutup PR salvage. PR yang sempat stuck teramati pada #73336 (smosages, PR 2023-02-19 baru merged 2023-05-09).",
+  "how_take": {
+    "claim": "Tidak ada klaim formal/assignment: 0 event ASSIGNED dan 0 assignee pada 20/20 issue. Klaim bersifat informal, berupa komentar niat pendek (Gonna take a look — jamesmintram #70768; I would love to tackle this one — PeanutButterRat #77586; I'll have a PR soon — allenwp #76334) atau tidak ada klaim sama sekali dan langsung membuka PR. Komentar maintainer sering mempersempit scope sebelum PR, misalnya KoBeWi menunjuk shortcut_input() (#70768), AThousandShips menunjuk editor_help.cpp#L918-L930 (#76971), YuriSizov menunjuk baris typo menu_bar.cpp#L669 (#74705).",
+    "assign": "Tidak ada assign oleh maintainer pada sampel (semua assignees kosong, timeline tanpa assigned). Karena itu tidak ada kunci kepemilikan issue; dua orang bisa mengerjakan issue yang sama dan PR yang merged/mergeable yang menang. Bugsquad/core dapat mengedit body PR (mis. #77722 Fixes a portion of #77586 diubah menjadi Fixes #77586; #76523 ditambah Bugsquad edit Fixes #76454), tetapi itu bukan assignment.",
+    "pr": "Buka PR yang menargetkan issue secara eksplisit di body (Fixes/Closes #<nomor>, atau URL issue penuh seperti brno32), dengan penjelasan singkat perubahan. Maintainer/core yang meng-review dan akhirnya merge, terutama akien-mga; Repiteo untuk #111591, YuriSizov untuk #70141, mhilbrunner untuk #76337. Untuk issue multi-bagian, pecah scope sebelum PR (PeanutButterRat bertanya apakah autocomplete fix didorong sebagai PR terpisah sebelum isu $, KoBeWi menjawab Yes, #77586).",
+    "close": "Issue ditutup oleh merger core pada saat PR merged (closed actor = merged_by, commit_id umumnya None di timeline), bukan oleh penulis PR dan bukan oleh bot pada sampel ini. Pengecualian alur: #70141 ditutup YuriSizov lewat PR salvage core mhilbrunner #77614 setelah PR asli Damdahlf #76477 ditutup tanpa merge; dan #7400 ditutup setelah PR core KoBeWi #28390 merged."
+  },
+  "successful_claims": [
+    {
+      "author_login": "br0b",
+      "quote": "The input is propagated bottom-up in the scene tree hierarchy.",
+      "issue_number": 111571,
+      "issue_url": "https://github.com/godotengine/godot/issues/111571",
+      "pr_number": 111591,
+      "pr_url": "https://github.com/godotengine/godot/pull/111591"
+    },
+    {
+      "author_login": "jamesmintram",
+      "quote": "Gonna take a look",
+      "issue_number": 70768,
+      "issue_url": "https://github.com/godotengine/godot/issues/70768",
+      "pr_number": 70779,
+      "pr_url": "https://github.com/godotengine/godot/pull/70779"
+    },
+    {
+      "author_login": "PeanutButterRat",
+      "quote": "I would love to tackle this one but I'm not sure where to start.",
+      "issue_number": 77586,
+      "issue_url": "https://github.com/godotengine/godot/issues/77586",
+      "pr_number": 77722,
+      "pr_url": "https://github.com/godotengine/godot/pull/77722"
+    },
+    {
+      "author_login": "brno32",
+      "quote": "Opened a PR to spark up the discussion if nothing else",
+      "issue_number": 77830,
+      "issue_url": "https://github.com/godotengine/godot/issues/77830",
+      "pr_number": 78418,
+      "pr_url": "https://github.com/godotengine/godot/pull/78418"
+    },
+    {
+      "author_login": "DevanOBoyle",
+      "quote": "Changed error to continue rather than display a false error message for button mappings the user doesn't care about",
+      "issue_number": 77638,
+      "issue_url": "https://github.com/godotengine/godot/issues/77638",
+      "pr_number": 77748,
+      "pr_url": "https://github.com/godotengine/godot/pull/77748"
+    },
+    {
+      "author_login": "samar-01",
+      "quote": "A line was added where the error tree is initialized allowing for items to be reselected.",
+      "issue_number": 77944,
+      "issue_url": "https://github.com/godotengine/godot/issues/77944",
+      "pr_number": 78093,
+      "pr_url": "https://github.com/godotengine/godot/pull/78093"
+    },
+    {
+      "author_login": "sfrembling",
+      "quote": "Updates a call from a non-descriptive error macro to one that is easier to understand for the typical user.",
+      "issue_number": 70141,
+      "issue_url": "https://github.com/godotengine/godot/issues/70141",
+      "pr_number": 70386,
+      "pr_url": "https://github.com/godotengine/godot/pull/70386"
+    },
+    {
+      "author_login": "allenwp",
+      "quote": "I'll have a PR to fix this issue soon",
+      "issue_number": 76334,
+      "issue_url": "https://github.com/godotengine/godot/issues/76334",
+      "pr_number": 77409,
+      "pr_url": "https://github.com/godotengine/godot/pull/77409"
+    },
+    {
+      "author_login": "ajreckof",
+      "quote": "fixe the issue by changing the exported property to accept any node inheriting from `Viewport`",
+      "issue_number": 77219,
+      "issue_url": "https://github.com/godotengine/godot/issues/77219",
+      "pr_number": 77312,
+      "pr_url": "https://github.com/godotengine/godot/pull/77312"
+    },
+    {
+      "author_login": "hakro",
+      "quote": "Fixes #77214",
+      "issue_number": 77214,
+      "issue_url": "https://github.com/godotengine/godot/issues/77214",
+      "pr_number": 77217,
+      "pr_url": "https://github.com/godotengine/godot/pull/77217"
+    },
+    {
+      "author_login": "brno32",
+      "quote": "Fixes https://github.com/godotengine/godot/issues/77030",
+      "issue_number": 77030,
+      "issue_url": "https://github.com/godotengine/godot/issues/77030",
+      "pr_number": 77064,
+      "pr_url": "https://github.com/godotengine/godot/pull/77064"
+    },
+    {
+      "author_login": "brno32",
+      "quote": "Fixes https://github.com/godotengine/godot/issues/76971",
+      "issue_number": 76971,
+      "issue_url": "https://github.com/godotengine/godot/issues/76971",
+      "pr_number": 77027,
+      "pr_url": "https://github.com/godotengine/godot/pull/77027"
+    },
+    {
+      "author_login": "Tetane",
+      "quote": "I've put the CanvasItem shader preview inside a SubViewport the same way it is done for the Spatial shader preview.",
+      "issue_number": 76337,
+      "issue_url": "https://github.com/godotengine/godot/issues/76337",
+      "pr_number": 76555,
+      "pr_url": "https://github.com/godotengine/godot/pull/76555"
+    },
+    {
+      "author_login": "smosages",
+      "quote": "Preamble: this is my first _contribution_.",
+      "issue_number": 73336,
+      "issue_url": "https://github.com/godotengine/godot/issues/73336",
+      "pr_number": 73588,
+      "pr_url": "https://github.com/godotengine/godot/pull/73588"
+    },
+    {
+      "author_login": "Chaosus",
+      "quote": "Closes #22299",
+      "issue_number": 22299,
+      "issue_url": "https://github.com/godotengine/godot/issues/22299",
+      "pr_number": 22400,
+      "pr_url": "https://github.com/godotengine/godot/pull/22400"
+    },
+    {
+      "author_login": "Tefatika",
+      "quote": "Both localized and non localized names will be used while filtering",
+      "issue_number": 76454,
+      "issue_url": "https://github.com/godotengine/godot/issues/76454",
+      "pr_number": 76523,
+      "pr_url": "https://github.com/godotengine/godot/pull/76523"
+    },
+    {
+      "author_login": "justchen1369",
+      "quote": "closes #74705",
+      "issue_number": 74705,
+      "issue_url": "https://github.com/godotengine/godot/issues/74705",
+      "pr_number": 74736,
+      "pr_url": "https://github.com/godotengine/godot/pull/74736"
+    },
+    {
+      "author_login": "hakro",
+      "quote": "Fixes #74453",
+      "issue_number": 74453,
+      "issue_url": "https://github.com/godotengine/godot/issues/74453",
+      "pr_number": 74495,
+      "pr_url": "https://github.com/godotengine/godot/pull/74495"
+    },
+    {
+      "author_login": "juliuse98",
+      "quote": "Fixes #74439",
+      "issue_number": 74439,
+      "issue_url": "https://github.com/godotengine/godot/issues/74439",
+      "pr_number": 74496,
+      "pr_url": "https://github.com/godotengine/godot/pull/74496"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Damdahlf",
+      "quote": "This change simply adds another Note: under the class reference documentation of Object's set_meta(String name, Variant value) method",
+      "issue_number": 70141,
+      "issue_url": "https://github.com/godotengine/godot/issues/70141",
+      "outcome": "PR #76477 closed tanpa merge pada 2023-05-29; isinya diselamatkan (salvage) oleh mhilbrunner lewat PR #77614 yang menyatakan rebasing, menerapkan feedback, memberi kredit ke penulis asli, dan menyebar perubahan ke 3 tempat identik lain, lalu merged dan menutup #70141. Jadi attempt dokumentasi Damdahlf tidak merged sebagai PR-nya sendiri, tetapi substansinya sampai merged lewat PR core."
+    },
+    {
+      "author_login": "brno32",
+      "quote": "Do you mean to just remove this error message and `continue` instead?",
+      "issue_number": 77638,
+      "issue_url": "https://github.com/godotengine/godot/issues/77638",
+      "outcome": "Komentar brno32 hanya menanyakan/arahkan perbaikan setelah penjelasan akien-mga; bukan klaim tegas dan tidak diikuti PR dari brno32 untuk issue ini. PR yang merged adalah #77748 milik DevanOBoyle (2023-06-12). Dicatat sebagai niat/pertanyaan yang tidak menjadi PR sendiri, bukan klaim yang ditolak."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: pada 20/20 sampel tidak ada event assigned dan assignees selalu kosong, jadi buka PR langsung atau tulis niat singkat di issue bila ingin memberi sinyal, lalu tautkan PR dengan Fixes/Closes #nomor (pola dominan, mis. samar-01 #78093, justchen1369 #74736, juliuse98 #74496).",
+    "Baca komentar maintainer untuk lokasi fix sebelum coding: pola berhasil menunjukkan penunjuk file/fungsi spesifik (shortcut_input() pada #70768, editor_help.cpp pada #76971, baris typo menu_bar.cpp pada #74705, perbandingan renderer OpenGL vs Forward oleh allenwp pada #76334), dan itu mempersempit diff yang disukai merger.",
+    "Untuk issue berisi beberapa bug, pecah scope seperti #77586: tanyakan/dorong fix parsial sebagai PR terpisah dan akui di PR bahwa itu hanya Fixes a portion, agar Bugsquad/core dapat menyesuaikan penutupan issue tanpa menolak seluruhnya.",
+    "Antisipasi PR stuck tanpa perlindungan klaim: tidak ada assignee yang mengunci issue, dan #73336 menunggu sekitar 80 hari dari PR (2023-02-19) sampai merged (2023-05-09); cek PR pesaing/cross-reference sebelum mulai dan responsif terhadap review.",
+    "Jaga PR dokumentasi tetap kecil dan mudah diselamatkan: kasus #70141 menunjukkan PR docs Damdahlf #76477 yang closed tanpa merge dapat di-salvage core (mhilbrunner #77614, dengan kredit ke penulis asli), tetapi hasil mergernya tetap dikuasai core; PR yang lebih lengkap (termasuk tempat identik lain) lebih kecil kemungkinannya perlu salvage.",
+    "Harapkan merger core menutup issue: jangan mengandalkan penulis PR menutup sendiri atau bot; setelah PR merged oleh akien-mga/Repiteo/YuriSizov/mhilbrunner, issue pada sampel umumnya langsung berstatus closed oleh actor yang sama."
+  ],
+  "caveats": [
+    "403 secondary rate limit terjadi pada beberapa pencarian label selain good first issue selama sesi fetch (retry 2,2s sesuai instruksi), sehingga tidak dapat dipastikan pada sesi ini bahwa label beginner lain benar-benar kosong; sampel terpakai adalah 20 closed terbaru dari good first issue (total 1201 tertutup pada label itu saat dicari).",
+    "Label good first issue tidak tampak pada daftar label aktual sebagian besar issue yang terfetch (didominasi bug/enhancement/topic:*), sehingga label kemungkinan dicabut/tidak dipertahankan setelah issue ditutup; atribusi beginner didasarkan pada hasil Search API saat sampling, bukan label akhir.",
+    "Timeline diambil via REST timeline endpoint; event cross-referenced dapat memuat PR lama yang tidak terkait substansi (mis. PR #7229 pada #70141) dan referenced events sesudah penutupan (mis. #76334, #74439) yang diabaikan secara semantik.",
+    "Asosiasi core dinilai dari author_association pada komentar dan peran merger yang terlihat di data (KoBeWi MEMBER, mhilbrunner sebagai core salvage pada #70141/#76337); penulis PR 2018-2019 yang kemudian menjadi core tidak selalu dapat dibedakan dari data sesi ini, sehingga successful_claims berfokus pada fixer yang PR-nya merged oleh orang lain.",
+    "Confidence medium karena sampel hanya 20 issue closed terbaru dan tidak ada kasus bot-claim, reporter-fix, atau assign formal yang teramati; pola itu dapat berbeda pada issue pemula yang masih terbuka atau yang klaimnya gagal total tanpa PR."
+  ]
+}

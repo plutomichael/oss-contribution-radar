@@ -1,0 +1,308 @@
+{
+  "version": 4,
+  "repo": "fastify/fastify",
+  "sample_scope": "good_first_issue_labelled",
+  "sampled_issue_numbers": [
+    4413,
+    4670,
+    5555,
+    4832,
+    6411,
+    6385,
+    5534,
+    6029,
+    3742,
+    4048,
+    6023,
+    5989,
+    5848,
+    5875,
+    5756,
+    726,
+    5702,
+    5664,
+    5583,
+    5514
+  ],
+  "confidence": "medium",
+  "narrative": "Dari 20 issue tertutup berlabel good first issue terbaru (309 tertutup untuk label itu; 48 untuk help wanted, tetapi 20 terbaru gabungan semuanya good first issue), pola dominan adalah klaim informal lalu PR langsung tanpa assignment: jsumners eksplisit dua kali di #5555 bahwa tim memutuskan tidak meng-assign issue untuk menghindari \"cookie licking\" dan meminta kontributor memeriksa PR yang ada lalu langsung membuat PR tertaut keyword. Hampir semua penutupan oleh core berulang (mcollina, Eomm, climba03003, jsumners, metcoder95, gurgunday, ilteoood, kibertoad) yang menggabungkan PR non-core; hanya #4832 (gimnathperera di-assign mcollina sehari lalu di-unassign Fdawgs) dan #4048 (mcollina self-assign lalu self-merge PR #4061, dikecualikan sebagai core) yang memakai assignment. Keberhasilan terbanyak berupa irisan kecil terdefinisi: tipe TypeScript (#5664, #5875, #5534), satu file tes node:test pada umbrella #5555, docs/Ecosystem (#6023, #5848, #4670, #4832, #6411), dan lint (#6029). Kegagalan dominan adalah PR duplikat/tertutup tanpa merge pada issue berumur panjang (#4413 tiga PR, #4670 lima PR dari empat penulis, #4832, #6385, #6411) dan klaim tanpa PR (#5989 ditutup not_planned, #726 ditutup pengumuman fitur v2). Reporter-fix berhasil hanya pada #6023 (galiprandi), gagal pada #5534 (JonRC) dan #5514/#4413 tanpa PR; bot dependabot/coderabbitai hanya menimbulkan cross-reference, bukan resolver.",
+  "how_take": {
+    "claim": "Klaim berbentuk komentar singkat (\"may I work on this?\" cecia234 di #6029, \"I can take this one.\" slegarraga di #4670, \"I'm working on this.\" minhtriet359 di #4413) atau bahkan langsung PR tanpa komentar (#5664 mauroaccornero, #5875 giuliowaitforitdavide, #5583 sourcecodeit). Balasan core yang khas adalah undangan mcollina \"Would you like to send a Pull Request...? Remember to add unit tests.\" — bukan assignment.",
+    "assign": "Jangan menunggu assignment: di #5555 jsumners menulis tim \"decided not to assign the issue to avoid any cookie licking\" kepada marios-codes dan lagi kepada Deepcoders30, yang tetap meminta \"assign it to me\". Satu-satunya assign non-core di sampel, gimnathperera di #4832, dicabut Fdawgs sehari kemudian dan tidak berujung PR.",
+    "pr": "PR langsung dari non-core dengan keyword Closes/Fixes #N adalah jalur utama, digabung core yang berbeda dari penulis (mis. Eomm menggabung #6069/#6221/#5706/#5590, mcollina menggabung #6032/#6531/#6432). Untuk #5555 buat PR kecil per file tes/per plugin dan tautkan keyword, sesuai instruksi jsumners memeriksa notifikasi PR yang sudah ada; PR besar atau duplikat (reidn3r #5683, atharva123a #5882, vanshsuri07 #6369) tertutup tanpa merge.",
+    "close": "Penutupan dan merge dilakukan core (mcollina, Eomm, climba03003, jsumners, metcoder95, gurgunday, ilteoood, kibertoad, Fdawgs, delvedor), sering pada detik yang sama dengan merge PR penutup. Beberapa issue ditutup core tanpa PR penutup: #4413 ditutup climba03003 karena superseded LogController #6580, #3742 ditutup Fdawgs karena plugin disarankan, #726 ditutup delvedor pengumuman querystringParser v2, #5989 ditutup jsumners not_planned. Self-merge core #4048 (mcollina) dikecualikan."
+  },
+  "successful_claims": [
+    {
+      "author_login": "slegarraga",
+      "quote": "I can take this one.",
+      "issue_number": 4670,
+      "issue_url": "https://github.com/fastify/fastify/issues/4670",
+      "pr_number": 6907,
+      "pr_url": "https://github.com/fastify/fastify/pull/6907"
+    },
+    {
+      "author_login": "Rantoledo",
+      "quote": "These change are related to the issue https://github.com/fastify/fastify/issues/5555",
+      "issue_number": 5555,
+      "issue_url": "https://github.com/fastify/fastify/issues/5555",
+      "pr_number": 5714,
+      "pr_url": "https://github.com/fastify/fastify/pull/5714"
+    },
+    {
+      "author_login": "maxpetrusenko",
+      "quote": "Adds a focused section to `docs/Guides/Recommendations.md`",
+      "issue_number": 4832,
+      "issue_url": "https://github.com/fastify/fastify/issues/4832",
+      "pr_number": 6520,
+      "pr_url": "https://github.com/fastify/fastify/pull/6520"
+    },
+    {
+      "author_login": "slegarraga",
+      "quote": "This documents the pitfall and recommends using the `nullable` keyword instead.",
+      "issue_number": 6411,
+      "issue_url": "https://github.com/fastify/fastify/issues/6411",
+      "pr_number": 6531,
+      "pr_url": "https://github.com/fastify/fastify/pull/6531"
+    },
+    {
+      "author_login": "umxr",
+      "quote": "Adds external link validation to spot dead links (status code != 200)",
+      "issue_number": 6385,
+      "issue_url": "https://github.com/fastify/fastify/issues/6385",
+      "pr_number": 6386,
+      "pr_url": "https://github.com/fastify/fastify/pull/6386"
+    },
+    {
+      "author_login": "tt-a1i",
+      "quote": "When a `Reply` type is explicitly specified, the `send()` method now requires a payload argument",
+      "issue_number": 5534,
+      "issue_url": "https://github.com/fastify/fastify/issues/5534",
+      "pr_number": 6432,
+      "pr_url": "https://github.com/fastify/fastify/pull/6432"
+    },
+    {
+      "author_login": "cecia234",
+      "quote": "Hey @Eomm! I'm new to the project, may I work on this?",
+      "issue_number": 6029,
+      "issue_url": "https://github.com/fastify/fastify/issues/6029",
+      "pr_number": 6069,
+      "pr_url": "https://github.com/fastify/fastify/pull/6069"
+    },
+    {
+      "author_login": "emicovi",
+      "quote": "- Add max-len rule with 120 character limit as requested in #6029",
+      "issue_number": 6029,
+      "issue_url": "https://github.com/fastify/fastify/issues/6029",
+      "pr_number": 6221,
+      "pr_url": "https://github.com/fastify/fastify/pull/6221"
+    },
+    {
+      "author_login": "galiprandi",
+      "quote": "I have **already fixed the compatibility table**",
+      "issue_number": 6023,
+      "issue_url": "https://github.com/fastify/fastify/issues/6023",
+      "pr_number": 6032,
+      "pr_url": "https://github.com/fastify/fastify/pull/6032"
+    },
+    {
+      "author_login": "jonasongg",
+      "quote": "Hi @climba03003! I'm interested to help out with this issue - could I work on it?",
+      "issue_number": 5848,
+      "issue_url": "https://github.com/fastify/fastify/issues/5848",
+      "pr_number": 5988,
+      "pr_url": "https://github.com/fastify/fastify/pull/5988"
+    },
+    {
+      "author_login": "giuliowaitforitdavide",
+      "quote": "Closes #5875",
+      "issue_number": 5875,
+      "issue_url": "https://github.com/fastify/fastify/issues/5875",
+      "pr_number": 5884,
+      "pr_url": "https://github.com/fastify/fastify/pull/5884"
+    },
+    {
+      "author_login": "ChinoUkaegbu",
+      "quote": "Hi I'd like to work on this! Just to clarify, the changes are to be made in this repository only?",
+      "issue_number": 5756,
+      "issue_url": "https://github.com/fastify/fastify/issues/5756",
+      "pr_number": 5759,
+      "pr_url": "https://github.com/fastify/fastify/pull/5759"
+    },
+    {
+      "author_login": "dorgelesnzi",
+      "quote": "Fix #5702",
+      "issue_number": 5702,
+      "issue_url": "https://github.com/fastify/fastify/issues/5702",
+      "pr_number": 5706,
+      "pr_url": "https://github.com/fastify/fastify/pull/5706"
+    },
+    {
+      "author_login": "mauroaccornero",
+      "quote": "- add childLoggerFactory option to FastifyHttpOptions type",
+      "issue_number": 5664,
+      "issue_url": "https://github.com/fastify/fastify/issues/5664",
+      "pr_number": 5665,
+      "pr_url": "https://github.com/fastify/fastify/pull/5665"
+    },
+    {
+      "author_login": "sourcecodeit",
+      "quote": "Fixes issue #5583",
+      "issue_number": 5583,
+      "issue_url": "https://github.com/fastify/fastify/issues/5583",
+      "pr_number": 5590,
+      "pr_url": "https://github.com/fastify/fastify/pull/5590"
+    },
+    {
+      "author_login": "kunal097",
+      "quote": "Is anybody working on this or can I pick this up?",
+      "issue_number": 5514,
+      "issue_url": "https://github.com/fastify/fastify/issues/5514",
+      "pr_number": 5579,
+      "pr_url": "https://github.com/fastify/fastify/pull/5579"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "p-fedyukovich",
+      "quote": "Thanks for your reply. Yea, sure",
+      "issue_number": 4413,
+      "issue_url": "https://github.com/fastify/fastify/issues/4413",
+      "outcome": "Reporter accepted mcollina's invitation to send a PR but no PR from him followed; three later non-core PRs (5855, 6405, 6577) all closed unmerged and climba03003 closed the issue citing the LogController PR #6580 superseding it"
+    },
+    {
+      "author_login": "minhtriet359",
+      "quote": "I'm working on this.",
+      "issue_number": 4413,
+      "issue_url": "https://github.com/fastify/fastify/issues/4413",
+      "outcome": "PR #5855 closed unmerged after climba03003 questioned whether customAttributeKeys belongs in pino rather than Fastify"
+    },
+    {
+      "author_login": "RafaelMeir4",
+      "quote": "I'd like to work on this feature request.",
+      "issue_number": 4413,
+      "issue_url": "https://github.com/fastify/fastify/issues/4413",
+      "outcome": "PR #6405 closed unmerged; issue later closed as superseded by LogController (#6580), not by his or drewnetic's #6577"
+    },
+    {
+      "author_login": "MrQudratUllah",
+      "quote": "I'd like to take this on and contribute the documentation.",
+      "issue_number": 4670,
+      "issue_url": "https://github.com/fastify/fastify/issues/4670",
+      "outcome": "PR #6618 closed unmerged; issue closed by ilteoood merging slegarraga PR #6907"
+    },
+    {
+      "author_login": "aria-agentworks",
+      "quote": "I'd like to contribute a Google Cloud deployment guide based on the discussion here.",
+      "issue_number": 4670,
+      "issue_url": "https://github.com/fastify/fastify/issues/4670",
+      "outcome": "No PR from this author; issue closed by slegarraga PR #6907"
+    },
+    {
+      "author_login": "Ranjith-7777",
+      "quote": "I'd like to work on this documentation clarification.",
+      "issue_number": 4670,
+      "issue_url": "https://github.com/fastify/fastify/issues/4670",
+      "outcome": "No PR from this author in the thread; issue closed by slegarraga PR #6907"
+    },
+    {
+      "author_login": "gimnathperera",
+      "quote": "Hi @mcollina assign this to me",
+      "issue_number": 4832,
+      "issue_url": "https://github.com/fastify/fastify/issues/4832",
+      "outcome": "Assigned by mcollina 2023-07-01 then unassigned by Fdawgs the next day; no PR from him, issue closed years later by maxpetrusenko PR #6520"
+    },
+    {
+      "author_login": "jmeyre",
+      "quote": "Working on opening a PR for this today",
+      "issue_number": 4832,
+      "issue_url": "https://github.com/fastify/fastify/issues/4832",
+      "outcome": "PR #4936 closed unmerged; issue closed by maxpetrusenko PR #6520 in 2026"
+    },
+    {
+      "author_login": "mrbonk97",
+      "quote": "I’ve opened a documentation PR clarifying this behavior here:",
+      "issue_number": 6411,
+      "issue_url": "https://github.com/fastify/fastify/issues/6411",
+      "outcome": "Docs PR #6429 closed unmerged; issue closed by mcollina merging slegarraga PR #6531 (jackjin1997 code fix #6483 merged months after closure)"
+    },
+    {
+      "author_login": "OluchiEzeifedikwa",
+      "quote": "I'd like to contribute by working on this issue, I'm new",
+      "issue_number": 6385,
+      "issue_url": "https://github.com/fastify/fastify/issues/6385",
+      "outcome": "No PR from this author; issue closed by Eomm merging umxr PR #6386"
+    },
+    {
+      "author_login": "ahmadmustafa02",
+      "quote": "I'd like to work on this issue as my first open-source contribution.",
+      "issue_number": 6385,
+      "issue_url": "https://github.com/fastify/fastify/issues/6385",
+      "outcome": "PR #6498 closed unmerged, days before Eomm closed the issue merging umxr PR #6386"
+    },
+    {
+      "author_login": "JonRC",
+      "quote": "I just created a draft PR if anyone wants to take a look at my idea.",
+      "issue_number": 5534,
+      "issue_url": "https://github.com/fastify/fastify/issues/5534",
+      "outcome": "Reporter-fix attempt PR #5535 closed unmerged in 2024; issue closed by mcollina merging tt-a1i PR #6432 in 2026"
+    },
+    {
+      "author_login": "Deepcoders30",
+      "quote": "I’d like to work on this issue as my first contribution. Could you please assign it to me?",
+      "issue_number": 6029,
+      "issue_url": "https://github.com/fastify/fastify/issues/6029",
+      "outcome": "No assignment and no PR from this author; max-len part closed by Eomm merging emicovi PR #6221 (same user got jsumners' no-assign template on #5555)"
+    },
+    {
+      "author_login": "vanshsuri07",
+      "quote": "I’d like to work on this issue.",
+      "issue_number": 6029,
+      "issue_url": "https://github.com/fastify/fastify/issues/6029",
+      "outcome": "PR #6369 closed unmerged as a duplicate max-len approach; issue closed by Eomm merging emicovi PR #6221"
+    },
+    {
+      "author_login": "SSKK-Night",
+      "quote": "I'll do my best to fix this issue.",
+      "issue_number": 5989,
+      "issue_url": "https://github.com/fastify/fastify/issues/5989",
+      "outcome": "Reporter-claimant sent no PR, concluded a Node.js change caused the coverage gap, and jsumners closed the issue as not_planned"
+    },
+    {
+      "author_login": "georgeiliadis91",
+      "quote": "I will have a go at it over the weekend.",
+      "issue_number": 5514,
+      "issue_url": "https://github.com/fastify/fastify/issues/5514",
+      "outcome": "Reporter sent no PR; closed by jsumners merging kunal097 docs PR #5579 listing an existing plugin"
+    },
+    {
+      "author_login": "LarryLuTW",
+      "quote": "I am working on this.",
+      "issue_number": 726,
+      "issue_url": "https://github.com/fastify/fastify/issues/726",
+      "outcome": "No PR followed mentoring from Ethan-Arrowood; delvedor closed in 2018 announcing v2 querystringParser instead"
+    },
+    {
+      "author_login": "reidn3r",
+      "quote": "Can i work on this issue too? Maybe by refactoring a module?",
+      "issue_number": 5555,
+      "issue_url": "https://github.com/fastify/fastify/issues/5555",
+      "outcome": "PR #5683 closed unmerged; the tap migration was instead merged as many small per-file/per-plugin PRs such as Rantoledo #5714"
+    }
+  ],
+  "steps": [
+    "Jangan minta assignment dan jangan menunggu assigned: ikuti aturan #5555 dari jsumners — periksa PR terkait di notifikasi issue, lalu langsung buat PR/draft PR yang tertaut dengan GitHub keyword (Closes #N); Deepcoders30 yang meminta assignment di #6029 dan #5555 tidak pernah mendapatkannya.",
+    "Ambil irisan sekecil pola berhasil: satu opsi tipe yang hilang di FastifyHttpOptions (#5664 childLoggerFactory), hapus satu definisi tipe usang (#5875 request.connection), atau satu aturan ESLint (#6029 comma-dangle oleh cecia234 lalu max-len oleh emicovi) — bukan satu fitur utuh seperti customAttributeKeys #4413 yang tiga PR-nya tertutup.",
+    "Untuk umbrella migrasi tap #5555, grep `tap` di repo org:fastify dan pilih satu file tes/plugin yang belum ada PR-nya; fastify utama ditunda sampai v5 menurut climba03003/Uzlopak, jadi mulai dari plugin, dan tiru urutan PR per-file Rantoledo (#5714, #5757, #5769).",
+    "Untuk issue docs/plugin-suggestion, kerjakan file persis yang dirujuk utas: Ecosystem.md untuk #6023, seksi community plugins untuk #5514 (kunal097 melewati pertanyaan event/file-system dengan menunjuk plugin yang sudah ada), Getting-Started.md untuk #5848, docs/Guides/Serverless.md dengan logging onResponse + request.routeOptions.url untuk #4670, dan docs/Guides/Recommendations.md seksi rujukan singkat untuk #4832.",
+    "Pada issue berumur panjang, baca semua cross-referenced PR yang tertutup dan keberatan desain maintainer sebelum menulis kode: climba03003 mempertanyakan customAttributeKeys seharusnya di pino di #4413, dan arah halaman rujukan singkat pada #4832 — mengabaikan itu membuat #5855/#6405/#6577, #6618/#6736, dan #4936/#6368 tertutup tanpa merge.",
+    "Isi template PR Fastify apa adanya (checklist test/benchmark, DCO sign-off, keyword Fixes/Closes) seperti pada PR berhasil #5884, #5590, #6432; untuk perubahan types jangan ubah runtime, dan untuk #5534 pola berhasil tt-a1i adalah helper SendArgs<ReplyType> yang mewajibkan payload hanya bila Reply type ditulis eksplisit."
+  ],
+  "caveats": [
+    "Sampel adalah 20 terbaru menurut updated_at (desc) dari hasil gabungan label beginner ('good first issue' 309 tertutup, 'help wanted' 48 tertutup; label beginner lain tidak ada di repo), dan ke-20 hasilnya semuanya berlabel good first issue — tidak ada perwakilan help-wanted-only.",
+    "Core diidentifikasi dari peran berulang menggabung/menutup/menjawab di timeline sampel (mcollina, Eomm, climba03003, jsumners, metcoder95, Uzlopak, gurgunday, ilteoood, kibertoad, Fdawgs, delvedor), bukan dari daftar member resmi; self-merge Fdawgs di repo saudara untuk #5756 dan self-merge mcollina #4048 dikecualikan dari successful_claims.",
+    "#5555 adalah umbrella lintas-repo org:fastify dengan puluhan PR merged di banyak repo; successful_claims hanya memuat satu wakil per pola (Rantoledo #5714) agar tidak menggelembungkan hitungan, dan repo lain disebut hanya dalam narasi.",
+    "Beberapa PR merged setelah issue tertutup oleh PR lain (#6802 untuk #4670, #6483 untuk #6411) tidak dihitung sebagai penutup; cross-reference bot coderabbitai[bot] pada #726 yang tidak terkait dikecualikan.",
+    "Tanggal API untuk issue terbaru berada di 2026 (termasuk merge setelah tanggal penutupan issue) dan dilaporkan apa adanya dari GitHub; klaim 'gagal' berarti tidak ada PR merge oleh penulis klaim pada issue itu, bukan penilaian kualitas kode."
+  ]
+}

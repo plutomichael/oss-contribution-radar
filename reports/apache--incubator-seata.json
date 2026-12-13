@@ -1,0 +1,213 @@
+{
+  "version": 4,
+  "repo": "apache/incubator-seata",
+  "sample_scope": "Labelled (bukan fallback): Search API per label `repo:apache/incubator-seata is:issue is:closed`, sort updated desc, pace 2.2s + retry 403. Total_count: good first issue=106; good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted=0 semua. Union labelled dari halaman pertama good first issue=100 issue, sehingga diambil 20 union terbaru berdasarkan updated_at; issue dibuat 2023-03-19 s.d. 2026-07-20 dan ditutup 2025-08-15 s.d. 2026-11-23. Tiga issue tertua (6041, 5474) hidup kembali dan ditutup lewat PR baru 2026 sehingga mendominasi urutan updated desc.",
+  "sampled_issue_numbers": [
+    6041,
+    5474,
+    8101,
+    8171,
+    7963,
+    7967,
+    6503,
+    7917,
+    7953,
+    7950,
+    7920,
+    7937,
+    6502,
+    5454,
+    7832,
+    7681,
+    7640,
+    7558,
+    7597,
+    7564
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan: klaim tekstual dianjurkan maintainer, tetapi assign bersifat rapuh dan sering tertinggal dari PR; yang menentukan adalah kecepatan PR setelah klaim, bukan assign. Dari 20 issue, hanya 12 yang pernah punya event assigned dan 12 yang snapshot-nya masih ber-assignee. Bukti PR mendahului assign: jongminchung membuka PR #7644 beberapa menit setelah komentar 2026-09-18 sedangkan assigned oleh funky-eyes baru 2026-09-22, lalu merged 2026-10-04; lokidundun membuka PR #7719 pada 2026-10-21 sedangkan assigned oleh funky-eyes baru tercatat 2026-10-23 tepat sebelum merged/close. Klaim yang langsung diikuti PR dalam hitungan jam-hari berhasil sebagai non-core: lokidundun #7950 ('Let me handle it', PR #7951 merged 3 jam kemudian oleh maple525866), Aias00 #7953 ('assign me pls', assigned lalu PR #7957 merged), neronkang #7920 (diskusi progres panjang lalu dua PR branch #7934/#7935 merged oleh funky-eyes), dan YvCeung #7564 (komentar teknis soal config lain, assigned, PR #7576 merged). Sebaliknya klaim tanpa PR cepat macet: Jalina2007 #7963 di-assign tetapi PR #7969 closed unmerged dan issue ditutup berbulan-bulan kemudian tanpa merged PR; inpink #7558 di-assign lalu unassigned tanpa PR; poisonduyao #7917 adalah reporter-assignee yang digantikan PR lokidundun #7955; Frogzinkkj #7963 dan aryanttripathi #7681 bahkan tidak pernah di-assign. Race PR paralel nyata dan assign tidak mengunci: pada #7967 Abhishekmishra2808 mengklaim dengan analisis yang disetujui funky-eyes, tetapi PR Sumit6307 #7970 sudah masuk sebelumnya, funky-eyes baru meng-assign Abhishekmishra2808 setelahnya, dan Sumit6307-lah yang merged; funky-eyes secara eksplisit menulis komunitas lebih memilih klaim+diskusi dulu baru PR dan menawarkan Abhishekmishra2808 ikut review #7970. Pola sama pada #6502: llzcx meminta assign dan PR #6524-nya masih open sejak 2024, piyushable mengklaim tanpa PR, sedangkan penutup aktual adalah PR langsung NiMv1 #7874/#7901. Direct PR tanpa klaim juga penutup berulang: Sumit6307 #7967, lokidundun #5454 dan pengganti #7917, sddtc #7962 pada #6503, NiMv1 #6502, serta CuriousLinYu #8205 dan shenshichao163-oss #8203 pada issue lama 6041/5474 yang ditutup 2026; pada dua issue lama itu PR gelombang awal (PleaseGiveMeTheCoke #6061 merged 2023-11-27, tobehardest #5563 merged setelah empat PR unmerged pada 2023) tidak menutup issue, sehingga tidak dihitung sebagai successful_claim ke penutupan. Penutupan tanpa merged PR terminal juga ada: #8171 PR coyaSONG #8172 closed unmerged lalu issue ditutup funky-eyes, #7963 tiga PR closed unmerged, dan #7832 tidak ada PR docs terminal pada cross-reference (hanya PR lama tak terkait #1047). Core dikeluarkan: funky-eyes adalah assigner/closer dominan (15/20 close) dan merger 17 PR, maple525866 assigner 6 kali plus self-assign dan PR merged #7938/#7940 pada #7937 serta resolver pengganti #7558, slievrly/WangzJi/xingfudeshi/lightClouds917 adalah merger/assigner lain; karena itu PR maple525866 tidak masuk successful_claims. Tidak ada self-merge pada successful_claims yang dicatat (merged_by selalu berbeda dari author). Reporter-fix tidak ditemukan sebagai penutup sukses: poisonduyao (#7917) gagal sebagai reporter-assignee, john1337 (#7832) hanya diundang funky-eyes membuka PR docs tanpa PR terminal tercatat, dan slievrly sebagai reporter #7597 justru mengundang sunheyi6 yang PR-nya merged. Bot tidak muncul sebagai claimant/assignee/closer dalam sampel (actor timeline adalah manusia-manusia di atas).",
+  "how_take": {
+    "claim": "Klaim di komentar issue adalah jalur yang disukai maintainer: funky-eyes pada #7967 meminta kontributor claim+diskusi dulu sebelum PR, dan YvCeung #7564 mendapat assign setelah komentar teknis. Sana-sini klaim singkat ('assign me pls' Aias00 #7953, 'Let me handle it' lokidundun #7950) cukup bila langsung disusul PR, tetapi klaim generik saja gagal pada Frogzinkkj #7963, aryanttripathi #7681, dan piyushable #6502.",
+    "assign": "Assign dilakukan terutama funky-eyes dan maple525866, tidak konsisten waktunya: kadang sebelum PR (Aias00 #7953, neronkang #7920, YvCeung #7564), kadang sesudah PR masuk (#7640, #7681), kadang setelah PR orang lain menang (#7967). Assign tidak mencegah PR paralel (Sumit6307 mengalahkan Abhishekmishra2808 yang baru di-assign) dan tidak mencegah unassign setelah diam (inpink #7558).",
+    "pr": "PR cepat dan terhubung ke issue adalah penentu: #7951 dibuka ~15 menit setelah klaim lokidundun dan merged hari yang sama; #7957, #7934/#7935, #7576, #7644 semua merged oleh funky-eyes/maple525866 setelah review. PR yang kalah/stuck terlihat eksplisit: empat PR tobehardest closed unmerged sebelum #5563 pada #5474, LegendPei #8119 dan coyaSONG #8172 closed unmerged, llzcx #6524 masih open bertahun-tahun.",
+    "close": "Close biasanya dilakukan funky-eyes (15/20) pada menit yang sama dengan merge PR terminal, misalnya #7950 (merged_by sekaligus closer maple525866 sebagai reporter), #7967, #7920, #7681. Close bukan bukti sukses klaim: #8171 ditutup funky-eyes meski satu-satunya PR unmerged, #7963 ditutup tanpa merged PR, dan pada #6041/#5474 PR merged 2023 tidak menutup issue sampai PR baru 2026."
+  },
+  "successful_claims": [
+    {
+      "author_login": "CuriousLinYu",
+      "quote": "I've reproduced this on 2.x (the RM client still enables batch send by default) and submitted a fix: #8205.",
+      "issue_number": 6041,
+      "issue_url": "https://github.com/apache/incubator-seata/issues/6041",
+      "pr_number": 8205,
+      "pr_url": "https://github.com/apache/incubator-seata/pull/8205"
+    },
+    {
+      "author_login": "shenshichao163-oss",
+      "quote": "I would like to work on this issue.",
+      "issue_number": 5474,
+      "issue_url": "https://github.com/apache/incubator-seata/issues/5474",
+      "pr_number": 8203,
+      "pr_url": "https://github.com/apache/incubator-seata/pull/8203"
+    },
+    {
+      "author_login": "s4ravanan",
+      "quote": "Have fixed the issue and raised the PR",
+      "issue_number": 8101,
+      "issue_url": "https://github.com/apache/incubator-seata/issues/8101",
+      "pr_number": 8228,
+      "pr_url": "https://github.com/apache/incubator-seata/pull/8228"
+    },
+    {
+      "author_login": "wjwang00",
+      "quote": "Has this task been completed? If not, I would like to participate.",
+      "issue_number": 6503,
+      "issue_url": "https://github.com/apache/incubator-seata/issues/6503",
+      "pr_number": 7243,
+      "pr_url": "https://github.com/apache/incubator-seata/pull/7243"
+    },
+    {
+      "author_login": "Aias00",
+      "quote": "assign me pls",
+      "issue_number": 7953,
+      "issue_url": "https://github.com/apache/incubator-seata/issues/7953",
+      "pr_number": 7957,
+      "pr_url": "https://github.com/apache/incubator-seata/pull/7957"
+    },
+    {
+      "author_login": "lokidundun",
+      "quote": "Let me handle it",
+      "issue_number": 7950,
+      "issue_url": "https://github.com/apache/incubator-seata/issues/7950",
+      "pr_number": 7951,
+      "pr_url": "https://github.com/apache/incubator-seata/pull/7951"
+    },
+    {
+      "author_login": "neronkang",
+      "quote": "I'd like to work on this issue :)",
+      "issue_number": 7920,
+      "issue_url": "https://github.com/apache/incubator-seata/issues/7920",
+      "pr_number": 7935,
+      "pr_url": "https://github.com/apache/incubator-seata/pull/7935"
+    },
+    {
+      "author_login": "jongminchung",
+      "quote": "Can I resolve the issue?",
+      "issue_number": 7640,
+      "issue_url": "https://github.com/apache/incubator-seata/issues/7640",
+      "pr_number": 7644,
+      "pr_url": "https://github.com/apache/incubator-seata/pull/7644"
+    },
+    {
+      "author_login": "lokidundun",
+      "quote": "I'm very interested in taking this on and would love to contribute to the Seata community. Could you please assign it to me?",
+      "issue_number": 7681,
+      "issue_url": "https://github.com/apache/incubator-seata/issues/7681",
+      "pr_number": 7719,
+      "pr_url": "https://github.com/apache/incubator-seata/pull/7719"
+    },
+    {
+      "author_login": "sunheyi6",
+      "quote": "yes,i will fix it",
+      "issue_number": 7597,
+      "issue_url": "https://github.com/apache/incubator-seata/issues/7597",
+      "pr_number": 7603,
+      "pr_url": "https://github.com/apache/incubator-seata/pull/7603"
+    },
+    {
+      "author_login": "YvCeung",
+      "quote": "Other configurations also need to be taken into consideration",
+      "issue_number": 7564,
+      "issue_url": "https://github.com/apache/incubator-seata/issues/7564",
+      "pr_number": 7576,
+      "pr_url": "https://github.com/apache/incubator-seata/pull/7576"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "LegendPei",
+      "quote": "@funky-eyes I would like to try it",
+      "issue_number": 8101,
+      "issue_url": "https://github.com/apache/incubator-seata/issues/8101",
+      "outcome": "PR #8119 closed unmerged; issue kemudian ditutup melalui PR s4ravanan #8228 yang merged, bukan PR LegendPei."
+    },
+    {
+      "author_login": "Jalina2007",
+      "quote": "I'd like to work on this issue",
+      "issue_number": 7963,
+      "issue_url": "https://github.com/apache/incubator-seata/issues/7963",
+      "outcome": "Di-assign maple525866 pada 2026-01-27, tetapi PR #7969 closed unmerged; issue baru ditutup 2026-05-18 oleh funky-eyes tanpa merged PR pada cross-reference."
+    },
+    {
+      "author_login": "Frogzinkkj",
+      "quote": "Hi, I saw this issue and I really liked it. I would love to help, could you assign me the task?",
+      "issue_number": 7963,
+      "issue_url": "https://github.com/apache/incubator-seata/issues/7963",
+      "outcome": "Tidak ada event assigned/PR atas namanya; issue ditutup enam hari kemudian oleh funky-eyes."
+    },
+    {
+      "author_login": "Abhishekmishra2808",
+      "quote": "Hi @funky-eyes, I would like to work on this issue.",
+      "issue_number": 7967,
+      "issue_url": "https://github.com/apache/incubator-seata/issues/7967",
+      "outcome": "Kalah race: PR Sumit6307 #7970 sudah masuk sebelum ia di-assign funky-eyes pada 2026-01-29; ia tidak membuka PR sendiri dan funky-eyes menyatakan seseorang sudah mengirim PR terkait."
+    },
+    {
+      "author_login": "inpink",
+      "quote": "Hello, I’d like to try resolving this issue. Could you please assign it to me?",
+      "issue_number": 7558,
+      "issue_url": "https://github.com/apache/incubator-seata/issues/7558",
+      "outcome": "Di-assign YongGoose 2025-07-29, berulang ditanya progres oleh funky-eyes, lalu unassigned 2025-09-24 tanpa PR; digantikan resolver core maple525866."
+    },
+    {
+      "author_login": "poisonduyao",
+      "quote": "I am willing to try to fix this bug myself.",
+      "issue_number": 7917,
+      "issue_url": "https://github.com/apache/incubator-seata/issues/7917",
+      "outcome": "Reporter sekaligus assignee, tetapi tidak ada PR atas namanya; PR lokidundun #7955 yang merged menutup issue."
+    },
+    {
+      "author_login": "vigneshsiva11",
+      "quote": "Hi, I noticed this issue is assigned.",
+      "issue_number": 7937,
+      "issue_url": "https://github.com/apache/incubator-seata/issues/7937",
+      "outcome": "Ia menyatakan akan membuka PR, tetapi lokidundun menjawab issue sudah ditangani assigner; merged PR terminal #7938/#7940 adalah milik maple525866 (core, dikeluarkan)."
+    },
+    {
+      "author_login": "llzcx",
+      "quote": "please assign to me.",
+      "issue_number": 6502,
+      "issue_url": "https://github.com/apache/incubator-seata/issues/6502",
+      "outcome": "PR #6524 hasil klaimnya masih open sejak 2024-05-07 pada snapshot; issue ditutup 2025-12-29 melalui PR NiMv1 #7874."
+    },
+    {
+      "author_login": "piyushable",
+      "quote": "Hi, I would like to work on this issue and improve the test coverage for the **core** module.",
+      "issue_number": 6502,
+      "issue_url": "https://github.com/apache/incubator-seata/issues/6502",
+      "outcome": "Tidak ada assigned/PR atas namanya dalam timeline sebelum issue ditutup melalui PR pihak lain."
+    },
+    {
+      "author_login": "aryanttripathi",
+      "quote": "Hey @funky-eyes can i work on this issue ?",
+      "issue_number": 7681,
+      "issue_url": "https://github.com/apache/incubator-seata/issues/7681",
+      "outcome": "Tidak di-assign dan tidak membuka PR; lokidundun yang kemudian mengklaim dan PR-nya merged."
+    },
+    {
+      "author_login": "psxjoy",
+      "quote": "Hi, I’m interested in this task.",
+      "issue_number": 6503,
+      "issue_url": "https://github.com/apache/incubator-seata/issues/6503",
+      "outcome": "Tidak ada assigned/PR atas namanya; task coverage discovery kemudian dikerjakan wjwang00 setelah klaim terpisah dan ditutup melalui PR sddtc #7962."
+    }
+  ],
+  "steps": [
+    "Klaim di issue dengan rencana teknis konkret (kelas/file/modul terdampak), bukan sekadar 'assign me': pola yang di-assign antara lain analisis YvCeung soal config Consul/Nacos pada #7564 dan diskusi progres OkHttp neronkang pada #7920; funky-eyes pada #7967 menegaskan klaim+diskusi dulu, baru implementasi/PR.",
+    "Jangan menunggu assign untuk mulai: buka PR segera setelah klaim bila sudah jelas, karena assign kerap dicatat setelah PR (jongminchung #7644 dibuka sebelum assigned; lokidundun #7719 di-assign pada hari merge). Periksa cross-referenced PR terbaru sebelum mulai agar tidak kalah race seperti Abhishekmishra2808 pada #7967.",
+    "Untuk perbaikan lintas branch ikuti instruksi funky-eyes pada #7920: kirim PR terpisah untuk branch 2.6.0 dan 2.x (neronkang membuat #7934 dan #7935), lalu PR changelog terpisah bila diminta (pola #7976 untuk registrasi changelog 2.x pada #7967).",
+    "Untuk task coverage, pecah per registry/submodul sesuai arahan xingfudeshi pada #6503 ('Please submit separate PRs for each registry'): wjwang00 merged bertahap lewat PR seata-discovery-eureka (#7243/#7255) alih-alih satu PR besar; Samakan pola ini pada #6502.",
+    "Batasi scope dependency/CVE sesuai modul yang disebut issue dan sebutkan di PR: #7597 adalah upgrade Tomcat CVE-2025-48989 yang tersebar di console/mock-server/namingserver, sedangkan #8101 menyangkut referensi MySQL Connector/J pada distribusi dan PR LegendPei #8119 yang closed unmerged digantikan PR yang lebih sempit dari s4ravanan #8228.",
+    "Bila PR orang lain sudah merged duluan, pivot ke review/testing PR tersebut seperti tawaran Abhishekmishra2808 dan jawaban funky-eyes pada #7967, alih-alih membuka PR duplikat; duplikasi beruntun tobehardest pada #5474 (lima PR) berakhir empat closed unmerged."
+  ],
+  "caveats": "Sampel adalah 20 update terbaru dari 106 closed 'good first issue'; halaman pertama Search API hanya mengembalikan 100 item sehingga union=100 bukan 106 penuh, dan urutan updated desc mengangkat issue 2023 yang ditutup ulang lewat PR 2026 (#6041, #5474). Klasifikasi core/resolver memakai peran teramati dalam sampel (assigner/merger/closer dominan: funky-eyes, maple525866, slievrly, WangzJi, xingfudeshi, lightClouds917); lokidundun tidak pernah menjadi assigner/merger/closer dalam sampel sehingga diperlakukan non-core, meski ia sering menjadi resolver pengganti. Beberapa penutup adalah direct PR tanpa komentar klaim (Sumit6307 #7967, lokidundun #5454, sddtc #6503, NiMv1 #6502, coyaSONG #8172 yang gagal) sehingga tidak dapat masuk successful/failed_claims yang mensyaratkan quote klaim verbatim. Body PR tidak dibaca mendalam selain metadata merge/close; status open pada #6524 adalah snapshot saat fetch."
+}

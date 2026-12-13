@@ -1,0 +1,186 @@
+{
+  "version": 4,
+  "repo": "Infisical/infisical",
+  "sample_scope": "Labelled (bukan fallback): Search API `repo:Infisical/infisical is:issue is:closed` per label, sort updated desc, pace 2.2s + retry 403. Total_count closed: good first issue=147, help wanted=166, good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter=0. Union halaman pertama label-label itu >=8 sehingga diambil 20 union terbaru menurut updated_at (2026-03-16 s.d. 2026-12-10): #1411, #748, #611, #678, #174, #1057, #1911, #2031, #873, #2937, #2594, #334, #1211, #1147, #214, #878, #651, #427, #231, #307. Semua sampled_issue_numbers dibaca penuh: issue body, seluruh komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail setiap PR cross-reference.",
+  "sampled_issue_numbers": [
+    1411,
+    748,
+    611,
+    678,
+    174,
+    1057,
+    1911,
+    2031,
+    873,
+    2937,
+    2594,
+    334,
+    1211,
+    1147,
+    214,
+    878,
+    651,
+    427,
+    231,
+    307
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan dari 20 issue sampel: klaim tekstual berulang dan hampir selalu tidak berujung assignment atau PR merged dari pengklaim; penutupan justru dilakukan core berulang — terutama akhilmhdh — pada batch 2026 karena fitur sudah hadir lewat revamp/bootstrap/operator V2/secret-sync, sudah tidak relevan, atau stale. Tidak ditemukan satu pun successful_claims non-core yang memenuhi rantai claim->PR merged->issue closed: semua PR non-core yang secara semantik menjawab issue sampel berakhir closed-unmerged atau masih open/stuck (mis. #1411 PR #3432/#5449/#6685 closed dan #5801/#6868/#7028 open; #2031 PR #2121 closed dan #2294 open; #214 PR #509 closed; #231 PR #836 closed; #2594 PR #2714 closed; #873 PR #874 closed). Assignment memang ada tetapi langka dan tidak menjamin penyelesaian: abdullahranginwala di #678 di-assign dangtony98 lalu unassigned setelah menyisihkan diri karena AWS Signature 4; uncle-tee di #214 di-assign vmatsiiako lalu PR #509-nya closed-unmerged; Mohith234 di #651 di-assign maidul98 lalu unassigned atas permintaan sendiri dan menyerahkan ke pandeymangg yang juga tidak menghasilkan PR; reporter dBianchii di #2937 di-assign vmatsiiako tetapi PR penyelesaian #5064 justru dari tanujbhaud dan closed-unmerged, lalu issue ditutup karena dashboard baru. Klaim tanpa tindak lanjut sangat menonjol: belasan pengklaim di #1411 (teyim sang reporter, ejifeanyi, Vishvsalvi, Sapna127, emekastack, LeonxLJX, dsb.) tanpa satu pun assigned event; klaim templat identik LeonxLJX ('Please let me know if I can be assigned') muncul di #1411/#748/#611/#174 pada hari yang sama dan diabaikan. PR direct tanpa claim/assign sebelumnya juga gagal berulang kali: guptave2 meminta maaf karena tidak meminta assign sebelum PR #2714, siddharth-movaliya menunggu review PR #3644 yang masih open, dan hemantmm membuka PR docs #4974 untuk #1211 yang closed-unmerged sebelum issue dikonversi ke discussion. Dikeluarkan dari klaim sukses: self-merge core maidul98 pada #1057 (PR #1059 author=merged_by=maidul98), PR-PRAMerged lain yang semantiknya bukan untuk issue ini (#174: PR #7004/#7510 saifsmailbox98 self-merged membahas cli#174/PAM, bukan Kubernetes secret types; #214 PR #3400 dan #651 PR #1452 adalah PR Snyk/core maidul98 yang hanya menabrak nomor melalui alert/linking; #231 PR #290 snyk-bot), cross-reference fork di #2937 (PR #95-#98 dari repo fork SinaeKim135/infisical), dan bot mintlify[bot] pada #427 yang muncul setelah issue closed. Tidak ada reporter-fix terminal: reporter-reporter hanya mengklaim (#1411 teyim, #611 devblin yang disambut vmatsiiako lalu menghilang, #334 Andarius yang justru menutup sendiri issue-nya pada 2026 setelah workaround --projectId dari maidul98) tanpa PR merged. Tutupannya miring ke penutupan core massal: akhilmhdh menutup #611 (arsitektur secret-sync baru), #678 (removed from roadmap), #174 (operator V2), #1911 (cloudflare sync), #2031 (batch mode), #873 (bootstrap mode), #2937 (dashboard unified), #2594 (get-project-by-slug), #1147 (Python SDK/CLI docker), #878 (dashboard revamp), #651 (GitHub secret sync searchable), #427 (KMS), #307 (permission system); #748 ditutup stale; #1211 dan #231 berstatus closed via converted_to_discussion oleh akhilmhdh.",
+  "how_take": {
+    "claim": "Klaim hampir selalu komentar singkat: 'I can pick this.' (uncle-tee #214), 'I would love to work on this issue.' (abdullahranginwala #678), 'May I be assigned to translate to Go?' (caioluis #427), sampai klaim bertumpuk belasan orang di #1411. Respons core yang khas adalah sambutan tanpa assignment otomatis: vmatsiiako menyambut devblin di #611 ('it would be awesome if you could help!') dan DarkPhoenix2704 di #231, maidul98 di #651 berkata 'i'll assign this to you', tetapi di banyak issue klaim tidak dibalas sama sekali dan tidak ada assigned event.",
+    "assign": "Assignment adalah pengecualian, bukan syarat yang andal: hanya 4 dari 20 issue sampel yang punya event ASSIGNED (abdullahranginwala #678 oleh dangtony98, uncle-tee #214 oleh vmatsiiako, Mohith234 #651 oleh maidul98, reporter dBianchii #2937 oleh vmatsiiako). Dua di antaranya unassigned atas permintaan pengklaim sendiri (#678, #651), satu PR-nya closed-unmerged (#214), dan satu tidak menghasilkan PR dari assignee-nya (#2937). Pengklaim yang menanyakan 'can you assign me' berulang kali (ishitaj15 #748, Utkarshn10 #2031, prasadf18 #307, Zish19 #1057) tidak pernah di-assign.",
+    "pr": "Jalur nyata adalah PR langsung (sering tanpa assign), tetapi tingkat merged-nya dalam sampel nol untuk PR non-core yang menjawab issue: PR #509, #836, #874, #915 (montocoder #878), #2121, #2714, #3432, #5064, #5449, #5858, #6685, #4974 semuanya closed tanpa merge; PR #3644, #2294, #5801, #6868, #7028, #2542 masih open/stuck. Satu-satunya PR merged yang terkait semantik adalah self-merge core maidul98 #1059 untuk #1057, yang tidak dihitung sebagai klaim sukses eksternal.",
+    "close": "Hampir semua penutupan dilakukan core, mayoritas akhilmhdh pada batch Maret–Oktober 2026, dengan alasan 'sudah bisa lewat X' (bootstrap mode, operator V2, secret-sync, batch mode, dashboard revamp, permission system), stale (#748), atau removed from roadmap (#678) — bukan karena PR pengklaim di-merge. Dua issue (#1211, #231) closed via converted_to_discussion. Satu-satunya penutupan oleh reporter adalah Andarius menutup #334 sendiri pada 2026-04-28 setelah workaround core 2023."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "teyim",
+      "quote": "@akhilmhdh will like to work on this.",
+      "issue_number": 1411,
+      "issue_url": "https://github.com/Infisical/infisical/issues/1411",
+      "outcome": "Reporter mengklaim sendiri; tidak ada event assigned pada timeline dan tidak ada PR darinya. Issue kemudian diklaim bergantian belasan orang dan ditutup andrewhuhh sebagai completed tanpa PR merged yang menutupnya."
+    },
+    {
+      "author_login": "Vishvsalvi",
+      "quote": "Any progress on this? If not please assign it to me. I'll do it @akhilmhdh",
+      "issue_number": 1411,
+      "issue_url": "https://github.com/Infisical/infisical/issues/1411",
+      "outcome": "maidul98 menjawab 'you are welcome to pick this up', tetapi tidak ada assignment event dan tidak ada PR darinya pada timeline; ia kemudian hanya melaporkan tidak bisa mereproduksi di mesinnya."
+    },
+    {
+      "author_login": "Definisi",
+      "quote": "Opened a fix in #5801 that removes `max-h-screen` so the page scrolls naturally.",
+      "issue_number": 1411,
+      "issue_url": "https://github.com/Infisical/infisical/issues/1411",
+      "outcome": "PR #5801 masih open dan tidak merged saat sampel dibaca; issue ditutup andrewhuhh (completed), bukan oleh merge PR ini."
+    },
+    {
+      "author_login": "mdayan8",
+      "quote": "My #6685 is dead - the signup page was rewritten since I opened it, so the patch doesn't apply anymore.",
+      "issue_number": 1411,
+      "issue_url": "https://github.com/Infisical/infisical/issues/1411",
+      "outcome": "PR #6685 closed tanpa merge; penulisnya sendiri menyatakan dead karena halaman signup ditulis ulang. PR terpisah #5449, #6868, #7028 juga tidak merged."
+    },
+    {
+      "author_login": "LeonxLJX",
+      "quote": "Hi! I'd like to work on this issue. Please let me know if I can be assigned. Thanks!",
+      "issue_number": 748,
+      "issue_url": "https://github.com/Infisical/infisical/issues/748",
+      "outcome": "Klaim generik yang sama muncul berulang di banyak issue sampel (#1411, #748, #611, #174) pada 2026-08-26/09-01; tidak ada assigned event, tidak ada PR darinya, dan #748 ditutup akhilmhdh sebagai stale."
+    },
+    {
+      "author_login": "tanikush",
+      "quote": "Hi @pcgeek86, I would like to work on this issue.",
+      "issue_number": 748,
+      "issue_url": "https://github.com/Infisical/infisical/issues/748",
+      "outcome": "Tidak ada assignment dan tidak ada PR dari tanikush; satu-satunya PR terkait #2542 (Shbhom, mkcert) masih open/stuck sejak 2024 dan issue ditutup stale."
+    },
+    {
+      "author_login": "ishitaj15",
+      "quote": "Could I be assigned? I've read the contributing guidelines.",
+      "issue_number": 748,
+      "issue_url": "https://github.com/Infisical/infisical/issues/748",
+      "outcome": "Mengusulkan pendekatan openssl entrypoint berbeda dari PR #2542, tetapi tidak ada assigned event, tidak ada PR darinya, dan issue ditutup stale oleh akhilmhdh."
+    },
+    {
+      "author_login": "abdullahranginwala",
+      "quote": "I would love to work on this issue.",
+      "issue_number": 678,
+      "issue_url": "https://github.com/Infisical/infisical/issues/678",
+      "outcome": "Satu dari sedikit claim yang benar-benar di-assign (dangtony98, 2023-07-12), lalu unassigned setelah ia menulis 'I am setting this aside' karena kompleksitas AWS Signature 4; tidak ada PR darinya."
+    },
+    {
+      "author_login": "siddharth-movaliya",
+      "quote": "Hey @dangtony98 can you get someone to review the PR and test it. Let me know if any changes are required. Thanks ;)",
+      "issue_number": 678,
+      "issue_url": "https://github.com/Infisical/infisical/issues/678",
+      "outcome": "PR #3644 (HTTPS Query API) masih open/stuck; PR lanjutan #5858 dari vijaygovindaraja closed tanpa merge dan issue akhirnya ditutup akhilmhdh sebagai 'removed from our roadmap', bukan sebagai selesai."
+    },
+    {
+      "author_login": "Utkarshn10",
+      "quote": "Hey @akhilmhdh could you please assign me this issue.",
+      "issue_number": 2031,
+      "issue_url": "https://github.com/Infisical/infisical/issues/2031",
+      "outcome": "Tidak pernah di-assign. PR #2121 closed tanpa merge, PR pengganti #2294 masih open; issue ditutup akhilmhdh dengan alasan fitur kini ada di dashboard revamp/batch mode core."
+    },
+    {
+      "author_login": "jessebot",
+      "quote": "I did make a bad attempt to implement this here:",
+      "issue_number": 873,
+      "issue_url": "https://github.com/Infisical/infisical/issues/873",
+      "outcome": "PR #874 'Attempt to create an initial admin user' closed tanpa merge (penulis menyatakan bukan TypeScript developer); issue baru ditutup bertahun-tahun kemudian karena bootstrap mode dari core."
+    },
+    {
+      "author_login": "guptave2",
+      "quote": "Hi, I apologize for not asking to be assigned before submitting the PR.",
+      "issue_number": 2594,
+      "issue_url": "https://github.com/Infisical/infisical/issues/2594",
+      "outcome": "PR #2714 (endpoint project-by-slug) closed tanpa merge pada 2026-04-06; issue ditutup akhilmhdh sebagai completed dengan referensi endpoint get-project-by-slug dari core."
+    },
+    {
+      "author_login": "uncle-tee",
+      "quote": "I can pick this.",
+      "issue_number": 214,
+      "issue_url": "https://github.com/Infisical/infisical/issues/214",
+      "outcome": "Benar-benar di-assign vmatsiiako dan membuka PR #509 (IP-whitelisting backend), tetapi PR itu closed tanpa merge pada 2023-08-11; issue ditutup akhilmhdh karena sudah ada discussion thread #5712."
+    },
+    {
+      "author_login": "Mohith234",
+      "quote": "I would like to work on this issue. Would like to give it a try.",
+      "issue_number": 651,
+      "issue_url": "https://github.com/Infisical/infisical/issues/651",
+      "outcome": "Di-assign maidul98, lalu unassigned atas permintaan sendiri ('Please assign @pandeymangg') karena sibuk; penggantinya dan pengklaim-pengkaim sesudahnya (ank1traj, youngancient, yonghyun-jin) tidak menghasilkan PR, issue ditutup karena sudah searchable di secret sync GitHub core."
+    },
+    {
+      "author_login": "caioluis",
+      "quote": "May I be assigned to translate to Go?",
+      "issue_number": 427,
+      "issue_url": "https://github.com/Infisical/infisical/issues/427",
+      "outcome": "Tidak ada assigned event dan tidak ada PR darinya; issue ditutup akhilmhdh dengan alasan arsitektur SDK/KMS berubah, bukan oleh kontribusi terjemahan contoh."
+    },
+    {
+      "author_login": "DarkPhoenix2704",
+      "quote": "Hey @mv-turtle. Can I take this issue?",
+      "issue_number": 231,
+      "issue_url": "https://github.com/Infisical/infisical/issues/231",
+      "outcome": "vmatsiiako menyambut ('yes, please!') tetapi tidak ada assigned event dan tidak ada PR darinya; pengklaim berikutnya alceil yang membuka PR."
+    },
+    {
+      "author_login": "alceil",
+      "quote": "I have raised a pr to resolve this. Can you have a look? @vmatsiiako @dangtony98 @maidul98",
+      "issue_number": 231,
+      "issue_url": "https://github.com/Infisical/infisical/issues/231",
+      "outcome": "PR #836 closed tanpa merge pada 2024-02-16; issue akhirnya berstatus closed via converted_to_discussion oleh akhilmhdh pada 2026-03-16, bukan via merge PR ini."
+    },
+    {
+      "author_login": "Zish19",
+      "quote": "Could this issue be assigned to me?",
+      "issue_number": 1057,
+      "issue_url": "https://github.com/Infisical/infisical/issues/1057",
+      "outcome": "Diklaim sehari sebelum penutupan; maidul98 membalas 'this has since been solved' (fallback manual CLI) dan menutup issue. PR terkait #1059 adalah self-merge core maidul98 dari 2023 dan dikeluarkan dari klaim sukses."
+    },
+    {
+      "author_login": "prasadf18",
+      "quote": "@vmatsiiako hi, can you please assign this to me?",
+      "issue_number": 307,
+      "issue_url": "https://github.com/Infisical/infisical/issues/307",
+      "outcome": "Tidak ada assignment maupun PR; sekitar 17 hari kemudian akhilmhdh menutup issue dengan alasan sudah bisa dicapai lewat permission system core."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign sebagai satu-satunya gerbang, tetapi jangan pula mengklaim lalu diam: dalam sampel hanya 4/20 issue yang pernah benar-benar di-assign, dan abdullahranginwala (#678) serta Mohith234 (#651) berakhir unassigned atas permintaan sendiri. Jika mengklaim, sebutkan rencana teknis spesifik (seperti abdullahranginwala memerinci CreateSecretCommand/GetSecretValueCommand) dan bila berhenti, nyatakan eksplisit agar bisa diserahkan — pola Mohith234 menyerahkan ke pandeymangg di #651.",
+    "Periksa PR yang sudah ada sebelum membuka PR baru untuk issue yang sama: di #1411 sedikitnya enam PR non-core (#3432, #5449, #5801, #6685, #6868, #7028) saling menumpuk tanpa merge, mdayan8 akhirnya mengakui PR-nya dead karena halaman ditulis ulang, dan di #748 ishitaj15 harus berangkat dari PR #2542 (mkcert) yang masih open. Cek juga halaman sudah ditulis ulang di main (untuk auth/signup, beingDurgesh di #1411 memeriksa ulang kedua tree frontend/src/pages/auth dan pages/v4/auth/SignUpPage sebelum menyentuh kode).",
+    "Verifikasi dulu apakah fitur yang diminta sudah hadir lewat jalur core terbaru sebelum menulis kode: banyak issue sampel ditutup akhilmhdh karena sudah bisa via bootstrap mode (#873), operator V2 (#174), cloudflare/GitHub secret sync (#1911, #651), batch mode dashboard (#2031), get-project-by-slug (#2594), atau permission system (#307). Klaim tahun 2026 atas issue 2023 yang sudah teratasi (Zish19 di #1057, prasadf18 di #307) langsung ditutup core.",
+    "Untuk frontend, buktikan repro dengan screenshot before/after pada viewport yang disebut issue dan jalankan gerbang review repo yang disebut di #1411 (`make reviewable-ui` dan React Doctor) sebelum membuka PR; PR signup #6868 yang templatnya kosong dan PR #6685 yang tidak bisa diaplikasikan lagi sama-sama tidak merged.",
+    "Untuk integrasi backend, hadapi kompleksitas otentikasi secara eksplisit di PR pertama: pengunduran abdullahranginwala di #678 karena AWS Signature 4 pada HTTPS Query API adalah batas nyata 'good first issue' itu, dan PR #3644 yang dibuat siddharth-movaliya masih open karena menunggu review/test — sertakan bukti uji manual per operasi (create/read/update/delete) dan respons reviewer seperti yang dimintanya.",
+    "Jika PR dibuka tanpa assign (pola guptave2 #2594, hemantmm #4974), tulis 'Fixes #N' dengan nomor yang benar, ikuti template dan conventional-commit checklist PR repo, dan pantau thread sampai merge: dalam sampel PR semacam itu closed tanpa merge sebelum issue ditutup core dengan referensi implementasi lain, sehingga PR yang ditinggalkan tidak menjadi jalur penutupan."
+  ],
+  "caveats": [
+    "Sampel adalah 20 terbaru menurut updated_at dari union label beginner pada halaman pertama hasil Search API (good first issue total_count=147 closed, help wanted=166 closed, label beginner lain=0); issue closed yang lebih lama dari jendela updated ini tidak terwakili, dan pola 'nol successful_claims' berlaku untuk jendela sampel ini, bukan klaim bahwa tidak pernah ada kontributor eksternal yang merged di Infisical.",
+    "Event CLOSED tidak ada untuk #1211 dan #231 karena keduanya closed via converted_to_discussion (akhilmhdh, 2026-03-16) — dibaca dari timeline, bukan dari closed_at semata.",
+    "Sebagian cross-reference di timeline adalah tabrakan nomor semu (PR Snyk/core yang menaut nomor alert, PR PAM saifsmailbox98 yang membahas cli#174, dan PR #95-#98 dari fork SinaeKim135/infisical pada #2937); PR tersebut dibaca dan dikeluarkan secara semantik, bukan dihitung sebagai penyelesaian issue.",
+    "Close batch oleh akhilmhdh pada 2026 sering menyatakan fitur sudah terimplementasi di jalur core tanpa menaut PR penutup di issue ini, sehingga tidak dapat diverifikasi dari issue semata bahwa implementasi itu berasal dari pengklaim sampel; sesuai aturan tugas, core resolvers/self-merges dikeluarkan dari successful_claims.",
+    "Kutipan failed_claims diverbatim dari komentar/PR issue terkait dan dipotong <=160 karakter; beberapa klaim berasal dari rangkaian komentar panjang yang sama (mis. LeonxLJX mengulang klaim identik di banyak issue)."
+  ]
+}

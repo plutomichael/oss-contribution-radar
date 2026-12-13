@@ -1,0 +1,175 @@
+{
+  "version": 4,
+  "repo": "obsproject/obs-studio",
+  "sample_scope": "good_first_issue_labelled",
+  "sampled_issue_numbers": [9322, 13726, 3531, 7668, 5638, 5910, 5447, 5712, 2347, 2415, 5622, 6460, 2193, 5621, 3207, 3827, 2936, 4291, 4074, 4236],
+  "confidence": "medium",
+  "narrative": "Dari 20 issue 'Good first issue' yang sudah closed (terbaru menurut updated), pola dominannya adalah PR eksternal langsung dari fork tanpa klaim formal dan tanpa assignment: hanya 1 issue yang pernah di-assign, yaitu #5447 ke WizardCM sendiri (maintainer/core) yang kemudian menutupnya lewat PR-nya sendiri #7925 (digabung RytoEX), jadi tidak ada contoh assignment ke newcomer. Berhasil adalah PR kecil dari non-core yang digabung maintainer (jp9000, Lain-B, WizardCM) — mis. DriftedClouds #10144 untuk #7668, bershanskiy #4310 untuk #4236, carlocastoldi #5336 untuk #2936, tuduweb #6732 untuk #6460, usakhelo #6305 untuk #5712, dan offthegrid-mike #3775/#3828 (serta #4312 yang di-manual-merge RytoEX). Komentar klaim tanpa PR hampir selalu mati: nick2432 di #9322 ('can i work on this?') tidak dibalas dan tidak ada PR; offthegrid-mike di #3531 dan Mahas1234 hanya bertanya lalu issue ditutup stale 2024; himanshu007-creator dan jatinsahijwani di #5638 serta ethanruhldev di #5910 menyatakan ingin mengerjakan tetapi tidak pernah membuka PR. PR eksternal juga bisa macet berbulan-bulan lalu diselesaikan core dengan cara lain: PR R0te #11608 untuk #9322 dibiarkan dari Des 2024 sampai Sep 2026 lalu RytoEX menghidupkannya kembali sebagai PR #13922 dan menggabungnya sendiri (core self-merge, dikecualikan dari klaim berhasil); PR AlexanderBabansky #4096 untuk #4074 ditutup tanpa merge ketika jp9000 mendaratkan commitnya sendiri yang menulis 'Closes #4096'; tiga PR sora-blue (#5825, #5930, #5947) untuk #5621 semuanya ditutup tanpa merge dan issue ditutup commit jp9000 sendiri. Sebagian issue tidak diselesaikan siapa pun lewat PR: #13726 ditutup sebagai duplikat #12458 yang diperbaiki #13182, #2415 ditutup won't-fix oleh RytoEX ('PRs are welcome'), #2193 ditutup karena workaround xmodmap dari komentar pmichaud, #2347 ditutup setelah sharanya-mitra menyatakan sudah teratasi di 28.0.2, dan #3531 ditutup stale. Tidak ditemukan bot sebagai aktor klaim/merge/close dalam sampel ini; reporter yang memberi workaround (#3531 YorVeX mengedit basic.ini, #2347) tidak menjadi penulis fix yang digabung.",
+  "how_take": {
+    "claim": "Klaim lisan di issue hampir tidak berpengaruh dan sering tidak dibalas (nick2432 di #9322; himanshu007-creator/jatinsahijwani di #5638; ethanruhldev di #5910). Yang dihitung adalah PR langsung dari fork, sering tanpa komentar klaim sama sekali (DriftedClouds #7668, bershanskiy #4236, offthegrid-mike #3207/#3827). Sebelum mengklaim, maintainer justru menyuruh cek PR yang sudah terbuka dan diskusi di Discord: Fenrirthviti menjawab deekshithpranav di #3827 'There is already an open PR for this issue' dan menyarankan Discord karena 'OBS is not exactly a great project for beginner coders'.",
+    "assign": "Assignment praktis tidak dipakai untuk newcomer dalam sampel: dari 20 issue hanya #5447 yang punya event assigned, dan itu WizardCM menugaskan dirinya sendiri (actor sekaligus assignee, 2022-04-01) lalu menjadi penulis PR fix-nya. Jangan menunggu ditugaskan; assignee kosong adalah kondisi normal sampai issue closed.",
+    "pr": "Jalur utama: PR dari fork ke master dengan template CONTRIBUTING (Description/Motivation/How Has This Been Tested, clang-format, screenshot untuk perubahan UI), mencantumkan 'Fixes #<issue>' di body. Maintainer yang menggabungkan bukan penulis PR (jp9000, Lain-B, WizardCM, RytoEX). PR bisa menunggu lama sebelum digabung (#3828 dibuka Des 2020 digabung Okt 2021; #6305 Apr 2022 digabung Des 2022; #3773 yang ditutup beberapa menit digantikan #3775 yang digabung 2021). Jika pendekatan ditolak secara desain (mis. #5621), core dapat mendaratkan commitnya sendiri dan menutup PR eksternal tanpa merge (#4096, rangkaian PR sora-blue), atau menghidupkan kembali PR yang macet sebagai PR baru dari branch core (#11608 menjadi #13922 oleh RytoEX dari branch 'pr-11608').",
+    "close": "Close dilakukan maintainer (RytoEX, jp9000, Fenrirthviti, kkartaltepe, sebastian-s-beckmann, Lain-B), kadang jauh setelah PR digabung — #7668 baru ditutup RytoEX sebulan sesudah #10144 merge dengan komentar 'Fixed by #10144. Will be part of OBS Studio 30.1'. Tanpa PR pun issue ditutup maintainer sebagai stale (#3531), duplikat (#13726), atau won't-fix (#2415). PR yang di-manual-merge core tercatat closed dengan merged=false (#4312, ditutup commit 9267c7e oleh Mike/offthegrid-mike; RytoEX menulis 'manual merge of #4312'), jadi status merged pada PR saja bukan satu-satunya bukti keberhasilan."
+  },
+  "successful_claims": [
+    {
+      "author_login": "DriftedClouds",
+      "quote": "This fixes the screen reader audio issue in the hotfix settings window by setting an accessible name for each text box.",
+      "issue_number": 7668,
+      "issue_url": "https://github.com/obsproject/obs-studio/issues/7668",
+      "pr_number": 10144,
+      "pr_url": "https://github.com/obsproject/obs-studio/pull/10144"
+    },
+    {
+      "author_login": "bershanskiy",
+      "quote": "Fixes #4236.",
+      "issue_number": 4236,
+      "issue_url": "https://github.com/obsproject/obs-studio/issues/4236",
+      "pr_number": 4310,
+      "pr_url": "https://github.com/obsproject/obs-studio/pull/4310"
+    },
+    {
+      "author_login": "carlocastoldi",
+      "quote": "Any intention to work on this? Shouldn't be too difficult to point to `/dev/dri/by-path/` rather then `/dev/dri/`, is it?",
+      "issue_number": 2936,
+      "issue_url": "https://github.com/obsproject/obs-studio/issues/2936",
+      "pr_number": 5336,
+      "pr_url": "https://github.com/obsproject/obs-studio/pull/5336"
+    },
+    {
+      "author_login": "offthegrid-mike",
+      "quote": "Missing restart action after change profile which contains audio properties",
+      "issue_number": 3207,
+      "issue_url": "https://github.com/obsproject/obs-studio/issues/3207",
+      "pr_number": 3775,
+      "pr_url": "https://github.com/obsproject/obs-studio/pull/3775"
+    },
+    {
+      "author_login": "offthegrid-mike",
+      "quote": "Fixes #3827",
+      "issue_number": 3827,
+      "issue_url": "https://github.com/obsproject/obs-studio/issues/3827",
+      "pr_number": 3828,
+      "pr_url": "https://github.com/obsproject/obs-studio/pull/3828"
+    },
+    {
+      "author_login": "offthegrid-mike",
+      "quote": "fixed transform panel windows can't update source's properties over different scene.",
+      "issue_number": 4291,
+      "issue_url": "https://github.com/obsproject/obs-studio/issues/4291",
+      "pr_number": 4312,
+      "pr_url": "https://github.com/obsproject/obs-studio/pull/4312"
+    },
+    {
+      "author_login": "usakhelo",
+      "quote": "The PR fixes the dialog box to appear when URL property button is pressed.",
+      "issue_number": 5712,
+      "issue_url": "https://github.com/obsproject/obs-studio/issues/5712",
+      "pr_number": 6305,
+      "pr_url": "https://github.com/obsproject/obs-studio/pull/6305"
+    },
+    {
+      "author_login": "tuduweb",
+      "quote": "this crash happen in `strcmp` function, when `id1`, `id2` is `NULL`.",
+      "issue_number": 6460,
+      "issue_url": "https://github.com/obsproject/obs-studio/issues/6460",
+      "pr_number": 6732,
+      "pr_url": "https://github.com/obsproject/obs-studio/pull/6732"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "nick2432",
+      "quote": "can i work on this?",
+      "issue_number": 9322,
+      "issue_url": "https://github.com/obsproject/obs-studio/issues/9322",
+      "outcome": "Tidak dibalas, tidak di-assign, tidak membuka PR; issue akhirnya diperbaiki core lewat PR R0te yang dihidupkan kembali RytoEX (#13922)."
+    },
+    {
+      "author_login": "R0te",
+      "quote": "This change fixes a use-after-free crash in the ALSA input plugin",
+      "issue_number": 9322,
+      "issue_url": "https://github.com/obsproject/obs-studio/issues/9322",
+      "outcome": "PR #11607 ditutup beberapa menit setelah dibuka, penggantinya #11608 macet Des 2024–Sep 2026 hingga ditutup tanpa merge; RytoEX membuat PR #13922 dari branch hasil salvage dan menggabungkannya sendiri."
+    },
+    {
+      "author_login": "offthegrid-mike",
+      "quote": "I can help fix this issue.",
+      "issue_number": 3531,
+      "issue_url": "https://github.com/obsproject/obs-studio/issues/3531",
+      "outcome": "Hanya bertanya soal perilaku yang diharapkan, tidak pernah membuka PR untuk issue ini; issue ditutup stale oleh Fenrirthviti pada 2024. (Penulis yang sama kemudian berhasil di #3207/#3827/#4291.)"
+    },
+    {
+      "author_login": "Mahas1234",
+      "quote": "Are there any more fixes needed. I'm looking for first contribution.",
+      "issue_number": 3531,
+      "issue_url": "https://github.com/obsproject/obs-studio/issues/3531",
+      "outcome": "Tidak ada PR dan tidak ada tindak lanjut; issue ditutup stale pada 2024."
+    },
+    {
+      "author_login": "himanshu007-creator",
+      "quote": "Hi ! I would like to work on this issue , please guide me on what needs to be done",
+      "issue_number": 5638,
+      "issue_url": "https://github.com/obsproject/obs-studio/issues/5638",
+      "outcome": "Tidak membuka PR; issue ditutup sebastian-s-beckmann sebagai feature request, dan perbaikan datang lewat PR sebastian-s-beckmann #7835 setelah issue ditutup."
+    },
+    {
+      "author_login": "jatinsahijwani",
+      "quote": "i would like to work on this issue, can i?",
+      "issue_number": 5638,
+      "issue_url": "https://github.com/obsproject/obs-studio/issues/5638",
+      "outcome": "Tidak membuka PR dan tidak ditanggapi dengan assignment; tersusul PR #7835."
+    },
+    {
+      "author_login": "ethanruhldev",
+      "quote": "Hey there! I'm new to the project and would like to try and tackle this issue.",
+      "issue_number": 5910,
+      "issue_url": "https://github.com/obsproject/obs-studio/issues/5910",
+      "outcome": "Aktif meneliti (window-basic-properties.cpp, qt-display.cpp, OBSBasicProperties.ui) tetapi tidak ada PR darinya; issue ditutup dengan 'Fixed by #6671' (PR sebastian-s-beckmann, digabung WizardCM)."
+    },
+    {
+      "author_login": "tryna-get-better",
+      "quote": "Hi, can I please give this issue a shot?",
+      "issue_number": 6460,
+      "issue_url": "https://github.com/obsproject/obs-studio/issues/6460",
+      "outcome": "Mengusulkan snippet dan bertanya cara menguji, tetapi tidak membuka PR; fix datang dari tuduweb (#6732)."
+    },
+    {
+      "author_login": "sora-blue",
+      "quote": "I didn't expect that name conflicts in source list would be intentional, so i totally mistook the point last time.",
+      "issue_number": 5621,
+      "issue_url": "https://github.com/obsproject/obs-studio/issues/5621",
+      "outcome": "Tiga PR berturut-turut (#5825, #5930, #5947) semuanya ditutup tanpa merge setelah arah desain diperdebatkan; issue ditutup commit jp9000 sendiri (6dd65c8d)."
+    },
+    {
+      "author_login": "AlexanderBabansky",
+      "quote": "Fixes #4074",
+      "issue_number": 4074,
+      "issue_url": "https://github.com/obsproject/obs-studio/issues/4074",
+      "outcome": "PR #4096 ditutup tanpa merge pada saat yang sama ketika jp9000 mendaratkan commitnya sendiri b173d1ce yang menulis 'Closes obsproject/obs-studio#4096'."
+    },
+    {
+      "author_login": "deekshithpranav",
+      "quote": "Hi @WizardCM, I am a beginner and I am very interested to start my first contribution on GitHub with this good first issue, can you help me get started?",
+      "issue_number": 3827,
+      "issue_url": "https://github.com/obsproject/obs-studio/issues/3827",
+      "outcome": "Diberi tahu Fenrirthviti bahwa PR sudah terbuka (#3828 oleh offthegrid-mike) dan diarahkan ke Discord; tidak membuka PR."
+    }
+  ],
+  "steps": [
+    "Sebelum mengambil issue, periksa cross-reference/timeline issue itu: beberapa label 'Good first issue' di repo ini sudah punya PR yang terbuka dari saat dibuka (#3827), sudah digantikan issue lain sebagai duplikat (#13726 adalah duplikat #12458), atau sudah usang bertahun-tahun (#3531 dari 2020 ditutup stale 2024). Maintainer (Fenrirthviti, #3827) secara eksplisit menyarankan newcomer diskusi dulu di Discord (obsproject.com/discord) soal skillset sebelum memilih issue, karena basis kode C++/Qt-nya bukan proyek pemula yang ramah.",
+    "Reproduksi dengan log sesi OBS dan sebutkan OS/versi secara eksplisit — itu syarat tak tertulis yang muncul berulang: Fenrirthviti meminta log di #3531, WizardCM meminta log lalu memverifikasi dengan video di Windows 10 untuk #5447, dan penutup #2347 meminta distro, versi checkinstall, dan /etc/checkinstallrc sebelum issue boleh dibuka lagi.",
+    "Ambil sasaran sekecil yang biasa diberikan maintainer di thread, sering sudah dalam bentuk lokasi/diff pasti: ganti perbandingan ekstensi file menjadi astrcmpi di UI/window-basic-main-dropfiles.cpp (#4236, usul WizardCM), kunci slider mixer ke setLayoutDirection(Qt::LeftToRight) (#5447), atau tambahkan accessible name lewat UI/window-basic-main.cpp dan UI/data/locale/en-US.ini (#7668, hasil penelusuran buddywhitman). Polanya: satu file, perubahan kecil, cocok untuk PR pertama.",
+    "Buka PR dari fork ke master mengikuti template CONTRIBUTING.rst repo ini (Description, Motivation and Context dengan 'Fixes #<issue>', How Has This Been Tested, Types of changes), jalankan clang-format, dan sertakan screenshot atau rekaman sebelum/sesudah untuk perubahan UI (terlihat pada #6671, #7925, #10144). Jangan menunggu assignment — tidak ada assignment untuk newcomer dalam sampel; PR-nya sendiri adalah klaimnya, dan review/merge dilakukan maintainer seperti jp9000, Lain-B, atau WizardCM.",
+    "Siapkan PR untuk menunggu lama dan untuk disalip secara konstruktif: #3828 menunggu sekitar 10 bulan, #6305 sekitar 8 bulan; #3773 ditutup dan dibuka lagi sebagai #3775 oleh penulis yang sama, dan #4312 akhirnya digabung core secara manual (commit atas nama penulis, PR tercatat closed bukan merged). Jika maintainer menolak arah desainnya (seperti pada #5621, di mana WizardCM lebih memilih memperbarui properti source global daripada menghancurkan/membuat ulang source), ubah pendekatannya mengikuti preferensi itu — bukan membuka PR ketiga dengan pendekatan yang sama.",
+    "Setelah PR tergabung, jangan berasumsi issue tertutup sendiri: #7668 baru ditutup maintainer sebulan kemudian ('Fixed by #10144... part of OBS Studio 30.1'), dan #5638 malah ditutup sebelum PR perbaikannya (#7835) digabung setengah tahun kemudian. Pantau thread dan release note versi berikutnya."
+  ],
+  "caveats": [
+    "Sampel adalah 20 issue closed berlabel 'Good first issue' (43 total closed untuk label itu saat pengambilan) yang terbaru menurut updated; label starter lain yang dicari (good-first-issue, beginner-friendly, beginner, easy pickings, first-timers-only, starter) berjumlah 0, label 'easy' gagal diambil karena rate-limit sekunder GitHub (HTTP 403 berulang) dan 'help wanted' terkonfirmasi 0 setelah retry, jadi cakupan label beginner di luar 'Good first issue' tidak terverifikasi penuh.",
+    "Tanggal di masa depan dalam data (beberapa closed_at dan PR terindikasi 2026) mengikuti apa yang dikembalikan API GitHub saat pengambilan; analisis mengikuti urutan event timeline, bukan asumsi kalender.",
+    "Klasifikasi 'core' didasarkan pada peran yang terlihat dalam sampel (actor yang menggabung PR, menutup issue, dan menugaskan): jp9000, RytoEX, WizardCM, Lain-B, Fenrirthviti, kkartaltepe, sebastian-s-beckmann. PR oleh mereka (mis. #6671, #7835, #7925, #13922) dan self-merge RytoEX #13922 sengaja tidak masuk successful_claims, sekalipun isinya menyelesaikan issue.",
+    "Cross-reference tidak selalu berarti fix: PR #7078 (shoffmeister) muncul di timeline #5622 tetapi body-nya memperbaiki #4808, dan komentar penutup #5622 merujuk '#6226' yang bukan PR (404 saat diverifikasi sebagai pulls/6226); keduanya tidak dihitung sebagai keberhasilan. Manual merge #4312 dihitung berhasil karena RytoEX secara eksplisit menulis 'manual merge of #4312' dan commit penutupnya (9267c7e) beratasnamakan penulis PR, meskipun field merged pada PR bernilai false.",
+    "Beberapa quote pada successful_claims diambil verbatim dari body PR (bukan komentar claim di issue) karena penulisnya tidak pernah berkomentar di issue — konsisten dengan pola repo di mana PR langsung adalah bentuk klaimnya; semua quote dibatasi ≤160 karakter.",
+    "Confidence medium: hanya 20 issue, semuanya closed dan berdurasi panjang (banyak dari 2019–2022), sehingga pola ini menggambarkan jalur historis 'Good first issue' OBS, bukan janji bahwa issue berlabel serupa yang terbuka saat ini akan ditangani dengan cara dan kecepatan yang sama."
+  ]
+}

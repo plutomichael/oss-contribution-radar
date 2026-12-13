@@ -1,0 +1,225 @@
+{
+  "version": 4,
+  "repo": "sveltejs/svelte",
+  "sample_scope": "20 issue closed terbaru hasil union pencarian label beginner-labelled (good first issue total_count=30, help wanted total_count=2, good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter semuanya 0), diurut updated desc, dibaca penuh komentar+timeline ASSIGNED/CLOSED/CROSS_REFERENCED+detail PR cross-reference. Karena union labelled >=8 (31 unik), tidak memakai fallback 20 closed umum. 13 issue teratas ter-update serentak 2026-11-24 oleh Nic-Polumeyv (event unlabeled+issue_type_added pada timeline), jadi urutan updated bukan urutan penyelesaian.",
+  "sampled_issue_numbers": [
+    11890,
+    9015,
+    8949,
+    8839,
+    7230,
+    6643,
+    5407,
+    4970,
+    4816,
+    4479,
+    4233,
+    3311,
+    820,
+    16869,
+    16656,
+    16129,
+    16079,
+    11053,
+    8936,
+    7782
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan adalah klaim informal opsional, hampir tanpa assignment, lalu resolusi ditentukan PR yang benar-benar merged oleh maintainer atau penutupan manual core. Satu-satunya event ASSIGNED di 20 issue adalah Jaishree2310 di #7782 (2024-06-12), yang di-unassign sebulan kemudian tanpa PR. Sementara itu dummdidumm secara eksplisit di #16869 menyatakan izin tidak perlu ('you don't need to ask for permission btw'), dan pola yang sama terlihat pada pranav200408 di #16656. PR newcomer yang merged ada yang langsung dibuka tanpa komentar klaim (wackbyte #11896 untuk #11890; christophsanz sebagai reporter #16080 untuk #16079; panyang05 #14615 untuk #7782 setelah dua PR pendahulu gagal), ada yang lahir dari klaim singkat (vicky1999, vlasy, jakubkolesar, himynameisdave), dan ada yang selamat karena diarahkan ulang maintainer (RaiVaibhav: PR writable pertama ditolak, issue ditutup-lalu-dibuka lagi, PR read-only kedua merged; caroso1222 membangun di atas PR khang8591 yang tidak merged). Dua PR stuck lama akhirnya merged setelah menunggu lama: himynameisdave #4291 (2020-2023, #3311) dan josdejong #8096 (Des 2022-Feb 2023, #4233) yang harus ping di issue. Balap klaim dan PR gagal berulang di #7782 dan #4233. Mengecualikan resolver core ber-asosiasi MEMBER (self-merge dummdidumm di #8839/#8936, tanhauhau untuk #5407, benmccann reporter+author untuk #4816, Rich-Harris untuk #16656) serta penutupan manual duplikat/not_planned (#9015 #11053 duplikat #9957, #16129 duplikat #15617 dan dinyatakan bukan good first issue), newcomer yang tersisa bekerja lewat PR langsung yang kecil dan spesifik, bukan lewat assignment.",
+  "how_take": {
+    "claim": "Komentar klaim bersifat opsional dan tidak mengunci issue: maintainer menjawab klaim dengan izin eksplisit tanpa assignment ('you don't need to ask for permission btw' kepada jakubkolesar di #16869; 'Feel free to open a PR' kepada pranav200408 di #16656) atau dengan pointer teknis spesifik (tanhauhau menunjuk Binding.ts dan test/validator untuk vlasy di #4479; dummdidumm menunjuk extract_svelte_ignore replacements untuk #11890). Balap klaim tetap terjadi tanpa reservasi (#6643, #7782, #16869).",
+    "assign": "Praktis tidak dipakai: di 20 issue hanya ada satu pasang event assigned/unassigned, yaitu Jaishree2310 pada #7782 (assigned 2024-06-12 oleh dummdidumm, unassigned 2024-07-10), dan assignees kosong pada semua issue saat dibaca. Jangan menunggu assignment; izin maintainer di komentar adalah sinyalnya.",
+    "pr": "Buka PR langsung dengan body 'Closes/Fixes #<issue>' (wackbyte #11896, vicky1999 #6665, christophsanz #16080, josdejong #8096) dan perubahan sempit plus test/changeset sesuai template PR repo (target main untuk Svelte 5, base svelte-4 untuk PR Svelte 4 menurut template di body PR #11896/#11271). Untuk umbrella #820 ambil satu checkbox a11y per PR yang merujuk #820, bukan seluruh issue.",
+    "close": "Issue umumnya tertutup otomatis saat PR non-core di-merge MEMBER lain (Rich-Harris, dummdidumm, Conduitry) dengan closed_at issue berhimpit dengan merged_at PR. Jalur lain yang dominan di sampel: PR core self-merge, atau penutupan manual maintainer sebagai duplikat/not_planned (#9015, #11053, #16129) dan penutupan manual tanpa PR merged (#7230 oleh dummdidumm pada 2023-06-26)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "wackbyte",
+      "quote": "Closes #11890.",
+      "issue_number": 11890,
+      "issue_url": "https://github.com/sveltejs/svelte/issues/11890",
+      "pr_number": 11896,
+      "pr_url": "https://github.com/sveltejs/svelte/pull/11896"
+    },
+    {
+      "author_login": "caroso1222",
+      "quote": "This PR builds on the work started in https://github.com/sveltejs/svelte/pull/4987.",
+      "issue_number": 4970,
+      "issue_url": "https://github.com/sveltejs/svelte/issues/4970",
+      "pr_number": 5179,
+      "pr_url": "https://github.com/sveltejs/svelte/pull/5179"
+    },
+    {
+      "author_login": "vlasy",
+      "quote": "I am working on this. I already have a working implementation, but need to fix some tests.",
+      "issue_number": 4479,
+      "issue_url": "https://github.com/sveltejs/svelte/issues/4479",
+      "pr_number": 4506,
+      "pr_url": "https://github.com/sveltejs/svelte/pull/4506"
+    },
+    {
+      "author_login": "vicky1999",
+      "quote": "Hi, I would like to work on this issue. can I try it?",
+      "issue_number": 6643,
+      "issue_url": "https://github.com/sveltejs/svelte/issues/6643",
+      "pr_number": 6665,
+      "pr_url": "https://github.com/sveltejs/svelte/pull/6665"
+    },
+    {
+      "author_login": "RaiVaibhav",
+      "quote": "Let me know if I can work on this @trueadm, I would be happy to open a new PR",
+      "issue_number": 8949,
+      "issue_url": "https://github.com/sveltejs/svelte/issues/8949",
+      "pr_number": 11271,
+      "pr_url": "https://github.com/sveltejs/svelte/pull/11271"
+    },
+    {
+      "author_login": "josdejong",
+      "quote": "I created a PR to fix this issue some time ago: #8096. Anyone able to have a look at that?",
+      "issue_number": 4233,
+      "issue_url": "https://github.com/sveltejs/svelte/issues/4233",
+      "pr_number": 8096,
+      "pr_url": "https://github.com/sveltejs/svelte/pull/8096"
+    },
+    {
+      "author_login": "himynameisdave",
+      "quote": "I would love to take on this issue! If possible, could someone direct me to where I would need to look to get started here?",
+      "issue_number": 3311,
+      "issue_url": "https://github.com/sveltejs/svelte/issues/3311",
+      "pr_number": 4291,
+      "pr_url": "https://github.com/sveltejs/svelte/pull/4291"
+    },
+    {
+      "author_login": "melnary",
+      "quote": "Implements the `role-has-required-aria-props` a11y check listed in #820.",
+      "issue_number": 820,
+      "issue_url": "https://github.com/sveltejs/svelte/issues/820",
+      "pr_number": 5852,
+      "pr_url": "https://github.com/sveltejs/svelte/pull/5852"
+    },
+    {
+      "author_login": "christophsanz",
+      "quote": "The `xmlns` attribute is not only allowed on SVG elements, but on all HTML elements.",
+      "issue_number": 16079,
+      "issue_url": "https://github.com/sveltejs/svelte/issues/16079",
+      "pr_number": 16080,
+      "pr_url": "https://github.com/sveltejs/svelte/pull/16080"
+    },
+    {
+      "author_login": "jakubkolesar",
+      "quote": "Hello @dummdidumm 👋! May I take a look at this please?",
+      "issue_number": 16869,
+      "issue_url": "https://github.com/sveltejs/svelte/issues/16869",
+      "pr_number": 16872,
+      "pr_url": "https://github.com/sveltejs/svelte/pull/16872"
+    },
+    {
+      "author_login": "panyang05",
+      "quote": "This pull request introduces the ability to allow unquoted slashes in attributes within the Svelte compiler.",
+      "issue_number": 7782,
+      "issue_url": "https://github.com/sveltejs/svelte/issues/7782",
+      "pr_number": 14615,
+      "pr_url": "https://github.com/sveltejs/svelte/pull/14615"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "himanshu007-creator",
+      "quote": "Hi, I would like to work on this issue, can someone guide me further on what needs to be done?",
+      "issue_number": 6643,
+      "issue_url": "https://github.com/sveltejs/svelte/issues/6643",
+      "outcome": "Tidak menghasilkan PR; vicky1999 kemudian mengklaim dan PR #6665 merged oleh Conduitry."
+    },
+    {
+      "author_login": "dev-a-loper",
+      "quote": "currently working on a PR",
+      "issue_number": 7230,
+      "issue_url": "https://github.com/sveltejs/svelte/issues/7230",
+      "outcome": "Reporter; PR #7235 (JSDoc runtime) ditutup tanpa merge 2022-02-15, issue ditutup manual dummdidumm 2023-06-26 tanpa PR resolver."
+    },
+    {
+      "author_login": "khang8591",
+      "quote": "My first PR, please let me know if i need to add anything else.",
+      "issue_number": 4970,
+      "issue_url": "https://github.com/sveltejs/svelte/issues/4970",
+      "outcome": "PR #4987 ditutup tanpa merge; caroso1222 #5179 membangun di atasnya dan merged."
+    },
+    {
+      "author_login": "iamricard",
+      "quote": "I'd like to take this, if nobody's working on it!",
+      "issue_number": 4233,
+      "issue_url": "https://github.com/sveltejs/svelte/issues/4233",
+      "outcome": "PR #5885 (ResizeObserver) ditutup tanpa merge 2021-01-18; issue sempat stale[bot], akhirnya PR satu-baris josdejong #8096 yang merged."
+    },
+    {
+      "author_login": "TheCymaera",
+      "quote": "Uses ResizeObserver singleton for `add_resize_listener` instead of iframes if it is supported by the runtime.",
+      "issue_number": 4233,
+      "issue_url": "https://github.com/sveltejs/svelte/issues/4233",
+      "outcome": "PR #8019 ditutup tanpa merge 2022-11-10; digantikan #8096."
+    },
+    {
+      "author_login": "RaiVaibhav",
+      "quote": "Kindly close the PR if it not needed",
+      "issue_number": 8949,
+      "issue_url": "https://github.com/sveltejs/svelte/issues/8949",
+      "outcome": "Percobaan pertama: PR writable #11175 ditutup tanpa merge dan issue ditutup trueadm 2024-04-18, lalu dibuka lagi; versi read-only miliknya sendiri #11271 kemudian merged."
+    },
+    {
+      "author_login": "bradcypert",
+      "quote": "New contributor here -- mind if I take a look at this one?",
+      "issue_number": 11053,
+      "issue_url": "https://github.com/sveltejs/svelte/issues/11053",
+      "outcome": "Tidak ada PR; dummdidumm menutup issue sebagai duplikat #9957 pada menit yang sama."
+    },
+    {
+      "author_login": "Jaishree2310",
+      "quote": "@mustafa0x @dummdidumm  I want to take this token ID can you please assign this to me?",
+      "issue_number": 7782,
+      "issue_url": "https://github.com/sveltejs/svelte/issues/7782",
+      "outcome": "Satu-satunya assignment di sampel: assigned 2024-06-12, unassigned 2024-07-10 oleh dummdidumm, tanpa PR dari Jaishree2310."
+    },
+    {
+      "author_login": "Pallavrai",
+      "quote": "Changed regex_invalid_unquoted_attribute_value with new expression which now supports = followed by / only.",
+      "issue_number": 7782,
+      "issue_url": "https://github.com/sveltejs/svelte/issues/7782",
+      "outcome": "PR #13090 ditutup tanpa merge 2024-09-17."
+    },
+    {
+      "author_login": "eug-L",
+      "quote": "Hi, I would like to attempt this.",
+      "issue_number": 7782,
+      "issue_url": "https://github.com/sveltejs/svelte/issues/7782",
+      "outcome": "PR #13429 ditutup tanpa merge 2025-01-07; panyang05 #14615 yang merged. Klaim serupa tanpa PR juga dari kala-goyal, prakhardotdeb, adlewisCMU, FrotaLucas."
+    },
+    {
+      "author_login": "pranav200408",
+      "quote": "Hi, I'd like to work on this issue.",
+      "issue_number": 16656,
+      "issue_url": "https://github.com/sveltejs/svelte/issues/16656",
+      "outcome": "PR #16714 ditutup tanpa merge 2025-09-10; alternatif read-only warning dari Rich-Harris (MEMBER) #16747 yang merged/self-merge."
+    },
+    {
+      "author_login": "Mariam-Saeed",
+      "quote": "fix/Incorrect aria-label warning for buttons with a title attribute",
+      "issue_number": 16869,
+      "issue_url": "https://github.com/sveltejs/svelte/issues/16869",
+      "outcome": "PR #16871 ditutup tanpa merge 2025-09-30; jakubkolesar #16872 merged hari yang sama oleh dummdidumm."
+    }
+  ],
+  "steps": [
+    "Sebelum mengklaim, baca komentar terbaru dan daftar PR cross-reference terbuka/stuck di issue itu — #7782 sudah punya PR Pallavrai/eug-L dan #3311 sudah punya PR #4291 berjalan, jadi klaim buta hanya menambah antrean.",
+    "Klaim seperlunya untuk meminta pointer konkret (file/fungsi/test), seperti tanhauhau pada #4479 (Binding.ts, test/validator) — jawaban maintainer berupa arahan, bukan assignment, dan di #16869 maintainer menegaskan izin tidak perlu diminta.",
+    "Ikuti target branch pada template PR repo: Svelte 5 ke main, isu Svelte 4 ke base svelte-4; tulis Closes/Fixes #<issue> di body dan sertakan test (dan changeset bila menyentuh packages/svelte/src, sesuai template PR #16872/#11271).",
+    "Persempit lingkup: satu fix kecil per PR (vicky1999 globals di #6643, christophsanz satu baris tipe xmlns di #16079), dan untuk umbrella #820 ambil satu rule a11y per PR dengan rujukan #820 (pola melnary #5852).",
+    "Jika PR stuck, ping di issue dengan menyebut nomor PR seperti josdejong pada #4233 ('Anyone able to have a look at that?'); PR #4291 himynameisdave sendiri menunggu dari 2020 sampai merged 2023 tanpa assignment apa pun."
+  ],
+  "caveats": [
+    "Sampel 'newest by updated' terdistorsi triase massal 2026-11-24 oleh Nic-Polumeyv (unlabeled+issue_type_added pada 13 issue), sehingga sebagian besar sampel adalah issue era Svelte 3/4 lama yang baru disentuh labelnya, bukan resolusi terbaru.",
+    "Klasifikasi core memakai author_association MEMBER pada PR/issue; kontributor berasosiasi CONTRIBUTOR seperti josdejong dan himynameisdave diperlakukan non-core sesuai asosiasi, walau bukan pendatang pertama yang terbukti.",
+    "Issue umbrella #820 memiliki puluhan cross-reference yang sebagian insidental (mis. PR terjemahan github-actions); hanya PR a11y yang judul/body-nya secara semantik mengimplementasikan checkbox #820 yang dihitung, dan PR MEMBER di dalamnya dikecualikan.",
+    "Tidak ditemukan bot assignment; bot yang muncul adalah stale[bot] (#4233, #3311, #820) dan coderabbitai[bot] pasca-tutup (#7782, 2026), keduanya tidak memberi assignment maupun resolusi.",
+    "confidence medium: 20 issue dibaca penuh, tetapi lebih dari separuh jalur penutupannya adalah core/manual sehingga bukti jalur newcomer terkonsentrasi pada belasan PR."
+  ]
+}

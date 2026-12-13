@@ -1,0 +1,368 @@
+{
+  "version": 4,
+  "repo": "ray-project/ray",
+  "sample_scope": "ray-project/ray closed issues matching beginner labels ['good first issue', 'good-first-issue', 'beginner-friendly', 'beginner', 'easy', 'easy pickings', 'first-timers-only', 'starter', 'help wanted'], newest by updated_at, capped 20; Per-label totals: {'good first issue': 0, 'good-first-issue': 455, 'beginner-friendly': 0, 'beginner': 0, 'easy': 0, 'easy pickings': 0, 'first-timers-only': 0, 'starter': 0, 'help wanted': 0}; unique_labelled=20; fallback_overall=False Sampel dibaca penuh: semua komentar issue, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference (merge/closed/state). Label beginner lain (beginner, easy, dll.) hasil search 0 pada run ini dengan beberapa 403 secondary-rate-limit (lihat caveats); label dominan nyata adalah good-first-issue (455 closed).",
+  "sampled_issue_numbers": [
+    60552,
+    57729,
+    40653,
+    62138,
+    60935,
+    65701,
+    51217,
+    22418,
+    41781,
+    38885,
+    61043,
+    64004,
+    56888,
+    44068,
+    30805,
+    64461,
+    64251,
+    49989,
+    50844,
+    55052
+  ],
+  "confidence": "sedang (medium): pola take-issue dari komentar+timeline+status PR kuat untuk 20 issue ini, tetapi atribusi 'core vs eksternal' hanya dari author_association/actor timeline GitHub, bukan daftar maintainer resmi Ray.",
+  "narrative": "Pola dominan BUKAN claim->assign->PR yang rapi. Dari 20 issue closed berlabel good-first-issue (total closed label itu 455), penyelesaian eksternal yang terbukti paling sering berbentuk PR-first race: penulis membuka PR dengan Fixes/Related #nomor tanpa klaim/assign yang tercatat di issue, lalu maintainer menutup issue setelah salah satu PR merge. Contoh claimless yang merge: leauny #64004/#64015 (assignee jeffreywang88 tidak menulis PR-nya), Jenson97 #56888/#63903, lonexreb #44068/#63407, Arkit003 #64461/#64515 (pelapor ayushk7102 meng-assign diri sendiri, Arkit003 yang merge), RUANLASS #51217/#66014 setelah lima PR pendahulu gagal, Duy-Tuyen #41781/#65926, KuongB #30805/#65052. Klaim eksplisit 'May I take a stab'/'I'd like to work on this' memang ada dan kadang berujung assign, tetapi assign sering macet: peterxcli lalu simeetnayan81 di-assign bergantian di #57729 tanpa PR merged (pemenang luicarus #65923 datang lewat repro/PR), omkar-334 di-assign di #61043 tanpa PR, Shinchan9913 di-assign di #60935 tanpa PR merged, jjyao tetap assignee #40653 padahal kalyanamdewri #64529 dan neidythedev #65558 yang merge. Race duplikat adalah sinyal terkuat: #49989 punya PR 2025 yang stale (#50338), PR open yang masih stuck (#63429), PR ganda same-day dari ItWasYou-SAM (#64566 tutup, #64567 merge) dan michael-loewenstein vs michaelloewenstein di #61043 (#65971 tutup, #65972 merge, #61071 pdwi2020 masih open); #51217 punya enam PR, hanya #66014 merge; #62138 punya PR cursor[bot] tanpa PR bot yang ter-merge di timeline, PR Ziy1-Tan #62152 dan xingzihai #62276 tutup tanpa merge, lalu LeThienTrong #64235 merge dan maintainer menutup dengan merujuk #62139+#64235. Dua pola pengecualian penting: (1) reporter-fix oleh pelapor sendiri — BatshevaBlack melaporkan sekaligus menulis PR merged #66777 di #65701 setelah mengarahkan ulang desain namviet157 dari reregister ke raise-error — dikeluarkan dari successful_claims sebagai reporter-fix, bukan klaim eksternal murni; (2) close oleh core tanpa fix selesai — #60552 ditutup pseudo-rnd-thoughts (MEMBER) dengan kalimat known limitation won't-fix setelah wguo7 #68070 merge untuk sub-kasus lain dan PR SaltGardenia #68176/yuvraj-del #68140 kalah, #22418 ditutup johntaylor-cell 'Verified as fixed' tanpa PR dari pengklaim, #50844 dan #55052 ditutup richardliaw (COLLABORATOR) dengan penjelasan sudah supported/addressed setelah PR parsial eksternal. Bot/triage cleanup tampak di #30805 (cszhu pending-cleanup) dan unassign massal pseudo-rnd-thoughts di #60552. Issue multi-proposal seperti #55052 tidak selesai oleh satu klaim: my-vegetable-has-exploded #55482 dan daiping8 #56040 merge sebagai potongan parsial bertahun-tahun sebelum richardliaw menutupnya. Jadi jalur realistis untuk kontributor luar adalah: baca timeline untuk PR open/merged parsial, kirim PR mandiri yang kecil dengan repro, dan bersaing soal kecepatan/ketepatan arah desain maintainer — bukan menunggu assign.",
+  "how_take": {
+    "claim": "Komentar klaim bebas ('May I take a stab at this?', \"I'd like to work on this issue\", 'Can i take up this issue?') umum di thread, tetapi tidak mengunci pekerjaan: banyak klaim dijawab maintainer dengan assign, banyak yang dibiarkan, dan pemenang sering tidak pernah klaim di issue (PR-first). Klaim tanpa rencana file/repro konkret (#22418 PushanAgrawal, #56888 CrisNam77) tidak berujung PR di sampel ini.",
+    "assign": "Assign oleh maintainer/reporter terjadi (peterxcli, simeetnayan81, omkar-334, Shinchan9913, jjyao, jeffreywang88 self-assign), tetapi terbukti tidak prediktif: assignee macet/di-unassign berbulan-bulan, assignee tetap tercantum saat orang lain merge (#40653 jjyao), dan assignee core digantikan PR eksternal (#64004). Jangan anggap assign = eksklusivitas; cek cross-reference PR terbaru sebelum mulai.",
+    "pr": "PR adalah penentu nasib issue. Pemenang mencantumkan Fixes/Related #nomor, repro (sering CPU-only/fake, mis. bharadwaj-pendyala dan binaydhakal untuk diagnostik, walau PR mereka kalah), dan menerima pengarahan desain maintainer di review (luicarus rework #65923 memblok fusion di planning time alih-alih thread-pool runtime; BatshevaBlack membatalkan reregister). Tiap issue ramai justru punya 3-6 PR bersaing; hanya yang arah desainnya disetujui reviewer yang merge.",
+    "close": "Penutupan dieksekusi maintainer/core di timeline (richardliaw, edoakes, johntaylor-cell merujuk PR merged; pseudo-rnd-thoughts menutup won't-fix #60552; richardliaw menutup 'Most of this is addressed now' #55052), bukan selalu otomatis oleh kata kunci PR. Issue multi-bagian bisa tetap open bertahun-tahun meski beberapa PR parsial sudah merge, sampai core menyatakan cukup."
+  },
+  "successful_claims": [
+    {
+      "author_login": "luicarus",
+      "quote": "Confirmed this is still reproducible on Ray 2.58.0 with Python 3.12 on Windows.",
+      "issue_number": 57729,
+      "issue_url": "https://github.com/ray-project/ray/issues/57729",
+      "pr_number": 65923,
+      "pr_url": "https://github.com/ray-project/ray/pull/65923"
+    },
+    {
+      "author_login": "neidythedev",
+      "quote": "Would you be open to a separate PR from me to add this check as a supplement to the current fix?",
+      "issue_number": 40653,
+      "issue_url": "https://github.com/ray-project/ray/issues/40653",
+      "pr_number": 65558,
+      "pr_url": "https://github.com/ray-project/ray/pull/65558"
+    },
+    {
+      "author_login": "kalyanamdewri",
+      "quote": "Clarifies that standalone copies of the Ray Core walkthrough benchmark should call `ray.init()` before starting the timer.",
+      "issue_number": 40653,
+      "issue_url": "https://github.com/ray-project/ray/issues/40653",
+      "pr_number": 64529,
+      "pr_url": "https://github.com/ray-project/ray/pull/64529"
+    },
+    {
+      "author_login": "LeThienTrong",
+      "quote": "Hi, I would like to work on this issue. Could you please assign it to me if it is still available?",
+      "issue_number": 62138,
+      "issue_url": "https://github.com/ray-project/ray/issues/62138",
+      "pr_number": 64235,
+      "pr_url": "https://github.com/ray-project/ray/pull/64235"
+    },
+    {
+      "author_login": "wanadzhar913",
+      "quote": "Hi @jeffreywang88, tried my hand at this. Appreciate if you could take a look!",
+      "issue_number": 60935,
+      "issue_url": "https://github.com/ray-project/ray/issues/60935",
+      "pr_number": 63912,
+      "pr_url": "https://github.com/ray-project/ray/pull/63912"
+    },
+    {
+      "author_login": "Duy-Tuyen",
+      "quote": "[dashboard] Specify dynamic time range for NodeCountCard in Job Detail",
+      "issue_number": 41781,
+      "issue_url": "https://github.com/ray-project/ray/issues/41781",
+      "pr_number": 65926,
+      "pr_url": "https://github.com/ray-project/ray/pull/65926"
+    },
+    {
+      "author_login": "qadeptrai123",
+      "quote": "is this still open? I'd like to take it, and I'd appreciate being assigned.",
+      "issue_number": 38885,
+      "issue_url": "https://github.com/ray-project/ray/issues/38885",
+      "pr_number": 65797,
+      "pr_url": "https://github.com/ray-project/ray/pull/65797"
+    },
+    {
+      "author_login": "michaelloewenstein",
+      "quote": "pls kindly review the PR",
+      "issue_number": 61043,
+      "issue_url": "https://github.com/ray-project/ray/issues/61043",
+      "pr_number": 65972,
+      "pr_url": "https://github.com/ray-project/ray/pull/65972"
+    },
+    {
+      "author_login": "leauny",
+      "quote": "[data][llm] Avoid vLLM dtype auto-detection in multimodal prep",
+      "issue_number": 64004,
+      "issue_url": "https://github.com/ray-project/ray/issues/64004",
+      "pr_number": 64015,
+      "pr_url": "https://github.com/ray-project/ray/pull/64015"
+    },
+    {
+      "author_login": "Jenson97",
+      "quote": "[data][llm] Support multipart/form-data (file uploads) in HttpRequestUDF",
+      "issue_number": 56888,
+      "issue_url": "https://github.com/ray-project/ray/issues/56888",
+      "pr_number": 63903,
+      "pr_url": "https://github.com/ray-project/ray/pull/63903"
+    },
+    {
+      "author_login": "lonexreb",
+      "quote": "[data] Detect non-contiguous keys in read_webdataset",
+      "issue_number": 44068,
+      "issue_url": "https://github.com/ray-project/ray/issues/44068",
+      "pr_number": 63407,
+      "pr_url": "https://github.com/ray-project/ray/pull/63407"
+    },
+    {
+      "author_login": "KuongB",
+      "quote": "[core][state] preserve StateSchema column order in filter_fields",
+      "issue_number": 30805,
+      "issue_url": "https://github.com/ray-project/ray/issues/30805",
+      "pr_number": 65052,
+      "pr_url": "https://github.com/ray-project/ray/pull/65052"
+    },
+    {
+      "author_login": "Arkit003",
+      "quote": "[Data] Rename reports_custom_op_stats to should_report_custom_op_stats in all MapTransformFn (Abstract, Row, Batch, Block) #64461",
+      "issue_number": 64461,
+      "issue_url": "https://github.com/ray-project/ray/issues/64461",
+      "pr_number": 64515,
+      "pr_url": "https://github.com/ray-project/ray/pull/64515"
+    },
+    {
+      "author_login": "nh-atuan",
+      "quote": "I'd like to work on this issue. I'll investigate the dependency update and submit a PR.",
+      "issue_number": 64251,
+      "issue_url": "https://github.com/ray-project/ray/issues/64251",
+      "pr_number": 64269,
+      "pr_url": "https://github.com/ray-project/ray/pull/64269"
+    },
+    {
+      "author_login": "ItWasYou-SAM",
+      "quote": "I would like to work on this. My plan: modify the Dashboard frontend to conditionally hide the GPU and GRAM columns",
+      "issue_number": 49989,
+      "issue_url": "https://github.com/ray-project/ray/issues/49989",
+      "pr_number": 64567,
+      "pr_url": "https://github.com/ray-project/ray/pull/64567"
+    },
+    {
+      "author_login": "RUANLASS",
+      "quote": "[Data] filter(fn=...) silently converts Arrow dictionary-encoded columns to plain strings",
+      "issue_number": 51217,
+      "issue_url": "https://github.com/ray-project/ray/issues/51217",
+      "pr_number": 66014,
+      "pr_url": "https://github.com/ray-project/ray/pull/66014"
+    },
+    {
+      "author_login": "my-vegetable-has-exploded",
+      "quote": "I'm very interested in this problem.",
+      "issue_number": 55052,
+      "issue_url": "https://github.com/ray-project/ray/issues/55052",
+      "pr_number": 55482,
+      "pr_url": "https://github.com/ray-project/ray/pull/55482"
+    },
+    {
+      "author_login": "daiping8",
+      "quote": "Get it !!! I will attempt approach (1).",
+      "issue_number": 55052,
+      "issue_url": "https://github.com/ray-project/ray/issues/55052",
+      "pr_number": 56040,
+      "pr_url": "https://github.com/ray-project/ray/pull/56040"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "peterxcli",
+      "quote": "May I take a stab at this? Thanks!",
+      "issue_number": 57729,
+      "issue_url": "https://github.com/ray-project/ray/issues/57729",
+      "outcome": "Di-assign maintainer lalu di-unassign 2026-02-06 tanpa PR merged; digantikan klaim berikutnya."
+    },
+    {
+      "author_login": "simeetnayan81",
+      "quote": "Hey @alexeykudinkin, sorry for the late reply. I got busy with stuffs happening in my personal life and job.",
+      "issue_number": 57729,
+      "issue_url": "https://github.com/ray-project/ray/issues/57729",
+      "outcome": "Di-assign 2026-02-06, analisis thread-poll saja, lalu di-unassign 2026-07-19; PR merged justru luicarus #65923."
+    },
+    {
+      "author_login": "VishalBhatSoori",
+      "quote": "Can i take up this issue ?",
+      "issue_number": 57729,
+      "issue_url": "https://github.com/ray-project/ray/issues/57729",
+      "outcome": "Klaim tanpa assign/PR lanjutan; issue kemudian diselesaikan PR #65923 orang lain."
+    },
+    {
+      "author_login": "WencongLiu",
+      "quote": "If it's acceptable, I'd like to fix this issue.",
+      "issue_number": 40653,
+      "issue_url": "https://github.com/ray-project/ray/issues/40653",
+      "outcome": "Klaim/ajakan 2023 tanpa PR terkait; fix merged 2026 oleh kalyanamdewri #64529 dan neidythedev #65558, jjyao tetap assignee."
+    },
+    {
+      "author_login": "binaydhakal",
+      "quote": "I'd like to work on this.",
+      "issue_number": 65701,
+      "issue_url": "https://github.com/ray-project/ray/issues/65701",
+      "outcome": "Repro + rencana deregister/reregister lengkap, tanpa PR; maintainer/reporter mengubah arah ke raise-error."
+    },
+    {
+      "author_login": "namviet157",
+      "quote": "I'd like to work on this issue as well.",
+      "issue_number": 65701,
+      "issue_url": "https://github.com/ray-project/ray/issues/65701",
+      "outcome": "PR #65793 ditutup tanpa merge setelah arah desain diganti reporter (BatshevaBlack) menjadi raise; PR reporter #66777 yang merge."
+    },
+    {
+      "author_login": "Vishnu-sai-teja",
+      "quote": "I am taking this up",
+      "issue_number": 49989,
+      "issue_url": "https://github.com/ray-project/ray/issues/49989",
+      "outcome": "PR #50338 (2025-02) ditutup tanpa merge dan stale; jaganmolleti7 mempertanyakan statusnya; baru ItWasYou-SAM #64567 yang merge 2026-07."
+    },
+    {
+      "author_login": "jaganmolleti7",
+      "quote": "Could someone clarify this bug activity and if anyone is working or halted for some reason?",
+      "issue_number": 49989,
+      "issue_url": "https://github.com/ray-project/ray/issues/49989",
+      "outcome": "Penanya status, bukan penulis PR; menunjukkan PR pertama macet tanpa sinyal di issue."
+    },
+    {
+      "author_login": "algojogacor",
+      "quote": "hide GPU/GRAM columns from clusters and actors table when no GPUs present",
+      "issue_number": 49989,
+      "issue_url": "https://github.com/ray-project/ray/issues/49989",
+      "outcome": "PR #63429 masih open/stuck dan tidak pernah merge; kutipan judul dipakai sebagai penanda PR macet, kalah dari #64567."
+    },
+    {
+      "author_login": "omkar-334",
+      "quote": "hey @abrarsheikh can i work on this?",
+      "issue_number": 61043,
+      "issue_url": "https://github.com/ray-project/ray/issues/61043",
+      "outcome": "Di-assign 2026-02-14 dari klaim ini, tanpa PR dari omkar-334; docs fix merge lewat michaelloewenstein #65972."
+    },
+    {
+      "author_login": "pdwi2020",
+      "quote": "[Serve][Docs] Use default metrics_interval_s in autoscaling examples",
+      "issue_number": 61043,
+      "issue_url": "https://github.com/ray-project/ray/issues/61043",
+      "outcome": "PR #61071 masih open/stuck; Ziy1-Tan #62095 dan michael-loewenstein #65971 ditutup tanpa merge, hanya #65972 merge."
+    },
+    {
+      "author_login": "Nishant-ZFYII",
+      "quote": "I'd like to take this on.",
+      "issue_number": 60935,
+      "issue_url": "https://github.com/ray-project/ray/issues/60935",
+      "outcome": "Didorong maintainer ('feel free to go ahead') 2026-02, tanpa PR; Shinchan9913 lalu di-assign."
+    },
+    {
+      "author_login": "Shinchan9913",
+      "quote": "my system keeps crashing while validating, will try on some other system",
+      "issue_number": 60935,
+      "issue_url": "https://github.com/ray-project/ray/issues/60935",
+      "outcome": "Di-assign 2026-05-18 sebagai assignee kedua, tanpa PR merged; wanadzhar913 #63912 yang merge."
+    },
+    {
+      "author_login": "TuodiAunty",
+      "quote": "I'd like to work on this issue.",
+      "issue_number": 56888,
+      "issue_url": "https://github.com/ray-project/ray/issues/56888",
+      "outcome": "Klaim + analisis API multipart panjang, tanpa PR; Jenson97 #63903 yang merge tanpa klaim tercatat."
+    },
+    {
+      "author_login": "CrisNam77",
+      "quote": "could you please assign it to me?",
+      "issue_number": 56888,
+      "issue_url": "https://github.com/ray-project/ray/issues/56888",
+      "outcome": "Minta assign untuk lab universitas, tanpa PR/assign lanjutan di timeline."
+    },
+    {
+      "author_login": "Bye-legumes",
+      "quote": "I think I can reproduce it",
+      "issue_number": 51217,
+      "issue_url": "https://github.com/ray-project/ray/issues/51217",
+      "outcome": "Repro kuat (parquet dictionary) tapi PR #51973 WIP ditutup tanpa merge; empat PR berikutnya juga gagal sebelum RUANLASS #66014."
+    },
+    {
+      "author_login": "kriyanshii",
+      "quote": "The schema loss was happening only on row-based ops",
+      "issue_number": 51217,
+      "issue_url": "https://github.com/ray-project/ray/issues/51217",
+      "outcome": "Diagnosis row-based rebuild akurat, PR #61239 ditutup tanpa merge; pola diagnosis-kuat-PR-macet berulang di issue ini."
+    },
+    {
+      "author_login": "gouravmohanty7070",
+      "quote": "Opened #65044 for this.",
+      "issue_number": 44068,
+      "issue_url": "https://github.com/ray-project/ray/issues/44068",
+      "outcome": "PR #65044 ditutup tanpa merge (approach error-on-nonadjacent kalah/terlambat); lonexreb #63407 yang merge."
+    },
+    {
+      "author_login": "abhid-007",
+      "quote": "[data] Fix silent data corruption in read_webdataset for unordered tars (#44068)",
+      "issue_number": 44068,
+      "issue_url": "https://github.com/ray-project/ray/issues/44068",
+      "outcome": "PR #63374 ditutup tanpa merge; maintainer memilih deteksi non-contiguous keys (lonexreb), bukan regroup penuh."
+    },
+    {
+      "author_login": "ngthkhanhha",
+      "quote": "Could you please assign this issue to us?",
+      "issue_number": 30805,
+      "issue_url": "https://github.com/ray-project/ray/issues/30805",
+      "outcome": "Klaim atas nama tim mahasiswa + PR #64283 ditutup tanpa merge; penutup issue justru merujuk PR lama #32353 dan KuongB #65052 merge."
+    },
+    {
+      "author_login": "PushanAgrawal",
+      "quote": "Hello I would like to work on this issue . Could you please guide me more into it?",
+      "issue_number": 22418,
+      "issue_url": "https://github.com/ray-project/ray/issues/22418",
+      "outcome": "Klaim awal tanpa PR; reporter menjelaskan ulang, maintainer memberi arah file, tetap tanpa PR sampai ditutup 'Verified as fixed' oleh core."
+    },
+    {
+      "author_login": "nh-atuan",
+      "quote": "Hi, I'd like to work on this issue.",
+      "issue_number": 22418,
+      "issue_url": "https://github.com/ray-project/ray/issues/22418",
+      "outcome": "Klaim #22418 dengan rencana deployment_state.py/api.py tanpa PR di issue ini (orang yang sama sukses terpisah di #64251)."
+    },
+    {
+      "author_login": "SaltGardenia",
+      "quote": "Fix submitted in #68176. AI assistance was used to draft the change; the submitter will review every line before requesting merge.",
+      "issue_number": 60552,
+      "issue_url": "https://github.com/ray-project/ray/issues/60552",
+      "outcome": "PR #68176 ditutup tanpa merge; issue ditutup core sebagai known limitation, padahal wguo7 #68070 merged untuk sub-kasus metrics-only dan yuvraj-del #68140 juga kalah."
+    },
+    {
+      "author_login": "bharadwaj-pendyala",
+      "quote": "I'd like to fix it by passing a `StorageContext` built from the run config into `LocalController`",
+      "issue_number": 60552,
+      "issue_url": "https://github.com/ray-project/ray/issues/60552",
+      "outcome": "Proposal fix terperinci tanpa PR dari pengusul; dua PR eksternal lain juga tidak merge, core menutup sebagai won't-fix untuk local mode saat ini."
+    }
+  ],
+  "steps": [
+    "Sebelum klaim, buka tab Timeline issue dan inventarisasi semua CROSS_REFERENCED PR: abaikan yang sudah merged parsial (#55052: #55482/#56040) atau masih open/stuck (#61043: #61071 pdwi2020, #49989: #63429 algojogacor); jika sudah ada PR terbuka yang hidup, jangan buat duplikat ketiga — tawarkan bantuan di PR itu.",
+    "Tulis klaim singkat dengan rencana file spesifik ala pemenang: sebut jalur yang benar-benar akan disentuh (Dashboard: pages/node/index.tsx + ActorTable.tsx; Data row-based: konversi dict->Arrow table; LLM: vllm_models.py/llm_config.py validator; Serve docs: metrics_interval_s di advanced-autoscaling) dan minta reviewer/assignee bernama (richardliaw untuk Data, jeffreywang88 untuk Data-LLM, edoakes untuk Serve/Core) — klaim generik tanpa file tidak pernah menang di sampel.",
+    "Kirim PR kecil yang mandiri dengan 'Fixes #<nomor>' (bukan Related/part of kecuali sengaja parsial), sertakan repro script minimal yang jalan CPU-only atau deterministik (parquet dictionary untuk #51217, fake NIXL agent untuk #65701, TemporaryDirectory untuk #60552) — thread membuktikan repro kuat tetap bisa kalah PR, jadi repro adalah syarat minimum, bukan penentu.",
+    "Antisipasi race: cari PR dengan judul hampir identik sebelum push (pola #61043 dan #49989: dua PR same-day, satu tutup satu merge). Jika PR pertamamu ditutup tanpa merge, rework di PR yang sama seperti luicarus #65923 (ganti pendekatan runtime ke planning-time sesuai arahan reviewer) atau kirim PR kedua yang bersih seperti ItWasYou-SAM #64567 — jangan diam menunggu assign.",
+    "Jika reviewer core mengubah arah desain di komentar (raise-error bukan reregister di #65701; block fusion bukan thread-pool di #57729; hanya output rows di #55052), ikuti arah itu persis dan sebutkan di body PR; PR eksternal yang melawan arah maintainer (#63374 regroup webdataset, #51973 WIP filter) ditutup tanpa merge di sampel ini.",
+    "Setelah PR merge, jangan asumsikan issue tertutup: issue multi-proposal tetap open sampai maintainer menutup manual seperti #55052 — beri satu komentar penutup yang merangkum PR merged mana yang menyelesaikan bagian mana, agar closer punya dasar menutup."
+  ],
+  "caveats": [
+    "Search label beginner/easy/starter/help-wanted dll. pada run ini kembali 0 dengan dua query (beginner, easy) sempat 403 secondary rate-limit setelah 4x retry 2.2s — angka 0 untuk label-label itu tidak andal; sampel valid adalah 20 closed good-first-issue terbaru by updated_at (bukan by closed_at), dan label itu punya 455 closed total sehingga tidak jatuh ke fallback 20 closed overall.",
+    "Urutan sampel adalah updated_at desc dari Search API; beberapa issue sangat tua (#22418 2022, #30805 2022, #40653 2023) muncul karena disentuh lagi (PR/close 2026), sehingga pola 'take' yang dibaca bisa terentang bertahun-tahun dan klaim lama belum tentu terkait close terbaru.",
+    "Timeline CROSS_REFERENCED menyertakan noise fork PR #1 (neidythedev/ray, Vedika-Sd/ray, ngthkhanhha/ray) yang oleh API kadang terpetakan ke PR bersejarah robertnishihara; PR fork tersebut tidak dihitung sebagai PR fixing di repo ini kecuali ada PR ray-project/ray pendampingnya.",
+    "Klasifikasi core vs eksternal hanya dari author_association (MEMBER/COLLABORATOR) dan peran actor penutup di timeline; johntaylor-cell dan jeffreywang88 berasosiasi CONTRIBUTOR tetapi berfungsi sebagai resolver/assignee inti di beberapa issue — mereka dikeluarkan dari successful_claims atas dasar peran, dan batas ini subjektif.",
+    "state_reason issue dari REST API menunjukkan 'completed' untuk hampir semua sampel termasuk #60552 yang komentar penutupnya menyatakan known limitation won't-fix — jangan pakai state_reason sebagai bukti fix selesai; pakai komentar penutup + status merged PR.",
+    "Beberapa quote successful_claims untuk pemenang PR-first dikutip dari judul/body PR (bukan komentar klaim di issue) karena memang tidak ada komentar klaim dari penulis itu di issue; ketiadaan klaim itu sendiri adalah temuan, bukan kekosongan data — semua komentar issue sudah dibaca.",
+    "cursor[bot] mengklaim perbaikan di #62138 lewat komentar PR bot tanpa PR ray-project/ray yang ter-merge atas namanya di timeline; kredit merge aktual diberikan maintainer kepada #62139 dan #64235, sehingga bot tidak dihitung sebagai klaim sukses maupun gagal."
+  ]
+}

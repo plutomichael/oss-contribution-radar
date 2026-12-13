@@ -1,0 +1,308 @@
+{
+  "version": 4,
+  "repo": "simple-icons/simple-icons",
+  "sample_scope": "good_first_issue_labelled",
+  "sampled_issue_numbers": [
+    15116,
+    11474,
+    10942,
+    13381,
+    11910,
+    9533,
+    13538,
+    13729,
+    11575,
+    12442,
+    14007,
+    13977,
+    12117,
+    11707,
+    13974,
+    14022,
+    11651,
+    10922,
+    13066,
+    12266
+  ],
+  "confidence": "high",
+  "narrative": "Dari 20 issue tertutup berlabel 'good first issue' terbaru by updated (658 total tertutup untuk label itu; label lain yang dicek — good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted — semuanya 0), semuanya adalah request ikon/merek baru (19 'new icon', 1 'update icon/data' daisyUI #14007), 16 closed completed dan 4 not_planned. Pola dominan mutlak: tidak ada assignment di 20/20 — assignees kosong dan nol event assigned/unassigned di timeline — dan maintainer berulang kali menolak permintaan assign dengan kalimat eksplisit, misalnya LitoMore di Supercell #13538 ('We don't use assignments to manage issues. Feel free to create a PR if you want to contribute.'), cscnk52 di daisyUI #14007 ('We don't assign issue, just direct submit a PR.') dan Dash0 #14022, adamrusted di Textual #13974, Pomerium #13977, dan Topmate #10922. Jalur satu-satunya adalah langsung membuka PR ikon; banyak pemenang bahkan tidak pernah berkomentar klaim di issue (arelive #15116, jasonarmbrecht #10942, Priyank-Gaur #9533, AyushAnand-28 #13538/#11575, maynkxx #12442, mappygrid #13974) sehingga PR-nya hanya dikenali dari body '**Issue:** closes #N' dan cross-reference timeline. 15 issue selesai lewat satu PR merged non-core yang digabung core (LitoMore/cscnk52/mondeja/adamrusted juga yang menutup issue dalam detik yang sama), tanpa satu pun core self-merge; termasuk dua reporter-fix yang menang — WilliamOdinson membuka PR Locust #13384 di hari yang sama dengan issue buatannya lalu menunggu sekitar 10 bulan sampai merged, dan apix0n #12117. Kegagalan terutama adalah balapan PR duplikat dan PR stuck yang akhirnya closed unmerged: Traffic.cv (MannXo), M5Stack (Ishiezz, HirdyanshKumar), Supercell (deehyeon, aparajitaks), daisyUI (Talari-Ashwin-Raj, Dhruv-DKD), AppImage (Vedant7077, michi-onl), serta PR pelapor Odido #13544 yang masih open. Satu anomali: Pi #11474 closed completed oleh LitoMore tanpa PR merged yang ter-cross-reference (PR sebastien46 closed unmerged, PR HirdyanshKumar #14481 masih open), jadi tidak ada pemenang yang bisa diatribusikan dari timeline. Empat issue not_planned semuanya berlabel 'permission required' dan ditutup batch oleh adamrusted pada 2025-11-02 (NOAA #11651, Topmate #10922, WebUntis #13066, Wallapop #12266) karena izin merek tidak kunjung datang. Bot github-actions hanya memberi komentar dugaan duplikat di SolvedAC #9533, bukan resolver.",
+  "how_take": {
+    "claim": "Klaim formal tidak ada. Komentar niat ('I can pick this up. Is it available?' MannXo #15116; 'Can i work on this issue' CodeWithShipraJain #11575; 'hello, I'd like to give it a try...' santiagoOrozco-encora #13066) tidak mengamankan apa pun dan sering dijawab sudah ada PR lain (adamrusted ke Yassine-Azougagh/shv-codes di Locust #13381; PeterShaggyNoble ke AlishaMahek03 di Supercell #13538: 'Someone beat you to it'). Permintaan assign eksplisit ditolak di #13538, #14007, #13977, #13974, #14022, #10922, #12117. Pemenang umumnya diam di issue dan langsung PR.",
+    "assign": "Tidak dipakai sama sekali: 20/20 sampel assignees kosong, nol event assigned di timeline. Jangan menunggu assign — kalimat maintainer persisnya antara lain 'We don't use assignments to manage issues. Feel free to create a PR if you want to contribute.' (LitoMore, #13538), 'We don't assign issue, just direct submit a PR.' (cscnk52, #14007), 'we don't assign issues on this repo, feel free to submit a PR.' (adamrusted, #13974), '@Oashe02 We don’t assign issues in this repository.' (cscnk52, #14022).",
+    "pr": "PR langsung dengan template repo adalah jalurnya: body berisi '**Issue:** closes #N', popularity metric, Terms of Service link, dan checklist forbidden brands (pola di #15167 arelive, #14795 jasonarmbrecht, #14079 maynkxx, #14045 mappygrid). Balapan nyata: sebelum mulai cek cross-reference — Supercell menerima #13540 lalu #14073 lalu pemenang #14081; M5Stack #14060/#14413 kalah dari #14795; daisyUI pemenang prem-k-r #14166 menulis 'Supercedes #14044'; AppImage pemenang #13569 menulis 'Related to #13472'. PR bisa stuck berbulan-bulan sebelum digabung core (Locust #13384: Jun 2025 dibuka, Apr 2026 merged; Pomerium #14041 dibuka Nov, merged Des setelah nyxsky404 ping 'It's been about a week since the PR... Could you please review'), dan PR pelapor Odido #13544 masih open. Oashe02 mengganti PR Dash0 #14026 (closed unmerged) dengan #14027 yang merged di hari yang sama.",
+    "close": "Issue completed ditutup core pada detik yang sama dengan merge PR pemenang: LitoMore menutup #15116 (merge #15167 oleh LitoMore sendiri sebagai merger, bukan penulis) dan #10942/#11474, cscnk52 menutup/merger untuk #13381 #11910 #9533 #13538 #13729 #14007 #13977 #12117 #11707 #14022, mondeja untuk #11575 #12442, adamrusted untuk #13974. Bukan bot dan tidak ada self-merge penulis==merger pada PR pemenang. Empat issue permission-required ditutup not_planned secara batch oleh adamrusted pada 2025-11-02 (#11651 #10922 #13066 #12266) beserta PR-PR yang menggantung di dalamnya; NOAA sempat dibuka kembali setelah pelapornya salah menutup 'resolved w/ #12176' padahal PR itu tidak pernah merged."
+  },
+  "successful_claims": [
+    {
+      "author_login": "arelive",
+      "quote": "**Issue:** closes #15116",
+      "issue_number": 15116,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/15116",
+      "pr_number": 15167,
+      "pr_url": "https://github.com/simple-icons/simple-icons/pull/15167"
+    },
+    {
+      "author_login": "jasonarmbrecht",
+      "quote": "**Issue:** closes [#10942]",
+      "issue_number": 10942,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/10942",
+      "pr_number": 14795,
+      "pr_url": "https://github.com/simple-icons/simple-icons/pull/14795"
+    },
+    {
+      "author_login": "WilliamOdinson",
+      "quote": "**Issue:** closes #13381",
+      "issue_number": 13381,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/13381",
+      "pr_number": 13384,
+      "pr_url": "https://github.com/simple-icons/simple-icons/pull/13384"
+    },
+    {
+      "author_login": "ahmedmahfoudhi",
+      "quote": "I added a [PR](https://github.com/simple-icons/simple-icons/pull/14368) but I believe we need an explicit permission from your organization.",
+      "issue_number": 11910,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/11910",
+      "pr_number": 14368,
+      "pr_url": "https://github.com/simple-icons/simple-icons/pull/14368"
+    },
+    {
+      "author_login": "Priyank-Gaur",
+      "quote": "**Issue:** closes #9533",
+      "issue_number": 9533,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/9533",
+      "pr_number": 14403,
+      "pr_url": "https://github.com/simple-icons/simple-icons/pull/14403"
+    },
+    {
+      "author_login": "AyushAnand-28",
+      "quote": "**Issue:** closes #13538",
+      "issue_number": 13538,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/13538",
+      "pr_number": 14081,
+      "pr_url": "https://github.com/simple-icons/simple-icons/pull/14081"
+    },
+    {
+      "author_login": "manameaaus",
+      "quote": "@cscnk52 Please review the changes",
+      "issue_number": 13729,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/13729",
+      "pr_number": 14083,
+      "pr_url": "https://github.com/simple-icons/simple-icons/pull/14083"
+    },
+    {
+      "author_login": "AyushAnand-28",
+      "quote": "**Issue:** closes #11575",
+      "issue_number": 11575,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/11575",
+      "pr_number": 14082,
+      "pr_url": "https://github.com/simple-icons/simple-icons/pull/14082"
+    },
+    {
+      "author_login": "maynkxx",
+      "quote": "**Issue:** closes #12442",
+      "issue_number": 12442,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/12442",
+      "pr_number": 14079,
+      "pr_url": "https://github.com/simple-icons/simple-icons/pull/14079"
+    },
+    {
+      "author_login": "prem-k-r",
+      "quote": "Supercedes #14044",
+      "issue_number": 14007,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/14007",
+      "pr_number": 14166,
+      "pr_url": "https://github.com/simple-icons/simple-icons/pull/14166"
+    },
+    {
+      "author_login": "nyxsky404",
+      "quote": "It’s been about a week since the PR (#14041) was opened.",
+      "issue_number": 13977,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/13977",
+      "pr_number": 14041,
+      "pr_url": "https://github.com/simple-icons/simple-icons/pull/14041"
+    },
+    {
+      "author_login": "apix0n",
+      "quote": "i'll tidy the icon up and shortly create a pull request with the icon i made.",
+      "issue_number": 12117,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/12117",
+      "pr_number": 13606,
+      "pr_url": "https://github.com/simple-icons/simple-icons/pull/13606"
+    },
+    {
+      "author_login": "prem-k-r",
+      "quote": "**Issue:** closes #11707",
+      "issue_number": 11707,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/11707",
+      "pr_number": 13569,
+      "pr_url": "https://github.com/simple-icons/simple-icons/pull/13569"
+    },
+    {
+      "author_login": "mappygrid",
+      "quote": "**Issue:** closes #13974",
+      "issue_number": 13974,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/13974",
+      "pr_number": 14045,
+      "pr_url": "https://github.com/simple-icons/simple-icons/pull/14045"
+    },
+    {
+      "author_login": "Oashe02",
+      "quote": "i have reopened this pull request to add the Dash0 icon: https://github.com/simple-icons/simple-icons/pull/14027",
+      "issue_number": 14022,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/14022",
+      "pr_number": 14027,
+      "pr_url": "https://github.com/simple-icons/simple-icons/pull/14027"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "MannXo",
+      "quote": "I can pick this up. Is it available?",
+      "issue_number": 15116,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/15116",
+      "outcome": "Komentar klaim 2026-11-01 tanpa jawaban substantif dari LitoMore (hanya gambar); PR #15117 miliknya closed unmerged 2026-11-03, lalu arelive PR #15167 merged LitoMore 2026-11-11 dan issue closed completed"
+    },
+    {
+      "author_login": "sebastien46",
+      "quote": "**Issue:** closes #11474",
+      "issue_number": 11474,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/11474",
+      "outcome": "PR #11597 closed unmerged 2024-11-11; tidak ada PR merged yang ter-cross-reference di timeline, PR #14481 HirdyanshKumar masih open/stuck saat fetch, meski issue akhirnya closed completed oleh LitoMore 2026-09-12"
+    },
+    {
+      "author_login": "Ishiezz",
+      "quote": "**Issue:** closes #10942",
+      "issue_number": 10942,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/10942",
+      "outcome": "PR #14060 closed unmerged sehari setelah dibuka (2025-11-26); pemenang jasonarmbrecht PR #14795 merged LitoMore 2026-06-05, issue baru closed completed 2026-09-12"
+    },
+    {
+      "author_login": "rishikesh-1113",
+      "quote": "**Issue:** closes #13381",
+      "issue_number": 13381,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/13381",
+      "outcome": "PR #14594 closed unmerged 2026-04-11, sehari sebelum PR reporter WilliamOdinson #13384 yang sudah open sejak 2025-06-04 akhirnya merged cscnk52"
+    },
+    {
+      "author_login": "Yassine-Azougagh",
+      "quote": "Hey @WilliamOdinson I can work on this",
+      "issue_number": 13381,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/13381",
+      "outcome": "Klaim tanpa PR; adamrusted menjawab sudah ada open PR untuk issue ini sehingga diminta cari issue lain"
+    },
+    {
+      "author_login": "ntrejo12",
+      "quote": "**Issue:** closes #11910",
+      "issue_number": 11910,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/11910",
+      "outcome": "PR #13869 closed unmerged 2026-01-18; ahmedmahfoudhi PR #14368 merged setelah izin eksplisit Zengenti dari sihoran di thread"
+    },
+    {
+      "author_login": "aparajitaks",
+      "quote": "Please assign this issue to me.",
+      "issue_number": 13538,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/13538",
+      "outcome": "Klaim assign di Supercell; PR #14073 miliknya closed unmerged di hari yang sama dibuka (2025-11-30), jawaban LitoMore: repo tidak memakai assignment, silakan buat PR"
+    },
+    {
+      "author_login": "deehyeon",
+      "quote": "**Issue:** closes #13538",
+      "issue_number": 13538,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/13538",
+      "outcome": "PR #13540 (PR pertama untuk Supercell, 2025-06-23) stuck lalu closed unmerged 2026-02-07; AyushAnand-28 PR #14081 merged cscnk52 keesokan harinya"
+    },
+    {
+      "author_login": "xxsuperdreamxx",
+      "quote": "Hey @PeterShaggyNoble done and done. I made sure to check everything with the lint it gave me big thumbs up so It should be fine",
+      "issue_number": 12442,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/12442",
+      "outcome": "Reporter-fix yang stuck: PR #13544 milik pelapor sendiri masih open saat fetch (sejak 2025-06-24); pemenang maynkxx PR #14079 merged mondeja 2026-01-04"
+    },
+    {
+      "author_login": "Talari-Ashwin-Raj",
+      "quote": "**Issue:** closes #14007",
+      "issue_number": 14007,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/14007",
+      "outcome": "PR #14044 closed unmerged tepat saat prem-k-r PR #14166 merged cscnk52; body PR pemenang eksplisit 'Supercedes #14044'"
+    },
+    {
+      "author_login": "White-D-coder",
+      "quote": "could you please assign it to me?",
+      "issue_number": 13977,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/13977",
+      "outcome": "Minta assign untuk Pomerium; adamrusted menjawab repo tidak assign dan nyxsky404 sudah lebih dulu membuka PR #14041 yang akhirnya merged"
+    },
+    {
+      "author_login": "Vedant7077",
+      "quote": "Is this issue is still on? I want to contribute",
+      "issue_number": 11707,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/11707",
+      "outcome": "PR #13472 closed unmerged 2025-06-26 setelah diskusi metrik popularitas AppImage; prem-k-r PR #13569 (Related to #13472) merged cscnk52"
+    },
+    {
+      "author_login": "bhavana679",
+      "quote": "could you please assign it to me so I can proceed with the implementation?",
+      "issue_number": 13974,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/13974",
+      "outcome": "Minta assign untuk Textual setelah izin merek keluar; adamrusted (CONTRIBUTOR, bertindak reviewer) menjawab 'we don't assign issues on this repo, feel free to submit a PR' dan mappygrid PR #14045 yang merged"
+    },
+    {
+      "author_login": "Oashe02",
+      "quote": "@adamrusted hey can assign me this issue !!",
+      "issue_number": 14022,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/14022",
+      "outcome": "Klaim assign ditolak cscnk52; PR pertamanya #14026 closed unmerged 2025-11-22 lalu ia membuka #14027 yang merged di hari yang sama — kegagalan PR pertama, bukan kegagalan orangnya (lihat successful_claims)"
+    },
+    {
+      "author_login": "santaimpersonator",
+      "quote": "Closing: resolved w/ [#12176](https://github.com/simple-icons/simple-icons/pull/12176)",
+      "issue_number": 11651,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/11651",
+      "outcome": "Reporter-fix keliru: PR #12176 tidak pernah merged (closed unmerged 2025-03-27), issue dibuka kembali uncenter, lalu ditutup not_planned adamrusted karena izin NOAA butuh formulir organisasi yang tidak bisa ia kirim sendirian"
+    },
+    {
+      "author_login": "Shuklax",
+      "quote": "Hi, I’d like to work on this issue. Could you please assign it to me?",
+      "issue_number": 10922,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/10922",
+      "outcome": "Minta assign Topmate.io; adamrusted menolak assignment dan mengarahkan meminta izin merek dulu, tidak ada PR yang dibuka dan issue ditutup not_planned karena tanpa update izin"
+    },
+    {
+      "author_login": "santiagoOrozco-encora",
+      "quote": "hello, I'd like to give it a try to this one, it's my first contribution :D",
+      "issue_number": 13066,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/13066",
+      "outcome": "PR WebUntis #13574 closed unmerged pada batch-close permission-required 2025-11-02 oleh adamrusted; issue ditutup not_planned"
+    },
+    {
+      "author_login": "Ben-Benston",
+      "quote": "**Issue:** closes #12266",
+      "issue_number": 12266,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/12266",
+      "outcome": "PR Wallapop #12273 closed unmerged 2025-05-15; PR kedua rognoni-ignacio #13653 juga closed unmerged saat batch-close adamrusted 2025-11-02, issue not_planned"
+    },
+    {
+      "author_login": "CodeWithShipraJain",
+      "quote": "Can i work on this issue",
+      "issue_number": 11575,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/11575",
+      "outcome": "Klaim tanpa PR untuk scan; AyushAnand-28 PR #14082 merged mondeja tanpa komentar klaim di issue"
+    },
+    {
+      "author_login": "HirdyanshKumar",
+      "quote": "**Issue:** closes #10942",
+      "issue_number": 10942,
+      "issue_url": "https://github.com/simple-icons/simple-icons/issues/10942",
+      "outcome": "PR M5Stack #14413 closed unmerged 2026-04-12; ia juga penulis PR #14481 untuk Pi #11474 yang masih open/stuck saat fetch"
+    }
+  ],
+  "steps": [
+    "Jangan minta assignment dan jangan menunggu: 20/20 sampel tanpa assignee/event assigned, dan maintainer menolak dengan kalimat baku seperti 'We don't use assignments to manage issues. Feel free to create a PR if you want to contribute.' (LitoMore di #13538) — langsung buka PR, seperti pemenang senyap arelive #15167 untuk #15116 dan AyushAnand-28 #14081 untuk #13538 yang tidak berkomentar klaim sama sekali.",
+    "Sebelum menyentuh SVG, cek label permission di issue: sampel yang berlabel 'permission required' berakhir not_planned pada batch-close adamrusted 2025-11-02 (#11651 NOAA, #10922 Topmate, #13066 WebUntis, #12266 Wallapop) meski PR sudah dibuka. Untuk 'permission granted/required', dapatkan izin tertulis merek di thread issue dulu — pola pemenang Contensis #11910 (izin eksplisit sihoran untuk Zengenti), Pomerium #13977 (gaurdro dari tim Pomerium), daisyUI #14007 (saadeghi mengirim versi mono resmi) — dan tautkan izin itu di PR.",
+    "Bangun ikon dari sumber resmi yang disebut body issue (SVG header situs, brand portal, atau file di repo merek), ubah ke mono satu path dengan viewBox 24x24 dan perbarui data ikon mengikuti CONTRIBUTING.md#adding-or-updating-an-icon; kasus Mangacollec #12117 menunjukkan kesulitan resize 32x32 ke 24x24 adalah jebakan nyata, jadi verifikasi preview di simpleicons.org/preview dan jalankan lint sebelum PR (xxsuperdreamxx di #12442 membanggakan lint-nya tetapi PR reporter-nya #13544 tetap stuck open).",
+    "Isi body PR persis template repo: '**Issue:** closes #N', popularity metric yang bisa diverifikasi (Similarweb/Traffic.cv rank di issue; untuk AppImage #11707 metrik Google Trends dari prem-k-r diterima PeterShaggyNoble setelah stars GitHub dinyatakan last-resort), Terms of Service link, dan checklist forbidden brands — pola #14079 maynkxx, #14045 mappygrid, #14795 jasonarmbrecht.",
+    "Sebelum membuka PR dan sebelum mengirim PR kedua, baca cross-reference timeline: balapan duplikat adalah penyebab gagal terbanyak (Supercell #13540/#14073 closed unmerged sebelum #14081 merged; M5Stack #14060/#14413 kalah dari #14795; Locust #14594 kalah sehari sebelum #13384 merged). Jika PR-mu menggantikan PR lain, tulis eksplisit seperti prem-k-r: 'Supercedes #14044' (#14166) atau 'Related to #13472' (#13569).",
+    "Setelah PR terbuka, satu komentar ping sopan yang menyebut nomor PR terbukti pola pemenang saat review menggantung (manameaaus '@cscnk52 Please review the changes' di #13729; nyxsky404 menagih review #14041 setelah seminggu di #13977; Oashe02 mengumumkan PR pengganti #14027 di #14022) — merger core (LitoMore/cscnk52/mondeja/adamrusted) menutup issue pada detik merge, jadi jangan buka PR kedua tanpa menutup/mengganti yang lama."
+  ],
+  "caveats": "Sampel tergabung dari pencarian per label: hanya 'good first issue' yang hidup (658 closed, puluhan ribu historis tidak dibaca — yang dibaca 20 terbaru by updated desc, Nov 2026 sampai Nov 2025); label good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, dan help wanted masing-masing total 0 terverifikasi via Search API (beberapa perlu retry 403/rate-limit dengan jeda 65 detik, pacing 2.2 detik antar-request). Seluruh 20 issue homogen request ikon baru sehingga pola ini menggambarkan jalur 'new icon', bukan seluruh repo. Anomali #11474 Pi: closed completed oleh LitoMore 2026-09-12 tanpa PR merged di timeline (PR #11597 closed unmerged, PR #14481 masih open saat fetch) sehingga sengaja tidak ada successful_claim untuk Pi dan tidak disimpulkan pemenangnya. Peran core disimpulkan dari author_association MEMBER untuk LitoMore/PeterShaggyNoble/cscnk52; adamrusted ber-association CONTRIBUTOR tetapi perilaku merge/close/tolak-assign-nya di sampel adalah resolver core — ia tidak pernah menjadi penulis PR pemenang, jadi tidak ada entri yang terpengaruh. Kutipan successful untuk penulis yang diam di issue diambil verbatim dari body PR pemenang (kolom **Issue:** closes #N), bukan komentar issue; review comments di dalam PR (bukan dibaca) di luar cakupan fetch ini, begitu juga alasan teknis penolakan tiap PR kalah selain status merged/closed dan urutan waktunya. Tanggal 2026 pada sebagian issue adalah tanggal API apa adanya. Reporter-fix ditandai eksplisit: WilliamOdinson #13381 dan apix0n #12117 menang sebagai pelapor; xxsuperdreamxx #12442 dan santaimpersonator #11651 gagal sebagai pelapor (PR stuck open / tidak pernah merged)."
+}

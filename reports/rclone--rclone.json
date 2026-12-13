@@ -1,0 +1,289 @@
+{
+  "version": 4,
+  "repo": "rclone/rclone",
+  "sample_scope": "GitHub Search API via terminal python3 dengan kredensial dari env (tidak dicetak), repo:rclone/rclone is:issue is:closed sort=updated order=desc, pace 2.2s dengan retry bertingkat saat 403 (label beginner-friendly dan easy pickings sempat 403 empat kali lalu berhasil). Sembilan label dicari satu per satu: 'good first issue' total_count=103 closed, 'help wanted'=233 closed, tujuh label lain (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter) semuanya 0. Karena gabungan berlabel jauh di atas 8, diambil 20 issue berlabel terbaru menurut updated desc (semuanya berlabel 'good first issue' dari label pertama yang dicari); tidak ada fallback overall. Untuk tiap issue dari 20 itu dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED/REFERENCED, assignees, dan detail 47 PR cross-reference rclone/rclone (PR fork fenneclabs#1 pada #8574 dikeluarkan dari hitungan PR repo).",
+  "sampled_issue_numbers": [
+    10246,
+    10335,
+    10342,
+    10339,
+    10334,
+    10119,
+    10332,
+    10123,
+    10117,
+    5793,
+    7566,
+    4998,
+    3975,
+    5429,
+    9674,
+    4000,
+    8574,
+    8509,
+    5063,
+    8183
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan BUKAN claim-assign-PR, melainkan direct PR tanpa klaim dan tanpa assign, lalu maintainer (ncw, sesekali albertony) me-merge dan menutup issue pada detik yang hampir sama. Sembilan issue teratas sampel (#10246, #10335, #10342, #10339, #10334, #10332, #10123, #10117, #10119) adalah klaster bug presisi dari penulis yang sama, nielash, dengan repro shell langkah-demi-langkah dan bahkan petunjuk penyebab di body issue; tidak satu pun berakhir dengan assignee, tujuh di antaranya nol komentar, dan kontributor eksternal membuka PR dalam hitungan menit sampai jam setelah issue terbit (Goldloli #10336 dan bardrop #10333 pada hari yang sama, DurdensDream #10121 terpaut tiga jam, luised00 #10346 di malam yang sama), kemudian PR itu merged berminggu-minggu kemudian oleh ncw. Satu-satunya klaim-then-PR yang rapi di klaster baru adalah #10119: mohammednumaan bertanya, nielash menjawab 'Please do!', PR #10134 dibuka keesokan hari dan merged sekitar sebulan kemudian, tetap tanpa assign formal. Assign praktis mati: hanya dua issue lama yang punya assignee saat diambil, #5793 (reporter sevospl di-assign ivandeex pada 2021) dan #5429 (reporter chscott di-assign ivandeex pada 2021), dan keduanya TIDAK diselesaikan assignee-nya; #5793 landed lewat NickIAm #6590 lalu Soundcreates #9775, #5429 lewat Stardust0831 #9733. Komentar klaim pada issue lama justru menguap tanpa PR atau assign: MannXo di #10123, KDreynolds di #4998 (ditagih aniel300 setahun kemudian), lkslts64 di #3975. Balapan PR duplikat dalam hitungan hari sampai berminggu-minggu adalah norma kedua: #10342 punya tridev-tej #10344 (merged) melawan dendyramdhan #10451 (closed tanpa merged tepat saat merge), pola yang sama di #10339 (bardrop #10340 vs dendyramdhan #10450), #10334 (Goldloli #10336 vs alhinawi #10373), #10246 (Vivek1898 #10247 masih open lebih dulu, Dani-Google #10465 yang merged, lalu zq9hlt0 #10528 membuka PR lanjutan), dan #4000 yang melahirkan empat PR lintas tahun. PR stuck bertahun-tahun adalah norma ketiga untuk issue lama: #5429 PR makinje16 #6047 macet 2022-2026, #4000 PR justina777 #6306 dan atluxity #8111 (Hacktoberfest) macet 2022/2024-2026 dan dibersihkan tanpa merged pada hari yang sama, #5793 PR cything #5933 closed tanpa merged, #7566 PR rtrtarun #7621 dari 2024 baru closed tanpa merged 2026. #7566 juga menunjukkan penyelesaian bertahap yang disengaja: perbaikan godoc hexbinoct #9542 merged lebih dulu (2026-06-30, bersamaan dengan penutupan tanpa merged tiga PR pesaing superShen0916/c-tonneslan/MD-Mushfiqur123), baru audit callsite fwerkor #9526 merged 2026-10-15 persis saat ncw menutup issue; komentar audit vjymisal0 (2026-08-16) bukan klaim melainkan pemetaan callsite. Reporter-fix tercatat sebagai jalur yang dicoba lalu gagal: fenneclabs sendiri membuka #9003 untuk #8574 setelah ncw mengarahkannya ke Enc.ToStandardName/FromStandardName, tetapi PR itu dan KDreynolds #8727 closed tanpa merged sebelum puneetdixit200 #9451 landed; vitaly-zdanevich menulis 'I can implement it' untuk #8509 dan bertanya soal upgrade Bootstrap, tetapi tidak ada PR cross-reference sama sekali dan ncw menutup dengan menyatakan fitur sudah done di tip.rclone.org. Jalur core/resolver yang dikeluarkan dari bukti sukses: #9674 di mana ncw mengonfirmasi bug, menandai good first issue, lalu menutup issue dengan commit sendiri sementara PR eksternal lntutor #9698 closed tanpa merged; #8509 yang selesai tanpa PR tertaut. Bot hanya muncul sebagai pull[bot] pada event REFERENCED sesudah merge, bukan pengklaim; pola bot-like tempurung justru pada komentar generik tysoncung yang identik di #8574, #8183, dan #8509 pada 2025-12-03 tanpa PR apa pun. Bantuan AI diungkapkan apa adanya pada jalur landed (CAOShurong #9766 mencantumkan disclosure OpenAI Codex; Soundcreates #9775 mencantumkan Assisted-by OpenAI GPT-5).",
+  "how_take": {
+    "claim": "Klaim komentar hampir tidak pernah menjadi gerbang: MannXo, KDreynolds, lkslts64, dan tysoncung (templat generik massal) mengklaim tanpa assign dan tanpa PR lanjutan. Pengecualian berfungsi adalah izin satu baris dari penulis issue (#10119: 'Please do!' dari nielash kepada mohammednumaan) atau pengumuman sesudah PR dibuka (spiffytech #8183, makinje16 #5429 yang kemudian stuck). Mayoritas jalur landed tidak mengklaim sama sekali dan langsung membuka PR.",
+    "assign": "Assign GitHub nyaris tidak dipakai: nol assignee pada 18 dari 20 issue, dan dua pengecualian (#5793 sevospl, #5429 chscott, keduanya reporter yang di-assign ivandeex pada 2021) sama-sama tidak diselesaikan oleh assignee-nya. Jangan menunggu assign; bekerja pada issue good first issue tanpa assignee adalah pola normal di sampel ini.",
+    "pr": "Direct PR dengan judul berprefix scope repo (sync:, operations:, chunker:, local:, lib/transform:, smb:, docs:) dan 'Fixes #NNNN' di body, dibuka menit-jam setelah issue pada klaster nielash, atau hari yang sama pada jalur sukses lain. Sebelum membuka PR wajib memeriksa cross-reference yang sudah ada: balapan duplikat (#10342, #10339, #10334, #4000, #4998) membuat PR kedua hampir selalu closed tanpa merged pada menit PR pemenang di-merge. PR lama yang stuck bertahun-tahun (#6047, #6306, #8111) menunjukkan bentuk PR harus mengikuti penyempitan scope ncw di issue, bukan tafsir penulis pertama.",
+    "close": "Penutupan hampir selalu manual oleh ncw (sekali albertony sebagai merger #10465, dan roucc sebagai merger #8551) pada detik yang sama dengan merged_at PR pemenang, sering disertai komentar 'I've merged @X fix for this to master now ... latest beta ... 15-30 minutes'. Keberhasilan dibaca dari merged=true pada PR, bukan dari tertutupnya issue: #9674 tertutup oleh commit ncw dengan PR eksternal closed tanpa merged, dan #5793 PR-nya merged 2023 tetapi issue baru ditutup 2026 setelah PR docs kedua dan prompt avgon."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Dani-Google",
+      "quote": "Closing the delete-confirm box with Esc, Ctrl-C or q only cleared showBox, leaving boxMenu, boxMenuButton and boxMenuHandler set.",
+      "issue_number": 10246,
+      "issue_url": "https://github.com/rclone/rclone/issues/10246",
+      "pr_number": 10465,
+      "pr_url": "https://github.com/rclone/rclone/pull/10465"
+    },
+    {
+      "author_login": "luised00",
+      "quote": "`MoveDir` skips the server-side `DirMove` shortcut when `--name-transform` is active, the same way it already skips it when filters are active.",
+      "issue_number": 10335,
+      "issue_url": "https://github.com/rclone/rclone/issues/10335",
+      "pr_number": 10346,
+      "pr_url": "https://github.com/rclone/rclone/pull/10346"
+    },
+    {
+      "author_login": "tridev-tej",
+      "quote": "on a case insensitive base, a server-side copy onto a case variant (x.txt to B.txt when b.txt exists) overwrote the old chunks in place.",
+      "issue_number": 10342,
+      "issue_url": "https://github.com/rclone/rclone/issues/10342",
+      "pr_number": 10344,
+      "pr_url": "https://github.com/rclone/rclone/pull/10344"
+    },
+    {
+      "author_login": "bardrop",
+      "quote": "`MoveBackupDir` now does the move with `NameTransform` cleared on a copy of the config (`fs.AddConfig`), only when transforms are in use.",
+      "issue_number": 10339,
+      "issue_url": "https://github.com/rclone/rclone/issues/10339",
+      "pr_number": 10340,
+      "pr_url": "https://github.com/rclone/rclone/pull/10340"
+    },
+    {
+      "author_login": "Goldloli",
+      "quote": "`Path` now returns the original name as soon as any transform fails, for every path shape",
+      "issue_number": 10334,
+      "issue_url": "https://github.com/rclone/rclone/issues/10334",
+      "pr_number": 10336,
+      "pr_url": "https://github.com/rclone/rclone/pull/10336"
+    },
+    {
+      "author_login": "mohammednumaan",
+      "quote": "@nielash can i work on this issue? seems like an interesting one.",
+      "issue_number": 10119,
+      "issue_url": "https://github.com/rclone/rclone/issues/10119",
+      "pr_number": 10134,
+      "pr_url": "https://github.com/rclone/rclone/pull/10134"
+    },
+    {
+      "author_login": "hahahahahayesyeseys",
+      "quote": "Server-side Copy and Move now clean up destination chunks left behind when an existing chunker object is overwritten by a smaller object.",
+      "issue_number": 10123,
+      "issue_url": "https://github.com/rclone/rclone/issues/10123",
+      "pr_number": 10124,
+      "pr_url": "https://github.com/rclone/rclone/pull/10124"
+    },
+    {
+      "author_login": "DurdensDream",
+      "quote": "This clones to a temporary name in the same directory and then renames it over the destination.",
+      "issue_number": 10117,
+      "issue_url": "https://github.com/rclone/rclone/issues/10117",
+      "pr_number": 10121,
+      "pr_url": "https://github.com/rclone/rclone/pull/10121"
+    },
+    {
+      "author_login": "NickIAm",
+      "quote": "This change adds a section to the help to clarify how exactly the --vfs-cache-max-age flag affects caching",
+      "issue_number": 5793,
+      "issue_url": "https://github.com/rclone/rclone/issues/5793",
+      "pr_number": 6590,
+      "pr_url": "https://github.com/rclone/rclone/pull/6590"
+    },
+    {
+      "author_login": "hexbinoct",
+      "quote": "`DeleteFile` always calls `DeleteFileWithBackupDir(ctx, dst, nil)`, so `backupDir` is always nil and `--backup-dir` is never honoured.",
+      "issue_number": 7566,
+      "issue_url": "https://github.com/rclone/rclone/issues/7566",
+      "pr_number": 9542,
+      "pr_url": "https://github.com/rclone/rclone/pull/9542"
+    },
+    {
+      "author_login": "fwerkor",
+      "quote": "Audit callers of `operations.DeleteFile` and make the explicit single-file delete paths respect a configured backup directory where appropriate.",
+      "issue_number": 7566,
+      "issue_url": "https://github.com/rclone/rclone/issues/7566",
+      "pr_number": 9526,
+      "pr_url": "https://github.com/rclone/rclone/pull/9526"
+    },
+    {
+      "author_login": "vjymisal0",
+      "quote": "Fixes #4998 — when the VFS cache runs out of space, the error message logged on each retry grows without bound",
+      "issue_number": 4998,
+      "issue_url": "https://github.com/rclone/rclone/issues/4998",
+      "pr_number": 9776,
+      "pr_url": "https://github.com/rclone/rclone/pull/9776"
+    },
+    {
+      "author_login": "CAOShurong",
+      "quote": "Invalid or missing patterns fail during option parsing.",
+      "issue_number": 3975,
+      "issue_url": "https://github.com/rclone/rclone/issues/3975",
+      "pr_number": 9766,
+      "pr_url": "https://github.com/rclone/rclone/pull/9766"
+    },
+    {
+      "author_login": "Stardust0831",
+      "quote": "This adds an `fs` field to `rclone size --json` containing the source exactly as passed on the command line.",
+      "issue_number": 5429,
+      "issue_url": "https://github.com/rclone/rclone/issues/5429",
+      "pr_number": 9733,
+      "pr_url": "https://github.com/rclone/rclone/pull/9733"
+    },
+    {
+      "author_login": "acme",
+      "quote": "When set, GET requests for directory URLs return 404 instead of a listing, while file downloads continue to work normally.",
+      "issue_number": 4000,
+      "issue_url": "https://github.com/rclone/rclone/issues/4000",
+      "pr_number": 9414,
+      "pr_url": "https://github.com/rclone/rclone/pull/9414"
+    },
+    {
+      "author_login": "puneetdixit200",
+      "quote": "- add the standard backend `encoding` option for SFTP",
+      "issue_number": 8574,
+      "issue_url": "https://github.com/rclone/rclone/issues/8574",
+      "pr_number": 9451,
+      "pr_url": "https://github.com/rclone/rclone/pull/9451"
+    },
+    {
+      "author_login": "adamkasztenny",
+      "quote": "Fixes #5063 by documenting that S3 object keys containing consecutive forward slashes (//) are not supported by rclone.",
+      "issue_number": 5063,
+      "issue_url": "https://github.com/rclone/rclone/issues/5063",
+      "pr_number": 9156,
+      "pr_url": "https://github.com/rclone/rclone/pull/9156"
+    },
+    {
+      "author_login": "spiffytech",
+      "quote": "I've submitted PR #8551 to add an S3 provider for Hetzner object storage.",
+      "issue_number": 8183,
+      "issue_url": "https://github.com/rclone/rclone/issues/8183",
+      "pr_number": 8551,
+      "pr_url": "https://github.com/rclone/rclone/pull/8551"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "MannXo",
+      "quote": "Hi, I'd like to work on this issue. Can I be assigned?",
+      "issue_number": 10123,
+      "issue_url": "https://github.com/rclone/rclone/issues/10123",
+      "outcome": "Klaim eksplisit tanpa assign dan tanpa PR dari MannXo: di hari yang sama hahahahahayesyeseys membuka PR #10124 yang akhirnya merged, ncw menutup issue dengan mengutip penulis PR merged itu, bukan pengklaim."
+    },
+    {
+      "author_login": "KDreynolds",
+      "quote": "I could take a crack at this one.",
+      "issue_number": 4998,
+      "issue_url": "https://github.com/rclone/rclone/issues/4998",
+      "outcome": "Klaim 2024-04-17 tanpa PR di issue ini dan tanpa assign; aniel300 bertanya update setahun kemudian, dan yang merged pada 2026-08-27 adalah PR vjymisal0 #9776, bukan KDreynolds."
+    },
+    {
+      "author_login": "lkslts64",
+      "quote": "Hi, I am willing to take a stab at this as it is labeled as `good first issue`. Can I give it a go?",
+      "issue_number": 3975,
+      "issue_url": "https://github.com/rclone/rclone/issues/3975",
+      "outcome": "Niat 2021 dengan pertanyaan desain ke ncw, tanpa assign dan tanpa PR dari lkslts64; issue baru selesai 2026-08-14 lewat direct PR CAOShurong #9766 yang merged oleh ncw."
+    },
+    {
+      "author_login": "makinje16",
+      "quote": "Hey I saw this labeled as a good first issue and opened up #6047 to make this change",
+      "issue_number": 5429,
+      "issue_url": "https://github.com/rclone/rclone/issues/5429",
+      "outcome": "PR #6047 dari 2022 macet bertahun-tahun (makinje16 bump 2022-04-09), akhirnya closed tanpa merged 2026-02-26; bentuk yang merged adalah versi JSON-only Stardust0831 #9733 pada 2026-08-13."
+    },
+    {
+      "author_login": "mango766",
+      "quote": "I took a look at this and tracked down the root cause.",
+      "issue_number": 4998,
+      "issue_url": "https://github.com/rclone/rclone/issues/4998",
+      "outcome": "Diagnosis kuat sekaligus pengumuman fix #9258 di komentar yang sama, tetapi PR #9258 closed tanpa merged tepat pada menit merge PR vjymisal0 #9776; root-cause mango766 tidak menjadi jalur landed."
+    },
+    {
+      "author_login": "tysoncung",
+      "quote": "I'm interested in working on this issue. Could you provide more context about what you're looking for?",
+      "issue_number": 8574,
+      "issue_url": "https://github.com/rclone/rclone/issues/8574",
+      "outcome": "Komentar generik 2025-12-03 yang sama persis muncul juga di #8183 kira-kira pada menit yang sama (pola massal/bot-like), tanpa PR; reporter fenneclabs menjawabnya dengan PR-nya sendiri, dan yang merged kemudian puneetdixit200 #9451."
+    },
+    {
+      "author_login": "fenneclabs",
+      "quote": "I'll give it a try when I'll have some spare time, thanks for the references to the calls.",
+      "issue_number": 8574,
+      "issue_url": "https://github.com/rclone/rclone/issues/8574",
+      "outcome": "Reporter-fix yang gagal: reporter membuka PR #9003 (2025-11-30, closed tanpa merged empat hari kemudian); KDreynolds #8727 juga closed tanpa merged lebih dulu, dan penyelesaian landed datang dari puneetdixit200 #9451 pada 2026-05-22."
+    },
+    {
+      "author_login": "justina777",
+      "quote": "Support the --disable-dir-list flag for serve http. I used a similar way made for webdev (#4191).",
+      "issue_number": 4000,
+      "issue_url": "https://github.com/rclone/rclone/issues/4000",
+      "outcome": "PR #6306 dari 2022 macet tanpa merged dan baru closed tanpa merged 2026-07-30, sesi pembersihan yang sama seperti penutupan PR pesaing; acme #9414 yang menyebut 'Based on the approach suggested in #6306' yang merged."
+    },
+    {
+      "author_login": "atluxity",
+      "quote": "As a part of this year hacktoberfest I browsed for \"good first issue\" and found issue #4000 .",
+      "issue_number": 4000,
+      "issue_url": "https://github.com/rclone/rclone/issues/4000",
+      "outcome": "PR #8111 dari Hacktoberfest 2024 macet tanpa merged, closed tanpa merged 2026-07-30 bersama #6306; tidak ada assign untuk jalur ini selama bertahun-tahun."
+    },
+    {
+      "author_login": "Vivek1898",
+      "quote": "Closing the delete confirmation in `ncdu` with Esc, `q` or ^C only hid the box.",
+      "issue_number": 10246,
+      "issue_url": "https://github.com/rclone/rclone/issues/10246",
+      "outcome": "PR #10247 dibuka hanya ~40 menit setelah issue dibuat dan masih open (belum merged) saat sampel diambil; yang merged Dani-Google #10465 pada 2026-11-27, lalu Vivek1898 membuka PR lanjutan #10528 untuk jalur toggle yang berbeda."
+    },
+    {
+      "author_login": "lntutor",
+      "quote": "Use one package-level Kerberos factory for SMB connections so its client, error, and ccache modification-time caches survive beyond a single dial.",
+      "issue_number": 9674,
+      "issue_url": "https://github.com/rclone/rclone/issues/9674",
+      "outcome": "PR #9698 closed tanpa merged pada 2026-07-30; issue lebih dulu ditutup ncw pukul 18:38 dengan commit-nya sendiri setelah ncw mengonfirmasi bug dan menandainya good first issue, jadi jalur ini core-takeover, bukan sukses eksternal."
+    },
+    {
+      "author_login": "cything",
+      "quote": "Provide more information on what `--vfs-cache-max-age` flag does. Fix #5793.",
+      "issue_number": 5793,
+      "issue_url": "https://github.com/rclone/rclone/issues/5793",
+      "outcome": "PR #5933 dari 2022 closed tanpa merged 2022-10-05; yang merged untuk klarifikasi docs adalah NickIAm #6590 (2023) dan Soundcreates #9775 (2026), jauh setelah reporter sevospl di-assign pada 2021 tanpa pernah menjadi penulis PR landed."
+    },
+    {
+      "author_login": "dendyramdhan",
+      "quote": "Fixes #10342",
+      "issue_number": 10342,
+      "issue_url": "https://github.com/rclone/rclone/issues/10342",
+      "outcome": "PR duplikat #10451 untuk #10342 (dan #10450 untuk #10339) dibuka berhari-hari setelah PR pertama, lalu closed tanpa merged persis pada menit PR pertama merged (2026-11-27 / 2026-11-25): pola balapan duplikat kalah, bukan stuck karena review."
+    }
+  ],
+  "steps": [
+    "Mulai dari repro persis di body issue dan petunjuk penyebabnya, terutama klaster --name-transform/chunker/local: #10335 lokasinya MoveDir yang memanggil DirMove server-side, #10332/#10339/#10334 di operations.Copy/moveOrCopyFile, MoveBackupDir, dan transform.Path di lib/transform, #10342/#10123 di cleanup chunk pada backend/chunker (removeStaleChunks/scanObject). Jalankan repro shell itu sebelum dan sesudah perubahan, dan tulis hasil before/after di body PR seperti luised00 #10346 atau bardrop #10340; untuk kasus yang tidak bisa direproduksi di Linux (tridev-tej #10344 soal server-side copy case-insensitive di macOS) nyatakan terus terang di PR dan ganti dengan test unit.",
+    "Jangan menunggu claim dibalas atau assign diberikan: assignees kosong di 18 dari 20 issue dan klaim MannXo/KDreynolds/lkslts64 dibiarkan berbulan-bulan. Buka PR small-scope di hari yang sama dengan issue terbit bila repro klaster nielash yang jadi target, dengan judul berprefix area (sync:, operations:, chunker:, local:, lib/transform:) dan 'Fixes #NNNN' agar timeline CROSS_REFERENCED terbentuk; bila ingin izin dulu, cukup satu komentar singkat ala mohammednumaan di #10119.",
+    "Sebelum membuka PR, telusuri timeline CROSS_REFERENCED issue itu: #10246 sudah punya #10247 yang open, #10339/#10342 masing-masing punya PR kedua dari dendyramdhan yang kalah balapan, #4000 punya empat PR lintas tahun. Bila PR pesaing sudah terbuka dan stuck, kirim PR bersih yang membangun di atasnya (acme #9414 secara eksplisit 'Based on the approach suggested in #6306') alih-alih membuka duplikat ketiga yang akan closed tanpa merged pada menit merge pemenang.",
+    "Ikuti penyempitan scope ncw di issue lama, bukan ambisi awal: #5429 yang landed hanya field fs pada output --json (bukan DriveID/Path ala makinje16 #6047 yang stuck empat tahun), #7566 dikerjakan bertahap godoc dulu (hexbinoct #9542) baru audit callsite DeleteFile (fwerkor #9526) bukan mengubah DeleteFile secara membabi buta, #8574 mengikuti panduan Enc.ToStandardName/FromStandardName setengah lusin callsite dari ncw, dan #4000 mengikuti logika --disable-dir-list webdav yang sudah ada. Untuk provider S3 baru ikuti panduan CONTRIBUTING adding-a-new-s3-provider seperti #8183.",
+    "Verifikasi ala repo dan sebutkan di body PR: go test terarah per paket (./fs/operations, ./lib/transform, ./backend/chunker, ./backend/sftp, ./cmd/size, ./cmd/serve/http), go vet, -race khusus jalur race seperti fix dataLoaded #10119, dan make quicktest/compiletest bila relevan; bila memakai bantuan AI, ungkapkan seperti disclosure Codex pada #9766 dan Assisted-by pada #9775. Komentar 'I've merged @X fix ... beta 15-30 minutes' dan penutupan issue pada detik yang sama adalah penanda landed yang normal, bukan penanda PR kamu ditolak."
+  ],
+  "caveats": [
+    "Sampel terbaru menurut updated desc mengbias berat ke klaster nielash November 2026 (sembilan issue bug --name-transform/chunker/local/config dengan repro presisi) bercampur issue 2020-2025 yang baru ditutup ncw pada 2026 (#3975, #4000, #4998, #5063, #5429, #5793, #7566, #8183, #8509, #8574); pola direct-PR-cepat lebih menggambarkan klaster baru itu, sedangkan pengalaman issue lama adalah PR stuck bertahun-tahun.",
+    "Label 'help wanted' (233 closed) dicari sesuai tugas tetapi 20 sampelnya seluruhnya berasal dari label 'good first issue' yang dicari pertama karena sudah menghasilkan 20 terbaru; sampel ini tidak mewakili jalur help-wanted murni. Search API sempat 403 berulang pada dua label dan diatasi dengan retry, sesuai pace yang diminta.",
+    "Keberhasilan dibaca hanya dari merged=true. Sejumlah PR closed tanpa merged memiliki merged_by kosong tetapi tetap ikut menutup issue sebagai pesaing kalah pada menit yang sama dengan merge pemenang (mis. #10450, #10451, #9258, #6306), dan pull[bot] hanya muncul pada REFERENCED sesudah merge.",
+    "#9674 (PR lntutor #9698 closed tanpa merged, issue ditutup commit ncw) dan #8509 (selesai tanpa PR cross-reference sama sekali, ncw menyatakan sudah done di tip.rclone.org) dikeluarkan dari successful_claims sebagai jalur core/resolver; cross-reference Sun-Wukhan #10341 pada #10332 sebenarnya ber-Fixes #10338 (issue lain) sehingga tidak dihitung sebagai klaim pada #10332, sejalan dengan pertanyaan ncw 'is your PR needed now?'",
+    "Pada issue tanpa komentar klaim, kutipan successful_claims diambil verbatim dari body PR milik penulis PR-nya (bukan komentar issue), karena penulis-penulis itu tidak pernah berkomentar di issue; semua kutipan <=160 karakter dan terverifikasi sebagai substring komentar penulis atau body PR penulisnya. Kutipan failed_claims yang berasal dari body PR ditandai oleh konteks outcome-nya.",
+    "PR fork fenneclabs/rclone#1 yang ter-cross-reference pada #8574 bukan PR di repo ini sehingga tidak di-fetch sebagai bukti; PR replika majiayu000 #9061/#9062 pada #4998 dan PR stuck deepPublicGit #8343 pada #8183 (baru closed tanpa merged 2026-10-15, sesudah issue ditutup) menjadi pendukung pola di narrative tetapi tidak menjadi entri failed_claims karena penulisnya tidak pernah mengklaim di komentar issue."
+  ]
+}

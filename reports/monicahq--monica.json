@@ -1,0 +1,170 @@
+{
+  "version": 4,
+  "repo": "monicahq/monica",
+  "sample_scope": "18 closed issues berlabel beginner/help-wanted yang ditemukan lewat Search API (label yang dicari: good first issue, good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted; hasil terisi hanya good first issue total=31 dan help wanted total=40, label lain 0 pada pencarian yang selesai, beberapa pencarian sempat 403 secondary-rate-limit lalu di-retry). Sampel adalah hasil dedup newest-updated dari top-10 per label yang berhasil diambil (18 unik), bukan 20 persis; >=8 sehingga fallback newest-20-closed-overall tidak dipakai. Semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference repo ini dibaca per issue.",
+  "sampled_issue_numbers": [
+    5809,
+    4730,
+    3161,
+    1304,
+    1158,
+    513,
+    273,
+    154,
+    3810,
+    574,
+    5392,
+    5541,
+    2584,
+    4780,
+    1927,
+    2395,
+    102,
+    526
+  ],
+  "confidence": "medium-high",
+  "narrative": "Pola dominan di sampel bukan claim->assign->PR, melainkan diam-diam membuka PR. Lima PR eksternal yang benar-benar merged dan dapat diatribusi (samfelgar #5614 untuk #5541, sylvainmetayer #5552 untuk #4780, simonardejr #4511 untuk #1927, dragosh635 #4985 untuk #2395, pschmidt88 #1956 untuk #526) semuanya dibuka tanpa komentar klaim pendahulu dari autornya di issue dan tanpa event ASSIGNED, lalu di-merge core (asbiin, kecuali #526 oleh djaiss). Sebaliknya, klaim-komentar eksplisit yang terbaca jelas (#3161 LukasRos/Dlewis89, #1304 nickescobedo, #2584 vladimino/ankush-0x90, #154 danielbachhuber, #102 errogaht, #513 Arpit-Gulgulia, #273 jcassee) tidak menghasilkan assignment maupun PR dari pengklaim. Satu-satunya event ASSIGNED dalam 18 timeline adalah self-assign core asbiin pada #1158, yang komentarnya sendiri mengatakan pekerjaan sudah dilakukan lewat make build-prod/#865. Penyelesaian completed yang lain banyak dikerjakan core sendiri: asbiin mengerjakan dan me-merge PR-nya sendiri untuk #3810 (#5668, setelah #5666 miliknya closed tanpa merge), menutup #2584 dan #102 tanpa PR eksternal terhubung, dan me-merge dua PR author ghost (#5662 untuk #574, #5661 untuk #5392) yang tidak dapat diatribusi ke kontributor bernama sehingga dikeluarkan dari hitungan klaim sukses. Reporter-fix lintas-repo juga bukan bukti jalur repo ini: DennisGaida (#5809) membuka PR monicahq/docker#93 yang merged di repo docker, tetapi issue Monica-nya tetap ditutup not_planned. Delapan dari 18 issue berakhir ditutup massal not_planned oleh djaiss pada 2026-11-17 dengan boilerplate fokusan generasi berikutnya/tidak ada pengembangan aktif versi saat ini, terlepas dari klaim lama yang belum selesai; bot github-actions[bot] (semantic-release dan auto-lock) hanya berkomentar sesudah penutupan completed, bukan mengambil alih pekerjaan.",
+  "how_take": {
+    "claim": "Komentar klaim tidak mengunci pekerjaan dan dalam sampel tidak pernah berujung assignment/PR dari pengklaim (LukasRos dan Dlewis89 pada #3161, nickescobedo pada #1304). Jalur yang terbukti berhasil adalah langsung membuka PR yang merujuk issue (samfelgar, sylvainmetayer, simonardejr, dragosh635, pschmidt88 semuanya merged tanpa klaim komentar).",
+    "assign": "Praktis tidak dipakai untuk kontributor eksternal: assignees kosong pada 17/18 issue dan hanya ada satu event assigned, yaitu asbiin self-assign pada #1158 (2019-11-13) yang kemudian ditutup not_planned; jangan menunggu assignment setelah berkomentar.",
+    "pr": "PR eksternal yang sukses di-merge maintainer/core (asbiin untuk #5614/#5552/#4511/#4985, djaiss untuk #1956) setelah PR dibuka dengan referensi issue dan judul conventional-commit sesuai template CONTRIBUTING yang terlihat di badan PR (#5614, #5552). PR saingan yang lebih dulu bisa stuck/closed tanpa merge lalu digantikan, seperti ashawe #3661 digantikan dragosh635 #4985 pada #2395.",
+    "close": "Issue completed umumnya ditutup core yang me-merge PR (asbiin) pada momen merge, kadang jauh lebih lambat (#1927: PR merged 2020-10-15, issue baru ditutup reporter GjjvdBurg 2021-08-16 setelah jcassee bertanya). Issue yang tidak selesai ditutup bersama-sama secara not_planned oleh djaiss pada 2026-11-17; komentar bot semantic-release/auto-lock muncul setelah close dan bukan mekanisme pengambilan issue."
+  },
+  "successful_claims": [
+    {
+      "author_login": "samfelgar",
+      "quote": "This feature creates a component to show the \"last called\" info and triggers an update whenever a call is added, updated or deleted.",
+      "issue_number": 5541,
+      "issue_url": "https://github.com/monicahq/monica/issues/5541",
+      "pr_number": 5614,
+      "pr_url": "https://github.com/monicahq/monica/pull/5614"
+    },
+    {
+      "author_login": "sylvainmetayer",
+      "quote": "fix(docs): remove https prefix from AWS_ENDPOINT",
+      "issue_number": 4780,
+      "issue_url": "https://github.com/monicahq/monica/issues/4780",
+      "pr_number": 5552,
+      "pr_url": "https://github.com/monicahq/monica/pull/5552"
+    },
+    {
+      "author_login": "simonardejr",
+      "quote": "`$contact->first_met` doesn't exists, so, the condition is never met and the checkbox isn't checked.",
+      "issue_number": 1927,
+      "issue_url": "https://github.com/monicahq/monica/issues/1927",
+      "pr_number": 4511,
+      "pr_url": "https://github.com/monicahq/monica/pull/4511"
+    },
+    {
+      "author_login": "dragosh635",
+      "quote": "I'm kind of a begginer in the opern source world :)",
+      "issue_number": 2395,
+      "issue_url": "https://github.com/monicahq/monica/issues/2395",
+      "pr_number": 4985,
+      "pr_url": "https://github.com/monicahq/monica/pull/4985"
+    },
+    {
+      "author_login": "pschmidt88",
+      "quote": "Moved currency seeding to a seeder class",
+      "issue_number": 526,
+      "issue_url": "https://github.com/monicahq/monica/issues/526",
+      "pr_number": 1956,
+      "pr_url": "https://github.com/monicahq/monica/pull/1956"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "LukasRos",
+      "quote": "This issue bugs me a lot, too. Thanks for the hints, @Mohammed90, I will try to fix it.",
+      "issue_number": 3161,
+      "issue_url": "https://github.com/monicahq/monica/issues/3161",
+      "outcome": "Tidak ada ASSIGNED dan tidak ada PR cross-reference dari LukasRos; ia melaporkan pekerjaan di komentar 2020-04-16 (mengganti custom select dengan komponen Vue) tetapi macet pada inisialisasi nilai terpilih, ditanya kelanjutannya oleh asbiin, lalu issue ditutup not_planned oleh djaiss pada 2026-11-17 dalam penutupan massal."
+    },
+    {
+      "author_login": "Dlewis89",
+      "quote": "I would like to take a crack at this but I have to admit I've never used this library before.",
+      "issue_number": 3161,
+      "issue_url": "https://github.com/monicahq/monica/issues/3161",
+      "outcome": "Klaim 2022-02-05 meminta satu-dua hari untuk familiarisasi, tetapi tidak ada assignment, PR, atau tindak lanjut darinya di timeline; posisi yang sama juga menarik SSJGoku47 (2024) dan mrsoneri (2024) tanpa hasil, dan issue ditutup massal not_planned pada 2026-11-17."
+    },
+    {
+      "author_login": "nickescobedo",
+      "quote": "@djaiss Can I take this? I noticed the good first issue label. 😄",
+      "issue_number": 1304,
+      "issue_url": "https://github.com/monicahq/monica/issues/1304",
+      "outcome": "Tidak ada assignment/PR; pada 2019-05-28 ia sendiri menyatakan belum melakukan apa pun dan tidak memahami maksud issue, diskusi beralih ke klarifikasi sms:/tel:, dan issue ditutup not_planned oleh djaiss pada 2026-11-17."
+    },
+    {
+      "author_login": "vladimino",
+      "quote": "@asbiin I'd like to contribute and this looks like a good first issue indeed, but before starting I'd prefer to clarify requirements.",
+      "issue_number": 2584,
+      "issue_url": "https://github.com/monicahq/monica/issues/2584",
+      "outcome": "Pertanyaan klarifikasi persyaratan 2019 tidak mendapat jawaban substansial di komentar sampel, tidak ada PR darinya, dan dbilovd pada 2020 masih menanyakan hal yang sama; issue akhirnya ditutup completed oleh core asbiin pada 2021-10-28 dengan komentar 'This is fixed' tanpa PR eksternal yang terhubung."
+    },
+    {
+      "author_login": "ankush-0x90",
+      "quote": "Hie @asbiin I would like to try this up..",
+      "issue_number": 2584,
+      "issue_url": "https://github.com/monicahq/monica/issues/2584",
+      "outcome": "Klaim singkat 2019-10-21 tanpa assignment dan tanpa PR cross-reference; issue yang sama ditutup core asbiin, bukan oleh PR pengklaim."
+    },
+    {
+      "author_login": "ashawe",
+      "quote": "fix: Sort relationship by relationship types",
+      "issue_number": 2395,
+      "issue_url": "https://github.com/monicahq/monica/issues/2395",
+      "outcome": "PR #3661 dibuka 2020-03-05 tetapi closed tanpa merge pada 2021-01-03; perbaikan yang akhirnya digabung adalah PR pesaing #4985 milik dragosh635 yang di-merge asbiin pada 2021-03-21 dan menutup issue."
+    },
+    {
+      "author_login": "danielbachhuber",
+      "quote": "@djaiss Would you accept a pull request for this?",
+      "issue_number": 154,
+      "issue_url": "https://github.com/monicahq/monica/issues/154",
+      "outcome": "djaiss menjawab 'Definitely' tetapi meminta menunggu PR perubahan gifts milik asbiin (#3342); danielbachhuber menyatakan akan menunggu, tidak membuka PR, dan issue ditutup not_planned oleh djaiss pada 2026-11-17 meski komentar 2023 menyebut fitur tampaknya sudah tersedia."
+    },
+    {
+      "author_login": "errogaht",
+      "quote": "Hello! i can code to switch date format.",
+      "issue_number": 102,
+      "issue_url": "https://github.com/monicahq/monica/issues/102",
+      "outcome": "djaiss mendorong ('that\\'d be awesome... let\\'s do it!') tetapi tidak ada assignment dan tidak ada PR bidang-date-format dari errogaht di timeline; issue ditutup completed oleh core asbiin pada 2019-10-20 tanpa PR cross-reference yang terhubung."
+    },
+    {
+      "author_login": "darrindeal",
+      "quote": "Is there anyone working on this issue? I would like to help.",
+      "issue_number": 5392,
+      "issue_url": "https://github.com/monicahq/monica/issues/5392",
+      "outcome": "Tawaran 2021-10-04 tidak berujung assignment/PR dari darrindeal; fix yang digabung adalah PR #5661 dengan author ghost yang tidak teratribusi, di-merge asbiin pada 2021-10-28, sehingga tawaran ini tidak menjadi jalur sukses yang terbukti."
+    },
+    {
+      "author_login": "jcassee",
+      "quote": "I'm looking at an interesting first issue to try and fix.",
+      "issue_number": 273,
+      "issue_url": "https://github.com/monicahq/monica/issues/273",
+      "outcome": "jcassee membahas desain tabel food_preferences pada 2021 dan mendapat respons wajar dari bendauphinee, tetapi tidak ada PR/assignment darinya; issue ditutup not_planned oleh djaiss pada 2026-11-17 (pada #1927 peran jcassee hanya menanyakan status fix, bukan mengklaimnya)."
+    },
+    {
+      "author_login": "Arpit-Gulgulia",
+      "quote": "if you don't mind I would like to start my Open-source journey by taking this enhancement request.",
+      "issue_number": 513,
+      "issue_url": "https://github.com/monicahq/monica/issues/513",
+      "outcome": "Klaim 2022-10-11 menyebut fork dan hosting EC2 serta opsi datalist/select2, tetapi tidak ada assignment, PR cross-reference, atau persetujuan eksplisit djaiss di komentar sesudahnya; issue ditutup not_planned oleh djaiss pada 2026-11-17."
+    }
+  ],
+  "steps": [
+    "Sebelum mengambil, baca label good first issue/help wanted apa adanya tetapi cek tanggal dan status repo: delapan issue sampel hangus dalam penutupan massal not_planned djaiss pada 2026-11-17 yang menyatakan versi saat ini tidak lagi dikembangkan aktif, jadi prioritaskan issue yang maintainer-nya masih merespons dan hindari menginvestasikan pekerjaan pada issue backlog lama tanpa sinyal itu.",
+    "Jangan berhenti pada komentar 'I would like to take this': sampel menunjukkan klaim semacam itu (#3161, #1304, #2584) tidak menghasilkan assignment atau PR. Langsung buat perubahan terkecil di fork dan buka PR ke monicahq/monica yang menyebut issue (Fixes #...), seperti pola merged samfelgar/sylvainmetayer/pschmidt88.",
+    "Ikuti kontrak PR yang terlihat di template sampel: judul conventional commits (mis. fix(docs): ..., feat: ...), baca CONTRIBUTING.md/docs/contribute, tandai draft bila belum final dan ready bila sudah, dan jelaskan perubahan UI secara eksplisit bila menyentuh frontend (#5614).",
+    "Untuk issue dropdown/select Monica, tiru komponen Vue yang sudah dipakai di tempat sejenis alih-alih selector kustom: pada #3161 mohammed90 menunjuk resources/views/people/relationship/new.blade.php sebagai acuan, dan perangkap LukasRos adalah menginisialisasi komponen dengan nilai kontak introduksi yang sudah terpilih saat edit.",
+    "Cek timeline/README issue untuk PR/refactoring core yang sedang berjalan sebelum mulai: pada #154 djaiss meminta danielbachhuber menunggu PR gifts asbiin #3342, dan pada #1158 asbiin menyatakan kebutuhan sudah tercakup make build-prod setelah #865, jadi duplikasi terhadap pekerjaan core yang sedang berjalan adalah penyebab stuck yang terbukti.",
+    "Setelah membuka PR, pantau cross-reference dan respons merger core (asbiin/djaiss): PR pertama bisa closed tanpa merge dan digantikan PR lain yang lebih sesuai (#3661 -> #4985 pada #2395), dan issue bisa tetap terbuka lama setelah PR merged (#1927) sampai reporter/core menutupnya secara manual."
+  ],
+  "caveats": [
+    "Search dibatasi kuota Search API (30/menit) dan beberapa label sempat mengembalikan 403 secondary-rate-limit; pencarian di-retry dengan pacing 2.2s, tetapi label yang tercatat 0 untuk good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter berasal dari run yang sebagian terkena limit, sehingga nol itu tidak sekuat bukti untuk good first issue (31) dan help wanted (40).",
+    "Sampel 18 adalah dedup dari top-10 per label yang selesai (bukan paginasi penuh 20 terbaru), dan 8 di antaranya adalah penutupan massal not_planned 2026-11-17 sehingga miringkan kesimpulan ke kegagalan klaim lama, bukan tingkat keberhasilan saat ini.",
+    "Dua PR merged ber-author ghost (#5661, #5662) dan timeline dengan actor null tidak dapat diatribusi, sehingga dikeluarkan dari successful_claims; kemungkinan mereka kontributor eksternal yang akunnya terhapus tidak dapat diverifikasi dari API ini.",
+    "Klasifikasi core didasarkan pada peran berulang asbiin (merger/resolver/self-PR) dan djaiss (maintainer, penutup massal, merger #1956), bukan verifikasi keanggotaan organisasi via API terpisah; asbiin/djaiss excluded dari hitungan sukses eksternal sesuai aturan core self-merge/resolver.",
+    "Detail PR cross-reference dibaca dari metadata dan badan PR (dipotong 1000 karakter saat fetch); ulasan review/CI tidak diambil, jadi alasan mengapa PR seperti #3661 kalah dari #4985 tidak dinyatakan lebih jauh daripada urutan waktu dan status merged.",
+    "Cross-reference lintas-repo (monicahq/docker#93 untuk #5809) dan issue di fork orang lain (brycehans/monica, 2026) tercatat di timeline tetapi bukan PR repo ini dan tidak dihitung sebagai keberhasilan take-issue monicahq/monica."
+  ]
+}

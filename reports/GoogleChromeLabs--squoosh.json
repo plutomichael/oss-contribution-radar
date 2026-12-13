@@ -1,0 +1,134 @@
+{
+  "version": 4,
+  "repo": "GoogleChromeLabs/squoosh",
+  "sample_scope": "20 issue closed terbaru dari Search API (sort updated desc) berlabel good first issue (16 issue closed) dan/atau help wanted (21 issue closed) dari label yang diminta; label lain yang dicari berjumlah 0. Dari 20 sampel, 6 berstatus completed dan 14 not_planned.",
+  "sampled_issue_numbers": [
+    978,
+    593,
+    244,
+    1084,
+    881,
+    882,
+    884,
+    885,
+    900,
+    967,
+    976,
+    990,
+    993,
+    998,
+    1012,
+    1083,
+    1085,
+    1026,
+    951,
+    1087
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan dalam 20 sampel adalah tanpa assignment: tidak ditemukan event assigned/unassigned pada timeline issue mana pun, dan assignees kosong. Klaim berbentuk komentar singkat atau langsung PR; penyelesaian eksternal yang bersih hanya terlihat pada isu web/PWA, ketika PR kontributor digabung oleh maintainer (argyleink/jakearchibald) lalu issue ditutup oleh maintainer, kadang pada menit yang sama dan kadang beberapa hari kemudian. Sebaliknya 14 dari 20 sampel, terutama CLI/libsquoosh, ditutup massal sebagai not_planned oleh jakearchibald pada 2023-01-03 dengan teks yang sama bahwa CLI/libsquoosh tidak lagi dipelihara aktif. Pada isu yang sama (#593 dan #244) PR eksternal yang lebih awal dapat mandek/ditutup tanpa merge dan digantikan PR lain yang kemudian digabung. Upaya core seperti PR TimvdLippe #1177 dan #1173 tidak dihitung sebagai klaim eksternal sukses/gagal; issue #978 juga ditutup oleh TimvdLippe berdasarkan perubahan di package-lock.json tanpa PR eksternal.",
+  "how_take": {
+    "claim": "Kontributor menulis klaim singkat di issue (mis. #951) atau langsung membuka PR yang merujuk issue (#593, #244, #1087); tidak ada assignment yang tercatat pada sampel.",
+    "assign": "Tidak ada event assigned/unassigned dalam timeline 20 sampel dan field assignees kosong, jadi bukti sampel menunjukkan pengerjaan berjalan tanpa assignment formal.",
+    "pr": "PR eksternal yang sukses pada web/PWA digabung maintainer: #1160 oleh jakearchibald, #1132 oleh jakearchibald, #1362 dan #1353 oleh argyleink; beberapa PR pesaing/awal pada issue yang sama ditutup tanpa merge (#626, #1346, #1354).",
+    "close": "Issue ditutup oleh maintainer setelah PR digabung (mis. jakearchibald/argyleink), atau ditutup massal not_planned oleh jakearchibald pada 2023-01-03 untuk CLI/libsquoosh; penutupan tidak selalu terjadi persis saat merge (#1087 digabung 2021-08-26, issue ditutup 2021-08-31)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "vigneshrajj",
+      "quote": "Can I work on this issue?",
+      "issue_number": 951,
+      "issue_url": "https://github.com/GoogleChromeLabs/squoosh/issues/951",
+      "pr_number": 1160,
+      "pr_url": "https://github.com/GoogleChromeLabs/squoosh/pull/1160"
+    },
+    {
+      "author_login": "Vishalghyv",
+      "quote": "Fixed by #1132",
+      "issue_number": 1087,
+      "issue_url": "https://github.com/GoogleChromeLabs/squoosh/issues/1087",
+      "pr_number": 1132,
+      "pr_url": "https://github.com/GoogleChromeLabs/squoosh/pull/1132"
+    },
+    {
+      "author_login": "tsukinoko-kun",
+      "quote": "Display a snackbar when javascript is disabled.",
+      "issue_number": 593,
+      "issue_url": "https://github.com/GoogleChromeLabs/squoosh/issues/593",
+      "pr_number": 1362,
+      "pr_url": "https://github.com/GoogleChromeLabs/squoosh/pull/1362"
+    },
+    {
+      "author_login": "harsh26shah03",
+      "quote": "will be appended by file name.",
+      "issue_number": 244,
+      "issue_url": "https://github.com/GoogleChromeLabs/squoosh/issues/244",
+      "pr_number": 1353,
+      "pr_url": "https://github.com/GoogleChromeLabs/squoosh/pull/1353"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "whoisvadym",
+      "quote": "Would be glad to work on the implementation if other maintainers find it useful.",
+      "issue_number": 244,
+      "issue_url": "https://github.com/GoogleChromeLabs/squoosh/issues/244",
+      "outcome": "PR #626 ditutup tanpa merge pada 2019-06-18; tawaran serupa diulang 2021-10-25 tanpa PR yang digabung, lalu PR #1353 milik kontributor lain yang digabung dan issue ditutup oleh argyleink."
+    },
+    {
+      "author_login": "whoami-amrit",
+      "quote": "Hello! This is my first contribution to Squoosh.",
+      "issue_number": 593,
+      "issue_url": "https://github.com/GoogleChromeLabs/squoosh/issues/593",
+      "outcome": "PR #1346 (Fixes #593) dibuka 2023-03-16 tetapi ditutup tanpa merge pada 2023-06-19, setelah PR pesaing #1362 dari tsukinoko-kun digabung oleh argyleink dan issue ditutup."
+    },
+    {
+      "author_login": "AshreneRoy",
+      "quote": "Hi! This sounds like a good issue to explore. I'd like to pick it up 🙂",
+      "issue_number": 998,
+      "issue_url": "https://github.com/GoogleChromeLabs/squoosh/issues/998",
+      "outcome": "Tidak ada PR terkait dan tidak ada assignment; issue ditutup massal berstatus not_planned oleh jakearchibald pada 2023-01-03 bersama penghentian pemeliharaan CLI/libsquoosh."
+    },
+    {
+      "author_login": "Ayan-web",
+      "quote": "can I contribute to this issue. this will be my first PR.",
+      "issue_number": 1026,
+      "issue_url": "https://github.com/GoogleChromeLabs/squoosh/issues/1026",
+      "outcome": "Tidak ada PR; RReverser menutup issue sehari kemudian dengan menyatakan SIMD sudah diaktifkan kembali sejak lama, sehingga klaim datang setelah pekerjaan selesai."
+    },
+    {
+      "author_login": "fernap3",
+      "quote": "I was able to implement an SVG decoder using Puppeteer.",
+      "issue_number": 884,
+      "issue_url": "https://github.com/GoogleChromeLabs/squoosh/issues/884",
+      "outcome": "Eksplorasi Puppeteer ditolak surma sebagai solusi yang tidak dapat diterima; tidak ada PR repo yang digabung dalam timeline, dan issue ditutup not_planned pada 2023-01-03."
+    },
+    {
+      "author_login": "styfle",
+      "quote": "This lays the foundation for making `@squoosh/lib` run on the web.",
+      "issue_number": 1084,
+      "issue_url": "https://github.com/GoogleChromeLabs/squoosh/issues/1084",
+      "outcome": "PR #1123 memang digabung surma pada 2021-09-08, tetapi hanya sebagai fondasi; sisa pekerjaan web-worker/WASM belum selesai dan issue akhirnya ditutup not_planned pada 2023-01-03, sehingga tidak dihitung sebagai penyelesaian sukses."
+    },
+    {
+      "author_login": "jcao219",
+      "quote": "Aims to make errors from mozjpeg decode/encode more visible.",
+      "issue_number": 1012,
+      "issue_url": "https://github.com/GoogleChromeLabs/squoosh/issues/1012",
+      "outcome": "PR #1075 yang terkait tidak digabung dan masih tercatat open dalam respons API; PR batch-processing #1173 oleh TimvdLippe juga ditutup tanpa merge, lalu issue ditutup not_planned pada 2023-01-03."
+    }
+  ],
+  "steps": [
+    "Untuk isu web/PWA yang masih hidup, tulis klaim singkat di issue lalu langsung buka PR kecil; jangan menunggu assignment karena 20 sampel tidak menunjukkan assignment formal.",
+    "Ikuti arah desain maintainer yang sudah tertulis di thread sebelum coding UI, misalnya pada #1087 toggle hanya saat zoom di atas 100% dan ditempatkan di kiri kontrol zoom sesuai comp argyleink, dan pada #244 tampilkan nama file/ekstensi sesuai mockup argyleink.",
+    "Sertakan rujukan eksplisit pada badan PR (Fixes/closes #nomor) dan tangkapan layar desktop/mobile seperti pola PR sukses #1362 dan #1353; PR #1160 dan #1132 juga dibuka beberapa hari setelah klaim/arah desain.",
+    "Periksa PR pesaing yang masih terbuka pada issue yang sama sebelum membuka PR baru, karena pada #593 PR #1362 menggantikan #1346/#1177 dan pada #244 PR #1353 menggantikan jalur #626.",
+    "Hindari mengambil isu lama berlabel CLI/libsquoosh dari sampel ini tanpa konfirmasi kebangkitan proyek: 14 sampel ditutup not_planned pada 2023-01-03 dengan pernyataan CLI/libsquoosh tidak lagi dipelihara aktif, termasuk klaim AshreneRoy pada #998 yang tidak menghasilkan PR."
+  ],
+  "caveats": [
+    "Sampel historis: seluruh penutupan sampel terjadi paling lambat 2023-04-12, sehingga laporan ini tidak membuktikan bahwa jalur yang sama masih dibuka untuk maintainer saat ini; teks penutupan #2023-01-03 hanya menyatakan web app dilanjutkan, sedangkan CLI/libsquoosh dihentikan pemeliharaannya.",
+    "Identifikasi core bersifat inferensial dari peran berulang sebagai pembuat issue, pengomentar pengarah, penutup timeline, dan merged_by (jakearchibald, argyleink, surma, kosamari, TimvdLippe, RReverser); keanggotaan resmi tidak diverifikasi melalui API membership.",
+    "Cross-reference lintas-repo menimbulkan noise yang dibaca secara semantik dan dikeluarkan: PR #148 pada #1084 berasal dari repo glTF-Transform (bukan PR Squoosh #148 milik jakearchibald), dan PR #37 pada #884 berasal dari repo lain oleh coderabbitai[bot] setelah issue tutup.",
+    "Pencarian label easy, beginner, beginner-friendly, good-first-issue, easy pickings, first-timers-only, dan starter sempat terkena HTTP 403 dan berakhir dengan total 0 setelah retry; hanya good first issue dan help wanted yang menghasilkan sampel.",
+    "PR #1075 untuk #1012 masih tercatat open pada respons API yang diambil, meskipun issue induknya sudah ditutup not_planned; status ini adalah status saat pengambilan data, bukan penilaian review isi PR."
+  ]
+}

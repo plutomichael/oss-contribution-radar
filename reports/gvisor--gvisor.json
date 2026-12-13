@@ -1,0 +1,159 @@
+{
+  "version": 4,
+  "repo": "gvisor/gvisor",
+  "sample_scope": "Search API per beginner label (repo:gvisor/gvisor is:issue is:closed, sort updated desc, pace 2.2s, retry 403 backoff): 'good first issue' total_count=52 (30 returned), 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0 after 403 retries, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0 after 403 retries. Union=30 labelled issues; no fallback to closed-overall because union >=8. Newest 20 by updated_at sampled and fully read (all comments paginated, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED paginated, current assignees, every cross-referenced PR under gvisor/gvisor fetched): 17961,17875,17056,16118,218,201,11504,7995,11203,11210,1005,5745,11372,8872,13179,11648,203,12755,12487,2370. Issue created 2019-04-18..2026-11-25, closed 2026-01-14..2026-12-08. Dates are the API's (synthetic/future-dated in this environment); ordering by updated desc skews to a 2026-11-05 bot triage sweep closing old implemented issues.",
+  "sampled_issue_numbers": [
+    17961,
+    17875,
+    17056,
+    16118,
+    218,
+    201,
+    11504,
+    7995,
+    11203,
+    11210,
+    1005,
+    5745,
+    11372,
+    8872,
+    13179,
+    11648,
+    203,
+    12755,
+    12487,
+    2370
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel adalah PR-first tanpa assignment yang bermakna: kontributor eksternal yang sukses biasanya berkomentar singkat menyatakan niat dengan rencana teknis spesifik (mis. sathvik8317 di #17961 menunjuk pkg/sentry/syscalls/linux/sys_thread.go dan ThreadGroupFromPIDFD, maheshrijal di #17875 menyebut fix siap beserta syscall test) lalu membuka PR sendiri yang kemudian merge, sering lewat cermin copybara-service[bot] (#12755, #1005, #11372, #2370) atau langsung oleh member (#17961 oleh milantracy, #17875/#17056 oleh member/reviewer). Assignment bukan gerbang: sebagian besar isu sukses tidak pernah di-assign (17961, 17875, 12755, 11372), assignment yang ada sering datang setelah PR (#16118 pada DhruvGoyal404, #1005 pada abdeltaehass setelah PR pertamanya ditutup tak-merge), basi (#203 assignee mrahatm sejak 2019 tetapi #12507 oleh 0xzre yang merge), atau dicabut setelah macet (#11648 XueSongTap di-unassign 2026-04-21, digantikan rexren-gif, lalu diselesaikan PR core/copybara #13077). '/assign' tidak berfungsi sebagai klaim di sampel: manojks1999 (#11504) dan mukesh-mahato (#7995) berkomentar '/assign' tanpa event ASSIGNED dan tanpa PR dari mereka. Kegagalan nyata adalah PR tak-merge dan core mengambil alih, bukan ditolak karena tak ada assignment: royalpinto007 (#8872) dan uzairnawaz (#11203) membuka PR yang ditutup unmerged, lalu isu ditutup bertahun kemudian oleh PR core orang lain; Amaindex (#13179) membuka PR test-only yang valid tetapi member milantracy mengirim fix inti sendiri (#13212) dan meminta Amaindex menahan PR-nya sebagai draft. Reporter-fix yang bukan klaim eksternal: Champ-Goblem (#12487, tanpa komentar, PR sendiri) dan DhruvGoyal404 (#16118, reporter sekaligus penulis PR) tidak dimasukkan ke successful_claims. Penutup senyap juga ada (gnix0 #7995, SamarthBagga #5745 merge tanpa komentar klaim) sehingga tidak dihitung sebagai claim.",
+  "how_take": {
+    "claim": "Klaim berbentuk komentar singkat 'Saya mau kerjakan ini' yang diperkuat rencana teknis konkret menaikkan respons member, bukan kata kunci khusus. Contoh sukses: sathvik8317 (#17961) memeriksa penyebab di master dan menyebut file/fungsi sebelum PR; maheshrijal (#17875) menyatakan fix+syscall test siap; pada isu lama/dormant pola yang berhasil adalah bertanya apakah masih dikerjakan orang (TanvirTian #17056 dijawab milantracy dengan langkah fix bot-assisted; 0xzre #2370 dijawab ayushr2 'Feel free to send a PR, no one is working on it right now'). Sebaliknya '/assign' saja tidak menghasilkan assignment atau PR (manojks1999 #11504, mukesh-mahato #7995, mayur-tolexo #11210 yang PR-nya akhirnya merge tanpa event assign).",
+    "assign": "Tidak ada assigner bot dan assignment bukan syarat. Timeline sampel menunjukkan assign jarang dan tidak stabil: milantracy meng-assign lalu langsung unassign dirinya dan meng-assign reporter colesbury di #17056, tetapi PR yang merge justru dari TanvirTian yang tak pernah di-assign; DhruvGoyal404 baru di-assign milantracy setelah PR #17115 dibuka (#16118); abdeltaehass baru di-assign shailend-g setelah PR #14176 ditutup tak-merge, lalu PR keduanya #14395 yang merge (#1005); XueSongTap di-assign pada #11648 tahun 2025, membuat hanya PR prasyarat bazel #11690 (closed unmerged), lalu di-unassign hampir setahun kemudian. Assignee basi tidak memblokir orang lain (#203).",
+    "pr": "PR adalah gerbang sebenarnya, dengan 'Fixes #N' serta test adalah bukti utama. PR eksternal yang diterima sering dicerminkan menjadi PR copybara-service[bot] kembar yang merge pada detik yang sama dan menutup isu (mis. Bingtagui404 #12758 -> copybara #12762; 0xzre #12507/#12426; Soundcreates #14083 -> #14088), jadi merged_by=copybara-service[bot] pada PR eksternal bukan indikator core self-merge bila author eksternal dan ada FUTURE_COPYBARA_INTEGRATE_REVIEW yang menautkan PR asalnya. Kegagalan umum: PR ditutup unmerged tanpa komentar penolakan eksplisit di thread isu (royalpinto007 #9369/#9370 dan CREVIOS #12787 pada #8872; uzairnawaz #12338/#12347 dan Haihan-Jiang #13270 pada #11203; Haihan-Jiang #13268 pada #11372 sebelum Soundcreates berhasil) dan core mengambil alih fix (#13179 oleh milantracy, #11203 akhirnya oleh tamird/copybara #15671, #11648 oleh copybara #13077).",
+    "close": "Close biasanya mengikuti detik merge PR resolusi oleh merger/copybara (sathvik8317, maheshrijal) atau commit copybara, tetapi 'closed' tidak selalu berarti PR eksternal baru saja merge: sapuan triage 2026-11-05 oleh milantracy (komentar bot Claude Code atas namanya) menutup isu lama yang sudah terimplementasi bertahun-tahun sebelumnya (#218 CLOCK_BOOTTIME via PR #563 2019, #201 via PR #427, #11504 via #11723) dengan alasan 'Closing as implemented'. Issue #8872 ditutup ayushr2 pada 2026-06-10 tanpa PR merge dari pengklaim mana pun di timeline. Jadi baca komentar penutup dan PR cross-reference, jangan anggap close = klaim sukses."
+  },
+  "successful_claims": [
+    {
+      "author_login": "sathvik8317",
+      "quote": "Hi, I'd like to work on this one if nobody has picked it up.",
+      "issue_number": 17961,
+      "issue_url": "https://github.com/gvisor/gvisor/issues/17961",
+      "pr_number": 18008,
+      "pr_url": "https://github.com/gvisor/gvisor/pull/18008"
+    },
+    {
+      "author_login": "maheshrijal",
+      "quote": "I'd like to work on this. I have a fix with syscall tests ready. Opening a PR shortly.",
+      "issue_number": 17875,
+      "issue_url": "https://github.com/gvisor/gvisor/issues/17875",
+      "pr_number": 17917,
+      "pr_url": "https://github.com/gvisor/gvisor/pull/17917"
+    },
+    {
+      "author_login": "TanvirTian",
+      "quote": "Since this issue has been inactive for about a week, would it be okay if I picked it up",
+      "issue_number": 17056,
+      "issue_url": "https://github.com/gvisor/gvisor/issues/17056",
+      "pr_number": 17857,
+      "pr_url": "https://github.com/gvisor/gvisor/pull/17857"
+    },
+    {
+      "author_login": "Bingtagui404",
+      "quote": "Hi, I'd like to take this one.",
+      "issue_number": 12755,
+      "issue_url": "https://github.com/gvisor/gvisor/issues/12755",
+      "pr_number": 12758,
+      "pr_url": "https://github.com/gvisor/gvisor/pull/12758"
+    },
+    {
+      "author_login": "abdeltaehass",
+      "quote": "I'd like to work on this.",
+      "issue_number": 1005,
+      "issue_url": "https://github.com/gvisor/gvisor/issues/1005",
+      "pr_number": 14395,
+      "pr_url": "https://github.com/gvisor/gvisor/pull/14395"
+    },
+    {
+      "author_login": "Soundcreates",
+      "quote": "I plan to investigate and fix the missing Debian changelog metadata for the runsc package.",
+      "issue_number": 11372,
+      "issue_url": "https://github.com/gvisor/gvisor/issues/11372",
+      "pr_number": 14083,
+      "pr_url": "https://github.com/gvisor/gvisor/pull/14083"
+    },
+    {
+      "author_login": "0xzre",
+      "quote": "Hi @fvoznika checking if I still can work on this",
+      "issue_number": 2370,
+      "issue_url": "https://github.com/gvisor/gvisor/issues/2370",
+      "pr_number": 12426,
+      "pr_url": "https://github.com/gvisor/gvisor/pull/12426"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "XueSongTap",
+      "quote": "Can I work on this ?",
+      "issue_number": 11648,
+      "issue_url": "https://github.com/gvisor/gvisor/issues/11648",
+      "outcome": "Di-assign milantracy, tetapi satu-satunya PR darinya (#11690 upgrade runtime-spec) closed unmerged sebagai prasyarat saja; di-unassign 2026-04-21 setelah ~1 tahun, diganti rexren-gif, isu akhirnya diselesaikan PR core/copybara #13077."
+    },
+    {
+      "author_login": "manojks1999",
+      "quote": "/assign",
+      "issue_number": 11504,
+      "issue_url": "https://github.com/gvisor/gvisor/issues/11504",
+      "outcome": "Tidak ada event ASSIGNED dan tidak ada PR dari penulis; '/assign' diabaikan. Isu diselesaikan PR stepancheg #11723 (tanpa klaim '/assign') dan ditutup triage 2026-11-05."
+    },
+    {
+      "author_login": "mukesh-mahato",
+      "quote": "/assign",
+      "issue_number": 7995,
+      "issue_url": "https://github.com/gvisor/gvisor/issues/7995",
+      "outcome": "Tidak ada event ASSIGNED dan tidak ada PR dari penulis. PR senyap gnix0 #12984 yang merge (lewat copybara #16083) menyelesaikan isu bertahun-tahun kemudian."
+    },
+    {
+      "author_login": "khareyash05",
+      "quote": "I was actually waiting to be assigned. Will start working",
+      "issue_number": 8872,
+      "issue_url": "https://github.com/gvisor/gvisor/issues/8872",
+      "outcome": "Reporter menunggu assignment yang tidak pernah datang; tidak ada PR dari reporter. PR royalpinto007 dan CREVIOS closed unmerged; isu ditutup ayushr2 2026-06-10 tanpa PR pengklaim yang merge di timeline."
+    },
+    {
+      "author_login": "royalpinto007",
+      "quote": "since this issue has been open for a long time and hasn't been worked on, I thought of contributing a PR to it.",
+      "issue_number": 8872,
+      "issue_url": "https://github.com/gvisor/gvisor/issues/8872",
+      "outcome": "Dua PR (#9369, #9370) sama-sama closed unmerged; tidak ada assignment. Upaya berikutnya CREVIOS #12787 juga closed unmerged pada hari yang sama dibuka."
+    },
+    {
+      "author_login": "uzairnawaz",
+      "quote": "Could we get this ticket assigned to us?",
+      "issue_number": 11203,
+      "issue_url": "https://github.com/gvisor/gvisor/issues/11203",
+      "outcome": "ayushr2 menjawab silakan kirim PR tanpa assignment; PR #12338/#12347 closed unmerged (kembar copybara #12360/#12465 juga unmerged). Isu akhirnya diselesaikan rangkaian PR tamird/copybara (#15671) hampir setahun kemudian."
+    },
+    {
+      "author_login": "alok1929",
+      "quote": "Hey I would like to work on this.",
+      "issue_number": 5745,
+      "issue_url": "https://github.com/gvisor/gvisor/issues/5745",
+      "outcome": "Diarahkan membaca tasks_sys.go tetapi tidak pernah membuka PR; isu diselesaikan PR senyap SamarthBagga #13609 pada 2026."
+    }
+  ],
+  "steps": [
+    "Klaim dengan komentar niat + rencana teknis spesifik (file/fungsi/target test yang sudah diperiksa di master, seperti pola sathvik8317 di #17961), bukan '/assign' — di sampel '/assign' tidak pernah memicu ASSIGNED (manojks1999 #11504, mukesh-mahato #7995). Untuk isu dormant, tanyakan dulu apakah masih dikerjakan (TanvirTian #17056, 0xzre #2370) dan sebutkan sudah berapa lama tak aktif.",
+    "Jangan menunggu assignment dan jangan menolak karena ada assignee lama: sampel menunjukkan assignee basi tidak memblokir (#203 mrahatm sejak 2019, PR 0xzre tetap merge) dan assignment sukses sering datang setelah PR dibuka (#16118, #1005). Kirim PR yang menautkan 'Fixes #N' dengan syscall/proc test yang relevan (test/syscalls/linux untuk syscall, pola tasks_sys.go untuk file /proc/sys seperti dibahas di #5745/#11210).",
+    "Sebelum PR besar, konfirmasi interpretasi ke member/reviewer aktif (milantracy, EtiennePerot, ayushr2 di sampel) bila ruang lingkup kabur: stepancheg (#11504) mengonfirmasi cara plumbing '--overlay2 size=' sebelum disetujui, sedangkan Amaindex (#13179) yang PR-nya hanya test diminta menahan draft karena member mengirim fix inti sendiri — PR test-only bisa diterima, tetapi jangan anggap itu menyelesaikan isu bila core mengambil fix-nya.",
+    "Harapkan alur Copybara: PR eksternal yang diterima lazim dicerminkan menjadi PR copybara-service[bot] kembar dengan body 'FUTURE_COPYBARA_INTEGRATE_REVIEW=<url PR asal>' yang merge dan menutup isu pada detik yang sama; jaga PR asal tetap dapat di-merge dan pantau kembarannya, jangan membuka PR duplikat kedua (royalpinto007 #9369/#9370 dan uzairnawaz #12338/#12347 sama-sama closed unmerged).",
+    "Bila hanya bisa membuka PR prasyarat (mis. upgrade dependency seperti XueSongTap #11690 pada #11648), nyatakan eksplisit bahwa itu prasyarat dan PR implementasi akan menyusul; tanpa tindak lanjut berbulan-bulan, assignee dapat dicabut dan isu diambil core (pattern #11648). Beri bump dengan temuan baru (pola 0xzre di #203), bukan sekadar 'masih berminat'."
+  ],
+  "caveats": [
+    "Sampel 'updated desc' miring ke sapuan triage bot 2026-11-05 (milantracy via Claude Code menutup #218, #201, #11504 yang sudah terimplementasi lama) dan isu sangat tua (2019) yang baru ditutup 2026; pola klaim kontemporer karena itu dibaca terutama dari thread 2025-2026 di sampel yang sama.",
+    "Label 'easy' dan 'help wanted' sempat 403 secondary rate-limit; setelah retry backoff keduanya mengembalikan total_count=0, jadi union 30 hanya dari 'good first issue' (52 total). Label lain diverifikasi 0 pada percobaan pertama.",
+    "Status core disimpulkan dari author_association (MEMBER untuk milantracy/EtiennePerot) dan perilaku merger/assigner; ayushr2 berasosiasi CONTRIBUTOR di sebagian komentar tetapi berperan sebagai reviewer/penutup, jadi klasifikasinya sebagai core bersifat perilaku, bukan endpoint collaborators.",
+    "Cross-reference lintas-repo dikecualikan sebagai bukti resolusi, mis. snyk-bot qsays/gvisor#1 pada #203/#201 dan goodfetch#111 pada #11210; hanya PR di bawah gvisor/gvisor yang dihitung.",
+    "merged_by=copybara-service[bot] pada PR eksternal (mis. #12758, #14395) tidak diperlakukan sebagai core self-merge karena author PR eksternal dan ada PR kembar copybara yang menautkan PR asal; sebaliknya PR yang author-nya copybara-service[bot] sendiri (mis. #13077 pada #11648, #15671 pada #11203) diperlakukan sebagai pengiriman core.",
+    "Reporter-fix tidak dihitung sebagai successful claim: Champ-Goblem #12487 (reporter=penulis PR, tanpa komentar) dan DhruvGoyal404 #16118 (reporter=penulis PR #17115). Silent PR winner tanpa komentar klaim (gnix0 #7995, SamarthBagga #5745) juga tidak dimasukkan ke successful_claims."
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "version": 4,
+  "repo": "winstonjs/winston",
+  "sample_scope": "Search API repo:winstonjs/winston is:issue is:closed sort=updated order=desc per label (pace 2.2s, retry 403/429): 'good first issue'=7 closed, 'help wanted'=11 closed, good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter semuanya 0. Union berlabel unik=15 (>=8 sehingga fallback 20 closed umum tidak dipakai; seluruh union dipakai karena hanya 15). Per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED (termasuk halaman lanjutan #1250), assignees, dan detail PR cross-reference repo ini; PR yang hanya disebut di komentar (#1373, #1579) diverifikasi terpisah.",
+  "sampled_issue_numbers": [
+    1544,
+    1250,
+    2018,
+    1567,
+    2091,
+    1494,
+    905,
+    1282,
+    1577,
+    921,
+    1464,
+    1457,
+    1370,
+    1191,
+    1304
+  ],
+  "confidence": "medium",
+  "narrative": "Dari 15 issue tertutup berlabel (7 'Good First Issue' + 11 'Help Wanted', overlap 3), pola dominan adalah PR langsung tanpa assignment: nol event ASSIGNED dan nol assignee pada seluruh timeline sampel, sementara penutupan/merge hampir selalu oleh core berulang DABH dan indexzero. Klaim komentar eksplisit langka dan tidak wajib — yang tercatat jelas hanya SerayaEryn di #1457 ('I'll take a look at this.' lalu PR #1463 merged dua hari kemudian), Pulkit0729 di #1494 ('Hi, I would like to work on this issue.' setelah DABH menyuruh memakai kembali kode PR lama #1507), dan reporter revik di #1370 yang mengomentari tautan PR-nya sendiri #1373 (merged DABH). Sisanya silent-PR: lutovich #905/#1352, drazisil #921/#1462, SerayaEryn #1464/#1480, kwiatkk1 #1567/#1723, debadutta98 #2091/#2226, szolnokit #1544/#2276, dan fearphage #2018/#2020 tidak pernah mengklaim di komentar issue sebelum PR. Keberhasilan non-core berbentuk irisan transport kecil yang opt-in: isLevelEnabled #1352, handleRejections #1462, console.warn levels #1373, bubbling warn #1463, tailrolling #1480, dokumentasi transport #1723, lazy File #2317, forceConsole #2276, guardrail Profiler #2226, dan unified handler tests #2020. Kegagalan dan kemacetan menonjol: #1544 hidup 2018-2024 dengan PR mohd-akram #1798/#2474 dan baybal #1835 yang tidak merged sebelum szolnokit #2276 menutupnya; PR pertama kwiatkk1 #1507 untuk #1494 tertutup tanpa merge pada 2019 dan baru selesai lewat Pulkit0729 #2317 pada 2023; PR bwesner #1909 untuk #1250 masih open sejak 2021. Core self-merge/resolver dikecualikan: indexzero #1250/#1346 dan #1577/#1579, ChrisAlderson (MEMBER) #1191/#1328 dan #1304/#1311, maverick1872 (MEMBER) #2091/#1989, serta wbt yang self-merge PR #2017 untuk #2018. Reporter-fix yang berhasil dan bukan self-merge hanya revik #1370/#1373. Bot hanya derau cross-reference (mis. coderabbitai[bot] pada #1567 tahun 2026), bukan resolver; #1282 ditutup reporter sendiri tanpa PR.",
+  "how_take": {
+    "claim": "Klaim, bila ada, berbentuk satu baris tanpa menunggu balasan assign: SerayaEryn 'I'll take a look at this.' di #1457 langsung diikuti PR #1463 pada hari yang sama; Pulkit0729 'Hi, I would like to work on this issue.' di #1494 sesudah DABH berkata 'Feel free to open a new PR and use code from that old PR'. Mayoritas resolver sukses tidak berkomentar klaim sama sekali — mereka langsung membuka PR (lutovich #1352, debadutta98 #2226, szolnokit #2276), jadi diam di issue bukan hambatan selama PR-nya kecil dan tertaut.",
+    "assign": "Jangan menunggu assignment: tidak ada satu pun event ASSIGNED pada 15 timeline sampel dan assignees akhir semuanya kosong. Di #1494 DABH justru mengundang PR baru yang memakai kode PR lama #1507 yang tertutup tanpa merge, bukan meng-assign kwiatkk1 ataupun Pulkit0729. Perlakukan label 'Help Wanted'/'Good First Issue' sebagai undangan membuka PR, bukan antre penugasan.",
+    "pr": "Jalur yang terbukti adalah PR kecil berjangka transport/logger dengan test case dan kata penutup eksplisit (Closes/Fixes #N): DABH menggabung #1463, #1480, #1723, #2317, #2276, #2020 dan #1373, indexzero menggabung #1462, maverick1872 menggabung #2226. Sebelum membuka PR, periksa cross-reference lama pada issue berumur (#1544 sudah punya #1798/#1835/#2474 yang gagal; #1250 punya #1909 yang stuck open sejak 2021) dan warisi kode PR tertutup bila DABH menyarankan, seperti #1507 ke #2317. PR besar/berulang tanpa desain opt-in yang disepakati di thread (#1544) tertunda bertahun-tahun.",
+    "close": "Merge dan close dilakukan core yang berbeda dari penulis PR non-core (DABH pada #1352/#1463/#1480/#1723/#2317/#2276/#2020/#1373, indexzero pada #1462, maverick1872 pada #2226), sering pada timestamp yang sama dengan merge PR penutup; DABH juga menutup manual dengan komentar penjelas (#1494 'Marking this issue as closed via #2317', #1544 'closing this since #2276 was released'). Issue bisa tertutup core tanpa PR newcomer sama sekali (#1250 oleh indexzero, #1577 oleh indexzero, #1191 oleh indexzero sesudah PR MEMBER ChrisAlderson) — pola itu dikecualikan dari klaim sukses. Harapkan jeda panjang: #2276 terbuka Feb 2023 baru merged Agu 2024, #2020 terbuka Jan 2022 baru merged Sep 2024."
+  },
+  "successful_claims": [
+    {
+      "author_login": "lutovich",
+      "quote": "Make logger expose functions to check if a particular level is enabled.",
+      "issue_number": 905,
+      "issue_url": "https://github.com/winstonjs/winston/issues/905",
+      "pr_number": 1352,
+      "pr_url": "https://github.com/winstonjs/winston/pull/1352"
+    },
+    {
+      "author_login": "drazisil",
+      "quote": "Hope this is a good starting point for someone. Leaving the WIP tag to indicate it shouldn't be merged without double-checking the testing.",
+      "issue_number": 921,
+      "issue_url": "https://github.com/winstonjs/winston/issues/921",
+      "pr_number": 1462,
+      "pr_url": "https://github.com/winstonjs/winston/pull/1462"
+    },
+    {
+      "author_login": "revik",
+      "quote": "Here is my try at a PR for this one",
+      "issue_number": 1370,
+      "issue_url": "https://github.com/winstonjs/winston/issues/1370",
+      "pr_number": 1373,
+      "pr_url": "https://github.com/winstonjs/winston/pull/1373"
+    },
+    {
+      "author_login": "SerayaEryn",
+      "quote": "I'll take a look at this.",
+      "issue_number": 1457,
+      "issue_url": "https://github.com/winstonjs/winston/issues/1457",
+      "pr_number": 1463,
+      "pr_url": "https://github.com/winstonjs/winston/pull/1463"
+    },
+    {
+      "author_login": "SerayaEryn",
+      "quote": "This fixes #1464. The log files are now rotated correctly.",
+      "issue_number": 1464,
+      "issue_url": "https://github.com/winstonjs/winston/issues/1464",
+      "pr_number": 1480,
+      "pr_url": "https://github.com/winstonjs/winston/pull/1480"
+    },
+    {
+      "author_login": "Pulkit0729",
+      "quote": "Hi, I would like to work on this issue.",
+      "issue_number": 1494,
+      "issue_url": "https://github.com/winstonjs/winston/issues/1494",
+      "pr_number": 2317,
+      "pr_url": "https://github.com/winstonjs/winston/pull/2317"
+    },
+    {
+      "author_login": "szolnokit",
+      "quote": "forceConsole (Boolean): when true, force transport to use console log/warn/error instead of write.",
+      "issue_number": 1544,
+      "issue_url": "https://github.com/winstonjs/winston/issues/1544",
+      "pr_number": 2276,
+      "pr_url": "https://github.com/winstonjs/winston/pull/2276"
+    },
+    {
+      "author_login": "kwiatkk1",
+      "quote": "#1567: document common transport options",
+      "issue_number": 1567,
+      "issue_url": "https://github.com/winstonjs/winston/issues/1567",
+      "pr_number": 1723,
+      "pr_url": "https://github.com/winstonjs/winston/pull/1723"
+    },
+    {
+      "author_login": "fearphage",
+      "quote": "I'm looking into it.",
+      "issue_number": 2018,
+      "issue_url": "https://github.com/winstonjs/winston/issues/2018",
+      "pr_number": 2020,
+      "pr_url": "https://github.com/winstonjs/winston/pull/2020"
+    },
+    {
+      "author_login": "debadutta98",
+      "quote": "Force the `Profiler` class to only accept an object which is an instance of `Logger`",
+      "issue_number": 2091,
+      "issue_url": "https://github.com/winstonjs/winston/issues/2091",
+      "pr_number": 2226,
+      "pr_url": "https://github.com/winstonjs/winston/pull/2226"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "kwiatkk1",
+      "quote": "Hi! As you marked this as \"good first issue\", I've tried to tackle this in #1507.",
+      "issue_number": 1494,
+      "issue_url": "https://github.com/winstonjs/winston/issues/1494",
+      "outcome": "PR #1507 ditutup 2019-02-26 tanpa merge setelah review DABH; issue #1494 baru selesai 2023 lewat PR Pulkit0729 #2317 (kwiatkk1 kemudian sukses di issue lain #1567 via #1723)."
+    },
+    {
+      "author_login": "mohd-akram",
+      "quote": "I've opened a PR with a very simple fix that should resolve this, try it out.",
+      "issue_number": 1544,
+      "issue_url": "https://github.com/winstonjs/winston/issues/1544",
+      "outcome": "PR #2474 ditutup 2024-08-10 tanpa merge, dua hari setelah issue ditutup via szolnokit #2276; upaya sebelumnya PR #1798 (2020) juga tertutup tanpa merge."
+    },
+    {
+      "author_login": "baybal",
+      "quote": "Please check on my proposal solving this in #1836",
+      "issue_number": 1544,
+      "issue_url": "https://github.com/winstonjs/winston/issues/1544",
+      "outcome": "PR #1835 masih open sejak 2020-08-13 dan tidak pernah merged; issue akhirnya ditutup via #2276 (forceConsole), bukan #1835/#1836."
+    },
+    {
+      "author_login": "aanandharajangamuthu",
+      "quote": "Arrow function - to bind correct 'this' context",
+      "issue_number": 1577,
+      "issue_url": "https://github.com/winstonjs/winston/issues/1577",
+      "outcome": "PR #1581 ditutup tanpa merge pada hari yang sama (2019-01-29); issue ditutup core indexzero lewat PR self-merge #1579, sehingga upaya non-core ini gagal."
+    },
+    {
+      "author_login": "bwesner",
+      "quote": "Addresses frustrations described in https://github.com/winstonjs/winston/issues/1250",
+      "issue_number": 1250,
+      "issue_url": "https://github.com/winstonjs/winston/issues/1250",
+      "outcome": "PR #1909 'Flushable http transport' masih open sejak 2021-04-22 (stuck, tidak merged); issue #1250 sendiri sudah ditutup core indexzero via #1346 pada 2018 dan thread komentarnya terus berjalan sampai 2025."
+    },
+    {
+      "author_login": "paul-uz",
+      "quote": "Yup, I'll try and do a PR to update the docs.",
+      "issue_number": 1250,
+      "issue_url": "https://github.com/winstonjs/winston/issues/1250",
+      "outcome": "Tidak ada PR paul-uz pada cross-reference timeline #1250 sampai komentar terakhir yang diambil (2025); janji PR dokumentasi 2024 setelah undangan DABH tidak berujung PR yang terverifikasi di sampel."
+    }
+  ],
+  "steps": [
+    "Langsung buka PR kecil tanpa menunggu assign — sampel ini nol ASSIGNED; bila mau berkomentar klaim, cukup satu baris seperti SerayaEryn di #1457, lalu tautkan PR pada hari yang sama.",
+    "Pilih irisan transport opt-in yang terbukti digabung DABH/indexzero: tambah satu opsi kecil (pola forceConsole #2276, lazy #2317, eol/bubbling warn #1463) pada transport terkait beserta test case-nya, dan tutup PR dengan Closes/Fixes #N yang eksplisit.",
+    "Sebelum menulis kode, baca seluruh cross-reference issue (termasuk PR tertutup tanpa merge) — di #1494 DABH secara eksplisit menyuruh memakai kembali kode #1507; di #1544 tiga PR pendahulu gagal karena arah perilakunya diperdebatkan bertahun-tahun di thread.",
+    "Bila PR adalah upaya kedua, sebutkan di komentar issue apa yang berubah dari PR gagal sebelumnya dan minta review DABH/indexzero; bukti #1494 menunjukkan revive semacam itu yang akhirnya merged, sedangkan PR duplikat diam-diam (#2474 dua hari setelah #2276 merged) tertutup tanpa merge.",
+    "Siapkan iterasi panjang: PR pemenang di sampel ini menunggu 10 bulan (#2226), 18 bulan (#2276), sampai 32 bulan (#2020) antara dibuka dan merged — jangan membuka PR tandingan baru sebagai jalan pintas, melainkan perbarui PR yang ada dengan komentar penutup yang merujuk issue."
+  ],
+  "caveats": [
+    "Sampel hanya 15 issue karena union tertutup berlabel beginner di repo ini memang 15 (bukan ~20); tujuh label lain yang dicari menghasilkan 0 tertutup, sehingga tidak ada fallback closed umum.",
+    "Klasifikasi 'core' disimpulkan dari author_association MEMBER/CONTRIBUTOR dan peran berulang indexzero/DABH sebagai merger/closer di timeline, bukan dari daftar member resmi; DABH berasosiasi CONTRIBUTOR di API tetapi menggabung/menutup hampir semua resolusi sampel sehingga diperlakukan sebagai core resolver dan self-merge-nya (#1555) tidak dihitung.",
+    "Cross-reference timeline memuat PR dari repo/fork lain yang fetch-nya 404 di repo ini (mis. #151, #11, #4360 pada beberapa issue) — nomor-nomor itu dikeluarkan dari bukti PR; sebaliknya PR #1373 (revik) tidak muncul sebagai cross-reference timeline karena body PR kosong, dan diverifikasi terpisah lewat tautan komentar issue #1370.",
+    "Sebagian besar issue sampel adalah issue lama 2016-2019 yang baru tertutup 2018-2024; urutan updated-desc didorong komentar/cross-reference susulan (mis. #1250 masih dikomentari sampai 2025, #1567 kena cross-reference coderabbitai[bot] 2026), jadi sampel tidak mewakili kohort beginner saat ini.",
+    "Beberapa 'keberhasilan' adalah silent-PR tanpa komentar klaim di issue (quote diambil dari body/judul PR-nya), dan #921/#2018 PR pemenangnya berstatus WIP/stuck lama sebelum merged — quote membuktikan kepenulisan PR, bukan janji klaim."
+  ]
+}

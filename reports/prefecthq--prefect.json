@@ -1,0 +1,295 @@
+{
+  "version": 4,
+  "repo": "PrefectHQ/prefect",
+  "sample_scope": "20 issue closed berlabel 'good first issue' terbaru berdasarkan updated desc dari Search API (label lain yang dicari: good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted — hanya 'good first issue' yang menghasilkan item; total_count label itu 251, sampel memakai 20 pertama per_page=30 lalu diambil 20). Bukan fallback closed overall karena labelled >=8.",
+  "sampled_issue_numbers": [
+    19317,
+    18393,
+    11287,
+    20980,
+    19483,
+    18865,
+    19418,
+    15963,
+    20228,
+    20732,
+    18664,
+    20883,
+    9245,
+    20599,
+    9392,
+    9408,
+    14150,
+    9219,
+    7367,
+    6644
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan: assignment hampir tidak dipakai pada gelombang terbaru — dari 20 issue, timeline hanya menunjukkan assignment pada #9245 (anudeepadi 2023, lalu di-unassign 2026), #9392 (zmwaris1 lalu raffifu 2023) dan #20599 (Kulkarnivaishnavi473, diminta eksplisit 'Could you please assign it to me?' lalu di-assign desertaxle). Sebagian besar penutupan terbaru adalah akibat gelombang pelabelan massal: zzstoatzz memberi label 'pyladies-amsterdam' pada 2026-02-19 dan 'good first issue' pada 2026-02-28 ke banyak issue lama (#11287, #15963, #18393, #18865, #19317, #19418, #19483, #20228, #20599, #20732), sehingga 'newest updated' didominasi issue lama yang hidup lagi pada Feb–Mar 2026, bukan issue baru. Klaim yang berhasil biasanya berupa komentar pendek satu baris ('I'd like to work on this...') lalu PR dibuka pada hari yang sama / besoknya dan dimerge core (desertaxle/zzstoatzz) dalam 1–10 hari, atau bahkan tanpa komentar sama sekali — PR itu sendiri berfungsi sebagai klaim (mis. #15963/audreydng, #18664/priya-gitTest, #18865/Sagargupta16, #20732/giulio-leone). Balapan/duplikasi sangat sering: pada #20732 ashwanth0110 mengklaim tetapi giulio-leone yang PR-nya dimerge; pada #20980 dan #18393 wavebyrd membuka PR yang sama isinya setelah PR lain sudah ada; pada #19483 tiga kontributor berbeda (cluster2600, h1whelan, Br1an67) mengerjakan command yang sama. PR eksternal yang kalah balapan ditutup tanpa merge, dan core beberapa kali mengambil alih implementasi eksternal lalu memergenya sebagai PR core sendiri dengan catatan 'Supersedes #...' (#18393: zzstoatzz #21175 menggantikan wavebyrd #21121; #19483: zzstoatzz #20967 menggantikan h1whelan #20904) — jadi PR eksternal yang 'berhasil secara isi' tetap tercatat unmerged. Bot tercatat: devin-ai-integration[bot] membuat issue umbrella #19483 dan PR #19484 yang dimerge serta #19488/#20751 yang ditutup tanpa merge; akun 'ghost' pada #21021 juga ditutup tanpa merge. Lima dari 20 issue ditutup core tanpa PR eksternal yang dimerge karena sudah obsolete/sudah teratasi di tempat lain: #6644 (diatasi schedule slugs), #7367 (method dihapus), #9219 (digantikan Helm chart prefect-worker), #9392 (sudah di prefect-docker), #14150 (core menolak scope Firestore di prefect-gcp, merekomendasikan package prefect-firebase terpisah) — label good-first-issue pada issue semacam ini tidak berarti issue tersebut masih bisa dikerjakan. Reporter-fix juga ada: pada #9408 reporter mujahidfa sendiri membuka PR #9825 pada 2023 yang ditutup tanpa merge dan baru benar-benar selesai 2026 lewat PR dokumentasi #20385. #19483 adalah pola khusus umbrella-task: maintainer secara eksplisit menulis 'just claim it in a comment here and open the PR' dan 'no need to create a child issue', PR memakai 'Related to/part of #19483' bukan 'Closes', dan issue ditutup hanya setelah PR core terakhir (#20987) dimerge.",
+  "how_take": {
+    "claim": "Tidak wajib dan tidak ada perintah claim khusus. Praktik dominan: komentar singkat 'I'd like to work on this...' / 'Working on ... — PR at #...' pada issue, atau langsung membuka PR yang men-cross-reference issue (PR berfungsi sebagai klaim). Pada umbrella #19483 maintainer menulis eksplisit: 'just claim it in a comment here and open the PR' dan 'no need to create a child issue'. Klaim tidak mengunci issue — kontributor lain tetap bisa membuka PR yang sama dan yang dimerge duluan yang menang (kasus #20732, #20980, #19483).",
+    "assign": "Hanya bila diminta eksplisit. Contoh terbaru: Kulkarnivaishnavi473 pada #20599 bertanya 'Could you please assign it to me?' dan desertaxle meng-assign-nya pada hari yang sama. Assignment historis 2023 (#9245 ke anudeepadi, #9392 ke zmwaris1→raffifu) tidak menjamin penyelesaian — keduanya akhirnya di-unassign/stuck dan issue ditutup tanpa PR dari assignee. Pada sebagian besar sampel terbaru assignees kosong sepanjang proses.",
+    "pr": "Buka satu PR ter-scope sempit yang menyebut issue-nya ('Closes #N' untuk issue tunggal; 'Related to/part of #19483' untuk umbrella, jangan 'Closes' kecuali menyelesaikan seluruh umbrella). Ikuti pola kode yang sudah ada yang ditunjuk issue/PR template (mis. untuk CLI --output json ikuti flow-run ls/deployment ls: flag --output/-o, orjson.dumps OPT_INDENT_2 + soft_wrap=True, Rich table tetap default, test untuk mode json dan format invalid). Isi checklist PR template Prefect (referensi issue, unit test bila menambah fungsi, docstring). Merge dilakukan maintainer (desertaxle/zzstoatzz), bukan self-merge untuk kontributor eksternal.",
+    "close": "Issue tertutup otomatis/manual oleh maintainer saat PR yang me-merge menyebut closes-nya; contoh #19317 sempat ditutup oleh satu PR (#21142) lalu di-reopen desertaxle karena fix lengkapnya (#21035) belum masuk, baru ditutup permanen setelah #21035 dimerge. Penutupan tanpa PR juga umum untuk issue obsolete: maintainer menutup dengan komentar penjelasan (sudah teratasi di fitur lain/repo lain, atau scope ditolak) seperti #6644, #7367, #9219, #9392, #14150."
+  },
+  "successful_claims": [
+    {
+      "author_login": "ihabshea",
+      "quote": "This adds a `shell` parameter (defaults to `False`)",
+      "issue_number": 11287,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/11287",
+      "pr_number": 21130,
+      "pr_url": "https://github.com/PrefectHQ/prefect/pull/21130"
+    },
+    {
+      "author_login": "audreydng",
+      "quote": "Fixes #15963",
+      "issue_number": 15963,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/15963",
+      "pr_number": 20909,
+      "pr_url": "https://github.com/PrefectHQ/prefect/pull/20909"
+    },
+    {
+      "author_login": "Sagargupta16",
+      "quote": "Closes #18865",
+      "issue_number": 18865,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/18865",
+      "pr_number": 20956,
+      "pr_url": "https://github.com/PrefectHQ/prefect/pull/20956"
+    },
+    {
+      "author_login": "Br1an67",
+      "quote": "I'd like to work on this.",
+      "issue_number": 19317,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/19317",
+      "pr_number": 21035,
+      "pr_url": "https://github.com/PrefectHQ/prefect/pull/21035"
+    },
+    {
+      "author_login": "HemantDhaker12",
+      "quote": "Hi! I'm new to contributing to Prefect and would like to work on this issue if it's available.",
+      "issue_number": 19317,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/19317",
+      "pr_number": 21142,
+      "pr_url": "https://github.com/PrefectHQ/prefect/pull/21142"
+    },
+    {
+      "author_login": "toroleapinc",
+      "quote": "Closes #19418",
+      "issue_number": 19418,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/19418",
+      "pr_number": 20935,
+      "pr_url": "https://github.com/PrefectHQ/prefect/pull/20935"
+    },
+    {
+      "author_login": "xeniumcode",
+      "quote": "closes part of https://github.com/PrefectHQ/prefect/issues/19483",
+      "issue_number": 19483,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/19483",
+      "pr_number": 20192,
+      "pr_url": "https://github.com/PrefectHQ/prefect/pull/20192"
+    },
+    {
+      "author_login": "Br1an67",
+      "quote": "I'd like to work on `flow ls`. Added `--output json`/`-o json` following the existing pattern from `flow-run ls` and `deployment ls`.",
+      "issue_number": 19483,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/19483",
+      "pr_number": 20907,
+      "pr_url": "https://github.com/PrefectHQ/prefect/pull/20907"
+    },
+    {
+      "author_login": "jellyfish0316",
+      "quote": "Working on `prefect server services ls` for --output json support.",
+      "issue_number": 19483,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/19483",
+      "pr_number": 20983,
+      "pr_url": "https://github.com/PrefectHQ/prefect/pull/20983"
+    },
+    {
+      "author_login": "Br1an67",
+      "quote": "I'd like to work on this. Replace the `rich.Panel` border with a plain `Syntax` block so the example code can be copy-pasted directly from the terminal.",
+      "issue_number": 20228,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/20228",
+      "pr_number": 20906,
+      "pr_url": "https://github.com/PrefectHQ/prefect/pull/20906"
+    },
+    {
+      "author_login": "giulio-leone",
+      "quote": "Fixes #20732",
+      "issue_number": 20732,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/20732",
+      "pr_number": 20903,
+      "pr_url": "https://github.com/PrefectHQ/prefect/pull/20903"
+    },
+    {
+      "author_login": "priya-gitTest",
+      "quote": "Closes #18664",
+      "issue_number": 18664,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/18664",
+      "pr_number": 20896,
+      "pr_url": "https://github.com/PrefectHQ/prefect/pull/20896"
+    },
+    {
+      "author_login": "Aroool",
+      "quote": "Hi! I’d like to take this issue and open a PR.",
+      "issue_number": 20883,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/20883",
+      "pr_number": 20899,
+      "pr_url": "https://github.com/PrefectHQ/prefect/pull/20899"
+    },
+    {
+      "author_login": "veeceey",
+      "quote": "Fixes #9245",
+      "issue_number": 9245,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/9245",
+      "pr_number": 20594,
+      "pr_url": "https://github.com/PrefectHQ/prefect/pull/20594"
+    },
+    {
+      "author_login": "Kulkarnivaishnavi473",
+      "quote": "Hi! I’d like to work on this issue. Is it still available? Could you please assign it to me?",
+      "issue_number": 20599,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/20599",
+      "pr_number": 20623,
+      "pr_url": "https://github.com/PrefectHQ/prefect/pull/20623"
+    },
+    {
+      "author_login": "Rodrigorm33",
+      "quote": "closes #9408",
+      "issue_number": 9408,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/9408",
+      "pr_number": 20385,
+      "pr_url": "https://github.com/PrefectHQ/prefect/pull/20385"
+    },
+    {
+      "author_login": "VittoriaLanzo",
+      "quote": "Resolves #20980.",
+      "issue_number": 20980,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/20980",
+      "pr_number": 21004,
+      "pr_url": "https://github.com/PrefectHQ/prefect/pull/21004"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "wavebyrd",
+      "quote": "Adds `stream_progress_to` parameter to `DockerImage` class",
+      "issue_number": 18393,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/18393",
+      "outcome": "PR #21121 ditutup tanpa merge; digantikan PR core #21175 oleh zzstoatzz yang menyebut 'Supersedes #21121 by @wavebyrd'"
+    },
+    {
+      "author_login": "wavebyrd",
+      "quote": "Adds `--no-create-pool-if-not-found` flag to `prefect worker start` command",
+      "issue_number": 20980,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/20980",
+      "outcome": "PR #21120 ditutup tanpa merge setelah PR #21004 oleh VittoriaLanzo dimerge lebih dulu"
+    },
+    {
+      "author_login": "ghost",
+      "quote": "Closes #11287",
+      "issue_number": 11287,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/11287",
+      "outcome": "PR #21021 ditutup tanpa merge; solusi kemudian dimerge lewat PR #21130 oleh ihabshea dengan pendekatan shell:true"
+    },
+    {
+      "author_login": "devin-ai-integration[bot]",
+      "quote": "Closes https://github.com/PrefectHQ/prefect/issues/18393",
+      "issue_number": 18393,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/18393",
+      "outcome": "PR bot #20751 ditutup tanpa merge (default streaming ke stdout ditolak arahnya); hasil akhir dimerge core zzstoatzz #21175"
+    },
+    {
+      "author_login": "ehab20011",
+      "quote": "I’ll add a YAML example to the Bitbucket docs showing how to pull code using a prefect.yaml deployment with pull_with_block",
+      "issue_number": 19418,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/19418",
+      "outcome": "Klaim komentar lalu PR #19575 ditutup tanpa merge 2025-12-31; contoh YAML akhirnya dimerge lewat PR #20935 oleh toroleapinc"
+    },
+    {
+      "author_login": "ashwanth0110",
+      "quote": "I'd be happy to submit a PR to fix this. Is this issue still available to work on?",
+      "issue_number": 20732,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/20732",
+      "outcome": "Klaim/konfirmasi komentar tanpa PR dari dirinya; PR #20903 oleh giulio-leone (silent, tanpa klaim) yang dimerge"
+    },
+    {
+      "author_login": "anudeepadi",
+      "quote": "@zanieb @jamiezieziula Can I work on this?",
+      "issue_number": 9245,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/9245",
+      "outcome": "Di-assign 2023-07-15 oleh jawnsy, mengklaim sudah mengimplementasikan, tanpa PR cross-reference; di-unassign 2026-02-10 dan PR #20594 oleh veeceey yang dimerge"
+    },
+    {
+      "author_login": "vietnguyengit",
+      "quote": "I want to start my first contribution to your codebase, maybe start with this one first",
+      "issue_number": 7367,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/7367",
+      "outcome": "Bertanya cara assign diri sendiri, tanpa PR; issue ditutup core 2026-02-04 karena method yang disebut sudah tidak ada"
+    },
+    {
+      "author_login": "raffifu",
+      "quote": "Hii, i'm new on prefect community. Can i work on this issue?",
+      "issue_number": 9392,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/9392",
+      "outcome": "Di-assign 2023-09-14, stuck di setup dev environment (docker-py), tanpa PR di repo ini; issue ditutup core karena sudah teratasi di prefect-docker"
+    },
+    {
+      "author_login": "mujahidfa",
+      "quote": "Implemented in #9825. @desertaxle @madkinsz and maintainers, appreciate your PR review, thanks!",
+      "issue_number": 9408,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/9408",
+      "outcome": "Reporter-fix: PR #9825 oleh reporter sendiri ditutup tanpa merge 2023-08-26 dan sempat ditanyakan lagi 2025; penutupan 2026 lewat PR docs #20385 oleh Rodrigorm33"
+    },
+    {
+      "author_login": "uzairabid1",
+      "quote": "I'm interested to work for this issue!",
+      "issue_number": 14150,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/14150",
+      "outcome": "Klaim komentar 2024 tanpa PR darinya; PR #20543 oleh ritwiktiwari juga ditutup tanpa merge dan core menutup issue dengan rekomendasi package prefect-firebase terpisah"
+    },
+    {
+      "author_login": "cluster2600",
+      "quote": "Related to #19483 (checks off `flow ls` from the list)",
+      "issue_number": 19483,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/19483",
+      "outcome": "Tiga PR #20753/#20754/#20755 ditutup tanpa merge 2026-02-24; scope yang sama kemudian dimerge via Br1an67 #20907 dan core zzstoatzz #20967"
+    },
+    {
+      "author_login": "h1whelan",
+      "quote": "Working on `flow ls`, `work-pool ls`, `task-run ls`, and `concurrency-limit ls` — PR at #20904",
+      "issue_number": 19483,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/19483",
+      "outcome": "Klaim komentar untuk empat command, PR #20904 ditutup tanpa merge; zzstoatzz membuka #20967 'Supersedes #20904' dan memergenya sendiri sebagai core"
+    },
+    {
+      "author_login": "JiwaniZakir",
+      "quote": "Investigating this now, should have a patch shortly.",
+      "issue_number": 19317,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/19317",
+      "outcome": "Komentar investigasi tanpa PR cross-reference; fix dimerge lewat PR #21035/#21142 oleh kontributor lain"
+    },
+    {
+      "author_login": "Kulkarnivaishnavi473",
+      "quote": "Hi! I’d like to work on this issue if it’s still available.",
+      "issue_number": 9245,
+      "issue_url": "https://github.com/PrefectHQ/prefect/issues/9245",
+      "outcome": "Klaim komentar 2026-02-12 pada #9245 tanpa PR pada issue itu (orang yang sama berhasil di #20599 setelah di-assign)"
+    }
+  ],
+  "steps": [
+    "Cek timeline issue sebelum mulai: cari komentar klaim terbaru, assignee aktif, dan PR cross-reference yang masih open pada issue itu — balapan adalah pola berulang di repo ini (#20732, #20980, #19483), dan PR yang kalah ditutup tanpa merge meski isinya benar. Untuk umbrella #19483, pilih SATU command yang belum ter-centang di checklist issue dan sebutkan command itu di komentar klaim.",
+    "Tulis komentar klaim satu-dua kalimat yang menyebut potongan scope yang akan dikerjakan (pola yang benar-benar muncul: Br1an67 'I'd like to work on `flow ls`...', jellyfish0316 'Working on `prefect server services ls`...'), lalu langsung buka PR-nya — klaim tanpa PR berhari-hari tidak menahan kontributor lain (ashwanth0110 di #20732, JiwaniZakir di #19317). Minta assignment hanya bila perlu, dengan kalimat eksplisit seperti pada #20599.",
+    "Untuk pekerjaan CLI --output json (jalur good-first-issue paling aktif dari umbrella #19483): tiru persis pola di src/prefect/cli/flow_run.py dan deployment.py — opsi --output/-o yang hanya menerima 'json', serialisasi orjson.dumps(..., option=orjson.OPT_INDENT_2), print dengan soft_wrap=True agar tidak merusak stream JSON untuk jq, kembalikan [] untuk hasil kosong, dan error jelas untuk format lain; pertahankan output Rich/table sebagai default. Tambahkan test di tests/cli/test_<command>.py untuk mode panjang, mode pendek -o, hasil kosong, dan format invalid.",
+    "Untuk docs/integrasi (jalur #18865, #19418, #15963, #9408): ubah file .mdx yang ditunjuk issue (atau docstring client di src/prefect/client/orchestration.py untuk perilaku limit server PREFECT_API_DEFAULT_LIMIT), dan tulis PR dengan 'Closes #N' — PR docs semacam ini yang paling cepat dimerge (sebagian besar <2 hari pada gelombang Feb–Mar 2026).",
+    "Verifikasi lokal dengan perintah yang dipakai PR yang dimerge di repo ini, misalnya 'uv run pytest tests/cli/test_block.py -k \"<nama test json>\"' dan 'uv run ruff check src/prefect/cli/<file> tests/cli/test_<file>.py' (tercantum verbatim di PR #20981–#20987); untuk perubahan di src/integrations/<nama>/ (prefect-dbt, prefect-ray) jalankan test suite integrasi tersebut, bukan suite CLI.",
+    "Tulis deskripsi PR mengikuti checklist template Prefect yang terlihat di PR awal kontributor (referensi issue dengan Closes/Related to, summary perubahan per file, test plan yang benar-benar dijalankan) — PR #20967 menunjukkan core bisa mengambil alih dan me-rebase PR eksternal yang lambat dengan label 'Supersedes #...', jadi PR yang rapi dan cepat direspons review jauh lebih aman daripada PR yang dibiarkan berhari-hari."
+  ],
+  "caveats": [
+    "Sampel bias gelombang: 'newest updated desc' menyaring 20 issue yang kebetulan hidup lagi pada Feb–Mar 2026 karena pelabelan massal zzstoatzz (label pyladies-amsterdam 2026-02-19, good first issue 2026-02-28) dan merge beruntun; pola claim→PR→merge dalam hitungan hari pada sampel ini tidak otomatis berlaku untuk issue good-first-issue di luar gelombang tersebut.",
+    "Lima dari 20 issue (#6644, #7367, #9219, #9392, #14150) ditutup core tanpa PR karena obsolete/sudah teratasi/scope ditolak — membaca label good-first-issue saja tanpa membaca komentar penutup core akan menyesatkan untuk issue sejenis di masa depan.",
+    "PR core yang me-rebase pekerjaan eksternal (zzstoatzz #21175, #20967) sengaja dikeluarkan dari successful_claims sesuai instruksi exclude core self-merges/core resolvers, sehingga keberhasilan wavebyrd/h1whelan tampak sebagai kegagalan padahal isinya dipakai; hal yang sama berlaku untuk devin-ai-integration[bot] pada #19483 kecuali #19484 yang dimerge.",
+    "Sebagian successful_claims penulisannya silent (tanpa komentar klaim di issue); untuk entri itu quote diambil verbatim dari badan PR (kalimat Closes/Fixes/Related), bukan dari komentar klaim, karena memang tidak ada komentar klaimnya.",
+    "Timeline yang dibaca dibatasi per_page=100 untuk comments dan timeline per issue; issue dengan komentar sangat banyak di luar sampel ini bisa memiliki klaim tambahan yang tidak teramati di sini."
+  ]
+}

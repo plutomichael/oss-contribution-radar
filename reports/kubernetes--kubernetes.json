@@ -1,0 +1,203 @@
+{
+  "version": 4,
+  "repo": "kubernetes/kubernetes",
+  "sample_scope": "beginner_labelled_closed",
+  "sampled_issue_numbers": [
+    95911,
+    136114,
+    144319,
+    138679,
+    135058,
+    137968,
+    141786,
+    128320,
+    132954,
+    142942,
+    116123,
+    109703,
+    112734,
+    125020,
+    109839,
+    109717,
+    80177,
+    49673,
+    49384,
+    46123
+  ],
+  "confidence": "medium",
+  "narrative": "Sampel adalah 20 issue closed terbaru (sort updated desc) dari union pencarian per label pemula: good first issue menghasilkan 192 closed dan help wanted 759 closed, label good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter masing-masing 0, sehingga 39 issue distinct terambil dari 20 teratas per label yang berlabel dan tidak memakai fallback all_closed_issues. Karena sort updated desc, ke-20 sampel seluruhnya berlabel help wanted dan hanya #109717 yang juga berlabel good first issue, jadi sampel ini berat ke issue help-wanted SIG/failing-test, bukan khusus pemula. Pola dominan bukan klaim eksklusif yang rapi: perintah Prow /assign bersifat non-eksklusif dan beberapa orang dapat ter-assign bersamaan (#135058 menerima vishalanarase, ranibharti385, voidssx1 dalam rentang April-Mei 2026; tracker #109717 menumpuk sampai batas 10 assignee), assignee yang diam berbulan-bulan kemudian ditagih dan di-unassign oleh maintainer (harche pada #136114, #141786, #109703), dan banyak penutupan tidak dilakukan claimant melainkan bot lifecycle, duplikasi, kesimpulan sudah diperbaiki, fix di repo lain, atau auto-close Prow tepat saat PR berlabel Fixes merged tanpa klaim sebelumnya di issue (#125020 oleh Dricmoy, #109839 oleh qflen, #141786 oleh krishhna24). Klaim yang berhasil umumnya sempit dan berbasis file/subtask dengan PR merged oleh Tide (merged_by bot), sedangkan kegagalan berulang berupa PR pertama ditutup tanpa merge lalu orang lain menyelesaikan (#128320, #109703, #138679), investigasi yang mundur karena tidak terduplikasi di versi sekarang (#137968), atau claim tanpa PR (#141786, #135058). Triag SIG terlihat eksplisit lewat /triage accepted, /sig, /help yang memberi label help wanted, dan label good-first-issue yang dipasang lalu dicabut ketika issue sudah ditangani (#135058).",
+  "how_take": {
+    "claim": "Sinyal ambil adalah komentar /assign atau formulir setara seperti \"I'd like to take this on\" dan, pada era lama, cukup komentar bahwa Anda akan membuka PR: pada #49673 ixdy menyatakan tidak dapat meng-assign non-org member sehingga komentar pci dicukupkan, dan PR pci #50398 yang mereferensikan nomor issue kemudian merged. Beberapa kontributor juga langsung membuka PR tanpa klaim di issue (#142942 oleh divyanshuprakas-h; TheMarvelFan baru bertanya apakah boleh mengambil). /help dari maintainer memberi label help wanted (#95911, #136114, #142942) dan /good-first-issue menandai kelayakan pemula (#109717 oleh ffromani, #135058 oleh pohly, lalu dicabut ketika sudah ada yang menangani).",
+    "assign": "Prow (k8s-ci-robot/kubernetes-prow[bot]) mengeksekusi /assign dan mencatat event ASSIGNED, tetapi assignment tidak eksklusif: #135058 menampung tiga assignee sekaligus dan #109717 sampai ditolak karena batas 10 assignee. Maintainer juga dapat meng-assign orang lain, misalnya harche meng-assign aarav-pathak pada #137968 dan rexagod meng-assign tico88612 pada #112734. Bila bot menolak /assign karena pemohon bukan member/collaborator/komentator atau slot penuh (#109717: cs15mi504, rohitkbc, harishankarr7, iho, PKNaveen), jalur yang tersisa adalah komentar klaim yang spesifik plus PR. Assignee yang tidak merespons check-in dapat di-unassign maintainer: ArangoGutierrez pada #136114 setelah 150 hari, hiepnnguyentcu pada #141786 setelah check-in 2026-09-14, bouaouda-achraf pada #109703 setelah 777 hari.",
+    "pr": "PR yang menyelesaikan umumnya membawa Fixes #<issue> di template sehingga Prow menutup issue tepat sedetik setelah merge: #125020 ditutup pada timestamp merge #140135, #109839 pada merge #138507, #132954 pada merge #142561. Merge dilakukan Tide sehingga merged_by tercatat kubernetes-prow[bot] atau k8s-ci-robot, bukan penulis. Untuk test/conformance, urutan wajibnya bertahap: e2e biasa dulu, promosi ke conformance setelah stabil di CI, sebagaimana diingatkan BenTheElder pada #132954 dan dijadwalkan ulang danwinship setelah code freeze 1.34. PR dapat juga berada di repo lain untuk issue kubernetes/kubernetes: yashwanthkumarsuruneni membuka fix di kubernetes/test-infra#38314 untuk #144319 dan kontributor NFD menyelesaikan #136114 di kubernetes-sigs/node-feature-discovery#2555.",
+    "close": "Penutupan terbagi empat: (1) auto-close Prow saat PR Fixes merged; (2) /close oleh maintainer atau resolver, misalnya tico88612 menutup #138679 setelah #143156 merged dan flake hilang, harche menutup #137968 sebagai sudah diperbaiki sejak v1.24 dan #116123 sebagai duplikat #141786; (3) bot lifecycle stale 90 hari lalu rotten 30 hari, yang menutup #95911 pada 2021 sebelum dibuka lagi msau42 pada 2022 dan menutup #49673 pada 2018; (4) penutupan tanpa PR penyelesaian di repo ini ketika perbaikan sudah masuk lewat PR lain atau repo lain, misalnya #95911 ditutup gnufied pada 2026-12-04 dengan merujuk solusi di enhancements/PR lain setelah bertahun-tahun diskusi dan PR lintas #115040 yang tidak merged."
+  },
+  "successful_claims": [
+    {
+      "author_login": "vishalanarase",
+      "quote": "Happy to pick this up /assign",
+      "issue_number": 135058,
+      "issue_url": "https://github.com/kubernetes/kubernetes/issues/135058",
+      "pr_number": 138618,
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/138618"
+    },
+    {
+      "author_login": "kpdagrt22",
+      "quote": "Opened #142729, docs only.",
+      "issue_number": 128320,
+      "issue_url": "https://github.com/kubernetes/kubernetes/issues/128320",
+      "pr_number": 142729,
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/142729"
+    },
+    {
+      "author_login": "divyanshuprakas-h",
+      "quote": "I’ve opened a PR for this issue to add e2e coverage for a LoadBalancer Service",
+      "issue_number": 142942,
+      "issue_url": "https://github.com/kubernetes/kubernetes/issues/142942",
+      "pr_number": 142952,
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/142952"
+    },
+    {
+      "author_login": "back1ash",
+      "quote": "/assign I'd like to pick this up.",
+      "issue_number": 109703,
+      "issue_url": "https://github.com/kubernetes/kubernetes/issues/109703",
+      "pr_number": 142264,
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/142264"
+    },
+    {
+      "author_login": "STRRL",
+      "quote": "I am also interested in this issue, and I saw that there several sub-tasks.",
+      "issue_number": 109717,
+      "issue_url": "https://github.com/kubernetes/kubernetes/issues/109717",
+      "pr_number": 109757,
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/109757"
+    },
+    {
+      "author_login": "oomichi",
+      "quote": "I am trying to reduce references of master nodes in those e2e tests as possible to solve this issue. /assign @oomichi",
+      "issue_number": 80177,
+      "issue_url": "https://github.com/kubernetes/kubernetes/issues/80177",
+      "pr_number": 92845,
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/92845"
+    },
+    {
+      "author_login": "pci",
+      "quote": "I'd like to take a look at this. It is my first kubernetes bug",
+      "issue_number": 49673,
+      "issue_url": "https://github.com/kubernetes/kubernetes/issues/49673",
+      "pr_number": 50398,
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/50398"
+    },
+    {
+      "author_login": "xingzhou",
+      "quote": "if you are not working on this, I can provide a patch on this",
+      "issue_number": 49384,
+      "issue_url": "https://github.com/kubernetes/kubernetes/issues/49384",
+      "pr_number": 49865,
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/49865"
+    },
+    {
+      "author_login": "enxebre",
+      "quote": "I'm happy to work on this, I'll have a look if no one else is looking at it",
+      "issue_number": 46123,
+      "issue_url": "https://github.com/kubernetes/kubernetes/issues/46123",
+      "pr_number": 46620,
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/46620"
+    },
+    {
+      "author_login": "Dricmoy",
+      "quote": "Updates the `Quantity` doc comment so the generated OpenAPI description is useful CommonMark.",
+      "issue_number": 125020,
+      "issue_url": "https://github.com/kubernetes/kubernetes/issues/125020",
+      "pr_number": 140135,
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/140135"
+    },
+    {
+      "author_login": "qflen",
+      "quote": "Fixes the EBNF grammar in the `Quantity` type's doc comment to match what the parser actually accepts.",
+      "issue_number": 109839,
+      "issue_url": "https://github.com/kubernetes/kubernetes/issues/109839",
+      "pr_number": 138507,
+      "pr_url": "https://github.com/kubernetes/kubernetes/pull/138507"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "SowmyaaDixit",
+      "quote": "I created a PR to solve this issue. PTAL and review when you get a chance.",
+      "issue_number": 138679,
+      "issue_url": "https://github.com/kubernetes/kubernetes/issues/138679",
+      "outcome": "PR #138702 yang dibuka sebagai fix ditutup tanpa merge (merged=false); issue kemudian ditutup setelah PR lain (#143156 oleh tico88612) merged dan flake berhenti, bukan oleh PR SowmyaaDixit."
+    },
+    {
+      "author_login": "nicknikolakakis",
+      "quote": "/assign I'd like to take this on.",
+      "issue_number": 138679,
+      "issue_url": "https://github.com/kubernetes/kubernetes/issues/138679",
+      "outcome": "Mengaku dengan rencana reproduksi tanpa timeout bump, tetapi PR terkait #138782 masih open/tidak merged saat data diambil; issue ditutup oleh tico88612 setelah #143156 merged, sehingga klaim nicknikolakakis tidak menjadi resolver."
+    },
+    {
+      "author_login": "Ogu1208",
+      "quote": "I'm interested in this issue. I'd like to give it a try.",
+      "issue_number": 128320,
+      "issue_url": "https://github.com/kubernetes/kubernetes/issues/128320",
+      "outcome": "PR #131485 miliknya ditutup tanpa merge; issue baru selesai lewat PR docs #142729 oleh kpdagrt22 yang merged, lebih dari setahun setelah Ogu1208 di-assign."
+    },
+    {
+      "author_login": "hiepnnguyentcu",
+      "quote": "Hi @pacoxu - I would want to take up this issue please. /assign",
+      "issue_number": 141786,
+      "issue_url": "https://github.com/kubernetes/kubernetes/issues/141786",
+      "outcome": "Tidak ada PR darinya; setelah check-in harche pada 2026-09-14 tanpa respons, harche melakukan /unassign pada 2026-10-07. Penutupan akhir terjadi pada timestamp merge PR #142867 oleh krishhna24, bukan PR hiepnnguyentcu."
+    },
+    {
+      "author_login": "Cindia-blue",
+      "quote": "I'm stepping back from claiming this investigation for now.",
+      "issue_number": 137968,
+      "issue_url": "https://github.com/kubernetes/kubernetes/issues/137968",
+      "outcome": "Mengundurkan diri secara eksplisit: investigasi lokal tidak mereproduksi kegagalan versi saat ini; tidak ada PR. Issue ditutup harche sebagai sudah diperbaiki sejak v1.24 setelah investigasi aarav-pathak."
+    },
+    {
+      "author_login": "bouaouda-achraf",
+      "quote": "hello I can work on this ? /assign",
+      "issue_number": 109703,
+      "issue_url": "https://github.com/kubernetes/kubernetes/issues/109703",
+      "outcome": "PR #127071 ditutup tanpa merge; setelah 777 hari tanpa aktivitas harche menanyakan status dan bouaouda-achraf /unassign sendiri pada 2026-09-20. Cleanup kemudian diselesaikan back1ash lewat #142264."
+    },
+    {
+      "author_login": "prakharporwal",
+      "quote": "Sure can you assign this to me will start working on this.",
+      "issue_number": 109717,
+      "issue_url": "https://github.com/kubernetes/kubernetes/issues/109717",
+      "outcome": "PR WIP #109746 ditutup tanpa merge. Tracker tetap hidup dengan banyak assignee lain dan akhirnya ditutup ffromani pada 2026-08-31 tanpa satu PR penutup dari prakharporwal."
+    },
+    {
+      "author_login": "ranibharti385",
+      "quote": "/assign I want to contribute to this issue.",
+      "issue_number": 135058,
+      "issue_url": "https://github.com/kubernetes/kubernetes/issues/135058",
+      "outcome": "Di-assign bersamaan dengan vishalanarase (dan kemudian voidssx1) pada Mei 2026, tetapi tidak ada PR merged atas namanya di timeline/cross-reference issue ini; bagian thresholds yang tersisa dikerjakan pohly lewat #143693."
+    },
+    {
+      "author_login": "ylink-lfs",
+      "quote": "I'd like to take that if this issue gets triaged. /assign",
+      "issue_number": 132954,
+      "issue_url": "https://github.com/kubernetes/kubernetes/issues/132954",
+      "outcome": "Tahap e2e awal #132959 memang merged, tetapi PR promosi ke conformance #133899 ditutup tanpa merge. Penutupan akhir mengikuti merge #142561 oleh reporter danwinship (Initial Future Conformance), bukan promosi ylink-lfs."
+    }
+  ],
+  "steps": [
+    "Sebelum /assign, cek label triage dan komentar terakhir: issue sering masih needs-triage atau baru saja disentuh /help dan /triage accepted oleh SIG (mis. #135058 di-reopen dan diberi /good-first-issue oleh pohly pada 2026-04-22), dan assignee yang duduk lama akan ditagih maintainer. Tulis subtask/file persis yang Anda ambil, bukan klaim umum, karena assignment tidak eksklusif: back1ash pada #109703 menyebut tiga helper yang akan dihapus, sedangkan prakharporwal dan STRRL pada #109717 membagi file per orang.",
+    "Bila /assign ditolak bot (bukan org member/kolaborator/komentator pada issue itu, atau slot 10 assignee tracker penuh seperti #109717), jangan berhenti di /assign: komentar klaim yang spesifik tetap dicatat sebagai sinyal oleh maintainer, pola lama #49673 menunjukkan komentar semacam itu cukup sebelum PR dibuka.",
+    "Buka PR dengan Fixes #<issue> di template dan sertakan /kind yang sesuai; untuk perubahan doc-comment Quantity/OpenAPI seperti qflen pada #109839 dan Dricmoy pada #125020, regenerasikan output generated (proto/OpenAPI/testdata) karena PR doc-only adalah yang menutup issue lewat auto-close Prow. Untuk conformance, kirim e2e biasa dulu dan promosikan hanya setelah grid CI hijau sekitar dua minggu (#132954), hindari membuka PR promosi selama code freeze.",
+    "Jaga assignment tetap hidup: respons check-in maintainer dan pakai /remove-lifecycle stale bila perlu, karena bot menutup issue rotten setelah stale 90 hari + rotten 30 hari (#95911 tertutup 2021 lalu dibuka lagi; #49673 tertutup rotten 2018). Bila terduplikasi oleh PR pesaing, nyatakan secara eksplisit seperti divyanshuprakas-h pada #142942 yang menawarkan menarik PR-nya, bukan menghilang.",
+    "Bila investigasi menunjukkan bug tidak ada di versi sekarang, posting bukti perbandingan versi dan biarkan maintainer menutup, seperti jalur #137968 yang ditutup harche sebagai already-fixed sejak v1.24, alih-alih membuka PR timeout-bump yang tidak menyentuh akar masalah (rencana nicknikolakakis pada #138679 secara eksplisit menolak timeout bump)."
+  ],
+  "caveats": [
+    "Sampel beginner_labelled_closed, tetapi hasil sort updated desc didominasi help wanted: 39 distinct dari pencarian per label (20 teratas per label), 20 terbaru semuanya berlabel help wanted dan hanya #109717 yang juga good first issue. Label good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter menghasilkan 0 closed pada pencarian ini, sehingga generalisasi ke pemula murni lemah; setidaknya issue #136114, #144319, #138679, #141786, dan #116123 adalah failing/flaking test otomatis SIG.",
+    "Cross-reference timeline memuat banyak referensi lintas-repo (mis. kubernetes-sigs/node-feature-discovery#2555, kubernetes/test-infra#38314, dan mention oleh coderabbitai[bot] dari repo lain) yang nomornya bertabrakan dengan nomor PR kubernetes/kubernetes; angka PR semacam itu dikeluarkan dari klaim sukses/gagal dan hanya disebut sebagai konteks bila komentar issue sendiri menegaskan repo tujuannya. PR yang dikutip di successful_claims adalah PR kubernetes/kubernetes yang terverifikasi merged dengan author yang sama.",
+    "Field author_association dari API untuk banyak user bernilai None, jadi pengecualian core/self-merge tidak didasarkan pada field itu: yang dikeluarkan adalah resolver yang terbukti reporter/maintainer Prow dari komentar dan aksi label/close mereka (mis. pohly pada #135058, danwinship pada #132954, ixdy pada #49673) dan PR merged_by bot Prow/Tide, bukan self-merge.",
+    "Komentar yang terambil sama dengan comments_count issue untuk ke-20 sampel, dan timeline diambil satu halaman per_page=100; untuk tracker panjang seperti #109717 event ASSIGNED awal masih terlihat tetapi daftar assignee akhir dari field issue dipakai sebagai penyeimbang. Review PR (approve/lgtm) tidak diambil, jadi penilaian merge hanya dari state, merged_at, merged_by, dan komentar issue."
+  ]
+}

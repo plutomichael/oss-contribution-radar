@@ -1,0 +1,266 @@
+{
+  "version": 4,
+  "repo": "backstage/backstage",
+  "sample_scope": "good_first_issue_labelled",
+  "sampled_issue_numbers": [
+    34134,
+    32785,
+    31175,
+    32750,
+    34985,
+    34139,
+    36071,
+    35023,
+    35393,
+    32972,
+    35278,
+    35232,
+    31541,
+    31542,
+    31446,
+    35126,
+    35027,
+    29662,
+    31539,
+    32747
+  ],
+  "confidence": "medium",
+  "narrative": "Dari 20 issue tertutup berlabel 'good first issue' terbaru (499 tertutup untuk label itu; label beginner lain seperti good-first-issue/beginner/easy/starter/first-timers-only berjumlah 0, sedangkan 'help wanted' 230 tetapi 20 terbaru gabungannya didominasi issue Snyk dari bot sehingga sampel dibatasi pada good first issue), pola dominan adalah klaim komentar singkat lalu assignment selektif oleh awanlin, kemudian satu PR kecil yang digabung maintainer lain — bukan PR langsung tanpa klaim. Bukti jalur sukses: Nikshaan di #35126 ('you were first so I've assigned it to you' dari awanlin, lalu wajib memposting investigasi/rencana sebelum PR), sohailriyas01 di #35278 dan gustavolira di #32750 yang di-assign lalu PR-nya digabung freben/schultzp2020, serta GitanshKapoor di #29662 yang PR pertamanya (#34189) tertutup tanpa review lalu di-assign awanlin dan PR penggantinya #34880 digabung. Untuk umbrella docs #34134 tidak ada assignment spesifik: evhnn29 dan MohitVerma007 menggarap PR terpisah per subtopik (termasuk #34537/#36881/#37305 dan #35340, semua digabung awanlin), sementara sub-PR #35344 dan #35768 tertutup tanpa merge. Kegagalan dominan adalah PR duplikat yang ditutup awanlin/Rugvip karena sudah ada PR lebih dulu (#32785: adityakumar027 #37096 ditutup padahal sudah klaim; #36071: debojitdey037 #36482; #35232: EngineerOnTravel #35246; #32972: sedikitnya delapan PR tak tergabung termasuk Retr0-XD #35324, yang akhirnya digabung dari PR Dasmat13 #34833) dan klaim yang macet setelah assignment (Vidit-001 di #34985 tanpa PR darinya; jackwalkerlabs di #35023 PR #35103 tak tergabung lalu issue ditutup stale oleh bot; millad90s di #34139 PR #35346 tak tergabung lalu digantikan PR core Rugvip #36476 yang dikecualikan sebagai core resolver). Ada juga klaim yang dialihkan maintainer: sadnyani-4 di #32747 diminta menjauhi label ContribFest, dan piyushtripathi9424 di #35027 ditolak awanlin karena sudah memiliki 8 PR terbuka. Reporter-fix hanya muncul sebagai kasus gagal pada #31175 (shoelzle, PR #31183 miliknya tertutup stale tanpa merge dan issue ditutup freben karena PR #32734), sedangkan pada #31541 assignment ke christoph-jerolimov tidak berujung PR di timeline dan pembersihan akhirnya dilakukan PR lain #33069. Bot yang berpengaruh adalah github-actions[bot] yang berulang menandai stale dan menutup issue (#35023, #32747, #31446, #31539), bukan bot resolver kode; penutupan completed umumnya dilakukan awanlin/freben/Rugvip/schultzp2020/Parsifal-M/aramissennyeydd pada saat PR digabung.",
+  "how_take": {
+    "claim": "Klaim berbentuk komentar pendek sebelum PR: 'I'd like to work on this!' (Nikshaan #35126), 'I'd like to take this one.' (sohailriyas01 #35278), 'Hi! I'd like to pick this one up, if nobody minds.' (gustavolira #32750), 'Hey! I will pick this up!' (GitanshKapoor #29662). Klaim yang kuat menyertakan rencana berkas: jackwalkerlabs menjanjikan prop/attribute/styling/test/changeset untuk ButtonIcon di #35023, dan sohailriyas01 menyebut penggantian document.querySelector('main') di #35278. PR tanpa klaim bisa digabung (MFA-G #35232, Yasser-Ameur #35393, JasonColapietro #35027) tetapi berulang ditegur awanlin agar memposting lebih dulu di issue.",
+    "assign": "Assignment tidak otomatis dari klaim: awanlin meng-assign orang pertama yang berkomentar pada #35126 ('you were first so I've assigned it to you'), #35278, #34985, dan #34139, sering disertai syarat memposting rencana/PR di issue dan batas tidak mengambil pekerjaan lain (#34985: 'this will be the second issue you have. Please don't take on any more work until your PRs have been merged'). Pengecualian penting: umbrella #34134 secara eksplisit tidak di-assign ke satu orang ('we don't think we can assign it to a specific person' dari evhnn29 kepada MohitVerma007), dan klaim dapat ditolak bila sudah ada PR terbuka (#35027) atau issue berlabel ContribFest (#32747).",
+    "pr": "Jalur sukses adalah satu PR sempit per issue/subtopik dengan 'Fixes #N': PR kecil 1-7 file pada #35232/#35393/#36071/#32750 digabung, sedangkan PR batch 32 file dan banyak issue oleh Charan-place (#34172/#34173 pada #32747) tertutup tanpa merge, dan PR 21 file millad90s (#34139) tidak digabung. Untuk modul plugin, PR yang digabung menyertakan perubahan paket terkait dan changeset/test regresi (misalnya penyebutan test gitlabGroupEnsureExists.test.ts oleh adityakumar027 walau akhirnya menjadi duplikat, dan pola dependency ButtonIcon pada #35023). PR duplikat yang dibuka setelah PR lain terdaftar adalah penyebab penutupan paling sering (#32785, #32972, #35232, #36071).",
+    "close": "Issue completed umumnya ditutup maintainer yang menggabung PR penutup (awanlin, freben, Rugvip, schultzp2020, Parsifal-M, aramissennyeydd), kadang pada hari yang sama dengan merge. Penutupan tanpa PR sukses didominasi github-actions[bot] melalui stale: #35023 dan #32747 serta #31446 ditutup not_planned oleh bot, #31539 ditutup bot walau PR #34039 kemudian digabung awanlin. Beberapa issue lama yang sempat ditutup bot dibuka kembali saat label ContribFest dipasang/dilepas 2026-04-15 dan 2026-11-14, sehingga tanggal close akhir tidak selalu berarti pekerjaan baru selesai pada tanggal itu."
+  },
+  "successful_claims": [
+    {
+      "author_login": "evhnn29",
+      "quote": "Hi @deiga, should I see if I can help out?",
+      "issue_number": 34134,
+      "issue_url": "https://github.com/backstage/backstage/issues/34134",
+      "pr_number": 34537,
+      "pr_url": "https://github.com/backstage/backstage/pull/34537"
+    },
+    {
+      "author_login": "MohitVerma007",
+      "quote": "Could you please assign this task to me?",
+      "issue_number": 34134,
+      "issue_url": "https://github.com/backstage/backstage/issues/34134",
+      "pr_number": 35340,
+      "pr_url": "https://github.com/backstage/backstage/pull/35340"
+    },
+    {
+      "author_login": "Nikshaan",
+      "quote": "I'd like to work on this!",
+      "issue_number": 35126,
+      "issue_url": "https://github.com/backstage/backstage/issues/35126",
+      "pr_number": 35131,
+      "pr_url": "https://github.com/backstage/backstage/pull/35131"
+    },
+    {
+      "author_login": "sohailriyas01",
+      "quote": "I'd like to take this one.",
+      "issue_number": 35278,
+      "issue_url": "https://github.com/backstage/backstage/issues/35278",
+      "pr_number": 35318,
+      "pr_url": "https://github.com/backstage/backstage/pull/35318"
+    },
+    {
+      "author_login": "gustavolira",
+      "quote": "Hi! I'd like to pick this one up, if nobody minds.",
+      "issue_number": 32750,
+      "issue_url": "https://github.com/backstage/backstage/issues/32750",
+      "pr_number": 36890,
+      "pr_url": "https://github.com/backstage/backstage/pull/36890"
+    },
+    {
+      "author_login": "GitanshKapoor",
+      "quote": "Hey! I will pick this up!",
+      "issue_number": 29662,
+      "issue_url": "https://github.com/backstage/backstage/issues/29662",
+      "pr_number": 34880,
+      "pr_url": "https://github.com/backstage/backstage/pull/34880"
+    },
+    {
+      "author_login": "Retr0-XD",
+      "quote": "I've already raised a pr for this and waiting to be reviewed please check :)",
+      "issue_number": 34985,
+      "issue_url": "https://github.com/backstage/backstage/issues/34985",
+      "pr_number": 35325,
+      "pr_url": "https://github.com/backstage/backstage/pull/35325"
+    },
+    {
+      "author_login": "abdul-karim-mia",
+      "quote": "the `gitlab:group:ensureExists` action failed when `owner` was a GitLab user namespace instead of a group",
+      "issue_number": 32785,
+      "issue_url": "https://github.com/backstage/backstage/issues/32785",
+      "pr_number": 36876,
+      "pr_url": "https://github.com/backstage/backstage/pull/36876"
+    },
+    {
+      "author_login": "Yasser-Ameur",
+      "quote": "the About card's field labels (OWNER, SYSTEM, TAGS) sit directly on their values",
+      "issue_number": 35393,
+      "issue_url": "https://github.com/backstage/backstage/issues/35393",
+      "pr_number": 35582,
+      "pr_url": "https://github.com/backstage/backstage/pull/35582"
+    },
+    {
+      "author_login": "MFA-G",
+      "quote": "The owner autocomplete in `<ImportStepper />` lists group **presentation titles**",
+      "issue_number": 35232,
+      "issue_url": "https://github.com/backstage/backstage/issues/35232",
+      "pr_number": 35235,
+      "pr_url": "https://github.com/backstage/backstage/pull/35235"
+    },
+    {
+      "author_login": "bhargavikvmpl-2001",
+      "quote": "the TechDocs table of contents (`.md-sidebar--secondary`) drifts further to the right than the documentation content and the footer navigation",
+      "issue_number": 36071,
+      "issue_url": "https://github.com/backstage/backstage/issues/36071",
+      "pr_number": 36216,
+      "pr_url": "https://github.com/backstage/backstage/pull/36216"
+    },
+    {
+      "author_login": "alliasgher",
+      "quote": "Opened #34039 for this.",
+      "issue_number": 31539,
+      "issue_url": "https://github.com/backstage/backstage/issues/31539",
+      "pr_number": 34039,
+      "pr_url": "https://github.com/backstage/backstage/pull/34039"
+    },
+    {
+      "author_login": "Dasmat13",
+      "quote": "This resolves #32972.",
+      "issue_number": 32972,
+      "issue_url": "https://github.com/backstage/backstage/issues/32972",
+      "pr_number": 34833,
+      "pr_url": "https://github.com/backstage/backstage/pull/34833"
+    },
+    {
+      "author_login": "loicwedji",
+      "quote": "Azure DevOps now contains Locations and Discovery.",
+      "issue_number": 31542,
+      "issue_url": "https://github.com/backstage/backstage/issues/31542",
+      "pr_number": 35182,
+      "pr_url": "https://github.com/backstage/backstage/pull/35182"
+    },
+    {
+      "author_login": "alien2003",
+      "quote": "Migrates the `InfoContent` component (the \"About\" panel on the DevTools Info page) from Material UI to Backstage UI.",
+      "issue_number": 32747,
+      "issue_url": "https://github.com/backstage/backstage/issues/32747",
+      "pr_number": 34078,
+      "pr_url": "https://github.com/backstage/backstage/pull/34078"
+    },
+    {
+      "author_login": "JasonColapietro",
+      "quote": "The new frontend system accepts `page:catalog-graph` configuration, but the page route was not forwarding that configuration to `CatalogGraphPage`.",
+      "issue_number": 35027,
+      "issue_url": "https://github.com/backstage/backstage/issues/35027",
+      "pr_number": 35102,
+      "pr_url": "https://github.com/backstage/backstage/pull/35102"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "adityakumar027",
+      "quote": "Hi, I'd like to work on this one.",
+      "issue_number": 32785,
+      "issue_url": "https://github.com/backstage/backstage/issues/32785",
+      "outcome": "PR #37096 ditutup awanlin sebagai duplikat karena sudah ada PR untuk #32785; yang digabung adalah PR #36876 oleh abdul-karim-mia (digabung acierto)."
+    },
+    {
+      "author_login": "Vidit-001",
+      "quote": "I'd like to work on this issue.",
+      "issue_number": 34985,
+      "issue_url": "https://github.com/backstage/backstage/issues/34985",
+      "outcome": "Di-assign awanlin pada 2026-07-30 dengan batas jangan mengambil pekerjaan lain sampai PR digabung, tetapi tidak ada PR darinya di timeline; PR #35010 (lntutor) tertutup tanpa merge dan yang digabung PR #35325 oleh Retr0-XD."
+    },
+    {
+      "author_login": "jackwalkerlabs",
+      "quote": "I’ll add the matching prop/data attribute and danger styling for all variants",
+      "issue_number": 35023,
+      "issue_url": "https://github.com/backstage/backstage/issues/35023",
+      "outcome": "Di-assign awanlin 2026-08-05, PR #35103 tertutup tanpa merge 2026-10-30; issue ditutup github-actions[bot] sebagai stale/not_planned 2026-10-18 bersama PR duplikat lain yang juga tidak digabung."
+    },
+    {
+      "author_login": "millad90s",
+      "quote": "I'd like to work on this issue as a first contribution.",
+      "issue_number": 34139,
+      "issue_url": "https://github.com/backstage/backstage/issues/34139",
+      "outcome": "Di-assign awanlin 2026-08-27, PR #35346 (21 file) tertutup tanpa merge 2026-11-27; issue diselesaikan PR #36476 oleh Rugvip (core, dikecualikan dari klaim sukses)."
+    },
+    {
+      "author_login": "PARTH-TUSSLE",
+      "quote": "Hey @minusinus I would like to work on this issue? Could you assign it to me?",
+      "issue_number": 34139,
+      "issue_url": "https://github.com/backstage/backstage/issues/34139",
+      "outcome": "Ditolak secara sukarela: setelah awanlin menawarkan assignment pada 2026-08-18, ia menjawab 'No you can go ahead with it.'; tidak ada PR darinya."
+    },
+    {
+      "author_login": "sadnyani-4",
+      "quote": "I'd like to take this on as part of Contribfest.",
+      "issue_number": 32747,
+      "issue_url": "https://github.com/backstage/backstage/issues/32747",
+      "outcome": "Dialihkan awanlin karena issue berlabel ContribFest untuk sesi tatap muka KubeCon Amsterdam; PR #32848 dijadikan draft lalu tertutup tanpa merge, issue ditutup stale oleh bot, dan yang kemudian digabung PR #34078 oleh alien2003."
+    },
+    {
+      "author_login": "piyushtripathi9424",
+      "quote": "I'd like to work on this issue.",
+      "issue_number": 35027,
+      "issue_url": "https://github.com/backstage/backstage/issues/35027",
+      "outcome": "awanlin menolak: 'you currently have 8 open PRs, let's leave this to others to pick up'; tidak ada PR darinya dan PR #35102 oleh JasonColapietro yang digabung."
+    },
+    {
+      "author_login": "Anilrao96",
+      "quote": "Hi! I’d like to work on this.",
+      "issue_number": 35232,
+      "issue_url": "https://github.com/backstage/backstage/issues/35232",
+      "outcome": "Diberi tahu awanlin bahwa PR #35235 oleh MFA-G sudah terdaftar sebelum komentarnya; PR #35235 digabung, PR #35246 oleh EngineerOnTravel juga tertutup tanpa merge."
+    },
+    {
+      "author_login": "debojitdey037",
+      "quote": "I would like to work on this.",
+      "issue_number": 36071,
+      "issue_url": "https://github.com/backstage/backstage/issues/36071",
+      "outcome": "PR #36482 ditutup awanlin sebagai duplikat karena PR #36216 oleh bhargavikvmpl-2001 sudah terbuka lebih dulu dan kemudian digabung Rugvip."
+    },
+    {
+      "author_login": "yashwanth8634",
+      "quote": "Hi, I'd like to work on this — could you assign it to me?",
+      "issue_number": 31542,
+      "issue_url": "https://github.com/backstage/backstage/issues/31542",
+      "outcome": "Tidak ada assignment atau PR darinya di timeline; issue akhirnya diselesaikan PR #35182 oleh loicwedji setelah PR #34533 yang sempat digabung dinyatakan belum lengkap oleh awanlin."
+    },
+    {
+      "author_login": "Retr0-XD",
+      "quote": "I've raised a PR for this :)",
+      "issue_number": 32972,
+      "issue_url": "https://github.com/backstage/backstage/issues/32972",
+      "outcome": "PR #35324 ditutup awanlin sebagai duplikat pada 2026-08-29; pada hari yang sama PR #34833 oleh Dasmat13 digabung. Issue ini juga memiliki banyak PR duplikat tak tergabung lain (#33998, #34040, #34061, #34543, #34585, #34773, #35219)."
+    },
+    {
+      "author_login": "shoelzle",
+      "quote": "I created a pull request for my suggested changes",
+      "issue_number": 31175,
+      "issue_url": "https://github.com/backstage/backstage/issues/31175",
+      "outcome": "Reporter-fix gagal: PR #31183 milik reporter sendiri tertutup tanpa merge karena tidak aktif/stale, issue ditutup freben sebagai completed dengan alasan sebagian besar sudah dikerjakan PR #32734, dan PR lanjutan #36980 masih terbuka saat data diambil."
+    }
+  ],
+  "steps": [
+    "Sebelum berkomentar, periksa cross-reference/timeline issue dan PR terbuka yang menyentuh berkas yang sama; awanlin berulang menutup PR sebagai duplikat bila PR lain sudah terdaftar (#32785, #35232, #36071, #32972), termasuk PR yang dibuka sesudah klaim lisan.",
+    "Posting klaim yang menyebut berkas/fungsi spesifik yang akan diubah dan minta/terima assignment secara eksplisit; pada #35126 awanlin mensyaratkan investigasi dan rencana kasar diposting di issue sebelum PR, dan pada #34985 assignment dibatasi sampai PR berjalan digabung.",
+    "Jangan menumpuk klaim: maintainer menolak kontributor dengan banyak PR terbuka (#35027, 8 PR) dan membatasi pengambilalihan issue paralel (#34985), jadi selesaikan PR yang ada sebelum mengambil issue good first issue berikutnya.",
+    "Kirim satu PR sempit per issue atau per subtopik umbrella dengan 'Fixes #N' dan tautkan PR di komentar issue; model suksesnya adalah sub-PR docs #34134 yang dipecah evhnn29/MohitVerma007 dan PR 1-7 file pada scaffolder/catalog/TechDocs, bukan PR batch lintas-issue 32 file seperti #34172/#34173.",
+    "Sertakan paket spesifik Backstage dalam PR: perubahan pada plugins/<plugin> atau packages/ terkait, test regresi di berkas test yang ada (misalnya gitlabGroupEnsureExists.test.ts), API report bila menyentuh public props seperti @backstage/ui ButtonIcon pada #35023, dan changeset untuk paket yang diubah.",
+    "Jaga PR tetap hidup dari stale bot github-actions: balas review/komentar dan posting tautan PR pada issue (permintaan berulang awanlin pada #35278/#34139/#29662); issue #35023, #32747, dan #31446 berakhir ditutup bot sebagai not_planned setelah aktivitas berhenti."
+  ],
+  "caveats": [
+    "Sampel adalah 20 issue tertutup terbaru berlabel 'good first issue' menurut updated desc (499 tertutup pada label itu); label beginner lain yang dicari berjumlah 0 dan 'help wanted' (230 tertutup) tidak dipakai karena 20 terbaru gabungannya didominasi 18 issue Snyk dari bot dengan penutupan stale tanpa klaim manusia, yang tidak informatif untuk pola take-issue.",
+    "Delapan issue dalam sampel sempat menyentuh label ContribFest dan rangkaian label ulang massal 2026-04-15/2026-11-14, sehingga klaster waktu tersebut dapat mendistorsi pola dibanding periode biasa.",
+    "Status core/resolver dinilai dari perilaku di timeline (assigner, merger, penutup berulang seperti awanlin, freben, Rugvip, schultzp2020, Parsifal-M, aramissennyeydd) tanpa panggilan membership organisasi; PR core Rugvip #36476 pada #34139 dikecualikan dari klaim sukses, dan cross-reference PR #5 pada #32785 diabaikan sebagai noise lintas-repo.",
+    "Untuk penulis PR tanpa komentar klaim, quote pada successful_claims diambil verbatim dari body PR yang digabung (≤160 karakter), bukan dari komentar issue; semua quote diverifikasi sebagai substring komentar issue atau body PR pada data yang diambil.",
+    "Data diambil lewat GitHub Search/REST API termasuk comments, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference; PR yang masih terbuka saat pengambilan (misalnya #36980 pada #31175) dapat berubah status setelahnya."
+  ]
+}

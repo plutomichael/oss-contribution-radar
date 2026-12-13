@@ -1,0 +1,181 @@
+{
+  "version": 4,
+  "repo": "SheetJS/sheetjs",
+  "sample_scope": "good_first_issue_labelled",
+  "sampled_issue_numbers": [
+    1922,
+    2239,
+    1537,
+    2734,
+    2680,
+    2656,
+    2390,
+    1960,
+    1621,
+    2543,
+    1553,
+    2540,
+    1300,
+    2537,
+    1636,
+    1265,
+    2217,
+    2486,
+    2505,
+    2432
+  ],
+  "confidence": "medium",
+  "narrative": "Dari 20 issue tertutup berlabel good first issue terbaru menurut updated (58 tertutup untuk label itu; label beginner lain yang dicari tidak ada di repo ini, hanya good first issue yang terdaftar), pola dominannya bukan klaim→assignment→PR→merge, melainkan SheetJSDev menuliskan diff persis pada file bits/... lalu mengundang PR, tetapi sebagian besar PR non-core tetap ditutup tanpa merge dan issue ditutup core pada menit yang sama dengan commit core sendiri yang menerapkan ide yang sama. Contohnya #2239 (PR a11rew #2415 ditutup unmerged, SheetJSDev menutup dengan commit ef21e2b), #1621 (PR reporter KurtMar #1684 menunggu 2019→2022 lalu ditutup unmerged, SheetJSDev commit b3793e2), #2543 dan #1553 (PR HritikR #2544 dan zyudneko #2423 ditutup unmerged, reviewher/SheetJSDev commit a32b304), #1960 (PR 0xc0Der #2607 unmerged, SheetJSDev commit f443aa8), dan #2486 (PR docs azeez1776 #2511 unmerged). Hanya dua PR non-core yang benar-benar merged di sampel: vishaluchil #2391 untuk #2390 dan reporter lionel87 #2506 untuk #2505, keduanya digabung SheetJSDev setelah diff yang disarankan terbukti bekerja. Satu-satunya assignment adalah garrettluu yang men-assign dirinya sendiri di #1922, lalu PR #2029-nya juga ditutup unmerged dan issue ditutup reviewher. Klaim verbal sering tanpa PR atau berujung PR stuck: Swastik2000 dan Mohit-1909 di #2239, covendev di #1553, subhamX di #1636, tarikhamilton di #1960, dan nandanv2702 di #1300 yang PR #2354-nya masih open. Reporter-fix lain gagal karena kendala eksternal atau tanpa PR: M15terHyde di #2656 tidak bisa submit PR karena kebijakan employer, KurtMar #1684 stuck dua tahun lebih, dnvyrn di #2432 hanya mengusulkan perubahan lokal yang lalu di-commit core. Penutup dan committer nyaris selalu core berulang SheetJSDev/reviewher (commit hash dikutip di komentar penutup), sehingga self-fix core pada #1537, #2734, #2537, #2217 dikecualikan. Tidak ditemukan bot sebagai resolver dalam sampel ini.",
+  "how_take": {
+    "claim": "Klaim berbentuk komentar pendek: Swastik2000 '@SheetJSDev Can I take this issue?' di #2239, Mohit-1909 'Can i work on this issue?' di #2239 yang sama, covendev 'I would like to work on this.' di #1553, subhamX 'I would like to work on this issue.' di #1636, tarikhamilton 'I'm down to do this' di #1960. Sebagian justru langsung PR tanpa klaim: vishaluchil #2391 untuk #2390, HritikR #2544 untuk #2543, zyudneko #2423 untuk #1553. Pemicu khasnya adalah undangan SheetJSDev berisi diff siap tempel, misalnya untuk #2390 'Feel free to submit a PR' pada bits/87_read.js, untuk #2543 pada bits/79_html.js, dan untuk #2537 pada bits/31_rels.js.",
+    "assign": "Assignment hampir tidak dipakai. Satu-satunya assignee di 20 issue adalah garrettluu di #1922, dan timeline menunjukkan ia men-assign dirinya sendiri (actor=garrettluu) pada 2020-06-24, bukan ditugaskan maintainer. Klaim Swastik2000, Mohit-1909, covendev, subhamX, dan tarikhamilton tidak menghasilkan assignment sama sekali, jadi jangan menunggu assign: kontributor yang berhasil (vishaluchil, lionel87) langsung mengirim PR setelah diff maintainer.",
+    "pr": "PR non-core yang merged hanya vishaluchil #2391 (Fixes #2390, digabung SheetJSDev) dan lionel87 #2506 (Fixes #2505, juga digabung SheetJSDev setelah ia melaporkan 'Your solution worked for us, sent a PR.'). Pola dominan sebaliknya adalah PR ditutup unmerged pada menit yang sama dengan penutupan issue oleh core: #2415, #1684, #2544, #2423, #2607, #2511, #2029. PR #2354 nandanv2702 untuk #1300 bahkan masih open/stuck sementara issue ditutup karena sudah fixed di 0.18.3 oleh core, dan PR steviegalluscio #2502 untuk fuzzydate di #1300/#1636 ditutup unmerged. Artinya PR yang mengikuti diff bits/... persis dan terverifikasi dengan file repro berpeluang digabung, sedangkan PR yang membuka desain baru (strictDates #2354, fuzzydate restriktif #2502, CLI refactor #2029) cenderung di-reimplementasikan core sebagai commit sendiri.",
+    "close": "Penutupan nyaris selalu oleh SheetJSDev atau reviewher, sering dengan komentar berisi hash commit (mis. #2239 ef21e2b, #1553/#2543 a32b304, #1621 b3793e2, #1960 f443aa8, #2656 79e2773, #2432 222995e) atau pernyataan fixed di versi tertentu (#1636 fixed in 0.18.1, #1300 fixed in 0.18.3). Karena itu PR yang ditutup unmerged di detik yang sama bukan berarti idenya ditolak; core menerapkan perbaikan sejenis lewat commit sendiri dan menutup issue-nya. Self-fix core tanpa PR sama sekali terjadi pada antara lain #1537, #2734, #2537, #2217, dan dikecualikan dari klaim sukses. Satu-satunya biner resolved-by-reporter tanpa kode adalah #2680, di mana nikhilatkan sendiri menutup lalu membuka kembali issue-nya dan akhirnya SheetJSDev yang menutup."
+  },
+  "successful_claims": [
+    {
+      "author_login": "vishaluchil",
+      "quote": "Fixes #2390",
+      "issue_number": 2390,
+      "issue_url": "https://github.com/SheetJS/sheetjs/issues/2390",
+      "pr_number": 2391,
+      "pr_url": "https://github.com/SheetJS/sheetjs/pull/2391"
+    },
+    {
+      "author_login": "lionel87",
+      "quote": "Thanks for the fast reply. Your solution worked for us, sent a PR.",
+      "issue_number": 2505,
+      "issue_url": "https://github.com/SheetJS/sheetjs/issues/2505",
+      "pr_number": 2506,
+      "pr_url": "https://github.com/SheetJS/sheetjs/pull/2506"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "garrettluu",
+      "quote": "Refactored the CLI into `packages/xlsx-cli` and published the NPM package [here](http://npmjs.com/package/xlsx-cli).",
+      "issue_number": 1922,
+      "issue_url": "https://github.com/SheetJS/sheetjs/issues/1922",
+      "outcome": "Men-assign dirinya sendiri (satu-satunya assignment di sampel), tetapi PR #2029 ditutup unmerged pada 2021-11-07; issue ditutup reviewher dengan komentar commit c1f5f04 pada menit yang sama."
+    },
+    {
+      "author_login": "Swastik2000",
+      "quote": "@SheetJSDev Can I take this issue?",
+      "issue_number": 2239,
+      "issue_url": "https://github.com/SheetJS/sheetjs/issues/2239",
+      "outcome": "Klaim tanpa assignment dan tanpa PR dari Swastik2000; issue akhirnya ditutup SheetJSDev dengan commit ef21e2b setelah PR a11rew #2415 ditutup unmerged."
+    },
+    {
+      "author_login": "Mohit-1909",
+      "quote": "Can i work on this issue?",
+      "issue_number": 2239,
+      "issue_url": "https://github.com/SheetJS/sheetjs/issues/2239",
+      "outcome": "Klaim susulan tanpa assignment dan tanpa PR; tidak ada jejak PR atas namanya di timeline #2239."
+    },
+    {
+      "author_login": "a11rew",
+      "quote": "Adds FS option in read method to override delimiter when necessary.",
+      "issue_number": 2239,
+      "issue_url": "https://github.com/SheetJS/sheetjs/issues/2239",
+      "outcome": "PR #2415 ditutup unmerged pada 2021-11-09, menit yang sama SheetJSDev menutup issue dengan commit ef21e2b yang menerapkan override FS di bits/40_harb.js."
+    },
+    {
+      "author_login": "tarikhamilton",
+      "quote": "I'm down to do this, but I just wanted some feedback on what I think are the expectations.",
+      "issue_number": 1960,
+      "issue_url": "https://github.com/SheetJS/sheetjs/issues/1960",
+      "outcome": "Minat tanpa PR; ia ditanya kabar oleh cechiorlu, lalu demo datang dari 0xc0Der #2607 yang juga ditutup unmerged sebelum SheetJSDev menutup issue dengan commit f443aa8."
+    },
+    {
+      "author_login": "0xc0Der",
+      "quote": "A demo using sheetjs xlsx and react-data-grids.",
+      "issue_number": 1960,
+      "issue_url": "https://github.com/SheetJS/sheetjs/issues/1960",
+      "outcome": "PR #2607 ditutup unmerged pada 2022-03-12; SheetJSDev menutup issue dengan mengutip commit f443aa8 yang menampilkan react-data-grid."
+    },
+    {
+      "author_login": "KurtMar",
+      "quote": "Updated bits/79_html.js per SheetJSDev's comments",
+      "issue_number": 1621,
+      "issue_url": "https://github.com/SheetJS/sheetjs/issues/1621",
+      "outcome": "Reporter-fix: PR #1684 dari 2019-11-20 ditutup unmerged pada 2022-03-09, saat SheetJSDev menutup issue dengan commit b3793e2; PR stuck lebih dari dua tahun."
+    },
+    {
+      "author_login": "HritikR",
+      "quote": "Fixes issue #2543. Fix suggested by @SheetJSDev",
+      "issue_number": 2543,
+      "issue_url": "https://github.com/SheetJS/sheetjs/issues/2543",
+      "outcome": "PR #2544 ditutup unmerged pada 2022-03-08; reviewher menutup issue dengan commit a32b30414b3a1da61ba6d6b847a473f54481815a pada menit yang sama."
+    },
+    {
+      "author_login": "covendev",
+      "quote": "I would like to work on this.",
+      "issue_number": 1553,
+      "issue_url": "https://github.com/SheetJS/sheetjs/issues/1553",
+      "outcome": "Klaim pertama kali kontribusi open source, meminta guidance soal tests; tidak ada PR darinya, issue ditutup SheetJSDev dengan commit a32b304."
+    },
+    {
+      "author_login": "zyudneko",
+      "quote": "Fixes #1553",
+      "issue_number": 1553,
+      "issue_url": "https://github.com/SheetJS/sheetjs/issues/1553",
+      "outcome": "PR #2423 ditutup unmerged pada 2022-03-08; SheetJSDev menutup issue menyebut Fixed in a32b30414b3a1da61ba6d6b847a473f54481815a."
+    },
+    {
+      "author_login": "nandanv2702",
+      "quote": "Hey, is this issue still open to a PR? I'd like to give it a shot if I can",
+      "issue_number": 1300,
+      "issue_url": "https://github.com/SheetJS/sheetjs/issues/1300",
+      "outcome": "PR #2354 masih open/stuck sampai sekarang, sementara issue #1300 ditutup SheetJSDev pada 2022-03-04 dengan pernyataan Fixed in 0.18.3 lewat jalur fuzzydate lain."
+    },
+    {
+      "author_login": "steviegalluscio",
+      "quote": "This change makes the fuzzydate function more restrictive.",
+      "issue_number": 1636,
+      "issue_url": "https://github.com/SheetJS/sheetjs/issues/1636",
+      "outcome": "PR #2502 ditutup unmerged pada 2022-02-12; #1636 ditutup reviewher (Fixed in 0.18.1) dan #1300 juga ditutup core, tanpa merge PR ini."
+    },
+    {
+      "author_login": "subhamX",
+      "quote": "Hi @SheetJSDev, I would like to work on this issue.",
+      "issue_number": 1636,
+      "issue_url": "https://github.com/SheetJS/sheetjs/issues/1636",
+      "outcome": "Klaim dengan usulan regex tanggal; tidak ada PR darinya di timeline, issue ditutup reviewher pada 2022-02-14."
+    },
+    {
+      "author_login": "azeez1776",
+      "quote": "Can I work on the documentation issue and submit a PR",
+      "issue_number": 2486,
+      "issue_url": "https://github.com/SheetJS/sheetjs/issues/2486",
+      "outcome": "Ia mengirim PR docs #2511, tetapi PR itu ditutup unmerged pada 2022-02-04 saat SheetJSDev menutup issue dengan commit 10fb0416b11dea1171ed6884ea663bfa0350f491."
+    },
+    {
+      "author_login": "M15terHyde",
+      "quote": "This is approximately what I did to fix it on my local machine but I can't submit a PR because of my employer's policy on outside work.",
+      "issue_number": 2656,
+      "issue_url": "https://github.com/SheetJS/sheetjs/issues/2656",
+      "outcome": "Reporter-fix lokal terhambat kebijakan employer sehingga tidak ada PR; SheetJSDev menutup issue dengan commit 79e2773b5834d00cfaa573a1d2f2b3d060140986."
+    },
+    {
+      "author_login": "dnvyrn",
+      "quote": "I change `76_xls.js line:138`",
+      "issue_number": 2432,
+      "issue_url": "https://github.com/SheetJS/sheetjs/issues/2432",
+      "outcome": "Reporter mengusulkan perubahan lokal pada bits/76_xls.js tanpa PR; SheetJSDev menutup issue dengan commit 222995ebdfb07590f6bbb562eae8431b76825772 setelah menyarankan factoring cell_valid."
+    }
+  ],
+  "steps": [
+    "Tunggu atau cari diff siap tempel dari SheetJSDev di komentar issue — pola suksesnya selalu mengikuti file bits/... yang ia tunjuk (mis. bits/87_read.js untuk #2390, bits/76_xls.js untuk #2505, bits/79_html.js untuk #1621/#2543, bits/40_harb.js untuk #2239, bits/31_rels.js untuk #2537), bukan mengarang rancangan baru di dist/.",
+    "Verifikasi diff itu dengan file repro persis seperti yang diminta di issue (file .xls/.html/CSV terlampir, atau jsfiddle), lalu kirim PR pendek berisi 'Fixes #N' — lionel87 berhasil karena melaporkan solusi SheetJSDev 'worked for us' sebelum PR #2506 digabung, sedangkan PR desain terbuka seperti strictDates #2354 dan fuzzydate #2502 tidak pernah digabung.",
+    "Jangan menunggu assignment: klaim verbal (Swastik2000, Mohit-1909, covendev, subhamX) tidak pernah menghasilkan assignee, dan satu-satunya self-assign garrettluu di #1922 pun berakhir PR unmerged; langsung buat PR setelah diff maintainer muncul.",
+    "Antisipasi PR ditutup unmerged bersamaan dengan commit core: bila SheetJSDev/reviewher menutup PR dan issue pada menit yang sama sambil mengutip hash commit (mis. a32b304 untuk #1553/#2543), cek apakah isi fix-mu sudah tercakup commit itu sebelum membuka PR tandingan.",
+    "Untuk issue dokumentasi/demo, targetkan file yang dirujuk maintainer secara spesifik — docbits/54_shobject.md pada #2486, demos/ untuk demo React/Deno pada #1960/#2217 — dan jangan mengandalkan PR besar lintas paket seperti refactor CLI #2029 yang mencakup xlsx-cli plus submodule SheetJS lain."
+  ],
+  "caveats": [
+    "Sampel adalah 20 issue tertutup berlabel good first issue dengan updated_at terbaru dari total 58; label beginner lain dalam daftar pencarian tidak terdaftar di repo ini (daftar labels repo hanya memuat good first issue dari kelompok itu), dan pencarian sempat terkena secondary rate limit 403 dua kali sebelum berhasil dengan retry.",
+    "Sebagian besar issue di sampel lama (dibuat 2018–2022, ditutup 2021–2022) dan posisi updated_at terbaru sering berasal dari komentar susulan bertahun-tahun kemudian, bukan penyelesaian baru; pola commit-core-sendiri ini belum tentu sama untuk kontribusi saat ini.",
+    "Status 'gagal' di sini berarti PR tidak merged (atau klaim tanpa PR), bukan bahwa kontribusi diabaikan: pada banyak kasus core menutup PR unmerged pada menit yang sama dengan commit-nya sendiri yang menerapkan perbaikan sejenis, sehingga dampak isi fix tidak dapat dipisahkan bersih dari commit core.",
+    "Identitas 'core' disimpulkan dari perilaku berulang SheetJSDev/reviewher sebagai pemberi diff, committer, merger, dan penutup issue di hampir semua issue sampel; tidak ada verifikasi daftar maintainer resmi di luar aktivitas GitHub ini.",
+    "Cross-reference PR #4/#10/#15 pada #1922 menunjuk repo submodule SheetJS lain (bukan PR di repo ini) sehingga detail merge-nya di repo ini tidak tersedia dan tidak dipakai sebagai bukti sukses/gagal utama; bukti untuk #1922 bertumpu pada PR lokal #2029."
+  ]
+}

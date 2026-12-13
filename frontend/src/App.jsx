@@ -158,6 +158,10 @@ function Detail({ p, envelope }) {
   const reportClaims = Array.isArray(report?.successful_claims) ? report.successful_claims.filter(Boolean) : [];
   const reportFailed = Array.isArray(report?.failed_claims) ? report.failed_claims.filter(Boolean) : [];
   const reportSteps = Array.isArray(report?.steps) ? report.steps.filter((s) => typeof s === 'string' && s.trim()) : [];
+  const reportCaveats = Array.isArray(report?.caveats) ? report.caveats.filter((s) => typeof s === 'string' && s.trim())
+    : (typeof report?.caveats === 'string' && report.caveats.trim() ? [report.caveats] : []);
+  const sampledNumbers = Array.isArray(report?.sampled_issue_numbers) ? report.sampled_issue_numbers.filter((n) => n != null) : [];
+  const visibleTakeExamples = isV4 ? [] : takeExamples;
   const howTake = report?.how_take && typeof report.how_take === 'object' ? report.how_take : {};
   const howTakeEntries = [['Klaim', howTake.claim], ['Assign', howTake.assign], ['PR', howTake.pr], ['Close', howTake.close]]
     .filter(([, v]) => typeof v === 'string' && v.trim());
@@ -213,12 +217,22 @@ function Detail({ p, envelope }) {
 
       <section className="panel" aria-labelledby="flowH">
         <h2 id="flowH">{isV4 ? 'Cara newcomer mengambil issue' : 'How newcomers take an issue'}</h2>
-        <p className="muted small">{scopeText} · Core self-merges excluded.</p>
+        <p className="muted small">{isV4
+          ? <>Analisis kualitatif per-repo: issue dibaca satu-satu (komentar, timeline assign/close/cross-reference, detail PR) — bukan agregat regex. Confidence: {report.confidence || '—'}. Core self-merges excluded.</>
+          : <>{scopeText} · Core self-merges excluded.</>}</p>
+        {isV4 && typeof report.sample_scope === 'string' && report.sample_scope.trim()
+          ? <p className="muted small take-method"><strong>Sample:</strong> {report.sample_scope}</p> : null}
+        {isV4 && sampledNumbers.length && p.repo_url
+          ? <p className="muted small take-method"><strong>Issue dibaca:</strong> {sampledNumbers.map((num, idx) => (
+              <span key={idx}>{idx ? ', ' : ''}<a href={`${p.repo_url}/issues/${num}`} target="_blank" rel="noopener noreferrer">#{num}</a></span>
+            ))}</p> : null}
+        {!isV4 ? (
         <div className="stats take-stats" aria-label="How newcomers took recent closed issues">
           <div className="stat"><b>{ratioText(flow.resolved_by_newcomer_pr_count, flow.sample_size) ?? <Insufficient />}</b><span>Taken by newcomer PR</span></div>
           <div className="stat"><b>{isNum(claimPct) ? `${claimPct}%` : <Insufficient />}</b><span>Claimed first</span></div>
           <div className="stat"><b>{ratioText(flow.closed_without_pr_count, flow.sample_size) ?? <Insufficient />}</b><span>Closed without PR</span></div>
         </div>
+        ) : null}
         {isV4 ? (
           <>
             {typeof report.narrative === 'string' && report.narrative.trim() ? <p className="take-narrative">{report.narrative}</p> : null}
@@ -265,6 +279,7 @@ function Detail({ p, envelope }) {
                           {cl.issue_number != null
                             ? <> on {cl.issue_url ? <a href={cl.issue_url} target="_blank" rel="noopener noreferrer">#{cl.issue_number}</a> : `#${cl.issue_number}`}</>
                             : cl.issue_url ? <> on <a href={cl.issue_url} target="_blank" rel="noopener noreferrer">Issue ↗</a></> : null}
+                          {cl.quote ? <> — “{cl.quote}”</> : null}
                           {cl.outcome ? <> — {cl.outcome}</> : null}
                         </li>
                       );
@@ -363,14 +378,14 @@ function Detail({ p, envelope }) {
         {flow?.pr_template_url ? (
           <p className="muted small"><a href={flow.pr_template_url} target="_blank" rel="noopener noreferrer">PR template ›</a></p>
         ) : null}
-        <h3>Examples</h3>
-        {takeExamples.length ? (
+        {!isV4 ? <h3>Examples</h3> : null}
+        {visibleTakeExamples.length ? (
           <div className="tablewrap">
             <table className="flow-table">
               <caption>Recent closed issues taken by newcomers</caption>
               <thead><tr><th scope="col">Issue</th><th scope="col">Taken by</th><th scope="col">How</th><th scope="col">Evidence</th></tr></thead>
               <tbody>
-                {takeExamples.map((e, i) => {
+                {visibleTakeExamples.map((e, i) => {
                   const login = e?.taken_by_login || e?.author_login;
                   return (
                     <tr key={i}>
@@ -390,10 +405,10 @@ function Detail({ p, envelope }) {
               </tbody>
             </table>
           </div>
-        ) : <p className="insufficient">{INSUFFICIENT} — no examples recorded.</p>}
-        {isV4 && typeof report.caveats === 'string' && report.caveats.trim()
-          ? <p className="muted small take-method">{report.caveats}</p>
-          : flow?.method ? <p className="muted small take-method"><strong>Method:</strong> {flow.method}</p> : null}
+        ) : isV4 ? null : <p className="insufficient">{INSUFFICIENT} — no examples recorded.</p>}
+        {isV4 && reportCaveats.length
+          ? <div className="muted small take-method"><strong>Caveats:</strong><ul className="plain">{reportCaveats.map((cv, idx) => <li key={idx}>{cv}</li>)}</ul></div>
+          : !isV4 && flow?.method ? <p className="muted small take-method"><strong>Method:</strong> {flow.method}</p> : null}
       </section>
 
       <section className="panel" aria-labelledby="waysH">

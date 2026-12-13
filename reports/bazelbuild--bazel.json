@@ -1,0 +1,196 @@
+{
+  "version": 4,
+  "repo": "bazelbuild/bazel",
+  "sample_scope": "Labelled (bukan fallback): Search API `repo:bazelbuild/bazel is:issue is:closed` per label, sort=updated order=desc, per_label top-20, pace 2.2s + retry 403. total_count: 'good first issue'=58, 'help wanted'=210, 'good-first-issue'/'beginner-friendly'/'beginner'/'easy'/'easy pickings'/'first-timers-only'/'starter'=0 (beginner dan easy pickings sempat 403 lima kali lalu 0; lihat caveats). Union berlabel 39 issue sehingga >=8; diambil 20 union terbaru menurut updated_at. Dari 20 terpilih hanya #22070 yang berlabel 'good first issue', 19 lainnya 'help wanted' (mayoritas ditambah label team-*). Untuk tiap issue dibaca issue penuh, semua komentar (per_page=100), timeline ASSIGNED/CLOSED/CROSS_REFERENCED/reopened/referenced (per_page=100), assignees, dan detail tiap PR cross-reference di repo bazelbuild/bazel.",
+  "sampled_issue_numbers": [
+    28855,
+    28954,
+    27115,
+    24548,
+    10267,
+    25528,
+    30651,
+    22070,
+    31276,
+    22659,
+    31434,
+    31718,
+    31338,
+    31341,
+    31337,
+    31344,
+    31336,
+    31340,
+    28497,
+    26694
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan: PR-first tanpa claim/assign ke kontributor eksternal, dengan landing khas Bazel lewat Copybara. Pada 20 issue tidak ada satu pun klaim eksternal yang berujung event assigned atas nama pengklaim: setiap issue baru otomatis di-assign ke trio triase (era awal iancha1992/satyanandak/sgowroji, era kemudian bharadwaj08-one/deepalak56/TrigunTejaP — termasuk #22070 dan #22659 yang langsung di-unassign Wyverald/sgowroji, #10267 pengecualian di mana triase meteorcloudy bertahan sebagai assignee akhir) lalu trio itu di-unassign triager dalam hitungan hari, menyisakan assignees kosong pada 19/20 snapshot akhir. Komentar klaim tekstual langka dan tidak pernah mengunci: iamrajiv meminta izin pada #22070 lalu PR #26712-nya closed tanpa review dan digantikan proposal 100lalitahegde-eng yang PR #32705-nya landed; fzlzjerry menyatakan sedang mengerjakan #24548 dan PR #30647-nya landed; ssarad mengumumkan PR-nya pada #28855. Jalur sukses mayoritas justru tanpa komentar klaim sama sekali — ankit-agarwal-skydio (#25528), cycancode (#28497), UebelAndre dengan stack tiga PR (#30651, sempat reopened fmeum karena hanya PR pertama yang landed lalu sisanya menyusul), fmeum sebagai core pada #28954/#31434/#27115 (dikeluarkan), dan klaster reporter-fix gztong666 yang melaporkan enam bug skrip rilis/CI sekaligus pada 26 Sep 2026 (#31336/#31337/#31338/#31340/#31341/#31344) dengan PR yang sudah dibuat 24–25 Sep, semuanya landed. Reporter-fix terminal lain: benjaminp sendiri memperbaiki #10267 setelah assignee core meteorcloudy sejak 2019 tidak kunjung landed (komentar 2021: masih belum fixed, workaround baris kosong), ryabkovdv memperbaiki #26694 setelah fmeum bertanya 'Would you be interested in working on a fix?', jsharpe (reporter sekaligus author) mem-backport #31276 lewat PR merged-True #31278, dan ssarad menindaklanjuti PR-nya sendiri lewat issue #31718. Tanda landed di repo ini bukan merged=True melainkan PR asal closed oleh copybara-service[bot] dengan commit (merged=False pada API), diikuti cherry-pick bazel-io ke branch rilis (mis. #31565→#31668/#31669, #32705→#32960/#33199) yang merged=True oleh core; issue umumnya ditutup copybara-service[bot] pada momen yang sama, kecuali #31276 ditutup manual iancha1992 dan #22659 ditutup manual Wyverald setelah fix di repo continuous-integration. Kegagalan eksternal yang tercatat hanya dua: iamrajiv #22070 (PR closed tanpa review) dan abishekgiri #28855 (PR #29189 masih open sebagai upaya paralel, sementara PR ssarad #28922 yang landed pun kemudian dilaporkan reporter belum sempurna di RC berikutnya). Bot tidak pernah claim/assign; copybara-service[bot], bazel-io, github-actions[bot] (pelabelan tim otomatis saat issue dibuat) dan opensource-fork-sync[bot] hanya muncul sebagai pelabel/penutup/penyebar cherry-pick.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang mengikat. Komentar 'can i work on this' (iamrajiv #22070) tidak menghasilkan assignment dan PR-nya closed tanpa review; sebaliknya fzlzjerry (#24548) dan 100lalitahegde-eng (#22070) langsung membuktikan lewat PR. Mayoritas sukses sampel tidak berkomentar klaim sama sekali, dan klaster gztong666 membuka PR sebelum issue-nya sendiri terbit. Satu-satunya undangan eksplisit datang dari maintainer, mis. fmeum pada #26694 ('Would you be interested in working on a fix?') yang dibalas reporter 'Sure.' lalu PR reporter itu yang landed.",
+    "assign": "Assign formal ke kontributor eksternal praktis tidak ada: trio assignee otomatis saat issue dibuat (iancha1992/satyanandak/sgowroji, lalu bharadwaj08-one/deepalak56/TrigunTejaP) selalu di-unassign triager (sgowroji, bharadwaj08-one, TrigunTejaP, Wyverald) dan 19/20 assignee akhir kosong. Pengecualian hanya #10267, di mana meteorcloudy (core) self-assign pada 2019 dan bertahan sampai reporter benjaminp yang menyelesaikan lewat PR #31565 pada 2026.",
+    "pr": "Buka PR langsung ke bazelbuild/bazel; PR asal kontributor eksternal umumnya tampil merged=False dan closed oleh copybara-service[bot] dengan commit pada saat landed (bukan berarti ditolak) — pola ini terlihat pada #31565, #30647, #31424, #31820/#31879/#31880, #32705, #31306/#31307/#31321/#31298/#31305/#31323 dan #28922. Setelah itu bazel-io membuat cherry-pick ke branch rilis ([9.4.0]/[10.0.0]) yang merged=True oleh core; merge-True langsung hanya pada backport/cherry-pick (jsharpe #31278, Spikhalskiy #32075). CONTRIBUTING.md mewajibkan CLA sekali saja (https://cla.developers.google.com) dan menautkan pedoman AI-assisted contributions yang wajib diikuti.",
+    "close": "Issue hampir selalu ditutup otomatis oleh copybara-service[bot] persis ketika PR asal landed (commit tercantum pada event closed), kadang langsung diikuti cross-reference cherry-pick bazel-io. Pengecualian manual: #31276 ditutup iancha1992 setelah PR #31278 merged, #22659 ditutup Wyverald setelah fix dirujuk ke repo bazelbuild/continuous-integration PR #2973. Stack bertingkat bisa reopened di tengah jalan (#30651 oleh fmeum: 'Only the first PR in the stack has been merged, reopening.') sampai PR terakhir landed."
+  },
+  "successful_claims": [
+    {
+      "author_login": "benjaminp",
+      "quote": "a `--- ` line directly following a complete chunk was swallowed into the previous file's patch.",
+      "issue_number": 10267,
+      "issue_url": "https://github.com/bazelbuild/bazel/issues/10267",
+      "pr_number": 31565,
+      "pr_url": "https://github.com/bazelbuild/bazel/pull/31565"
+    },
+    {
+      "author_login": "100lalitahegde-eng",
+      "quote": "I'd like to pick this up (#26712 was closed without review).",
+      "issue_number": 22070,
+      "issue_url": "https://github.com/bazelbuild/bazel/issues/22070",
+      "pr_number": 32705,
+      "pr_url": "https://github.com/bazelbuild/bazel/pull/32705"
+    },
+    {
+      "author_login": "fzlzjerry",
+      "quote": "I am working on propagating request-metadata failures through `HttpConnector` instead of falling back to an anonymous request.",
+      "issue_number": 24548,
+      "issue_url": "https://github.com/bazelbuild/bazel/issues/24548",
+      "pr_number": 30647,
+      "pr_url": "https://github.com/bazelbuild/bazel/pull/30647"
+    },
+    {
+      "author_login": "ankit-agarwal-skydio",
+      "quote": "Files in a `file://` registry are read through the DownloadManager rather than Skyframe, so nothing records a dependency on them.",
+      "issue_number": 25528,
+      "issue_url": "https://github.com/bazelbuild/bazel/issues/25528",
+      "pr_number": 31424,
+      "pr_url": "https://github.com/bazelbuild/bazel/pull/31424"
+    },
+    {
+      "author_login": "ryabkovdv",
+      "quote": "Check integrity of remote files/patches before marking repo as reproducible",
+      "issue_number": 26694,
+      "issue_url": "https://github.com/bazelbuild/bazel/issues/26694",
+      "pr_number": 26703,
+      "pr_url": "https://github.com/bazelbuild/bazel/pull/26703"
+    },
+    {
+      "author_login": "cycancode",
+      "quote": "Fix the documentation of `repository_rule(local = ...)`",
+      "issue_number": 28497,
+      "issue_url": "https://github.com/bazelbuild/bazel/issues/28497",
+      "pr_number": 31823,
+      "pr_url": "https://github.com/bazelbuild/bazel/pull/31823"
+    },
+    {
+      "author_login": "ssarad",
+      "quote": "Started a PR #28922. Open to any comments or suggestions",
+      "issue_number": 28855,
+      "issue_url": "https://github.com/bazelbuild/bazel/issues/28855",
+      "pr_number": 28922,
+      "pr_url": "https://github.com/bazelbuild/bazel/pull/28922"
+    },
+    {
+      "author_login": "UebelAndre",
+      "quote": "Streams the stdout and stderr of remotely executed tests to the local test log while they run",
+      "issue_number": 30651,
+      "issue_url": "https://github.com/bazelbuild/bazel/issues/30651",
+      "pr_number": 31820,
+      "pr_url": "https://github.com/bazelbuild/bazel/pull/31820"
+    },
+    {
+      "author_login": "jsharpe",
+      "quote": "Backports #27459, #30776, #25519 and #28369 from Bazel 9 series.",
+      "issue_number": 31276,
+      "issue_url": "https://github.com/bazelbuild/bazel/issues/31276",
+      "pr_number": 31278,
+      "pr_url": "https://github.com/bazelbuild/bazel/pull/31278"
+    },
+    {
+      "author_login": "ssarad",
+      "quote": "Use `StringUtil.formatCount` in the `Found` summaries for builds and tests.",
+      "issue_number": 31718,
+      "issue_url": "https://github.com/bazelbuild/bazel/issues/31718",
+      "pr_number": 31716,
+      "pr_url": "https://github.com/bazelbuild/bazel/pull/31716"
+    },
+    {
+      "author_login": "gztong666",
+      "quote": "Catch Git command failures explicitly in relnotes.py",
+      "issue_number": 31336,
+      "issue_url": "https://github.com/bazelbuild/bazel/issues/31336",
+      "pr_number": 31321,
+      "pr_url": "https://github.com/bazelbuild/bazel/pull/31321"
+    },
+    {
+      "author_login": "gztong666",
+      "quote": "Propagate release GPG key lookup failures",
+      "issue_number": 31337,
+      "issue_url": "https://github.com/bazelbuild/bazel/issues/31337",
+      "pr_number": 31306,
+      "pr_url": "https://github.com/bazelbuild/bazel/pull/31306"
+    },
+    {
+      "author_login": "gztong666",
+      "quote": "Fail sheriff URL generation when label lookup fails",
+      "issue_number": 31338,
+      "issue_url": "https://github.com/bazelbuild/bazel/issues/31338",
+      "pr_number": 31307,
+      "pr_url": "https://github.com/bazelbuild/bazel/pull/31307"
+    },
+    {
+      "author_login": "gztong666",
+      "quote": "Preserve distfile archive argument boundaries",
+      "issue_number": 31340,
+      "issue_url": "https://github.com/bazelbuild/bazel/issues/31340",
+      "pr_number": 31298,
+      "pr_url": "https://github.com/bazelbuild/bazel/pull/31298"
+    },
+    {
+      "author_login": "gztong666",
+      "quote": "Preserve derived Java source argument boundaries",
+      "issue_number": 31341,
+      "issue_url": "https://github.com/bazelbuild/bazel/issues/31341",
+      "pr_number": 31305,
+      "pr_url": "https://github.com/bazelbuild/bazel/pull/31305"
+    },
+    {
+      "author_login": "gztong666",
+      "quote": "Preserve release artifact paths when generating indexes",
+      "issue_number": 31344,
+      "issue_url": "https://github.com/bazelbuild/bazel/issues/31344",
+      "pr_number": 31323,
+      "pr_url": "https://github.com/bazelbuild/bazel/pull/31323"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "iamrajiv",
+      "quote": "@matts1 can i work on this if thats ok?",
+      "issue_number": 22070,
+      "issue_url": "https://github.com/bazelbuild/bazel/issues/22070",
+      "outcome": "Diizinkan reporter matts1 ('That'd be awesome, yeah :)') tetapi PR #26712 closed tanpa merge/review pada 5 Okt 2025; terminal digantikan 100lalitahegde-eng lewat PR #32705 yang landed via Copybara (issue ditutup copybara-service[bot] 25 Nov 2026)."
+    },
+    {
+      "author_login": "abishekgiri",
+      "quote": "Format CLI progress counts consistently",
+      "issue_number": 28855,
+      "issue_url": "https://github.com/bazelbuild/bazel/issues/28855",
+      "outcome": "PR #29189 dengan judul itu masih open saat fetch sebagai upaya paralel atas issue yang sama; PR ssarad #28922 lebih dulu landed via Copybara (ditutup 15 Apr 2026) sehingga upaya ini tertinggal/stuck, dan reporter marekkrk bahkan masih melaporkan sisa format yang salah pada RC berikutnya (ditindaklanjuti lewat #31718)."
+    }
+  ],
+  "steps": [
+    "Tandatangani CLA sekali di https://cla.developers.google.com sebelum membuka PR (CONTRIBUTING.md mensyaratkannya untuk setiap kontributor) dan ikuti pedoman AI-assisted contributions yang ditautkan di dokumen yang sama bila memakai bantuan AI.",
+    "Jangan meniru pola claim 'can i work on this' (iamrajiv pada #22070 tidak berujung assign); periksa timeline CROSS_REFERENCED issue untuk PR yang sudah ada, lalu langsung buka PR ke bazelbuild/bazel — mayoritas PR sukses sampel (ankit-agarwal-skydio #31424, cycancode #31823, UebelAndre #31820) tidak pernah berkomentar klaim di issue.",
+    "Baca tanda landed khas repo ini dengan benar: PR asal eksternal akan tampil merged=False tetapi closed oleh copybara-service[bot] dengan commit (mis. #31565, #30647, #32705) — itu landed, bukan ditolak; jangan membuka PR duplikat. Cherry-pick rilis ke [9.4.0]/[10.0.0] oleh bazel-io akan menyusul dan merged=True oleh core.",
+    "Untuk stack bertingkat seperti #30651 (tiga PR UebelAndre), kirim PR dalam urutan dependensi yang jelas dan antisipasi issue reopened oleh fmeum bila baru sebagian stack yang landed via Copybara; issue baru benar-benar ditutup copybara setelah PR terakhir masuk.",
+    "Tiru pola reporter-fix yang terbukti pada klaster skrip Sep 2026 (gztong666): reproduksi terisolasi dengan stub (curl/gcloud/git palsu, path berisi spasi, exception tak terduga) ditulis langsung di body issue, lalu PR kecil satu-perubahan per file (scripts/release/relnotes.py, scripts/ci/build.sh, scripts/url-for-sheriff.sh, src/combine_distfiles_to_tar.sh) — keenamnya landed via Copybara tanpa satu pun komentar di issue."
+  ],
+  "caveats": [
+    "Search API berbagi kuota dengan subagent lain memakai PAT yang sama: label 'beginner' dan 'easy pickings' mendapat 403 lima kali berturut-turut (retry dengan backoff) sebelum akhirnya mengembalikan total_count 0, sehingga nol pada label-label langka itu kurang kokoh; 'good first issue'=58 dan 'help wanted'=210 diperoleh jelas dan union 39 membuat sampel labelled tetap sah tanpa fallback.",
+    "Sampel newest-updated sangat miring ke gelombang Copybara Okt–Des 2026 dan klaster tunggal gztong666 (6 dari 20 issue, semuanya reporter-fix skrip rilis/CI berlabel help wanted) — pola PR-first yang teramati karenanya sebagian adalah artefak batch tersebut, bukan laju penyelesaian tipikal; hanya #22070 di sampel yang benar-benar berlabel 'good first issue'.",
+    "Status Copybara: PR asal kontributor eksternal hampir selalu merged=False di API karena landed lewat sinkronisasi internal (event closed oleh copybara-service[bot] menyertakan commit), sehingga 'successful' disimpulkan dari closed-by-copybara + commit + cherry-pick bazel-io yang merged=True, bukan dari field merged. Pengecualian #28922 dilaporkan reporter masih belum sempurna di RC2/RC3/rc4 setelah landed, dan ditindaklanjuti lewat #31718.",
+    "Core/resolver dikeluarkan berdasarkan pola berulang merged_by/closed_by/labeler/unassigner, bukan API membership: iancha1992, deepalak56, meteorcloudy, fmeum, Wyverald, bharadwaj08-one, satyanandak, sgowroji dikeluarkan sebagai core/triase. Karena itu penyelesaian oleh fmeum (#27115, #28954, #31434) tidak dihitung sebagai klaim sukses, dan kegagalan janji assignee core meteorcloudy pada #10267 (2019–2026) hanya dicatat di narasi. bazel-io dan copybara-service[bot] diperlakukan sebagai bot rilis, bukan kontributor.",
+    "Cross-reference lintas-repo dikeluarkan dari klaim: jmelahman/bazelbuild-continuous-integration #2973 pada #22659 (penyebab Wyverald menutup issue secara manual), PR fork Skydio/bazel #1/#4 pada #25528, dan isu ROCm/xla pada #10267. Hanya PR bazelbuild/bazel/pull/* yang dihitung; cherry-pick bazel-io tidak dihitung sebagai klaim terpisah karena author-nya bot rilis (isi perubahan berasal dari PR asal yang sudah dicantumkan).",
+    "Timeline dan komentar diambil per_page=100 tanpa paginasi; komentar terbanyak dalam sampel adalah 11 (#25528) dan timeline terpanjang 59 event (#28954), jadi tidak ada issue sampel yang menembus batas itu, tetapi event assigned sangat awal pada issue lama di luar sampel bisa terpotong."
+  ]
+}

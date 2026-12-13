@@ -1,0 +1,131 @@
+{
+  "version": 4,
+  "repo": "fastapi/fastapi",
+  "sample_scope": "good_first_issue_labelled",
+  "sampled_issue_numbers": [
+    190,
+    1273,
+    12554,
+    10236,
+    1598,
+    10945,
+    811,
+    129,
+    130,
+    363,
+    368,
+    372,
+    563,
+    628,
+    961,
+    967,
+    1001,
+    1234,
+    1349,
+    1398
+  ],
+  "confidence": "medium",
+  "narrative": "Dari 20 issue tertutup berlabel good first issue yang disampel, tidak ada satu pun yang memiliki assignee atau event ASSIGNED, sehingga jalur dominan adalah klaim informal di komentar lalu PR pertama yang merged, bukan assignment formal. Ditemukan 7 klaim berhasil yang terlacak sampai PR merged oleh pengklaim sendiri (terbatas pada pengklaim non-core) dan 4 klaim gagal yang tidak menghasilkan PR dari pengklaim atau tersalip PR lain, di samping beberapa PR contributor yang merged tanpa komentar klaim sama sekali. Maintainer tiangolo umumnya memberi restu verbal atau mengarahkan ruang lingkup tanpa assign (misalnya menyatakan issue #12554 sengaja tidak di-assign dan cukup mengambil satu halaman), lalu me-merge PR sendiri atau lewat alejsdev untuk batch docs Oktober 2024. Penutupan dilakukan tiangolo secara manual pada banyak issue, sementara github-actions[bot] menutup otomatis 8 issue setelah maintainer menandai answered, dan tidak ditemukan pola reporter-fix di sampel ini.",
+  "how_take": {
+    "claim": "Klaim di thread issue dengan kalimat eksplisit mengambil pekerjaan (misalnya 'I'll take this', 'Working on it!', atau menyebut halaman/file spesifik untuk #12554); tidak ada jaminan assignment menyusul.",
+    "assign": "Tidak ada assignment formal di 20 sampel (0 assignee, 0 event assigned); tiangolo/maintainer hanya memberi restu atau arahan ruang lingkup di komentar, termasuk penegasan eksplisit bahwa #12554 tidak di-assign dan boleh diambil per halaman.",
+    "pr": "Pengklaim membuka PR yang terhubung ke issue dan PR itulah yang dinilai maintainer lalu di-merge oleh tiangolo (atau alejsdev untuk batch docs #12554); PR yang kalah cepat atau terduplikasi halaman tertinggal closed tanpa merge.",
+    "close": "Issue ditutup manual oleh tiangolo setelah PR merged/dokumen tersedia, oleh github-actions[bot] otomatis setelah maintainer menandai solved/answered, oleh reporter sendiri pada #190/#1349, atau oleh alejsdev pada #10945."
+  },
+  "successful_claims": [
+    {
+      "author_login": "empicano",
+      "quote": "Would be up to write a section in the docs on it!",
+      "issue_number": 1273,
+      "issue_url": "https://github.com/fastapi/fastapi/issues/1273",
+      "pr_number": 1619,
+      "pr_url": "https://github.com/fastapi/fastapi/pull/1619"
+    },
+    {
+      "author_login": "FarhanAliRaza",
+      "quote": "i want to contribute",
+      "issue_number": 12554,
+      "issue_url": "https://github.com/fastapi/fastapi/issues/12554",
+      "pr_number": 12559,
+      "pr_url": "https://github.com/fastapi/fastapi/pull/12559"
+    },
+    {
+      "author_login": "ordinary-jamie",
+      "quote": "I'll take this if no one else is!",
+      "issue_number": 10236,
+      "issue_url": "https://github.com/fastapi/fastapi/issues/10236",
+      "pr_number": 10240,
+      "pr_url": "https://github.com/fastapi/fastapi/pull/10240"
+    },
+    {
+      "author_login": "asheux",
+      "quote": "@tiangolo, I will be working on this issue.",
+      "issue_number": 1598,
+      "issue_url": "https://github.com/fastapi/fastapi/issues/1598",
+      "pr_number": 1610,
+      "pr_url": "https://github.com/fastapi/fastapi/pull/1610"
+    },
+    {
+      "author_login": "pankaj-giri",
+      "quote": "@tiangolo  - Looking into it.. please assign  #1234 to me.",
+      "issue_number": 1234,
+      "issue_url": "https://github.com/fastapi/fastapi/issues/1234",
+      "pr_number": 1239,
+      "pr_url": "https://github.com/fastapi/fastapi/pull/1239"
+    },
+    {
+      "author_login": "retnikt",
+      "quote": "Working on it!",
+      "issue_number": 1349,
+      "issue_url": "https://github.com/fastapi/fastapi/issues/1349",
+      "pr_number": 1534,
+      "pr_url": "https://github.com/fastapi/fastapi/pull/1534"
+    },
+    {
+      "author_login": "aakashnand",
+      "quote": "@tiangolo I tried implementing this feature please check my first PR here https://github.com/tiangolo/fastapi/pull/1061",
+      "issue_number": 1001,
+      "issue_url": "https://github.com/fastapi/fastapi/issues/1001",
+      "pr_number": 1061,
+      "pr_url": "https://github.com/fastapi/fastapi/pull/1061"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "annis-souames",
+      "quote": "I want to help on this issue if no one is interested",
+      "issue_number": 10236,
+      "issue_url": "https://github.com/fastapi/fastapi/issues/10236",
+      "outcome": "Tidak membuka PR; ordinary-jamie mengklaim di hari yang sama dan PR10240 miliknya yang merged, issue ditutup tiangolo mengutip PR itu."
+    },
+    {
+      "author_login": "eydenbarboza",
+      "quote": "Is this still a valid issue? I want to help on this issue if no one is interested",
+      "issue_number": 10236,
+      "issue_url": "https://github.com/fastapi/fastapi/issues/10236",
+      "outcome": "Tidak membuka PR; tersalip PR10240 ordinary-jamie yang merged."
+    },
+    {
+      "author_login": "jtmiclat",
+      "quote": "Interested in doing this!",
+      "issue_number": 961,
+      "issue_url": "https://github.com/fastapi/fastapi/issues/961",
+      "outcome": "Tidak ada PR dari pengklaim; tiangolo menutup issue sekitar dua bulan kemudian dengan mengumumkan docs redirect sudah tersedia."
+    },
+    {
+      "author_login": "fabrizzioalco",
+      "quote": "Hey is this done already? I would like to contribute",
+      "issue_number": 1398,
+      "issue_url": "https://github.com/fastapi/fastapi/issues/1398",
+      "outcome": "Tidak membuka PR; setelah juped khawatir 'menyalip' fabrizzioalco, tiangolo membuka peluang ke victorphoenix3/rkbeatss dan PR1560 rkbeatss yang merged."
+    }
+  ],
+  "steps": [
+    "Tulis klaim di issue dengan menyebut unit pekerjaan spesifik (judul/halaman/file), lalu lanjutkan tanpa menunggu assignment karena sampel menunjukkan assignment formal tidak diberikan.",
+    "Untuk issue payung docs #12554, kerjakan tepat satu halaman per PR, cantumkan path file persis pada judul PR, dan cek dulu tidak ada PR terbuka untuk halaman yang sama; duplikasi halaman membuat PR tertutup tanpa merge.",
+    "Tinggalkan kasus include tak biasa (hl_lines/title, tab multi-versi Python, admonition) untuk tiangolo sesuai arahan di #12554, dan fokus pada konversi sintaks include standar {* ... *} seperti PR referensi #12552.",
+    "Untuk issue kode good-first, ikuti petunjuk implementasi spesifik tiangolo di thread sebelum membuka PR (misalnya penamaan response_contents pada #368 atau kasus pathlib di jsonable_encoder pada #563), lalu tautkan PR ke issue dengan Fixes/related.",
+    "Setelah membuka PR, pantau thread sampai merged oleh tiangolo atau alejsdev (batch docs), lalu verifikasi penutupan issue: manual oleh tiangolo/alejsdev/reporter atau otomatis oleh github-actions[bot] bila sudah ditandai answered."
+  ],
+  "caveats": "Sampel adalah 20 issue closed berlabel 'good first issue' terbaru menurut updated desc dari Search API (label beginner lain dan easy/help-wanted menghasilkan 0); sebagian besar berasal dari 2019-2020 sehingga pola dapat berubah dari praktik saat ini. Timeline #12554 dan #129 melebihi 100 event sehingga halaman lanjutan diambil untuk aktor penutupan #12554, tetapi aktor penutup akhir #129 tidak terverifikasi dari timeline yang terambil. Klaim aakashnand pada #1001 adalah pengumuman PR yang sudah ia buat, bukan klaim sebelum bekerja. Beberapa PR external merged tanpa komentar klaim (misalnya patrickmckenna, alexmitelman, TiewKH) sengaja tidak dimasukkan ke successful_claims karena skema mensyaratkan kutipan klaim."
+}

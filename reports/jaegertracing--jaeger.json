@@ -1,0 +1,128 @@
+{
+  "version": 4,
+  "repo": "jaegertracing/jaeger",
+  "sample_scope": "Search API per-label (closed, updated desc, per_page=30, pacing 2.2s): 'good first issue'=348, 'help wanted'=449, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0; deduped union of fetched pages=58 (no fallback, >=8). Newest 20 sampled, updated 2026-11-25 to 2026-12-13, all carrying 'help wanted' at fetch time. Per issue read all comments, ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED timeline, assignees, and every cross-referenced PR (author/merged/merged_by/title/body).",
+  "sampled_issue_numbers": [
+    10443,
+    10353,
+    9871,
+    10011,
+    10391,
+    10339,
+    10348,
+    10357,
+    9910,
+    9933,
+    10351,
+    10342,
+    9290,
+    9035,
+    10149,
+    10171,
+    9784,
+    10243,
+    10290,
+    10264
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominannya bukan claim-resmi lalu assignment, melainkan PR-first tanpa assignment: maintainer jkowall menegaskan di #10171 'We don't assign issues in Jaeger', dan mayoritas issue (mis. #10243, #10290, #10264, #10351, #10348) ditutup oleh PR yang di-merge jkowall/yurishkuro tanpa komentar klaim sama sekali, sering oleh reporter itu sendiri. Klaim verbal memang ada dan kadang berujung assign oleh jkowall setelah diskusi scope (#9871 alishair7071, #10357 Kartikupadhyay44, #9910 shantanu-1607), tetapi gate nyatanya adalah label 'help wanted' dan bot unapproved-issue: alishair7071 di #9871 melaporkan bot menandai PR-nya dan akan menutupnya dalam 7 hari sampai jkowall menambahkan label itu. Balapan PR adalah kegagalan utama: di #10391 empat PR dibuka dalam sehari dan hanya PR jay23606 (#10409) yang di-merge, tiga lainnya closed-unmerged; di #9035 dan #9290 PR pertama pihak lain juga kalah dari PR yang kemudian di-merge. Banyak issue sampel diberi label 'help wanted' hanya beberapa menit sebelum ditutup maintainer, sehingga label terlihat ditambahkan retroaktif saat penutupan, bukan syarat klaim di awal.",
+  "how_take": {
+    "claim": "Komentar minat singkat adalah bentuk klaim yang terlihat ('I'd like to take this.' pingxin403 di #10342; 'Hi, I would like to work on this issue.' saurabhbhoir456 di #10391), tetapi klaim tidak mengunci issue: di #10391 tiga PR lain tetap dibuka dan yang di-merge justru jay23606 yang tidak pernah berkomentar klaim. Di #9290 kashvipeehu24 menawarkan diri lalu reporter dev-aditya-hub berkata sudah di tengah jalan; PR kashvipeehu24 #9299 closed-unmerged dan PR reporter #9307 yang di-merge.",
+    "assign": "Secara kebijakan tidak ada assignment: jkowall di #10171 menulis 'We don't assign issues in Jaeger, but this one is now marked help wanted' dan menyuruh Kartikupadhyay44 melandaskan 4 PR terbukanya dulu. Pengecualian nyata adalah assign manual oleh jkowall setelah diskusi teknis: alishair7071 di #9871 (dengan scope dipersempit jkowall), Kartikupadhyay44 di #10357 setelah ia mengirim metrik dampak, dan shantanu-1607 di #9910 pada 2026-12-07, sehari sebelum close. Tidak tampak deadline/unassign otomatis dalam sampel ini.",
+    "pr": "Perlombaan first-mergeable: PR dengan 'Fixes #N' yang CI/review-nya lolos di-merge jkowall atau yurishkuro, lalu issue ditutup pada merge yang sama. Kegagalan lazim adalah PR pesaing closed-unmerged (#10410, #10413, #10414 di #10391; #9915 di #9910; #9036 reporter di #9035 kalah oleh silent PR NUAAwqy #9885). Maintainer juga mempersempit scope secara eksplisit sebelum PR sah (jkowall di #9871 dan #10443, yurishkuro menolak #10443 sebagai not_planned meski PR flaviomartil #10455 tetap terbuka).",
+    "close": "Close hampir selalu oleh manusia yang me-merge (jkowall/yurishkuro), sering detik-menit setelah merge; karena itu 'closed' biasanya berarti resolved lewat PR. Pengecualian penting: close not_planned tanpa fix di #10443 (dinilai yurishkuro tidak worth it), #10011 (proposal ditolak yurishkuro sebagai not planned, PR #10014/#10037 tidak di-merge), dan #10171 (superseded migrasi jaeger-demo, PR jkowall #10172 tidak di-merge). Tidak ditemukan stale-bot mass-close di sampel terbaru ini."
+  },
+  "successful_claims": [
+    {
+      "author_login": "pingxin403",
+      "quote": "I'd like to take this.",
+      "issue_number": 10342,
+      "issue_url": "https://github.com/jaegertracing/jaeger/issues/10342",
+      "pr_number": 10345,
+      "pr_url": "https://github.com/jaegertracing/jaeger/pull/10345"
+    },
+    {
+      "author_login": "alishair7071",
+      "quote": "Hi @jkowall I am interested in working on this issue. Is it available for contribution?",
+      "issue_number": 9871,
+      "issue_url": "https://github.com/jaegertracing/jaeger/issues/9871",
+      "pr_number": 9921,
+      "pr_url": "https://github.com/jaegertracing/jaeger/pull/9921"
+    },
+    {
+      "author_login": "Kartikupadhyay44",
+      "quote": "I'd like to work on this issue and have already investigated the root cause and a potential fix.",
+      "issue_number": 10357,
+      "issue_url": "https://github.com/jaegertracing/jaeger/issues/10357",
+      "pr_number": 10369,
+      "pr_url": "https://github.com/jaegertracing/jaeger/pull/10369"
+    },
+    {
+      "author_login": "shantanu-1607",
+      "quote": "I'd like to work on this issue.",
+      "issue_number": 9910,
+      "issue_url": "https://github.com/jaegertracing/jaeger/issues/9910",
+      "pr_number": 9913,
+      "pr_url": "https://github.com/jaegertracing/jaeger/pull/9913"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "saurabhbhoir456",
+      "quote": "Hi, I would like to work on this issue.",
+      "issue_number": 10391,
+      "issue_url": "https://github.com/jaegertracing/jaeger/issues/10391",
+      "outcome": "PR-nya #10410 closed-unmerged; balapan empat PR sehari itu dimenangkan jay23606 #10409 (merged by jkowall), klaim tidak mengunci issue."
+    },
+    {
+      "author_login": "kashvipeehu24",
+      "quote": "I’d be happy to work on this issue and submit a PR.",
+      "issue_number": 9290,
+      "issue_url": "https://github.com/jaegertracing/jaeger/issues/9290",
+      "outcome": "Reporter dev-aditya-hub sudah mengerjakan dan PR reporter #9307 di-merge; PR kashvipeehu24 #9299 closed-unmerged (tidak build di main menurut komentar reporter)."
+    },
+    {
+      "author_login": "Anurag-S1ngh",
+      "quote": "Hi, I'd like to take this issue. Could you assign it to me?",
+      "issue_number": 9933,
+      "issue_url": "https://github.com/jaegertracing/jaeger/issues/9933",
+      "outcome": "Tidak di-assign; reporter shantanu-1607 sudah mengerjakan fix lokal dan PR reporter #9955 di-merge jkowall."
+    },
+    {
+      "author_login": "Kartikupadhyay44",
+      "quote": "Hi @jkowall, can I work on this?",
+      "issue_number": 10171,
+      "issue_url": "https://github.com/jaegertracing/jaeger/issues/10171",
+      "outcome": "Diturunkan jkowall: 'We don't assign issues in Jaeger' dan diminta melandaskan 4 PR terbuka dulu; issue kemudian closed not_planned karena tersuperseded migrasi jaeger-demo, tanpa PR darinya."
+    },
+    {
+      "author_login": "ayush00git",
+      "quote": "i have the fix locally, it's exactly same as what i covered in #9901.",
+      "issue_number": 9910,
+      "issue_url": "https://github.com/jaegertracing/jaeger/issues/9910",
+      "outcome": "PR MCP-nya #9915 closed-unmerged; issue diselesaikan PR shantanu-1607 #9913 yang di-merge, lalu shantanu di-assign jkowall menjelang close."
+    },
+    {
+      "author_login": "RjyavardhanSingh",
+      "quote": "Hi, I'd like to work on this. Could you assign it to me? I'll open a PR soon.",
+      "issue_number": 10353,
+      "issue_url": "https://github.com/jaegertracing/jaeger/issues/10353",
+      "outcome": "Tidak di-assign; reporter alishair7071 sudah membuka PR follow-up #10426 dan di-merge jkowall pada hari yang sama."
+    }
+  ],
+  "steps": [
+    "Jangan menanti assignment: kebijakan eksplisit jkowall di #10171 adalah 'We don't assign issues in Jaeger'; cara bergerak adalah langsung menyiapkan PR sempit dengan 'Fixes #N', kecuali maintainer (jkowall/yurishkuro) secara sukarela meng-assign setelah diskusi scope seperti di #9871/#10357.",
+    "Pastikan label 'help wanted' ada sebelum PR menganggur: di #9871 bot unapproved-issue mengancam menutup PR #9921 dalam 7 hari sampai jkowall menambahkan label itu; mintalah label itu dari maintainer bila issue belum berlabel, jangan hanya berkomentar minat.",
+    "Sebelum menulis kode, cek CROSS_REFERENCED timeline: balapan bisa sesempit satu hari (#10391 melahirkan PR #10409/#10410/#10413/#10414). Klaim verbal tidak mengunci apa pun; bila PR pesaing sudah terbuka, koordinasikan lewat komentar atau PR pertama yang merge yang menang.",
+    "Terima penyempitan scope maintainer sebagai syarat: jkowall di #9871 melarang perubahan di luar NewStore+plumbing, dan di #10443 meminta perbaikan sesempit penghapusan refactor kode legacy yang akan dihapus; PR lebar berisiko ditolak/not_planned.",
+    "Bila sudah punya beberapa PR terbuka, selesaikan itu dulu: jkowall menolak klaim Kartikupadhyay44 di #10171 dengan alasan 4 PR terbuka, dan alishair7071 terkendala open-PR limit di #9871 sampai PR lamanya ditinjau.",
+    "Sertakan regression test untuk kasus batas yang disebut issue (mis. header kosong di #10342, scope-name/schema-URL di #9035) dan rebase ke main bila maintainer meminta, seperti syarat jkowall di #9871 sebelum re-approve."
+  ],
+  "caveats": [
+    "Skew sampel terbesar: 20 issue newest-by-updated seluruhnya berlabel 'help wanted' saat fetch, dan pada banyak issue label itu ditambahkan jkowall/yurishkuro hanya menit sebelum close (mis. #10243, #10290, #10342), jauh setelah PR dibuka; jadi sampel tidak membuktikan label selalu mendahului klaim. Label 'good first issue' (348 closed) tidak terwakili di newest-20 ini karena pengurutan updated-desc.",
+    "Status core disimpulkan secara perilaku: yurishkuro ber-association MEMBER; jkowall ber-association CONTRIBUTOR tetapi secara konsisten melabeli, meng-assign, me-review dan me-merge, sehingga diperlakukan sebagai core resolver/merger dan PR-nya sendiri (#10172, closed-unmerged) tidak dihitung sebagai klaim eksternal. Tidak ada PR sampel dengan author==merged_by.",
+    "Reporter-fix yang senyap (tanpa klaim) sengaja tidak masuk successful_claims: MarcHuang168 #10290/#10264, CrimsonOptimal355 #10351, antcybersec #10348, ayush00git #10149 (komentar 'working on it.'), parthksingh1 #9784, dan silent winner thisis-manan #10244 serta NUAAwqy #9885 hanya dicatat di naratif.",
+    "Cross-reference lintas-repo dikeluarkan dari bukti PR (mis. jaeger-demo#273 di #10243, jaeger-demo#13 disebut di #10171); PR ysh-bot #10289 di #10264 adalah promosi feature-gate oleh bot, bukan klaim manusia.",
+    "Sample bersifat sangat baru (updated 2026-11-25 sampai 2026-12-13) dan digerakkan gelombang penutupan Desember oleh jkowall/yurishkuro; pola assignment manual yang terlihat di sini belum tentu berlaku untuk kohort 'good first issue' yang lebih tua."
+  ]
+}

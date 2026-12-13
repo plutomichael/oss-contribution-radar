@@ -1,0 +1,71 @@
+{
+  "version": 4,
+  "repo": "nextcloud/server",
+  "sample_scope": "newest20_closed_beginner_labelled (label good first issue total_count=536; help wanted total_count=131; 40 unik dari kedua label teratas, diurut updated desc, 20 diambil; label lain 0/terbatas rate-limit - lihat caveats)",
+  "sampled_issue_numbers": [8092, 1425, 10749, 65243, 60477, 50841, 67300, 62717, 42621, 3316, 5822, 1056, 1238, 67589, 67456, 67458, 24300, 50986, 65113, 57423],
+  "confidence": "medium",
+  "narrative": "Dominan bukan klaim-assign formal, melainkan PR langsung tanpa assignment: pada #65243 PR #66131 (AndreIsraelAO) merge setelah dua PR pesaing #65320 Sahas2711 dan #65776 AlphaNen ditutup tanpa merge; #67589 PR #67753 sameer12650 merge sementara PR #67617 okkyjay masih open; #24300 PR #65235 whoalin1 dan #67300 PR #67356 kristian-zendato merge tanpa komentar klaim. Pola klaim eksplisit yang berhasil ada tetapi minoritas dan paling bersih: kontributor berkomentar pendek soal niat+pendekatan, maintainer (susnux/skjnldsv, bukan assignee formal) mempersilakan, lalu PR merge dan issue tertutup di menit yang sama - terbukti di #67456 rdxrahul12, #67458 asxxb, dan #50986 caitjordan17. Assignment justru sering tidak menghasilkan PR dari pengklaim: #42621 hanwick berkomentar tertarik dan di-assign christianlupus, tetapi issue baru ditutup 10 bulan kemudian oleh susnux dengan PR #50678 dan hanwick di-unassign saat penutupan; #8092 emoral435 self-assign 2023-11-21 lalu unassign sendiri 2024-01-17, issue ditutup 2024-12-21 oleh joshtrichards MEMBER dengan 'Fixed in #28493' (PR juliusknorr MEMBER); #67300 kristian-zendato sempat di-assign susnux lalu di-unassign dan diganti payal8797 pada hari yang sama, tetapi PR merge adalah milik kristian-zendato. Reporter-fix adalah jalur nyata lain: #62717 reporter wellenreiter sendiri membuka PR #67695 yang merge, setelah susnux mengonfirmasi dan mempersilakan fix+unit test di apps/dav/tests/unit/CalDAV/Schedule/IMipServiceTest.php. Banyak penutupan adalah non-klaim atau core/maintainer: #60477 ditutup via PR #66913 joshtrichards MEMBER, #50841 via PR #67570 rakekniven MEMBER (reporter sekaligus author), #65113 di-assign susnux ke oleksandr-nc dan ditutup oleksandr-nc sendiri tanpa cross-ref PR di repo ini, #57423 ditutup susnux dengan penjelasan fix ada di repo user_migration, #1425 ditutup MariusBluem MEMBER karena app Gravatar terpisah oleh weeman1337 MEMBER #10749 ditutup susnux 2025 'Fixed with Nextcloud 31' bertahun-tahun setelah PR #12364 merge 2019. Komentar github-actions[bot] tentang auto-lock sesudah close diabaikan sebagai sinyal klaim. Issue lama berlabel good first issue/help wanted (#3316, #5822, #1056, #1238, #1425) kerap berupa diskusi desain 2016-2018 yang ditutup core tanpa PR kontributor eksternal.",
+  "how_take": {
+    "claim": "Komentar klaim singkat terbukti efektif bila menyebut pendekatan: 'I'll take this. Fixing by using {userId} placeholders...' (#67456) atau 'Hi! I'd like to work on this issue.' (#67458) yang dibalas maintainer 'feel free to open a PR'. Tanpa komentar pun PR langsung sering diterima/dimerge (#65243, #24300, #67589), tetapi berisiko tabrakan dengan PR pesaing yang sudah open di timeline issue yang sama.",
+    "assign": "Assignment tidak wajib dan tidak prediktif: maintainer jarang me-assign pengklaim eksternal; self-assign emoral435 di #8092 berakhir unassign tanpa PR, assign hanwick di #42621 berakhir digantikan PR maintainer, dan assignee akhir #67300 payal8797 bukan author PR yang merge. Jangan menunggu assignment - buka PR dan tautkan issue.",
+    "pr": "PR harus menautkan issue (cross-reference muncul di timeline, mis. #67462, #67564, #66131) dan untuk bug yang diminta maintainer sertakan unit test spesifik yang disebut di komentar (IMipServiceTest.php untuk #62717). PR pesaing yang stuck/ditutup tanpa merge umum terjadi (#65320, #65776, #67617 open) - periksa tab PR/timeline sebelum mulai agar tidak menduplikasi pendekatan yang sudah open.",
+    "close": "Issue umumnya tertutup otomatis/manual maintainer segera setelah PR merge (menit yang sama: #67456, #67458, #65243, #67589), bukan oleh author PR. Penutupan tanpa PR pengklaim juga sering: komentar maintainer menunjuk PR pihak lain (#42621 oleh susnux, #8092 oleh joshtrichards) atau perbaikan di repo lain (#57423 user_migration)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "rdxrahul12",
+      "quote": "I'll take this. Fixing by using `{userId}` placeholders in the avatar path so `generateUrl()` encodes the id, plus a unit test.",
+      "issue_number": 67456,
+      "issue_url": "https://github.com/nextcloud/server/issues/67456",
+      "pr_number": 67462,
+      "pr_url": "https://github.com/nextcloud/server/pull/67462"
+    },
+    {
+      "author_login": "asxxb",
+      "quote": "Hi! I'd like to work on this issue.",
+      "issue_number": 67458,
+      "issue_url": "https://github.com/nextcloud/server/issues/67458",
+      "pr_number": 67564,
+      "pr_url": "https://github.com/nextcloud/server/pull/67564"
+    },
+    {
+      "author_login": "caitjordan17",
+      "quote": "@susnux mind if I give it a try? just submitted a pull request",
+      "issue_number": 50986,
+      "issue_url": "https://github.com/nextcloud/server/issues/50986",
+      "pr_number": 51031,
+      "pr_url": "https://github.com/nextcloud/server/pull/51031"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "hanwick",
+      "quote": "Interested in tackling this issue.",
+      "issue_number": 42621,
+      "issue_url": "https://github.com/nextcloud/server/issues/42621",
+      "outcome": "Di-assign ke hanwick (actor christianlupus) tetapi tidak ada PR dari hanwick di timeline; issue ditutup susnux 2025-02-23 dengan PR #50678 milik susnux dan hanwick di-unassign pada penutupan - klaim/assign gagal menghasilkan fix dari pengklaim."
+    },
+    {
+      "author_login": "gregharvey",
+      "quote": "Assuming this isn't done yet, we can certainly look at it.",
+      "issue_number": 1425,
+      "issue_url": "https://github.com/nextcloud/server/issues/1425",
+      "outcome": "Diundang jancborchardt MEMBER untuk membuka PR app Gravatar, tidak pernah ada assignment/PR di repo server; issue ditutup MariusBluem MEMBER 2018-09-08 karena app terpisah dikembangkan weeman1337 MEMBER di repo lain."
+    }
+  ],
+  "steps": [
+    "Saring issue berlabel 'good first issue' dengan status pengembangan aktif ('2. developing' seperti #67456/#67458/#24300 atau '1. to develop'), hindari label lama 'help wanted'/'0. Needs triage' yang sampel ini menunjukkan isinya diskusi desain 2016-2018 (#3316, #1238) atau belum ditriase (#60477).",
+    "Sebelum koding, buka timeline issue dan tab Pull requests: di #65243 dan #67589 sudah ada PR pesaing untuk masalah yang sama (yang satu ditutup tanpa merge, yang satu masih open) - pilih issue tanpa cross-ref PR open, atau koordinasikan pendekatan berbeda secara eksplisit di komentar klaim.",
+    "Kirim komentar klaim satu-dua kalimat yang menyebut file/pendekatan konkret ala #67456 (sebutkan placeholder generateUrl() dan unit test-nya), lalu langsung buka PR yang menautkan issue - jangan menunggu di-assign, karena assignment di repo ini tidak terhubung ke penyelesaian (#8092, #42621, #67300).",
+    "Ikuti petunjuk file spesifik dari maintainer di issue: untuk WebDAV search pakai escapeHTML seperti pemakaian 'dir' di apps/files/src/services/WebDavSearch.ts (#67300); untuk occ pakai pola no-op di core/Command/Config/System/SetConfig.php ala PR #19514 (#24300); untuk kekurangan null pada recurrenceDate() tambahkan guard + test di apps/dav/tests/unit/CalDAV/Schedule/IMipServiceTest.php (#62717).",
+    "Untuk tugas dokumentasi/string, kerjakan di file yang ditunjuk issue apa adanya - config.sample.php untuk lexicon.default.userconfig (#67458, PR asxxb merge) dan hanya string user-facing untuk rename Twitter ke 'X (formerly Twitter)' tanpa mengubah property keys/API (#50841) - lalu biarkan maintainer menutup issue segera setelah merge."
+  ],
+  "caveats": [
+    "Sampel adalah gabungan pencarian label 'good first issue' (536) dan 'help wanted' (131) yang berhasil; label beginner-friendly/easy/first-timers-only/starter/good-first-issue/beginner tercatat 0 dan pencarian beginner-friendly serta easy sempat 403 berulang hingga retry habis (pace 2.2s + backoff), sehingga label-label itu mungkin terlewat - sampel 20 tetap diambil dari 40 issue unik hasil label yang berhasil.",
+    "Urutan 'newest' adalah updated desc hasil gabungan dua pencarian label, bukan satu query global; banyak issue lama (2016-2020) masuk karena baru ditutup/diupdate 2024-2026, jadi pola yang terbaca mencampur era desain lama dan era PR-langsung 2026.",
+    "successful_claims hanya memuat klaim eksplisit berkomentar dari non-core; keberhasilan PR-langsung tanpa komentar klaim (AndreIsraelAO #65243, whoalin1 #24300, sameer12650 #67589, kristian-zendato #67300) dan reporter-fix wellenreiter #62717 sengaja tidak dimasukkan karena tidak ada quote klaim - jumlah keberhasilan jalur PR-langsung dengan demikian undercount di daftar, tetapi dicatat di narrative.",
+    "Core/maintainer dikeluarkan dari klaim sukses/gagal: author berasosiasi MEMBER (juliusknorr, joshtrichards, rakekniven, rullzer) dan resolver tetap seperti susnux/skjnldsv yang menutup banyak issue; asosiasi CONTRIBUTOR pada susnux tidak diperlakukan sebagai kontributor eksternal biasa.",
+    "Cross-reference ke repo lain (mis. PR #5931 dan #739 di repo lain pada #50841, PR #4 pada #1056) mengembalikan 404 saat diambil dari endpoint pulls nextcloud/server dan tidak dipakai sebagai bukti PR; tanggal 2026 pada data adalah apa adanya dari GitHub API saat pengambilan.",
+    "Komentar sesudah penutupan (github-actions[bot] auto-lock, tindak lanjut gravatar 2024-2025 pada #1425) diabaikan dalam penilaian klaim."
+  ]
+}

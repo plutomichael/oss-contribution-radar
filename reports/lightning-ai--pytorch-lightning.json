@@ -1,0 +1,149 @@
+{
+  "version": 4,
+  "repo": "Lightning-AI/pytorch-lightning",
+  "sample_scope": "Labelled (bukan fallback): Search API `repo:Lightning-AI/pytorch-lightning is:issue is:closed` per label (`good first issue`=395, `help wanted`=2807, `good-first-issue`/`beginner-friendly`/`beginner`/`easy`/`easy pickings`/`first-timers-only`/`starter`=0), sort updated desc, pace 2.2s + retry 403. Union >=8 sehingga diambil 20 union terbaru (updated 2025-11-19 s.d. 2026-12-02). Sampel didominasi `help wanted`; hanya #8542, #16257, #16564, #21553, #21371, #21356 yang snapshot-labelnya juga `good first issue`. Per issue dibaca semua komentar, timeline (assigned/closed/cross-referenced), assignees, dan detail PR cross-reference.",
+  "sampled_issue_numbers": [
+    15705,
+    6789,
+    9123,
+    19549,
+    18645,
+    16990,
+    17544,
+    8542,
+    16257,
+    19679,
+    11796,
+    10389,
+    13246,
+    19916,
+    16564,
+    21553,
+    21371,
+    13937,
+    4257,
+    21356
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan: penutupan batch maintainer atas issue bertahun-tahun, bukan claim->PR langsung. Pada Nov\\u2013Des 2026 `deependujha`/`ethanwharris` menutup banyak issue tua dengan alasan sudah teratasi di tempat lain atau fiturnya dihapus: #15705 dan #19679 karena `NeptuneLogger` dihapus (#21572), #9123 karena fault-tolerant training dihapus di 2.0 (#16516), #19549 dan #18645 karena restart handling diperbaiki #20379 (2.5.0) \\u2014 pada #18645 reproduksi `abhishekacharya200` di master justru mendahului klaim `sharmis-tp` dan maintainer menutup dengan \\u201cfixing ... there is nothing left to fix\\u201d. Jalur sukses kedua adalah PR outside yang baru (2025\\u20132026) langsung di-merge lalu issue ditutup oleh maintainer pada menit yang sama: FinalSunFlower #21955 pada #16990, AlphaFDE #21926 pada #17544, TanvirTurja #21559 pada #16564, ManasVardhan #21560 pada #21553, ritoban23 #21362 pada #21356, GdoongMathew #21321 pada #13937, javierdejesusda #21623 pada #19916, Priyanshu-byte-coder #21717 pada #8542 \\u2014 sebagian tanpa komentar klaim sama sekali (FinalSunFlower, javierdejesusda, Priyanshu tidak muncul di komentar issue-nya). Klaim/assign historis sering macet: #8542 reporter MohammedAljahdali di-assign tchaton (2021-08-27) lalu mengaku sibuk kuliah dan tidak ada PR darinya, issue baru selesai 2026 lewat PR orang lain; #16564 pranith7 lalu Bhavay-2001 di-assign Borda berurutan tanpa PR, baru TanvirTurja yang menyelesaikan 2026; #16257 MrShevan di-assign carmocca sehari setelah \\u201cCan I take it?\\u201d tetapi PR #16267-nya ditutup tidak merged, klaim-klaim berikutnya (fruitSalad266, lohit3050, atharva7-g, anish19p-spec) tidak menghasilkan PR terminal dan issue ditutup karena docformatter sudah v1.7.7. PR gagal/superseded juga eksplisit: falckt #20248 ditutup sebagai duplikat dan 01AbhiSingh #20211 stale pada #17544 sebelum AlphaFDE; goingforstudying-ctrl #21760 tidak merged pada #8542; reporter-fix pimdh #19583 pada #19549 ditutup tidak merged setelah ia mengaku tidak sempat menulis unit test; reporter aknierim #21372 dan ayushm98 #21452 pada #21371 sama-sama tidak merged karena maintainer menilai Neptune sedang winding down. Dikeluarkan dari klaim sukses: core self-merge/resolver awaelchli pada #13246 (PR #19404 author sekaligus merged_by awaelchli) dan deependujha pada #11796 (PR #21707 self-merge), serta PR merged parsial yang tidak langsung menutup issue (AleksanderWWW #18863 pada #15705, EricWiener #11795 pada #11796). `stale[bot]` hanya menandai/menutup sementara (#16564 ditutup lalu dibuka Borda, #9123, #15705), bukan claimant. #6789 (assign awaelchli lalu unassign, label `won't fix`) dan #10389/#4257 tidak memiliki PR terminal di timeline sampel.",
+  "how_take": {
+    "claim": "Komentar klaim kadang direspons assign cepat, kadang diabaikan, kadang tidak perlu. `MrShevan` \\u201cHi! Can I take it?\\u201d pada #16257 langsung di-assign carmocca keesokan harinya; `pranith7` pada #16564 dijawab Borda \\u201cSure, go ahead!\\u201d lalu di-assign; sebaliknya ManasVardhan pada #21553 berkomentar \\u201cI'd like to work on this\\u201d setelah maintainer menawarkan \\u201cWould you like to open a PR for it?\\u201d, dan FinalSunFlower/javierdejesusda langsung membuka PR tanpa klaim. Klaim tanpa tindak lanjut berbulan-tahun tidak menahan issue tetap terbuka untuk orang lain (#16257, #16564).",
+    "assign": "Assign dipakai tidak konsisten dan bersifat historis: #8542 reporter di-assign (tchaton->MohammedAljahdali, 2021) lalu dormant; #16564 dua assignee berurutan tanpa PR; #16257 assignee tunggal tetapi PR-nya stale. Pada penutupan 2025\\u20132026 assignees sampel umumnya kosong dan penyelesaian datang dari penulis PR yang tidak di-assign, jadi assign bukan syarat dan bukan jaminan.",
+    "pr": "Buka PR yang sempit mengikuti petunjuk maintainer di issue dan sertakan regression test. Contoh pola yang merged: AlphaFDE mengikuti saran awaelchli mengganti `batch_idx`->`total_batch_idx` dan menyebut akan menambah regression di `test_optimizers.py`; ManasVardhan hanya men-skip validasi `val_check_interval` saat `limit_val_batches=0` pada `FitLoop.setup_data()`; ritoban23 memperbaiki docstring `trainer.fit`. PR reporter tanpa test (pimdh #19583) dan PR duplikat/stale (#20248, #20211 menuju #17544) ditolak/ditutup.",
+    "close": "Penutupan sering dilakukan maintainer yang me-merge, bukan otomatis oleh kata kunci di PR: timestamp merged_at dan closed_at berimpit pada #16990/#21955, #17544/#21926, #16564/#21559, #21553/#21560, #21356/#21362. Issue lain ditutup maintainer tanpa PR terminal dengan penjelasan sudah fixed di versi lain (mis. #20379 untuk #19549/#18645) atau fitur dihapus (NeptuneLogger #21572 untuk #15705/#19679, fault tolerance #16516 untuk #9123)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "AlphaFDE",
+      "quote": "I am working on a fresh, focused fix for this issue on current `master`.",
+      "issue_number": 17544,
+      "issue_url": "https://github.com/Lightning-AI/pytorch-lightning/issues/17544",
+      "pr_number": 21926,
+      "pr_url": "https://github.com/Lightning-AI/pytorch-lightning/pull/21926"
+    },
+    {
+      "author_login": "TanvirTurja",
+      "quote": "Hi @Borda, is this still available? I'd like to work on this.",
+      "issue_number": 16564,
+      "issue_url": "https://github.com/Lightning-AI/pytorch-lightning/issues/16564",
+      "pr_number": 21559,
+      "pr_url": "https://github.com/Lightning-AI/pytorch-lightning/pull/21559"
+    },
+    {
+      "author_login": "ManasVardhan",
+      "quote": "I'd like to work on this. The fix should be straightforward - skip the val_check_interval validation when limit_val_batches=0.",
+      "issue_number": 21553,
+      "issue_url": "https://github.com/Lightning-AI/pytorch-lightning/issues/21553",
+      "pr_number": 21560,
+      "pr_url": "https://github.com/Lightning-AI/pytorch-lightning/pull/21560"
+    },
+    {
+      "author_login": "ritoban23",
+      "quote": "@bhimrazy made a PR for this...let me know what you think!",
+      "issue_number": 21356,
+      "issue_url": "https://github.com/Lightning-AI/pytorch-lightning/issues/21356",
+      "pr_number": 21362,
+      "pr_url": "https://github.com/Lightning-AI/pytorch-lightning/pull/21362"
+    },
+    {
+      "author_login": "GdoongMathew",
+      "quote": "I recently stumbled upon this issue and wanted to share a few updates.",
+      "issue_number": 13937,
+      "issue_url": "https://github.com/Lightning-AI/pytorch-lightning/issues/13937",
+      "pr_number": 21321,
+      "pr_url": "https://github.com/Lightning-AI/pytorch-lightning/pull/21321"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "MrShevan",
+      "quote": "Hi! Can I take it?",
+      "issue_number": 16257,
+      "issue_url": "https://github.com/Lightning-AI/pytorch-lightning/issues/16257",
+      "outcome": "Di-assign carmocca 2023-01-05, PR #16267 ditutup tidak merged 2023-04-13; issue baru ditutup 2026 karena sudah v1.7.7."
+    },
+    {
+      "author_login": "pranith7",
+      "quote": "Hey @Borda can i work on this?. Thank you",
+      "issue_number": 16564,
+      "issue_url": "https://github.com/Lightning-AI/pytorch-lightning/issues/16564",
+      "outcome": "Di-assign Borda 2023-08-10, tidak ada PR darinya; assignee diganti Bhavay-2001 pada 2024-03-28."
+    },
+    {
+      "author_login": "Bhavay-2001",
+      "quote": "Hi @Borda, is this issue open right now? I would like to work on this.",
+      "issue_number": 16564,
+      "issue_url": "https://github.com/Lightning-AI/pytorch-lightning/issues/16564",
+      "outcome": "Di-assign Borda 2024-03-28 dan sempat meminta panduan, tetapi tidak ada PR; selesai lewat TanvirTurja #21559 pada 2026."
+    },
+    {
+      "author_login": "sharmis-tp",
+      "quote": "I'd like to pick this up.",
+      "issue_number": 18645,
+      "issue_url": "https://github.com/Lightning-AI/pytorch-lightning/issues/18645",
+      "outcome": "Klaim setelah reproduksi abhishekacharya200 menunjukkan sudah fixed di master; maintainer menutup dengan \\u201cthere is nothing left to fix here\\u201d (fixed by #20379)."
+    },
+    {
+      "author_login": "ayushm98",
+      "quote": "Hi! I'd like to work on this. I'll update the broken Neptune URLs to point to the v2.x legacy docs.",
+      "issue_number": 21371,
+      "issue_url": "https://github.com/Lightning-AI/pytorch-lightning/issues/21371",
+      "outcome": "PR #21452 ditutup tidak merged, sama seperti PR reporter #21372; issue ditutup karena layanan Neptune winding down."
+    },
+    {
+      "author_login": "aifreeaifree9-oss",
+      "quote": "Can you please assign this to me?",
+      "issue_number": 8542,
+      "issue_url": "https://github.com/Lightning-AI/pytorch-lightning/issues/8542",
+      "outcome": "Tidak ada PR darinya dan tidak di-assign; #8542 selesai lewat Priyanshu-byte-coder #21717 pada 2026, sedangkan PR goingforstudying-ctrl #21760 juga tidak merged."
+    },
+    {
+      "author_login": "MohammedAljahdali",
+      "quote": "I am still interested in this problem. But, sadly at the moment, I am very busy with school, so I can not investigate it.",
+      "issue_number": 8542,
+      "issue_url": "https://github.com/Lightning-AI/pytorch-lightning/issues/8542",
+      "outcome": "Reporter di-assign tchaton pada 2021 untuk membuka PR, lalu mengaku sibuk dan tidak ada PR darinya; issue dormant sampai 2026."
+    },
+    {
+      "author_login": "pimdh",
+      "quote": "I've filed the PR at #19583. While this suffices in my usecase, unfortunately, I won't have time to add unit tests to validate this.",
+      "issue_number": 19549,
+      "issue_url": "https://github.com/Lightning-AI/pytorch-lightning/issues/19549",
+      "outcome": "Reporter-fix: PR #19583 ditutup tidak merged pada 2026-12-01; issue ditutup maintainer karena restart handling #20379 sudah memperbaiki di 2.5.0."
+    }
+  ],
+  "steps": [
+    "Sebelum klaim, reproduksi dulu di `master` terkini dan cek apakah sudah fixed atau fiturnya sudah dihapus (NeptuneLogger dihapus #21572, restart rework #20379) \\u2014 pola `abhishekacharya200` pada #18645 dan penutupan #15705/#19549.",
+    "Cek timeline `cross-referenced` untuk PR terbuka/duplikat sebelum menulis PR: ayushm98 baru tahu ada #21372 dari reporter pada #21371, dan AlphaFDE pada #17544 harus melewati #20248 (duplikat) serta #20211 (stale) milik orang lain.",
+    "Kalau maintainer sudah menunjuk baris perbaikan, ikuti persis itu dan tambahkan regression test terfokus: `batch_idx`->`total_batch_idx` ala awaelchli/AlphaFDE dengan test di `test_optimizers.py` pada #17544, atau guard `limit_val_batches=0` ala ManasVardhan pada #21553.",
+    "Jangan berhenti pada klaim/assign: assignee yang dormant bertahun-tahun digantikan diam-diam (#16564 pranith7->Bhavay-2001->TanvirTurja; #8542 reporter-assignee tidak menghasilkan PR) \\u2014 kirim PR atau nyatakan mundur lebih awal seperti MohammedAljahdali pada #8542.",
+    "Sediakan reproduksi BoringModel/minimal saat maintainer meminta (mis. AleksanderWWW meminta snippet pada #15705, rohitgr7 meminta script BoringModel pada #10389); PR tanpa test yang diakui penulis sendiri (pimdh #19583) tidak di-merge."
+  ],
+  "caveats": [
+    "Label pada snapshot pencarian dapat berubah sejak issue dibuka/ditutup; sampel retroaktif ini didominasi `help wanted` (14/20) sehingga pola `good first issue` murni hanya terbaca kuat pada #16257/#16564/#21553/#21371/#21356.",
+    "Timeline API dibatasi per_page=100: issue sangat panjang seperti #6789 (42 komentar, >100 event) dan #10389 (67 komentar) dapat kehilangan event lama di luar halaman pertama, sehingga ketiadaan PR terminal dibaca dari cross-reference yang terambil saja.",
+    "Merged tidak selalu berarti menutup issue terkait: #18863 (untuk #15705) dan #11795 (untuk #11796) merged bertahun-tahun tanpa menutup issue-nya, jadi keduanya tidak dihitung sebagai klaim sukses terminal.",
+    "Status core dibaca dari `author_association`/`merged_by` pada PR sampel (COLLABORATOR/MEMBER dan self-merge seperti awaelchli #19404/#13246, deependujha #21707/#11796 dikeluarkan); kontributor historis dengan association CONTRIBUTOR tetap dihitung outside bila PR-nya di-merge maintainer lain.",
+    "Kutipan klaim adalah kutipan verbatim terpendek (<=160 karakter) dari komentar aslinya; untuk FinalSunFlower, javierdejesusda, dan Priyanshu-byte-coder tidak ada komentar klaim di issue-nya sehingga tidak dimasukkan ke `successful_claims` meski PR-nya merged."
+  ]
+}

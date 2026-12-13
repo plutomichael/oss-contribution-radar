@@ -1,0 +1,174 @@
+{
+  "version": 4,
+  "repo": "vuejs/vue",
+  "sample_scope": "20 issue closed terbaru berlabel 'good first issue' (dari total 21) yang diurutkan sort=updated desc via Search API, ditambah satu-satunya issue closed berlabel 'help wanted' (#7915) karena updated_at-nya berada di dalam rentang sampel; label beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, dan good-first-issue menghasilkan 0 issue closed. Sampel akhir 21 issue: 9224, 7381, 10009, 10152, 11126, 11391, 9734, 6677, 9623, 9361, 8634, 8017, 9114, 7764, 5605, 7711, 6703, 6657, 6361, 5603, 7915.",
+  "sampled_issue_numbers": [
+    9224,
+    7381,
+    10009,
+    10152,
+    11126,
+    11391,
+    9734,
+    6677,
+    9623,
+    9361,
+    8634,
+    8017,
+    9114,
+    7764,
+    5605,
+    7711,
+    6703,
+    6657,
+    6361,
+    5603,
+    7915
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan dalam sampel ini bukan assignment formal, melainkan klaim informal lewat komentar lalu PR langsung: dari 21 issue, hanya #9734 yang memiliki event ASSIGNED (posva menetapkan mcmillenb, pelapornya sendiri) dan assignees terisi. Pada pola sukses, kontributor non-core (CONTRIBUTOR/NONE) menyatakan niat atau mengumumkan PR dalam komentar yang sama, PR di-cross-reference ke issue, lalu di-merge oleh core posva atau yyx990803 (bukan self-merge) dan issue ditutup oleh core yang sama, sering berminggu-minggu sampai bertahun-tahun setelah PR dibuat (mis. #9224: PR #9241 dibuat 2018-12-22, baru di-merge dan issue ditutup posva 2021-03-30; #7764: PR #7881 Maret 2018, issue baru ditutup yyx990803 Agustus 2018). Kegagalan lebih sering berupa klaim tersalip daripada PR yang ditolak eksplisit: pengklaim pertama tidak menghasilkan PR yang di-merge, kontributor lain membuka PR yang menang (#9224 cedric05 tersalip Zarad1993; #7764 ajomadlabs terjebak di tengah lalu yurialekseev #7881 yang di-merge; #9361 youngkaneda tidak membuka PR, PR kerm1it #9362 tidak di-merge, Itisfilipe #9365 yang di-merge), atau klaim datang setelah PR orang lain sudah ada (#8634 kotAPI, #10009 KancerEzeroglu, #11126 parthjawale, #5603 ryzokuken yang diberitahu jkzing MEMBER sudah membuka PR #5827). Beberapa issue justru selesai tanpa pola newcomer sama sekali: #9623 ditutup yyx990803 sebagai isu dokumentasi setelah komentarnya sendiri, #7711 ditutup pelapor oanstein setelah disadari typo <kdb>, #6361 ditutup yyx990803 dengan penjelasan desain setelah PR cwang22 #6453 tidak di-merge, dan #7915 (help wanted) ditutup oleh fenduru sendiri pada 2018-12-19 tanpa PR di issue itu setelah berkomentar 'Looks like #8450 will fix this'. Bot tidak memainkan peran dalam penutupan sampel ini; cross-reference bot hanya muncul sebagai noise sesudah penutupan (mis. coderabbitai[bot] pada #9734 tahun 2026, snyk-bot pada #9361).",
+  "how_take": {
+    "claim": "Klaim dinyatakan lewat komentar singkat di issue ('Can I take the issue?', 'I can take this one.', 'can i work on this?'), kadang dijawab/disambut core posva ('Yes :)', 'Of course!', 'go ahead and create the PR!') atau pelapor (EtienneBruines pada #11391: 'Yes, please, go ahead.'), tetapi persetujuan dan penetapan assignee bersifat opsional dan tidak mengunci issue. Pada sejumlah kasus tidak ada klaim sama sekali — kontributor langsung membuka PR yang ter-cross-reference (mis. subu28 #9119, zrh122 #10167, maciej-ka #5642).",
+    "assign": "Assignment formal adalah pengecualian, bukan norma: hanya #9734 dalam sampel yang memiliki event ASSIGNED (posva menetapkan mcmillenb) dan assignees terisi; 20 issue lain assignees kosong sepanjang timeline sehingga siapa pun melihat label 'has PR' dan cross-referenced PR yang sudah terbuka sebagai penanda kepemilikan de facto.",
+    "pr": "Jalur yang bekerja adalah membuka PR yang me-referensikan issue (judul/isi memuat nomor issue, mis. 'fix #11391', 'fix(#9361)') dari fork pribadi segera setelah klaim atau tanpa klaim; untuk issue warning, core memberi arahan spesifik di komentar (memperpanjang pesan warning yang ada beserta test-nya, mis. panduan phanan mencari string di src/core/util/props.js pada #7764 dan panduan posva pada #9734 untuk mencari pesan warning di folder test dan menampilkan kedua path paket dalam satu baris). PR yang dibuka pihak lain lebih dulu membuat klaim berikutnya tidak berdampak.",
+    "close": "Issue hampir selalu ditutup manusia core (posva atau yyx990803), dan penutupan sering tertunda lama setelah PR dibuat/di-merge, kadang oleh commit merge itu sendiri (commit_id terisi pada #7381, #7764, #6703) atau komentar 'Closed via #8638' / 'Closing as the PR got merged'. Pengecualian penutupan hari yang sama: #7711 oleh pelapor, #7915 oleh fenduru, dan #9623 oleh yyx990803 sebagai klarifikasi dokumentasi tanpa PR."
+  },
+  "successful_claims": [
+    {
+      "author_login": "nowres",
+      "quote": "Can I take the issue?",
+      "issue_number": 11391,
+      "issue_url": "https://github.com/vuejs/vue/issues/11391",
+      "pr_number": 11392,
+      "pr_url": "https://github.com/vuejs/vue/pull/11392"
+    },
+    {
+      "author_login": "jamOne-",
+      "quote": "I can take this one and add the warning",
+      "issue_number": 6677,
+      "issue_url": "https://github.com/vuejs/vue/issues/6677",
+      "pr_number": 6736,
+      "pr_url": "https://github.com/vuejs/vue/pull/6736"
+    },
+    {
+      "author_login": "chriscasola",
+      "quote": "I can take this one.",
+      "issue_number": 6703,
+      "issue_url": "https://github.com/vuejs/vue/issues/6703",
+      "pr_number": 6715,
+      "pr_url": "https://github.com/vuejs/vue/pull/6715"
+    },
+    {
+      "author_login": "subu28",
+      "quote": "Would like to work on this once i understand what i am missing.",
+      "issue_number": 9114,
+      "issue_url": "https://github.com/vuejs/vue/issues/9114",
+      "pr_number": 9119,
+      "pr_url": "https://github.com/vuejs/vue/pull/9119"
+    },
+    {
+      "author_login": "Zarad1993",
+      "quote": "HI guys, I'm very interested with this project and I wanted to get started with a simple issue.",
+      "issue_number": 9224,
+      "issue_url": "https://github.com/vuejs/vue/issues/9224",
+      "pr_number": 9241,
+      "pr_url": "https://github.com/vuejs/vue/pull/9241"
+    },
+    {
+      "author_login": "mcmillenb",
+      "quote": "Great! Just submitted a pull request. It's my first one.. let me know if I left anything out.",
+      "issue_number": 9734,
+      "issue_url": "https://github.com/vuejs/vue/issues/9734",
+      "pr_number": 9738,
+      "pr_url": "https://github.com/vuejs/vue/pull/9738"
+    },
+    {
+      "author_login": "shadowings-zy",
+      "quote": "Hello, I have created a pull request for this feature!",
+      "issue_number": 11126,
+      "issue_url": "https://github.com/vuejs/vue/issues/11126",
+      "pr_number": 11152,
+      "pr_url": "https://github.com/vuejs/vue/pull/11152"
+    },
+    {
+      "author_login": "ismailarilik",
+      "quote": "Hi. I have sent a pull request about this issue: #7452",
+      "issue_number": 7381,
+      "issue_url": "https://github.com/vuejs/vue/issues/7381",
+      "pr_number": 7452,
+      "pr_url": "https://github.com/vuejs/vue/pull/7452"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "cedric05",
+      "quote": "can i work on this?",
+      "issue_number": 9224,
+      "issue_url": "https://github.com/vuejs/vue/issues/9224",
+      "outcome": "Diberi izin posva ('Yes :)') dan mengumumkan PR #9227, tetapi PR yang di-merge adalah #9241 milik Zarad1993 (merged oleh posva 2021-03-30); klaim pertama tersalip PR kedua."
+    },
+    {
+      "author_login": "ajomadlabs",
+      "quote": "@dczombera I am working on it but I am getting stuck in the middle",
+      "issue_number": 7764,
+      "issue_url": "https://github.com/vuejs/vue/issues/7764",
+      "outcome": "Mengambil issue, mendapat arahan phanan/AlexandreBonneau dan mengaku terjebak; tidak ada PR darinya yang di-merge, PR #7881 milik yurialekseev yang di-merge yyx990803."
+    },
+    {
+      "author_login": "KancerEzeroglu",
+      "quote": "Hi @posva, is somebody working on this issue? If not, I would like to work on it.",
+      "issue_number": 10009,
+      "issue_url": "https://github.com/vuejs/vue/issues/10009",
+      "outcome": "Dijawab posva bahwa sudah ada PR terbuka (label has PR; hello-brsd #9484 akhirnya di-merge posva), sehingga tidak melanjutkan klaim."
+    },
+    {
+      "author_login": "parthjawale",
+      "quote": "Hi @posva, I'd like to work on this issue if that's alright?",
+      "issue_number": 11126,
+      "issue_url": "https://github.com/vuejs/vue/issues/11126",
+      "outcome": "Mengalah setelah shadowings-zy membuka PR #11152; PR itu dan PR pendamping AjiTae #11191 di-merge posva, bukan PR dari parthjawale."
+    },
+    {
+      "author_login": "kotAPI",
+      "quote": "Can I take this up? :)",
+      "issue_number": 8634,
+      "issue_url": "https://github.com/vuejs/vue/issues/8634",
+      "outcome": "Klaim datang dua bulan setelah AlexMaguey membuka PR #8638 (di-referensikan hari yang sama dengan pelabelan issue); PR #8638 di-merge yyx990803 dan issue ditutup dengan 'Closed via #8638'."
+    },
+    {
+      "author_login": "youngkaneda",
+      "quote": "anyway i think i can do this issue if possible",
+      "issue_number": 9361,
+      "issue_url": "https://github.com/vuejs/vue/issues/9361",
+      "outcome": "Tidak membuka PR; PR kerm1it #9362 tidak di-merge, PR Itisfilipe #9365 yang di-merge yyx990803 dan menutup jalur issue."
+    },
+    {
+      "author_login": "ryzokuken",
+      "quote": "I would like to resolve this as my first contribution to the project.",
+      "issue_number": 5603,
+      "issue_url": "https://github.com/vuejs/vue/issues/5603",
+      "outcome": "Diberitahu jkzing bahwa PR #5827 sudah terbuka; PR itu milik MEMBER/core sehingga di-merge yyx990803 — diblokir PR core yang lebih dulu ada, bukan pola newcomer."
+    },
+    {
+      "author_login": "fenduru",
+      "quote": "I'm eager to start working on a PR because this is severely impacting my application",
+      "issue_number": 7915,
+      "issue_url": "https://github.com/vuejs/vue/issues/7915",
+      "outcome": "Berulang kali meminta arahan core pada issue help wanted ini tanpa membuka PR di issue; issue akhirnya ditutup oleh fenduru sendiri 2018-12-19 setelah berkomentar 'Looks like #8450 will fix this'."
+    }
+  ],
+  "steps": [
+    "Sebelum mengklaim, periksa timeline dan label issue: jika sudah ada label 'has PR' atau event cross-referenced yang membuka PR, perlakukan PR yang sudah terbuka itu sebagai pemilik de facto — pola kegagalan #8634, #10009, dan #5603 semuanya adalah klaim yang datang setelah PR orang lain ada.",
+    "Klaim lewat satu komentar pendek di issue (bertanya pada maintainer yang melabeli, umumnya posva), lalu langsung buka PR dari fork yang menyebut nomor issue di judul — klaim tanpa PR hanya bertahan beberapa hari sebelum tersalip seperti cedric05 di #9224 dan ajomadlabs di #7764, sedangkan assignment formal hampir tidak pernah dipakai (hanya #9734).",
+    "Untuk issue bertipe warning — mayoritas sampel — ikuti arahan core di komentar issue itu sendiri: temukan string warning/prop yang disebut (mis. src/core/util/props.js pada #7764) atau cari pesan warning sejenis di folder test (#9734), ubah/format pesannya sesuai arahan, dan sertakan test warning-nya; ini pola yang membuat PR jamOne- #6736, maciej-ka #5642, dan chriscasola #6715 di-merge.",
+    "Setelah PR terbuka, pantau komentar maintainer yang meng-merge (posva/yyx990803) dan bersiap menunggu lama: beberapa PR yang akhirnya di-merge baru ditindaklanjuti core berbulan-bulan sampai bertahun-tahun kemudian (#9241 menunggu 2019–2021; #7881 menunggu Maret–Agustus 2018), jadi jangan anggap PR yang diam berarti PR ditolak — tetapi jangan biarkan klaim tanpa PR menggantung tanpanya.",
+    "Tulis komentar tindak lanjut di issue yang menautkan PR secara eksplisit (pola ismailarilik, shadowings-zy, mcmillenb) agar cross-reference timeline tercatat; penutupan issue dilakukan core setelah merge, bukan oleh penulis PR."
+  ],
+  "caveats": [
+    "Sampel sangat historis: semua issue closed pada 2017–2021 (komentar terakhir hingga 2023) untuk Vue 2; pola maintainer posva/yyx990803 dan label 'good first issue'/'has PR' ini tidak otomatis menggambarkan proses repo saat ini, dan jalur issue baru bisa berbeda.",
+    "Hampir seluruh sampel masuk lewat satu label saja: 'good first issue' berisi 21 issue closed, 'help wanted' hanya 1 (#7915), dan tujuh label beginner lain yang dicoba menghasilkan 0 — jadi 'beginner-labelled' di repo ini praktis berarti 'good first issue'.",
+    "PR tanpa klaim komentar (zrh122 #10167, AlexMaguey #8638, Stexxe #8974, maciej-ka #5642, kutyel #6735) tidak masuk successful_claims yang berbasis kutipan klaim, meskipun PR-nya di-merge; daftar sukses karena itu meremehkan jalur 'PR langsung tanpa komentar'.",
+    "Dua PR core dikeluarkan dari pola newcomer: #5827 oleh jkzing (MEMBER, di-merge yyx990803) pada #5603 dan PR underfin (MEMBER) #10013 yang tidak di-merge pada #10009; sebaliknya #7915 dan #9623 bukan pola kontributor sama sekali (masing-masing ditutup sendiri oleh fenduru dan yyx990803 sebagai klarifikasi).",
+    "Cross-reference lintas-repo (mis. PR atau issue dari repo lain yang bernomor sama seperti TanStack/query #10523 pada #9734 dan snyk-bot pada #9361) adalah noise timeline, bukan aktivitas di vuejs/vue; PR #7452 untuk #7381 diambil dari penyebutan komentar ismailarilik dan diverifikasi langsung sebagai PR vuejs/vue yang di-merge yyx990803."
+  ]
+}

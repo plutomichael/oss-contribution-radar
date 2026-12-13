@@ -1,0 +1,133 @@
+{
+  "version": 4,
+  "repo": "portainer/portainer",
+  "sample_scope": "20 newest closed issues with beginner/help-wanted labels (from 74 unique labelled closed) updated desc",
+  "sampled_issue_numbers": [
+    1894,
+    1481,
+    4456,
+    3430,
+    2481,
+    2351,
+    2315,
+    2274,
+    2120,
+    1874,
+    1864,
+    1859,
+    1858,
+    1856,
+    849,
+    659,
+    995,
+    1597,
+    754,
+    732
+  ],
+  "confidence": "medium-low: lengkap untuk 20 sampel ini (semua komentar, timeline, PR terkait terbaca), tetapi sampel didominasi issue lama 2017-2020 yang ditutup massal/dikunci 2023-07-27, sehingga pola 2026 mungkin berbeda",
+  "narrative": "Di 20 issue tertutup berlabel pemula/help-wanted yang diperbarui paling akhir ini tidak ada satu pun yang pernah di-assign: seluruhnya berassignees kosong dan tidak ada event ASSIGNED di timeline. Klaim bersifat informal lewat komentar: KevinMarioGerard (#4456) menulis 'Hi. Can I take a shot at this?' lalu deviantony (MEMBER) menjawab 'for sure... happy to review a PR', tanpa tanda tangan assignment atau eksklusivitas; di issue yang sama fish-dango dan kemudian Rits333 juga mengajukan diri berbulan-bulan sesudahnya, tanpa ada PR dari ketiganya. Pola berhasil hanya lewat PR yang langsung merge, bukan lewat klaim: kirdia membuka PR #1914 untuk #1894 tanpa komentar klaim sebelumnya dan langsung merge; maocorte menunjukkan solusi di komentar #1597 lalu PR #1683 merge; hasnat mengimplementasikan #1874 lewat PR #2159 (merged) sebagai label io.portainer.commands.*. Sebaliknya klaim eksplisit lebih sering mentok: briankabiro (#2120) bertanya soal baris kosong, dijawab maintainer, membuka PR #2331, tetapi PR itu tidak pernah merge; GuilhermeLibardi (#3430) mengumumkan 'Done it. PR #3442' tetapi PR-nya closed tanpa merge; edvein-rin (#659) menyerah ('No, sorry. It\\'s too hard.'). Reporter yang mencoba memperbaiki sendiri (risajef, reporter #2481, PR #2509) juga tidak merge. 14 dari 20 issue ditutup oleh event locked massal pada 2023-07-27 (aktor portainer), bukan oleh merge; beberapa lainnya ditutup stale[bot] (#659, #995, #754, #732) lalu dibuka lagi oleh ghost, tetap tanpa resolusi. Jadi jalur yang terbukti berhasil bukan 'klaim lalu di-assign', melainkan PR kecil dari luar yang dirujuk ke issue dan langsung menarik perhatian maintainer untuk merge.",
+  "how_take": {
+    "claim": "Komentar singkat di issue menanyakan izin mengerjakan (mis. #4456: KevinMarioGerard, fish-dango, Rits333 bertanya berurutan), dijawab singkat oleh deviantony sebagai MEMBER ('for sure' / 'you\\'d be welcome'); tidak ada reservasi eksklusif.",
+    "assign": "Tidak ada. 0/20 issue sampel memiliki assignee dan 0 event ASSIGNED/UNASSIGNED di timeline; maintainer tidak menandai pengambil issue.",
+    "pr": "Buka PR yang menyebut nomor issue (#<nomor> di judul seperti PR #1914/#1683, atau 'closes #<nomor>' di body seperti PR #2331/#6575). PR yang merge semuanya dari kontributor non-core (kirdia, hasnat, maocorte) dan muncul sebagai CROSS_REFERENCED; sebagian dibuka tanpa komentar klaim sebelumnya.",
+    "close": "Issue tertutup otomatis saat PR merge (mis. #1894, #1597) atau ditutup maintainer; mayoritas sampel justru ditutup locked massal 2023-07-27 atau stale[bot] tanpa merge, jadi 'closed' bukan bukti selesai."
+  },
+  "successful_claims": [
+    {
+      "author_login": "kirdia",
+      "quote": "#1894 Add lines field in container logs viewer",
+      "issue_number": 1894,
+      "issue_url": "https://github.com/portainer/portainer/issues/1894",
+      "pr_number": 1914,
+      "pr_url": "https://github.com/portainer/portainer/pull/1914"
+    },
+    {
+      "author_login": "maocorte",
+      "quote": "Hi, I have tried a solution like the image posted below.",
+      "issue_number": 1597,
+      "issue_url": "https://github.com/portainer/portainer/issues/1597",
+      "pr_number": 1683,
+      "pr_url": "https://github.com/portainer/portainer/pull/1683"
+    },
+    {
+      "author_login": "hasnat",
+      "quote": "label I think was eventually implemented as  `io.portainer.commands.my-command-name=\"mycommand\"`",
+      "issue_number": 1874,
+      "issue_url": "https://github.com/portainer/portainer/issues/1874",
+      "pr_number": 2159,
+      "pr_url": "https://github.com/portainer/portainer/pull/2159"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "KevinMarioGerard",
+      "quote": "Hi. Can I take a shot at this?",
+      "issue_number": 4456,
+      "issue_url": "https://github.com/portainer/portainer/issues/4456",
+      "outcome": "Dijawab deviantony 'for sure... happy to review a PR', tetapi tidak ada PR; issue kemudian diklaim ulang orang lain dan akhirnya locked 2023-07-27 tanpa merge"
+    },
+    {
+      "author_login": "fish-dango",
+      "quote": "Would it be okay for me to work on this?",
+      "issue_number": 4456,
+      "issue_url": "https://github.com/portainer/portainer/issues/4456",
+      "outcome": "Dijawab deviantony 'you\\'d be welcome', lalu terkendala membuat dev environment Kubernetes dan bertanya di issue; tidak ada PR, issue locked 2023-07-27 tanpa merge"
+    },
+    {
+      "author_login": "Rits333",
+      "quote": "Hey i am new to opensource contribution but i have a knowledge of Kubernetes and docker  can i try it?",
+      "issue_number": 4456,
+      "issue_url": "https://github.com/portainer/portainer/issues/4456",
+      "outcome": "Klaim ketiga pada issue yang sama tanpa tanggapan assignment khusus; tidak ada PR dari Rits333"
+    },
+    {
+      "author_login": "GuilhermeLibardi",
+      "quote": "Done it.  PR #3442",
+      "issue_number": 3430,
+      "issue_url": "https://github.com/portainer/portainer/issues/3430",
+      "outcome": "PR #3442 dibuka (fix word-break tabel container-details) tetapi closed tanpa merge; issue locked 2023-07-27"
+    },
+    {
+      "author_login": "briankabiro",
+      "quote": "Would like to work on this issue. ✋",
+      "issue_number": 2120,
+      "issue_url": "https://github.com/portainer/portainer/issues/2120",
+      "outcome": "Menjawab pertanyaan desain dari deviantony dan membuka PR #2331, tetapi PR closed tanpa merge; issue locked 2023-07-27"
+    },
+    {
+      "author_login": "edvein-rin",
+      "quote": "No, sorry. It's too hard.",
+      "issue_number": 659,
+      "issue_url": "https://github.com/portainer/portainer/issues/659",
+      "outcome": "Setelah 'I\\'ll try to do something.' ia menyerah; tidak ada PR, issue sempat ditutup stale[bot] lalu dibuka lagi ghost, akhirnya locked 2023-07-27"
+    },
+    {
+      "author_login": "risajef",
+      "quote": "I implemented this feature. Strangely it does not work.",
+      "issue_number": 2481,
+      "issue_url": "https://github.com/portainer/portainer/issues/2481",
+      "outcome": "Reporter membuat PR #2509 sendiri (generic resources untuk service) tetapi closed tanpa merge; issue locked 2023-07-27"
+    },
+    {
+      "author_login": "alecgerona",
+      "quote": "closes #1856 <!-- Github issue number (remove if unknown) -->",
+      "issue_number": 1856,
+      "issue_url": "https://github.com/portainer/portainer/issues/1856",
+      "outcome": "PR #6575 mengubah input env var menjadi textarea untuk nilai multi-line, tetapi closed tanpa merge (tanpa komentar klaim sebelumnya); issue locked 2023-07-27"
+    }
+  ],
+  "steps": [
+    "Tulis komentar klaim satu-dua kalimat di issue dan tag maintainer yang terbukti merespons di sampel (deviantony), lalu jangan menunggu assignment: di 0/20 issue sampel tidak ada assignee, dan issue #4456 membuktikan klaim tidak mengunci issue dari pengambil lain.",
+    "Kalau ada ambiguitas desain UI, tanyakan dulu di issue sebelum coding (preseden briankabiro di #2120 soal menampilkan baris kosong dijawab deviantony), tetapi tetap buka PR tak lama setelah jawaban karena PR #2331 yang tertunda akhirnya tidak merge.",
+    "Buka PR kecil yang fokus pada satu tampilan/fungsi dengan judul memuat nomor issue berpola PR merge (#1914 '#1894 Add lines field...', #1683 '#1597 feat(swarm-visualizer): ...') atau body 'closes #<nomor>', agar muncul sebagai CROSS_REFERENCED di timeline issue.",
+    "Dorong PR sampai di-review maintainer: ketiga PR merge di sampel (kirdia #1914, maocorte #1683, hasnat #2159) adalah perubahan UI/container-details dan swarm-visualizer dari kontributor non-core, bukan pekerjaan yang diambil alih core.",
+    "Jangan anggap komentar 'for sure'/'you\\'d be welcome' sebagai reservasi: fish-dango terkendala dev environment Kubernetes di #4456 dan tidak pernah sampai PR, jadi siapkan environment dulu atau sebutkan blocker spesifik di issue sejak awal."
+  ],
+  "caveats": [
+    "Sampel adalah 20 issue tertutup berlabel good first issue/help wanted dengan updated terbaru dari 74 yang unik; label beginner-friendly/beginner/easy/dkk berjumlah 0, hanya good first issue (56) dan help wanted (19) yang terisi.",
+    "Mayoritas sampel adalah issue 2017-2020; 14/20 ditutup lewat locked massal 2023-07-27 oleh aktor 'portainer' dan 4 sempat ditutup stale[bot], sehingga 'closed' di sampel mayoritas bukan resolusi melainkan pembersihan.",
+    "Tidak ada satu pun event ASSIGNED di timeline 20 issue; assignees selalu kosong, jadi tidak dapat disimpulkan jalur assignment formal dari sampel ini.",
+    "Klaim kirdia dan hasnat tidak muncul sebagai komentar sebelum PR: keberhasilan mereka dibuktikan PR merge, dengan kutipan dari judul/body PR atau komentar sesudahnya, bukan rangkaian klaim-assign eksplisit.",
+    "PR #1289 terkait #849 (bmanojlovic, packaging systemd) hanya cross-reference longgar dan tidak menutup issue, sehingga tidak dihitung sebagai klaim berhasil/gagal langsung."
+  ]
+}

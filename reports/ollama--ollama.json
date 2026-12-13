@@ -1,0 +1,242 @@
+{
+  "version": 4,
+  "repo": "ollama/ollama",
+  "sample_scope": "newest 20 closed beginner-labelled issues (deduped from labels ['good first issue', 'good-first-issue', 'beginner-friendly', 'beginner', 'easy', 'easy pickings', 'first-timers-only', 'starter', 'help wanted'], sorted updated desc); labelled closed deduped = 27 (>=8, jadi tidak memakai fallback newest 20 closed overall)",
+  "sampled_issue_numbers": [
+    2475,
+    10165,
+    294,
+    12951,
+    283,
+    758,
+    10471,
+    4743,
+    771,
+    210,
+    282,
+    6763,
+    3401,
+    2948,
+    2178,
+    909,
+    2970,
+    539,
+    1243,
+    389
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominannya bukan klaim-assign-PR, melainkan PR-first tanpa assign: dari 20 isu closed berlabel beginner/help-wanted, tidak ditemukan satu pun klaim komentar pra-PR dari outsider yang kemudian diassign lalu PR-nya merged. Klaim komentar yang berulang biasanya tidak dibalas: pada #10165 tujuh outsider (aaron-ang, khs-alt, MeetJain05, finepro7, ronakmunjapara, tysoncung, codeafridi) menyatakan minat antara April-Desember 2025, tetapi assignee tetap drifkin (diassign jmorganca sehari setelah isu dibuat) hingga ParthSareen menutup isu setelah PR13965 milik taronsung merged. Lima PR outsider yang merged tanpa klaim pra-PR yang terlihat adalah cmiller01 #301 untuk #282 (merged_by BruceMacD), aashish2057 #992 untuk #539 (merged_by technovangelist), cesto93 #3461 untuk #3401 (merged_by jmorganca), macarronesc #12973 untuk #12951 (merged_by hoyyeva), dan taronsung #13965 untuk #10165 (merged_by ParthSareen); kutipan pada successful_claims untuk kasus-kasus PR-first ini adalah pernyataan penulis di komentar/PR, bukan klaim take yang mendahului PR. Sebaliknya banyak upaya macet: PR10203, PR13551, dan PR13644 untuk #10165 masih open, PR11035 dan PR12151 closed tanpa merge, serta PR8237 dan PR9943 untuk #283 closed tanpa merge sebelum dhiltgen menutup isu lewat PR11334 self-merge-nya sendiri. Assign yang benar-benar terjadi justru self-assign orang dalam: jmorganca pada #294, pdevine pada #1243 setelah jmorganca menyebutnya 'mastermind behind much of the ollama run experience', dan BruceMacD lalu jmorganca pada #283. Penutupan tanpa jalur take outsider juga dominan: rick-github menutup #2475 dan memperingatkan LeonxLJX 'Stop with the spam' setelah klaim berulang pasca-penutupan; mxyng menutup #758 lewat PR958 self-merge-nya dan #6763 lewat PR6762 self-merge-nya; BruceMacD menutup #909 sebagai sudah tidak berlaku dan #771 sebagai sudah diselesaikan dhiltgen lewat PR4154 (self-merge, juga dikecualikan); powerfooI pada #2970 bertanya 'can I work on this?' lalu PR2983-nya ditutup tanpa merge dan digantikan PR2990 self-merge mxyng; reporter Twosugar666 menutup sendiri #10471 setelah menemukan workaround user baru; dan jackielii adalah reporter-fix pada #2948 yang PR2949-nya closed tanpa merged=True di API. Jadi bukti sampel ini menunjukkan jalur yang bekerja di ollama adalah membuka PR sempit yang ter-link jelas (sering tanpa menunggu assign), sementara klaim komentar saja hampir tidak pernah menghasilkan assign, dan PR yang terlalu luas atau tumpang-tindih cenderung stuck/open sementara core menyelesaikan isu dengan PR-nya sendiri.",
+  "how_take": {
+    "claim": "Klaim komentar outsider lazimnya ('can I work on this issue?', 'I'm interested in taking this on', 'could you assign that issue to me?') tidak memicu assign dan sering tidak dibalas core; contoh terkuat #10165 (7 klaim, assignee tetap drifkin), #909 (brodante, dwk601), #771 (mohitpaddhariya ditolak implisit), #2970 (powerfooI). Klaim berulang pasca-tutup pada #2475 (LeonxLJX) ditegur sebagai spam oleh rick-github.",
+    "assign": "Assign hampir selalu untuk orang dalam/self-assign: jmorganca mengassign dirinya pada #294, pdevine mengassign dirinya pada #1243, BruceMacD->jmorganca pada #283, dan jmorganca mengassign drifkin pada #10165 sebelum klaim outsider masuk. Tidak ada kasus di sampel di mana klaim outsider diubah menjadi GitHub assignee lalu berujung merged.",
+    "pr": "Yang merged adalah PR outsider yang dibuka langsung tanpa assign yang terlihat: cmiller01 #301 (#282), aashish2057 #992 (#539), cesto93 #3461 (#3401), macarronesc #12973 (#12951), taronsung #13965 (#10165), semuanya merged_by orang lain. Banyak PR lain stuck: #10203/#13551/#13644 open, #11035/#12151/#8237/#9943/#2983 closed tanpa merge, sering digantikan PR core/self-merge (dhiltgen #11334 untuk #283, mxyng #2990 untuk #2970).",
+    "close": "Penutupan dilakukan core setelah PR merged (ParthSareen untuk #10165, hoyyeva untuk #12951, jmorganca untuk #3401) atau tanpa PR take outsider sama sekali: rick-github #2475, BruceMacD #909/#771, dhiltgen #4743, technovangelist #1243/#389, jmorganca #210/#2178 menyebut API kompatibilitas/isu pengganti; reporter menutup sendiri #10471 (Twosugar666) dan #2948 (jackielii)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "cmiller01",
+      "quote": "resolves: https://github.com/jmorganca/ollama/issues/300 and https://github.com/jmorganca/ollama/issues/282\r\n\r\nexample usage:\r\n```\r\nollama serve --port 9999 --a",
+      "issue_number": 282,
+      "issue_url": "https://github.com/ollama/ollama/issues/282",
+      "pr_number": 301,
+      "pr_url": "https://github.com/ollama/ollama/pull/301"
+    },
+    {
+      "author_login": "aashish2057",
+      "quote": "docs updated in PR #992",
+      "issue_number": 539,
+      "issue_url": "https://github.com/ollama/ollama/issues/539",
+      "pr_number": 992,
+      "pr_url": "https://github.com/ollama/ollama/pull/992"
+    },
+    {
+      "author_login": "cesto93",
+      "quote": "added the OLLAMA_DEBUG flag in the ollama serve help message.",
+      "issue_number": 3401,
+      "issue_url": "https://github.com/ollama/ollama/issues/3401",
+      "pr_number": 3461,
+      "pr_url": "https://github.com/ollama/ollama/pull/3461"
+    },
+    {
+      "author_login": "macarronesc",
+      "quote": "Fixed! Waiting for it to be added to the main branch.",
+      "issue_number": 12951,
+      "issue_url": "https://github.com/ollama/ollama/issues/12951",
+      "pr_number": 12973,
+      "pr_url": "https://github.com/ollama/ollama/pull/12973"
+    },
+    {
+      "author_login": "taronsung",
+      "quote": "Changed `\"Start ollama\"` to `\"Start Ollama\"` in the serve command's short description.",
+      "issue_number": 10165,
+      "issue_url": "https://github.com/ollama/ollama/issues/10165",
+      "pr_number": 13965,
+      "pr_url": "https://github.com/ollama/ollama/pull/13965"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "LeonxLJX",
+      "quote": "I'd like to take this one (`Request to add  leo-hessianai to ollama`). I'll look into the root cause and follow up with a PR. (claiming via @LeonxLJX)",
+      "issue_number": 2475,
+      "issue_url": "https://github.com/ollama/ollama/issues/2475",
+      "outcome": "Tidak diassign dan tidak ada PR; rick-github menutup isu ('model ... won't be added to the library'), lalu memperingatkan 'Stop with the spam' ketika klaim yang sama diulang dua kali setelah penutupan."
+    },
+    {
+      "author_login": "aaron-ang",
+      "quote": "hi, I'm interested in taking this on if possible.",
+      "issue_number": 10165,
+      "issue_url": "https://github.com/ollama/ollama/issues/10165",
+      "outcome": "Klaim pertama tidak dibalas assign; assignee tetap drifkin, dan PR yang akhirnya merged adalah PR13965 milik taronsung."
+    },
+    {
+      "author_login": "khs-alt",
+      "quote": "Hi! I'm also interested in working on this issue.",
+      "issue_number": 10165,
+      "issue_url": "https://github.com/ollama/ollama/issues/10165",
+      "outcome": "Tidak diassign; tidak membuka PR yang ter-cross-reference; isu akhirnya ditutup setelah PR taronsung merged hampir setahun kemudian."
+    },
+    {
+      "author_login": "MeetJain05",
+      "quote": "Is the issue still open? I am interested in working on the issue.",
+      "issue_number": 10165,
+      "issue_url": "https://github.com/ollama/ollama/issues/10165",
+      "outcome": "Tidak ada respons assign dari core; assignee tetap drifkin."
+    },
+    {
+      "author_login": "finepro7",
+      "quote": "hey @jmorganca can i work on this issue?",
+      "issue_number": 10165,
+      "issue_url": "https://github.com/ollama/ollama/issues/10165",
+      "outcome": "Tidak diassign dan tidak ada PR dari dia yang ter-cross-reference."
+    },
+    {
+      "author_login": "ronakmunjapara",
+      "quote": "Is this issue still open? If any correction is required, I can do it.",
+      "issue_number": 10165,
+      "issue_url": "https://github.com/ollama/ollama/issues/10165",
+      "outcome": "Tidak diassign; tidak ada PR dari dia; ditutup setelah PR orang lain merged."
+    },
+    {
+      "author_login": "tysoncung",
+      "quote": "I'm interested in working on this issue.",
+      "issue_number": 10165,
+      "issue_url": "https://github.com/ollama/ollama/issues/10165",
+      "outcome": "Meminta konteks tambahan tetapi tidak menerima assign/PR lanjutan; assignee tetap drifkin."
+    },
+    {
+      "author_login": "codeafridi",
+      "quote": "hey im interested in this issue. i would like to contribute if ifs more help needed",
+      "issue_number": 10165,
+      "issue_url": "https://github.com/ollama/ollama/issues/10165",
+      "outcome": "Tidak diassign; tidak ada PR dari dia yang ter-cross-reference."
+    },
+    {
+      "author_login": "brodante",
+      "quote": "hey can I work on this issue? It's going to be my first ever open source contribution!",
+      "issue_number": 909,
+      "issue_url": "https://github.com/ollama/ollama/issues/909",
+      "outcome": "Tidak diassign dan tidak ada PR; BruceMacD menutup isu sebagai 'no longer an issue as we have since updated how we run models'."
+    },
+    {
+      "author_login": "dwk601",
+      "quote": "Can I participate to the issue?",
+      "issue_number": 909,
+      "issue_url": "https://github.com/ollama/ollama/issues/909",
+      "outcome": "Tidak diassign dan tidak ada PR; isu ditutup core sebagai sudah tidak berlaku."
+    },
+    {
+      "author_login": "mohitpaddhariya",
+      "quote": "@BruceMacD could you assign that issue to me?",
+      "issue_number": 771,
+      "issue_url": "https://github.com/ollama/ollama/issues/771",
+      "outcome": "BruceMacD menolak secara implisit: isu 'actually resolved by #4154' oleh dhiltgen (self-merge, dikecualikan), lalu menutup isu tanpa assign."
+    },
+    {
+      "author_login": "powerfooI",
+      "quote": "I have some ideas to solve it, can I work on this?",
+      "issue_number": 2970,
+      "issue_url": "https://github.com/ollama/ollama/issues/2970",
+      "outcome": "PR2983 darinya ditutup tanpa merge; mxyng menggantikannya dengan PR2990 self-merge 'fix: default terminal width, height' yang merged oleh dirinya sendiri."
+    },
+    {
+      "author_login": "saikethan27",
+      "quote": "@aashish2057 is Issue still open can I work on it",
+      "issue_number": 539,
+      "issue_url": "https://github.com/ollama/ollama/issues/539",
+      "outcome": "Terlambat: aashish2057 menjawab PR992 sudah merged, sehingga tidak ada ruang assign."
+    },
+    {
+      "author_login": "SwetaTanwar",
+      "quote": "Capitalize \"Ollama\" in help descriptions\r\n\r\nThis PR addresses issue #10165 by capitalizing \"Ollama\" in the CLI help text where it refers to the product name rat",
+      "issue_number": 10165,
+      "issue_url": "https://github.com/ollama/ollama/issues/10165",
+      "outcome": "PR10203 masih open/stuck pada saat pengambilan data; tidak merged, tidak ada komentar klaim sebelumnya."
+    },
+    {
+      "author_login": "dekalouis",
+      "quote": "This changes Ollama to display \"Ollama\" with a capital \"O\" in CLI help and version output, to ensure naming consistency.\r\n\r\nFixes #10165\r\n\r\n<img width=\"166\" alt",
+      "issue_number": 10165,
+      "issue_url": "https://github.com/ollama/ollama/issues/10165",
+      "outcome": "PR11035 closed tanpa merge."
+    },
+    {
+      "author_login": "Mustafa-shikalgar",
+      "quote": "Title:\r\n        fix(cli): Capitalize 'Ollama' in serve command help description\r\nDescription:\r\n         This PR fixes issue #10165 by updating the CLI help text",
+      "issue_number": 10165,
+      "issue_url": "https://github.com/ollama/ollama/issues/10165",
+      "outcome": "PR12151 closed tanpa merge."
+    },
+    {
+      "author_login": "UnkownHunter",
+      "quote": "Issue: #10165\r\n\r\n- [x] Do not capitalize `ollama` in the CLI when it is not a command-line prompt\r\n- [x] Capitalize `ollama` in non-CLI contexts across the code",
+      "issue_number": 10165,
+      "issue_url": "https://github.com/ollama/ollama/issues/10165",
+      "outcome": "PR13551 masih open/stuck; tidak merged."
+    },
+    {
+      "author_login": "dhirajlochib",
+      "quote": "This change updates user-facing text to consistently capitalize 'Ollama' as a proper noun throughout the codebase, including:\r\n\r\n- Help descriptions (serve comm",
+      "issue_number": 10165,
+      "issue_url": "https://github.com/ollama/ollama/issues/10165",
+      "outcome": "PR13644 masih open/stuck; tidak merged."
+    },
+    {
+      "author_login": "dey-indranil",
+      "quote": "Resolves [283](https://github.com/ollama/ollama/issues/283)",
+      "issue_number": 283,
+      "issue_url": "https://github.com/ollama/ollama/issues/283",
+      "outcome": "PR8237 closed tanpa merge; isu akhirnya ditutup PR11334 milik dhiltgen (self-merge, dikecualikan dari successful)."
+    },
+    {
+      "author_login": "kaviraj-j",
+      "quote": "Resolves #283 \r\n\r\n- When installing the Mac app, users will be asked to install the CLI in the default PATH using administrator access, or else they can configu",
+      "issue_number": 283,
+      "issue_url": "https://github.com/ollama/ollama/issues/283",
+      "outcome": "PR9943 closed tanpa merge; isu akhirnya ditutup PR11334 milik dhiltgen (self-merge, dikecualikan)."
+    },
+    {
+      "author_login": "jackielii",
+      "quote": "fix #2948",
+      "issue_number": 2948,
+      "issue_url": "https://github.com/ollama/ollama/issues/2948",
+      "outcome": "Reporter-fit: PR2949 miliknya sendiri closed dengan merged=False pada API; ia menutup #2948 dengan komentar 'already fixed as #2949 is closed', jadi tidak dihitung sebagai successful merged."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign: di ollama, klaim komentar berulang pada #10165 tidak mengubah assignee drifkin sama sekali. Langsung siapkan PR sempit yang di body-nya menulis 'Fixes #<nomor>' seperti taronsung #13965 untuk #10165, cesto93 #3461 untuk #3401, dan macarronesc #12973 untuk #12951.",
+    "Persempit permukaan perubahan ke satu teks/perintah yang disebut isu: yang merged pada #10165 hanya mengubah `\"Start ollama\"` menjadi `\"Start Ollama\"` di serve help, sedangkan PR13644 yang menyapu cmd,api,llm,app dan PR13551 yang luas masih open; untuk #3401 cesto93 cukup menambahkan baris OLLAMA_DEBUG di `ollama serve -h`.",
+    "Sertakan bukti visual/teks before-after di PR untuk perubahan help/UI seperti pola screenshot pada #12951 dan deskripsi Before pada #13965, karena merger core (ParthSareen, hoyyeva, jmorganca) menyetujui PR tanpa diskusi klaim panjang di isu.",
+    "Cek timeline ASSIGNED dan cross-referenced sebelum mulai: bila assignee sudah orang dalam (mis. drifkin di #10165, jmorganca di #283/#294) atau sudah ada PR open/closed yang tumpang-tindih (lima PR lain pada #10165; PR8237/PR9943 pada #283), PR baru tetap bisa menang hanya bila scope-nya lebih sempit dan berbeda, bukan duplikasi.",
+    "Jangan mengirim klaim yang sama berulang setelah core menutup atau mengarahkan isu: LeonxLJX mengulang klaim yang sama tiga kali pada #2475 dan ditegur rick-github 'Stop with the spam'; andreinknv di isu yang sama justru dibaca core sebagai selesai lewat instruksi lokal tanpa PR.",
+    "Antisipasi supersesi core: bila PR outsider macet, core dapat menutup isu dengan PR-nya sendiri (mxyng #2990 menggantikan powerfooI #2983 pada #2970; dhiltgen #11334 self-merge menutup #283 setelah PR8237/PR9943 ditutup tanpa merge), jadi pantau cross-reference terbaru dan perbarui atau tutup PR sendiri secara eksplisit daripada membiarkannya menggantung."
+  ],
+  "caveats": [
+    "Label bersifat retrospektif dan tidak konsisten: beberapa isu berlabel good first issue/help wanted sebenarnya pertanyaan dukungan atau permintaan fitur luas (#4743, #210, #389, #2475), dan beberapa dibuat oleh MEMBER (jmorganca pada #294/#282/#6763/#3401/#10165, mchiang0610 pada #909) sehingga bukan murni 'isu untuk pendatang baru'.",
+    "successful_claims berisi PR outsider yang merged_by orang lain; untuk cmiller01, cesto93, dan taronsung tidak ada komentar klaim pra-PR di thread, sehingga quote yang dipakai adalah verbatim dari body PR penulis, sedangkan untuk aashish2057 dan macarronesc quote berasal dari komentar penulis setelah PR dibuka. Tidak ada kasus klaim-komentar -> assign -> merged yang bersih di sampel.",
+    "Self-merge core dikecualikan sesuai instruksi: mxyng #958 (untuk #758) dan #6762 (untuk #6763) dan #2990 (untuk #2970, merged_by dirinya), dhiltgen #11334 (untuk #283) dan #4154 (disebut untuk #771, diverifikasi terpisah merged_by dhiltgen), serta penutupan oleh jmorganca/BruceMacD/dhiltgen/rick-github/technovangelist tidak dihitung sebagai keberhasilan outsider.",
+    "PR yang hanya disebut di komentar tetapi tidak muncul sebagai CROSS_REFERENCED di timeline tidak diambil detailnya secara sistematis kecuali #4154 dan #1104 yang diverifikasi manual dan keduanya self-merge core; referenced-commit events pada #10165 (rehkad, dhirajlochib, taronsung) tidak diperlakukan sebagai PR.",
+    "Status open/stuck PR dinilai pada saat pengambilan data (Desember 2026 pada environment ini); PR10203, PR13551, PR13644 masih open pada saat itu dan dapat berubah sesudahnya.",
+    "jackielii #2948 bersifat ambigu: API mencatat PR2949 merged=False/closed, tetapi reporter menutup isu dengan klaim sudah fixed, sehingga dikategorikan sebagai reporter-fix yang gagal tercatat merged, bukan successful."
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "version": 4,
+  "repo": "scrapy/scrapy",
+  "sample_scope": "GitHub Search API via terminal python3 (PAT_GITHUB dari env, tidak dicetak), repo:scrapy/scrapy is:issue is:closed sort=updated order=desc per label, pace 2.2s dengan retry 403 (label 'good-first-issue' 403 tiga kali lalu berhasil 0). Sembilan label dicari satu per satu: 'good first issue' total_count=203 closed, 'help wanted'=97, tujuh label lain (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter) semuanya 0. Karena gabungan berlabel jauh di atas 8, diambil 20 distinct terbaru menurut updated_at desc dari halaman pertama semua label (196 distinct), tanpa fallback overall; lima teratas adalah 'help wanted' murni karena updated lebih baru. Untuk tiap issue dibaca semua komentar, timeline ASSIGNED/UNCLOSED/CLOSED/CROSS_REFERENCED, assignees akhir, dan detail tiap PR cross-reference (termasuk scrapy/w3lib dan scrapy/protego).",
+  "sampled_issue_numbers": [4937, 5153, 3888, 2711, 2186, 8131, 1304, 4233, 4002, 899, 496, 5703, 5954, 3386, 6195, 747, 508, 3628, 6859, 7060],
+  "confidence": "medium",
+  "narrative": "Pola dominan BUKAN claim→assign→PR, melainkan langsung PR tanpa assign sama sekali: nol event ASSIGNED/UNASSIGNED dan nol assignee akhir di 20 issue sampel, dan maintainer secara eksplisit menolak model assign (wRAR di #5954: 'You can work on it without getting assigned'; di #7060: 'you don't need to be assigned to work on something'; di #3628 wRAR mengarahkan pengklaim baru ke contributing docs). Pemenang eksternal yang benar-benar merged semuanya datang tanpa klaim pendahuluan yang mengunci issue: viniciusscampos #8138 untuk #8131, quonkelley #7651 untuk #4002, Fat-Coder-CN #7508 untuk #5954, vasiliyk #7095 untuk #6195 — tidak satu pun punya komentar klaim di issue; hanya abhinow03 #7501 (#3628) yang mengklaim spesifik ('adding a docs example for daily log rotation') lalu PR docs-nya merged. Pelengkap pola ini adalah balapan PR yang kejam dan berjangka panjang: #8131 melahirkan tujuh PR dalam empat hari (#8132, #8133, #8138, #8139, #8142, #8143, #8148) dan hanya #8138 yang merged; #4002 menumpuk lima PR selama tujuh tahun (#4053 amardeep24 dari 2019, #7365, #7572, #7613 moduluz, lalu quonkelley #7651 yang secara eksplisit menutup #4053 dan #7613); #3628 menumpuk lima PR yang semua closed tanpa merged (#4465, #4840, #4844, #5815, #6155) sebelum abhinow03 menang bukan dengan handler baru melainkan contoh docs; #5954 punya Bojun-Vvibe #7453 dan CatFugue #7539 yang closed tanpa merged, plus komentar Br1an67 yang menunjuk PR #7301 tetapi komentar itu berstatus minimized/abuse dan PR-nya tidak muncul sebagai cross-reference. Pola kedua adalah jalur core-resolver yang harus dikeluarkan dari bukti sukses: AdrianAtZyte (association CONTRIBUTOR, tetapi secara fungsional core di sampel ini — menutup 6 dari 20 issue sebagai closed_by) adalah penulis PR pemenang untuk empat issue macet panjang (#5153→#7656, #3888→#8057, #2711→#7893, #2186→w3lib#309 + scrapy#8189 self-merge) setelah PR eksternal pendahulu mati (#7650 shihabshahriyar dan #8260 OddlyFoolish sama-sama closed tanpa merged untuk #5153; #3890 elacuesta MEMBER dan #4506 michalp2213 untuk #3888; #2784 elacuesta dan #6959 IkramKhanNiazi untuk #2711). wRAR menutup 13 dari 20 issue dan menulis sendiri PR penutup #6859 (#7353) dan #7060 (#7250, mengakui di body 'I've got the initial fix from an LLM'); Gallaecio menutup #7060. Klaim komentar yang menguap adalah norma, bukan pengecualian: Mohsalam mengajukan kalimat identik 'Hi! I’m interested in working on this issue and can start investigating right away' di #6859 dan #7060 tanpa PR di keduanya; topstar-ai menulis 'Hi, everyone, Is this issue still open?' di hari yang sama (2026-05-18) pada #3888, #5153, dan #3386 tanpa tindak lanjut; di #7060 tiga percobaan eksternal (#7062 Aashish-Jha-11 dilabeli spam dan dikritik wRAR sebagai hasil coding agent tanpa investigasi, #7068 K-Preetham-Reddy diperingatkan wRAR agar tidak membuang waktu maintainer dengan solusi agent, #7091 vijaytogra) semuanya closed tanpa merged sebelum wRAR turun tangan; di #8131 pengklaim satu-satunya yang bersuara, sarthak9426, kalah balapan dari viniciusscampos yang tidak pernah mengklaim. Reporter/member-led dan penutupan tanpa PR menutup banyak sisa sampel: #4233 diselesaikan di luar repo oleh noviluni (MEMBER, versi Spanyol), lucasdutraf (Portugis), KimKiHyuk (Korea), Bharu07 (Kannada) dan ditutup AdrianAtZyte pada 2026 dengan 'With 20 languages, I think we can close this now'; #899 dan #496 ditutup wRAR pada hari yang sama 2026-07-05 dengan 'This was fixed some time ago' / 'fixed by #5068' tanpa PR cross-reference; #5703 ditutup wRAR karena 'The test was removed in #6729'; #508 ditutup AdrianAtZyte karena digantikan form2request (#6438); #747 ditutup wRAR dengan mengarahkan ke HttpxDownloadHandler dari #7575; #4937 ditutup AdrianAtZyte setelah aron-intframe membuktikan tidak reprodusibel dengan proxy lokal; #3386 ditutup AdrianAtZyte hanya dengan tautan caveats zipapp. Penutupan oleh commit/PR eksternal pada detik merge hanya pola minoritas di sampel ini; yang dominan adalah penutupan manual massal oleh wRAR/AdrianAtZyte pada 2026 atas issue 2013-2025.",
+  "how_take": {
+    "claim": "Klaim komentar tidak mengunci apa pun dan tidak menghasilkan assign: nol ASSIGNED event di 20 issue. Komentar 'please assign' dibalas doktrin no-assign (wRAR #5954/#7060, pointer contributing.html di #3628). Klaim yang terbukti berguna hanya yang spesifik dan langsung diikuti PR (abhinow03 #3628, satu kalimat scope docs lalu #7501 merged). Klaim generik/templatik berulang diabaikan atau bahkan dicurigai sebagai agent output: Mohsalam kalimat identik di #6859 dan #7060, topstar-ai status-check massal di tiga issue, dan wRAR secara terbuka menolak PR #7060/#7062 sebagai spam/agent. Jangan menghabiskan putaran komentar untuk reservasi; buka PR-nya.",
+    "assign": "Assignee GitHub praktis tidak ada di scrapy/scrapy: 0 dari 20 issue sampel pernah ter-assign menurut timeline, dan 0 berakhir dengan assignee. 'Assign' digantikan oleh arahan file/pendekatan dari MEMBER di komentar (kmike di #5153 mengarahkan menyimpan batch_id di crawler.spider.state via from_crawler dan membuka #5174 untuk docs jobs; Gallaecio di #4002 mengonfirmasi semantik warning sekali-per-peluncuran kepada amardeep24; wRAR di #3628 menyuruh pengklaim baru membaca feedback di PR yang sudah ada sesuai contributing docs). Bila tidak ada arahan seperti itu, tidak ada yang menghalangimu membuka PR — dan tidak ada yang melindungimu dari PR pesaing.",
+    "pr": "Buka PR fork langsung dengan 'Fixes #NNN' dan, bila ada PR pendahulu yang macet, tutup eksplisit di body (pola pemenang quonkelley #7651: 'closes #4053, closes #7613'; AdrianAtZyte #8057 menutup #3890; viniciusscampos #8138 menutup #8148). Balapan adalah norma (#8131 tujuh PR/empat hari; #4002 lima PR/tujuh tahun; #3628 lima PR mati sebelum docs example menang), jadi kecepatan dan presisi diagnosis menentukan: viniciusscampos mencantumkan perilaku semicolon-header, -u user, dan empty command satu per satu dan memverifikasi full suite; quonkelley mengganti logika false-positive != menjadi keadaan tracking yang benar. Baca landing hanya dari merged=true: banyak PR closed tanpa merged (#4053, #7650, #8260, #4506 yang masih open sejak 2020, #2784) terlihat 'selesai' padahal mati. PR dari core/resolver (AdrianAtZyte untuk #5153/#3888/#2711/#2186, wRAR #7353/#7250) bukan bukti jalur eksternal dan dikeluarkan di sini.",
+    "close": "Penutupan dominan adalah manual oleh wRAR (13 issue) dan AdrianAtZyte (6 issue), sering berbulan-bulan/tahun setelah PR merged terakhir atau tanpa PR sama sekali, termasuk batch-close 2026-07-05 (#899 'fixed some time ago', #496 'fixed by #5068', #5703 'test removed in #6729'). Close otomatis oleh kata kunci Fixes hanya bekerja untuk PR pemenang yang merged_by maintainer (#3628, #6195, #4002, #5954, #8131 semuanya ditutup di tanggal merged_at wRAR). Issue yang sudah teratasi di tempat lain ditutup dengan rujukan: form2request untuk #508, protego/w3lib untuk #6195/#2186, HttpxDownloadHandler untuk #747, caveats zipapp untuk #3386 — jadi verifikasi dulu apakah perbaikan seharusnya di repo saudara (scrapy/w3lib, scrapy/protego) atau sudah digantikan handler baru, sebelum menulis fix di scrapy/scrapy."
+  },
+  "successful_claims": [
+    {
+      "author_login": "abhinow03",
+      "quote": "I’d like to work on this by adding a docs example for daily log rotation with TimedRotatingFileHandler.",
+      "issue_number": 3628,
+      "issue_url": "https://github.com/scrapy/scrapy/issues/3628",
+      "pr_number": 7501,
+      "pr_url": "https://github.com/scrapy/scrapy/pull/7501"
+    },
+    {
+      "author_login": "viniciusscampos",
+      "quote": "now handles curl inputs that previously exposed built-in parsing errors: semicolon-terminated empty headers are preserved",
+      "issue_number": 8131,
+      "issue_url": "https://github.com/scrapy/scrapy/issues/8131",
+      "pr_number": 8138,
+      "pr_url": "https://github.com/scrapy/scrapy/pull/8138"
+    },
+    {
+      "author_login": "quonkelley",
+      "quote": "Adds state tracking to CsvItemExporter to detect when auto-detected fields drop data on items.",
+      "issue_number": 4002,
+      "issue_url": "https://github.com/scrapy/scrapy/issues/4002",
+      "pr_number": 7651,
+      "pr_url": "https://github.com/scrapy/scrapy/pull/7651"
+    },
+    {
+      "author_login": "Fat-Coder-CN",
+      "quote": "encoding the expected text with \"utf-16\" produces a big-endian BOM instead",
+      "issue_number": 5954,
+      "issue_url": "https://github.com/scrapy/scrapy/issues/5954",
+      "pr_number": 7508,
+      "pr_url": "https://github.com/scrapy/scrapy/pull/7508"
+    },
+    {
+      "author_login": "vasiliyk",
+      "quote": "It seems already fixed in commit 7b37dcd8. The commit has testing scripts.",
+      "issue_number": 6195,
+      "issue_url": "https://github.com/scrapy/scrapy/issues/6195",
+      "pr_number": 7095,
+      "pr_url": "https://github.com/scrapy/scrapy/pull/7095"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "sarthak9426",
+      "quote": "Hi, I'd like to work on this. Will open a PR shortly.",
+      "issue_number": 8131,
+      "issue_url": "https://github.com/scrapy/scrapy/issues/8131",
+      "outcome": "Satu-satunya pengklaim bersuara di #8131, tetapi kalah balapan: PR-nya #8148 closed tanpa merged pada hari penutupan. Pemenang adalah viniciusscampos #8138 (merged) yang tidak pernah mengklaim di issue; empat PR lain (#8132 Sreekant13 reporter, #8133 tomatotomata, #8139 GruffElixir, #8142 InnoxCodes, #8143 abhijeetnardele24-hash) juga closed tanpa merged dalam empat hari."
+    },
+    {
+      "author_login": "OddlyFoolish",
+      "quote": "I've written the logic into FeedExporter, ensured full compatibility with the state persistence",
+      "issue_number": 5153,
+      "issue_url": "https://github.com/scrapy/scrapy/issues/5153",
+      "outcome": "PR #8260 closed tanpa merged dua hari setelah dibuka. shihabshahriyar #7650 dengan pendekatan file state feedexport.state juga closed tanpa merged pada hari penutupan yang sama; pemenang adalah PR AdrianAtZyte #7656 (core resolver, dikeluarkan dari sukses eksternal). Follow-up waw666waw666 #8443 pun closed tanpa merged sebulan kemudian."
+    },
+    {
+      "author_login": "amardeep24",
+      "quote": "@kmike I want to work on this!",
+      "issue_number": 4002,
+      "issue_url": "https://github.com/scrapy/scrapy/issues/4002",
+      "outcome": "Diskusi desain yang sehat dengan Gallaecio/kmike/elacuesta pada 2019 dan PR #4053, tetapi PR itu macet hampir tujuh tahun lalu closed tanpa merged pada 2026. moduluz #7613 yang mencoba melanjutkan #4053 juga closed tanpa merged; quonkelley #7651 yang merged secara eksplisit menutup keduanya. Mengklaim dan berdiskusi sejak 2019 tidak melindungi posisi."
+    },
+    {
+      "author_login": "pratyush2514",
+      "quote": "Could you please assign it to me?",
+      "issue_number": 7060,
+      "issue_url": "https://github.com/scrapy/scrapy/issues/7060",
+      "outcome": "Permintaan /assign dibalas wRAR 'you don't need to be assigned to work on something' dan tidak ada PR darinya; issue akhirnya ditutup PR core wRAR #7250 sendiri (merged_by Gallaecio, dikeluarkan sebagai core)."
+    },
+    {
+      "author_login": "Aashish-Jha-11",
+      "quote": "@wRAR Sir I understand now that my analysis was incorrect and the fix was wrong.",
+      "issue_number": 7060,
+      "issue_url": "https://github.com/scrapy/scrapy/issues/7060",
+      "outcome": "PR #7062 dibuka lalu closed pada hari yang sama dengan label spam; wRAR menilai PR itu hasil coding agent tanpa investigasi. K-Preetham-Reddy #7068 dan vijaytogra #7091 bernasib sama (closed tanpa merged), dan dohrisalim/Mohsalam yang mengklaim sesudahnya tidak membuka PR yang merged."
+    },
+    {
+      "author_login": "Mohsalam",
+      "quote": "Hi! I’m interested in working on this issue and can start investigating right away",
+      "issue_number": 7060,
+      "issue_url": "https://github.com/scrapy/scrapy/issues/7060",
+      "outcome": "Kalimat identik diajukan juga di #6859 pada hari yang sama; tidak ada PR darinya di keduanya. Kedua issue ditutup PR core wRAR (#7250 dan #7353) yang dikeluarkan dari bukti sukses."
+    },
+    {
+      "author_login": "Roman519",
+      "quote": "I've shoe horned a TimedRotatingFileHandler into root logger by way of log.configure_logging function.",
+      "issue_number": 3628,
+      "issue_url": "https://github.com/scrapy/scrapy/issues/3628",
+      "outcome": "Implementasi handler masuk root logger dibahas 2019 (Gallaecio meminta coverage test), tetapi tidak ada PR Roman519 di timeline dan enam pengklaim/PR berikutnya (#4465 rindhane, #4840/#4844 Clannad1202, #5815 yushao2, #6155 DinkyC) semua closed tanpa merged; yang merged tujuh tahun kemudian adalah docs example abhinow03 #7501, bukan handler baru."
+    },
+    {
+      "author_login": "DinkyC",
+      "quote": "Could I go ahead and take a stab at this and complete the stale pull requests? I'm a new contributor and would love to help out.",
+      "issue_number": 3628,
+      "issue_url": "https://github.com/scrapy/scrapy/issues/3628",
+      "outcome": "PR-nya #6155 (2023) closed tanpa merged pada 2026; wRAR pada 2025-12-26 mengingatkan pengklaim baru komalkurapati147 agar membaca feedback di PR yang sudah ada sesuai contributing docs, pola yang sama yang membuat #6155 tidak pernah landing sebagai handler."
+    },
+    {
+      "author_login": "NoExitTV",
+      "quote": "I looked into this and think I've managed to fix this issue for python 2.7.13.",
+      "issue_number": 1304,
+      "issue_url": "https://github.com/scrapy/scrapy/issues/1304",
+      "outcome": "PR #2955 closed tanpa merged pada 2020; PR w3lib pelengkap malloxpb #104 juga closed tanpa merged. Issue ditutup AdrianAtZyte pada 2026 hanya dengan merujuk komentar lama bahwa bug urljoin sudah fixed di Python 3, tanpa PR merged di scrapy/scrapy."
+    },
+    {
+      "author_login": "vatsalj",
+      "quote": "Just need to create test cases for the patch and will send the pull request.",
+      "issue_number": 508,
+      "issue_url": "https://github.com/scrapy/scrapy/issues/508",
+      "outcome": "Diskusi panjang 2014 dengan dangra tentang safelist urllib.quote di _get_form_url/lxmldocument._factory dan PR #653, tetapi PR itu closed tanpa merged pada 2019; kmike #837 (PY3 WIP) juga tidak merged untuk issue ini. Issue ditutup 2026 oleh AdrianAtZyte karena FormRequest digantikan form2request (#6438)."
+    },
+    {
+      "author_login": "patiences",
+      "quote": "Hi! I'd love to give this a shot -- if it's still relevant? :-)",
+      "issue_number": 2186,
+      "issue_url": "https://github.com/scrapy/scrapy/issues/2186",
+      "outcome": "Tanpa PR dan tanpa assign; issue 2016 ini baru selesai 2026 lewat PR AdrianAtZyte di scrapy/w3lib#309 dan scrapy#8189 (self-merge, core) — jalur core yang dikeluarkan, bukan klaim yang landing."
+    }
+  ],
+  "steps": [
+    "Jangan minta assign dan jangan tunggu reservasi: 0 ASSIGNED event di sampel dan wRAR menolak model itu secara eksplisit di #5954 ('You can work on it without getting assigned') dan #7060. Langsung buka PR kecil dengan 'Fixes #NNN' di body; bila ada PR pendahulu yang macet, sebutkan 'closes #<lama>' seperti quonkelley #7651 terhadap #4053/#7613 dan viniciusscampos #8138 terhadap #8148, agar pemenangmu membersihkan antrean balapan.",
+    "Sebelum menulis kode, cek cross-reference timeline issue-nya: #8131 punya tujuh PR dalam empat hari, #4002 lima PR dalam tujuh tahun, #3628 lima PR mati. Ikuti instruksi wRAR di #3628 untuk pengklaim baru — baca dan alamatkan feedback di PR yang sudah ada (contributing docs) — karena PR-stale (mis. #4053 amardeep24, #4465 rindhane) menandai apa yang sudah ditolak maintainer, terutama soal false-positive warning dan kebutuhan test coverage 100% yang diminta Gallaecio di #3628.",
+    "Reproduksi dengan loop dan alat repo sendiri, bukan sekali jalan: untuk tes flaky seperti #7060/#5703 wRAR menyarankan loop tanpa henti 'while tox -e py -- -s tests/test_downloader_handler_twisted_http11.py::TestHttp11Proxy::test_download_with_proxy_https_timeout ; do :; done', dan untuk #4937 penyelesaian datang dari reproduksi lokal CONNECT-proxy+TLS (aron-intframe), bukan dari proxy komersial. PR pemenang menyertakan bukti setara: viniciusscampos menjalankan focused curl tests + mypy + full suite Python 3.14, quonkelley memakai caplog pytest untuk warning CsvItemExporter.",
+    "Sesuaikan arena perbaikan dengan arsitektur Scrapy terkini, bukan handler lama: untuk proxy/SOCKS/header-case, jalur yang diakui maintainer pada 2026 adalah HttpxDownloadHandler (#7575 untuk SOCKS di #747, #7893 header case untuk #2711 dengan catatan Twisted handler masih bermasalah, #7776 untuk HTTPS proxy) — jangan menulis SOCKS5Agent txsocksx ala issue 2014. Untuk BOM robots.txt (#6195), perbaikannya strip di decode_robotstxt sebelum protego (dan ikutannya di scrapy/protego#106), bukan menambal parser utama scrapy. Untuk FeedExporter/JOBDIR (#5153), pendekatan yang dibahas kmike sejak 2021 adalah persist batch_id di spider.state yang diakses via from_crawler, bukan file state sampingan ala #7650.",
+    "Untuk issue docs/logging seperti #3628, menanglah dengan contoh yang bisa diverifikasi pengguna, bukan fitur baru: abhinow03 #7501 merged hanya dengan contoh TimedRotatingFileHandler 'when=midnight' di script pengguna (configure_logging(install_root_handler=False) ala komentar Urahara 2019), sesudah lima PR handler gagal. Verifikasi contohmu benar-benar jalan sebagai script di luar testsuite, dan centang checklist contributing/pre-commit yang muncul di body PR pemenang (mis. #8260, #8189).",
+    "Buktikan penutupanmu sendiri: setelah maintainer merge, cek merged=true pada PR-nya (bukan sekadar state=closed — #4053, #7650, #8260, #653 semuanya closed tanpa merged) dan pastikan body-mu memuat 'Fixes #NNN' agar issue tertutup otomatis di tanggal merged_at. Sebaliknya, bila issue ternyata sudah fixed upstream/digantikan (#899 via #5068, #5703 via penghapusan test #6729, #508 via form2request), jangan membuka PR duplikat; cukup tautkan rujukan itu, karena wRAR/AdrianAtZyte menutup batch kasus seperti itu tanpa PR baru."
+  ],
+  "caveats": [
+    "Sampel tergbias updated-desc: 20 issue terbaru yang berlabel justru didominasi issue lama 2013-2025 yang ditutup massal oleh wRAR/AdrianAtZyte pada 2026 (13+6 dari 20), sehingga pola 'batch-close core' lebih menonjol daripada pengalaman kontributor baru pada issue yang masih open.",
+    "AdrianAtZyte berassociation CONTRIBUTOR di API, tetapi diperlakukan sebagai core resolver dalam analisis ini karena secara fungsional ia menutup 6 issue sampel, menulis PR pemenang untuk #5153/#3888/#2711, dan self-merge #8189 untuk #2186. Bila ia dihitung kontributor eksternal biasa, empat kemenangan core itu akan masuk successful_claims dan mengubah pola dominan; pengecualian ini mengikuti aturan exclude core self-merge/resolver secara semantik, bukan berdasarkan field association saja.",
+    "Empat dari lima successful_claims tidak punya komentar klaim di issue (viniciusscampos, quonkelley, Fat-Coder-CN) atau komentarnya bukan klaim (vasiliyk #6195 melaporkan sudah fixed di commit lain); kutipan untuk mereka diambil verbatim dari body PR pemenang (<=160 karakter, terverifikasi substring), bukan dari komentar issue. Hanya abhinow03 yang pola claim→PR-nya utuh terdokumentasi di issue.",
+    "Komentar Br1an67 di #5954 yang menunjuk PR #7301 berstatus minimized (reason: abuse) dan PR tersebut tidak muncul sebagai cross-reference di timeline, sehingga tidak difetch dan tidak dipakai sebagai bukti; kemenangan #5954 didokumentasikan dari Fat-Coder-CN #7508 yang merged=true.",
+    "Cross-reference lintas repo ikut terbaca (#2186 ke scrapy/w3lib#309, #6195 ke scrapy/protego#106 dan D4Vinci/Scrapling#453, #508 ke scrapy/w3lib#25); hanya PR di scrapy/scrapy yang dihitung sebagai jalur penutup issue ini, sisanya dicatat sebagai konteks hilir/relasi.",
+    "Komentar berulang bergaya agent/bot dipertahankan apa adanya sebagai bukti (Mohsalam identik di #6859/#7060, topstar-ai di tiga issue pada 2026-05-18, kritik spam/agent wRAR di #7060), dan klaim wRAR adalah penulis core di #6859/#7060 termasuk pengakuannya memakai LLM untuk fix awal #7250 — bukan tuduhan terhadap kontributor eksternal."
+  ]
+}

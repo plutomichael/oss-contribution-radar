@@ -1,0 +1,227 @@
+{
+  "version": 4,
+  "repo": "louislam/uptime-kuma",
+  "sample_scope": "20 issue closed terbaru (updated desc) dari union pencarian label beginner-labelled repo:louislam/uptime-kuma is:issue is:closed: 'good first issue' total_count=66 dan 'help wanted' total_count=48; label good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, dan starter masing-masing 0 (label 'easy' sempat 403 dan di-retry dengan pace 2,2 detik sebelum kembali 0). Union unik = 87 issue, diurut updated desc, diambil 20: [5357, 4337, 5670, 570, 4798, 5122, 5934, 4205, 5977, 7466, 7378, 3574, 4696, 7293, 5836, 7143, 5981, 5595, 6825, 2315]. Karena labelled >= 8, fallback closed umum tidak dipakai. Tiap issue dibaca penuh via GitHub API: semua komentar, timeline (termasuk assigned/unassigned/closed/cross-referenced), assignees, dan detail semua PR cross-reference (ditambah penanganan khusus PR #1 di fork Ashish1896 untuk #5670 yang muncul sebagai cross-reference eksternal).",
+  "sampled_issue_numbers": [
+    5357,
+    4337,
+    5670,
+    570,
+    4798,
+    5122,
+    5934,
+    4205,
+    5977,
+    7466,
+    7378,
+    3574,
+    4696,
+    7293,
+    5836,
+    7143,
+    5981,
+    5595,
+    6825,
+    2315
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan: tanpa assignment dan tanpa klaim komentar — PR-nya sendiri adalah klaimnya. CommanderStorm menyatakannya eksplisit di #4337: 'We don't assign users -> issues, but we would love to have your contribution towards this'. Dari 9 PR outsider merged yang menutup issue di sampel (joacogonz32 #8109, hexonal #7599, yuminn-k #7542, stchigel #7303, 0xRozier #7159, Subrat-Dwivedi-22 #7460, mixelburg #6990 dan #6977, radulucut #7056 dengan catatan di caveats), hanya tiga yang didahului komentar klaim yang jelas (joacogonz32, stchigel, 0xRozier); enam sisanya silent PR tanpa satu pun komentar di issue — termasuk mixelburg yang dua kali merged (#6825, #2315) dan mengungguli klaim eksplisit SalesforcePeak di #2315. Urutan yang bekerja adalah: diskusikan/terima scope dari maintainer di issue atau di review PR sebelumnya (Klaro ditolak untuk #4337 demi tombol opt-in sederhana; rate-limit #5122 diarahkan kondisional warn/debug setelah PR debug-total Backdraft007 dan iegl3 mati; Steam vs Gamedig #5934 diluruskan louislam setelah PR mariogarridopt merged ke tempat yang salah), lalu buka PR upstream bertemplate dengan 'Fixes/Resolves #N', dan issue umumnya tertutup otomatis pada timestamp merge yang sama persis oleh CommanderStorm atau louislam. Kegagalan lazimnya bukan di claim melainkan sesudahnya: PR ditutup tanpa merge setelah menunggu berbulan-bulan (#5193 julian-piehl untuk #4696, #6615 DanielDerefaka untuk #5836, tiga PR #7294/#7295/#7299 untuk #7293), PR merged lalu di-revert sehingga issue dibuka kembali (#6154 Angel-Mathew007 untuk #5977 — satu-satunya assignment ke outsider di sampel — dan #6080 nklsgod untuk #5981, keduanya dibuka kembali louislam pada 2025-10-10), atau PR hanya hidup di fork (Ashish1896 untuk #5670). Assignment hampir tidak berperan: hanya dua event assigned di 20 timeline — louislam menugaskan dirinya sendiri di #5357 dan CommanderStorm menugaskan Angel-Mathew007 di #5977 yang akhirnya revert. Penutupan oleh core tanpa PR outsider tetap sering: PR self-merge louislam #8366 menutup #5357, #7496 menutup #7466, #7076 menutup #5981, #8083 menutup #570 sesudah fix 2021-nya; #4798 ditutup reporter sudoexec sendiri setelah mengganti upstream DNS, #4205 ditutup CommanderStorm setelah dokumentasi wiki ditambah, dan #7378 ditutup CommanderStorm sehari setelah dibuka tanpa PR — semuanya dikeluarkan dari hitungan klaim newcomer.",
+  "how_take": {
+    "claim": "Tidak ada klaim formal yang bekerja. Komentar niat ('I'd like to work on this', 'can we work on this', 'can I work on this issue?') tidak mengunci apa pun: di #2315 SalesforcePeak mendapat izin lalu dilewati PR silent mixelburg #6977; di #5977 Angel-Mathew007 mendapat izin, di-assign, tetap revert. Bukti eksplisit dari maintainer CommanderStorm di #4337: 'We don't assign users -> issues, but we would love to have your contribution towards this'. Enam dari sembilan PR merged penutup issue tidak didahului komentar klaim sama sekali — klaimnya adalah PR upstream itu sendiri.",
+    "assign": "Hampir tidak dipakai untuk outsider. Di 20 timeline hanya ada dua event assigned: louislam menugaskan dirinya sendiri di #5357, dan CommanderStorm menugaskan Angel-Mathew007 di #5977 (2025-09-04) — yang PR-nya #6154 merged lalu di-revert. Assignees akhir issue hanya terisi pada #5357 (louislam, self-assign core) dan #5977 (Angel-Mathew007, sisa assignment yang sudah revert). Untuk pemula: jangan menunggu assignment; izin maintainer di komentar/review sudah cukup, dan tetap tidak menjamin.",
+    "pr": "Buka PR upstream langsung (bukan PR di fork seperti Ashish1896 #5670) mengikuti template repo — body berisi 'Fixes/Resolves #<issue>' agar tercatat cross-referenced, perubahan kecil, dan deskripsi singkat yang membuktikan pengujian manual. Urutan scope penting: PR #5970 mariogarridopt merged untuk #5934 ternyata memperbaiki Gamedig, bukan Steam, sehingga louislam menegur 'I think this pr is fixing the wrong place'; sebaliknya yuminn-k #7542 merged setelah memindahkan logika ke SteamMonitorType dengan backend test. Untuk #5122, dua PR debug-total (Backdraft007 #5402, iegl3 #7116/#7117) mati sebelum PR hexonal #7599 mengikuti arahan CommanderStorm di review mereka (warn bila sisa kuota <20%, debug selain itu). Template PR saat ini juga memuat peringatan keras 'NO AI SLOP!!!' (lihat #7466 tempat louislam menolak PR AI-slop #7467) — jadi tulis deskripsi yang bisa dipertanggungjawabkan baris per baris.",
+    "close": "Umumnya otomatis saat PR outsider di-merge maintainer: closed_at issue sama dengan merged_at PR (mis. #4337/#8109, #5122/#7599, #5934/#7542, #3574/#7303, #7143/#7159, #5977/#7460, #6825/#6990, #2315/#6977). Jalur lain: maintainer menutup manual setelah perubahan di tempat lain (CommanderStorm menutup #4696 dengan catatan 'children now don't show as paused anymore' tanpa PR penutup; #4205 ditutup usai dokumentasi wiki; #7378 ditutup sehari setelah dibuka tanpa PR), reporter menutup sendiri (#4798 oleh sudoexec setelah upstream DNS diganti; #5836 oleh this-xkit sebagai not_planned), atau core self-merge (louislam #8366 untuk #5357, #7496 untuk #7466, #7076 untuk #5981, #8083 untuk #570). Merge outsider juga tidak selalu final: #5977 dan #5981 dibuka kembali louislam pada 2025-10-10 setelah PR merged-nya di-revert."
+  },
+  "successful_claims": [
+    {
+      "author_login": "joacogonz32",
+      "quote": "Hi! I'd like to work on this. My plan: an opt-in toggle that blocks analytics until the visitor accepts a consent banner. Draft PR coming soon!",
+      "issue_number": 4337,
+      "issue_url": "https://github.com/louislam/uptime-kuma/issues/4337",
+      "pr_number": 8109,
+      "pr_url": "https://github.com/louislam/uptime-kuma/pull/8109"
+    },
+    {
+      "author_login": "hexonal",
+      "quote": "`KumaRateLimiter.pass()` no longer logs `remaining requests: N` at `info` level on every single check",
+      "issue_number": 5122,
+      "issue_url": "https://github.com/louislam/uptime-kuma/issues/5122",
+      "pr_number": 7599,
+      "pr_url": "https://github.com/louislam/uptime-kuma/pull/7599"
+    },
+    {
+      "author_login": "yuminn-k",
+      "quote": "Resolve Steam monitor hostnames before building the Steam API `addr` filter, while leaving IP address inputs unchanged.",
+      "issue_number": 5934,
+      "issue_url": "https://github.com/louislam/uptime-kuma/issues/5934",
+      "pr_number": 7542,
+      "pr_url": "https://github.com/louislam/uptime-kuma/pull/7542"
+    },
+    {
+      "author_login": "stchigel",
+      "quote": "Hello, I would like to try working on this issue. I would probably go with the less restricting approach that @chakflying suggested (if possible)",
+      "issue_number": 3574,
+      "issue_url": "https://github.com/louislam/uptime-kuma/issues/3574",
+      "pr_number": 7303,
+      "pr_url": "https://github.com/louislam/uptime-kuma/pull/7303"
+    },
+    {
+      "author_login": "0xRozier",
+      "quote": "Hi , I can take a look at it today and try to open a PR, is it okay with you @CommanderStorm @PR3R00T ?",
+      "issue_number": 7143,
+      "issue_url": "https://github.com/louislam/uptime-kuma/issues/7143",
+      "pr_number": 7159,
+      "pr_url": "https://github.com/louislam/uptime-kuma/pull/7159"
+    },
+    {
+      "author_login": "Subrat-Dwivedi-22",
+      "quote": "This PR fixes an issue where the Tags filter dropdown could overflow beyond the viewport on smaller screens, making navbar broken.",
+      "issue_number": 5977,
+      "issue_url": "https://github.com/louislam/uptime-kuma/issues/5977",
+      "pr_number": 7460,
+      "pr_url": "https://github.com/louislam/uptime-kuma/pull/7460"
+    },
+    {
+      "author_login": "mixelburg",
+      "quote": "Adds a configurable request timeout option for DNS monitors, similar to what already exists for HTTP monitors.",
+      "issue_number": 6825,
+      "issue_url": "https://github.com/louislam/uptime-kuma/issues/6825",
+      "pr_number": 6990,
+      "pr_url": "https://github.com/louislam/uptime-kuma/pull/6990"
+    },
+    {
+      "author_login": "mixelburg",
+      "quote": "When the monitor name is undefined (e.g. when using the test button), the PagerDuty alert summary shows `[undefined]` in the title.",
+      "issue_number": 2315,
+      "issue_url": "https://github.com/louislam/uptime-kuma/issues/2315",
+      "pr_number": 6977,
+      "pr_url": "https://github.com/louislam/uptime-kuma/pull/6977"
+    },
+    {
+      "author_login": "radulucut",
+      "quote": "Added a retry on status `500` when creating Globalping measurements.",
+      "issue_number": 5595,
+      "issue_url": "https://github.com/louislam/uptime-kuma/issues/5595",
+      "pr_number": 7056,
+      "pr_url": "https://github.com/louislam/uptime-kuma/pull/7056"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "kaminimangal",
+      "quote": "I'll implement a simple opt-in cookie consent button that blocks Google Analytics until the user accepts. Can I get assigned?",
+      "issue_number": 4337,
+      "issue_url": "https://github.com/louislam/uptime-kuma/issues/4337",
+      "outcome": "Meminta assignment; CommanderStorm menolak ('We don't assign users -> issues, but we would love to have your contribution towards this'). PR #7310 darinya ditutup tanpa merge (2026-10-14, judulnya menandai dirinya sendiri sebagai AI slop); issue akhirnya selesai lewat PR #8109 joacogonz32."
+    },
+    {
+      "author_login": "zachpickell",
+      "quote": "Hello, I'll give my attempt at this as well (mainly because I have to for a college project).",
+      "issue_number": 4337,
+      "issue_url": "https://github.com/louislam/uptime-kuma/issues/4337",
+      "outcome": "PR #7980 (cookie consent) ditutup tanpa merge 2026-12-05; sehari sebelumnya issue ditutup oleh merge PR #8109. Louislam juga menyarankan mencari proyek OSS lain untuk proyek kuliah karena PR review sedang stall."
+    },
+    {
+      "author_login": "Ashish1896",
+      "quote": "I have opened a PR that fixes this issue: https://github.com/Ashish1896/uptime-kuma/pull/1",
+      "issue_number": 5670,
+      "issue_url": "https://github.com/louislam/uptime-kuma/issues/5670",
+      "outcome": "PR hanya di fork miliknya sendiri, tidak pernah masuk sebagai PR upstream (CommanderStorm, 2026-09-05: 'I don't think there were PRs. At least not against this repo'); tidak ada PR upstream untuk #5670 di timeline, issue ditutup louislam pada 2026-11-08 lewat event connected tanpa PR merged yang ter-cross-reference."
+    },
+    {
+      "author_login": "jawad7ali",
+      "quote": "I'd like to claim this issue and work on a fix for the CLI password reset path with Embedded MariaDB.",
+      "issue_number": 5670,
+      "issue_url": "https://github.com/louislam/uptime-kuma/issues/5670",
+      "outcome": "Klaim eksplisit (2026-08-09) tanpa PR upstream sesudahnya; dua klaim lagi menyusul (karmugilan28, naba-runn) dan issue ditutup louislam tanpa PR merged dari mereka."
+    },
+    {
+      "author_login": "Backdraft007",
+      "quote": "Rate limit remaining requests log to debug.",
+      "issue_number": 5122,
+      "issue_url": "https://github.com/louislam/uptime-kuma/issues/5122",
+      "outcome": "PR #5402 ditutup tanpa merge 2025-05-18 setelah CommanderStorm mengarahkan perilaku kondisional (sedikit sisa kuota = warn, selain itu debug); arah itu baru diimplementasikan PR #7599 hexonal yang merged 2026-07-24."
+    },
+    {
+      "author_login": "iegl3",
+      "quote": "Changed it to `log.debug()` so it only shows up when debug logging is enabled.",
+      "issue_number": 5122,
+      "issue_url": "https://github.com/louislam/uptime-kuma/issues/5122",
+      "outcome": "Dua PR berurutan (#7116 ditutup di hari yang sama, #7117 ditutup tanpa merge 2026-07-13) dengan perubahan debug-total yang sama; keduanya kalah dari PR #7599 yang mengikuti revisi scope maintainer."
+    },
+    {
+      "author_login": "mariogarridopt",
+      "quote": "Is this possible to test without a public domain -> IP game server that we can query?",
+      "issue_number": 5934,
+      "issue_url": "https://github.com/louislam/uptime-kuma/issues/5934",
+      "outcome": "PR #5970 miliknya memang merged (2026-01-02) tetapi ke monitor Gamedig, padahal issue adalah Steam monitor; louislam berkomentar 'I think this pr is fixing the wrong place' dan issue tetap terbuka sampai PR #7542 yuminn-k (2026-06-25) yang resolve hostname Steam."
+    },
+    {
+      "author_login": "Angel-Mathew007",
+      "quote": "can we work on this",
+      "issue_number": 5977,
+      "issue_url": "https://github.com/louislam/uptime-kuma/issues/5977",
+      "outcome": "Satu-satunya ASSIGNED ke outsider di sampel (oleh CommanderStorm, 2025-09-04); PR #6154 merged 2025-10-07 tetapi di-revert, issue dibuka kembali louislam 2025-10-10 ('Re-opened due to reverted'), dan penutupan akhir lewat PR #7460 Subrat-Dwivedi-22."
+    },
+    {
+      "author_login": "nklsgod",
+      "quote": "I will fix this Issue asap :)",
+      "issue_number": 5981,
+      "issue_url": "https://github.com/louislam/uptime-kuma/issues/5981",
+      "outcome": "PR #6080 merged 2025-08-25 tetapi issue dibuka kembali louislam pada 2025-10-10 dalam gelombang revert yang sama; PR #6983 mixelburg juga ditutup tanpa merge, dan penutupan akhir lewat PR core louislam #7076 (self-merge, dikeluarkan dari pola newcomer)."
+    },
+    {
+      "author_login": "himax12",
+      "quote": "Added `ClearEventsConfirm.vue` component with checkbox option to let users choose whether to also purge heartbeat msg data",
+      "issue_number": 7293,
+      "issue_url": "https://github.com/louislam/uptime-kuma/issues/7293",
+      "outcome": "Dua PR berurutan (#7294 ditutup menit yang sama, #7295 ditutup tanpa merge 2026-04-20) dan PR #7299 hemanth5544 yang disambut 'Sounds good to me' oleh CommanderStorm juga ditutup tanpa merge; issue ditutup CommanderStorm 2026-04-20 tanpa satu pun PR merged yang ter-cross-reference."
+    },
+    {
+      "author_login": "DanielDerefaka",
+      "quote": "Adds a language dropdown in the status page settings allowing admins to set a specific display language for anonymous visitors",
+      "issue_number": 5836,
+      "issue_url": "https://github.com/louislam/uptime-kuma/issues/5836",
+      "outcome": "PR #6615 ditutup tanpa merge 2026-01-25; issue kemudian ditutup reporter this-xkit sendiri dengan state_reason not_planned (2026-04-02), bukan oleh merge."
+    },
+    {
+      "author_login": "julian-piehl",
+      "quote": "Currently if a group is paused, the children will be shown as paused, but they are not.",
+      "issue_number": 4696,
+      "issue_url": "https://github.com/louislam/uptime-kuma/issues/4696",
+      "outcome": "PR #5193 terbuka sejak 2024-10-12 dan ditutup tanpa merge 2025-12-23 (PR #5196 miliknya yang merged adalah perbaikan switch notifikasi untuk #5206, bukan fix pause grup); CommanderStorm menutup issue 2026-01-18 dengan catatan perilaku sudah berubah, tanpa PR merged penutup."
+    },
+    {
+      "author_login": "SalesforcePeak",
+      "quote": "can I work on this issue?",
+      "issue_number": 2315,
+      "issue_url": "https://github.com/louislam/uptime-kuma/issues/2315",
+      "outcome": "Izin diberikan CommanderStorm (2026-01-16) tetapi tidak ada PR darinya; PR #6977 mixelburg — yang tidak pernah berkomentar klaim — merged dua hari kemudian dan menutup issue."
+    },
+    {
+      "author_login": "undaunt",
+      "quote": "Fix concurrent stat insertion duplicate key errors log message",
+      "issue_number": 5357,
+      "issue_url": "https://github.com/louislam/uptime-kuma/issues/5357",
+      "outcome": "Reporter-fix: PR #5933 milik reporter ditutup tanpa merge 2025-12-03 dan PR #7554 jmerhar juga ditutup tanpa merge; issue akhirnya ditutup lewat PR core louislam #8366 (self-merge), yang dikeluarkan dari hitungan newcomer."
+    }
+  ],
+  "steps": [
+    "Jangan minta assignment dan jangan berhenti di komentar klaim: CommanderStorm menolak assignment secara eksplisit di #4337 ('We don't assign users -> issues'), dan PR silent mixelburg (#6990 untuk #6825, #6977 untuk #2315) merged tanpa satu pun komentar klaim di issue — bahkan melewati klaim SalesforcePeak yang sudah berizin di #2315.",
+    "Kunci scope dengan maintainer sebelum atau selama review PR, bukan sesudahnya: untuk #5122 arahan CommanderStorm di review PR #5402/#7117 ('If very few requests are remaining, this is a warning, else debug') adalah yang akhirnya diimplementasikan hexonal di PR merged #7599; untuk #4337 usulan Klaro dari apio-sys/corexaltdev ditolak demi tombol opt-in sederhana, dan joacogonz32 #8109 yang mengikuti arahan itu yang merged.",
+    "Pastikan PR-mu memperbaiki monitor/area yang benar dan kirim sebagai PR upstream bertemplate dengan 'Fixes/Resolves #N': PR #5970 mariogarridopt merged tetapi ke Gamedig padahal #5934 soal Steam (ditegur louislam, issue tetap terbuka sampai yuminn-k #7542 yang memindahkan logika ke SteamMonitorType + backend test); PR fork Ashish1896 untuk #5670 tidak pernah menjadi PR upstream sama sekali.",
+    "Sertakan pengujian yang diminta maintainer untuk perubahan berisiko regresi: CommanderStorm mensyaratkan test untuk #5970/#5934 ('Without a test, I won't merge this'), dan PR merged #7542 serta #7159 (0xRozier, unit test nilai ping 0ms untuk #7143) sama-sama menyertakan test backend.",
+    "Hindari jalur AI-slop yang ditegakkan repo: template PR memuat peringatan 'NO AI SLOP!!!' dan ancaman ban, louislam menyebut PR #7467 untuk #7466 sebagai AI slop yang memperburuk masalah, dan PR #7310 kaminimangal untuk #4337 berakhir ditutup tanpa merge — tulis deskripsi singkat berbasis pengujian manual nyata (mis. hexonal menguji apiRateLimiter.pass() di tiga skenario NODE_ENV pada PR #7599), bukan narasi template panjang.",
+    "Untuk bug CSS/UI (#5977 navbar mobile, #5981 nama monitor terpotong di nested group), uji di viewport/target asli sebelum PR: PR merged Angel-Mathew007 #6154 dan nklsgod #6080 sama-sama di-revert dan issue-nya dibuka kembali louislam pada 2025-10-10; penutupan final datang dari PR CSS lain (#7460 Subrat-Dwivedi-22, #7076 core) hampir setahun kemudian."
+  ],
+  "caveats": [
+    "Kutipan untuk PR silent adalah kalimat substantif pertama/populer dari body PR (bukan komentar klaim), karena author tersebut tidak pernah berkomentar di issue: hexonal #7599, yuminn-k #7542, Subrat-Dwivedi-22 #7460, mixelburg #6990/#6977, radulucut #7056. Tiga lainnya (joacogonz32, stchigel, 0xRozier) adalah komentar klaim verbatim.",
+    "radulucut #7056 dihitung sebagai PR penutup #5595 hanya karena body-nya menulis 'Fixes #5595' dan issue tertutup tepat pada merged_at-nya; secara substantif itu PR follow-up retry status 500 (dan #7055 'Relates to #5595'), sedangkan implementasi Globalping awalnya dirujuk lewat draft PR #6163 di komentar jimaek tanpa cross-reference timeline — jadi ini keberhasilan parsial, bukan bukti jalur newcomer untuk fitur monitor baru.",
+    "PR core/self-merge dikeluarkan dari pola newcomer: louislam #8366 (menutup #5357), #7496 (#7466), #7076 (#5981), #8083 (#570) semuanya author==mergedBy==louislam. #570 juga punya fix commit 2021 oleh Saibamen yang diumumkan di komentar tanpa PR, sehingga tidak ada pr_number yang bisa dikutip untuk pola PR.",
+    "Reporter-fix dan penutupan manual bukan pola klaim: undaunt (reporter #5357) PR #5933-nya ditutup tanpa merge; sudoexec menutup #4798 sendiri setelah mengganti upstream DNS; this-xkit menutup #5836 sendiri (not_planned) setelah PR DanielDerefaka #6615 ditutup tanpa merge; #4205 ditutup CommanderStorm setelah dokumentasi wiki ditambah mantainer; #7378 ditutup CommanderStorm sehari setelah dibuka tanpa PR sama sekali.",
+    "Bot tidak mengambil peran assignment/merge: github-actions[bot] hanya mengirim pengingat stale 60 hari (mis. #5122, #5836) dan membuat cross-reference backport #8366 untuk #5357; tidak ada assignment atau merge yang berasal dari bot.",
+    "Issue dibuka-kembali (reopen) membuat 'pemenang' ambigu untuk dua issue UI: #5977 ditutup tiga kali secara efektif (5983 gagal, 6154 merged-lalu-revert, 7460 merged final; PR #7311 menyusul setelah issue sudah tutup) dan #5981 dua kali (6080 merged-lalu-revert, 7076 core final; 6983 mixelburg gagal di antaranya). Keduanya dicatat sebagai failed_claims untuk PR merged pertamanya.",
+    "Urutan 'newest 20 by updated' menyeret issue lama yang terangkat oleh aktivitas cross-reference/komentar baru: #570 (2021) masuk karena PR #8083 (2026) me-referensikannya, dan #2315 (2022) karena PR 2026 — sampel karenanya kaya PR 2026 dan kurang mewakili issue beginner yang masih terbuka; temuan negatif 'tanpa assignment' bergantung pada kelengkapan timeline API (pagination 100/page, pace 2,2 detik dengan retry 403) saat pengambilan.",
+    "Label 'help wanted' mendominasi union (48 dari 87 unik; tumpang-tindih dengan 'good first issue' 66 menghasilkan 87 unik) dan label beginner lain semuanya nol, sehingga 'beginner-labelled' di repo ini praktis berarti good-first-issue ditambah help-wanted — bukan label pemula khusus."
+  ]
+}

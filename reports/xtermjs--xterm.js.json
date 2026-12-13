@@ -1,0 +1,66 @@
+{
+  "version": 4,
+  "repo": "xtermjs/xterm.js",
+  "sample_scope": "Search API per label (repo:xtermjs/xterm.js is:issue is:closed, sort updated desc, per_page 100, pace 2.2s retry 403): 'good first issue' total_count=102 returned=100; 'help wanted' total_count=364 returned=100; 'beginner-friendly'=0, 'beginner'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0; 'good-first-issue' dan 'easy' menghabiskan retry 403 secondary-rate-limit lalu attempt berikutnya 0 (tidak andal, lihat caveats). Union dedup halaman pertama =177 (>=8, tanpa fallback closed-overall). Sampel =20 terbaru berdasarkan updated_at dari union tersebut. Per isu dibaca semua komentar, timeline (assigned/unassigned/closed/cross-referenced), assignees, dan setiap PR cross-referenced/tersebut di komentar (PR dalam repo ini saja; cross-repo dikeluarkan), termasuk PR #5759/#5747 yang disebut di komentar penutup #5454. Tanggal closed sampel 2025-12-31 s.d. 2026-10-29, tetapi isu dibuat sejak 2019 sehingga skew sweep lama sangat kuat.",
+  "sampled_issue_numbers": [4362, 5374, 4296, 2818, 2464, 5176, 5125, 3390, 5454, 2797, 3581, 4198, 4412, 4199, 5341, 5198, 3364, 3287, 3529, 2117],
+  "confidence": "medium",
+  "narrative": "Pola dominannya bukan klaim->assignment->PR newcomer, melainkan PR langsung atau core yang menyelesaikan isu lama yang berlabel help wanted/good first issue. Dalam 20 isu terbaru ini tidak ada satu pun rantai eksternal terverifikasi berupa komentar klaim yang diikuti PR milik pengklaim sendiri yang di-merge: beberapa PR eksternal yang di-merge Tyriar bersifat silent tanpa komentar klaim (SergioChan #5761 untuk #3390, YLzone #6245 untuk #2818, anyingiit #6253 untuk #4296, 52mzd #6200 untuk #5374, kallsyms #5593 untuk #5176, SergioChan #5759 dan anthonykim1 #5747 yang disebut untuk #5454), sementara klaim informal yang benar-benar ada justru gagal/stuck (RishabhKothaari dan tabaddor di #2818, mystuncertain di #5176 dengan PR WIP #5272, longshuaige di #5374 tanpa balasan maintainer, reporter LabhanshAgrawal di #4362 dengan PR #4386 yang tidak di-merge). Sebagian besar penutupan adalah sweep core: Tyriar berulang kali menjadi author sekaligus merger PR-nya sendiri lalu menutup/menugaskan dirinya sendiri (#3364/#5564, #4198/#5600, #5341/#5571, #2117 dengan sembilan PR Tyriar), atau menutup isu sebagai sudah fixed/tidak bisa direpro/out-of-scope/duplicate tanpa PR pengklaim (#2464, #3529, #3287, #5198, #4412, #4199), dan xtermjs-bot menutup sisanya dengan pengumuman Fixed by PR core atau Duplicate (#4362, #5374). Gerbang nyatanya adalah perhatian maintainer (Tyriar/jerch) terhadap PR kecil yang scoped dan bisa direpro, bukan label beginner dan bukan assignment.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim formal/bot. Klaim bersifat informal berupa komentar yang men-tag Tyriar dan meminta pointer, misalnya RishabhKothaari di #2818 dan mystuncertain yang menyatakan tertarik membantu di #5176; longshuaige di #5374 bahkan bertanya kapan boleh mengirim MR/PR dan tidak mendapat balasan assignment. Banyak kontributor eksternal yang PR-nya di-merge sama sekali tidak pernah klaim di isu (silent PR winners), jadi klaim bukan syarat dan bukan bukti kepemilikan isu.",
+    "assign": "Hampir tidak ada assignment ke newcomer. Event ASSIGNED dalam sampel adalah Tyriar menugaskan dirinya sendiri, sering tepat sebelum/segera sesudah PR core-nya di-merge lalu isu ditutup (#3364, #4198, #5341, #5176), atau self-assign di akhir sweep. Satu-satunya koordinasi mirip assignment adalah ucapan maintainer di #2818: Tyriar berkata Sounds good sambil memberi pointer onResize DomRenderer/WebGL, lalu meminta tabaddor menahan diri karena PR #2889 disebut mostly done sampai Rishabh melepasnya secara sukarela di komentar. Tidak ditemukan bot assign, deadline, atau unassign newcomer.",
+    "pr": "PR landing terutama sebagai PR langsung yang kecil dan scoped yang kemudian di-merge Tyriar (kadang jerch, misalnya #5788), sering tanpa klaim sebelumnya; contoh SergioChan #5761 Fixes #3390 soal _syncTextArea setelah resize dan YLzone #6245 dengan repro public API untuk seleksi DOM setelah resize. Mode gagalnya nyata: PR WIP/refactor besar stuck atau tidak di-merge (mystuncertain #5272, PerBothner #5797/#5853 untuk #5176, notxx #5616, LabhanshAgrawal #4386 milik reporter), dan dua PR bersaing tanpa klaim di #2464 (murataslan1 #5724 dan moosun123 #5744) sama-sama tidak di-merge sebelum Tyriar menutup isu sebagai out-of-scope. Untuk #5176, Tyriar secara eksplisit mengambil scoped-down fix lewat PR core-nya #5902 alih-alih refactor besar yang sedang berjalan.",
+    "close": "Penutupan didominasi core dan bot, bukan pengklaim. Tyriar menutup banyak isu segera setelah menggabungkan PR-nya sendiri (#2117, #3364, #4198, #2797) atau menutup tanpa PR sama sekali dengan alasan sudah fixed di versi lain (v6/scrollableElement), tidak bisa direpro, duplicate, atau out-of-scope (#2464, #3287, #3529, #4412, #5198). xtermjs-bot menutup #4362 dengan klaim Fixed by #5278 (PR core Tyriar) dan #5374 sebagai duplicate #5887 meski PR eksternal #6200 sudah di-merge. Jadi status closed/completed tidak otomatis berarti PR newcomer yang menyelesaikan isu."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "RishabhKothaari",
+      "quote": "@Tyriar I would like to take this. Can you give a pointer as to where I should start tackling this?",
+      "issue_number": 2818,
+      "issue_url": "https://github.com/xtermjs/xterm.js/issues/2818",
+      "outcome": "PR #2889 tidak pernah di-merge (stuck); ia kemudian melepas isu ke tabaddor, PR silamon #3373 juga tidak di-merge, dan isu akhirnya diselesaikan PR YLzone #6245 (merged oleh Tyriar) pada 2026"
+    },
+    {
+      "author_login": "tabaddor",
+      "quote": "I can take a further look at this issue, as it is directly related to microsoft/vscode#90903.",
+      "issue_number": 2818,
+      "issue_url": "https://github.com/xtermjs/xterm.js/issues/2818",
+      "outcome": "Tyriar meminta menahan diri karena PR #2889 disebut mostly done; setelah Rishabh melepas, tabaddor hanya bertanya desain dan tidak membuka PR yang di-merge, isu diselesaikan YLzone #6245"
+    },
+    {
+      "author_login": "mystuncertain",
+      "quote": "I am interested in helping with this.",
+      "issue_number": 5176,
+      "issue_url": "https://github.com/xtermjs/xterm.js/issues/5176",
+      "outcome": "PR WIP #5272 tidak di-merge; isu ditutup Tyriar lewat PR core-nya sendiri #5902, sementara PR silent kallsyms #5593 ikut di-merge Tyriar"
+    },
+    {
+      "author_login": "longshuaige",
+      "quote": "@Tyriar  Hello, when can I send an MR for this question, please",
+      "issue_number": 5374,
+      "issue_url": "https://github.com/xtermjs/xterm.js/issues/5374",
+      "outcome": "Tidak ada balasan/assignment dari maintainer di thread; ia kemudian memposting workaround dan analisis root cause, tetapi PR yang di-merge adalah #6200 oleh 52mzd (tanpa klaim) dan isu ditutup bot sebagai duplicate #5887"
+    },
+    {
+      "author_login": "LabhanshAgrawal",
+      "quote": "Have fixed it for the canvas renderer, got confused with the webgl code, can try it again if someone can give few pointers on how to go about it.",
+      "issue_number": 4362,
+      "issue_url": "https://github.com/xtermjs/xterm.js/issues/4362",
+      "outcome": "Reporter-fix (kutipan dari body PR #4386 miliknya sendiri, bukan komentar isu): PR tidak di-merge; isu ditutup xtermjs-bot dengan Fixed by #5278, PR core Tyriar yang author==merged_by"
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: tidak ada bot assign di sampel; komentar klaim informal ke @Tyriar (dan @jerch untuk area core/search) dengan pertanyaan pointer spesifik terbukti dijawab di #2818, sedangkan klaim tanpa tindak lanjut seperti di #5374 bisa tidak dibalas sama sekali.",
+    "Sebelum mulai, periksa PR cross-referenced aktif di timeline isu: di #2818 Tyriar meminta tabaddor hold off karena PR #2889 mostly done, dan pelepasan hanya terjadi lewat komentar sukarela pengklaim sebelumnya, bukan unassign formal.",
+    "Kirim PR kecil yang scoped dengan repro public-API/demo dan Fixes #N (pola #5761 untuk #3390 dan #6245 untuk #2818 yang di-merge Tyriar); PR WIP/refactor besar (#5272, #5797/#5853 pada #5176) tertahan dan akhirnya digantikan fix core yang lebih sempit (#5902).",
+    "Untuk isu search/performance/IME, sertakan pengukuran atau repro terukur seperti profil dolonet di #5176 dan analisis root-cause longshuaige di #5374; diskusi maintainer terbanyak dan terarah terjadi pada bukti semacam itu, bukan klaim kosong.",
+    "Waspadai label basi: Tyriar mencabut label good first issue dari #2464 saat menutupnya sebagai out-of-scope, dan banyak isu help wanted lama ditutup sebagai sudah-fixed/duplicate/tidak-bisa-direpro oleh Tyriar atau xtermjs-bot tanpa PR sama sekali."
+  ],
+  "caveats": [
+    "Sampel adalah 20 closed dengan updated_at terbaru dari halaman pertama Search (per_page=100) per label; 'help wanted' ber-total 364 sehingga tidak semua kandidatnya masuk union, dan urutan updated-desc sangat miring ke sweep penutupan lama oleh Tyriar/xtermjs-bot (banyak closed 2025-12-31 s.d. 2026-01-03 dan 2026-10-29) untuk isu yang dibuat 2019-2022.",
+    "Label 'good-first-issue' dan 'easy' menghabiskan retry atas 403 secondary rate limit lalu attempt berikutnya mengembalikan 0; keduanya dicatat sebagai tidak andal. Label lain yang 0 tidak mengalami ledakan retry yang sama.",
+    "Status core disimpulkan secara behavioral dari authorAssociation MEMBER di komentar/timeline dan pola author==merged_by/closer yang berulang (Tyriar, jerch); endpoint collaborators tidak dipakai.",
+    "Cross-referenced dari repo lain (mis. vscode, Coffee-CLI, kamux) dikeluarkan sebagai bukti PR; hanya PR ber-html_url di xtermjs/xterm.js yang dihitung. PR #5887 adalah issue bukan PR (fetch pulls mengembalikan 404) sehingga bukan bukti merge.",
+    "successful_claims kosong secara sengaja: PR eksternal yang merged dalam sampel (mis. #5593, #5761, #6200, #6245, #6253, #5759, #5747) tidak memiliki komentar klaim sebelumnya dari authornya di isu terkait, sehingga menurut aturan analisis tidak boleh dihitung sebagai klaim sukses. Kutipan LabhanshAgrawal berasal dari body PR #4386 miliknya sendiri, bukan komentar isu, dan ditandai sebagai reporter-fix dalam outcome."
+  ]
+}

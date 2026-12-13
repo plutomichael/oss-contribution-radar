@@ -1,0 +1,178 @@
+{
+  "version": 4,
+  "repo": "PostHog/posthog",
+  "sample_scope": "Labelled (bukan fallback): Search API `repo:PostHog/posthog is:issue is:closed label:<label>` sort updated desc per_page=30/label, pace 2.2s + retry 403 (secondary rate-limit terjadi pada good-first-issue dan starter, dipakai ulang dengan backoff). Total_count: good first issue=279, good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter/help wanted=0. Union labelled = 30 dari good first issue saja (>=8) sehingga diambil 20 union terbaru (updated 2026-08-21T16:05:10Z s.d. 2026-12-04T10:58:49Z). Semua 20 sampel berlabel good first issue (sering bersama enhancement/bug dan label feature/* atau team/*).",
+  "sampled_issue_numbers": [
+    76278,
+    76233,
+    1289,
+    76236,
+    31267,
+    47703,
+    43729,
+    42255,
+    41812,
+    40755,
+    40309,
+    39228,
+    36982,
+    34712,
+    34373,
+    33689,
+    33115,
+    32618,
+    32599,
+    32474
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan bukan claim→assign→PR, melainkan klaim tekstual yang tidak mengunci apa pun lalu banyak PR paralel closed tanpa merge, dan issue akhirnya ditutup core sebagai sudah diperbaiki/dimigrasi atau lewat PR core self-merge. Bukti: thmsobrmlr pada #42255 menjawab “Just start working on it @sofie204  - we don't usually assign the issues” dan “Yes, just open a PR and reference this issue in it”; sofie204 tidak menghasilkan PR, yang merged justru KaranPradhan266 #43826 (merged_by thmsobrmlr). GauravBansal29 pada #39228 memang meminta assign “to prevent parallel efforts” tetapi tidak ada event assigned — PR #44020-nya langsung merged_by thmsobrmlr. Pada #76236 lima PR bersaing: Mithurn #76411, 0xMudit #89557, vjymisal0 #93330, edgeorgie #114817 semuanya closed tanpa merge, hanya JakeRuth #130600 merged (merged_by trunk-io[bot], issue closed bot yang sama). Pola sama pada #40755 (Greeva48/tysoncung/vighnesh-xi closed tanpa merge, menang PR self-merge core dmarticus #53502), #41812 (MikeAthie/okxint/tahatkn/tysoncung closed tanpa merge, menang self-merge dmarchuk #53333), #47703 (nielskaspers/pierreeurope closed tanpa merge, menang dua self-merge charlescook-ph #48807/#48963), dan #31267 (okxint tiga kali, Larslllllll, Dragonire9 closed tanpa merge; abdullah129026 menulis PR-PR awal “closed by the stale bot without a review”, lalu fix-nya merged di repo saudara posthog-js #5503). Klaster desktop Nov–Des 2026 ditutup darkopia sebagai sudah fixed tanpa PR merged pada issue itu: #76278 (PR waterWang #78923 closed tanpa merge, NA-V10 hanya klaim), #76233 (ShekharDhangar PR ke PostHog/code #2333, waterWang/Larslllllll closed tanpa merge; roridemonslayer/0xMudit menunjukkan containment 3 lapis sudah ada di main pasca migrasi PostHog/code → products/desktop), #1289 (chrysillala sempat di-assign 2020 dan PR #1487 closed tanpa merge, di-unassign 2021, issue tua akhirnya ditutup darkopia 2026). Bot berperan nyata: posthog[bot] “self-driving picked up this issue” pada #76233/#1289/#31267 dengan peringatan “Somebody may already be working on it, so ask before you start a fix”, dan trunk-io[bot] me-merge PR pemenang sekaligus menutup #76236. Reporter/core self-resolve juga sering: haacked #33115/#32599, HaynesPostHog menutup #34373 sendiri sambil membuat feature request baru, darkopia (reporter) menutup #33689 setelah PR jeremylongshore #44179 closed tanpa merge. Sukses non-core yang bersih di sampel hanya bila PR eksternal di-merge core (thmsobrmlr/dmarticus) — KaranPradhan266, GauravBansal29, zaniluca #51060 (merged_by dmarticus 2026-03-26 tetapi issue baru ditutup dmarticus 2026-04-08), dan abdullah129026 di posthog-js.",
+  "how_take": {
+    "claim": "Klaim tekstual (“I'd like to work on this”, “please assign”) sangat umum dan tidak mengunci issue: tidak mencegah PR paralel lain dibuka dan tidak berkorelasi dengan merge. GauravBansal29 #39228 dan Mithurn #76236 sama-sama klaim di komentar, hasilnya berlawanan (satu merged_by thmsobrmlr, satu PR-nya closed tanpa merge).",
+    "assign": "Praktis tidak dipakai sebagai reservasi untuk kontributor baru — thmsobrmlr #42255 eksplisit “we don't usually assign the issues”. Event assigned yang ada di sampel kebanyakan untuk core (dmarticus/haacked pada #43729, haacked #32599, jonathanlab #32474, yasen-posthog #34712) atau ephemeral (matheus-vb #40755 di-assign lalu di-unassign haacked dalam 1 menit; chrysillala #1289 di-assign 2020 lalu di-unassign 2021).",
+    "pr": "Jalur yang bekerja: langsung buka PR yang mereferensikan issue (thmsobrmlr #42255: “just open a PR and reference this issue in it”), dari fork ke PostHog/posthog — atau ke repo saudara yang benar bila komponennya memang di sana (abdullah129026 merged di PostHog/posthog-js untuk widget survey #31267; dustinbyrne #36982 lewat PostHog/posthog-python). PR yang hanya sampai di repo lama PostHog/code (ShekharDhangar #2333 pada #76233) atau fork pribadi (MikeAthie/posthog #1 pada #41812) tidak menyelesaikan issue.",
+    "close": "Issue paling sering ditutup core/merger (thmsobrmlr, dmarticus, haacked, charlescook-ph, dmarchuk, darkopia) — sering pada menit yang sama dengan merge PR pemenang, atau berminggu-minggu setelah PR merged (#34712), atau oleh bot (trunk-io[bot] #76236), atau ditutup sebagai sudah-fixed/sudah-dimigrasi meski semua PR klaim closed tanpa merge (#76278, #76233, #1289 oleh darkopia). PR merged oleh core tidak selalu menutup pada hari yang sama; PR closed tanpa merge adalah hasil minoritas yang dominan di sampel."
+  },
+  "successful_claims": [
+    {
+      "author_login": "KaranPradhan266",
+      "quote": "I picked this up since the issue had been open for a few weeks. I have a fix that displays the event name only once, avoiding the current duplication.",
+      "issue_number": 42255,
+      "issue_url": "https://github.com/PostHog/posthog/issues/42255",
+      "pr_number": 43826,
+      "pr_url": "https://github.com/PostHog/posthog/pull/43826"
+    },
+    {
+      "author_login": "GauravBansal29",
+      "quote": "I’d be happy to work on this issue. Could you please assign it to me to prevent parallel efforts? Thank you.",
+      "issue_number": 39228,
+      "issue_url": "https://github.com/PostHog/posthog/issues/39228",
+      "pr_number": 44020,
+      "pr_url": "https://github.com/PostHog/posthog/pull/44020"
+    },
+    {
+      "author_login": "zaniluca",
+      "quote": "I've got https://github.com/PostHog/posthog/pull/51060*ready for this. It's been sitting for a couple of days so it might get flagged as stale soon.",
+      "issue_number": 34712,
+      "issue_url": "https://github.com/PostHog/posthog/issues/34712",
+      "pr_number": 51060,
+      "pr_url": "https://github.com/PostHog/posthog/pull/51060"
+    },
+    {
+      "author_login": "abdullah129026",
+      "quote": "Hi, picking this up. The earlier PRs here were all closed by the stale bot without a review, so I am taking another run at it.",
+      "issue_number": 31267,
+      "issue_url": "https://github.com/PostHog/posthog/issues/31267",
+      "pr_number": 5503,
+      "pr_url": "https://github.com/PostHog/posthog-js/pull/5503"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "chrysillala",
+      "quote": "Hi, I would like to work on this issue. Could you please assign to me? Thank you",
+      "issue_number": 1289,
+      "issue_url": "https://github.com/PostHog/posthog/issues/1289",
+      "outcome": "Di-assign jamesefhawkins (2020-08-22) lalu membuka PR #1487 yang closed tanpa merge; di-unassign paolodamico 2021-07-05. Issue baru ditutup darkopia 2026-11-29 tanpa PR merged darinya."
+    },
+    {
+      "author_login": "jatin33",
+      "quote": "Hi, I would like to work on this issue, please assign it to me..",
+      "issue_number": 1289,
+      "issue_url": "https://github.com/PostHog/posthog/issues/1289",
+      "outcome": "Tidak ada PR darinya; paolodamico menyarankan menunggu pekerjaan filtering #4844. Klaim kedua pada issue yang sama tanpa assign/PR."
+    },
+    {
+      "author_login": "NA-V10",
+      "quote": "I'd like to work on this issue.",
+      "issue_number": 76278,
+      "issue_url": "https://github.com/PostHog/posthog/issues/76278",
+      "outcome": "Tidak ada PR darinya. PR waterWang #78923 closed tanpa merge; darkopia menutup 2026-12-04 dengan alasan Cmd/Ctrl+W sudah menutup tab aktif (sudah ada, bukan PR klaim ini)."
+    },
+    {
+      "author_login": "ShekharDhangar",
+      "quote": "hey @k11kirky can you please assign this issue to me, would love to contribute",
+      "issue_number": 76233,
+      "issue_url": "https://github.com/PostHog/posthog/issues/76233",
+      "outcome": "PR-nya ke repo lama PostHog/code #2333 (timeline merged_at kosong/closed), bukan merge di posthog. PR lanjutan waterWang #77138 dan Larslllllll #95695 juga closed tanpa merge; darkopia menutup sebagai sudah diperbaiki pasca migrasi monorepo."
+    },
+    {
+      "author_login": "LeonxLJX",
+      "quote": "Hi! I'd like to work on this issue. Please let me know if I can be assigned. Thanks!",
+      "issue_number": 76233,
+      "issue_url": "https://github.com/PostHog/posthog/issues/76233",
+      "outcome": "Dua komentar klaim/assign tanpa PR; issue ditutup darkopia 2026-11-29 sebagai sudah fixed oleh containment layout di main."
+    },
+    {
+      "author_login": "Mithurn",
+      "quote": "Hey @k11kirky , I'd like to take this on..",
+      "issue_number": 76236,
+      "issue_url": "https://github.com/PostHog/posthog/issues/76236",
+      "outcome": "PR #76411 closed tanpa merge. Tiga PR paralel lain (#89557 0xMudit, #93330 vjymisal0, #114817 edgeorgie) juga closed tanpa merge; yang merged hanya #130600 JakeRuth (merged_by trunk-io[bot]) dan issue ikut tertutup bot itu."
+    },
+    {
+      "author_login": "sofie204",
+      "quote": "Hello @ordehi @thmsobrmlr how can I assign myself to work on this issue?",
+      "issue_number": 42255,
+      "issue_url": "https://github.com/PostHog/posthog/issues/42255",
+      "outcome": "thmsobrmlr menjawab tidak assign dan menyuruh langsung PR, tetapi tidak ada PR sofie204 di timeline; yang merged adalah PR KaranPradhan266 #43826 (merged_by thmsobrmlr)."
+    },
+    {
+      "author_login": "suraj-mandal",
+      "quote": "Hi @lucasheriques , I would like to work on this issue. Can it be assigned to me.",
+      "issue_number": 31267,
+      "issue_url": "https://github.com/PostHog/posthog/issues/31267",
+      "outcome": "Tidak ada PR darinya dan tidak di-assign. Lima PR lain closed tanpa merge sebelum fix merged di repo posthog-js oleh abdullah129026."
+    },
+    {
+      "author_login": "Dragonire9",
+      "quote": "I have submitted a clean fix for this in PR #115152:",
+      "issue_number": 31267,
+      "issue_url": "https://github.com/PostHog/posthog/issues/31267",
+      "outcome": "PR #115152 closed tanpa merge, seperti PR okxint #58401/#68495/#71507 dan Larslllllll #95704 sebelumnya — abdullah129026 menyebut PR-PR awal ditutup stale bot tanpa review."
+    },
+    {
+      "author_login": "Greeva48",
+      "quote": "I’ve opened a PR to fix this by aligning the stale filter logic with FeatureFlagStatusChecker so both paths classify flags consistently:",
+      "issue_number": 40755,
+      "issue_url": "https://github.com/PostHog/posthog/issues/40755",
+      "outcome": "PR #48194 closed tanpa merge; dua PR paralel lain (tysoncung #51869, vighnesh-xi #53342) juga closed tanpa merge. Yang merged dan menutup issue adalah PR core dmarticus #53502 (self-merge)."
+    },
+    {
+      "author_login": "MikeAthie",
+      "quote": "Mind if I take this one? Thanks!",
+      "issue_number": 41812,
+      "issue_url": "https://github.com/PostHog/posthog/issues/41812",
+      "outcome": "PR #44697 (dan PR fork MikeAthie/posthog #1) closed tanpa merge; tiga PR lain okxint/tahatkn/tysoncung juga closed tanpa merge. Yang merged adalah PR core dmarchuk #53333 (self-merge), lalu dmarchuk menutup issue."
+    },
+    {
+      "author_login": "Indira-kumar",
+      "quote": "Hi @benHPostHog I would like to work on this issue, if its not fixed already",
+      "issue_number": 32618,
+      "issue_url": "https://github.com/PostHog/posthog/issues/32618",
+      "outcome": "Tidak ada PR darinya; PR lshaowei18 #32633 closed tanpa merge. Yang merged/menutup adalah PR core dmarticus #47269 (self-merge)."
+    },
+    {
+      "author_login": "jeremylongshore",
+      "quote": "Hey! I just submitted a fix for this: #44179",
+      "issue_number": 33689,
+      "issue_url": "https://github.com/PostHog/posthog/issues/33689",
+      "outcome": "PR #44179 closed tanpa merge; thmsobrmlr ragu reproduksi, reporter darkopia lalu menutup issue sendiri 2026-01-09 tanpa PR merged."
+    }
+  ],
+  "steps": [
+    "Sebelum klaim, baca timeline CROSS_REFERENCED issue itu: di sampel #76236/#40755/#41812 sudah ada 3–5 PR paralel yang closed tanpa merge, dan klaim lisan tidak mengunci siapa pun — jangan ulangi pendekatan yang sudah closed itu, dan cek dulu PR merged_by siapa terakhir.",
+    "Reproduksi di main terkini dulu, khusus desktop: #76233 dan #76278 ditutup darkopia sebagai sudah diperbaiki (konten approval sudah dibatasi max-h-[30vh]/overflow-auto 3 lapis; Cmd/Ctrl+W sudah menutup tab aktif via SHORTCUTS.CLOSE_TAB), dan desktop sudah migrasi dari PostHog/code ke products/desktop di monorepo ini — PR ke PostHog/code lama tidak dihitung.",
+    "Jangan minta assign: thmsobrmlr (#42255) “we don't usually assign the issues” — langsung buka PR dari fork yang mereferensikan issue. Bila tetap menulis klaim, tulis rencana konkret (LeonxLJX dua kali klaim tanpa PR tetap kalah oleh perbaikan yang sudah ada di main).",
+    "Pilih repo yang benar per komponen: rendering widget survey ada di PostHog/posthog-js (abdullah129026 #5503 merged di sana untuk #31267, setelah lima PR di posthog closed tanpa merge), library Python di PostHog/posthog-python (#36982, PR #327), bukan semua di PostHog/posthog.",
+    "Jaga PR-mu dari stale-bot dan dari penutupan diam-diam: abdullah129026 (#31267) mencatat PR pendahulu “closed by the stale bot without a review” dan zaniluca (#34712) mengingatkan PR #51060-nya “might get flagged as stale soon” — ping maintainer team label issue itu (mis. team/feature-flags pada #43729/#40755) dengan tautan PR, jangan hanya mengandalkan klaim di issue.",
+    "Untuk issue feature-flags/cohorts, samakan validasi dengan tempat yang sudah ada di frontend dan backend (arahan haacked kepada akramcodez pada #43729: “we have existing validation in the front-end and backend. I'd want this validation to live in the same places”) dan sertakan bukti visual before/after seperti KaranPradhan266 pada #42255 yang PR-nya di-merge thmsobrmlr."
+  ],
+  "caveats": [
+    "403 secondary rate-limit muncul pada label good-first-issue dan starter saat pencarian; semua label di-retry dengan backoff ≥2.2s sebelum total_count=0 dilaporkan, tetapi total_count label selain good first issue (=279) sebaiknya diperlakukan hati-hati.",
+    "Komentar (per_page=100) dan timeline (per_page=100) diambil tanpa paginasi lanjutan; timeline terpanjang di sampel 36 event dan komentar terbanyak 12, jadi pemotongan tidak terjadi di sampel ini, tetapi pola assigned sangat awal (mis. #1289 tahun 2020) bersandar pada event timeline yang memang terjangkau.",
+    "Status core disimpulkan dari pola self-merge/merged_by/closed_by berulang, suffix -ph/-posthog pada handle, dan peran assigner — bukan dari API membership (endpoint orgs/PostHog/members mengembalikan 404 untuk semua pengguna yang dicek termasuk core yang sudah dikenal). Yang diperlakukan core/resolver dan dikeluarkan dari klaim sukses: haacked, dmarticus, thmsobrmlr, charlescook-ph, dmarchuk, jonathanlab, yasen-posthog, pauldambra, HaynesPostHog, jamesefhawkins, paolodamico, darkopia (closer klaster desktop), marandaneto, luke-belton.",
+    "carlosguso #40309 (PR #44028 merged_by thmsobrmlr), dustinbyrne #36982 (PR eksternal posthog-python #327, menutup issue sendiri), dan JakeRuth #76236 (PR #130600 merged_by trunk-io[bot]) tidak dimasukkan ke successful_claims karena tidak ada komentar klaim yang bisa dikutip (dan dua terakhir ambigu status core/self-close); ketiganya adalah PR merged tanpa klaim tekstual di issue.",
+    "PR di repo saudara (PostHog/posthog-js #5503 untuk #31267, PostHog/posthog-python #327 untuk #36982, PostHog/code #2333 untuk #76233) tidak di-fetch via endpoint pulls repo ini; status merged-nya dibaca dari field pull_request pada timeline cross-reference (merged_at terisi untuk #5503, kosong untuk PR-PR yang closed tanpa merge).",
+    "Semua quote diverbatim dari komentar pada issue terkait dan dipotong di batas kalimat agar ≤160 karakter; outcome failed_claims dibaca manual dari urutan klaim→PR→merge/closed→close per issue, bukan dari pencocokan teks."
+  ]
+}

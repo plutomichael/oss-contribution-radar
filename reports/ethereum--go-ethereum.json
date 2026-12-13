@@ -1,0 +1,200 @@
+{
+  "version": 4,
+  "repo": "ethereum/go-ethereum",
+  "sample_scope": "Search API repo:ethereum/go-ethereum is:issue is:closed sort updated desc per label (pace 2.2s, retry saat 403 secondary rate-limit): 'good first issue'=70, 'help wanted'=102, dan 'good-first-issue'/'beginner-friendly'/'beginner'/'easy'/'easy pickings'/'first-timers-only'/'starter' masing-masing 0; gabungan unik berlabel beginner = 30 issue, sehingga dipakai 20 closed berlabel terbaru (bukan fallback): 24132, 25278, 28182, 33630, 33212, 32852, 32094, 32232, 32252, 19048, 31945, 31939, 31796, 29464, 31169, 27630, 27167, 31244, 30961, 26040. Per issue dibaca semua comment, assignees, timeline (termasuk ASSIGNED/CLOSED/CROSS_REFERENCED), dan detail setiap PR cross-reference (merged/merged_at/merged_by/author/author_association); PR #32856 pada #32852 diverifikasi terpisah karena tidak muncul sebagai CROSS_REFERENCED melainkan dirujuk s1na sebagai 'Done via' #32856.",
+  "sampled_issue_numbers": [
+    24132,
+    25278,
+    28182,
+    33630,
+    33212,
+    32852,
+    32094,
+    32232,
+    32252,
+    19048,
+    31945,
+    31939,
+    31796,
+    29464,
+    31169,
+    27630,
+    27167,
+    31244,
+    30961,
+    26040
+  ],
+  "confidence": "medium",
+  "narrative": "Dominan dalam 20 sampel berlabel ini bukan assign melainkan perlombaan PR tanpa assignee: hanya 4 event ASSIGNED di 4 issue dan semuanya orang dalam (holiman self-assign #24132, jwasinger self-assign lalu unassign #31244, gballet oleh fjl #30961, fjl self-assign #26040), sedangkan 16 issue lain tidak pernah ter-assign. Izin lisan maintainer tidak mengunci pekerjaan sama sekali: smazmi diberi izin di #33212 tetapi cedrickah yang PR #33218-nya merged; vuong177 diberi izin di #32094 lalu diganti aodhgan PR #32830 merged oleh s1na; soorya38 meminta assign di #33630 tetapi forkfury PR #33644 merged oleh rjl493456442 tanpa komentar klaim; dan di #24132 MariusVanDerWijden secara eksplisit menolak budaya minta izin dengan 'Please don't ask if you can implement something, just send a PR!'. successful_claims eksternal yang terbukti adalah klaim singkat yang langsung diikuti PR kecil dan di-merge MEMBER lain (aodhgan, hero5512 #32852 lewat PR #32856 merged s1na, kashitaka dua PR #32280/#32380 merged rjl493456442, lunargon, Arya-A-Nair), ditambah reporter-fix vtamara #30961 yang PR #31357-nya merged fjl meski gballet yang ter-assign. Sebaliknya banyak klaim gagal karena PR unmerged atau tersalip (bnovil, krishpranav, vuong177, cedrickah #29464, tiga pengusul #31169), dan banyak issue berlabel 'good first issue' ternyata pekerjaan core/stuck: #24132 ditutup jrhea karena clef dipindah (4 PR SIWE unmerged), #32232 diselesaikan PR MEMBER lightclient #32494 merged fjl, #19048 PR holiman merged karalabe, #26040 ditutup Marius karena PR terakhir penolakan, dan #27167 ditutup s1na karena bagian Docker docs disebut sudah tersedia. Issue desain API besar (#25278 accessListMode, #28182 tracing gethclient, #27630 createAccessList) menunjukkan PR eksternal bisa closed unmerged berkali-kali (mis. #28215, #31070, #34656) sebelum maintainer memutuskan arah API atau menyelesaikan lewat cara lain; state_reason 'completed' pada sampel ini sering bukan bukti merge eksternal.",
+  "how_take": {
+    "claim": "Klaim bersifat informal dan tidak mengikat: komentar sukarelawan seperti 'Would like to work on this' (Arya-A-Nair #31796), 'I have PR for this fix.' (lunargon #31939), atau 'Will complete it later' (hero5512 #32852). Maintainer berulang kali menegaskan jangan minta izin/assign: MariusVanDerWijden di #24132 dan #31244 ('Please just submit PRs, don't ask if you can work on this.'). Klaim yang kosong tanpa PR cepat tersalip pengklaim lain.",
+    "assign": "Hampir tidak ada assign untuk kontributor luar di sampel: tidak satu pun pengklaim eksternal dalam successful_claims/failed_claims yang menerima event ASSIGNED di timeline; 4 event ASSIGNED semuanya self-assign core/COLLABORATOR (holiman #24132, jwasinger #31244 yang kemudian unassign saat PR-nya ditolak, gballet #30961 oleh fjl, fjl #26040). Assignee saat ini juga bukan sinyal aman: holiman tetap assignee #24132 yang ditutup karena clef dipindah, dan gballet tetap assignee #30961 padahal PR merged adalah reporter vtamara.",
+    "pr": "Bukti nyata pengambilan adalah PR cross-referenced yang akhirnya merged oleh MEMBER lain (s1na, rjl493456442, jwasinger, fjl): cek merged_at + merged_by + author_association, bukan hanya PR mention issue. Pola kalah yang berulang: PR pertama/rusak arah ditolak lalu digantikan PR kedua orang yang sama (georgehao #31457→#31497, kashitaka #32329→#32380) atau orang lain (vuong177 #32620→aodhgan #32830, arnabnandikgp #32240→lightclient #32494, AgwaB/krishpranav unmerged untuk API tracing). Beberapa PR merged justru tanpa komentar klaim sama sekali (forkfury #33644, cedrickah #33218, hadv #31947, georgehao #31497, mikeweyandt #31400) sehingga tidak dimasukkan ke successful_claims yang mensyaratkan kutipan klaim.",
+    "close": "Close dilakukan maintainer/reporter/core setelah merged_at PR, commit langsung (mis. #31169 oleh zsfelfoldi, #28182 setelah TraceTransaction/TraceBlock dinyatakan terimplementasi), penolakan arah PR (#26040, #31244 sebagian), pengalihan/dipindah (#24132 clef ke repo lain; #25278 diarahkan ke execution-apis), atau dokumen sudah tersedia (#27167). Semua 20 sampel teramati ber-state_reason completed di API termasuk yang tanpa PR merged eksternal, jadi close saja tidak membuktikan jalur claim→PR sukses; bot pull[bot] hanya muncul sebagai 'referenced by' pada commit fork, bukan aktor penutup dalam sampel ini."
+  },
+  "successful_claims": [
+    {
+      "author_login": "aodhgan",
+      "quote": "Went ahead and opened preliminary pass (https://github.com/ethereum/go-ethereum/pull/32830)",
+      "issue_number": 32094,
+      "issue_url": "https://github.com/ethereum/go-ethereum/issues/32094",
+      "pr_number": 32830,
+      "pr_url": "https://github.com/ethereum/go-ethereum/pull/32830"
+    },
+    {
+      "author_login": "hero5512",
+      "quote": "Will complete it later",
+      "issue_number": 32852,
+      "issue_url": "https://github.com/ethereum/go-ethereum/issues/32852",
+      "pr_number": 32856,
+      "pr_url": "https://github.com/ethereum/go-ethereum/pull/32856"
+    },
+    {
+      "author_login": "kashitaka",
+      "quote": "Ah, I missed that. Ok I'll take a look at it.",
+      "issue_number": 32252,
+      "issue_url": "https://github.com/ethereum/go-ethereum/issues/32252",
+      "pr_number": 32380,
+      "pr_url": "https://github.com/ethereum/go-ethereum/pull/32380"
+    },
+    {
+      "author_login": "lunargon",
+      "quote": "I have PR for this fix.",
+      "issue_number": 31939,
+      "issue_url": "https://github.com/ethereum/go-ethereum/issues/31939",
+      "pr_number": 31941,
+      "pr_url": "https://github.com/ethereum/go-ethereum/pull/31941"
+    },
+    {
+      "author_login": "Arya-A-Nair",
+      "quote": "Would like to work on this",
+      "issue_number": 31796,
+      "issue_url": "https://github.com/ethereum/go-ethereum/issues/31796",
+      "pr_number": 31898,
+      "pr_url": "https://github.com/ethereum/go-ethereum/pull/31898"
+    },
+    {
+      "author_login": "vtamara",
+      "quote": "with the fix suggest by @holiman that I submitted as PR #31357",
+      "issue_number": 30961,
+      "issue_url": "https://github.com/ethereum/go-ethereum/issues/30961",
+      "pr_number": 31357,
+      "pr_url": "https://github.com/ethereum/go-ethereum/pull/31357"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "bharath-123",
+      "quote": "please feel free to assign to me.",
+      "issue_number": 24132,
+      "issue_url": "https://github.com/ethereum/go-ethereum/issues/24132",
+      "outcome": "Tidak ada PR dari bharath-123 di timeline; holiman (reporter sekaligus assignee awal) menyatakan ia mulai mengimplementasikan sendiri, dan empat PR SIWE terpisah (#31722 k66inthesky, #32041 scanhex12, #32666 shwoop, #34986 murraystewart96) semuanya closed tanpa merged_at. Issue akhirnya ditutup jrhea pada 2026-06-02 karena clef tidak lagi dipelihara dan kodenya dipindah ke repo MariusVanDerWijden/clef, bukan karena merge."
+    },
+    {
+      "author_login": "k66inthesky",
+      "quote": "Could I take on this issue?",
+      "issue_number": 24132,
+      "issue_url": "https://github.com/ethereum/go-ethereum/issues/24132",
+      "outcome": "Setelah MariusVanDerWijden menjawab 'Please don't ask if you can implement something, just send a PR!', k66inthesky membuka PR #31722, tetapi PR itu closed tanpa merged_at pada 2025-05-09; tiga PR SIWE berikutnya juga unmerged dan issue ditutup jrhea karena clef dipindah."
+    },
+    {
+      "author_login": "hsyodyssey",
+      "quote": "We are working on implementing this feature now.",
+      "issue_number": 25278,
+      "issue_url": "https://github.com/ethereum/go-ethereum/issues/25278",
+      "outcome": "Tidak ada PR dari hsyodyssey/lispc di timeline issue ini. s1na kemudian bertanya apakah masih dikerjakan dan pada 2023-06-24 menyatakan tidak aktif dikerjakan serta 'a good issue if someone wants to contribute'. PR #34656 AgwaB (2026) juga closed tanpa merged_at; s1na menutup issue dan mengarahkan diskusi standardisasi ke ethereum/execution-apis#762."
+    },
+    {
+      "author_login": "bnovil",
+      "quote": "I'd like to do it.",
+      "issue_number": 28182,
+      "issue_url": "https://github.com/ethereum/go-ethereum/issues/28182",
+      "outcome": "s1na menjawab 'sounds great' tanpa assign. PR #28215 bnovil closed tanpa merged_at pada 2024-08-02; s1na kemudian meminta pertimbangan API eksplisit untuk call tracer (TraceCallWithCallTracer/TraceTransactionWithCallTracer) yang belum ada di PR tersebut."
+    },
+    {
+      "author_login": "krishpranav",
+      "quote": "Hi, is this still open? can i work on this?",
+      "issue_number": 28182,
+      "issue_url": "https://github.com/ethereum/go-ethereum/issues/28182",
+      "outcome": "PR #31070 krishpranav closed tanpa merged_at pada 2025-02-16. Issue ditutup s1na pada 2026-02-10 setelah rjl493456442 menyatakan TraceTransaction dan TraceBlock 'Have been implemented' lewat pekerjaan lain/commit yang direferensikan, bukan lewat PR krishpranav."
+    },
+    {
+      "author_login": "soorya38",
+      "quote": "could you please assign it to me?",
+      "issue_number": 33630,
+      "issue_url": "https://github.com/ethereum/go-ethereum/issues/33630",
+      "outcome": "Tidak ada event ASSIGNED dan tidak ada PR dari soorya38. forkfury membuka PR #33644 tanpa komentar klaim di issue dan PR itu merged oleh rjl493456442 pada 2026-01-20, sehingga klaim soorya38 tersalip."
+    },
+    {
+      "author_login": "smazmi",
+      "quote": "I’d love to take this one on if it’s available?",
+      "issue_number": 33212,
+      "issue_url": "https://github.com/ethereum/go-ethereum/issues/33212",
+      "outcome": "jwasinger menjawab 'Yes, @smazmi feel free to open a PR.' tanpa assign, tetapi smazmi tidak membuka PR yang tercatat. cedrickah membuka PR #33218 dan merged oleh rjl493456442; PR pesaing Tinu280 #33229 closed tanpa merged_at."
+    },
+    {
+      "author_login": "vuong177",
+      "quote": "Can I try to impl it ?",
+      "issue_number": 32094,
+      "issue_url": "https://github.com/ethereum/go-ethereum/issues/32094",
+      "outcome": "s1na menjawab '@vuong177 go for it' tanpa assign. PR #32620 vuong177 closed tanpa merged_at pada 2025-10-02; s1na kemudian menyatakan vuong177 tampaknya tidak aktif bekerja, lalu PR aodhgan #32830 yang merged oleh s1na menutup issue."
+    },
+    {
+      "author_login": "KashifManzer",
+      "quote": "Can I please work on this?",
+      "issue_number": 32232,
+      "issue_url": "https://github.com/ethereum/go-ethereum/issues/32232",
+      "outcome": "Tidak ada PR dari KashifManzer. PR #32240 arnabnandikgp closed tanpa merged_at dan digantikan PR refactor MEMBER lightclient #32494 yang merged oleh fjl (core resolver, dikeluarkan dari successful_claims); s1na menutup issue dengan 'Fixed via #32494'."
+    },
+    {
+      "author_login": "arnabnandikgp",
+      "quote": "I would like to try this! thanks.",
+      "issue_number": 32252,
+      "issue_url": "https://github.com/ethereum/go-ethereum/issues/32252",
+      "outcome": "arnabnandikgp mengaku kesulitan mereproduksi flakiness dan tidak membuka PR yang merged untuk issue ini. kashitaka kemudian membuka PR #32280 yang merged, lalu setelah rjl493456442 menanyakan bagian timeout yang tersisa, kashitaka mengerjakan PR lanjutan #32380 yang merged."
+    },
+    {
+      "author_login": "cedrickah",
+      "quote": "I will work on it.",
+      "issue_number": 29464,
+      "issue_url": "https://github.com/ethereum/go-ethereum/issues/29464",
+      "outcome": "PR #31134 cedrickah closed tanpa merged_at bersamaan dengan penutupan issue oleh MariusVanDerWijden pada 2025-04-23. Marius sebelumnya memberi arahan alternatif (hex untuk opcode invalid) yang berbeda dari usulan awal cedrickah/s1na, sehingga arah akhir tidak tuntas dalam PR tersebut."
+    },
+    {
+      "author_login": "roninjin10",
+      "quote": "I can look at this this next week if nobody picks it up before then",
+      "issue_number": 27630,
+      "issue_url": "https://github.com/ethereum/go-ethereum/issues/27630",
+      "outcome": "Tidak ada PR/merge dari roninjin10 di repo ini (dia kemudian membuka PR terkait di evmts/reth). georgehao membuka dua PR: #31457 closed tanpa merged_at, lalu #31497 yang merged oleh s1na menutup issue; georgehao tidak tercatat memberi komentar klaim di issue go-ethereum ini."
+    },
+    {
+      "author_login": "PumpkinSeed",
+      "quote": "I can run a round with it.",
+      "issue_number": 26040,
+      "issue_url": "https://github.com/ethereum/go-ethereum/issues/26040",
+      "outcome": "PumpkinSeed melaporkan investigasi reproduksi di komentar tetapi tidak ada PR merged darinya. PR #31120 ilia-tsyplenkov closed tanpa merged_at, dan MariusVanDerWijden menutup issue pada 2025-03-14 dengan alasan PR terakhir yang mencoba memperbaiki issue ini ditolak."
+    },
+    {
+      "author_login": "SoarinSkySagar",
+      "quote": "May I work on this if its available?",
+      "issue_number": 31169,
+      "issue_url": "https://github.com/ethereum/go-ethereum/issues/31169",
+      "outcome": "Tidak ada PR dari SoarinSkySagar. Tiga PR eksternal lain (#31207 hzq12177, #31404 mikeweyandt, #31440 sivaratrisrinivas) semuanya closed tanpa merged_at; issue ditutup zsfelfoldi lewat commit langsung yang direferensikan pada 2025-04-10."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign: tulis klaim satu kalimat di issue lalu langsung buka PR kecil — mengikuti teguran eksplisit MariusVanDerWijden di #24132/#31244; di sampel 16/20 issue tidak pernah punya event ASSIGNED dan izin lisan (smazmi #33212, vuong177 #32094) tidak mencegah kontributor lain merged lebih dulu.",
+    "Sebelum klaim, baca timeline CROSS_REFERENCED dan cek PR open/stuck oleh orang lain (judul, merged_at, siapa merged_by): ini sinyal kepemilikan de facto di geth, mis. jangan duplikasi PR SIWE #31722/#32041/#32666/#34986 pada #24132 atau PR tracing #28215/#31070 pada #28182 tanpa membaca alasan penutupannya.",
+    "Pilih scope yang terbukti bisa merged eksternal di sampel: satu method ethclient yang hilang (#32852: hero5512 PR #32856 merged s1na), satu kondisi batas kecil (#31939: lunargon mengubah cek pruned-history), atau satu perubahan test deterministik (#33630 mirip forkfury, #32252 kashitaka) — bukan fitur API payung seperti tracing/access-list yang PR-nya berulang kali unmerged karena desain belum diputuskan maintainer (#25278, #28182).",
+    "Untuk flaky test (showcase label 'good first issue' di geth), posting bukti reproduksi di issue sebelum/bersamaan PR dan ikuti arahan reproduksi maintainer: kashitaka berhasil pada #32252 setelah melaporkan temuan PendingNonceAt dan mendapat arahan logging dari rjl493456442, sedangkan arnabnandikgp yang hanya mengaku kesulitan reproduksi tidak menghasilkan merge.",
+    "Libatkan maintainer pemilik area sebagai reviewer sejak PR pertama dengan pertanyaan desain spesifik bila relevan (s1na untuk tracers/ethclient, rjl493456442 untuk ethclient/metrics, holiman untuk tracer opcode), karena merge di sampel selalu oleh MEMBER lain tersebut; untuk isu opcode #29464 arahan akhir MariusVanDerWijden (output hex) berbeda dari usulan awal sehingga PR cedrickah #31134 tidak merged.",
+    "Verifikasi akhir secara manual di PR cross-reference: pastikan merged=true, merged_at terisi, merged_by adalah maintainer yang mereview, dan issue ditutup mengutip PR itu (pola s1na 'Done via #32856' pada #32852); jangan percaya state_reason completed — #24132, #26040, #27167, #29464 dan #31169 semuanya completed tanpa PR klaim eksternal yang merged."
+  ],
+  "caveats": [
+    "Sampel adalah 20 closed berlabel beginner terbaru berdasarkan updated desc; label yang benar-benar aktif hanya 'good first issue' (70) dan 'help wanted' (102), tujuh label lain 0, dan jendelanya condong baru (terutama 2025-2026) ditambah outlier lama #19048 (2019) sehingga pola assign lama dan baru tercampur.",
+    "successful_claims sengaja hanya memuat kontributor non-core yang punya komentar klaim verbatim dari pengklaim yang sama dan PR-nya merged oleh orang lain. PR eksternal merged tanpa komentar klaim (forkfury #33644, cedrickah #33218, hadv #31947, georgehao #31497, mikeweyandt #31400) dikeluarkan kredit klaimnya tetapi disebut di narrative/how_take; PR MEMBER/core (holiman #19112 merged karalabe pada #19048, lightclient #32494 merged fjl pada #32232) dikeluarkan sebagai core self/resolver sesuai instruksi. vtamara dimasukkan sebagai reporter-fix sukses yang di-merge fjl, meski assignee resmi adalah gballet.",
+    "Status core dibaca dari author_association di komentar/PR (MEMBER/COLLABORATOR) dan peran merged_by/penutup; beberapa kontributor mapan (holiman, karalabe, s1na, jwasinger) berasosiasi CONTRIBUTOR di API tetapi berfungsi sebagai reviewer/maintainer dalam timeline, sehingga penilaian 'core resolver' bersifat semantik per-event, bukan hanya label association.",
+    "PR #32856 untuk #32852 tidak muncul di CROSS_REFERENCED timeline issue (hanya PR pesaing #32868 yang muncul), sehingga detailnya diverifikasi lewat endpoint pulls tersendiri; kemungkinan ada PR merged lain di luar cross-reference untuk issue lain yang tidak dirujuk komentar penutup tidak dapat disingkirkan dari data timeline ini.",
+    "Tidak ada bukti bot penutup dalam 20 sampel ini; pull[bot] muncul pada referenced-by dari fork dan bot sejenis tidak tercatat sebagai closer. Jumlah klaim yang disebut di how_take adalah pembacaan semantik atas komentar klaim yang teridentifikasi, bukan hitungan regex."
+  ]
+}

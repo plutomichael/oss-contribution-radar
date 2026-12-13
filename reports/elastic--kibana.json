@@ -1,0 +1,135 @@
+{
+  "version": 4,
+  "repo": "elastic/kibana",
+  "sample_scope": "Search API per-label is:issue is:closed updated desc (pace 2.2s, retry 403 backoff): 'good first issue'=1510, 'help wanted'=59, 'good-first-issue'=0,'beginner-friendly'=0,'beginner'=0,'easy'=0 (setelah retry 403),'easy pickings'=0,'first-timers-only'=0,'starter'=0; union 60 terdedup. Tanpa fallback karena union>=8; diambil 20 terbaru updated 2026-08-20 s.d. 2026-12-09. Per issue dibaca: semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan setiap PR cross-referenced di repo ini (author/merged/merged_by/body).",
+  "sampled_issue_numbers": [
+    196796,
+    292645,
+    179407,
+    180967,
+    273015,
+    144698,
+    295489,
+    36573,
+    99515,
+    172976,
+    199143,
+    203700,
+    175662,
+    144953,
+    213436,
+    240057,
+    287034,
+    169067,
+    154121,
+    166246
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan bukan klaim->assign otomatis, melainkan gerbang maintainer per tim: klaim berupa komentar sukarela ('I'd like to work on this') sering tidak langsung menghasilkan assign; assign dilakukan manual oleh maintainer tim (mis. jennypavlova di APM) — kadang baru setelah draft PR muncul (#292645: 'I saw you have a draft PR so I am assigning that to you'), kadang dua klaim dibiarkan berlomba dan maintainer menyerahkan keputusan ke pengklaim ('you can decide between you who will implement it'). Pemenang dibuktikan oleh PR yang di-merge maintainer lain (bukan self-merge): ahcrm-core #292645->PR #294850 (merge jennypavlova), ahmadwyne #295489->PR #304513 (merge MiriamAparicio) setelah klaim pertama Saksham-chourasia macet, dan Ishita-Singh-12 #199143->PR #297231 tanpa assign sama sekali (merge Dosant). Di luar APM/Core, banyak issue 'good first issue' tua berakhir tanpa klaim eksternal berhasil: ditutup not_planned/stale (Fleet DEPRECATED #169067/#154121/#166246, Security #144698/#36573), diselesaikan core sendiri (self-assign+self-merge diogoplima #273015, adcoelho #144953, SoniaSanzV #179407 via PR #260517), atau diambil bot internal 'Fix Ralph'/'Detective Ralph' (#175662, #172976) setelah klaim generik LeonxLJX. Ada juga pemenang PR senyap tanpa klaim komentar (smnschndr #196796->PR #310060, vedtod07 #287034->PR #287140) yang tidak dihitung sebagai successful_claims. Claim gagal itu nyata dan beragam: macet setup lalu di-unassign (#295489), kalah lomba antar-pengklaim (#292645), diambil alih core (#273015), dan ditutup not_planned (#213436).",
+  "how_take": {
+    "claim": "Komentar teks bebas, biasanya 'I'd like to work on this / can you assign it to me?' ditujukan ke maintainer tim yang terping (elasticmachine mem-ping @elastic/<team>). Tidak ada bot /assign yang terlihat di sampel; klaim pertama tidak menjamin menang (#295489 Saksham pertama tetapi kalah; #292645 ahmadwyne kedua tetapi yang pertama yang mengerjakan draft). Klaim generik template (LeonxLJX di #175662/#172976/#144953) tidak menghasilkan assign maupun PR.",
+    "assign": "Manual oleh manusia/maintainer tim, bukan bot: jennypavlova men-assign Saksham lalu ahmadwyne di #295489, dan ahcrm-core di #292645 hanya setelah draft PR ada; kpollich men-assign willie-hung di #166246; jlind23 men-assign mrAJAY1 di #169067. Assign tidak stabil: unassign terjadi (#292645 jennypavlova self-assign lalu unassign detik yang sama sebelum assign ahcrm-core; #169067 unassign seminggu; #295489 Saksham unassign). Beberapa penyelesaian tanpa assign sama sekali (#199143 Ishita, #287034 vedtod07, #196796 smnschndr).",
+    "pr": "PR harus mengaitkan issue ('Fixes/Closes #N') dan, khusus APM, jennypavlova mensyaratkan pengujian manual plus screenshot/screen-recording before-after di deskripsi PR (#292645). Lomba PR nyata: dua PR Saksham closed unmerged saat PR ahmadwyne merge (#295489); PR alvintuo #243296 closed unmerged, PR Ishita #297231 yang merge (#199143). Jalur lain: bot Fix Ralph elastic-vault-github-plugin-prod[bot] membuka PR draft otomatis yang di-merge maintainer manusia (#175662 PR #293927, #172976 PR #293933), Copilot membuat PR #286524 untuk #203700, dan core self-merge menyelesaikan tanpa gerbang eksternal (#273015, #144953).",
+    "close": "Penutupan dieksekusi maintainer/merger (jennypavlova, MiriamAparicio, Dosant, juliaElastic, SoniaSanzV), sering bersamaan dengan merge; tetapi 'closed' tidak selalu berarti resolved: sapuan not_planned/stale menutup issue Fleet/Security tua (#144698, #36573, #169067, #154121, #166246, #213436), #99515 ditutup kowalczyk-krzysztof dengan alasan entry points sudah eksplisit, #180967 ditutup SoniaSanzV sebagai 'already solved by EUI' sementara PR eksternal kukanggg89 #308739 masih open, dan #240057 ditutup uri-weisman setelah QA memvalidasi fixed di build kemudian."
+  },
+  "successful_claims": [
+    {
+      "author_login": "ahcrm-core",
+      "quote": "Hi, I’d like to work on this if it’s still available.",
+      "issue_number": 292645,
+      "issue_url": "https://github.com/elastic/kibana/issues/292645",
+      "pr_number": 294850,
+      "pr_url": "https://github.com/elastic/kibana/pull/294850"
+    },
+    {
+      "author_login": "ahmadwyne",
+      "quote": "Hi, is this issue still open @jennypavlova ? if yes, can you please assign it to me?",
+      "issue_number": 295489,
+      "issue_url": "https://github.com/elastic/kibana/issues/295489",
+      "pr_number": 304513,
+      "pr_url": "https://github.com/elastic/kibana/pull/304513"
+    },
+    {
+      "author_login": "Ishita-Singh-12",
+      "quote": "Hi, I'd like to take this one.",
+      "issue_number": 199143,
+      "issue_url": "https://github.com/elastic/kibana/issues/199143",
+      "pr_number": 297231,
+      "pr_url": "https://github.com/elastic/kibana/pull/297231"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Saksham-chourasia",
+      "quote": "Hi, I want to contribute to the issue, can you assign it to me?",
+      "issue_number": 295489,
+      "issue_url": "https://github.com/elastic/kibana/issues/295489",
+      "outcome": "Pertama diklaim dan sempat di-assign jennypavlova, lalu macet di setup environment; di-unassign/diambil alih, klaim kedua ahmadwyne menang. Dua PR Saksham (#304523, #304524) closed unmerged."
+    },
+    {
+      "author_login": "ahmadwyne",
+      "quote": "Hi @jennypavlova, I'd like to take this one if it's still free.",
+      "issue_number": 292645,
+      "issue_url": "https://github.com/elastic/kibana/issues/292645",
+      "outcome": "Klaim kedua setelah ahcrm-core; jennypavlova menyerahkan keputusan antar-klaim ke mereka ('you can decide between you'), ahcrm-core yang membuka draft PR, di-assign, dan PR-nya (#294850) yang merge."
+    },
+    {
+      "author_login": "mori790",
+      "quote": "Hi! I’d like to work on this.",
+      "issue_number": 273015,
+      "issue_url": "https://github.com/elastic/kibana/issues/273015",
+      "outcome": "Klaim dengan rencana nama flag; tidak ada assign/PR darinya. Issue diambil core diogoplima (self-assign, PR #306660 self-merge) — dikecualikan sebagai core self-merge."
+    },
+    {
+      "author_login": "LeonxLJX",
+      "quote": "I'd like to take this one.",
+      "issue_number": 175662,
+      "issue_url": "https://github.com/elastic/kibana/issues/175662",
+      "outcome": "Klaim template generik tanpa assign/PR lanjutan; fix datang dari bot elastic-vault-github-plugin-prod[bot] 'Fix Ralph' PR #293927 yang di-merge cauemarcondes."
+    },
+    {
+      "author_login": "LeonxLJX",
+      "quote": "I'd like to take this one.",
+      "issue_number": 172976,
+      "issue_url": "https://github.com/elastic/kibana/issues/172976",
+      "outcome": "Klaim template serupa; tidak ada assign/PR darinya. Fix dari bot Fix Ralph PR #293933 di-merge cauemarcondes."
+    },
+    {
+      "author_login": "Felix-ming",
+      "quote": "I’d like to help investigate this proposal.",
+      "issue_number": 213436,
+      "issue_url": "https://github.com/elastic/kibana/issues/213436",
+      "outcome": "Ditolak secara halus: jennypavlova menutup not_planned keesokan hari karena proposal belum direncanakan ('we don't have this planned for now')."
+    },
+    {
+      "author_login": "mrAJAY1",
+      "quote": "@kpollich Please assign this to me, Im working on it",
+      "issue_number": 169067,
+      "issue_url": "https://github.com/elastic/kibana/issues/169067",
+      "outcome": "Di-assign jlind23 2023-12-18, di-unassign seminggu kemudian (2023-12-25); issue stall bertahun-tahun lalu ditutup not_planned 2026-08-24. Klaim kedua ArchitGajjar juga tanpa tindak lanjut."
+    },
+    {
+      "author_login": "willie-hung",
+      "quote": "Hi @kpollich, I'm interested in solving this issue.",
+      "issue_number": 166246,
+      "issue_url": "https://github.com/elastic/kibana/issues/166246",
+      "outcome": "Di-assign kpollich 2023-10-26 dengan arahan komponen EuiPanel, di-unassign 2025-08-27, lalu ditutup not_planned sebagai stale oleh jlind23 2026-08-20."
+    }
+  ],
+  "steps": [
+    "Klaim di komentar dengan menyebut maintainer/tim yang terping (mis. jennypavlova untuk APM Team:obs-signals-traces), jelaskan rencana teknis singkat seperti ahcrm-core/ahmadwyne — klaim generik satu kalimat (pola LeonxLJX) tidak pernah berujung assign/PR di sampel.",
+    "Jangan berhenti di klaim: buka draft PR yang mengaitkan Fixes #N secepatnya — di #292645 assign dari jennypavlova datang setelah draft PR terlihat; di #295489 PR ahmadwyne #304513 mengalahkan dua PR pengklaim pertama.",
+    "Untuk APM, wajibkan bukti manual di deskripsi PR: screenshot/screen-recording before-after dan hasil pengujian manual, sesuai syarat eksplisit jennypavlova di #292645; PR tanpa itu rawan tidak direview.",
+    "Laporkaan progres/setup secara aktif — Saksham-chourasia (#295489) diingatkan berkali-kali soal PR yang belum ada dan akhirnya digantikan pengklaim lain; diam berminggu-minggu berarti assign dicabut/dialihkan.",
+    "Baca label tim (Team:Fleet - DEPRECATED, Team:DataDiscovery - DEPRECATED) dan label ralph-*: issue deprecated/stale rawan ditutup not_planned massal, dan issue berlabel ralph-investigate/ralph-mirrored bisa diambil bot Fix Ralph sebelum PR eksternal sempat merge.",
+    "Koordinasikan dengan pengklaim lain bila maintainer bilang 'decide between you' (#292645) — yang membuka draft PR dan berkomunikasi yang di-assign, bukan yang klaimnya paling dulu di thread."
+  ],
+  "caveats": [
+    "Sampel 'updated desc' miring ke issue tua yang baru disentuh sweep/bot pada 2026 (Fleet/Security not_planned, necrobump) — bukan kohort newcomer segar; issue_number jauh lebih kecil (36573, 99515) berdampingan dengan 310060.",
+    "Label 'easy' mencapai retry 403 beberapa kali sebelum 0; hitungan per-label lain dari Search API bersama token yang dipakai paralel dapat berubah, tetapi union 60 dari 'good first issue'+'help wanted' sudah cukup untuk sampel 20.",
+    "Status core disimpulkan secara perilaku (assigner/merger/closer berulang, self-merge author==merged_by, label tim internal), bukan dari collaborators endpoint; author_association pada komentar/PR sampel sebagian besar None.",
+    "refs cross-repo dibuang: hanya PR ber-html_url elastic/kibana yang dihitung; PR yang hanya disebut dalam prosa komentar (#179407 menyebut PR #260517) diverifikasi manual sebagai self-merge core (SoniaSanzV).",
+    "Timeline yang sangat panjang (#144953: 18+ event, reopen) masih dalam paginasi 100/page; event ASSIGNED/CLOSED/CROSS_REFERENCED terverifikasi dari fetch tersebut.",
+    "Klaim yang tidak berujung assign tetapi PR-nya merge senyap (smnschndr #196796, vedtod07 #287034, kukanggg89 #180967 yang masih open) sengaja tidak masuk successful_claims/failed_claims karena tidak ada komentar klaim — dicatat di narasi saja."
+  ]
+}

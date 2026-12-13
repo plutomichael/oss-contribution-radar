@@ -1,0 +1,256 @@
+{
+  "version": 4,
+  "repo": "pandas-dev/pandas",
+  "sample_scope": "GitHub Search API via terminal python3 (PAT_GITHUB, pace 2.2s, retry 403/429), repo:pandas-dev/pandas is:issue is:closed sort=updated order=desc per label beginner: 'good first issue'=1746 closed, delapan label beginner lain yang dicari ('good-first-issue','beginner-friendly','beginner','easy','easy pickings','first-timers-only','starter','help wanted') masing-masing 0; 20 terbaru berlabel diambil (labelled >=8 sehingga fallback overall tidak dipakai), lalu per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference pandas. Cakupan waktu sampel: issue dibuat 2016-2025, ditutup 2026-02-09 sampai 2026-04-04.",
+  "sampled_issue_numbers": [
+    39845,
+    22040,
+    13929,
+    14407,
+    33992,
+    42437,
+    42785,
+    26558,
+    55423,
+    27437,
+    55136,
+    29462,
+    13286,
+    53307,
+    28570,
+    31142,
+    41565,
+    40252,
+    54627,
+    62437
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di 20 issue closed terbaru ini BUKAN beginner mengerjakan bugfix dari nol, melainkan gelombang bersih-bersih core (Okt 2025–Mar 2026): jbrockmendel/rhshadrach/mroeschke melabeli ulang issue lama (banyak dibuat 2016–2023) dengan 'good first issue' + 'Needs Tests' (18 dari 20 sampel berlabel Needs Tests saat ditutup), setelah berkomentar bahwa perilakunya sudah benar/fixed di main dan tinggal 'could use a test (first check to see if one already exists)'. Maka tugas beginner yang sebenarnya adalah menambahkan regression test TST-only, bukan fix. Klaim tetap berupa komentar 'take/Take' yang dalam hitungan menit membuat github-actions[bot] meng-assign penulis (event ASSIGNED actor=bot di timeline), tetapi assignment tidak eksklusif: tidak ada kunci reservasi — jbrockmendel bahkan menulis eksplisit di #26558 'You don't _have_ to comment or to respect anyone else's \\\"reserving\\\" of an issue. But it is polite to do so', dan di #40252 menyuruh skalwaghe-56 (pengklaim berulang di #14407/#22040/#40252) berhenti mengambil issue good-first-issue. Akibatnya balapan PR duplikat TST marak: #55423 menelurkan 10 PR cross-reference (9 closed tanpa merge, hanya kimimgo #64688 yang ter-merge 2026-03-20), #39845 menutup 6 PR pesaing tanpa merge, dan 6 issue sampel ditutup sekaligus oleh PR bulk core #64745 milik jbrockmendel (MEMBER, di-merge mroeschke MEMBER, 2026-03-21) yang oleh analisis ini dikeluarkan karena resolver core. Satu-satunya pola berbeda adalah umbrella DOC #62437 (label 'good first issue' sejak pembuatan 2025-09-24), yang dipecah per fungsi/file menjadi >100 PR docstring kecil oleh puluhan kontributor (sekitar 70 PR ter-merge), lalu core mroeschke menutupnya 2026-02-09 setelah decorator @Appender/@doc/@Substitution hilang — satu PR ter-merge di sana tidak menutup issue. Reporter-fix nyaris tidak ada: upaya reporter awal seperti jamesharrop (#31142, PR #31547) dan AartGoossens (#41565, PR #42503) sama-sama closed tanpa merge dan issue baru selesai bertahun-tahun kemudian. Bot yang terlihat hanya github-actions[bot] untuk auto-assign; tidak ditemukan bot penjawab komentar.",
+  "how_take": {
+    "claim": "Komentar singkat di issue: 'take'/'Take', kadang ditambah cakupan file/fungsi (di umbrella #62437 mroeschke mengarahkan 'per function'). Komentar klaim bersifat sopan, bukan reservasi yang ditegakkan — core menegaskan boleh langsung buka PR tanpa klaim, tetapi assignee bot tetap muncul dari komentar take itu.",
+    "assign": "github-actions[bot] meng-assign pengklaim beberapa menit setelah komentar take (teramati berulang: #39845, #22040, #14407, #33992, #42437, #27437, #28570, #40252, #62437). Assignment tidak eksklusif dan jarang dicabut: #22040 menumpuk 3 assignee, #39845 2 assignee, #62437 5 assignee sekaligus karena cakupan dibagi per file; tidak ada unassign otomatis saat klaim menganggur bertahun-tahun.",
+    "pr": "Untuk sampel ini PR pemenang hampir selalu TST-only dengan kata 'closes #N' di body dan judul 'TST: ...', tanpa perubahan perilaku dan tanpa whatsnew. PR dibuka tanpa menunggu assign/reviu desain di banyak kasus pemenang yang diam (EthicalCha0s, kimimgo x3, pierreeurope, Sarah-2003, veeceey, VedantMadane tidak berkomentar klaim di issue sama sekali). Untuk slice DOC umbrella #62437 polanya 'DOC: inline docstring(s) for <obj>' per fungsi, xref (bukan closes) ke issue payung, divalidasi dengan scripts/validate_docstrings.py.",
+    "close": "Issue tertutup (a) otomatis saat PR TST 'closes #N'-nya di-merge core (umumnya merger jbrockmendel/rhshadrach, untuk #62437 mroeschke), atau (b) manual oleh core yang merujuk PR lain/test yang sudah ada — #13286 ditutup jbrockmendel dengan 'test_not_equals_strings tests this, closing', #39845 ditutup dengan 'closed by #64274, and/or #61804' sementara 3 PR pesaing baru ditutup tanpa merge di menit yang sama, atau (c) massal lewat PR bulk core #64745. PR yang kalah race ditutup tanpa merge beberapa hari/menit setelah pemenang ter-merge, umumnya tanpa komentar penjelas di issue."
+  },
+  "successful_claims": [
+    {
+      "author_login": "EthicalCha0s",
+      "quote": "Adds a regression test for `DataFrame.add(fill_value=0)` when the index is a `MultiIndex` containing a mix of string and `datetime` labels.",
+      "issue_number": 26558,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/26558",
+      "pr_number": 64623,
+      "pr_url": "https://github.com/pandas-dev/pandas/pull/64623"
+    },
+    {
+      "author_login": "kimimgo",
+      "quote": "Add test verifying that enlarging a DataFrame by assigning a tz-aware datetime to a subset of rows via loc preserves datetime64[us, tz] dtype",
+      "issue_number": 55423,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/55423",
+      "pr_number": 64688,
+      "pr_url": "https://github.com/pandas-dev/pandas/pull/64688"
+    },
+    {
+      "author_login": "kimimgo",
+      "quote": "Add test verifying that scalar indexing on a Series with a CategoricalIndex wrapping IntervalIndex uses point-in-interval membership lookup",
+      "issue_number": 27437,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/27437",
+      "pr_number": 64697,
+      "pr_url": "https://github.com/pandas-dev/pandas/pull/64697"
+    },
+    {
+      "author_login": "kimimgo",
+      "quote": "Add test verifying that after converting a datetime64 column to Python datetime objects via dt.to_pydatetime(), DataFrame.info() correctly reports",
+      "issue_number": 55136,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/55136",
+      "pr_number": 64687,
+      "pr_url": "https://github.com/pandas-dev/pandas/pull/64687"
+    },
+    {
+      "author_login": "roeimed0",
+      "quote": "Hi, it looks like this hasn't had a PR in a few months. I'd like to pick this up if no one is actively working on it, it will be my first contribution",
+      "issue_number": 29462,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/29462",
+      "pr_number": 64065,
+      "pr_url": "https://github.com/pandas-dev/pandas/pull/64065"
+    },
+    {
+      "author_login": "pierreeurope",
+      "quote": "This PR adds a regression test for the bug where concatenating datetime64 columns with different resolutions (e.g., datetime64[ns] and datetime64[s]) resulted",
+      "issue_number": 53307,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/53307",
+      "pr_number": 64143,
+      "pr_url": "https://github.com/pandas-dev/pandas/pull/64143"
+    },
+    {
+      "author_login": "Sarah-2003",
+      "quote": "Adds a regression test for #28570, where `groupby().agg()` with a dict of multiple `functools.partial` functions sharing the same base function name",
+      "issue_number": 28570,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/28570",
+      "pr_number": 64618,
+      "pr_url": "https://github.com/pandas-dev/pandas/pull/64618"
+    },
+    {
+      "author_login": "veeceey",
+      "quote": "The bug where `Series.combine` with `fill_value` would incorrectly use positional indexing when the index contained integer keys was fixed as part of the",
+      "issue_number": 31142,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/31142",
+      "pr_number": 64139,
+      "pr_url": "https://github.com/pandas-dev/pandas/pull/64139"
+    },
+    {
+      "author_login": "skalwaghe-56",
+      "quote": "Opened a PR adding a regression test for this issue: #62286. Thanks all for the original report and fixes! @jbrockmendel Please check it one time.",
+      "issue_number": 40252,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/40252",
+      "pr_number": 62286,
+      "pr_url": "https://github.com/pandas-dev/pandas/pull/62286"
+    },
+    {
+      "author_login": "ShigrafS",
+      "quote": "@jbrockmendel Has the test already been implemented?",
+      "issue_number": 41565,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/41565",
+      "pr_number": 63641,
+      "pr_url": "https://github.com/pandas-dev/pandas/pull/63641"
+    },
+    {
+      "author_login": "VedantMadane",
+      "quote": "Add test `test_cython_agg_pyarrow_dtype_retention` to verify that groupby aggregations (`var`, `std`, `sem`, `mean`) return `double[pyarrow]`",
+      "issue_number": 54627,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/54627",
+      "pr_number": 63704,
+      "pr_url": "https://github.com/pandas-dev/pandas/pull/63704"
+    },
+    {
+      "author_login": "scobioala",
+      "quote": "take UPDATES: - Worked on ExtensionArray.repeat `pandas/core/arrays/base.py` - Worked on get_window_bounds `pandas/core/indexers/objects.py`",
+      "issue_number": 62437,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/62437",
+      "pr_number": 62494,
+      "pr_url": "https://github.com/pandas-dev/pandas/pull/62494"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "marco-georgaklis",
+      "quote": "take",
+      "issue_number": 39845,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/39845",
+      "outcome": "Klaim 'take' 2022-02-18 lalu bot-assign; PR #46064 closed tanpa merge 2022-05-24, issue tetap terbuka bertahun-tahun sampai ditutup core 2026-04-04 dengan merujuk #64274/#61804; PR-PR pesaing (#62082, #64319, #64601, #64741) juga ditutup tanpa merge di hari yang sama."
+    },
+    {
+      "author_login": "SKTT1Bert",
+      "quote": "take",
+      "issue_number": 39845,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/39845",
+      "outcome": "Bot-assign 2025-07-29 setelah 'take'; PR #62082 closed tanpa merge 2025-10-05, tidak ada PR lanjutan dari penulis yang ter-merge di issue ini."
+    },
+    {
+      "author_login": "ccccjone",
+      "quote": "take",
+      "issue_number": 22040,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/22040",
+      "outcome": "Bot-assign 2023-11-15 setelah 'take', tanpa PR sama sekali; assignment tertumpuk (nantinya 3 assignee) lalu issue ditutup oleh PR bulk core #64745 (jbrockmendel, MEMBER) pada 2026-03-21."
+    },
+    {
+      "author_login": "skalwaghe-56",
+      "quote": "take",
+      "issue_number": 14407,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/14407",
+      "outcome": "Bot-assign 2025-09-07; PR #62288 (TST) closed tanpa merge 2025-09-09; issue akhirnya ditutup PR bulk core #64745, bukan PR-nya."
+    },
+    {
+      "author_login": "xcz011",
+      "quote": "take",
+      "issue_number": 33992,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/33992",
+      "outcome": "Bot-assign 2020-05-11 (komentar analisis timedeltas.pyx lalu 'take'), tanpa PR; 2025-11 issue dilabeli ulang Needs Tests oleh jbrockmendel dan ditutup PR bulk core #64745 pada 2026-03-21."
+    },
+    {
+      "author_login": "krishna-datta",
+      "quote": "take",
+      "issue_number": 42437,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/42437",
+      "outcome": "Bot-assign 2025-10-01 setelah 'take' + janji menambah test, tanpa PR; ditutup PR bulk core #64745 pada 2026-03-21."
+    },
+    {
+      "author_login": "litang99",
+      "quote": "Take",
+      "issue_number": 55136,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/55136",
+      "outcome": "Klaim 'Take' 2025-10-31 dan PR #63020 dibuka, tetapi closed tanpa merge 2026-03-07; yang ter-merge akhirnya PR #64687 milik kimimgo pada 2026-03-20."
+    },
+    {
+      "author_login": "takesanocean",
+      "quote": "Not reproducible for me either. Will check if there is a test already for this and will create one if none `take`",
+      "issue_number": 29462,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/29462",
+      "outcome": "Klaim 2025-11-09, menulis analisis dtype object pada update() tetapi tidak membuka PR yang ter-record; diambil alih roeimed0 (PR #64065 ter-merge 2026-03-18)."
+    },
+    {
+      "author_login": "Cjesse",
+      "quote": "take, will check if tests already exists.",
+      "issue_number": 53307,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/53307",
+      "outcome": "Klaim 'take, will check if tests already exists' 2025-10-27; PR #63206 closed tanpa merge 2025-12-30; pemenang akhirnya pierreeurope PR #64143 ter-merge 2026-03-17."
+    },
+    {
+      "author_login": "sotiri-geo",
+      "quote": "take",
+      "issue_number": 27437,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/27437",
+      "outcome": "Bot-assign 2022-10-09; PR #49035 'Index fallbacks with Intervals' closed tanpa merge 2022-10-11 dan penulis menyimpulkan perilaku yang ada sudah expected; lalu self-unassign, dan belasan klaim sesudahnya mentok sampai test kimimgo #64697 ter-merge 2026-03-20."
+    },
+    {
+      "author_login": "aliraeisdanaei",
+      "quote": "take",
+      "issue_number": 28570,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/28570",
+      "outcome": "Bot-assign 2021-12-26; PR #45075 (upaya fix perilaku groupby.agg) closed tanpa merge 2022-03-06; core (rhshadrach/mroeschke) menilai itu hanya workaround penamaan, issue dilabeli ulang Needs Tests 2026-02-07 dan ditutup test Sarah-2003 #64618."
+    },
+    {
+      "author_login": "dcamejo1",
+      "quote": "Take",
+      "issue_number": 55423,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/55423",
+      "outcome": "Klaim pertama 'Take' 2025-10-15 dan PR #62698 dibuka, tetapi race kalah: PR itu (dan PR-PR TST duplikat lain) closed tanpa merge 2026-03-23/24, beberapa hari setelah PR #64688 milik kimimgo ter-merge 2026-03-20."
+    },
+    {
+      "author_login": "Simon99",
+      "quote": "Fixes #55423 Add regression test to ensure that enlarging a DataFrame by adding a new column with a tz-aware datetime scalar results in datetime64[ns, UTC]",
+      "issue_number": 55423,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/55423",
+      "outcome": "Tanpa komentar klaim di issue; PR #64398 (TST) dibuka 2026-03-05 dan closed tanpa merge di hari yang sama 2026-03-05T20:39, bersama batch PR TST serupa di banyak issue sampel yang juga closed tanpa merge pada menit yang sama."
+    },
+    {
+      "author_login": "berasaikat",
+      "quote": "- Adds a regression test for GH#13286. - Ensures DatetimeIndex.equals does not coerce object Index to DatetimeIndex. - Confirms that mismatched index classes",
+      "issue_number": 13286,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/13286",
+      "outcome": "PR #64269 (TST DatetimeIndex.equals) closed tanpa merge 2026-03-17; di menit yang sama jbrockmendel menutup issue dengan menyatakan test yang sudah ada ('test_not_equals_strings') sudah meng-cover kasusnya, jadi PR duplikat tidak diperlukan."
+    },
+    {
+      "author_login": "jamesharrop",
+      "quote": "Thanks for your reply. Yes I'll go ahead and investigate it.",
+      "issue_number": 31142,
+      "issue_url": "https://github.com/pandas-dev/pandas/issues/31142",
+      "outcome": "Reporter sekaligus penyelidik awal: PR #31547 'BUG: GH31142 Fix for combine.Series' closed tanpa merge 2020-06-26; enam tahun kemudian issue ditutup test-only veeceey #64139 setelah perilaku membenarkannya sendiri di main."
+    }
+  ],
+  "steps": [
+    "Saring issue yang baru saja disentuh core dengan komentar 'works on main / could use a test (first check to see if one already exists)' + label Needs Tests + good first issue (gelombang jbrockmendel/rhshadrach/mroeschke sejak Okt 2025). Reproduce contoh persis dari body issue di main terbaru: bila sudah berperilaku benar, cakupanmu adalah regression test saja — jangan membuka PR fix perilaku; bila masih reproduce fail, berhenti dan komentar dulu karena itu bukan pola sampel ini.",
+    "Sebelum klaim, grep pandas/tests/ untuk nomor GH dan nama fungsi/objeknya untuk memastikan test belum ada (pelajaran #13286: ditutup core karena 'test_not_equals_strings' sudah meng-cover; #13929/#33992 core eksplisit meminta pengecekan ini), lalu tiru file dan pola assertion tetangganya — contoh yang ter-merge: pandas/tests/frame/test_arithmetic.py untuk #26558 (EthicalCha0s #64623), pandas/tests/extension/test_arrow.py untuk #54627 (immohamedadhil/VedantMadane), dan test indexing/datetime di sekitar pd.cut CategoricalIndex untuk #27437.",
+    "Klaim dengan komentar 'take' yang menyebut file/fungsi persis yang akan dikerjakan (model umbrella #62437: scobioala mencantumkan `pandas/core/arrays/base.py` ExtensionArray.repeat; mroeschke: PR 'per function', bukan per file/per issue utuh). github-actions[bot] lalu meng-assign-mu, tetapi itu bukan kunci eksklusif — cek tab PR terbuka sebelum mulai dan jangan menumpuk klaim good-first-issue beruntun di banyak issue (skalwaghe-56 ditegur jbrockmendel di #40252 setelah klaim di #14407/#22040/#40252).",
+    "Buka satu PR TST kecil dengan body 'closes #N' (atau 'xref #62437' untuk slice umbrella DOC) secepatnya setelah test hijau; PR test-only tidak perlu entry whatsnew. Untuk slice docstring jalankan scripts/validate_docstrings.py pada objeknya seperti dinyatakan di PR #62494. Bila saat membuka PR ternyata sudah ada PR TST terbuka untuk test yang sama, jangan ikut-ikutan: sampel #55423 membuang 9 PR duplikat yang semuanya closed tanpa merge.",
+    "Jalankan hanya file test yang disentuh beserta pre-commit/ruff yang berlaku di repo, lalu ping core yang melabeli issue (jbrockmendel/rhshadrach di gelombang Needs Tests, mroeschke untuk DOC) — merger PR TST pemenang di sampel ini hampir selalu orang yang sama. Setelah ter-merge, verifikasi issue benar-benar tertutup otomatis oleh kata 'closes'; bila tidak, komentar ringkas bahwa test-nya adalah PR #N."
+  ],
+  "caveats": [
+    "Bias sampel berat: '20 terbaru by updated desc' untuk label 'good first issue' (satu-satunya label beginner yang ada, 1746 closed; delapan label beginner lain yang dicari semuanya 0) didominasi gelombang label+tutup massal Feb–Apr 2026, jadi sampel menggambarkan jalur 'tambah regression test untuk bug yang sudah fixed di main', bukan jalur beginner bugfix pada umumnya di pandas.",
+    "Label 'good first issue' pada banyak issue sampel ditambahkan core bertahun-tahun setelah issue dibuat (mis. #13929 dibuat 2016, dilabeli 2025-10-28; #22040 dilabeli 2021-06-21) dan sudah tidak tampil di daftar label saat dibaca (18/20 menyisakan 'Needs Tests'), sehingga label saat tutup bukan bukti label itu ada sejak awal.",
+    "PR bulk core #64745 (jbrockmendel MEMBER, merger mroeschke MEMBER, ter-merge 2026-03-21) menutup 6 issue sampel sekaligus (22040, 13929, 14407, 33992, 42437, 42785) dan sengaja dikeluarkan dari successful_claims sesuai aturan exclude core self-merge/core resolver; hal yang sama berlaku untuk penutupan manual oleh jbrockmendel/mroeschke/rhshadrach di #39845, #13286 dan #62437.",
+    "Umbrella #62437 sangat menyimpang dari pola issue tunggal: 106 PR cross-reference terambil, sekitar 70 ter-merge oleh puluhan penulis, issue sempat closed lalu reopened dua kali pada Okt 2025 sebelum akhirnya ditutup mroeschke 2026-02-09; mengambil satu PR suksesnya (scobioala #62494) tidak berarti klaim atas seluruh issue berhasil.",
+    "Status PR kalah ditentukan dari metadata (state=closed, merged_at=null) dan waktu penutupannya relatif terhadap PR pemenang; review thread di dalam masing-masing PR duplikat tidak dibaca, jadi alasan penolakan per PR (stale, duplikat, kualitas test) tidak dapat dibedakan dari data ini — terlihat jelas pada klaster PR Simon99 yang dibuka serentak 2026-03-05 di banyak issue dan closed tanpa merge pada menit yang sama.",
+    "Beberapa pemenang sama sekali tidak berkomentar klaim di issue (kimimgo, EthicalCha0s, pierreeurope, Sarah-2003, veeceey, VedantMadane), sehingga kutipan mereka diambil verbatim dari body PR pemenangnya; ini justru bukti bahwa klaim/@assign bukan syarat prosedural di repo ini.",
+    "Cross-reference dari repo lain (mis. fork SKTT1Bert/pandas #1/#2 untuk #39845, iamluan/pandas #1 untuk #42785, logiop/pandas untuk #55423/#55136 ) dicatat sebagai PR fork, bukan PR pandas yang dapat ter-merge langsung; nomor kecil tersebut bukan PR pandas."
+  ]
+}

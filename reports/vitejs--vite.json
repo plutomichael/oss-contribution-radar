@@ -1,0 +1,127 @@
+{
+  "version": 4,
+  "repo": "vitejs/vite",
+  "sample_scope": "16 issue closed unik hasil union pencarian label beginner-labelled (label 'good first issue' total_count=6 dan 'help wanted' total_count=10; label good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter semuanya 0), diurut updated desc, dibaca penuh komentar+timeline+PR cross-reference vitejs/vite. Karena >=8, tidak memakai fallback closed umum. Sebagian besar label help wanted adalah issue lama 2020-2022 yang ditutup manual tanpa PR newcomer.",
+  "sampled_issue_numbers": [
+    2433,
+    17453,
+    17584,
+    17580,
+    16118,
+    14165,
+    4116,
+    2670,
+    4897,
+    3915,
+    2642,
+    742,
+    573,
+    2559,
+    2363,
+    582
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel ini adalah tanpa klaim dan tanpa assignment: kelima PR newcomer yang merged (#2769, #14188, #16146, #17586, #17818) langsung dibuka sebagai PR yang merujuk issue, lalu di-merge maintainer dan issue tertutup pada timestamp yang sama. Satu-satunya permintaan assignment eksplisit, dari n1arash di #14165, ditolak bluwy dengan pernyataan bahwa Vite tidak memakai assignment untuk tugas kecil, dan PR yang akhirnya merged justru dari 2hu12 tanpa komentar klaim. Fitur yang lebih besar, opsi base untuk import.meta.glob di #17453, menunjukkan jalur gagalnya: PR Nullaha #17625 dan hakshu25 #18510 sama-sama ditutup tanpa merge sebelum core patak-cat mengimplementasikannya lewat #20163. Sisanya adalah penutupan manual core/reporter atau upstream (mis. #2670, #4897) dan bot sapaan github-actions yang tidak memberi assignment. Mengecualikan PR core (author member/collaborator), pola newcomer yang tersisa adalah drive-by PR kecil yang cepat di-merge, bukan take-issue lewat komentar.",
+  "how_take": {
+    "claim": "Tidak ada ritual klaim yang bekerja: jangan minta assignment untuk tugas kecil. Bukti langsung: n1arash bertanya 'can you assign this to me?' di #14165 dan bluwy menjawab tidak memakai assignment kecuali untuk tugas lebih besar; kelima PR merged newcomer tidak didahului komentar klaim apa pun, klaimnya adalah PR itu sendiri.",
+    "assign": "Tidak dipakai di sampel: tidak ada satu pun event ASSIGNED pada timeline ke-16 issue, dan assignees kosong di semua issue yang dibaca.",
+    "pr": "Buka PR langsung dengan body merujuk issue (mis. 'fix #17580', 'Fix .../issues/14165', '- fixes: #16118') dan perubahan kecil yang siap review; kelima contoh merged adalah PR CONTRIBUTOR yang di-merge maintainer lain (patak-cat/bluwy), bukan self-merge.",
+    "close": "Umumnya penutupan terjadi otomatis saat PR di-merge maintainer: merged_at PR sama persis dengan closed_at issue (mis. #17580/#17586, #16118/#16146, #17584/#17818). Jalur lain: maintainer menutup manual sebagai upstream/non-bug/stale, atau reporter menutup sendiri."
+  },
+  "successful_claims": [
+    {
+      "author_login": "eirslett",
+      "quote": "This fixes #2642. (Well, I _believe_ it fixes it)",
+      "issue_number": 2642,
+      "issue_url": "https://github.com/vitejs/vite/issues/2642",
+      "pr_number": 2769,
+      "pr_url": "https://github.com/vitejs/vite/pull/2769"
+    },
+    {
+      "author_login": "2hu12",
+      "quote": "Fix https://github.com/vitejs/vite/issues/14165",
+      "issue_number": 14165,
+      "issue_url": "https://github.com/vitejs/vite/issues/14165",
+      "pr_number": 14188,
+      "pr_url": "https://github.com/vitejs/vite/pull/14188"
+    },
+    {
+      "author_login": "chaejunlee",
+      "quote": "I tried to replace `middleware/compression` to `@polka/compression`.",
+      "issue_number": 16118,
+      "issue_url": "https://github.com/vitejs/vite/issues/16118",
+      "pr_number": 16146,
+      "pr_url": "https://github.com/vitejs/vite/pull/16146"
+    },
+    {
+      "author_login": "Jainex17",
+      "quote": "update `preview-options.md` to reflect correct type for `preview.https`",
+      "issue_number": 17580,
+      "issue_url": "https://github.com/vitejs/vite/issues/17580",
+      "pr_number": 17586,
+      "pr_url": "https://github.com/vitejs/vite/pull/17586"
+    },
+    {
+      "author_login": "btea",
+      "quote": "`path.posix.relative` and `path.relative` resolve differently when the path starts with lowercase.",
+      "issue_number": 17584,
+      "issue_url": "https://github.com/vitejs/vite/issues/17584",
+      "pr_number": 17818,
+      "pr_url": "https://github.com/vitejs/vite/pull/17818"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "n1arash",
+      "quote": "can you assign this to me?",
+      "issue_number": 14165,
+      "issue_url": "https://github.com/vitejs/vite/issues/14165",
+      "outcome": "Maintainer bluwy menolak assignment ('We don't use assignments unless it's for bigger tasks'); tidak ada PR dari n1arash. Issue selesai lewat PR #14188 oleh 2hu12 yang tidak mengklaim di komentar."
+    },
+    {
+      "author_login": "Nullaha",
+      "quote": "fix https://github.com/vitejs/vite/issues/17453",
+      "issue_number": 17453,
+      "issue_url": "https://github.com/vitejs/vite/issues/17453",
+      "outcome": "PR #17625 ditutup tanpa merge pada 2025-06-24 setelah terbuka sejak 2024-07-06; issue tetap terbuka sampai PR core #20163."
+    },
+    {
+      "author_login": "hakshu25",
+      "quote": "Already #17625 is open, but it remained unresolved, so it was implemented.",
+      "issue_number": 17453,
+      "issue_url": "https://github.com/vitejs/vite/issues/17453",
+      "outcome": "PR #18510 ditutup tanpa merge; fitur akhirnya diimplementasikan core melalui PR #20163 oleh patak-cat (mergedBy sapphi-red, 2025-06-10)."
+    },
+    {
+      "author_login": "sunkehappy",
+      "quote": "@matias-capeletto I'll do it.",
+      "issue_number": 2363,
+      "issue_url": "https://github.com/vitejs/vite/issues/2363",
+      "outcome": "Mengatakan akan mengerjakan, lalu meminta bantuan reproduksi ke reporter, tidak bisa mereproduksi, dan patak-cat menutup issue tanpa PR dengan alasan dirujuk lagi bila error baru muncul."
+    },
+    {
+      "author_login": "akauppi",
+      "quote": "Want to help solving these issues. My work is currently uncommitted, but will be available and reproducible soon.",
+      "issue_number": 4116,
+      "issue_url": "https://github.com/vitejs/vite/issues/4116",
+      "outcome": "Menyatakan pekerjaan uncommitted akan segera tersedia, tetapi tidak ada PR newcomer yang terhubung; issue dokumentasi lama ini ditutup reporter louiss0 pada 2022-10-14."
+    }
+  ],
+  "steps": [
+    "Langsung buka PR kecil tanpa meminta assignment; di #14165 maintainer secara eksplisit menolak assignment untuk tugas kecil dan PR 2hu12 (#14188) merged tanpa klaim komentar.",
+    "Tulis referensi issue di body PR dengan format template Vite ('fix #17580' pada Jainex17 #17586; 'fix #17584' pada btea #17818) agar timeline mencantumkannya sebagai cross-reference.",
+    "Ikuti koreksi ruang lingkup dari maintainer sebelum implementasi: pada #17580 bluwy mengarahkan perbaikan ke dokumentasi preview.https (bukan menambah boolean pada tipe), dan PR merged mengubah preview-options.md.",
+    "Untuk warning path berisi '#', gunakan titik cek yang ditunjuk maintainer di packages/vite/src/node/config.ts dan panggil logger.warn(), seperti instruksi bluwy di #14165 yang diimplementasikan PR #14188.",
+    "Untuk bug path Windows, bedakan path.relative dari path.posix.relative pada drive-letter huruf kecil, akar masalah yang diidentifikasi btea di PR #17818 untuk #17584.",
+    "Hindari fitur API baru yang belum disepakati sebagai jalur newcomer cepat: #17453 import.meta.glob base menggantung lewat dua PR newcomer yang tidak merged (#17625, #18510) sampai diimplementasikan core di #20163; pilih issue docs/typing/path-warning yang sudah jelas ruang lingkupnya."
+  ],
+  "caveats": [
+    "Label basi: sampel beginner-labelled hanya 16 unik dan 'help wanted' mendominasi (10), mayoritas issue 2020-2022 berupa diskusi dukungan yang ditutup manual core/reporter tanpa PR, sehingga pola newcomer hanya terbukti kuat pada 5 PR merged dan 2 PR gagal di #17453.",
+    "Kutipan successful_claims adalah kalimat substantif pertama dari body PR masing-masing (bukan komentar klaim), karena kelima author tersebut tidak pernah berkomentar klaim di issue; ini justru inti temuan bahwa klaim berbentuk PR.",
+    "PR core dikeluarkan dari pola newcomer: sapphi-red #8939, haoqunjiang #5095, bluwy #11454 (dan #9453 yang tidak merged), serta patak-cat #20163 dengan mergedBy sapphi-red; tidak ditemukan self-merge author==mergedBy pada PR cross-referenced yang diperiksa, tetapi PR core tetap tidak dihitung sebagai keberhasilan newcomer.",
+    "Reporter-fix terbatas: #2642 ditutup PR #2769 oleh eirslett sementara author issue adalah eirslett-visma (kemungkinan orang yang sama, login berbeda, tidak diverifikasi); #3915 reporter cmdparkour menutup sendiri setelah menyimpulkan bukan bug Vite, dan #4116 reporter louiss0 menutup sendiri ('I'm done').",
+    "Bot tidak berpengaruh pada assignment: github-actions[bot] memberi sapaan generik yang mengundang PR pada #2670/#4897/#3915/#2559/#4116 dan bolt-new-by-stackblitz[bot] menempel tautan StackBlitz pada #17584; tidak ada assignment atau merge yang berasal dari bot.",
+    "Issue mega #2433 (169 komentar, label help wanted) dibaca sebagai konteks: diskusi core/komunitas tanpa assignment, PR terkait dari core bluwy (#9453 tidak merged, #11454 merged), lalu ditutup sapphi-red pada 2026-01-29 dengan alasan Vite 8 memakai Rolldown; tidak dipakai sebagai bukti pola take-issue newcomer.",
+    "Timeline API memakai nama event huruf kecil (assigned/closed/cross-referenced); tidak ada event assigned sama sekali dalam 16 timeline, temuan negatif ini bergantung pada kelengkapan pagination 100/page yang diterapkan saat pengambilan."
+  ]
+}

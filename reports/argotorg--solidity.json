@@ -1,0 +1,66 @@
+{
+  "version": 4,
+  "repo": "argotorg/solidity",
+  "sample_scope": "Search API (repo:argotorg/solidity is:issue is:closed label:<label>, sort updated desc, per_page=30, pacing 2.2 dtk, retry 403): kesembilan label yang diminta ('good first issue','good-first-issue','beginner-friendly','beginner','easy','easy pickings','first-timers-only','starter','help wanted') menghasilkan dedup 0 issue (total_count 0 untuk semua label; 'easy pickings' sempat HTTP 403 berulang lalu berhasil pada retry berikutnya dengan total 0). Karena <8, dipakai fallback 20 closed terbaru overall (total_count 5835, sort updated desc), yaitu [13969,17422,17421,12483,17408,17288,17274,16458,17391,17399,15519,17311,17371,17363,16223,16622,17315,17354,15732,15731]. Fallback ini bukan sampel beginner-labelled.",
+  "sampled_issue_numbers": [
+    13969,
+    17422,
+    17421,
+    12483,
+    17408,
+    17288,
+    17274,
+    16458,
+    17391,
+    17399,
+    15519,
+    17311,
+    17371,
+    17363,
+    16223,
+    16622,
+    17315,
+    17354,
+    15732,
+    15731
+  ],
+  "confidence": "high untuk pembacaan 20 issue tersampel (semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-ref dibaca; PR yang hanya disebut di komentar seperti #17291, #17312, #17218, #17253 juga diverifikasi terpisah); low-medium untuk generalisasi ke jalur kontributor pemula karena tidak ada satu pun issue beginner-labelled dalam sampel fallback dan sampel didominasi penutupan massal oleh core pada Desember 2026.",
+  "narrative": "Pola dominan: resolusi internal core tanpa klaim eksternal. Tidak ada satu pun komentar klaim 'saya ambil/kerjakan' dari kontributor luar yang berakhir PR merged dalam 20 issue. Hampir semua issue diselesaikan oleh orang dalam yang meng-author, self-assign, membuka PR, dan/atau menutupnya sendiri: blishko (#17408 PR #17411 self-merge; #17354 author+assignee+PR #17355; penutup #17391/#17399 karena BMC dihapus #17170, #17371 karena ABI coder v1 dihapus #17187, #15731/#15732 karena contoh persisnya kini ditolak setelah virtual modifiers dihapus #17178), nikola-matic (#17421/#17423 self-merge, #17422/#17425, resolver #13969 lewat PR #14784 dan penutup final sesudah #17253, penutup klaster calldata #16223/#16622/#17315/#17354), rodiazet (di-assign cameel di #17288/#17274 lalu PR #17291 self-merge; #16458 adalah issue-nya sendiri dengan PR #16459 closed unmerged 2026-12-04 lalu issue ditutup 2026-12-09), matheusaaguiar (self-assign #17315 dan #17311, PR #17312 merged oleh blishko, PR parsial #16174 untuk #12483 merged oleh cameel), clonker (#17363 ditutup dengan komentar fixed oleh #17218 yang ia self-merge sebagai alternatif #16950), dan msooseth dari Argot (PR tes #17357 merged oleh nikola-matic untuk #17315). Assign hanya ke orang dalam: cameel meng-assign rodiazet di #17288/#17274, sisanya self-assign (nikola-matic, rodiazet, matheusaaguiar, blishko); satu-satunya assign lalu unassign adalah nikola-matic di #16622 (assign 2026-05-04, unassign 2026-05-06) tanpa PR darinya. PR luar yang benar-benar ada macet: felix314159 #16911 masih open (issue #15519 sendiri sudah ditutup cameel sebagai duplikat #15142 pada hari yang sama, dan PR itu 'fixes #15142'), dan pucedoteth #17108 untuk #16622 masih open lalu tersisih oleh PR blishko #17355 yang merged dan menutup klaster #16223/#16622/#17315/#17354 sekaligus. Bot hanya terlihat sebagai cross-referencer github-actions[bot] di #17399 (BountyScout #180), bukan resolver. Jadi rantai claim->assign->PR luar->merge tidak teramati; yang teramati adalah self-assign core -> PR core (sering self-merge) -> close oleh core, plus penutupan karena fitur sudah dihapus di develop (BMC, ABI coder v1, virtual modifiers) atau duplikat.",
+  "how_take": {
+    "claim": "Tidak ada klaim eksternal yang menjadi reservasi dalam sampel. Komentar terdekat bukan klaim: matheusaaguiar di #17354 hanya memperkirakan 'I think they will both be fixed by the same PR' padahal PR #17355 adalah milik blishko, dan jeffchen006 di #17274 hanya menambah varian repro sebagai reporter.",
+    "assign": "Assign eksklusif ke orang dalam: cameel -> rodiazet di #17288 dan #17274; self-assign oleh nikola-matic (#13969, #16622 lalu unassign dua hari kemudian), rodiazet (#16458), matheusaaguiar (#17311, #17315), dan blishko (#17354). Tidak ada assignee eksternal.",
+    "pr": "PR yang merged berasal dari core/kolaborator bermerge-right: #17291 dan #17218 self-merge, #17355 merged oleh nikola-matic, #17312 merged oleh blishko, #16174 merged oleh cameel. Dua PR luar (felix314159 #16911, pucedoteth #17108) tetap open/tidak merged.",
+    "close": "Penutupan oleh core: nikola-matic menutup klaster calldata dan #13969, blishko menutup klaster BMC/ABIv1/virtual-modifier dan #17311, rodiazet menutup issue-nya sendiri dan #17288/#17274, clonker menutup #17363. Sebagian issue ditutup bukan karena PR untuk issue itu merged, melainkan karena fitur target sudah dihapus (#17170, #17187, #17178) atau duplikat (#15519 -> #15142)."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "felix314159",
+      "quote": "Clean storage-array index expressions by converting them to `uint256` before the via-IR bounds check.",
+      "issue_number": 15519,
+      "issue_url": "https://github.com/argotorg/solidity/issues/15519",
+      "outcome": "PR #16911 (https://github.com/argotorg/solidity/pull/16911) masih open dan tidak merged saat pengambilan data. Issue #15519 sendiri sudah ditutup cameel pada 2024-10-17 sebagai duplikat #15142 ('close this in favor of that older one'), dan badan PR menyatakan fixes #15142, bukan #15519; cross-reference PR muncul di timeline 2026-12-07 sesudah penutupan pertama dan issue ditutup lagi oleh blishko, tanpa merge."
+    },
+    {
+      "author_login": "pucedoteth",
+      "quote": "Fixes #16622.",
+      "issue_number": 16622,
+      "issue_url": "https://github.com/argotorg/solidity/issues/16622",
+      "outcome": "PR #17108 (https://github.com/argotorg/solidity/pull/17108) dari pucedoteth masih open dan tidak merged. Issue ditutup oleh nikola-matic pada 2026-12-03 lewat PR core blishko #17355 ('TypeChecker: Disallow internal function types in calldata', merged 2026-12-03) yang sekaligus menutup #16223, #17315, dan #17354, sehingga PR luar tersisih/superseded tanpa pernah merged."
+    }
+  ],
+  "steps": [
+    "Jangan berburu label pemula di repo ini berdasarkan sampel: kesembilan label yang diminta ber-total_count 0, jadi tidak ada antrian 'good first issue' yang bisa diambil dari jalur label; issue yang benar-benar dikerjakan core terlihat dari label internal seperti 'must have eventually', 'low effort', 'medium effort' (mis. #13969, #16622) dan tracker payung #15795 untuk deprecation warnings.",
+    "Sebelum membuka PR, cek dulu apakah fitur/jalur pada issue masih ada di develop: #17391/#17399 ditutup karena BMC dihapus #17170, #17371 karena ABI coder v1 dihapus #17187, dan #15731/#15732 ditutup karena contoh persisnya kini ditolak setelah virtual modifiers dihapus #17178 -- PR untuk jalur yang sudah dihapus akan ditutup tanpa merge.",
+    "Cek duplikat perluasan klaster sebelum mengklaim: #15519 ditutup sebagai duplikat #15142 pada hari yang sama, dan klaster calldata #16223/#16622/#17315/#17354 disatukan cameel/blishko lalu ditutup satu PR #17355; PR luar yang menarget issue duplikat/sudah tergabung (#16911 menarget #15142, #17108 tersisih #17355) berakhir open/tidak merged.",
+    "Jangan mengandalkan assign sebagai pintu masuk luar: dalam sampel assign hanya diberikan cameel kepada rodiazet (#17288, #17274) dan self-assign core, termasuk satu assign-unassign nikola-matic di #16622 dalam dua hari; kontributor luar tidak memperoleh assign sama sekali.",
+    "Bila tetap membuka PR sebagai orang luar, tulis 'Fixes #<issue>' secara eksplisit di badan PR dan harapkan merger core (nikola-matic/blishko/cameel): PR luar yang mengikuti pola itu pun belum tentu merged -- #17108 milik pucedoteth tetap open ketika PR core #17355 merged lebih dulu untuk klaster yang sama.",
+    "Bedakan PR kolaborator bermerge-right dari jalur luar: rodiazet self-merge #17291 dan clonker self-merge #17218, sedangkan PR luar felix314159 #16911 dan pucedoteth #17108 tidak merged; keberhasilan sampel tidak membuktikan jalur claim luar."
+  ],
+  "caveats": [
+    "Sampel adalah fallback 20 closed terbaru overall, bukan sampel beginner-labelled: semua label pemula yang diminta total_count 0 saat pengambilan (dengan pacing 2.2s dan retry 403; 'easy pickings' sempat 403 berulang sebelum retry menghasilkan total 0), sehingga temuan tidak menggambarkan pengalaman mengambil 'good first issue' di repo ini.",
+    "Status 'core/kolaborator' ditentukan dari bukti dalam sampel (self-assign, self-merge, menutup issue orang lain, afiliasi Argot pada profil msooseth), bukan dari daftar anggota org publik; matheusaaguiar tidak pernah self-merge dalam sampel (PR-nya merged oleh cameel/blishko), tetapi juga tidak memiliki komentar klaim, sehingga tidak dimasukkan ke successful_claims.",
+    "PR #17291, #17312, #17218, dan #17253 tidak muncul sebagai cross-referenced di timeline issue terkait (hanya disebut di komentar/penutupan), jadi ketergantungannya diverifikasi dengan mengambil detail PR tersebut secara terpisah; sebaliknya PR #16911 dan #17108 berstatus open saat pengambilan data dan dapat berubah sesudahnya.",
+    "Sampel didominasi peristiwa Desember 2026 (penghapusan BMC/ABIv1/virtual modifiers menjelang 0.9.0 dan penutupan klaster), sehingga pola claim->assign->PR luar->merge mungkin terwakili lebih baik pada periode lain di luar jendela updated-terbaru ini."
+  ]
+}

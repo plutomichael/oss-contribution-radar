@@ -1,0 +1,212 @@
+{
+  "version": 4,
+  "repo": "prettier/prettier",
+  "sample_scope": "20 issue tertutup terbaru (diurut updated desc) dari agregasi label [good first issue, good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted] via Search API repo:prettier/prettier is:issue is:closed; total per label: good first issue=13, help wanted=169, label lain=0; 33 unik, 20 teratas semuanya berlabel help wanted (tidak ada yang masuk dari good first issue karena lebih lama), sehingga <8 fallback tidak dipakai",
+  "sampled_issue_numbers": [
+    20026,
+    20513,
+    8432,
+    19903,
+    20433,
+    19588,
+    19528,
+    19724,
+    4290,
+    6254,
+    20076,
+    19736,
+    19518,
+    5738,
+    5352,
+    19524,
+    19659,
+    19644,
+    19645,
+    5183
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan dalam 20 issue ini adalah PR langsung tanpa klaim dan tanpa assignment: 8 issue sama sekali tidak memiliki komentar (mis. #19903, #20433, #19588, #5738), PR pertama sering dibuka beberapa jam setelah label help wanted dipasang, dan fisker (MEMBER) me-merge PR sekaligus menutup issue pada menit yang sama. Contohnya lazerg membuka PR #19905 untuk #19903 sekitar 36 menit setelah issue dibuat dan PR itu di-merge fisker; pola yang sama berulang pada #20433 (PR #20434), #19736 (PR #19738), dan #19659 (PR #19660). Klaim verbal tidak mengikat: MannXo menulis 'I'm interested in picking this up' pada #20026 dan #19659 serta 'Can I be assigned?' pada #19736, tetapi tidak ada event ASSIGNED untuknya dan ketiga issue ditutup oleh PR lazerg; pada #20026 lazerg sendiri mengakui telah memperbaiki tanpa menulis di issue terlebih dahulu. Event ASSIGNED yang ada hampir selalu menugaskan fisker kepada dirinya sendiri setelah PR luar ditutup tanpa merge (#19518, #19524, #19645), atau assignment historis duailibe pada #5183 (2018) yang selesai lewat PR santhiprakash #19792 pada 2026. Balapan PR sangat terlihat: #19588 menerima sembilan PR dari delapan penulis berbeda dan hanya PR Kjubikstronk #19849 yang di-merge; #20513 menerima empat PR dan pemenangnya kovsu (COLLABORATOR), sedangkan tiga PR penulis NONE ditutup tanpa merge; #19528 menerima lima PR prettier dan pemenangnya seiyab (COLLABORATOR) setelah fisker secara terbuka meminta orang melanjutkan PR #19602. Kasus reporter-fix jedwards1211 pada #5352 berujung stale: PR #5357 dari 2018 ditutup tanpa merge pada 2026 dan fisker menutup issue karena tidak ada tindakan bertahun-tahun. Penutupan oleh bot hanya berupa penguncian kemudian (github-actions[bot] memasang locked-due-to-inactivity pada banyak issue lama), bukan penentu penyelesaian. Siefkenj pada #4290 menunjukkan jalur diskusi panjang: ia bertanya bite-sized kepada MEMBER, PR #8388/#8407 di-merge 2020, tetapi issue tetap terbuka hingga PR z22115554 #20463 di-merge pada 2026.",
+  "how_take": {
+    "claim": "Klaim verbal bersifat opsional dan tidak mengikat siapa pun: banyak PR yang di-merge tidak didahului komentar sama sekali, dan seluruh klaim MannXo kalah oleh PR lazerg yang dibuka lebih cepat tanpa pemberitahuan di issue.",
+    "assign": "Hampir tidak ada assignment kepada kontributor luar dalam sampel ini; ASSIGNED yang tercatat menugaskan fisker ke dirinya sendiri (#19518, #19524, #19645) atau assignment historis duailibe (#5183, 2018). Permintaan 'Can I be assigned?' tidak menghasilkan event ASSIGNED.",
+    "pr": "Jalur yang bekerja adalah membuka PR langsung yang merujuk issue (umumnya 'Fixes #<issue>' di body, mengikuti template PR termasuk bagian Description/Tests dan checklist), sering dalam hitungan jam setelah label help wanted dipasang; PR pesaing yang tidak menang ditutup tanpa merge ketika PR pemenang di-merge.",
+    "close": "fisker (MEMBER) me-merge PR dan menutup issue pada timestamp yang sama atau hampir sama, kadang pada hari yang sama dengan PR dibuka; github-actions[bot] hanya mengunci issue lama setelahnya (locked-due-to-inactivity), dan penutupan stale oleh fisker terjadi ketika PR reporter dibiarkan bertahun-tahun (#5352)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "lazerg",
+      "quote": "@MannXo sorry man, i already fixed that... forgot to write here",
+      "issue_number": 20026,
+      "issue_url": "https://github.com/prettier/prettier/issues/20026",
+      "pr_number": 20028,
+      "pr_url": "https://github.com/prettier/prettier/pull/20028"
+    },
+    {
+      "author_login": "lazerg",
+      "quote": "It now stays outside unless it really is before the closing bracket.",
+      "issue_number": 19903,
+      "issue_url": "https://github.com/prettier/prettier/issues/19903",
+      "pr_number": 19905,
+      "pr_url": "https://github.com/prettier/prettier/pull/19905"
+    },
+    {
+      "author_login": "lazerg",
+      "quote": "A line comment between the left side of a `for...of`/`for...in` head and the keyword was attached as a trailing comment of the left side",
+      "issue_number": 20433,
+      "issue_url": "https://github.com/prettier/prettier/issues/20433",
+      "pr_number": 20434,
+      "pr_url": "https://github.com/prettier/prettier/pull/20434"
+    },
+    {
+      "author_login": "lazerg",
+      "quote": "In An+B notation a leading `+` was printed with a trailing space, so `:nth-child(+2n)` became `:nth-child(+ 2n)`",
+      "issue_number": 19736,
+      "issue_url": "https://github.com/prettier/prettier/issues/19736",
+      "pr_number": 19738,
+      "pr_url": "https://github.com/prettier/prettier/pull/19738"
+    },
+    {
+      "author_login": "lazerg",
+      "quote": "The options page lists every parser Prettier ships with, but `glimmer` isn't there.",
+      "issue_number": 19659,
+      "issue_url": "https://github.com/prettier/prettier/issues/19659",
+      "pr_number": 19660,
+      "pr_url": "https://github.com/prettier/prettier/pull/19660"
+    },
+    {
+      "author_login": "Austin1serb",
+      "quote": "Avoid applying the task-list checkbox alignment a second time to indented code blocks.",
+      "issue_number": 19644,
+      "issue_url": "https://github.com/prettier/prettier/issues/19644",
+      "pr_number": 19647,
+      "pr_url": "https://github.com/prettier/prettier/pull/19647"
+    },
+    {
+      "author_login": "aland-omed",
+      "quote": "Keep both sides of comparison operators together in compound SCSS control-directive conditions",
+      "issue_number": 5738,
+      "issue_url": "https://github.com/prettier/prettier/issues/5738",
+      "pr_number": 19687,
+      "pr_url": "https://github.com/prettier/prettier/pull/19687"
+    },
+    {
+      "author_login": "Kjubikstronk",
+      "quote": "Fix escaped character in links",
+      "issue_number": 19588,
+      "issue_url": "https://github.com/prettier/prettier/issues/19588",
+      "pr_number": 19849,
+      "pr_url": "https://github.com/prettier/prettier/pull/19849"
+    },
+    {
+      "author_login": "santhiprakash",
+      "quote": "Adds a short clarification to the [Prettier vs. Linters](https://prettier.io/docs/en/comparison.html) comparison page",
+      "issue_number": 8432,
+      "issue_url": "https://github.com/prettier/prettier/issues/8432",
+      "pr_number": 19793,
+      "pr_url": "https://github.com/prettier/prettier/pull/19793"
+    },
+    {
+      "author_login": "santhiprakash",
+      "quote": "Fix an extra level of indentation that Prettier adds to the contents of an array or object literal when it appears as the last operand of a logical chain",
+      "issue_number": 5183,
+      "issue_url": "https://github.com/prettier/prettier/issues/5183",
+      "pr_number": 19792,
+      "pr_url": "https://github.com/prettier/prettier/pull/19792"
+    },
+    {
+      "author_login": "z22115554",
+      "quote": "Explains the hooks needed for automatic comment handling, distinguishes source placement from attachment",
+      "issue_number": 4290,
+      "issue_url": "https://github.com/prettier/prettier/issues/4290",
+      "pr_number": 20463,
+      "pr_url": "https://github.com/prettier/prettier/pull/20463"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "MannXo",
+      "quote": "I'm interested in picking this up. Happy to discuss approach if needed.",
+      "issue_number": 20026,
+      "issue_url": "https://github.com/prettier/prettier/issues/20026",
+      "outcome": "Klaim verbal kalah balapan: PR lazerg #20028 dibuka 05:39Z dan di-merge fisker pada hari yang sama; tidak ada event ASSIGNED untuk MannXo."
+    },
+    {
+      "author_login": "MannXo",
+      "quote": "Happy to work on this. Can I be assigned?",
+      "issue_number": 19736,
+      "issue_url": "https://github.com/prettier/prettier/issues/19736",
+      "outcome": "Tidak ada ASSIGNED; PR lazerg #19738 di-merge fisker keesokan harinya dan issue ditutup oleh fisker."
+    },
+    {
+      "author_login": "MannXo",
+      "quote": "I'm interested in picking this up. Happy to discuss approach if needed.",
+      "issue_number": 19659,
+      "issue_url": "https://github.com/prettier/prettier/issues/19659",
+      "outcome": "Tidak ada ASSIGNED; PR lazerg #19660 di-merge fisker dua hari kemudian."
+    },
+    {
+      "author_login": "kaushiksrini",
+      "quote": "@kaushiksrini In the upcoming version of the docs (https://prettier.",
+      "issue_number": 8432,
+      "issue_url": "https://github.com/prettier/prettier/issues/8432",
+      "outcome": "Klaim/pertanyaan dibalas MEMBER (lydell) pada 2020-06-29, tetapi tidak ada PR dari kaushiksrini yang ter-cross-reference; issue baru ditutup oleh PR santhiprakash #19793 pada 2026."
+    },
+    {
+      "author_login": "siefkenj",
+      "quote": "If someone can explain some of these functions to me, I can take a stab at writing documentation.",
+      "issue_number": 4290,
+      "issue_url": "https://github.com/prettier/prettier/issues/4290",
+      "outcome": "Sebagian berhasil: PR #8388 dan #8407 di-merge pada 2020, tetapi issue tetap terbuka sampai PR z22115554 #20463 di-merge pada 2026."
+    },
+    {
+      "author_login": "Rohan-Dedhia",
+      "quote": "Fix unstable line comments in for..in and for..of head",
+      "issue_number": 20433,
+      "issue_url": "https://github.com/prettier/prettier/issues/20433",
+      "outcome": "PR #20436 ditutup tanpa merge pada 2026-11-03; PR lazerg #20434 yang di-merge fisker pada 2026-11-10."
+    },
+    {
+      "author_login": "xixi-box",
+      "quote": "fix: [css] space seperated <url-modifier> within url() gets collapsed.",
+      "issue_number": 20513,
+      "issue_url": "https://github.com/prettier/prettier/issues/20513",
+      "outcome": "PR #20514 ditutup tanpa merge tepat setelah fisker me-merge PR kovsu #20622 (COLLABORATOR) pada 2026-12-02; dua PR NONE lain (#20654, #20658) juga ditutup tanpa merge."
+    },
+    {
+      "author_login": "Austin1serb",
+      "quote": "Fix JSDoc cast placement in nullish ternaries",
+      "issue_number": 19645,
+      "issue_url": "https://github.com/prettier/prettier/issues/19645",
+      "outcome": "PR #19648 ditutup tanpa merge setelah fisker menugaskan dirinya sendiri (ASSIGNED 2026-07-16) dan me-merge PR-nya sendiri #19652."
+    },
+    {
+      "author_login": "paranoa233",
+      "quote": "YAML: Print anchors before tags",
+      "issue_number": 19524,
+      "issue_url": "https://github.com/prettier/prettier/issues/19524",
+      "outcome": "PR #19594 ditutup tanpa merge pada 2026-07-11; fisker kemudian ASSIGNED ke dirinya sendiri dan me-merge PR-nya sendiri #19599."
+    },
+    {
+      "author_login": "jedwards1211",
+      "quote": "I've done plenty of AST work so I wouldn't mind taking a look.",
+      "issue_number": 5352,
+      "issue_url": "https://github.com/prettier/prettier/issues/5352",
+      "outcome": "Reporter membuka PR #5357 pada 2018; PR itu ditutup tanpa merge pada 2026-10-18 dan fisker menutup issue dengan komentar stale ('Close since there is no action for years.')."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: sampel menunjukkan assignment tidak diberikan ke kontributor luar dan klaim verbal kalah dari PR yang dibuka lebih dulu (#20026, #19736, #19659), jadi buka PR langsung dengan body mengikuti template dan referensi 'Fixes #<issue>'.",
+    "Periksa PR yang sudah ter-cross-reference di timeline issue sebelum membuka PR baru: #19588 menumpuk sembilan PR dan #20513 empat PR, dan fisker pernah secara eksplisit meminta kontributor melanjutkan PR #19602 pada #19528; melanjutkan PR yang ada lebih terlihat daripada membuat duplikat.",
+    "Penuhi bagian Tests dan checklist template PR secara eksplisit, termasuk format test dan, untuk perubahan user-facing, entri changelog_unreleased/<bidang>/XXXX.md mengikuti TEMPLATE.md (terlihat pada checklist PR #19687 dan #19849).",
+    "Untuk bug idempotency, sertakan kasus format kedua dalam fixture (bentuk format(format(x)) === format(x) dengan bentuk input persis seperti di issue), sesuai saran pada #19518, agar perbaikan tidak hanya lolos pass pertama.",
+    "Untuk perubahan docs, perbarui halaman docs terkait dan salinan versioned_docs stabil bila relevan, seperti PR #19793 yang mengubah halaman comparison dan website/versioned_docs/version-stable/comparison.md sekaligus."
+  ],
+  "caveats": [
+    "Sampel adalah 20 issue tertutup terbaru yang didominasi label help wanted; label beginner lain bernilai 0 dan 13 issue good first issue yang tertutup lebih lama tidak masuk 20 teratas, sehingga pola ini terutama menggambarkan jalur help wanted terkini, bukan jalur good-first-issue.",
+    "Sebanyak 8 dari 20 issue tidak memiliki komentar, sehingga untuk PR yang berhasil quote diambil dari body/judul PR yang ter-fetch langsung (bukan dari klaim di issue, karena klaim semacam itu tidak ada); quote MannXo/siefkenj/kaushiksrini/jedwards1211 diambil verbatim dari komentar issue.",
+    "PR self-merge core (author == mergedBy, mis. fisker pada #19724 PR #19838, #6254 PR #20402, #19518 PR #19725) dan pemenang COLLABORATOR (kovsu #20513 PR #20622, seiyab #19528 PR #19802) dikeluarkan dari pola newcomer di atas dan hanya dicatat sebagai resolusi core/kolaborator.",
+    "Cross-reference dari repo eksternal (mis. PR renovate di repo lain pada #19528 dan #19518) difilter keluar; hanya PR di prettier/prettier yang dihitung sebagai upaya penyelesaian.",
+    "Label locked-due-to-inactivity dan locked oleh github-actions[bot] terjadi setelah penutupan pada banyak issue lama dan tidak diperlakukan sebagai bukti penyelesaian atau kegagalan kontributor.",
+    "Issue #20076 ditutup lewat merge PR renovate[bot] #20390 (pembaruan dependensi postcss-less) oleh fisker, bukan lewat PR kontributor luar; PR Manavarya09 #20153 ditutup tanpa merge pada timestamp yang sama."
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "version": 4,
+  "repo": "decaporg/decap-cms",
+  "sample_scope": "Per-label Search API (repo:decaporg/decap-cms is:issue is:closed, updated desc, pace 2.2s + retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=UNVERIFIED (403 exhausted 6 retries), easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union=0 (<8) so FALLBACK to newest 20 closed overall (updated desc). Sampled issues created 2024-2026 and mostly closed 2026-11-25..2026-12-07. Per issue read: all comments, full timeline (incl. cross-referenced), assignees, and every cross-referenced in-repo PR (author/merged/merged_by).",
+  "sampled_issue_numbers": [
+    8118,
+    8107,
+    7639,
+    7532,
+    7267,
+    8094,
+    7800,
+    8088,
+    7344,
+    7337,
+    8109,
+    8108,
+    8104,
+    8105,
+    8106,
+    8056,
+    7320,
+    7333,
+    8073,
+    7534
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan dalam 20 issue tertutup terbaru (fallback, tanpa label beginner) adalah PR-first tanpa klaim dan tanpa assignment: nol event assigned/unassigned dan nol assignee di semua timeline yang dibaca. Perbaikan eksternal tiba sebagai PR senyap yang langsung meng-cross-reference issue — sap1110 (#8089 untuk #8088, #8090 untuk #7800, #8091 untuk #7532), gasparoff (#8099 untuk #7267), dan fcpimenta (#8112 untuk #7639) tidak berkomentar klaim di issue, lalu PR mereka di-merge oleh martinjagodic (MEMBER) dan issue ditutup olehnya, sering serentak dalam batch rilis 2026-12-03. Klaim sukses berbentuk komentar-klaim-lalu-PR tidak ditemukan, jadi pemenang PR senyap itu tidak dihitung sebagai successful_claims. Pola reporter-fix terlihat pada No898 (#8094 -> PR #8095, author=reporter, di-merge martinjagodic) dan dicatat terpisah, bukan klaim eksternal. PR martinjagodic yang author=merged_by (#8101, #8103, #8102) dikeluarkan sebagai core self-merge. Kegagalan nyata: PR mlmcdan1 #7650 untuk #7639 ter-merge tetapi issue tetap terbuka lebih dari setahun sampai gejala dilaporkan masih ada dan akhirnya diperbaiki PR fcpimenta #8112. Gerbang sesungguhnya adalah review/merge martinjagodic dan penutupan batch rilis, bukan assignment, bot klaim, atau batas waktu.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang teramati: tidak ada komentar 'saya ambil' sebelum PR pada kontributor eksternal di sampel. Orang langsung membuka PR yang meng-cross-reference issue (sap1110, gasparoff, fcpimenta senyap di issue); satu-satunya ajakan eksplisit adalah maintainer martinjagodic meminta mlmcdan1 melihat #7639, tanpa assignment formal.",
+    "assign": "Assignment praktis tidak ada: 0 event assigned/unassigned dan 0 assignee (awal maupun timeline) pada 20 issue. Tidak ada bot /assign, penolakan eksplisit assignment, atau rotasi/unassign karena deadline dalam sampel; siapa pun dapat membuka PR tanpa perlu ditugaskan.",
+    "pr": "PR-first race tanpa klaim: PR eksternal dengan 'Fixes #N' di body di-cross-reference, lalu di-merge martinjagodic (mis. #8091, #8099, #8112, #8089, #8090). PR ter-merge tidak menjamin issue tertutup/tuntas — #7650 mlmcdan1 ter-merge untuk #7639 tetapi issue tetap terbuka >1 tahun. Reporter-fix didukung (No898 #8094->#8095). PR core self-merge martinjagodic (author=merged_by) dikeluarkan dari hitungan newcomer.",
+    "close": "Hampir selalu martinjagodic, sering batch pada 2026-12-03 (08:29-08:30 UTC) dengan komentar 'Fixed by #…, released in decap-cms 3.19.0'. Closed bukan berarti resolved: #8118/#7320/#7333/#8073 ditutup not_planned dengan penjelasan maintainer, #7534 ditutup completed karena sudah diperbaiki PR lama #7681, dan beberapa issue (#8109, #8108, #8104, #8106, #8056) ditutup state_reason=completed tanpa komentar/PR cross-ref sama sekali."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "mlmcdan1",
+      "quote": "This fixes #7639.",
+      "issue_number": 7639,
+      "issue_url": "https://github.com/decaporg/decap-cms/issues/7639",
+      "outcome": "Quote adalah kalimat verbatim dari body PR #7650 (bukan klaim komentar di issue). PR #7650 ter-merge oleh martinjagodic tetapi tidak menutup/menyelesaikan issue: issue tetap terbuka, pengguna melaporkan gejala masih ada pada 3.10.0-3.16.3, dan baru selesai lewat PR eksternal lain fcpimenta #8112 pada 2026-12-03."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu klaim/assignment: langsung buka PR yang meng-cross-reference issue dengan 'Fixes #N' di body — dalam sampel tidak ada assignee/bot klaim, dan martinjagodic-lah gerbang merge-nya.",
+    "Tiru kelengkapan test-plan PR yang ter-merge (fcpimenta #8112, gasparoff #8099): sebutkan config persis (public_folder/media_folder/backend) dan regression test; maintainer mereproduksi di dev-test/test-repo sebelum merge.",
+    "Harapkan penutupan tertunda dalam batch rilis: PR eksternal di-merge dulu, issue ditutup belakangan dengan komentar 'Fixed by #…, released in decap-cms …' — verifikasi di rilis tersebut, bukan langsung setelah merge.",
+    "PR ter-merge belum tentu menuntaskan issue (#7650 pada #7639): bila gejala bertahan setelah rilis yang diklaim memperbaiki, kembali ke issue dengan config + versi persis; maintainer Decap secara eksplisit meminta reopen/laporan baru seperti itu.",
+    "Reporter boleh self-fix (#8094 No898 -> #8095): sertakan bukti reproduksi nyata (mis. clipboard HTML Word) dan perbarui PR dengan kasus tepi + test sampai CI hijau, lalu merge dilakukan maintainer."
+  ],
+  "caveats": [
+    "Fallback sample: union label beginner = 0 (<8), jadi dipakai 20 issue tertutup terbaru keseluruhan dengan confidence low; label 'easy' tidak terverifikasi karena retry 403 habis (6x) — bukan bukti pasti nol.",
+    "Skew 'updated desc': sampel didominasi penutupan batch rilis 2026-12-03 atas issue lama 2024-2025 oleh martinjagodic, bukan kohor newcomer segar; pola assignment/claim di era lain mungkin berbeda.",
+    "Beberapa issue tertutup completed tanpa komentar dan tanpa PR cross-reference di timeline (#8109, #8108, #8104, #8106, #8056, #8105) — perbaikan via commit langsung di luar timeline tidak dapat diverifikasi dari data ini.",
+    "Status core disimpulkan dari authorAssociation MEMBER + pola merged_by/actor (terutama martinjagodic); endpoint collaborators tidak dipakai.",
+    "Cross-repo references diabaikan sebagai bukti PR: mis. PR #47 di aih/linkedlegislation-blog pada #7639 dan issue #734 di fork Adam-S-Daniel pada #8088.",
+    "Pemenang PR senyap (sap1110, gasparoff, fcpimenta) dan reporter-fix No898 sengaja TIDAK masuk successful_claims karena tidak ada komentar klaim verbatim di issue; successful_claims kosong adalah hasil jujur sampel ini."
+  ]
+}

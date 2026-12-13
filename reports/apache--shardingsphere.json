@@ -1,0 +1,128 @@
+{
+  "version": 4,
+  "repo": "apache/shardingsphere",
+  "sample_scope": "Search API per label (repo:apache/shardingsphere is:issue is:closed, sort updated desc, 2.2s pace, 403 retry/backoff): 'good first issue'=1455, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0; union=100 (first page), no fallback needed (>=8). Newest 20 sampled, updated 2026-08-23T14:32:26Z to 2026-08-28T09:20:18Z. Per issue read all comments, ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED timeline, assignees, and cross-referenced PR author/merged/merged_by.",
+  "sampled_issue_numbers": [
+    31506,
+    31458,
+    27005,
+    27112,
+    31493,
+    31481,
+    31485,
+    31501,
+    31507,
+    31509,
+    31508,
+    31498,
+    31487,
+    31494,
+    27017,
+    31492,
+    31479,
+    31504,
+    31505,
+    27019
+  ],
+  "confidence": "medium-low",
+  "narrative": "Pola dominannya bukan klaim atomik menuju satu PR, melainkan issue pelacak payung (umbrella) 'Support parsing Doris/Oracle sql' berisi banyak kasus SQL yang belum dicentang. Hampir semua isu sampel ditutup dalam sapuan (sweep) 23-28 Agustus 2026 oleh terrymanu dengan komentar bahwa semua kasus kini terdukung di master, sering beberapa menit setelah PR core self-merge terrymanu sendiri (mis. #27005/#39589, #27017/#39585, #27019/#39584, #31494/#39568). Assignment dilakukan manusia yang dimention (iamhucong/strongduanmu/terrymanu/wgy8283335), bukan bot, dan sering basi sejak 2023-2024 tanpa PR dari assignee (boyjoy1127 #27005, c0d33ngr #27112, vivekkoya #31493 tetap assignee saat ditutup core). Kontributor eksternal yang berhasil umumnya mengirim PR irisan satu statement/fungsi—kadang tanpa klaim/assignment sama sekali (ccxxxyy di #31458/#31479/#31485/#31498/#31501/#31507) atau meski assignment masih milik orang lain yang basi (joellemd di #31506). PR slice yang merged tidak otomatis menutup issue payung; issue bisa terbuka berbulan-bulan lalu ditutup core setelah verifikasi semua kasus.",
+  "how_take": {
+    "claim": "Komentar singkat meminta assignment ke maintainer yang dimention, mis. 'Hi, please assign this issue to me. Thank you!' (joellemd #31506, shamilv #31504) atau menyebut kasus spesifik yang masih kurang (divyankshah #31481: sudah memverifikasi LAG/BITXOR terparse, sisa ALTER WORKLOAD GROUP dan quota berunit). Klaim tidak mengunci issue: ccxxxyy berulang kali merged tanpa komentar klaim di issue terkait, dan joellemd merged di #31506 saat assignee tercatat zoushuhang0 sejak Feb 2025.",
+    "assign": "Manusia yang memberi assignment, bukan bot: iamhucong/strongduanmu untuk Doris 2024 ('@danigiri Assigned' secara implisit via timeline, '@wangyang377 Assigned, please go ahead' #31507, '@c0d33ngr Good job, assigned' #27112), terrymanu kemudian. Assignment tidak stabil: Kiritsgu #31458 direbut kembali 28 Des 2025 karena 'prolonged inactivity'; shamilv #31504 di-unassign 18 Agu 2026 dan diganti BobSong-dev (MEMBER); samarth-jain28 #31509 meng-unassign dirinya 19 Okt 2024. Banyak klaim 2026 sama sekali tidak di-assign (divyankshah, joellemd, nirupam-06) namun tetap bisa merged lewat PR.",
+    "pr": "PR irisan kecil per statement/fungsi yang terhubung ke issue payung (body 'for .../issues/31458' atau 'Fixes #31504') dan digabung terrymanu (atau iamhucong/strongduanmu di era 2024, mis. PR danigiri #33258/#33289). Kegagalan lazim: PR ditutup tanpa merge karena tidak aktif/digeser (wangyang377 #33309/#33316, shamilv #33436, ccxxxyy #37429 di #31505, javasigma #39590 setelah issue ditutup), lalu kasusnya diselesaikan PR orang lain/core. Banyak kasus ternyata sudah terparse via grammar generik, jadi PR yang berguna hanya menambah grammar/visitor yang benar-benar hilang plus kasus tes parser.",
+    "close": "Penutupan didominasi terrymanu dalam sapuan Agustus 2026, sering tepat setelah PR self-merge core-nya sendiri dan dengan komentar verifikasi bahwa seluruh daftar kasus kini terdukung di master—bukan otomatis oleh merge PR eksternal. Jadi 'closed completed' di sampel ini sering berarti 'payung selesai diverifikasi', bukan 'assignee/claimant menyelesaikan'. Komentar stale github-actions[bot] 2023-2024 muncul di banyak thread tanpa menutup issue."
+  },
+  "successful_claims": [
+    {
+      "author_login": "danigiri",
+      "quote": "Feel free to assign this to me, in the meantime I am giving it a try.",
+      "issue_number": 31508,
+      "issue_url": "https://github.com/apache/shardingsphere/issues/31508",
+      "pr_number": 33258,
+      "pr_url": "https://github.com/apache/shardingsphere/pull/33258"
+    },
+    {
+      "author_login": "divyankshah",
+      "quote": "Hi, would like to contribute to this issue. Can it be assigned?",
+      "issue_number": 31481,
+      "issue_url": "https://github.com/apache/shardingsphere/issues/31481",
+      "pr_number": 39333,
+      "pr_url": "https://github.com/apache/shardingsphere/pull/39333"
+    },
+    {
+      "author_login": "joellemd",
+      "quote": "Hi, please assign this issue to me. Thank you!",
+      "issue_number": 31506,
+      "issue_url": "https://github.com/apache/shardingsphere/issues/31506",
+      "pr_number": 39519,
+      "pr_url": "https://github.com/apache/shardingsphere/pull/39519"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "wangyang377",
+      "quote": "Hi，please assign this issue to me. Thanks you.",
+      "issue_number": 31507,
+      "issue_url": "https://github.com/apache/shardingsphere/issues/31507",
+      "outcome": "Di-assign strongduanmu 9 Okt 2024; PR #33309 dan #33316 ditutup tanpa merge; kasus diselesaikan ccxxxyy #37402 dan core terrymanu #39587, issue ditutup core 23 Agu 2026."
+    },
+    {
+      "author_login": "shamilv",
+      "quote": "Hi, please assign this issue to me. Thank you!",
+      "issue_number": 31504,
+      "issue_url": "https://github.com/apache/shardingsphere/issues/31504",
+      "outcome": "Di-assign 2024; PR #33436 (RECOVER) ditutup tanpa merge Nov 2025; di-unassign terrymanu 18 Agu 2026; diselesaikan core PR #39512 (self-merge terrymanu)."
+    },
+    {
+      "author_login": "Kiritsgu",
+      "quote": "@iamhucong Hi, please assign it to me. Thank you!",
+      "issue_number": 31458,
+      "issue_url": "https://github.com/apache/shardingsphere/issues/31458",
+      "outcome": "Di-assign Jun 2024, assignment direbut kembali terrymanu 28 Des 2025 karena prolonged inactivity; tidak ada PR darinya di thread; ditutup core setelah PR ccxxxyy #38598 dan core #39552."
+    },
+    {
+      "author_login": "boyjoy1127",
+      "quote": "I'd like to contribute this issue.",
+      "issue_number": 27005,
+      "issue_url": "https://github.com/apache/shardingsphere/issues/27005",
+      "outcome": "Di-assign Jul 2023, hanya komentar stale bot setelahnya, tanpa PR; ditutup terrymanu 23 Agu 2026 bersamaan self-merge core #39589."
+    },
+    {
+      "author_login": "zoushuhang0",
+      "quote": "Hi, please assign this issue to me. Thank you!",
+      "issue_number": 31506,
+      "issue_url": "https://github.com/apache/shardingsphere/issues/31506",
+      "outcome": "Di-assign strongduanmu Feb 2025, hanya bertanya status fungsi; tidak ada PR darinya; PR joellemd #39519 merged dan core #39622 menutup payung—assignment basi tidak menghalangi orang lain."
+    },
+    {
+      "author_login": "javasigma",
+      "quote": "Hi, please assign it if it is possibe, i will do my best",
+      "issue_number": 31509,
+      "issue_url": "https://github.com/apache/shardingsphere/issues/31509",
+      "outcome": "Klaim 18 Agu 2026 tanpa assignment tercatat; PR #39590 (BITOR/BITAND) ditutup tanpa merge 24 Agu 2026 setelah issue ditutup core #39586."
+    },
+    {
+      "author_login": "nirupam-06",
+      "quote": "Hi! I'd like to work on this issue. Could you please assign it to me? Thanks!",
+      "issue_number": 31498,
+      "issue_url": "https://github.com/apache/shardingsphere/issues/31498",
+      "outcome": "Klaim 11 Jul 2026 tidak di-assign dan tanpa PR; kasusnya sudah merged lewat PR ccxxxyy #37509 (Des 2025); issue ditutup core dalam sapuan Agu 2026."
+    }
+  ],
+  "steps": [
+    "Verifikasi dulu di master terkini per kasus SQL yang belum dicentang: banyak kasus Doris ternyata sudah terparse lewat aturan fungsi generik/window atau sudah dikerjakan issue pelacak lain; klaim hanya kasus yang terbukti masih gagal dan sebutkan bukti itu di komentar klaim (pola divyankshah #31481).",
+    "Minta assignment dengan mem-mention maintainer issue-nya (iamhucong untuk Doris, strongduanmu/terrymanu)—bukan bot—sambil menyatakan satu statement/fungsi spesifik yang akan diambil, karena issue payung bisa dipecah antar-kontributor.",
+    "Jangan bergantung pada assignment: kirim PR irisan satu statement/fungsi secepatnya dengan grammar .g4 dialek terkait (mis. parser/sql/engine/dialect/doris/...), visitor/statement seperlunya, dan kasus parser IT (.sql + assertion) mengikuti kasus select_* yang sudah ada; PR tanpa klaim (ccxxxyy) dan PR dari non-assignee (joellemd) tetap bisa merged.",
+    "Tautkan PR secara eksplisit ke issue payung ('for https://github.com/apache/shardingsphere/issues/<n>' / 'Fixes #<n>') dan ping maintainer untuk review; merged_by di sampel ini mayoritas terrymanu.",
+    "Jaga PR tetap hidup: assignment bisa direbut kembali karena inactivity (Kiritsgu #31458, shamilv #31504) dan PR lama ditutup tanpa merge (wangyang377, shamilv)—respons review dengan cepat.",
+    "Ekspektasikan issue payung tetap terbuka setelah PR irisanmu merged; penutupan biasanya menunggu verifikasi core bahwa semua kasus selesai (sering disapu terrymanu berminggu-minggu/bulan kemudian), jadi jangan menganggap merge PR-mu otomatis menutup issue."
+  ],
+  "caveats": [
+    "Sampel sangat miring ke sapuan penutupan 23-28 Agu 2026: terbaru menurut updated desc, tetapi thread-nya issue lama (komentar 2023-2025) sehingga didominasi penutupan core, bukan kohor klaim segar.",
+    "Semua 20 isu adalah issue pelacak parser SQL Doris/Oracle ('Support parsing ... sql'), bukan issue atomik umum; pola ini belum tentu berlaku untuk label good first issue non-parser di luar sampel terbaru.",
+    "Label selain 'good first issue' menghasilkan 0 setelah retry 403/backoff; dua label sempat 403 exhausting retries awal sebelum akhirnya sukses 0, jadi nol tersebut adalah hasil retry, bukan kegagalan pertama.",
+    "Status core disimpulkan dari author_association (MEMBER/CONTRIBUTOR) dan perilaku merged_by/closer; BobSong-dev berstatus MEMBER di 2026 sehingga PR/klaimnya diperlakukan sebagai core dan dikeluarkan dari successful/failed claims.",
+    "Exclude core self-merges (terrymanu author==merged_by di #39512/#39552/#39568/#39583/#39584/#39585/#39588/#39589/#39591/#39622) dari klaim sukses; PR eksternal tanpa komentar klaim (ccxxxyy, ilyasahsan123 #39056) dicatat sebagai silent PR winner di narasi, bukan successful_claims.",
+    "Satu cross-reference asing di #31505 (issue #31503) bukan PR dan dikeluarkan dari bukti PR; tidak ada PR reporter-fix (author issue == author PR) dalam sampel."
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "version": 4,
+  "repo": "apify/crawlee",
+  "sample_scope": "Labelled (bukan fallback): Search API repo:apify/crawlee is:issue is:closed per label, sort updated desc, pace 2.2s + retry 403, digabung per label lalu didedupe (query OR gabungan ditolak GitHub 422/0, sehingga tiap label dicari terpisah). Total_count: good first issue=19, help wanted=9, good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter=0. Union unik closed=19 (<20 target) sehingga seluruh union terbaru dipakai (updated 2026-09-03 s.d. 2018-10-19); 9 di antaranya juga berlabel help wanted. Per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference (dijaring ke repo yang sama lewat html_url).",
+  "sampled_issue_numbers": [
+    276,
+    3213,
+    2708,
+    307,
+    346,
+    454,
+    224,
+    375,
+    309,
+    311,
+    520,
+    392,
+    458,
+    36,
+    234,
+    277,
+    206,
+    146,
+    166
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan pada issue berlabel beginner yang sudah closed: klaim tidak mengunci issue dan assignment tidak diberikan ke kontributor komunitas. Bukti langsungnya janbuchar pada #276 (2025-01-23) menolak permintaan RajathKP dengan 'we don't assign community contributors to issues', dan pada #2708 (2024-10-14) janbuchar menulis 'First mergeable PR gets merged' setelah AryanGupta001 berkomentar 'I would like to work on this issue.'. Hanya 3 dari 19 issue ditutup oleh PR eksternal yang merged dan bukan self-merge core: HyperDanisH pada #276 via #3233 (PR 2025-11-06, merged janbuchar 2026-09-03, nyaris 10 bulan) dan #3213 via #3219 (merged B4nan 2025-11-03), serta AryanGupta001 pada #2708 via #2714 (merged barjin 2024-10-16; PR pertamanya #2713 closed tanpa merge dan digantikan #2714). Sukses #276 adalah balapan PR yang panjang: PR kompetitor Yash-Hirgude #3246, haroldfabla2-hue #3465, dan Rohitkanithi #4084/#4085 semuanya closed tanpa merge sebelum #3233 merged. Sebagian besar sisanya ditutup core tanpa PR terminal di repo ini: #307/#346/#454 ditutup B4nan pada Juli 2022 (komentar #307 'probably fixed' / 'Let's reopen if it occurs again'), #224 ditutup B4nan 2022-07-18 dengan penjelasan perilaku sudah ada di enqueueLinks, #309 ditutup mnmkng 'Fixed in >=0.22', #311 ditutup mnmkng setelah hard-coded list dihapus. Event ASSIGNED hanya menyentuh core/insider (petrpatek pada #224 oleh mnmkng, mtrunkat pada #36 dan pada #458 oleh dirinya sendiri, jbartadev pada #392 justru muncul sesudah penutupan oleh dirinya), bukan pengambil eksternal yang sukses. Tidak ada reporter-fix terminal pada sampel sukses: reporter #276 adalah jancurn, #3213 adalah asmarcz, #2708 adalah barjin (core), sedangkan satu-satunya reporter yang membuka PR, jonathanstanley pada #277, PR-nya #278 closed tanpa merge. Bot tidak tampak melakukan claim/assign; cross-reference asing sesudah close seperti issue oven-sh/bun #34785 pada timeline #307 adalah noise lintas-repo. Core yang mengecualikan diri dari klaim sukses di sini ialah jancurn/mtrunkat/mnmkng/B4nan/barjin/janbuchar sebagai author, assignee, merger, dan penutup berulang.",
+  "how_take": {
+    "claim": "Komentar niat boleh, tetapi bukan reservasi. Pada #2708 AryanGupta001 menulis 'I would like to work on this issue.' lalu janbuchar menjawab 'feel free to get started and open a PR when you're ready. First mergeable PR gets merged.' Pada #276 HyperDanisH justru hanya bertanya 'Can someone share more info about how something like this could be done.' (2025-11-04) tanpa klaim, dua hari sebelum membuka #3233; pada #3213 fixer HyperDanisH tidak berkomentar sama sekali sebelum PR #3219.",
+    "assign": "Assignment praktis tidak dipakai untuk kontributor komunitas. janbuchar pada #276: 'we don't assign community contributors to issues, but feel free to open a PR that links to this issue.' Event ASSIGNED pada sampel hanya untuk core: petrpatek #224, mtrunkat #36/#458, jbartadev #392. Izin verbal pun tidak mengikat: AaronTJDev '#234 can I take this?' dijawab mtrunkat 'Sure, go for it!' tetapi tidak ada PR darinya di repo ini.",
+    "pr": "Jalur terminalnya PR yang merged oleh maintainer, bukan self-merge: #3233 merged_by janbuchar, #3219 merged_by B4nan, #2714 merged_by barjin, masing-masing berisi 'Fixes/Closes #issue' di body. PR pertama yang belum siap kalah: #2713 milik AryanGupta001 sendiri closed tanpa merge lalu diganti #2714, dan empat PR pesaing #276 closed tanpa merge sebelum #3233 merged.",
+    "close": "Issue ditutup maintainer yang me-merge pada detik yang sama dengan merged_at PR: #3213 closed oleh B4nan 2025-11-03T09:47:59Z sedetik setelah #3219 merged 09:47:58Z; #276 closed oleh janbuchar 2026-09-03T08:17:14Z sedetik setelah #3233 merged 08:17:13Z; #2708 closed oleh barjin bersamaan dengan merge #2714. Penulis PR eksternal bukan actor penutup pada ketiga sukses ini."
+  },
+  "successful_claims": [
+    {
+      "author_login": "HyperDanisH",
+      "quote": "Can someone share more info about how something like this could be done. I am new to this codebase but would love to look forward to it.",
+      "issue_number": 276,
+      "issue_url": "https://github.com/apify/crawlee/issues/276",
+      "pr_number": 3233,
+      "pr_url": "https://github.com/apify/crawlee/pull/3233"
+    },
+    {
+      "author_login": "HyperDanisH",
+      "quote": "fixes #3213 ",
+      "issue_number": 3213,
+      "issue_url": "https://github.com/apify/crawlee/issues/3213",
+      "pr_number": 3219,
+      "pr_url": "https://github.com/apify/crawlee/pull/3219"
+    },
+    {
+      "author_login": "AryanGupta001",
+      "quote": "I would like to work on this issue.",
+      "issue_number": 2708,
+      "issue_url": "https://github.com/apify/crawlee/issues/2708",
+      "pr_number": 2714,
+      "pr_url": "https://github.com/apify/crawlee/pull/2714"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "RajathKP",
+      "quote": "I would like to work on above issue.Please assign.\n\n\nThank You",
+      "issue_number": 276,
+      "issue_url": "https://github.com/apify/crawlee/issues/276",
+      "outcome": "Minta assign ditolak janbuchar ('we don't assign community contributors to issues', 2025-01-23); tidak membuka PR, HyperDanisH yang akhirnya merged lewat #3233 pada 2026-09-03."
+    },
+    {
+      "author_login": "Yash-Hirgude",
+      "quote": "Just checking in to see if there’s anything I can clarify or improve in this PR.\nHappy to adjust the implementation or add tests/docs if needed.\nThanks!",
+      "issue_number": 276,
+      "issue_url": "https://github.com/apify/crawlee/issues/276",
+      "outcome": "PR #3246 (2025-11-15) closed tanpa merge; kalah balapan dari #3233 HyperDanisH yang merged 2026-09-03."
+    },
+    {
+      "author_login": "haroldfabla2-hue",
+      "quote": "Adds a new  function to extract schema.org structured data (microdata) from HTML pages, following the existing pattern of .\n\n## Changes\n\n- New file: \n- Exports ",
+      "issue_number": 276,
+      "issue_url": "https://github.com/apify/crawlee/issues/276",
+      "outcome": "PR #3465 (2026-03-04) closed tanpa merge; issue akhirnya ditutup oleh merge #3233 milik HyperDanisH."
+    },
+    {
+      "author_login": "Rohitkanithi",
+      "quote": "Closes #276.\n\n## Summary\n\nAdds `extractStructuredData()` to `@crawlee/utils` for extracting schema.org structured data from either raw HTML or an existing Cheer",
+      "issue_number": 276,
+      "issue_url": "https://github.com/apify/crawlee/issues/276",
+      "outcome": "PR #4084 dan #4085 (2026-08-30, dua PR identik) keduanya closed tanpa merge beberapa hari sebelum #3233 merged."
+    },
+    {
+      "author_login": "manvith12",
+      "quote": "Could you review my pull request ",
+      "issue_number": 2708,
+      "issue_url": "https://github.com/apify/crawlee/issues/2708",
+      "outcome": "PR #2712 closed tanpa merge; AryanGupta001 yang direkomendasikan janbuchar 'First mergeable PR gets merged' menang lewat #2714."
+    },
+    {
+      "author_login": "tars-a",
+      "quote": "Is this issue available to work on?\r\nIf yes, please guide me as I am just a beginner to open source (this might be my first ever response to an issue).\r\nThanks.",
+      "issue_number": 375,
+      "issue_url": "https://github.com/apify/crawlee/issues/375",
+      "outcome": "Pemula minta ambil issue; mnmkng mengarahkan tes reproduksi dulu, tidak ada PR darinya, issue ditutup core mnmkng pada 2021-09-06 tanpa PR terminal."
+    },
+    {
+      "author_login": "LeMoussel",
+      "quote": "Refer to consider using User-Agents NPM package instead of hard-coded list #311",
+      "issue_number": 311,
+      "issue_url": "https://github.com/apify/crawlee/issues/311",
+      "outcome": "PR #313 closed tanpa merge (2019); issue ditutup mnmkng 2020-06-06 dengan alasan hard-coded list dihapus, bukan merge PR-nya."
+    },
+    {
+      "author_login": "jonathanstanley",
+      "quote": "I managed to get a little time today for #277 and #249 -  add listKeys() for sdk.\r\nAdded tests for both local and cloud.  I removed the `forceCloud:true` test a",
+      "issue_number": 277,
+      "issue_url": "https://github.com/apify/crawlee/issues/277",
+      "outcome": "Reporter membuka PR #278 yang closed tanpa merge; mnmkng menutup issue dengan menyatakan Implemented by keyValueStore.forEach()."
+    },
+    {
+      "author_login": "ganny26",
+      "quote": "Added docs for utils log markdown to docs #206 ",
+      "issue_number": 206,
+      "issue_url": "https://github.com/apify/crawlee/issues/206",
+      "outcome": "PR #209 closed tanpa merge; mnmkng menutup issue merujuk commit di repo lama apify-js, bukan PR ini."
+    },
+    {
+      "author_login": "AaronTJDev",
+      "quote": "Hello, I'm interested in contributing for the first time, can I take this?",
+      "issue_number": 234,
+      "issue_url": "https://github.com/apify/crawlee/issues/234",
+      "outcome": "Izin 'Sure, go for it!' dari mtrunkat, tetapi tidak ada PR merged darinya di repo ini; mnmkng menutup issue merujuk PR #304 di repo lama apify-js."
+    }
+  ],
+  "steps": [
+    "Saring umur labelnya dulu: 15 dari 19 issue sampel berasal dari 2018-2022 dan kebanyakan hanya ditutup core tanpa PR (mis. #307 'probably fixed', #346 dan #454 ditutup B4nan tanpa PR), jadi utamakan issue labelled yang masih cocok dengan struktur monorepo sekarang; untuk #276 B4nan mengarahkan lokasi implementasi ke packages/utils/src karena Apify.utils sudah tidak ada.",
+    "Jangan menunggu assign atau balasan izin: janbuchar pada #276 menolak assign komunitas dan janbuchar pada #2708 menetapkan 'First mergeable PR gets merged', jadi langsung siapkan PR yang menautkan Fixes/Closes #nomor seperti pola #3219, #2714, dan #3233.",
+    "Cek PR pesaing yang masih terbuka sebelum mulai pada issue lama berlabel: pada #276 ada rangkaian #3233, #3246, #3465, #4084, dan #4085 untuk fungsi yang sama, dan NG-PR0JECT pada 2026-08-18 menyarankan konsolidasi ke satu pendekatan sebelum review; PR yang kalah dibuktikan closed tanpa merge (#2712 pada #2708, #3246/#3465/#4084/#4085 pada #276).",
+    "Kirim PR yang sudah bisa di-merge pada percobaan pertama bila memungkinkan: #2713 milik AryanGupta001 closed tanpa merge dan baru sukses lewat pengganti #2714, sedangkan #3233 milik HyperDanisH menggantung dari 2025-11-06 sampai merged 2026-09-03, bukti PR terbuka lama tidak mengunci kemenangan."
+  ],
+  "caveats": [
+    "Sampel berlabel sangat historis (2018-2026) dan hanya 19 issue yang ada; mayoritas penutupan adalah pembersihan core era apify-js lama, bukan kontes take-issue kontemporer, sehingga pola claim/assign itu belum tentu berlaku untuk issue baru di luar sampel labelled ini.",
+    "Migrasi repo membuat sebagian penutupan merujuk ke luar repo ini (commit apify-js pada #206, PR apify-js #304 pada #234) dan timeline memuat cross-reference lintas-repo dengan nomor sama (mis. oven-sh/bun #34785 pada #307); PR hanya dihitung terminal bila html_url timeline dan repo pulls cocok dengan apify/crawlee.",
+    "Kutipan sukses tanpa komentar klaim (#3213) diambil verbatim dari body PR, bukan dari komentar issue, karena memang tidak ada komentar klaim dari fixer pada issue tersebut.",
+    "Tidak ada bukti bot yang claim/assign pada sampel; satu-satunya sinyal bot/lintas-repo adalah referenced/cross-reference sesudah close dan komentar NG-PR0PROJECT pada #276 yang bersifat saran konsolidasi, bukan claim sukses."
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "version": 4,
+  "repo": "compiler-explorer/compiler-explorer",
+  "sample_scope": "Search API per label (repo:compiler-explorer/compiler-explorer is:issue is:closed, sort updated desc, per_page 100, pace 2.2s, retry 403): 'good first issue' total_count=72 returned=72; 'help wanted' total_count=106 returned=100 (halaman pertama, berisi yang terbaru); 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0. Union dedup 167 issue, tanpa fallback. Sampel 20 terbaru by updated_at (updated 2026-02-16 sampai 2026-12-10; dibuat 2017-2026). Per issue dibaca: semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan setiap PR cross-referenced di repo ini (author, merged, merged_by, title/body).",
+  "sampled_issue_numbers": [
+    5940,
+    5955,
+    695,
+    7071,
+    372,
+    6280,
+    1117,
+    1871,
+    1211,
+    7604,
+    3546,
+    1400,
+    6944,
+    6902,
+    4689,
+    8020,
+    1276,
+    8536,
+    1882,
+    1469
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel ini bukan claim-then-assign, melainkan PR langsung yang menang: pada 19 dari 20 issue assignees kosong saat ditutup dan pemenang umumnya silent PR winner tanpa komentar klaim — Mahdi-Hasan #5940/PR #10033, x-labb #695/PR #9630, imshah-id #7071/PR #9774, anyingiit #3546/PR #9344, ColumbusLabs #8020/#1276 — setelah maintainer (terutama mattgodbolt) membangkitkan lagi issue lama pada Nov-Des 2026 dengan komentar arahan/SAPaan. Klaim eksplisit yang benar-benar berlanjut ke PR sendiri yang merged hanya dua (x-labb #1211, somil14 #1400); meminta assign berulang kali diabaikan tanpa ASSIGNED/PR dan orang lain yang akhirnya merged (#6944, #8020), atau dinyatakan unassigned (#6902 nilaygit-10721 digantikan AryanSwaroop yang lalu macet di setup dan tetap assignee saat PR umayyah02 menutup issue), atau issue ditutup core pada hari yang sama (#7604). Race PR nyata terlihat di #5955 (tridev-tej merged, Kiddo4993 closed unmerged). Penutupan oleh maintainer saat merge (detik yang sama) diikuti bot 'now live'; sebagian issue lama lain ditutup core/AI-on-behalf sebagai completed tanpa PR eksternal (#372,#6280,#1117,#1871,#1882,#1469) atau core self-merge (#8536 mattgodbolt-molty dims by mattgodbolt), sehingga 'closed' tidak selalu berarti klaim eksternal berhasil.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang mengikat. Komentar seperti 'can you assign me this issue?' (nilaygit-10721 #6902, deepu-bansal #4689), 'may I take this up?' (aksh16 #6944), dan 'I'd like to work on this, is it still open?' (ramirezfernando #8020) tidak menghasilkan ASSIGNED maupun reservasi; pemenang akhirnya sering orang lain yang tidak pernah klaim di issue. Dua pengecualian yang berlanjut: x-labb menulis 'I'd like to take this one.' plus rencana teknis terperinci di #1211 sebelum PR #9428 merged, dan somil14 menulis temuan config + 'I'll open a PR with this change shortly.' di #1400 sebelum PR #9220 merged berikutnya.",
+    "assign": "Hampir tidak ada assignment. Satu-satunya issue sampel dengan assignee adalah #6902: OfekShilon meng-assign nilaygit-10721 (2024-10-05) setelah ia meminta, lalu partouf meng-unassign-nya dan meng-assign AryanSwaroop (2024-11-08); Aryan tetap assignee hingga issue ditutup 2026 oleh PR orang lain. Di luar itu tidak ada event ASSIGNED di timeline sampel — maintainer menyapa/menyebut orang atau memberi arahan file (mis. mattgodbolt di #1211/#1276 menunjuk DiffType/getDiffableOptions/getOutputFor), bukan assign.",
+    "pr": "Jalur normal adalah membuka PR yang menyebut Fixes/Closes #N, lalu maintainer yang merge (mattgodbolt/partouf/mattgodbolt-molty). Perlombaan first-merged-wins nyata: #5955 dua PR sejenis, #9751 tridev-tej merged sedangkan #9759 Kiddo4993 closed unmerged; #8020 PR #8078 dead-tech closed unmerged sebelum #8903 ColumbusLabs merged; #1871 PR #4725 gautam1168 closed unmerged sebelum #6429 afonso360 merged. Silent winner adalah hal biasa (tanpa klaim), jadi PR kedua yang setara tidak dilindungi oleh klaim/PR pertama yang belum merged.",
+    "close": "Issue hampir selalu ditutup manusia/core pada saat atau segera setelah merge (closed_at beberapa detik setelah merged_at, committer = merger), lalu compiler-explorer-bot[bot] memberi label live dan komentar 'This is now live'. Jalur lain: core/AI-on-behalf menutup issue lama sebagai completed tanpa PR eksternal dengan alasan sudah bisa via fitur lain/sudah fixed (#372, #6280, #1117, #1871, #1882, #1469), oleh karena itu closed di repo ini tidak otomatis berarti ada PR eksternal yang menyelesaikan, dan sebaliknya PR merged biasanya langsung diikuti close oleh merger."
+  },
+  "successful_claims": [
+    {
+      "author_login": "x-labb",
+      "quote": "I'd like to take this one.",
+      "issue_number": 1211,
+      "issue_url": "https://github.com/compiler-explorer/compiler-explorer/issues/1211",
+      "pr_number": 9428,
+      "pr_url": "https://github.com/compiler-explorer/compiler-explorer/pull/9428"
+    },
+    {
+      "author_login": "somil14",
+      "quote": "I'll open a PR with this change shortly.",
+      "issue_number": 1400,
+      "issue_url": "https://github.com/compiler-explorer/compiler-explorer/issues/1400",
+      "pr_number": 9220,
+      "pr_url": "https://github.com/compiler-explorer/compiler-explorer/pull/9220"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "nilaygit-10721",
+      "quote": "can you assign me this issue?",
+      "issue_number": 6902,
+      "issue_url": "https://github.com/compiler-explorer/compiler-explorer/issues/6902",
+      "outcome": "Di-assign Oleh OfekShilon 2024-10-05, lalu di-unassign partouf 2024-11-08 saat AryanSwaroop di-assign; tidak ada PR darinya. Issue akhirnya ditutup PR #8974 umayyah02 (merged 2026-08-06)."
+    },
+    {
+      "author_login": "AryanSwaroop",
+      "quote": "If no one is working , can you assign this to me !",
+      "issue_number": 6902,
+      "issue_url": "https://github.com/compiler-explorer/compiler-explorer/issues/6902",
+      "outcome": "Di-assign partouf 2024-11-08, berulang kali macet di setup Windows/Linux (make/Clean, dijawab mattgodbolt/partouf), tidak pernah membuka PR; tetap tercatat assignee saat issue ditutup PR #8974 umayyah02 pada 2026-08-06."
+    },
+    {
+      "author_login": "deepu-bansal",
+      "quote": "can you assign me this issue?",
+      "issue_number": 4689,
+      "issue_url": "https://github.com/compiler-explorer/compiler-explorer/issues/4689",
+      "outcome": "Meminta assign 2023-03-07; tidak ada event ASSIGNED, tidak ada PR darinya (permintaan serupa nilaygit-10721 2024 juga tanpa assign/PR). Issue ditutup partouf 2026-07-29 tanpa PR cross-referenced."
+    },
+    {
+      "author_login": "swami006-dev",
+      "quote": "Is this issue still open for contributors? If so, I'd love to work on it!",
+      "issue_number": 7604,
+      "issue_url": "https://github.com/compiler-explorer/compiler-explorer/issues/7604",
+      "outcome": "Bertanya 2026-10-31; hari yang sama partouf menutup issue dengan 'already fixed at some point and never closed' (narpfel kemudian menyatakan di Firefox belum fixed). Tidak ada assign/PR darinya."
+    },
+    {
+      "author_login": "aksh16",
+      "quote": "Hi, is this issue still up for grabs? If it is, may I take this up?",
+      "issue_number": 6944,
+      "issue_url": "https://github.com/compiler-explorer/compiler-explorer/issues/6944",
+      "outcome": "Bertanya 2024-11-25; tidak ada assign/PR darinya. Issue diselesaikan PR #8996 HurrairaBaloch yang merged 2026-08-14 tanpa klaim di issue."
+    },
+    {
+      "author_login": "ramirezfernando",
+      "quote": "I'd like to work on this, is it still open?",
+      "issue_number": 8020,
+      "issue_url": "https://github.com/compiler-explorer/compiler-explorer/issues/8020",
+      "outcome": "Bertanya 2026-02-04; tidak ada assign/PR darinya. PR #8078 dead-tech closed unmerged, lalu PR #8903 ColumbusLabs merged 2026-07-27 dan issue ditutup."
+    },
+    {
+      "author_login": "vcabbage",
+      "quote": "I'd be happy to clean it up and open a PR if you're interested.",
+      "issue_number": 1117,
+      "issue_url": "https://github.com/compiler-explorer/compiler-explorer/issues/1117",
+      "outcome": "Menawarkan PR 2019-03-01; tidak ada PR darinya, mattgodbolt menanyakan lagi 2025-01-28 tanpa tindak lanjut di thread. Issue ditutup 2026-11-29 sebagai completed dengan merujuk PR #9349 OfekShilon (MEMBER, author=merged_by; core self-merge, dikeluarkan dari klaim sukses)."
+    },
+    {
+      "author_login": "gautam1168",
+      "quote": "Im adding a webassembly thing to it right now.",
+      "issue_number": 1871,
+      "issue_url": "https://github.com/compiler-explorer/compiler-explorer/issues/1871",
+      "outcome": "PR #4725 'Features/d8 wasm support' darinya closed unmerged. Fitur akhirnya masuk lewat PR #6429 afonso360 (merged 2024-06-11, silent winner tanpa klaim di issue); issue baru ditutup core 2026-11-29."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign: buka PR langsung dengan 'Fixes #N' di body — pola pemenang di sampel (#5940, #695, #7071, #3546, #1276) adalah silent PR winner, dan meminta assign (#6944, #8020, #4689) tidak memberi reservasi apa pun.",
+    "Sebelum/disaat mengerjakan, cek PR cross-referenced yang sudah ada di issue: perlombaan nyata terjadi (#5955: #9751 merged mengalahkan #9759; #8020: #8903 mengalahkan #8078; #1871: #4725 gautam1168 closed unmerged) — duplikasi yang kalah dibuang tanpa kompensasi.",
+    "Ikuti arahan file konkret maintainer sebagai spek: di isu diff (#1211/#1276) mattgodbolt menunjuk DiffType di static/panes/diff.interfaces.ts, getDiffableOptions()/getOutputFor() di static/panes/diff.ts; x-labb yang memposting rencana mengikuti pola itu sebelum PR berhasil. Untuk isu config seperti #1400, sebutkan file properties persisnya di komentar/PR.",
+    "Untuk isu platform spesifik, nyatakan keterbatasanmu secara eksplisit di PR: mattgodbolt mencari 'Mac folks' untuk #5955/#7071, dan PR yang menang (#9751) mencatat 'not tried on a real mac' tapi menutupnya dengan unit test dua platform — Linux juga prasyarat nyata untuk kasus seperti Clean di #6902 (partouf: tidak bisa dikerjakan/diuji di Windows).",
+    "Verifikasi dulu di situs live bahwa bug/request lama itu belum teratasi: beberapa issue sampel ditutup core sebagai completed/already-fixed tanpa PR eksternal (#372, #6280, #7604, #1117, #1882, #1469), dan #7604 ditutup pada hari yang sama saat kontributor bertanya.",
+    "Sertakan test yang relevan dengan area (frontend unit test untuk CFG/diff, props/ts-check untuk config tool seperti #6944) karena merger maintainer menutup issue dalam hitungan detik setelah merge; PR tanpa bukti test mudah kalah dari PR pesaing yang lengkap."
+  ],
+  "caveats": [
+    "Sampel sangat skew ke gelombang revival/penutupan Nov-Des 2026: banyak issue dibuat 2017-2025 lalu disentuh/ditutup mattgodbolt atau mattgodbolt-molty (AI assistant on behalf of mattgodbolt, diperlakukan sebagai core) — pola ini belum tentu mewakili periode lain.",
+    "Search label 'good-first-issue' dan 'easy' sempat menerima HTTP 403 (secondary rate limit) dan di-retry dengan pacing 2.2s hingga berhasil mengembalikan 0; label lain juga 0, sehingga union praktis hanya 'good first issue' (72) + 'help wanted' (100 pertama dari 106).",
+    "'help wanted' hanya diambil halaman pertama (100 dari total_count 106) karena per_page=100; 20 terbaru by updated_at tidak terpengaruh, tetapi total union bersifat lower bound.",
+    "Status core disimpulkan dari author_association (MEMBER/CONTRIBUTOR/NONE) dan perilaku merger/closer di thread, bukan dari daftar collaborator yang terverifikasi terpisah; mattgodbolt-molty diasumsikan core karena PR-bodynya menyatakan AI assistant atas nama mattgodbolt.",
+    "Hanya 2 klaim eksternal yang terverifikasi penuh (klaim di komentar -> PR sendiri merged, bukan self-merge core) di sampel 20 ini; banyak pemenang adalah silent PR winner sehingga kesimpulan soal 'claim' bertumpu pada ketiadaan assign/klaim di thread, bukan bukti mekanisme informal lain (mis. Discord, yang disebut OfekShilon di #6902).",
+    "PR #9349 yang dirujuk penutupan #1117 hanya muncul di komentar penutup core, bukan sebagai cross-reference timeline; diverifikasi terpisah sebagai PR MEMBER OfekShilon (author=merged_by) dan dikeluarkan. #4689 ditutup tanpa PR cross-referenced meski ada event referenced oleh pull[bot] setelah penutupan.",
+    "Bot compiler-explorer-bot[bot] memberi label 'live' + komentar 'This is now live' setelah penutupan pada banyak issue yang resolved via PR; label itu bukan penentu resolusi."
+  ]
+}
