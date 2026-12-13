@@ -148,8 +148,15 @@ function Detail({ p, envelope }) {
   const takeSteps = Array.isArray(flow.steps_take_issue) && flow.steps_take_issue.length ? flow.steps_take_issue
     : Array.isArray(flow.steps_issue_to_pr) && flow.steps_issue_to_pr.length ? flow.steps_issue_to_pr : [];
   const takeExamples = Array.isArray(flow.examples) ? flow.examples : [];
+  const scopeText = flow.sample_scope === 'good_first_issue_labelled' ? 'good-first-issue labelled closed issues'
+    : flow.sample_scope === 'all_closed_issues' ? 'all closed issues' : 'Measured from recent closed issues';
+  const successfulClaims = Array.isArray(flow.successful_claims) ? flow.successful_claims.filter(Boolean) : [];
+  const failedClaims = Array.isArray(flow.failed_claims) ? flow.failed_claims.filter(Boolean) : [];
+  const botGuidance = Array.isArray(flow.bot_guidance) ? flow.bot_guidance.filter(Boolean) : [];
+  const claimPct = isNum(flow.claim_success_pct) ? flow.claim_success_pct : flow.claim_first_share_pct;
   const hasTakeCounts = [flow.claimed_before_pr_count, flow.claim_checked_count, flow.closed_without_pr_count,
-    flow.completed_count, flow.not_planned_count, flow.excluded_core_self_merged_count].some(isNum);
+    flow.completed_count, flow.not_planned_count, flow.excluded_core_self_merged_count].some(isNum)
+    || (isNum(flow.stuck_external_pr_count) && flow.stuck_external_pr_count > 0);
   const medianParts = [];
   if (isNum(flow.median_hours_to_claim)) medianParts.push(`claim after ${flow.median_hours_to_claim}h`);
   if (isNum(flow.median_hours_claim_to_pr)) medianParts.push(`PR ${flow.median_hours_claim_to_pr}h after claim`);
@@ -197,10 +204,10 @@ function Detail({ p, envelope }) {
 
       <section className="panel" aria-labelledby="flowH">
         <h2 id="flowH">How newcomers take an issue</h2>
-        <p className="muted small">Measured from recent closed issues. Core self-merges excluded.</p>
+        <p className="muted small">{scopeText} · Core self-merges excluded.</p>
         <div className="stats take-stats" aria-label="How newcomers took recent closed issues">
           <div className="stat"><b>{ratioText(flow.resolved_by_newcomer_pr_count, flow.sample_size) ?? <Insufficient />}</b><span>Taken by newcomer PR</span></div>
-          <div className="stat"><b>{isNum(flow.claim_first_share_pct) ? `${flow.claim_first_share_pct}%` : <Insufficient />}</b><span>Claimed first</span></div>
+          <div className="stat"><b>{isNum(claimPct) ? `${claimPct}%` : <Insufficient />}</b><span>Claimed first</span></div>
           <div className="stat"><b>{ratioText(flow.closed_without_pr_count, flow.sample_size) ?? <Insufficient />}</b><span>Closed without PR</span></div>
         </div>
         {hasTakeCounts ? (
@@ -209,9 +216,67 @@ function Detail({ p, envelope }) {
             {countText(flow.closed_without_pr_count)} closed without a PR ·{' '}
             {countText(flow.completed_count)} completed / {countText(flow.not_planned_count)} not planned ·{' '}
             core self-merges excluded: {countText(flow.excluded_core_self_merged_count)}
+            {isNum(flow.stuck_external_pr_count) && flow.stuck_external_pr_count > 0
+              ? <> · {countText(flow.stuck_external_pr_count)} stuck on an external PR</> : null}
           </p>
         ) : null}
         {showMedianLine ? <p className="muted small take-counts">Median: {medianParts.join(' · ')}</p> : null}
+        {flow.summary ? <p className="take-summary">{flow.summary}</p> : null}
+        {successfulClaims.length ? (
+          <>
+            <h3>Successful claims here</h3>
+            <ul className="claim-list">
+              {successfulClaims.map((raw, i) => {
+                const cl = raw && typeof raw === 'object' ? raw : {};
+                return (
+                  <li key={i} className="claim-card">
+                    {cl.quote ? <span>“{cl.quote}”</span> : null}
+                    {cl.author_login ? <> — @{cl.author_login}</> : null}
+                    {cl.issue_number != null
+                      ? <> on {cl.issue_url ? <a href={cl.issue_url} target="_blank" rel="noopener noreferrer">#{cl.issue_number}</a> : `#${cl.issue_number}`}</>
+                      : cl.issue_url ? <> on <a href={cl.issue_url} target="_blank" rel="noopener noreferrer">Issue ↗</a></> : null}
+                    {cl.pr_number != null
+                      ? <>, → {cl.pr_url ? <a href={cl.pr_url} target="_blank" rel="noopener noreferrer">PR #{cl.pr_number}</a> : `PR #${cl.pr_number}`}</>
+                      : cl.pr_url ? <>, → <a href={cl.pr_url} target="_blank" rel="noopener noreferrer">PR ↗</a></> : null}
+                  </li>
+                );
+              })}
+            </ul>
+          </>
+        ) : null}
+        {failedClaims.length ? (
+          <>
+            <h3>Failed claims</h3>
+            <div className="failed-claims">
+              <ul className="plain">
+                {failedClaims.map((raw, i) => {
+                  const cl = raw && typeof raw === 'object' ? raw : {};
+                  return (
+                    <li key={i}>
+                      {cl.author_login ? `@${cl.author_login}` : INSUFFICIENT}
+                      {cl.issue_number != null
+                        ? <> on {cl.issue_url ? <a href={cl.issue_url} target="_blank" rel="noopener noreferrer">#{cl.issue_number}</a> : `#${cl.issue_number}`}</>
+                        : cl.issue_url ? <> on <a href={cl.issue_url} target="_blank" rel="noopener noreferrer">Issue ↗</a></> : null}
+                      {cl.outcome ? <> — {cl.outcome}</> : null}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          </>
+        ) : null}
+        {botGuidance.map((raw, i) => {
+          const b = raw && typeof raw === 'object' ? raw : {};
+          return (
+            <p key={i} className="muted small bot-guidance">
+              Bot guidance:{b.bot_login ? ` @${b.bot_login}` : ''}
+              {b.issue_number != null
+                ? <> on {b.issue_url ? <a href={b.issue_url} target="_blank" rel="noopener noreferrer">#{b.issue_number}</a> : `#${b.issue_number}`}</>
+                : b.issue_url ? <> on <a href={b.issue_url} target="_blank" rel="noopener noreferrer">Issue ↗</a></> : null}
+              {b.quote ? <> — “{b.quote}”</> : null}
+            </p>
+          );
+        })}
         <h3>Take an issue</h3>
         {takeSteps.length
           ? <ol className="steps">{takeSteps.map((s, i) => <li key={i}>{typeof s === 'string' ? s : JSON.stringify(s)}</li>)}</ol>
