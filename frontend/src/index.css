@@ -175,8 +175,7 @@ ol.steps li, ul.plain li { margin: 0.35em 0; }
 .take-narrative-rich { margin: 16px 0 4px; max-width: 720px; min-width: 0; }
 .take-narrative-rich p { font-size: 17px; line-height: 1.47; letter-spacing: -0.374px; color: var(--apple-primary);
   margin: 0 0 14px; overflow-wrap: anywhere; }
-.take-narrative-rich p.take-lead { font-family: var(--font-display); font-size: 18px; font-weight: 600; line-height: 1.35;
-  letter-spacing: -0.2px; margin-bottom: 16px; }
+.take-narrative-rich p.take-lead { margin-bottom: 16px; }
 .take-quote { color: var(--apple-link); font-weight: 600; }
 .take-how-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 10px 0 18px; }
 .take-how-cell { background: var(--apple-pearl); border: 1px solid var(--apple-hairline); border-radius: 18px; padding: 18px 20px; min-width: 0; overflow-wrap: anywhere; }
@@ -186,7 +185,7 @@ ol.steps li, ul.plain li { margin: 0.35em 0; }
 section.panel h3 { font-size: 21px; font-weight: 600; line-height: 1.19; letter-spacing: 0.231px; margin: 26px 0 10px; }
 section.panel h2 { font-size: 34px; font-weight: 600; line-height: 1.1; letter-spacing: -0.374px; }
 ol.steps li { line-height: 1.47; margin: 0.5em 0; }
-@media (max-width: 640px) { .take-how-grid { grid-template-columns: 1fr; } .take-narrative-rich p.take-lead { font-size: 17px; } section.panel { padding: 20px; } section.panel h2 { font-size: 28px; } }
+@media (max-width: 640px) { .take-how-grid { grid-template-columns: 1fr; } section.panel { padding: 20px; } section.panel h2 { font-size: 28px; } }
 [id] { scroll-margin-top: 64px; }
 .muted { color: var(--apple-text-secondary); } .small { font-size: 14px; }
 .badge { display: inline-block; border-radius: 980px; padding: 3px 12px; font-size: 12px; background: var(--apple-track); color: var(--apple-primary); }
