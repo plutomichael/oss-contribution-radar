@@ -148,7 +148,7 @@ def aliased_search_counts(pairs):
             out.extend([None] * len(chunk))
     return out
 
-PR_FIELDS = ("number title body createdAt mergedAt headRefName author{login} authorAssociation "
+PR_FIELDS = ("number title body createdAt mergedAt headRefName author{login} authorAssociation mergedBy{login} "
              "closingIssuesReferences(first:5){nodes{id number title url createdAt}} "
              "comments(first:30){nodes{author{login} createdAt}} "
              "reviews(first:30){nodes{author{login} submittedAt}}")
@@ -172,6 +172,149 @@ def pr_batch(fulls):
             out[full.lower()] = kept
         print(f"prs: {min(s+10,len(fulls))}/{len(fulls)} repos (rate remaining {((data.get('rateLimit') or {}).get('remaining'))})", flush=True)
     return out
+
+ISSUE_FIELDS = (
+    "number title url createdAt closedAt stateReason author{login} authorAssociation "
+    "comments(first:50){nodes{author{login} createdAt body}} "
+    "timelineItems(first:100,itemTypes:[ASSIGNED_EVENT,CLOSED_EVENT,CROSS_REFERENCED_EVENT]){nodes{"
+    "... on AssignedEvent{createdAt actor{login} assignee{... on User{login}}} "
+    "... on ClosedEvent{createdAt actor{login}} "
+    "... on CrossReferencedEvent{source{... on PullRequest{number url title createdAt mergedAt merged author{login} authorAssociation mergedBy{login}}}}"
+    "}}")
+
+def closed_issue_batch(fulls):
+    """fulls -> {lower_full: [closed issue nodes within 365d]} newest 50 by update.
+    Chunks of 3 repos run in parallel (8 workers): each call is heavy
+    (50 issues x comments x timeline), serial execution takes ~1h for 200 repos."""
+    chunks = [fulls[s:s+3] for s in range(0, len(fulls), 3)]
+    def work(chunk):
+        parts = []
+        for i, full in enumerate(chunk):
+            owner, name = full.split("/", 1)
+            parts.append(f'r{i}: repository(owner:"{owner}",name:"{name}"){{ issues(states:CLOSED,first:50,orderBy:{{field:UPDATED_AT,direction:DESC}}){{ nodes{{ {ISSUE_FIELDS} }} }} }}')
+        try:
+            data = gql("query{ " + " ".join(parts) + " }")
+        except Exception as e:
+            print(f"closed issues chunk failed {chunk}: {e}", flush=True)
+            return {full.lower(): [] for full in chunk}
+        out = {}
+        for i, full in enumerate(chunk):
+            nodes = (((data.get(f"r{i}") or {}).get("issues") or {}).get("nodes") or [])
+            out[full.lower()] = [n for n in nodes if (c := parse_dt(n.get("closedAt"))) and c >= CUTOFF]
+        return out
+    out, done = {}, 0
+    with ThreadPoolExecutor(max_workers=8) as ex:
+        for part in ex.map(work, chunks):
+            out.update(part); done += len(part)
+            print(f"closed issues: {done}/{len(fulls)} repos", flush=True)
+    return out
+
+def analyze_take(issues, pr_template_url, pr_checklist):
+    """Closed-issue based 'how newcomers take an issue' analysis.
+    Excludes core self-merges (PR author == mergedBy)."""
+    completed = not_planned = without_pr = resolved_pr = newcomer_resolved = core_excluded = 0
+    claimed = checked = maint_assigned = direct = reporter_fixed = 0
+    to_claim, claim_to_pr, to_close, examples = [], [], [], []
+
+    def claim_phrase(body):
+        b = (body or "").lower()
+        return any(p in b for p in CLAIM_PHRASES)
+
+    for iss in issues:
+        reason = iss.get("stateReason")
+        if reason == "COMPLETED": completed += 1
+        elif reason == "NOT_PLANNED": not_planned += 1
+        tl = (((iss.get("timelineItems") or {}).get("nodes")) or [])
+        cross = []
+        for ev in tl:
+            src = ev.get("source")
+            if src and src.get("number") is not None:
+                cross.append(src)
+        merged = [p for p in cross if p.get("merged")]
+        if merged: resolved_pr += 1
+        newcomer = [p for p in merged if ((p.get("author") or {}).get("login")) != ((p.get("mergedBy") or {}).get("login"))]
+        if merged and not newcomer:
+            core_excluded += 1; continue
+        if not newcomer:
+            without_pr += 1; continue
+        newcomer_resolved += 1
+        pr = sorted(newcomer, key=lambda p: p.get("mergedAt") or "")[0]
+        prauthor = (pr.get("author") or {}).get("login") or ""
+        iss_author = (iss.get("author") or {}).get("login") or ""
+        if prauthor and prauthor == iss_author: reporter_fixed += 1
+        pr_created = parse_dt(pr.get("createdAt"))
+        claim_time, evidence, how, maint = None, None, "direct_pr", False
+        for ev in tl:
+            assignee = ((ev.get("assignee") or {}).get("login"))
+            if assignee != prauthor: continue
+            t = parse_dt(ev.get("createdAt"))
+            if t and pr_created and t < pr_created and (claim_time is None or t < claim_time):
+                actor = ((ev.get("actor") or {}).get("login")) or ""
+                maint = bool(actor and actor != assignee)
+                claim_time, how = t, ("maintainer_assigned" if maint else "self_assigned")
+                evidence = f"Assigned by @{actor}" if maint else f"Assigned to @{prauthor}"
+        for c in (((iss.get("comments") or {}).get("nodes")) or []):
+            if ((c.get("author") or {}).get("login")) != prauthor: continue
+            t = parse_dt(c.get("createdAt"))
+            if t and pr_created and t < pr_created and claim_phrase(c.get("body")):
+                if claim_time is None or t < claim_time:
+                    claim_time, how, maint = t, "claimed_comment", False
+                    evidence = (c.get("body") or "").strip()[:140].replace("\n", " ")
+                break
+        checked += 1
+        created = parse_dt(iss.get("createdAt")); closed = parse_dt(iss.get("closedAt"))
+        if claim_time:
+            claimed += 1
+            if maint: maint_assigned += 1
+            if created: to_claim.append((claim_time - created).total_seconds() / 3600)
+            if pr_created: claim_to_pr.append((pr_created - claim_time).total_seconds() / 3600)
+        else:
+            direct += 1
+        if created and closed: to_close.append((closed - created).total_seconds() / 86400)
+        if len(examples) < 10:
+            examples.append({"issue_number": iss["number"], "issue_url": iss.get("url"),
+                             "issue_title": iss.get("title"), "state_reason": reason,
+                             "taken_by_login": prauthor, "pr_number": pr["number"], "pr_url": pr.get("url"),
+                             "how": how, "claimed_before_pr": bool(claim_time), "claim_evidence": evidence})
+    pct = round(claimed / checked * 100) if checked else None
+    def med(vals, nd=1):
+        return round(statistics.median(vals), nd) if len(vals) >= 5 else None
+    sample = len(issues)
+    steps = ["Take an existing open issue — don't open a new issue for the same work."]
+    if newcomer_resolved == 0:
+        steps.append("Recent closed issues here rarely end in a newcomer PR — read the whole thread and ask a maintainer before taking one.")
+    elif pct is not None and pct >= 50:
+        if maint_assigned and maint_assigned * 2 >= claimed:
+            steps.append(f"Maintainers assign here: {maint_assigned} of {checked} newcomer fixes were assigned to the contributor before their PR. Ask in a comment, wait to be assigned, then start.")
+        else:
+            steps.append(f"Claim first: {pct}% ({claimed}/{checked}) claimed the issue before their PR. Comment that you'll take it, then start.")
+    elif pct:
+        steps.append(f"Claiming is optional but happens ({pct}%, {claimed}/{checked}). A short “I'll take this” comment still prevents duplicate work.")
+    else:
+        steps.append("Direct PR works here: newcomer fixes merged without a prior claim. Still leave a short note on the issue before starting.")
+    if sample and without_pr / sample >= 0.4:
+        steps.append(f"Careful: {without_pr} of {sample} recent closed issues ended without a PR (wontfix / duplicate / stale). Pick labelled, recently active issues and check the last maintainer comment before taking one.")
+    if newcomer_resolved and reporter_fixed / newcomer_resolved >= 0.3:
+        steps.append("Many fixes come from the issue reporter themselves — if you filed it and know the fix, link your PR to your own issue.")
+    steps.append("Link the PR to the issue (Fixes #N) so it closes automatically on merge.")
+    return {
+        "method": "From newest 50 closed issues (closed within 365d): followed cross-referenced PRs; excluded self-merged PRs (PR author = mergedBy, i.e. core); a newcomer take = merged PR by someone else — checked assignment/claim comment before PR creation.",
+        "sample_size": sample, "completed_count": completed, "not_planned_count": not_planned,
+        "closed_without_pr_count": without_pr, "resolved_by_pr_count": resolved_pr,
+        "resolved_by_newcomer_pr_count": newcomer_resolved,
+        "excluded_core_self_merged_count": core_excluded,
+        "claim_checked_count": checked, "claimed_before_pr_count": claimed,
+        "claim_first_share_pct": pct, "maintainer_assigned_count": maint_assigned,
+        "direct_pr_count": direct, "reporter_fixed_count": reporter_fixed,
+        "median_hours_to_claim": med(to_claim), "median_hours_claim_to_pr": med(claim_to_pr),
+        "median_days_issue_to_close": med(to_close),
+        # compat + template links (template is reference only, not a step)
+        "linked_first_time_merged_count": newcomer_resolved,
+        "claim_checked_count": checked,
+        "pr_template_url": pr_template_url, "pr_template_checklist": pr_checklist,
+        "steps_take_issue": steps, "steps_issue_to_pr": steps,
+        "examples": examples,
+    }
 
 # ---------------- issue -> PR flow (claim detection) ----------------
 CLAIM_PHRASES = ["i'd like to work", "i would like to work", "i want to work", "i'll work on",
@@ -370,38 +513,8 @@ def main():
     prior_counts = {idx: c for idx, c in zip(prior_index, prior_counts_list)}
     print("prior-PR checks done", flush=True)
 
-    # issue -> PR flow: for first-timer PRs with a closing-issue reference,
-    # did the author claim / get assigned the EXISTING issue before the PR?
-    flow_items = []
-    lookup_items = []
-    for full in fulls:
-        fl = full.lower()
-        for n in prs.get(fl, []):
-            if prior_counts.get((fl, n["number"])) != 0: continue
-            refs = (((n.get("closingIssuesReferences") or {}).get("nodes")) or [])
-            if refs and refs[0].get("id"):
-                flow_items.append({"key": (fl, n["number"]), "author": n["author"]["login"],
-                                   "pr_created_at": n["createdAt"], "issue_id": refs[0]["id"],
-                                   "issue": refs[0], "link_via": "closing_keyword"})
-            else:
-                # fallback: plain #N reference in PR body (non-closing mention)
-                body = n.get("body") or ""
-                nums = [int(x) for x in re.findall(r"#(\d+)\b", body) if int(x) != n["number"]]
-                if nums:
-                    lookup_items.append({"key": (fl, n["number"]), "full": full, "number": nums[0],
-                                         "author": n["author"]["login"], "pr_created_at": n["createdAt"]})
-    if lookup_items:
-        found = issue_lookup_batch(lookup_items)
-        for it in lookup_items:
-            iss = found.get(it["key"])
-            if iss:
-                flow_items.append({"key": it["key"], "author": it["author"],
-                                   "pr_created_at": it["pr_created_at"], "issue_id": iss["id"],
-                                   "issue": iss, "link_via": "body_reference"})
-    flow_issue_map = {it["key"]: it["issue"] for it in flow_items}
-    flow_via_map = {it["key"]: it.get("link_via") for it in flow_items}
-    flow = issue_flow_batch(flow_items) if flow_items else {}
-    print(f"issue-flow checks done ({len(flow)} linked first-timer PRs)", flush=True)
+    closed = closed_issue_batch(fulls)
+    print("closed-issue take analysis data done", flush=True)
 
     records = []
     for full in fulls:
@@ -415,29 +528,12 @@ def main():
         if not steps: steps = fallback_steps()
         nodes = prs.get(fl, [])
         first_resp_hours, merge_hours, examples, ft_count = [], [], [], 0
-        flow_examples, linked_count, claimed_count, claimed_known = [], 0, 0, 0
         for n in nodes:
             if prior_counts.get((fl, n["number"])) != 0: continue
+            # exclude core self-merges (PR author == mergedBy) from newcomer counts
+            if ((n.get("mergedBy") or {}).get("login")) == n["author"]["login"]: continue
             ft_count += 1
             refs = (((n.get("closingIssuesReferences") or {}).get("nodes")) or [])
-            fnode = flow_issue_map.get((fl, n["number"]))
-            if fnode and not refs: refs = [fnode]
-            fitem = flow.get((fl, n["number"]))
-            if refs:
-                linked_count += 1
-                if fitem is not None:
-                    claimed_known += 1
-                    if fitem.get("claimed"): claimed_count += 1
-                if len(flow_examples) < 10:
-                    flow_examples.append({
-                        "pr_number": n["number"],
-                        "pr_url": f"https://github.com/{m.get('nameWithOwner', full)}/pull/{n['number']}",
-                        "issue_number": refs[0]["number"], "issue_url": refs[0].get("url"),
-                        "issue_title": refs[0].get("title"), "author_login": n["author"]["login"],
-                        "branch": n.get("headRefName"),
-                        "claimed_before_pr": (fitem or {}).get("claimed"),
-                        "link_via": flow_via_map.get((fl, n["number"])),
-                        "claim_evidence": (fitem or {}).get("evidence")})
             author = n["author"]["login"]
             created, merged = parse_dt(n["createdAt"]), parse_dt(n["mergedAt"])
             resp = None
@@ -458,7 +554,7 @@ def main():
                                  "author_login": author, "merged_at": n.get("mergedAt"),
                                  "linked_issue_number": refs[0]["number"] if refs else None,
                                  "linked_issue_url": refs[0].get("url") if refs else None,
-                                 "claimed_before_pr": (fitem or {}).get("claimed") if refs else None,
+                                 "claimed_before_pr": None,
                                  "time_to_first_response_hours": rh, "time_to_merge_hours": mh})
         sparse = ft_count < 5
         med_resp = None if sparse else median_or_none(first_resp_hours)
@@ -467,43 +563,9 @@ def main():
                  "first_time_merged_count": ft_count,
                  "median_hours_first_response": med_resp, "median_days_to_merge": med_merge_d,
                  "computed_at": NOW.isoformat(),
-                 "method": "Newest 30 merged PRs (merged within 365d) via GraphQL; first-timer = aliased search finds no earlier PR by same author in repo before this PR's creation; first response = earliest non-author comment/review. Medians null if <5 first-timers.",
+                 "method": "Newest 30 merged PRs (merged within 365d) via GraphQL; first-timer = aliased search finds no earlier PR by same author in repo before this PR's creation, excluding self-merged PRs (author = mergedBy = core); first response = earliest non-author comment/review. Medians null if <5 first-timers.",
                  "examples": examples}
-        claim_pct = round(claimed_count / claimed_known * 100) if claimed_known else None
-        steps_itp = ["Pick an EXISTING open issue (labelled searches above) — work the issue → PR path; "
-                     "do not open a new issue for this work unless a maintainer directs you to on the issue thread."]
-        if linked_count == 0:
-            steps_itp.append("No linked-issue pattern detected in sampled first-time merged PRs here — read the issue thread "
-                             "for claim/assignment instructions before coding, and reference the issue number in your PR.")
-        elif claim_pct is not None and claim_pct >= 50:
-            steps_itp.append(f"Claim FIRST: {claim_pct}% of sampled first-time merged PRs ({claimed_count}/{claimed_known} checked) "
-                             "claimed the issue before opening the PR — comment on the issue saying you want to work on it "
-                             "(or ask to be assigned) and wait for a maintainer go-ahead before coding.")
-        elif claim_pct:
-            steps_itp.append(f"Claiming is common but not required here ({claim_pct}% claimed/assigned before PR) — a short claim "
-                             "comment on the issue is still the safe path so nobody duplicates your work; stale claims get reassigned.")
-        else:
-            steps_itp.append("Direct PR is accepted here: sampled first-time merged PRs linked the existing issue without a prior "
-                             "claim. Still leave a brief comment on the issue before starting so nobody duplicates the work.")
-        steps_itp.append("Fork, branch from the default branch, and implement against that issue's discussion (scope/acceptance notes).")
-        if pr_checklist:
-            steps_itp.append("Follow the PR template checklist: " + "; ".join(pr_checklist[:4]) + ".")
-        for s in steps[:3]:
-            if s not in steps_itp: steps_itp.append(s)
-        steps_itp.append("Open the PR from your branch and reference the issue with a closing keyword (Fixes #N / Closes #N) "
-                         "so merging auto-closes it; then iterate on review — sampled first-time PRs here took a median of "
-                         + (f"{med_merge_d} days to merge." if med_merge_d is not None else "an unmeasured time to merge (sparse sample)."))
-        issue_to_pr_flow = {
-            "method": "For sampled first-time merged PRs linked to an existing issue (closing keyword in PR body, or plain #N reference in PR body), checked whether the author was assigned the issue or left a claim comment on it before the PR was created (GraphQL timeline ASSIGNED_EVENT + issue comments).",
-            "linked_first_time_merged_count": linked_count,
-            "claimed_before_pr_count": claimed_count,
-            "claim_checked_count": claimed_known,
-            "claim_first_share_pct": claim_pct,
-            "pr_template_url": pr_template_url,
-            "pr_template_checklist": pr_checklist,
-            "steps_issue_to_pr": steps_itp,
-            "examples": flow_examples,
-        }
+        issue_to_pr_flow = analyze_take(closed.get(fl, []), pr_template_url, pr_checklist)
         if fl in CURATED_MAP:
             difficulty, difficulty_reason = CURATED_MAP[fl]
         else:
