@@ -142,6 +142,33 @@ function TakeHowBadge({ e }) {
 const ratioText = (a, b) => (isNum(a) && isNum(b) ? `${a} / ${b}` : null);
 const countText = (v) => (isNum(v) ? String(v) : '—');
 
+/* Rich-text narrative: break the single-paragraph evidence text into readable
+   paragraphs at sentence boundaries, emphasize quoted evidence inline. */
+function narrativeParagraphs(text) {
+  const clean = String(text || '').trim();
+  if (!clean) return [];
+  const blocks = clean.split(/\n\s*\n/).map((s) => s.trim()).filter(Boolean);
+  const paras = [];
+  for (const block of blocks) {
+    if (block.length <= 420) { paras.push(block); continue; }
+    const sentences = block.match(/[^.!?]+[.!?]+["')\]]*\s*(?=$|\s+[A-Z0-9"“(\[])/g)
+      || block.match(/[^.!?]+[.!?]+["')\]]*\s*/g) || [block];
+    if (sentences.join('').length < block.length * 0.9) { paras.push(block); continue; }
+    let cur = '';
+    for (const s of sentences) {
+      if (cur && cur.trim().length + s.length > 360) { paras.push(cur.trim()); cur = s; }
+      else cur += s;
+    }
+    if (cur.trim()) paras.push(cur.trim());
+  }
+  return paras;
+}
+function renderRichText(para) {
+  const parts = String(para).split(/("[^"]{8,}"|“[^”]{8,}”|(?<=^|[\s(“])'[^']{10,}?'(?=[\s.,;:!?)]|$))/g).filter(Boolean);
+  return parts.map((part, i) => (part.startsWith('"') || part.startsWith('“') || part.startsWith("'")
+    ? <span key={i} className="take-quote">{part}</span> : <span key={i}>{part}</span>));
+}
+
 function Detail({ p, envelope }) {
   const st = p.newcomer_stats || {};
   const flow = p.issue_to_pr_flow || {};
@@ -235,7 +262,13 @@ function Detail({ p, envelope }) {
         ) : null}
         {isV4 ? (
           <>
-            {typeof report.narrative === 'string' && report.narrative.trim() ? <p className="take-narrative">{report.narrative}</p> : null}
+            {typeof report.narrative === 'string' && report.narrative.trim() ? (
+              <div className="take-narrative-rich" aria-label="Analisis naratif">
+                {narrativeParagraphs(report.narrative).map((para, idx) => (
+                  <p key={idx} className={idx === 0 ? 'take-lead' : undefined}>{renderRichText(para)}</p>
+                ))}
+              </div>
+            ) : null}
             {howTakeEntries.length ? (
               <>
                 <h3>How take works here</h3>

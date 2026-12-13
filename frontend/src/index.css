@@ -1,12 +1,15 @@
-/* Apple DESIGN.md tokens (/root/oss-contribution-radar/DESIGN.md) */
+/* Apple DESIGN.md tokens (design.md, 2026 revision: primary #0066cc, focus #0071e3) */
 :root {
   --apple-primary: #1d1d1f;
   --apple-secondary: #6e6e73;
-  --apple-tertiary: #0071e3; /* tertiary in DESIGN.md frontmatter = Apple Blue */
-  --apple-blue: #0071e3;
+  --apple-tertiary: #0066cc; /* Action Blue */
+  --apple-blue: #0066cc;
+  --apple-focus: #0071e3;
+  --apple-hairline: #e0e0e0;
   --apple-neutral: #f5f5f7;
   --apple-canvas: #000000;
   --apple-surface-light: #fbfbfd;
+  --apple-pearl: #fafafc;
   --apple-link: #0066cc;
   --apple-link-on-dark: #2997ff;
   --apple-text-secondary: rgba(0, 0, 0, 0.8);
@@ -33,7 +36,7 @@ article.card, section.panel, .controls, .way, .kv div, .stat, .segmented-wrap, .
 code { font-family: var(--font-mono); font-size: 0.92em; }
 a { color: var(--apple-link); text-decoration: none; }
 a:hover { text-decoration: underline; }
-:focus-visible { outline: 2px solid var(--apple-blue); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 2px solid var(--apple-focus); outline-offset: 3px; border-radius: 6px; }
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px 72px; }
 
 /* Nav glass: 48px, rgba(0,0,0,.8), saturate(180%) blur(20px), 12px links */
@@ -94,18 +97,19 @@ legend { font-weight: 600; font-size: 14px; padding: 0; }
 .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin: 16px 0 4px; }
 .count { color: var(--apple-text-secondary); font-size: 14px; }
 
-/* Buttons: primary #0071e3 8px15px radius 8px; pill outline CTA radius 980px 1px solid #0066cc */
+/* Buttons per design.md: primary = Action Blue pill (11x22, radius pill, active scale .95);
+   secondary = ghost pill, 1px solid Action Blue. Focus ring = Focus Blue. */
 .btn { background: transparent; color: var(--apple-link); border: 1px solid var(--apple-link); border-radius: 980px;
   padding: 8px 22px; font: inherit; font-size: 14px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-align: center;
   transition: background 0.2s, transform 0.15s; }
 .btn:hover { background: rgba(0,102,204,0.08); text-decoration: none; }
-.btn:active { transform: scale(0.97); }
-.btn.primary { background: var(--apple-blue); border-color: var(--apple-blue); color: #fff; border-radius: 8px; padding: 8px 15px; font-size: 17px; }
+.btn:active { transform: scale(0.95); }
+.btn.primary { background: var(--apple-blue); border-color: var(--apple-blue); color: #fff; border-radius: 980px; padding: 11px 22px; font-size: 17px; }
 .btn.primary:hover { background: var(--apple-blue); }
 .card .btn.primary, .detail-head .btn.primary { font-size: 14px; }
 
 .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 20px; margin-top: 18px; }
-article.card { background: var(--apple-surface-light); border-radius: 12px; box-shadow: var(--apple-card-shadow);
+article.card { background: #fff; border: 1px solid var(--apple-hairline); border-radius: 18px;
   padding: 24px; display: flex; flex-direction: column; gap: 12px; transition: transform 0.25s ease; }
 article.card:hover { transform: translateY(-2px) scale(1.01); }
 .card h2 { margin: 0; font-size: 28px; line-height: 1.14; letter-spacing: 0.196px; font-weight: 400; }
@@ -138,7 +142,7 @@ article.card:hover { transform: translateY(-2px) scale(1.01); }
 .kv div { background: var(--apple-surface-light); border-radius: 12px; box-shadow: var(--apple-card-shadow); padding: 14px 16px; }
 .kv dt { color: var(--apple-text-tertiary); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; }
 .kv dd { margin: 2px 0 0; font-weight: 600; overflow-wrap: anywhere; }
-section.panel { background: var(--apple-surface-light); border-radius: 12px; box-shadow: var(--apple-card-shadow); padding: 26px; margin: 18px 0; }
+section.panel { background: #fff; border: 1px solid var(--apple-hairline); border-radius: 18px; padding: 28px; margin: 18px 0; }
 section.panel h2 { margin-top: 0; font-size: 28px; }
 .way { border-radius: 12px; padding: 18px; margin: 12px 0; background: var(--apple-filter-bg); }
 .way h3 { margin: 0 0 4px; font-size: 21px; }
@@ -164,13 +168,26 @@ ol.steps li, ul.plain li { margin: 0.35em 0; }
 .failed-claims { color: var(--apple-text-secondary); margin: 0 0 6px; overflow-wrap: anywhere; }
 .failed-claims li { overflow-wrap: anywhere; }
 .bot-guidance { margin: 8px 0 0; overflow-wrap: anywhere; }
-/* v4 qualitative report: narrative + How-take mini-grid; 2x2 desktop, 1 col mobile; wraps anywhere at 375px */
+/* v4 qualitative report (design.md): rich narrative paragraphs (lead = tagline token),
+   inline quoted evidence = Action Blue semibold, how-take/claim cards = Pearl utility cards
+   (hairline border, radius lg=18px, padding 24px-scale). No shadows — surface color divides. */
 .take-narrative { font-size: 17px; line-height: 1.47; margin: 14px 0 4px; overflow-wrap: anywhere; min-width: 0; }
-.take-how-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin: 8px 0 14px; }
-.take-how-cell { background: var(--apple-filter-bg); border-radius: 12px; padding: 12px 14px; min-width: 0; overflow-wrap: anywhere; }
-.take-how-cell span { display: block; color: var(--apple-text-tertiary); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 600; overflow-wrap: anywhere; }
-.take-how-cell p { margin: 4px 0 0; overflow-wrap: anywhere; }
-@media (max-width: 640px) { .take-how-grid { grid-template-columns: 1fr; } }
+.take-narrative-rich { margin: 16px 0 4px; max-width: 720px; min-width: 0; }
+.take-narrative-rich p { font-size: 17px; line-height: 1.47; letter-spacing: -0.374px; color: var(--apple-primary);
+  margin: 0 0 14px; overflow-wrap: anywhere; }
+.take-narrative-rich p.take-lead { font-family: var(--font-display); font-size: 18px; font-weight: 600; line-height: 1.35;
+  letter-spacing: -0.2px; margin-bottom: 16px; }
+.take-quote { color: var(--apple-link); font-weight: 600; }
+.take-how-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 10px 0 18px; }
+.take-how-cell { background: var(--apple-pearl); border: 1px solid var(--apple-hairline); border-radius: 18px; padding: 18px 20px; min-width: 0; overflow-wrap: anywhere; }
+.take-how-cell span { display: block; color: var(--apple-link); font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; overflow-wrap: anywhere; margin-bottom: 6px; }
+.take-how-cell p { margin: 0; font-size: 15px; line-height: 1.47; overflow-wrap: anywhere; }
+.claim-card { background: var(--apple-pearl); border: 1px solid var(--apple-hairline); border-radius: 18px; padding: 16px 20px; min-width: 0; overflow-wrap: anywhere; line-height: 1.47; }
+section.panel h3 { font-size: 21px; font-weight: 600; line-height: 1.19; letter-spacing: 0.231px; margin: 26px 0 10px; }
+section.panel h2 { font-size: 34px; font-weight: 600; line-height: 1.1; letter-spacing: -0.374px; }
+ol.steps li { line-height: 1.47; margin: 0.5em 0; }
+@media (max-width: 640px) { .take-how-grid { grid-template-columns: 1fr; } .take-narrative-rich p.take-lead { font-size: 17px; } section.panel { padding: 20px; } section.panel h2 { font-size: 28px; } }
+[id] { scroll-margin-top: 64px; }
 .muted { color: var(--apple-text-secondary); } .small { font-size: 14px; }
 .badge { display: inline-block; border-radius: 980px; padding: 3px 12px; font-size: 12px; background: var(--apple-track); color: var(--apple-primary); }
 .badge.archived { background: var(--apple-primary); color: #f5f5f7; }
