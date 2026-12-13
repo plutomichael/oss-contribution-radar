@@ -221,12 +221,14 @@ def analyze_take(issues, pr_template_url, pr_checklist):
         return any(p in b for p in CLAIM_PHRASES)
 
     for iss in issues:
+        if not iss: continue
         reason = iss.get("stateReason")
         if reason == "COMPLETED": completed += 1
         elif reason == "NOT_PLANNED": not_planned += 1
         tl = (((iss.get("timelineItems") or {}).get("nodes")) or [])
         cross = []
         for ev in tl:
+            if not ev: continue
             src = ev.get("source")
             if src and src.get("number") is not None:
                 cross.append(src)
@@ -245,6 +247,7 @@ def analyze_take(issues, pr_template_url, pr_checklist):
         pr_created = parse_dt(pr.get("createdAt"))
         claim_time, evidence, how, maint = None, None, "direct_pr", False
         for ev in tl:
+            if not ev: continue
             assignee = ((ev.get("assignee") or {}).get("login"))
             if assignee != prauthor: continue
             t = parse_dt(ev.get("createdAt"))
@@ -254,7 +257,7 @@ def analyze_take(issues, pr_template_url, pr_checklist):
                 claim_time, how = t, ("maintainer_assigned" if maint else "self_assigned")
                 evidence = f"Assigned by @{actor}" if maint else f"Assigned to @{prauthor}"
         for c in (((iss.get("comments") or {}).get("nodes")) or []):
-            if ((c.get("author") or {}).get("login")) != prauthor: continue
+            if not c or ((c.get("author") or {}).get("login")) != prauthor: continue
             t = parse_dt(c.get("createdAt"))
             if t and pr_created and t < pr_created and claim_phrase(c.get("body")):
                 if claim_time is None or t < claim_time:
@@ -565,7 +568,11 @@ def main():
                  "computed_at": NOW.isoformat(),
                  "method": "Newest 30 merged PRs (merged within 365d) via GraphQL; first-timer = aliased search finds no earlier PR by same author in repo before this PR's creation, excluding self-merged PRs (author = mergedBy = core); first response = earliest non-author comment/review. Medians null if <5 first-timers.",
                  "examples": examples}
-        issue_to_pr_flow = analyze_take(closed.get(fl, []), pr_template_url, pr_checklist)
+        try:
+            issue_to_pr_flow = analyze_take(closed.get(fl, []), pr_template_url, pr_checklist)
+        except Exception as e:
+            print(f"analyze_take failed for {full}: {e}; using empty take flow", flush=True)
+            issue_to_pr_flow = analyze_take([], pr_template_url, pr_checklist)
         if fl in CURATED_MAP:
             difficulty, difficulty_reason = CURATED_MAP[fl]
         else:
