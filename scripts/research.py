@@ -119,6 +119,19 @@ def seed_names():
             except Exception as e:
                 print(f"seed search failed ({q} p{page}): {e}", flush=True); break
         print(f"seeds: after search total {len(out)}", flush=True)
+    # Expansion to 400 projects: top repos by stars per language (>=10000 stars)
+    for lang in ("Python", "JavaScript", "TypeScript", "Java", "Go", "Rust", "C++", "C",
+                 "C#", "PHP", "Ruby", "Swift", "Kotlin", "Scala", "Shell", "Vue", "Dart",
+                 "Lua", "Perl", "R", "Haskell", "Elixir", "Terraform", "HTML"):
+        try:
+            time.sleep(2.2)
+            d = req("/search/repositories", {"q": f"stars:>=10000 language:{lang}", "sort": "stars",
+                                             "order": "desc", "per_page": 100, "page": 1})
+            for it in d.get("items") or []:
+                add(it["full_name"])
+        except Exception as e:
+            print(f"seed language failed ({lang}): {e}", flush=True)
+    print(f"seeds: after language search total {len(out)}", flush=True)
     return out
 
 # ---------------- batched GraphQL ----------------
@@ -767,7 +780,23 @@ def main():
     curated = [(f, m) for f, m in cands if f.lower() in CURATED_MAP]
     rest = sorted([(f, m) for f, m in cands if f.lower() not in CURATED_MAP],
                   key=lambda x: -x[1].get("stargazerCount", 0))
-    ordered = curated + rest
+    # Expansion mode: keep every project already in the output file (in its
+    # existing order), then fill with the highest-star new candidates.
+    existing = []
+    try:
+        prev = json.load(open(OUT))
+        prev_by = {(m.get("nameWithOwner") or f).lower(): (f, m) for f, m in cands}
+        by_lower = {f.lower(): (f, m) for f, m in cands}
+        for rec in prev.get("projects", []):
+            fn = rec.get("full_name") or ""
+            hit = prev_by.get(fn.lower()) or by_lower.get(fn.lower())
+            if hit and hit[1].get("stargazerCount", 0) >= 10000:
+                existing.append(hit)
+        print(f"existing projects kept: {len(existing)}", flush=True)
+    except Exception as e:
+        print(f"existing load skipped: {e}", flush=True)
+    existing_set = {id(m) for _, m in existing}
+    ordered = curated + existing + [(f, m) for f, m in rest if id(m) not in existing_set]
     take = ordered[:TARGET + 10]
     # dedupe by canonical nameWithOwner (seeds contain renames, e.g. tiangolo/fastapi -> fastapi/fastapi)
     seen_c, deduped = set(), []
