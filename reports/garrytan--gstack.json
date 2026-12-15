@@ -1,0 +1,38 @@
+{
+  "version": 4,
+  "repo": "garrytan/gstack",
+  "sample_scope": "Search API per beginner label separately (closed, updated desc, 2.2s pacing, 403 retry): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0 (after 403 retries and later re-verified=0), easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0 (re-verified=0). Labelled union=0 <8, so fallback to newest 20 closed overall. Updated range in sample 2026-12-09 to 2026-12-14. Per issue read: issue, all comments, paginated timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED), current assignees, and every cross-referenced PR in-repo (4743,5259,5261,5264,5265,5266,5267,5270,5328,5330,5331,5370) plus PR 5096 mentioned in #5092 comments and fetched.",
+  "sampled_issue_numbers": [4704, 5382, 5395, 5329, 5296, 5299, 5323, 5317, 5092, 5010, 5023, 5037, 5080, 5280, 5161, 5260, 5233, 5244, 5258, 5246],
+  "confidence": "medium",
+  "narrative": "Pola dominannya bukan klaim-pemula melainkan penyelesaian internal: dari 20 issue tertutup terbaru, tidak ada satu pun peristiwa assigned/unassigned di timeline dan tidak ada komentar klaim dari kontributor eksternal. Sembilan issue bug selesai karena PR yang dibuat pemilik repo garrytan (OWNER) dan digabung capy-ai[bot] — misalnya #4743 untuk #4704, #5259 untuk #5258, #5270 untuk #5161 — sehingga menurut aturan analisis ketiganya dikecualikan sebagai core resolver, bukan successful_claims eksternal; successful_claims sengaja kosong. Sepuluh issue ditutup not_planned oleh capy-ai[bot] setelah triase, sering setelah sweep 2026-12-11, karena perubahan kebijakan/perilaku butuh planning dan owner sign-off atau dianggap di luar cakupan. Satu issue bot #5092 ditutup github-actions[bot] saat run marathon hijau. Satu-satunya upaya kontributor yang terlihat gagal adalah pelapor #5246 yang menarik kontribusinya dengan menyebut persyaratan PR eksternal. Di #5323 bot bahkan eksplisit: 'No need to spend time on a PR—we'll link the fix here once it lands.'",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang terlihat di sampel: tidak ada komentar 'saya ambil' dari eksternal dan tidak ada assignee. Pelapor hanya mengirim laporan/reproksi; capy-ai[bot] yang mengonfirmasi di main. Di #5323 bot menulis 'No need to spend time on a PR—we'll link the fix here once it lands.', jadi klaim lewat komentar bukan gerbangnya — gerbangnya adalah antrian triase internal.",
+    "assign": "Tidak ada assign sama sekali di 20 issue ini (0 peristiwa ASSIGNED/UNASSIGNED, assignees kosong semua). Tidak ada bot /assign dan tidak ada maintainer yang menugaskan eksternal; label S1/S2/S3 yang dipasang bot menandai antrean internal, bukan penugasan ke orang.",
+    "pr": "PR penyelesaian semuanya dari inti: 12 PR cross-referenced yang diambil semuanya berpenulis garrytan (OWNER) dan merged oleh capy-ai[bot]; PR #5096 yang disebut di #5092 juga garrytan/capy-ai[bot]. Tidak ada PR eksternal yang merged, tidak ada balapan PR, dan tidak ada PR eksternal yang stuck di sampel ini.",
+    "close": "Penutupan oleh aktor inti/bot, bukan oleh pengklaim: capy-ai[bot] menutup 19 issue — 10 not_planned (bukan resolved) dan 9 setelah PR inti merged — sedangkan github-actions[bot] menutup #5092 saat run hijau. 'Closed' di repo ini berarti resolved hanya bila ada PR inti yang terhubung; separuh sampel not_planned adalah penolakan cakupan/kebijakan."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "bboxy450",
+      "quote": "I’m withdrawing this contribution because of the current external PR submission requirements.",
+      "issue_number": 5246,
+      "issue_url": "https://github.com/garrytan/gstack/issues/5246",
+      "outcome": "Reporter menarik kontribusinya sendiri dan menutup issue sebagai not_planned, dengan alasan persyaratan PR eksternal saat itu; tidak ada PR cross-referenced dan tidak ada assign."
+    }
+  ],
+  "steps": [
+    "Kirim laporan yang bisa direproduksi di main (commit/hash, langkah, output) seperti #5233/#5161 — itulah yang membuat capy-ai[bot] mengonfirmasi, memberi label S-level, dan mengantrekan perbaikan internal.",
+    "Jangan menunggu assign dan jangan klaim lewat komentar: 20/20 issue sampel tidak pernah di-assign; di #5323 bot secara eksplisit bilang tidak perlu PR, fix akan ditautkan bot.",
+    "Untuk enhancement/perubahan perilaku atau kebijakan review (mis. #5010, #5023, #5037, #5080, #5280), siapkan argumen untuk planning + owner sign-off — itulah gerbang sebenarnya dan alasan 10 issue ditutup not_planned pada sweep 2026-12-11.",
+    "Cek dulu persyaratan PR eksternal repo sebelum menulis kode: pelapor #5246 menarik kontribusinya karena persyaratan itu, dan tidak ada jalur PR eksternal yang terverifikasi di sampel.",
+    "Lacak tautan PR dari komentar capy-ai[bot] ('queuing an internal fix', 'We'll link the fix here once it lands') — penutupan mengikuti PR garrytan yang digabung capy-ai[bot], bukan PR dari pengklaim."
+  ],
+  "caveats": [
+    "Fallback wajib: semua 9 label pemula menghasilkan 0 (beginner/help wanted/good first issue di-re-verify setelah retry 403 juga 0), jadi sampel adalah 20 closed terbaru tanpa label pemula — bukan kohort pemula, dan confidence diturunkan ke medium.",
+    "Urutan updated desc sangat mutakhir dan bias sweep: banyak penutupan not_planned terjadi serentak 2026-12-11 oleh capy-ai[bot] dan satu penutupan bot hijau #5092, jadi sampel tidak mewakili issue lama yang masih terbuka.",
+    "Status core disimpulkan dari author_association OWNER untuk garrytan dan perilaku bot capy-ai[bot] sebagai merger/penutup berulang; endpoint collaborators tidak dipakai.",
+    "Satu cross-reference asing dikeluarkan dari bukti PR: #12 di repo exGeni/exgeni.github.io pada timeline #5296 (bukan PR di garrytan/gstack).",
+    "Kegagalan #5246 adalah penarikan oleh pelapor, bukan klaim yang ditolak maintainer; tidak ditemukan klaim gagal lain karena memang tidak ada komentar klaim eksternal di sampel."
+  ]
+}

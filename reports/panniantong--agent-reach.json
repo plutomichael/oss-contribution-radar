@@ -1,0 +1,66 @@
+{
+  "version": 4,
+  "repo": "Panniantong/Agent-Reach",
+  "sample_scope": "Search API per label (closed, updated desc): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0 (setelah retry 403/rate-limit, berhasil pada percobaan berikut), easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union berlabel=0 (<8) sehingga fallback ke 20 issue closed terbaru keseluruhan (updated desc, total_count 244). Isi sampel: 678,947,903,499,865,831,830,821,803,802,734,724,695,664,661,611,566,544,516,498 (dibuat Jul-Nov 2026, hampir semua ditutup 2026-11-08). Untuk setiap issue dibaca semua komentar, timeline (assigned/unassigned/closed/cross-referenced), assignees saat ini, dan 18 PR cross-referenced termasuk author/merged/merged_by/body.",
+  "sampled_issue_numbers": [
+    678,
+    947,
+    903,
+    499,
+    865,
+    831,
+    830,
+    821,
+    803,
+    802,
+    734,
+    724,
+    695,
+    664,
+    661,
+    611,
+    566,
+    544,
+    516,
+    498
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominannya bukan klaim-penerima-PR-lalu-merge, melainkan tanpa assignment sama sekali: dalam 20 issue sampel tidak ada satu pun event ASSIGNED/UNASSIGNED di timeline dan semua assignees kosong saat dibaca, termasuk klaim eksplisit shriza1991 di #516 yang meminta ditugaskan tetapi tidak pernah ditugaskan. Orang luar umumnya langsung membuka PR tanpa komentar klaim (mis. #803, #734, #664 masing-masing dengan dua-tiga PR balapan dari orang berbeda), dan hampir semua PR eksternal itu berakhir closed unmerged. Satu-satunya PR yang merged dalam sampel adalah #575 karya Panniantong sendiri (author == merged_by) untuk #566, yaitu pekerjaan core/self-merge yang dikeluarkan dari hitungan klaim eksternal. Hampir semua issue sampel ditutup oleh Panniantong pada 2026-11-08 dalam post-1.6 backlog cleanup dengan state_reason mayoritas not_planned: penutupannya menyatakan jalur lama (cookie_extract, configure --from-browser, rookiepy/browser-cookie3, twitter-cli, docs update via main.zip) sudah dihapus di 1.6, masalahnya milik upstream (twitter-cli/OpenCLI), atau permintaan fiturnya memang tidak diterima. Pada jam yang sama banyak PR eksternal (#834, #822, #807, #760, #666, #653, #589, #717, #800, #795, dan lain-lain) juga ditutup unmerged, sehingga 'closed' di repo ini pada sampel ini terutama berarti dibersihkan maintainer, bukan diselesaikan oleh PR pengklaim.",
+  "how_take": {
+    "claim": "Hampir tidak ada mekanisme klaim. Komentar klaim yang benar-benar ada hanya dua pola: zzx04-cool di #830 menyatakan 'Working on this: add `agent-reach configure xueqiu-cookie`' lalu membuka PR #841, dan shriza1991 di #516 menulis \"Hi! I'd be happy to work on this issue if it's still available. Could you please assign it to me?\". Di luar itu kontributor eksternal membuka PR langsung tanpa komentar klaim sama sekali, dan beberapa issue bahkan tidak memicu PR apa pun.",
+    "assign": "Tidak ada assign dalam praktik sampel: 0 event ASSIGNED dan 0 UNASSIGNED pada timeline ke-20 issue, dan tidak ada assignee aktif pada issue mana pun. Permintaan assign shriza1991 di #516 tidak dijawab dengan assignment; maintainer hanya menjawab berbulan-bulan kemudian saat backlog cleanup bahwa masalahnya ada di adapter upstream OpenCLI. Tidak ditemukan bot assigner, perintah /assign, rotasi, atau tenggat dalam sampel.",
+    "pr": "PR eksternal dibuka langsung (sering balapan: #803 oleh BootstrapperSBL #806 dan kevin9327 #807; #734 oleh ChrisPrapas #760 dan veerendrakosuri #761; #664 oleh y4ho0 #666, LuckTerence #667, dan AICodeLion #794; #821 oleh reporter-nya sendiri pmgwee #822 dan yuyongyan29-dev #838), tetapi tidak satu pun yang merged. Kegagalan dominannya adalah PR ditutup unmerged oleh Panniantong pada 2026-11-08 karena targetnya sudah usang di 1.6 (jalur cookie/rookiepy, update via main.zip, skill lama) atau karena maintainer memilih rewrite sendiri, seperti #575 pada #566 yang merged sebagai self-merge core. PR #841 (zzx04-cool) dan #843 (pushkarsingh32) masih open/unmerged saat dibaca, yaitu PR menggantung, bukan keberhasilan.",
+    "close": "Penutupan didominasi satu orang: Panniantong menutup hampir semua issue dan PR sampel dalam sapuan 2026-11-08 (post-1.6 backlog cleanup, komentar penutup berulang 'Reviewed against current 1.6.1'), mayoritas dengan state_reason not_planned. Pengecualian #947 ditutup reporternya sendiri sebagai duplikat yang sudah fixed di main setelah ia sadar salah lapor. Karena itu closed di sini umumnya bukan berarti issue diselesaikan PR pengklaim; closed berarti dibersihkan, ditolak, dinyatakan sudah tidak berlaku di 1.6, atau dialihkan ke upstream."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "zzx04-cool",
+      "quote": "Working on this: add `agent-reach configure xueqiu-cookie`",
+      "issue_number": 830,
+      "issue_url": "https://github.com/Panniantong/Agent-Reach/issues/830",
+      "outcome": "Tidak pernah di-assign (tidak ada event ASSIGNED); PR #841 miliknya masih open dan unmerged saat dibaca, sedangkan issue #830 ditutup not_planned oleh Panniantong pada 2026-11-08 dengan alasan jalur configure/rookiepy sudah dihapus di 1.6, sehingga klaim ini menggantung/stuck, bukan merged."
+    },
+    {
+      "author_login": "shriza1991",
+      "quote": "Hi! I'd be happy to work on this issue if it's still available. Could you please assign it to me?",
+      "issue_number": 516,
+      "issue_url": "https://github.com/Panniantong/Agent-Reach/issues/516",
+      "outcome": "Permintaan assign tidak pernah dikabulkan (tidak ada event ASSIGNED, tidak ada PR dari pengklaim); issue ditutup not_planned oleh Panniantong pada 2026-11-08 dengan arahan bahwa permalink yang hilang adalah output adapter OpenCLI upstream, bukan patch Agent Reach."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu label/assignment: label beginner yang dicari semuanya 0 dan tidak ada assign dalam sampel, jadi periksa terhadap kode 1.6.1 saat ini lalu langsung siapkan PR yang terikat jelas ke satu issue (body PR eksternal yang dibaca memakai 'Fixes #N'/'Closes #N'); klaim komentar saja (seperti zzx04-cool atau shriza1991) tidak menghasilkan assignment maupun merge.",
+    "Sebelum menulis kode, verifikasi jalur yang ditarget masih ada di 1.6: maintainer menutup berbelas PR dalam sapuan 2026-11-08 karena menyasar cookie_extract, configure --from-browser, rookiepy/browser-cookie3, twitter-cli, atau update via main.zip yang sudah dihapus/diganti releases/latest dan agent-reach update; PR terhadap jalur usang berisiko ditutup unmerged tanpa review isi.",
+    "Pisahkan masalah upstream sejak awal: untuk kegagalan twitter-cli (#678) dan adapter OpenCLI Instagram/LinkedIn (#516, #821) maintainer secara eksplisit mengarahkan ke repo upstream (public-clis/twitter-cli, jackwener/opencli) atau melacaknya di issue terpisah seperti #550; PR Agent Reach untuk perilaku adapter upstream akan ditolak sebagai di luar cakupan.",
+    "Pecah laporan besar per platform/issue: pada #566 maintainer sendiri meminta sisa masalah adapter dipecah menjadi issue terpisah per platform agar mudah direproduksi, dan kriteria penerimaannya adalah 'mendapatkan konten substantif, bukan sekadar exit code 0' — sertakan bukti konten nyata itu, bukan hanya exit code.",
+    "Sertakan validasi gaya repo yang tampak pada PR sampel yang serius, misalnya `uv run --extra dev pytest -q` dan `uv run --extra dev ruff check agent_reach tests` (disebut di body PR #834), dan periksa apakah sudah ada PR balap lain untuk issue yang sama (#803/#734/#664 masing-masing menarik dua-tiga PR) sebelum mengirim versi kedua."
+  ],
+  "caveats": [
+    "Kepercayaan rendah: fallback sampel karena 0 issue berlabel beginner pada sembilan label yang dicari, jadi 20 issue terbaru closed keseluruhan didominasi sapuan backlog 2026-11-08 oleh Panniantong (komentar penutup berulang 'post-1.6 backlog cleanup'), bukan kohort newcomer normal; pola ini dapat berubah di luar jendela waktu sampel.",
+    "Label 'easy' mencapai rate-limit 403 dan baru mengembalikan 0 setelah retry dengan backoff; label-label lain langsung 0. Tetap dicatat sebagai tanpa hasil, bukan tanpa verifikasi.",
+    "Status core disimpulkan secara perilaku dari pola author/merged_by/closer (khususnya Panniantong sebagai owner yang menutup hampir semua issue/PR dan men-merge PR #575 miliknya sendiri); tidak ada endpoint collaborators yang dipakai untuk memverifikasi author_association secara sistematis.",
+    "Cross-reference lintas repo dikeluarkan sebagai bukti penyelesaian Agent Reach (mis. #678 merujuk issue/PR public-clis/twitter-cli dan #821 merujuk eukosh/shout#19); hanya PR di repo ini yang dinilai merged/unmerged.",
+    "Tidak ada successful_claims eksternal dalam sampel: satu-satunya PR merged (#575) adalah self-merge core Panniantong untuk #566 sehingga dikeluarkan; PR reporter-fix (#822 untuk #821 oleh pmgwee) dan semua PR balap lain closed unmerged, dan PR #841/#843 masih open saat dibaca."
+  ]
+}

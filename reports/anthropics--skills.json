@@ -1,0 +1,60 @@
+{
+  "version": 4,
+  "repo": "anthropics/skills",
+  "sample_scope": "Search API per label (repo:anthropics/skills is:issue is:closed, updated desc): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=tidak terverifikasi (403 berulang, retry habis), starter=0, help wanted=0; union labelled=0 (<8) sehingga fallback newest 20 closed overall (updated 2026-07-06T15:56:32Z sampai 2026-12-02T11:45:20Z). Per issue dibaca: issue body, semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan PR cross-referenced/disebut (2193, 312, plus 1666/1843/1851/1792 yang disebut di komentar penutup duplikat).",
+  "sampled_issue_numbers": [
+    2330,
+    2288,
+    2190,
+    2191,
+    434,
+    2101,
+    2089,
+    1867,
+    1866,
+    1166,
+    1620,
+    1507,
+    1480,
+    1470,
+    1466,
+    1413,
+    1403,
+    1402,
+    1380,
+    311
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominannya bukan klaim-beginner yang terverifikasi, melainkan kekosongan mekanisme ambil-issue: pada 20 closed terbaru (fallback karena closed berlabel beginner=0) tidak ada satu pun assignee, label, atau komentar MEMBER/OWNER/COLLABORATOR; hampir semua issue ditutup sendiri oleh reporternya (2330, 2288, 434, 2101, 2089, 1470, 1413, 1402, 1413, dan seterusnya), sering dalam hitungan menit dan tanpa PR. Klaim eksplisit satu-satunya dari non-reporter adalah Ethereal49 di #2190 ('Taking this. `_kill_port` should not signal a process it cannot prove belongs to the viewer.'), tetapi tidak ada ASSIGNED, tidak ada PR dari penulis itu di repo ini (Search author=0 setelah retry 403), dan issue ditutup reporter 33 menit kemudian tanpa komentar penutup—klaim itu gagal membuahi PR apa pun di sampel. PR eksternal yang nyata justru diam (silent) dan macet: pei711 membuka #2193 (Fixes #2191) tiga menit setelah reporter menutup #2191, dan PR itu masih open/unmerged saat diambil; tiga PR terpisah untuk cacat /Opt yang sama (#1666, #1843, #1851, dirujuk dari penutupan duplikat #1867) juga semuanya masih open, dan fix #1792 untuk #1866 pun open. Reporter-fix #312 untuk issue-nya sendiri #311 ditutup unmerged dan issue-nya ditutup reporter lima bulan kemudian. Jadi 'closed' di repo ini di sampel ini mayoritas berarti self-closed/duplikat/spam, bukan resolved-by-merge; tidak ada successful claim->own-merged-PR yang bisa diverifikasi.",
+  "how_take": {
+    "claim": "Tidak ada jalur klaim beginner terlabel: closed berlabel beginner semuanya 0. Satu-satunya klaim semantik non-reporter adalah komentar 'Taking this...' Ethereal49 di #2190 lengkap dengan rencana fix+test, tetapi klaim itu tidak menghasilkan assign maupun PR (Search PR author:Ethereal49=0) dan issue ditutup reporter tak lama kemudian—klaim teks saja tidak mengunci pekerjaan apa pun di sampel ini.",
+    "assign": "Tidak terjadi assign sama sekali di sampel: semua 20 issue assignees=[], tidak ada event ASSIGNED di timeline mana pun, dan tidak ada maintainer/bot yang menugaskan siapa pun. Repo memang punya label 'good first issue' dan 'help wanted' (terverifikasi dari daftar label repo), tetapi tidak satu pun issue sampel yang memakainya dan closed berlabel itu 0.",
+    "pr": "PR berjalan tanpa assign dan sering tanpa klaim: pei711 membuka PR #2193 untuk #2191 secara diam-diam (sudah ditutup reporter sebelum PR muncul) dan PR itu stuck open; untuk defek /Opt yang sama ada tiga PR bersamaan yang semuanya open (#1666 oleh AbhiPra24, #1843/#1851 oleh TINGyu123644) sementara issue kanonis #1469 masih open; reporter-fix #312 (svobom57 untuk #311) closed unmerged. Tidak ada PR eksternal merged di sampel, jadi race/stuck—bukan first-mergeable-wins yang terlayani maintainer—adalah pola PR yang teramati.",
+    "close": "Penutup dominan adalah reporter sendiri: self-close dalam hitungan menit/jam (2330, 2288, 2101, 2089, 1507, 1480, 1470, 1413, 1403, 1402), self-close sebagai duplikat dengan menunjuk issue kanonis yang masih open (#1867->#1469, #1866->#1770, #1620->#1021), atau reporter menutup setelah 9 bulan karena tidak aktif (#434). Closed karena itu bukan bukti resolved: issue kanonis #1469/#1770/#1021 masih open dan PR-PR terkait masih open unmerged."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "Ethereal49",
+      "quote": "Taking this. `_kill_port` should not signal a process it cannot prove belongs to the viewer.",
+      "issue_number": 2190,
+      "issue_url": "https://github.com/anthropics/skills/issues/2190",
+      "outcome": "Klaim 'Taking this' tanpa assign dan tanpa PR: Search PR author:Ethereal49 di repo ini=0 setelah retry 403; issue ditutup reporter junpei-8 pada 2026-11-12T02:15:13Z (sekitar 33 menit setelah klaim) tanpa komentar penutup dan tanpa cross-reference PR di repo ini, sehingga klaim tidak berujung merged PR."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu label/assign: closed berlabel beginner=0 dan tidak ada assignee di sampel, jadi tulis klaim spesifik di issue (file/fungsi + rencana fix + test regresi, seperti klaim Ethereal49 di #2190)—tetapi anggap klaim itu tidak mengunci apa pun dan langsung buktikan dengan PR.",
+    "Buka PR dengan 'Fixes #N' dan bukti reproduksi terverifikasi (commit yang diverifikasi, hasil repro, unittest stdlib) seperti PR diam pei711 #2193, karena tidak ada assign yang akan menahan issue untukmu; PR seperti itu pun bisa stuck open, jadi pantau PR sampai merged, jangan anggap issue closed oleh reporter berarti selesai.",
+    "Sebelum filing atau PR, cek issue kanonis yang masih open untuk defek yang sama (#1469 untuk /Opt pdf, #1770 untuk docx accept_changes, #1021 untuk with_server shell=True): #1867/#1866/#1620 semuanya ditutup sendiri sebagai duplikat, dan tiga PR untuk /Opt (#1666/#1843/#1851) masih balapan open—PR ke kanonis yang benar, bukan duplikat baru.",
+    "Jangan mengirim dump konten/skill asing sebagai issue: banyak issue sampel (1507, 1480, 2101, 2089) adalah tempelan yang ditutup sendiri dalam menit-menit; issue teknis yang substantif (#2190/#2191/#1866/#1867) yang punya jalur dibaca orang.",
+    "Mengingat reporter rutin menutup issue-nya sendiri sebagai duplikat/self-close, sebutkan dengan jelas di PR apakah PR-mu menargetkan issue kanonis yang masih open—penutupan duplikat tidak menutup PR, dan PR open yang baik adalah satu-satunya bukti kerja yang tersisa di sampel ini."
+  ],
+  "caveats": [
+    "Fallback penuh: union closed berlabel beginner=0 (<8), sehingga sampel adalah newest 20 closed overall—skew berat ke issue spam/dump/self-close reporter (updated desc 2026-07-06 s.d. 2026-12-02), bukan kohort beginner yang bersih; confidence low.",
+    "Label first-timers-only tidak terverifikasi: Search 403 (secondary rate limit) pada semua retry berpacing 2.2s; label lain kembali 0 secara eksplisit. Daftar label repo memang memuat 'good first issue' dan 'help wanted', tetapi closed berlabel tersebut 0.",
+    "Status core disimpulkan secara perilaku dari author_association (semua NONE pada issue/komentar sampel) dan tidak adanya event assign/merge maintainer; endpoint collaborators tidak dipakai.",
+    "Cross-reference lintas-repo dikeluarkan sebagai bukti (aidenlx/zotlit-repo#62 untuk #2190; github-actions[bot] digest o11y-dev/opentelemetry-skill#91): hanya PR di anthropics/skills yang dihitung.",
+    "PR disebut dengan nomor singkat di komentar penutup (#1666/#1843/#1851/#1792) diambil terpisah dan semuanya open/unmerged saat pengambilan; PR #2193 dan #312 tidak merged.",
+    "Search PR author:Ethereal49 sempat 403 dua kali lalu berhasil 0 pada retry berikutnya; hasil 0 itu yang dipakai, dengan caveat sensitivitas rate-limit bersama."
+  ]
+}

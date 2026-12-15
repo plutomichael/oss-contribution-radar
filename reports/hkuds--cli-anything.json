@@ -1,0 +1,82 @@
+{
+  "version": 4,
+  "repo": "HKUDS/CLI-Anything",
+  "sample_scope": "Fallback sample: per-label Search API (closed, updated desc) for good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0 (label 'easy' and 'help wanted' returned 403 secondary-limit retries then 0 on retry). Repo label list verified via API: cli-anything-hub, cli-anything-skill, community-contrib-CLI, documentation, existing-cli-fix, github-actions, new-cli — no beginner-label variants exist. Union labelled = 0 (<8), so newest 20 closed overall sampled (Search total_count 84): 20,527,494,418,407,405,404,437,436,384,401,328,343,412,330,340,327,361,331,141. Per issue read all comments, ASSIGNED/CLOSED/CROSS_REFERENCED timeline, assignees, and every cross-referenced PR (author/merged/merged_by/body). Updated range in sample skews to batch merges 2026-06-08 to 2026-08-21 plus older no-activity closures.",
+  "sampled_issue_numbers": [
+    20,
+    527,
+    494,
+    418,
+    407,
+    405,
+    404,
+    437,
+    436,
+    384,
+    401,
+    328,
+    343,
+    412,
+    330,
+    340,
+    327,
+    361,
+    331,
+    141
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominannya bukan klaim melainkan PR-first tanpa assign sama sekali: dalam 20 issue tertutup terbaru ini tidak ada satu pun event ASSIGNED/UNASSIGNED dan tidak ada satu pun komentar klaim dari kontributor eksternal; semua issue berakhir tanpa assignee. Sebagian besar perbaikan adalah reporter-fix yang dibuat beberapa menit setelah issue dibuka — misalnya pwdh2026 membuka #418 lalu PR #419 satu menit kemudian, richardhxwang #412/PR #413 dalam sekitar satu menit, Liuyaguangzz #331/PR #332 dalam delapan menit, dan clydeRbuegel #437/#436 dengan PR #439/#438/#440 — lalu di-merge oleh maintainer yuh-yang (15 dari 21 event close dan semua merge dalam sampel berasal darinya; tidak ada self-merge author==mergedBy). Ketika reporter tidak memperbaiki sendiri, orang lain langsung membuka PR yang bersaing tanpa koordinasi klaim: pengpengyi92 memenangkan #407/#404, er-s-an #405, arthurpanhku #401, Phoenix0531-sudo #343, dan cat0825 #330/#328/#340/#327, sementara PR duplikat yang kalah ditutup tanpa merge (verid1squo #357, hydraxman #393, SleepyOldOrbs #408). Issue tanpa PR yang hidup ditutup oleh maintainer/collaborator dengan alasan tidak ada aktivitas (#20 dan #141 oleh omerarslan0), dilaporkan tidak_planned oleh autornya sendiri (#527), atau ditutup sendiri oleh pelapor karena disuperseded (#494). Gerbang sebenarnya di repo ini adalah kecepatan dan kelengkapan PR pertama yang bisa di-merge oleh yuh-yang secara batch, bukan reservasi issue.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang dipakai: tidak ditemukan komentar 'saya ambil/assign saya' dari kontributor eksternal di sampel, dan tidak ada bot assign. Kontributor langsung membuka PR yang merujuk issue — sering menit-menit setelah issue dibuat oleh dirinya sendiri atau orang lain. Contoh: untuk #405, pelapor SleepyOldOrbs tidak mengklaimnya; er-s-an langsung membuka PR #442 yang kemudian di-merge. Outcomenya: yang menang adalah PR yang merged lebih dulu, bukan komentar pertama.",
+    "assign": "Tidak ada assignment sama sekali dalam sampel: nol event assigned/unassigned di timeline ke-20 issue, assignees selalu kosong, dan tidak ada maintainer yang menawarkan assignment atau menolaknya secara eksplisit. Label yang ada hanya documentation/existing-cli-fix/new-cli/community-contrib-CLI dari daftar label repo; tidak ada label beginner/help-wanted yang bisa menjadi sinyal alokasi. Jadi siapa pun tidak perlu (dan tidak bisa mengandalkan) ditunjuk — PR-lah reservasi efektifnya.",
+    "pr": "PR dibuka tanpa menunggu assign, biasanya dengan 'Fixes #N' di body, dan di-merge satu per satu dalam batch oleh yuh-yang (merge dan close issue terjadi di detik yang sama, misalnya PR #419/#418, #413/#412, #332/#331, #442/#405). Kegagalan utamanya adalah balapan duplikat: PR kedua yang isinya setara ditutup unmerged — verid1squo #357 kalah dari cat0825 #399/#381, hydraxman #393 kalah dari asahikiko #385 untuk #384, dan SleepyOldOrbs #408 (fix blender/gimp Windows) ditutup unmerged pada 2026-09-22 setelah fix #343 dimenangkan Phoenix0531-sudo #390. PR #528 BrUn3y untuk usul katalog #527 juga ditutup unmerged di menit yang sama dan issue-nya ditutup not_planned oleh autornya sendiri.",
+    "close": "Penutupan didominasi maintainer yuh-yang tepat saat PR-nya di-merge (issue mencapai completed karena merge itu), ditambah omerarslan0 (COLLABORATOR) yang menutup issue tanpa aktivitas dengan komentar 'Closing — no activity. Feel free to reopen if still relevant.' pada #20 dan #141 — #141 sempat di-reopen oleh yuh-yang lalu ditutup lagi setelah PR harness Calibre #223 yang sudah merged disebut sebagai resolusi. Sisanya adalah penutupan oleh pelapor sendiri: ackalker menutup #494 dengan 'Superseded by #495', kqdssheng menutup #361 sendiri, dan BrUn3y menutup #527 sebagai not_planned. Artinya 'closed' tidak selalu berarti fixed: bedakan completed-by-merge vs no-activity/not_planned/superseded."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "BrUn3y",
+      "quote": "Adds the official **IBM Bob Shell** to `public_registry.json`, making it discoverable and installable through CLI-Hub.",
+      "issue_number": 527,
+      "issue_url": "https://github.com/HKUDS/CLI-Anything/issues/527",
+      "outcome": "PR body (no claim comment on issue): PR #528 closed unmerged the same minute; issue #527 closed not_planned by the author himself — reporter-fix withdrawn, not merged."
+    },
+    {
+      "author_login": "verid1squo",
+      "quote": "Update HARNESS.md command table to accurately describe the 3-call/4-call split-and-check sequences for `fs ls`, `fs cat`, `fs grep`, `act click`, and `act type`",
+      "issue_number": 328,
+      "issue_url": "https://github.com/HKUDS/CLI-Anything/issues/328",
+      "outcome": "PR body (no claim comment): PR #357 closed unmerged 2026-07-09; #328 and sibling #340 were instead resolved by cat0825's PR #399/#381 — duplicate-PR race loser."
+    },
+    {
+      "author_login": "hydraxman",
+      "quote": "Use the plain `input()` REPL path when stdin or stdout is redirected instead of constructing a prompt-toolkit session that requires an interactive Windows",
+      "issue_number": 384,
+      "issue_url": "https://github.com/HKUDS/CLI-Anything/issues/384",
+      "outcome": "PR body (no claim comment): PR #393 closed unmerged; #384 was resolved by reporter asahikiko's own PR #385, merged by yuh-yang — duplicate lost the race."
+    },
+    {
+      "author_login": "SleepyOldOrbs",
+      "quote": "Two independent fixes for harnesses that cannot render at all on Windows. Both were found by using the harnesses rather than by running their test suites",
+      "issue_number": 343,
+      "issue_url": "https://github.com/HKUDS/CLI-Anything/issues/343",
+      "outcome": "PR body (comment on #343 was reproduction evidence, not a claim): PR #408 closed unmerged 2026-09-22; #343 was resolved by Phoenix0531-sudo PR #390 — stuck/superseded PR, also cross-referenced on #401/#404/#405/#407 without winning any of them."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign atau berkomentar klaim — tidak ada yang meng-assign di repo ini; langsung buka PR untuk issue yang ditargetkan, idealnya dengan 'Fixes #N' di body seperti PR #419 (untuk #418) dan PR #413 (untuk #412).",
+    "Jika baru menemukan bug-nya, buat issue dan PR-nya berurutan dalam sesi yang sama seperti pola reporter-fix yang menang (#418→#419 dalam 1 menit, #412→#413, #331→#332); sertakan repro konkret (perintah CLI, output error) seperti format issue #437/#407 agar maintainer bisa memverifikasi tanpa memburu konteks.",
+    "Jalankan dan sebutkan hasil test harness spesifik yang disentuh di PR (mis. pytest path per-harness seperti PR #442/#398), karena merge dilakukan maintainer secara batch berdasarkan kesiapan PR, bukan berdasarkan siapa yang lebih dulu berkomentar.",
+    "Periksa PR terbuka lain untuk issue yang sama sebelum bekerja: balapan duplikat adalah mode gagal utama (#357, #393, #408 kalah), jadi PR kedua sebaiknya memperjelas perbedaan atau mengkoordinasikan di PR yang sudah ada daripada membuka fix paralel yang sama.",
+    "Untuk usul katalog/wishlist baru (label varian seperti #527 IBM Bob Shell), sadari risikonya ditutup not_planned oleh maintainer/pelapor; buktikan dulu kelayakan entri registry-nya di PR yang sama dan siap menerima penutupan tanpa merge.",
+    "Pantau issue tanpa PR: omerarslan0 menutup yang tidak aktif dengan 'Closing — no activity' (#20, #141) — jika issue lama dibuka kembali, rujuk PR/harness yang sudah merged (#223 untuk #141) agar tidak ditutup lagi sebagai basi."
+  ],
+  "caveats": [
+    "Sampel fallback: tidak ada label beginner sama sekali di repo (daftar label API hanya 7 label non-beginner), jadi 20 issue adalah newest closed overall, bukan kohort beginner; confidence low.",
+    "Label 'easy' dan 'help wanted' sempat 403 (secondary rate limit) dan baru terkonfirmasi 0 setelah retry dengan backoff; label lain langsung 0.",
+    "Skew waktu: sampel didominasi batch merge yuh-yang 2026-08-03 dan 2026-08-21 serta beberapa closure lama; pola PR-first ini mungkin tidak mewakili periode lain repo.",
+    "Tidak ada komentar klaim eksternal sama sekali sehingga successful_claims sengaja kosong — pemenang PR yang silent (terutama reporter-fix) dicatat di narrative/how_take, bukan dihitung sebagai klaim; semua quote failed_claims adalah verbatim dari PR body (bukan komentar issue) dan outcome menjelaskan hal itu.",
+    "Cross-reference lintas-issue berisik: PR #408 SleepyOldOrbs muncul di #404/#405/#407/#401/#343 meski hanya relevan sebagian, dan timeline #328/#340 memuat PR #1/#308 yang sudah lama tidak terkait langsung; penilaian didasarkan pada PR yang benar-benar 'Fixes #N'/di-merge untuk issue tersebut.",
+    "Status core disimpulkan secara perilaku dari author_association (yuh-yang sebagai merger/closer dominan, omerarslan0 COLLABORATOR); tidak ada self-merge (author==mergedBy) pada PR merged dalam sampel."
+  ]
+}

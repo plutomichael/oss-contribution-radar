@@ -1,0 +1,143 @@
+{
+  "version": 4,
+  "repo": "react/react",
+  "sample_scope": "Search API per label is:issue is:closed sort updated desc, pace 2.2s retry 403: 'good first issue' total_count=38; good-first-issue=0, beginner-friendly=0, beginner=0 (setelah retry 403), easy=0, easy pickings=0 (setelah retry 403), first-timers-only=0, starter=0, help wanted=0. Union 30 item per_page=30, diambil 20 terbaru berdasarkan updated_at (2024-11-18 s.d. 2020-07-15, issue dibuat 2017-2024). Tidak fallback karena union >=8. Per issue dibaca semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan semua PR cross-referenced di repo react/react (32 PR diverifikasi via pulls API); referensi PR lintas-repo dieksklusi dari hitungan.",
+  "sampled_issue_numbers": [
+    31331,
+    29674,
+    11949,
+    10085,
+    20700,
+    26352,
+    20117,
+    25228,
+    20756,
+    20454,
+    11827,
+    22323,
+    21718,
+    20997,
+    20061,
+    20075,
+    19545,
+    19362,
+    19402,
+    19338
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominannya bukan assignment GitHub, melainkan klaim informal di komentar lalu balapan PR yang dimenangkan PR pertama yang dapat digabung atau diambil alih core. Hampir semua issue sampel tidak pernah memiliki assignee eksternal: event ASSIGNED hanya muncul untuk reporter sendiri (bvaughn menugaskan Sinsstranger pada #20117 yang justru tidak mengerjakan fix, lalu AceTheCreator yang mengerjakan; bvaughn menugaskan lalu pada hari berikutnya mencabut tugas reporter thany pada #21718 sebelum core mengerjakan sendiri; github-actions[bot] sempat menugaskan reporter yanlingwang23 pada #26352 lalu langsung unassign/reopen). Klaim yang berhasil biasanya mendapat persetujuan lisan singkat seperti 'sure, give it a try!' (josephsavona #29674), 'please feel free' (bvaughn #20061 dan #20117) atau 'it's yours!' (sophiebits #11949), tetapi persetujuan itu tidak mencegah kegagalan: PR hieudo-dev #29758, benbraou #12023, sompylasar #12063/#13602, amensum #20790 dan DanielJDupont #19407 semuanya tidak digabung. Sebaliknya core sering mengambil alih atau menggabungkan sendiri (josephsavona #29917, gaearon #20834/#20906 untuk #20756, bvaughn untuk #21718/#22323) sehingga issue tertutup tanpa PR eksternal terpilih. Ada juga pemenang PR yang diam tanpa klaim sebelumnya, misalnya TrickyPi pada #29674 (PR #29705 digabung josephsavona), subbu963 pada #31331 (PR #31561 digabung poteto padahal piotrski yang sempat menyanggupi), itskolli pada #25228 dan sytranvn pada #20075; pemenang diam ini dicatat dalam narasi, bukan sebagai klaim berhasil. Reporter-fixes juga muncul dan tidak dihitung sebagai klaim eksternal: RobiFerentz melaporkan lalu memperbaiki #19362 (PR #19412 olehnya, digabung rickhanlonii) dan hecerinc melaporkan lalu memperbaiki #20997 (PR #21004). Penutupan issue tidak selalu berarti resolusi oleh pengklaim: #11949 ditutup karena konteks CircleCI hilang, #11827 ditutup reporter karena tidak lagi tereproduksi, #20700 ditutup dengan rekomendasi pola lain, dan #10085 ditutup karena solusi datang lewat jalur core lain.",
+  "how_take": {
+    "claim": "Klaim dilakukan dengan komentar sukarela di thread issue, bukan perintah bot atau tombol assign. Contoh yang berhasil: harrygz889 menulis minatnya pada #26352, pfongkye meminta izin dan petunjuk awal pada #19545, AceTheCreator bertanya siapa yang sedang mengerjakan pada #20117 lalu mrfambo mundur setelah AceTheCreator menyatakan sedang bekerja. Pada #29674 dua orang lain (KernelPanic2id, PRANJALI-SANKPAL) dan kmr-ankitt bahkan meminta ikut setelah PR sudah beredar, menunjukkan klaim di komentar tidak mengunci issue.",
+    "assign": "Tidak ada sistem assignment untuk kontributor eksternal dalam sampel ini. Maintainer tidak memakai assignee GitHub sebagai gerbang: persetujuan bersifat lisan di komentar ('sure, give it a try!', 'please feel free', 'anyone can take this issue, I'll review the first PR' dari rickhanlonii pada #20756). Satu-satunya ASSIGNED yang terlihat justru untuk reporter (#20117 ke Sinsstranger yang tidak menjadi pengfix, #21718 ke thany lalu dicabut bvaughn keesokan harinya) dan satu assignment bot sesaat oleh github-actions[bot] pada #26352 yang langsung di-unassign. Jadi field assignee tidak dapat dipakai sebagai sinyal siapa yang memegang issue.",
+    "pr": "PR adalah gerbang sebenarnya dan ini balapan: pengklaim dapat kalah oleh PR diam dari orang lain (#29674: TrickyPi menggabung sebagian padahal hieudo-dev yang diklaim; #31331: subbu963 menggabung padahal piotrski yang menyanggupi poteto), oleh pengambilan alih core setelah PR eksternal macet (amensum #20790 digantikan gaearon; sompylasar #12063/#13602 ditinggalkan setelah review core), atau oleh PR yang tidak pernah digabung sama sekali (benbraou #12023, chrisdieckhaus #11986). PR yang berhasil umumnya kecil, terikat jelas ke issue, dan pengirimnya aktif menanggapi review/CI (recurx berdiskusi soal pesannya dengan bvaughn sebelum PR #20078 digabung; AceTheCreator dan mrfambo berkoordinasi siapa yang mundur pada #20117).",
+    "close": "Issue ditutup oleh merger yang sama (bvaughn, poteto, josephsavona) ketika PR digabung, tetapi banyak penutupan bukan penerimaan PR pengklaim: kassens menutup #11949 karena migrasi dari CircleCI, gaearon menutup #20700 dengan rekomendasi pola komponen terpisah, gaearon menutup #19402 karena fix sudah ada di PR #18881, reporter YellowKirby menutup #11827 karena tidak lagi tereproduksi, dan bvaughn menutup #20061 berbulan-bulan setelah PR recurx digabung dengan pernyataan keadaan fitur sudah dianggap baik. Karena itu 'closed' tidak boleh dibaca sebagai 'masalah pengklaim selesai' tanpa memeriksa PR yang digabung dan komentar penutup."
+  },
+  "successful_claims": [
+    {
+      "author_login": "harrygz889",
+      "quote": "Hi! I'm interested in working on this as a first contribution.",
+      "issue_number": 26352,
+      "issue_url": "https://github.com/react/react/issues/26352",
+      "pr_number": 26543,
+      "pr_url": "https://github.com/react/react/pull/26543"
+    },
+    {
+      "author_login": "AceTheCreator",
+      "quote": "Is anybody working on this issue? I will love to take it.",
+      "issue_number": 20117,
+      "issue_url": "https://github.com/react/react/issues/20117",
+      "pr_number": 20208,
+      "pr_url": "https://github.com/react/react/pull/20208"
+    },
+    {
+      "author_login": "jaiwanth-v",
+      "quote": "Hi @mdaj06, are you working on this? If not, I'd like to take this issue.",
+      "issue_number": 20454,
+      "issue_url": "https://github.com/react/react/issues/20454",
+      "pr_number": 20496,
+      "pr_url": "https://github.com/react/react/pull/20496"
+    },
+    {
+      "author_login": "recurx",
+      "quote": "Hey @NickHeiner ! If you have not started, can I give it a try?",
+      "issue_number": 20061,
+      "issue_url": "https://github.com/react/react/issues/20061",
+      "pr_number": 20078,
+      "pr_url": "https://github.com/react/react/pull/20078"
+    },
+    {
+      "author_login": "pfongkye",
+      "quote": "I would like to work on this issue. If it's ok, any pointer to where to start will be welcomed.",
+      "issue_number": 19545,
+      "issue_url": "https://github.com/react/react/issues/19545",
+      "pr_number": 19584,
+      "pr_url": "https://github.com/react/react/pull/19584"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "hieudo-dev",
+      "quote": "Hi everyone! I'd love to give this one a try if it's not assigned already",
+      "issue_number": 29674,
+      "issue_url": "https://github.com/react/react/issues/29674",
+      "outcome": "PR #29758 tidak pernah digabung; TrickyPi #29705 digabung sebagian lalu core josephsavona menyelesaikan sisanya lewat PR #29917 (author=merged_by) dan menutup issue."
+    },
+    {
+      "author_login": "benbraou",
+      "quote": "I would like to work on this issue! (this will be my first contribution)",
+      "issue_number": 11949,
+      "issue_url": "https://github.com/react/react/issues/11949",
+      "outcome": "PR #12023 tidak digabung; issue tetap terbuka enam tahun lalu ditutup kassens pada 2024-04-10 karena React berpindah dari CircleCI ('no longer applies'), bukan karena PR-nya diterima."
+    },
+    {
+      "author_login": "sompylasar",
+      "quote": "@gaearon Hi, I'd like to take a stab at this.",
+      "issue_number": 10085,
+      "issue_url": "https://github.com/react/react/issues/10085",
+      "outcome": "PR #12063 dan #13602 tidak digabung; gaearon menutup issue pada 2020 karena component stacks hydration ditambahkan lewat jalur lain, pendekatan PR ditinggalkan setelah core review."
+    },
+    {
+      "author_login": "sasankamowli",
+      "quote": "Hi, I am interested in fixing this issue.",
+      "issue_number": 20700,
+      "issue_url": "https://github.com/react/react/issues/20700",
+      "outcome": "Tidak ada PR dari pengklaim yang digabung; PR lain amjadorfali #27900 juga tidak digabung dan gaearon menutup issue 2024-01-31 dengan merekomendasikan cara lain/definisi komponen terpisah."
+    },
+    {
+      "author_login": "amensum",
+      "quote": "Can I take this issue for try to fix it and send PR?",
+      "issue_number": 20756,
+      "issue_url": "https://github.com/react/react/issues/20756",
+      "outcome": "PR #20790 tidak digabung; gaearon mengambil alih dengan PR #20834 lalu #20906 (kedua core) dan menutup issue."
+    },
+    {
+      "author_login": "chrisdieckhaus",
+      "quote": "I'd be interested in taking a stab at this.",
+      "issue_number": 11827,
+      "issue_url": "https://github.com/react/react/issues/11827",
+      "outcome": "PR #11986 (dan PR FermiDirak #13473 sesudahnya) tidak digabung; reporter YellowKirby menutup issue 2021-04-30 karena tidak lagi dapat direproduksi di Chrome."
+    },
+    {
+      "author_login": "DanielJDupont",
+      "quote": "I would like to work on it as my first issue, if that is possible.",
+      "issue_number": 19402,
+      "issue_url": "https://github.com/react/react/issues/19402",
+      "outcome": "PR #19407 tidak digabung; gaearon menutup issue karena hint pesan yang relevan sudah ditambahkan lewat PR #18881 dan belum sampai ke Create React App."
+    }
+  ],
+  "steps": [
+    "Klaim dengan komentar singkat di thread issue dan tunggu balasan maintainer yang eksplisit (mis. josephsavona/bvaughn/sophiebits), tetapi jangan mengandalkan assignee GitHub: dalam sampel assignee hampir selalu reporter/core atau dicabut, bukan kontributor eksternal.",
+    "Buka PR yang kecil dan terikat langsung ke nomor issue segera setelah klaim, karena balapan PR diam adalah mode kegagalan utama (#29674 TrickyPi menang atas pengklaim hieudo-dev; #31331 subbu963 menang atas piotrski yang menyanggupi) dan maintainer menyatakan akan me-review PR pertama (#20756).",
+    "Jika pengklaim lain muncul, selesaikan siapa yang mundur di thread seperti AceTheCreator/mrfambo pada #20117; klaim ganda tanpa koordinasi terbukti berakhir dengan PR tak tergabung (#29674, #10085).",
+    "Untuk issue DevTools, sertakan informasi lingkungan reproduksi yang diminta maintainer (browser/OS/versi ekstensi, seperti yang diminta bvaughn pada #21718 sebelum ia mencabut assignment reporter dan mengerjakan sendiri) dan harapkan bvaughn/lunaruan/mondaychen sebagai merger, bukan assignee.",
+    "Jangan berhenti saat issue tertutup: periksa apakah penutupan karena PR-mu digabung atau karena alasan lain seperti sudah tidak berlaku (#11949 CircleCI), sudah diperbaiki jalur lain (#19402 PR #18881), atau tidak lagi tereproduksi (#11827), karena ketiganya menutup klaim tanpa menerima PR pengklaim."
+  ],
+  "caveats": [
+    "API repos/react/react mengembalikan full_name 'react/react' (200, tanpa redirect) sehingga repo dianalisis apa adanya; URL lama facebook/react pada komentar/timeline historis menunjuk nomor issue/PR yang sama dan tidak diperlakukan sebagai repo berbeda.",
+    "Sampel sangat historis dan miring ke pembaruan lama (updated 2020-07-15 s.d. 2024-11-18; tidak ada label 'good first issue' tertutup yang lebih baru dalam 30 pertama): pola assignment bisa sudah berubah sejak sampel terbaru 2024.",
+    "Label beginner dan easy pickings sempat mengembalikan HTTP 403 (secondary rate limit) dan hanya pulih menjadi 0 setelah retry berjenjang; label lain 0 tanpa error. Union didominasi satu label 'good first issue'.",
+    "Timeline banyak berisi referensi PR lintas-repo (mis. coderabbitai[bot] pada 2026, PR handoff ke Handsontable/Jest) yang dieksklusi sebagai bukti dari repo ini; hanya PR ber-URL react/react yang diverifikasi via pulls API.",
+    "Core status diambil dari author_association MEMBER/COLLABORATOR pada komentar dan perilaku merger/closer yang berulang; endpoint collaborators tidak dipakai.",
+    "Pemenang PR diam (TrickyPi #29705, subbu963 #31561, itskolli #25257, sytranvn #20079) dan reporter-fixes (RobiFerentz #19362, hecerinc #20997, upaya digicide #19339) sengaja tidak dimasukkan ke successful_claims agar tidak mengarang klaim yang tidak tertulis."
+  ]
+}

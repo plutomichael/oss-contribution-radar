@@ -1,0 +1,70 @@
+{
+  "version": 4,
+  "repo": "ChatGPTNextWeb/NextChat",
+  "sample_scope": "Search API per-label (closed, updated desc, 2.2s pace, 403 retry): good first issue=10, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=23; union 28, no fallback, newest 20 sampled (updated 2023-04-12 to 2024-12-23): [5909,5724,5387,5574,5502,5216,5079,5231,5145,5034,5032,3923,4555,2247,2297,1598,239,928,156,680]. Per issue read all comments, ASSIGNED/CLOSED/CROSS_REFERENCED timeline, assignees, cross-referenced PRs plus PRs mentioned in prose (5040, 5974, 5815, 1604 verified merged/author/merger).",
+  "sampled_issue_numbers": [5909, 5724, 5387, 5574, 5502, 5216, 5079, 5231, 5145, 5034, 5032, 3923, 4555, 2247, 2297, 1598, 239, 928, 156, 680],
+  "confidence": "medium",
+  "narrative": "Pola dominan dalam 20 issue berlabel ini bukan claim sukarela lalu assign, melainkan dua jalur: (1) maintainer Dogtiti menugaskan orang yang sama berulang kali — mayfwl di #5216, #5079, #5231, #5145 (Agustus 2024) dan DDMeaqua di #5574 — tanpa komentar claim dari assignee di issue; mayfwl membuka banyak PR, sebagian besar ditutup tanpa merge (#5200, #5206, #5208, #5209, #5213) sebelum satu PR akhirnya di-merge Dogtiti/lloydzhou (#5235, #5219, #5233, #5218), sedangkan DDMeaqua di #5574 tidak menghasilkan PR sama sekali dan issue ditutup lloydzhou. (2) Jalur PR-first tanpa assign: kontributor langsung membuka PR lalu mengumumkan link-nya di issue dan menandai maintainer — consistent-k di #5032 menandai Dogtiti dengan PR #5040 yang kemudian di-merge Dogtiti, shirok1 di #2247 mengumumkan PR #3711 ke Yidadaa yang di-merge fred-bf — serta pemenang diam yang hanya terlihat dari cross-reference timeline tanpa komentar claim (DDMeaqua #5034/PR #5041, LovelyGuYiMeng #5724/PR #5815) yang sengaja tidak dihitung sebagai successful claim. Sebagian besar issue lain ditutup core/contributor inti (lloydzhou, Dogtiti, Yidadaa, fred-bf, Leizhenpeng) sebagai penjelasan, pengalihan ke issue induk (#3923 ke #4030), atau self-merge core (#5909/PR #5974 oleh Leizhenpeng, MEMBER, merged oleh dirinya sendiri) sehingga dikeluarkan dari hitungan klaim eksternal. Bot Issues-translate-bot menerjemahkan hampir setiap issue berbahasa Mandarin dan nextchat-manager[bot] mengingatkan template, tetapi tidak ada bot assign/claim. Klaim yang gagal nyata: m3360202 mengaku sudah selesai di #3923 tanpa PR yang muncul, Why-SVIP berjanji meneliti di #5387 tanpa PR, dan sunao1985 menerima ajakan PR di #156 tanpa PR yang ter-cross-reference.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim sukarela yang teramati (mis. komentar 'saya ambil' sebelum bekerja). Yang ada adalah pengumuman pasca-PR oleh penulisnya sendiri: consistent-k menulis telah menyelesaikan issue dan meminta Dogtiti memeriksa PR #5040 di #5032, dan shirok1 mengumumkan PR #3711 kepada Yidadaa di #2247. Keduanya dihitung di bawah sebagai successful_claims karena penulis secara eksplisit menautkan dirinya ke PR di issue, tetapi bukan klaim pra-kerja. Sebaliknya m3360202 (#3923), Why-SVIP (#5387) dan sunao1985 (#156) menyatakan niat/selesai tanpa PR yang mendarat.",
+    "assign": "Assign dilakukan manusia, bukan bot, dan terkonsentrasi: Dogtiti meng-assign mayfwl pada #5216 (2024-08-08), #5079 (2024-08-05), #5231 (2024-08-08), #5145 (2024-08-05) serta DDMeaqua pada #5574 (2024-10-09). Tidak ditemukan komentar claim dari para assignee tersebut di issue; mayfwl langsung muncul sebagai penulis banyak PR. Pada 16 issue sampel lainnya tidak ada ASSIGNED sama sekali.",
+    "pr": "PR adalah gerbang sebenarnya dan bersifat PR-first/race iteratif. mayfwl membuka PR berurutan untuk issue yang sama (#5145: #5200, #5206, #5209, #5213 semua closed unmerged sebelum #5218 merged; #5079: #5200/#5206/#5208 closed unmerged sebelum #5219 merged) — PR tertutup bukan akhir, versi PR terakhir yang di-merge maintainer yang menang. Di luar jalur assign, PR diam tanpa komentar juga di-merge maintainer (DDMeaqua #5041 merged Dogtiti di #5034; LovelyGuYiMeng #5815 merged lloydzhou untuk #5724; ClarenceDan #1604 merged Yidadaa untuk #1598). PR #982 (nenryo, #239) closed unmerged dan digantikan PR dokumentasi #1368 darth-pika-hu yang merged.",
+    "close": "Close hampir selalu oleh maintainer/contributor inti yang juga me-merge atau menjelaskan: Dogtiti menutup sambil me-merge PR (#5034 detik yang sama dengan merge #5041, #5032 setelah '@consistent-k done~'), lloydzhou menutup #5216/#5574/#5724/#5387, fred-bf menutup #2247 bersamaan merge #3711 dan menutup #3923 sambil mengalihkan ke #4030, Yidadaa menutup direktif lama #2297/#239/#1598/#928/#680. Reporter menutup sendiri #5502 (felix8070 menyatakan bisa dipakai normal) dan #156 (Taragryen, sebelum diskusi sunao1985). Close tidak selalu berarti resolved oleh pengeklaim: #3923, #5387, #4555, #928 ditutup/flat setelah penjelasan atau pengalihan tanpa PR pengeklaim."
+  },
+  "successful_claims": [
+    {
+      "author_login": "consistent-k",
+      "quote": "@Dogtiti I have completed this issue. Please check my code. Thank you.",
+      "issue_number": 5032,
+      "issue_url": "https://github.com/ChatGPTNextWeb/NextChat/issues/5032",
+      "pr_number": 5040,
+      "pr_url": "https://github.com/ChatGPTNextWeb/NextChat/pull/5040"
+    },
+    {
+      "author_login": "shirok1",
+      "quote": "@Yidadaa 我开了一个让 action 构建 universal binary 的 PR #3711",
+      "issue_number": 2247,
+      "issue_url": "https://github.com/ChatGPTNextWeb/NextChat/issues/2247",
+      "pr_number": 3711,
+      "pr_url": "https://github.com/ChatGPTNextWeb/NextChat/pull/3711"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "m3360202",
+      "quote": "我这边已经做好了，回头提交一个分支，glm-pro glm-4v和glm-4都集成好了",
+      "issue_number": 3923,
+      "issue_url": "https://github.com/ChatGPTNextWeb/NextChat/issues/3923",
+      "outcome": "Mengklaim sudah selesai dan akan submit branch, tetapi tidak ada PR dari penulis di thread; fred-bf menutup issue dengan mengalihkan ke #4030 dan diskusi berlanjut tanpa PR yang mendarat lewat issue ini."
+    },
+    {
+      "author_login": "Why-SVIP",
+      "quote": "好的，感谢，我研究一下",
+      "issue_number": 5387,
+      "issue_url": "https://github.com/ChatGPTNextWeb/NextChat/issues/5387",
+      "outcome": "Reporter berjanji meneliti setelah lloydzhou memberi rencana implementasi plugin FastGPT/PDF; tidak ada PR dari Why-SVIP, lloydzhou melanjutkan pembahasan (termasuk repo plugin lain) dan menutup issue sebulan kemudian."
+    },
+    {
+      "author_login": "sunao1985",
+      "quote": "ok。我来研究研究..",
+      "issue_number": 156,
+      "issue_url": "https://github.com/ChatGPTNextWeb/NextChat/issues/156",
+      "outcome": "Menerima ajakan Yidadaa ('能否提一个 PR？') untuk meneliti perbaikan ikon, tetapi tidak ada PR darinya yang ter-cross-reference; issue sudah ditutup reporter sebelum diskusi ini dan thread hanya berujung pada cross-reference ke issue ikon lain."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: buat PR-nya, lalu komentar di issue berisi link PR dan tag maintainer yang biasanya me-merge — pola sukses consistent-k (#5032, tag @Dogtiti, PR #5040 merged Dogtiti) dan shirok1 (#2247, tag @Yidadaa, PR #3711 merged fred-bf).",
+    "Jika Dogtiti meng-assign kamu (pola mayfwl/DDMeaqua, Agustus-Oktober 2024), assign bukan jaminan selesai: mayfwl harus membuka beberapa PR berurutan karena #5200/#5206/#5208/#5209/#5213 ditutup unmerged sebelum satu PR terakhir di-merge; DDMeaqua di #5574 di-assign tanpa PR sama sekali.",
+    "Periksa timeline CROSS_REFERENCED selain komentar: beberapa PR hanya disebut di komentar prose (#5040, #5815, #1604, #5974) tanpa cross-reference, dan #5974 adalah self-merge core Leizhenpeng (MEMBER) — jangan hitung itu sebagai jalur newcomer — jadi verifikasi penulis, merged_by, dan merged sebelum meniru pola.",
+    "Tulis issue/PR mengikuti template repo dan kesadaran bot: Issues-translate-bot otomatis menerjemahkan issue Mandarin dan nextchat-manager[bot] menegur judul/deskripsi di luar template (#5034, #4555); komentar berbahasa Mandarin tetap dibalas maintainer dalam thread yang sama.",
+    "Sediakan PR yang siap merge dalam sekali pandang maintainer: penutupan sering terjadi pada detik yang sama dengan merge oleh Dogtiti/lloydzhou/fred-bf, sedangkan klaim tanpa PR (m3360202 #3923, Why-SVIP #5387) tenggelam oleh penjelasan dan penutupan core."
+  ],
+  "caveats": [
+    "Sampel berlabel memang ada (union 28) sehingga tanpa fallback, tetapi seluruh 20 issue teratas berdasarkan updated desc berasal dari 2023-04 sampai 2024-12; tidak ada issue berlabel 2025-2026 di sampel — pola assign Dogtiti->mayfwl terkonsentrasi Agustus 2024 dan mungkin historis, bukan praktik terkini yang terverifikasi.",
+    "Label easy/help wanted sempat terkena 403 secondary rate limit dan baru kembali setelah retry berpace; label lain (good-first-issue, beginner-friendly, beginner, easy pickings, first-timers-only, starter) benar-benar 0 dalam retry tersebut.",
+    "Status core disimpulkan secara perilaku dari authorAssociation (MEMBER untuk Dogtiti/Leizhenpeng) serta pola berulang sebagai merger/closer/assigner (lloydzhou, Yidadaa, fred-bf); collaborators endpoint tidak dipakai, jadi klasifikasi core untuk contributor tersebut bersifat inferensi dan dinyatakan sebagai itu.",
+    "Successful_claims di sini adalah pengumuman PR pasca-kerja oleh penulisnya (bukan klaim pra-assign); jalur assign->PR mayfwl dan pemenang diam DDMeaqua/LovelyGuYiMeng/ClarenceDan sengaja hanya masuk narasi/how_take karena tidak ada komentar claim verbatim dari mereka di issue.",
+    "Cross-reference lintas-repo (NextChat-Awesome-Plugins #5387, issue lama ChatGPT-Next-Web) dan PR yang hanya disebut dalam prosa dikecualikan/dibedakan dari PR same-repo; PR #5384 yang disebut lloydzhou tidak ditemukan (404 di NextChat) dan tidak dipakai sebagai bukti.",
+    "Sebagian issue sampel adalah diskusi fitur lama yang ditutup core setelah penjelasan/pengalihan (#4555, #928, #680, #2297 tanpa komentar/PR cross-reference yang resolving), sehingga 'closed' pada label help wanted tidak otomatis berarti resolved oleh newcomer."
+  ]
+}

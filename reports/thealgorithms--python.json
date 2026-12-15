@@ -1,0 +1,114 @@
+{
+  "version": 4,
+  "repo": "TheAlgorithms/Python",
+  "sample_scope": "Search API per label (is:issue is:closed, sort updated desc, per_page=30, pacing 2.2s untuk Search, retry 403 dengan backoff): 'good first issue' total_count=39 (30 diambil), 'help wanted' total_count=47 (30 diambil), label lain yang dicari ('good-first-issue', 'beginner-friendly', 'beginner', 'easy', 'easy pickings' setelah beberapa 403 lalu 200, 'first-timers-only', 'starter') total_count=0 semua. Union terdeduplikasi 50 issue; karena >=8 tidak ada fallback. Sampel 20 terbaru dari union berdasarkan updated_at (2023-07-31 sampai 2026-11-23): [15187,15234,15351,15395,15314,6216,11871,14584,14649,14898,14950,8067,8594,12732,9943,8098,12729,9585,9718,8910]. Untuk setiap issue dibaca semua komentar (termasuk paginasi), timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-referenced di repo ini (URL diverifikasi di repo target).",
+  "sampled_issue_numbers": [
+    15187,
+    15234,
+    15351,
+    15395,
+    15314,
+    6216,
+    11871,
+    14584,
+    14649,
+    14898,
+    14950,
+    8067,
+    8594,
+    12732,
+    9943,
+    8098,
+    12729,
+    9585,
+    9718,
+    8910
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan dari 20 thread yang dibaca adalah PR-first tanpa assignment sama sekali, ditegaskan berulang oleh maintainer cclauss: 'We do not assign issues, so someone else might deliver a PR before yours' di #12732, '# We do not assign issues on this repo' di #6216, 'WE DO NOT ASSIGN PULL REQUESTS! READ CONTRIBUTING.md!' di #15187, dan penolakan serupa di #9943, #8098, #9585. Komentar klaim seperti 'I\\u0027d like to work on X' hanya koordinasi informal, terutama di tracking issue #15234 dan #15187 tempat kontributor priya-sundaram-dev membantu membagi file/rule yang belum diambil, tetapi itu bukan reservasi yang mengikat dan maintainer secara eksplisit tidak suka reservasi maupun satu orang mengirim banyak PR. Perlombaan PR nyata: beberapa bug tunggal menarik banyak PR duplikat yang sebagian besar ditutup tanpa merge (#14649, #14898, #14950, #14584, #9585), dan pemenang sering berupa PR dari penulis yang tidak pernah mengklaim di issue (silent winner). Klaim balapan yang berhasil terverifikasi ada, misalnya snehapriy958, hzagaming, kadubhumika di #15234 dan Gairola788 di #14898, semuanya kemudian di-merge oleh cclauss. Sebaliknya klaim lukazlim di #12732 gagal karena PR-nya #12743 ditutup tanpa merge lalu cclauss menggabungkan PR alternatif miliknya sendiri #12744. Umbrella/tracking issue (#9943, #8098, #15234) berulang kali auto-close oleh closing keyword lalu dibuka kembali, dan penutupannya akhirnya oleh maintainer besar cclauss (atau tianyizheng02/MaximSmolskiy/chriso345 sebagai penggabung/pengelola pada periode tertentu), sering lama setelah PR terakhir. Bot github-actions[bot] mengotori timeline tracking issue dengan cross-reference asing nomor kecil, yang dikecualikan sebagai bukti karena bukan PR di repo ini.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim/assignment formal: maintainer berulang menolak meminta assign ('We do not assign issues', #12732; 'WE DO NOT ASSIGN PULL REQUESTS! READ CONTRIBUTING.md!' #15187). Komentar 'I\\u0027d like to work on `binary_insertion_sort.py`.' (#15234) hanya memberi sinyal niat; di tracking issue priya-sundaram-dev sesekali menanggapi 'already claimed/spoken for' per file/rule, tetapi cclauss menegaskan pekerjaan maintainer adalah me-review PR, bukan mengelola reservasi, jadi klaim tidak melindungi dari PR lain yang lebih dulu mergeable.",
+    "assign": "Hampir tidak pernah ada assignment pada issue beginner. Satu-satunya assignment dalam sampel adalah pengecualian nyata: #15351 cclauss menugaskan dua orang untuk call-for-Hacktoberfest, dan #15314 cclauss menugaskan Copilot+cclauss sendiri untuk Sphinx (Fix di #15315 oleh Copilot, tetapi PR itu tidak tercatat merged di API). Assignment yang diminta kontributor (#6216 LeonxLJX, #14649 Pallavi-vi-1234, #9585 berulang kali, #12732 barnavo05 bahkan setelah closed) ditolak atau diabaikan, dengan rujukan ke CONTRIBUTING.md.",
+    "pr": "Race PR-first: siapa yang membuka PR satu-file yang lengkap dan dapat di-merge duluan menang; duplikat dan PR macet ditutup tanpa merge (#14898: 9 PR ter-cross-reference, hanya #15009 Gairola788 merged; #14950 dan #14584 serupa, pemenang sering silent winner tanpa komentar klaim). PR yang memakai closing keyword pada tracking/umbrella issue (#15234, #9943, #8098) membuat issue auto-close setiap merge sehingga harus dibuka kembali berkali-kali; panduan di thread adalah memakai 'Part of #N'/'Ref #N' untuk tracking dan reservasi keyword penutup hanya untuk bug tunggal yang benar-benar selesai. Merger dominan adalah cclauss; PR milik core yang di-merge sendiri (mis. cclauss #12744, #12821, #12725) dikecualikan dari klaim eksternal.",
+    "close": "Issue ditutup hampir selalu oleh maintainer (terutama cclauss, sesekali tianyizheng02/chriso345/MaximSmolskiy), bukan otomatis oleh pengklaim. Untuk bug tunggal close menyusul PR pemenang yang di-merge (mis. #14649, #14898, #14950 semua ditutup cclauss). Untuk umbrella issue close tidak berarti selesai sekali jalan: #9943 dan #8098 ditutup lalu dibuka kembali berkali-kali oleh closing keyword, #8098 akhirnya ditutup cclauss dengan alasan terlalu banyak orang meminta assignment tanpa membaca CONTRIBUTING.md, dan #6216 membuktikan siklus bertahun-tahun sebelum penutupan akhir 2026-09-12."
+  },
+  "successful_claims": [
+    {
+      "author_login": "snehapriy958",
+      "quote": "I'd like to work on `binary_insertion_sort.py`.",
+      "issue_number": 15234,
+      "issue_url": "https://github.com/TheAlgorithms/Python/issues/15234",
+      "pr_number": 15238,
+      "pr_url": "https://github.com/TheAlgorithms/Python/pull/15238"
+    },
+    {
+      "author_login": "hzagaming",
+      "quote": "I'll work on `circle_sort.py`.",
+      "issue_number": 15234,
+      "issue_url": "https://github.com/TheAlgorithms/Python/issues/15234",
+      "pr_number": 15244,
+      "pr_url": "https://github.com/TheAlgorithms/Python/pull/15244"
+    },
+    {
+      "author_login": "kadubhumika",
+      "quote": "@cclauss Hi! I'd like to work on merge_sort.py as part of this issue. I'll keep the PR scoped to this one algorithm and add the required comparable-type",
+      "issue_number": 15234,
+      "issue_url": "https://github.com/TheAlgorithms/Python/issues/15234",
+      "pr_number": 15259,
+      "pr_url": "https://github.com/TheAlgorithms/Python/pull/15259"
+    },
+    {
+      "author_login": "Gairola788",
+      "quote": "Hi! I noticed there are already a few open PRs for this (#14926, #14946, #14962) — is anyone actively working on one of these, or would it be alright if I",
+      "issue_number": 14898,
+      "issue_url": "https://github.com/TheAlgorithms/Python/issues/14898",
+      "pr_number": 15009,
+      "pr_url": "https://github.com/TheAlgorithms/Python/pull/15009"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "lukazlim",
+      "quote": "Hi, I would like to take this issue, by when would you like the change to be completed?",
+      "issue_number": 12732,
+      "issue_url": "https://github.com/TheAlgorithms/Python/issues/12732",
+      "outcome": "PR #12743 ditutup tanpa merge (pelaku mencatat algorithms-keeper menutup PR); cclauss menggabungkan PR miliknya sendiri #12744 keesokan harinya — klaim kalah dalam race PR-first tanpa assignment."
+    },
+    {
+      "author_login": "LeonxLJX",
+      "quote": "I'd like to take this one — I'll follow up with a PR. (claiming via @LeonxLJX)",
+      "issue_number": 6216,
+      "issue_url": "https://github.com/TheAlgorithms/Python/issues/6216",
+      "outcome": "cclauss menjawab '# We do not assign issues on this repo'; tidak ada PR dari LeonxLJX di thread itu dan issue ditutup cclauss pada 2026-09-12."
+    },
+    {
+      "author_login": "Pallavi-vi-1234",
+      "quote": "Hi, I would like to work on this issue. Could you please assign it to me?",
+      "issue_number": 14649,
+      "issue_url": "https://github.com/TheAlgorithms/Python/issues/14649",
+      "outcome": "Pelapor Miladkhoshdel menjawab sudah membuka PR 19 hari sebelumnya; tidak ada PR Pallavi yang ter-merge, pemenang race adalah MD-Mushfiqur123 PR #14685."
+    },
+    {
+      "author_login": "AuroraAeon",
+      "quote": "Claiming three algorithms from the list, one PR each:",
+      "issue_number": 15234,
+      "issue_url": "https://github.com/TheAlgorithms/Python/issues/15234",
+      "outcome": "Sebagian gagal: cclauss menyatakan ingin menggabungkan satu-dua PR saja dan menutup sisanya karena kebijakan satu orang tidak mengirim banyak PR pada issue yang sama; AuroraAeon menutup sendiri #15411 dan #15412 sebagai redundan."
+    }
+  ],
+  "steps": [
+    "Jangan minta assign atau sekadar berjanji akan mengerjakan: baca CONTRIBUTING.md dulu — cclauss berulang kali menolak klaim formal (#12732 lukazlim, #6216 LeonxLJX, #15187) dan di #8098 menutup issue justru karena gelombang permintaan assignment.",
+    "Sebelum menulis kode, periksa open PR yang menyentuh file yang sama: di #15234 priya-sundaram-dev berulang kali mengalihkan orang dari file yang sudah ada PR-nya (mis. shell_sort.py #15326) ke file yang benar-benar belum diambil; race duplikat adalah penyebab gagal utama di #14898/#14950.",
+    "Ambil tepat satu file/rule/algoritma per PR (pola dominan #15234: satu sorts/<file>.py mengikuti pola Comparable/TypeVar di insertion_sort.py; #15187: satu ty rule per PR). Mengirim banyak PR untuk satu issue ditegur — AuroraAeon diminta menutup PR redundannya.",
+    "Pada tracking/umbrella issue tulis 'Part of #15234' atau 'Ref #15187', bukan 'Closes/Fixes #15234': closing keyword terbukti menutup #15234, #9943 dan #8098 setiap PR merge sehingga issue harus dibuka kembali berulang kali.",
+    "Kirim PR yang sudah lengkap (doctest tipe non-int dan mixed-type yang menolak TypeError untuk sorts generik; cabut rule dari daftar ignore [tool.ty] dalam PR yang sama untuk #15187) secepat mungkin — tanpa assignment, PR yang mergeable duluan menang dan PR klon yang macet ditutup tanpa merge."
+  ],
+  "caveats": [
+    "Sampel 'newest 20 by updated desc' sangat miring secara historis: memuat umbrella lawas #6216 (2022), #8098, #9943, #8067, #8594, #9585, #9718, #8910 di samping tracking issue 2026 (#15187, #15234); updated desc juga terpengaruh bump bot Hacktoberfest/triage 2026, jadi bukan kohort kontributor baru yang segar.",
+    "Query per label dibatasi per_page=30 sehingga union 50 adalah gabungan label 'good first issue' (39) dan 'help wanted' (47); label 'easy pickings' sempat 403 beberapa kali (secondary rate limit) sebelum retry paced mengembalikan 0 — 0 untuk label itu dicatat setelah retry, bukan dari kegagalan pertama.",
+    "Timeline tracking issue (#15187, #15234, #6216, #8067) dipenuhi cross-reference github-actions[bot] ke repo asing dengan nomor kecil (1,2,3,...) — nomor PR asing itu diverifikasi lewat html_url dan dikecualikan; hanya PR yang URL-nya di TheAlgorithms/Python yang dihitung.",
+    "Status core disimpulkan secara perilaku dari author_association MEMBER/COLLABORATOR dan pola merged_by/closer (cclauss); tianyizheng02 tercatat CONTRIBUTOR di sebagian komentar lama padahal bertindak sebagai merger/pengelola, sehingga batas core/eksternal untuk periode awal bersifat inferensi.",
+    "Di #15314 PR Copilot #15315 tercatat merged=false di API tetapi cclauss berkomentar 'Fixed in: #15315' — ini kemungkinan jalur fix/direct selain merge standar, sehingga klasifikasi PR tidak disamakan dengan kegagalan; kasus ini tidak dipakai sebagai klaim eksternal.",
+    "Banyak pemenang merged PR tidak pernah meninggalkan komentar klaim (silent winners, mis. Kcstring #14607 di #14584, MD-Mushfiqur123 #14685 di #14649) — mereka dicatat dalam narasi sebagai bukti race, bukan sebagai successful_claims, sesuai aturan bukti klaim."
+  ]
+}

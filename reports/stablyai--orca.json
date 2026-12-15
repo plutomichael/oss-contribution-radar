@@ -1,0 +1,127 @@
+{
+  "version": 4,
+  "repo": "stablyai/orca",
+  "sample_scope": "Search API per label (closed, updated desc, per-label dipisah, pace 2.2s, retry 403): good first issue=33, help wanted=37, good-first-issue/beginner/beginner-friendly/easy/easy pickings/first-timers-only/starter=0 (beginner-friendly dan easy sempat 403 beberapa kali sebelum attempt berikutnya 0). Union=39 issue, >=8 sehingga tanpa fallback closed-overall. Diambil 20 terbaru by updated_at: [8516,9536,17326,10564,9943,11743,9539,4720,22511,14059,8475,14018,6101,8715,5352,10203,10201,8861,8497,1222]. Per issue dibaca semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-referenced di repo ini. Issue dalam sampel dibuat 2026-04-28 s.d. 2026-09-23; updated_at terbaru sampai 2026-11-06 (skew updated-desc, termasuk necrobump).",
+  "sampled_issue_numbers": [
+    8516,
+    9536,
+    17326,
+    10564,
+    9943,
+    11743,
+    9539,
+    4720,
+    22511,
+    14059,
+    8475,
+    14018,
+    6101,
+    8715,
+    5352,
+    10203,
+    10201,
+    8861,
+    8497,
+    1222
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel stablyai/orca bukanlah claim publik yang berujung assignment, melainkan rotasi assignment internal dan PR-first yang sering diambil alih core. Pada hampir semua thread, AmethystLiang menugaskan (dan kemudian menarik/mengganti) hanya orang dalam seperti Jinwoo-H, brennanb2025, OrcaWin, atau dirinya sendiri, sering dalam hitungan jam dan kadang dirotasi massal tanggal 2026-07-20 dari Jinwoo-H ke OrcaWin; pengklaim eksternal seperti anshkr95, YUjinEDU, dan addielaruee tidak pernah menerima assignment itu. Yang benar-benar menjelaskan nasib issue adalah PR: banyak PR eksternal yang masuk lebih dulu ditutup tanpa merge ketika PR core oleh nwparker, OrcaWin, brennanb2025, atau Jinwoo-H yang author-nya sekaligus merger menutup issue (#9536, #10564, #4720, #22511, #8497, #1222, #10201, #14018). Sebaliknya, eksternal tetap bisa menang bila PR-nya matang dan di-merge oleh core: mmarabel pada #8516, NaoyaTatetsu pada #9943 setelah PR kanban read-only pythonstrup dan klaim Hmenez3s tersingkir, w-felipe360 pada #11743 setelah nwparker menulis PRs welcome, dan itisvincent pada #10203 setelah dua PR pendahulu yang tidak di-merge. Kegagalan lazimnya bukan ditolak dengan alasan eksplisit, melainkan superseded: klaim yang disambut hangat pun (Chang-Jin-Lee di #4720 dengan peringatan bisa tertimpa) akhirnya kalah oleh PR core, komentar Taking a look / PRs welcome tidak mengunci assignment, dan label good first issue/help wanted tidak menjamin jalur newcomer — pada #5352 klaim newcomer bahkan ditutup karena fitur dinyatakan sudah ada.",
+  "how_take": {
+    "claim": "Klaim eksternal berupa komentar singkat memang terjadi (I will work on this, Would like to work on this, Could you please assign it to me pada #8715/#9536/#5352), tetapi bukti sampel menunjukkan klaim semacam itu tidak mengunci issue dan hampir tidak pernah diikuti assignment ke pengklaim. Respons core yang berulang adalah Taking a look (brennanb2025, mmarabel) atau PRs welcome here! (nwparker pada #11743), dan pada #4720 nwparker secara eksplisit menyambut sambil memperingatkan fix bisa tertimpa refactor yang sedang berjalan. Pengumuman implementasi di issue (NaoyaTatetsu, w-felipe360, innocarpe) adalah bentuk claim yang lebih menentukan daripada permintaan assignment.",
+    "assign": "Assignment adalah urusan internal: actor AmethystLiang menetapkan Jinwoo-H, brennanb2025, OrcaWin, atau dirinya sendiri pada menit-menit pertama banyak issue, lalu pada beberapa issue mencabut Jinwoo-H dan menggantinya dengan OrcaWin (2026-07-20 pada #8516, #8861, #8715). Tidak ditemukan bot assigner; linear[bot] dan github-actions[bot] hanya melabeli pada timeline sampel. Tidak ada bukti assignment diberikan kepada pengklaim eksternal yang dikutip.",
+    "pr": "Jalur efektifnya PR-first dan merupakan arena balapan: hampir tiap issue besar memiliki beberapa PR eksternal yang semuanya closed unmerged (#10564: #10654/#13965/#21756 kalah dari #22464 nwparker; #9536: #11587/#11446 kalah dari seri OrcaWin; #4720: #5197/#9009 kalah dari #24613) bersama PR self-merge core (nwparker, OrcaWin, brennanb2025, Jinwoo-H menjadi author sekaligus merged_by). Eksternal yang menang biasanya mengirim PR lengkap dengan ELI5, test, screenshot/video, dan iterasi beberapa PR sebelum di-merge core (itisvincent #10203, NaoyaTatetsu #9943). PR diam tanpa komentar di issue (sawirricardo #6110 pada #6101) juga bisa di-merge cepat, tetapi itu bukan claim.",
+    "close": "Issue hampir selalu ditutup oleh core — nwparker, OrcaWin, brennanb2025, Jinwoo-H, atau AmethystLiang — sering pada detik yang sama dengan merge PR penyelesaian, sehingga close sebagian besar berarti resolved-by-merged-PR. Pengecualian penting: #9539 ditutup nwparker mengutip PR #22396 yang tidak muncul sebagai cross-reference di timeline yang kami ambil dan PR pelapor #9627 hanya perbaikan alerting; #8715 ditutup mengutip PR core #12783 untuk issue lain; #5352 ditutup sebagai already-supported. Tidak ada stale-bot closure yang menjadi penjelas pola utama dalam sampel ini."
+  },
+  "successful_claims": [
+    {
+      "author_login": "mmarabel",
+      "quote": "Taking a look",
+      "issue_number": 8516,
+      "issue_url": "https://github.com/stablyai/orca/issues/8516",
+      "pr_number": 8588,
+      "pr_url": "https://github.com/stablyai/orca/pull/8588"
+    },
+    {
+      "author_login": "NaoyaTatetsu",
+      "quote": "I've implemented this — Board-layout views now render as a kanban with drag-and-drop between columns (writes the field through the same mutation path as the",
+      "issue_number": 9943,
+      "issue_url": "https://github.com/stablyai/orca/issues/9943",
+      "pr_number": 19074,
+      "pr_url": "https://github.com/stablyai/orca/pull/19074"
+    },
+    {
+      "author_login": "w-felipe360",
+      "quote": "I opened #26695, which adds Kiro CLI to Agent session history.",
+      "issue_number": 11743,
+      "issue_url": "https://github.com/stablyai/orca/issues/11743",
+      "pr_number": 26695,
+      "pr_url": "https://github.com/stablyai/orca/pull/26695"
+    },
+    {
+      "author_login": "itisvincent",
+      "quote": "PR #13800 fixes the missing bridge by marking captured shortcut input only after the transport accepts it and only while the captured binding remains current.",
+      "issue_number": 10203,
+      "issue_url": "https://github.com/stablyai/orca/issues/10203",
+      "pr_number": 13800,
+      "pr_url": "https://github.com/stablyai/orca/pull/13800"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "anshkr95",
+      "quote": "@AmethystLiang Hi! I'd love to work on this issue. Could you please assign it to me?",
+      "issue_number": 9536,
+      "issue_url": "https://github.com/stablyai/orca/issues/9536",
+      "outcome": "Tidak pernah di-assign; issue di-assign internal Jinwoo-H lalu OrcaWin, PR eksternal #11587/#11446 ditutup tanpa merge, dan issue diselesaikan seri PR self-merge OrcaWin (#35399/#35646)."
+    },
+    {
+      "author_login": "Chang-Jin-Lee",
+      "quote": "Hi! I'd like to work on this. Confirmed the root cause you described in src/relay/agent-exec-handler.ts — it spawns the agent binary directly with no shell, so",
+      "issue_number": 4720,
+      "issue_url": "https://github.com/stablyai/orca/issues/4720",
+      "outcome": "Disambut nwparker dengan peringatan bisa tertimpa refactor, tetapi PR #9009 ditutup tanpa merge; issue diselesaikan PR self-merge nwparker #24613."
+    },
+    {
+      "author_login": "Chang-Jin-Lee",
+      "quote": "I'd like to work on this.",
+      "issue_number": 8475,
+      "issue_url": "https://github.com/stablyai/orca/issues/8475",
+      "outcome": "PR #9010 yang dibuka sesudah komentar itu ditutup tanpa merge; tidak ada PR merged yang menyelesaikan issue ini dalam sampel, issue ditutup AmethystLiang."
+    },
+    {
+      "author_login": "YUjinEDU",
+      "quote": "I'd like to work on this feature! I'm a newcomer to open source",
+      "issue_number": 5352,
+      "issue_url": "https://github.com/stablyai/orca/issues/5352",
+      "outcome": "Tidak pernah di-assign; brennanb2025/core menyatakan shortcut sudah didukung dan issue ditutup sebagai already-covered oleh nwparker, tanpa PR dari pengklaim."
+    },
+    {
+      "author_login": "addielaruee",
+      "quote": "I will work on this.",
+      "issue_number": 8715,
+      "issue_url": "https://github.com/stablyai/orca/issues/8715",
+      "outcome": "Tidak pernah di-assign (hanya rotasi internal Jinwoo-H ke OrcaWin) dan tidak ada PR darinya; PR eksternal lain ditutup tanpa merge/dibiarkan open, issue ditutup nwparker mengutip PR core #12783."
+    },
+    {
+      "author_login": "AntonioDantas",
+      "quote": "I maybe have a fix + test ready, mind if I open a PR?",
+      "issue_number": 17326,
+      "issue_url": "https://github.com/stablyai/orca/issues/17326",
+      "outcome": "Tidak ada PR darinya di timeline; PR eksternal #17382 ditutup tanpa merge dan issue diselesaikan PR self-merge nwparker #33461."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment dari komentar klaim: di repo ini assignee hampir selalu orang dalam (Jinwoo-H/brennanb2025/OrcaWin) yang ditetapkan AmethystLiang, jadi minta assignment saja (anshkr95, YUjinEDU, addielaruee) tidak terbukti berhasil — langsung buka PR yang terikat ke issue.",
+    "Kirim PR yang kecil, terfokus, dan siap review ala PR yang benar-benar di-merge di sampel: ringkasan ELI5/root-cause, test yang gagal-sebelum/sukses-sesudah, serta screenshot/video atau catatan verifikasi platform nyata (pola NaoyaTatetsu #19074, w-felipe360 #26695, itisvincent #13800).",
+    "Tautkan PR secara eksplisit di issue dengan komentar pengumuman singkat berisi nomor PR (mmarabel #8516, NaoyaTatetsu #9943), bukan hanya mengandalkan cross-reference otomatis; sebutkan scope yang sengaja ditunda agar tidak dianggap duplikat balapan PR lain.",
+    "Anggap PR core sebagai pesaing nyata: respons seperti PRs welcome here! atau welcome but may be overwritten (nwparker di #11743/#4720) bukan reservasi; jaga PR tetap mutakhir terhadap main dan responsif agar tidak kalah dari PR self-merge core.",
+    "Untuk issue yang menuntut verifikasi mesin nyata (jalur ZCode di #10564, Pi/Windows di #10203), komentar hasil pengujian pada PR/issue sesuai permintaan maintainer (\"please try it and comment\", sebut OS dan versi CLI) dapat menjadi penentu merge, bukan sekadar klaim."
+  ],
+  "caveats": [
+    "Sampel adalah 20 closed issue terbaru by updated_at dari union 39 berlabel beginner (hanya good first issue=33 dan help wanted=37 yang berisi; label lain 0, dengan beginner-friendly dan easy sempat rate-limited 403 sebelum retry menghasilkan 0) — urutan updated-desc mencondongkan issue lama yang ter-necrobump, bukan kohort newcomer segar.",
+    "Status core disimpulkan secara perilaku dari pola assign/merge/close berulang dan author_association (OrcaWin COLLABORATOR; nwparker/brennanb2025/Jinwoo-H/AmethystLiang berperilaku sebagai resolver internal), bukan dari collaborators endpoint.",
+    "Sebagian penutupan mengutip PR yang tidak ter-cross-reference pada timeline yang diambil (#9539 mengutip #22396, #8715 mengutip #12783 pada issue lain) dan #8475 ditutup tanpa PR merged dalam himpunan cross-reference kami; PR-PR itu tidak dipakai sebagai bukti claim eksternal.",
+    "Cross-reference lintas-repo (mis. PR fork pada #9943, issue/PR repo lain pada #22511) dikeluarkan dari bukti; hanya PR di stablyai/orca yang dinilai.",
+    "Contoh reporter-fix parsial squatboy pada #9539 (PR #9627 di-merge tetapi maintainer menyatakan belum root-cause dan issue tetap open) dicatat di narrative/how_take, bukan dihitung sebagai successful claim penyelesaian issue."
+  ]
+}

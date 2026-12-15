@@ -1,0 +1,80 @@
+{
+  "version": 4,
+  "repo": "microsoft/Web-Dev-For-Beginners",
+  "sample_scope": "Search API per label (closed, updated desc, paced 2.2s): 'good first issue'=5, 'help wanted'=1, all other beginner labels (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter)=0; union=6 (<8) sehingga fallback ke 20 issue tertutup terbaru overall (total closed=439). Sampel fallback: 1940,1939,1766,1700,1681,1653,1622,1928,1916,1539,1518,1408,1925,1849,1828,1840,1972,1977,1956,1966; semua diperbarui/ditutup 2026-12-09. Per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail setiap PR cross-referenced dalam repo ini.",
+  "sampled_issue_numbers": [
+    1940,
+    1939,
+    1766,
+    1700,
+    1681,
+    1653,
+    1622,
+    1928,
+    1916,
+    1539,
+    1518,
+    1408,
+    1925,
+    1849,
+    1828,
+    1840,
+    1972,
+    1977,
+    1956,
+    1966
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan dalam sampel fallback ini bukan claim lalu assign, melainkan penolakan assignment secara implisit dan gerbang scope oleh maintainer. Hampir semua issue tidak pernah di-assign: satu-satunya event ASSIGNED adalah issue #1408, ketika softchris meng-assign Copilot, dan PR Copilot #1409 tetap ditutup tanpa merge. Pada issue #1539 reporter Joaquimdacosta1999 secara eksplisit menjawab permintaan assign diptipradeep dengan 'You just need to Pull request and work on it'; diptipradeep lalu membuka PR #1553 yang ditutup tanpa merge, sementara klaim SouravVerma-art dan codeafridi tidak berlanjut ke PR. Pola serupa terlihat pada #1916, di mana jeancarlo261106-del menyatakan ingin mengerjakan dark mode tetapi tidak ada assign maupun PR, dan maintainer leestott meminta identifikasi aplikasi, halaman, dan file yang dimaksud sebelum scope disetujui. PR eksternal yang benar-benar merged hanya KovioTools #1968 pada issue bot #1966, tetapi tanpa komentar klaim sehingga merupakan silent PR winner, bukan successful claim; PR merged lain dalam sampel adalah self-merge core leestott (#1988, #1989). Banyak PR eksternal tertutup tanpa merge atau tersupersede PR konsolidasi core tersebut, termasuk #1948 untuk #1940 (maintainer menyebut AGENTS.md melarang merge edit manual pada terjemahan hasil generate), #1553 untuk #1539, dan #1961-#1965 untuk laporan link checker #1956. Sebagian besar issue ditutup oleh leestott pada 2026-12-09 setelah label no-issue-activity/needs-info dari github-actions[bot], sering dengan permintaan klarifikasi file/scope, bukan karena PR eksternal merged.",
+  "how_take": {
+    "claim": "Klaim berbentuk komentar sopan ('Could you please assign it to me?' di #1539 oleh diptipradeep; 'I'd like to take ...' di #1956 oleh Daiyuanranfeng), tetapi komentar klaim tidak memicu assignment dalam sampel. Reporter #1539 justru menyuruh langsung membuat PR. Klaim tanpa PR lanjutan (SouravVerma-art di #1539, jeancarlo261106-del di #1916) tidak diteruskan.",
+    "assign": "Tidak ada mekanisme assign yang bekerja untuk pendatang baru dalam sampel: 19 dari 20 issue tidak pernah memiliki assignee eksternal, dan tidak ada ASSIGNED oleh maintainer/bot. Satu-satunya ASSIGNED adalah #1408 kepada Copilot oleh softchris; tidak ada bot /assign. Assignment bukan syarat dan bukan gerbang resmi di sini.",
+    "pr": "Jalur yang hidup adalah PR-first tanpa assign, tetapi PR eksternal sebagian besar ditutup tanpa merge: #1553 (diptipradeep/#1539), #1948 (OBagnell/#1940, ditolak karena edit manual terjemahan hasil-generate dilarang AGENTS.md), #1409 (Copilot/#1409 untuk #1408), dan #1961-#1965 (link checker #1956). Satu PR eksternal merged adalah silent winner KovioTools #1968 (merged_by leestott). PR yang menutup banyak issue adalah konsolidasi core leestott #1988 dan #1989 (author=merged_by, dikecualikan sebagai core self-merge).",
+    "close": "Penutupan didominasi maintainer leestott (COLLABORATOR) pada sweep massal 2026-12-09, sering setelah github-actions[bot] memberi label no-issue-activity; 'closed/completed' sering berarti ditutup untuk klarifikasi/scope, bukan resolved oleh PR newcomer. Issue template kosong ditutup not_planned (#1925, #1849, #1828). Hanya issue yang disapu PR core #1988/#1989 yang tertutup karena fix core merged."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "diptipradeep",
+      "quote": "Could you please assign it to me?",
+      "issue_number": 1539,
+      "issue_url": "https://github.com/microsoft/Web-Dev-For-Beginners/issues/1539",
+      "outcome": "Reporter menolak assign ('You just need to Pull request and work on it'); PR #1553 ditutup tanpa merge; issue ditutup leestott 2026-12-09 dengan catatan #1553 closed without merging dan file pelajaran belum teridentifikasi."
+    },
+    {
+      "author_login": "SouravVerma-art",
+      "quote": "As a beginner, I would like to contribute to this issue.",
+      "issue_number": 1539,
+      "issue_url": "https://github.com/microsoft/Web-Dev-For-Beginners/issues/1539",
+      "outcome": "Klaim kedua pada #1539 tanpa assign dan tanpa PR dari autor ini; tidak berlanjut, issue akhirnya ditutup leestott setelah sweep no-issue-activity."
+    },
+    {
+      "author_login": "jeancarlo261106-del",
+      "quote": "Hi! I'd like to work on this issue.",
+      "issue_number": 1916,
+      "issue_url": "https://github.com/microsoft/Web-Dev-For-Beginners/issues/1916",
+      "outcome": "Tidak ada assign/PR; leestott meminta identifikasi aplikasi/halaman/file dan membedakan dari styling yang sudah ada; issue ditutup 2026-12-09 tanpa PR merged."
+    },
+    {
+      "author_login": "Daiyuanranfeng",
+      "quote": "I'd like to take the KDE Konsole handbook link from this report.",
+      "issue_number": 1956,
+      "issue_url": "https://github.com/microsoft/Web-Dev-For-Beginners/issues/1956",
+      "outcome": "PR #1961 ditutup tanpa merge; issue link-checker bot ini akhirnya ditutup melalui PR konsolidasi core #1988 oleh leestott, bukan PR klaimnya."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign: dalam sampel tidak ada assign untuk klaim newcomer, dan reporter #1539 secara eksplisit menyuruh langsung membuka PR — perlakukan issue sebagai PR-first, bukan reservasi.",
+    "Sebutkan file pelajaran yang persis, hasil yang diharapkan, dan bedanya dari konten yang sudah ada sebelum/di PR pertama; maintainer leestott menutup atau menahan issue yang tidak bisa dipetakan ke file (#1916, #1539, #1518) dengan label needs-info.",
+    "Jangan edit manual file terjemahan hasil-generate: PR #1948 untuk #1940 dinyatakan tidak bisa di-merge karena AGENTS.md; untuk masalah terjemahan, tunjukkan sumber Inggris dan jalur generasi/maintainer.",
+    "Untuk laporan bot Link Checker (#1956/#1966/#1972/#1977), ambil satu baris error spesifik dengan verifikasi HTTP 200 dan tautkan 'Refs #...' — tetapi sadari PR satuan bisa tertutup tanpa merge dan tersapu konsolidasi core leestott (#1988), jadi buat PR kecil, lengkap, dan siap merge cepat.",
+    "Isi template issue secara penuh bila melapor bug: issue template kosong (#1925, #1849, #1828) ditutup not_planned, dan pertanyaan belajar diarahkan ke Discussions menurut SUPPORT.md."
+  ],
+  "caveats": [
+    "Confidence low: union berlabel pemula hanya 6 (<8) sehingga memakai fallback 20 closed overall; label 'good first issue' hanya 5 dan 'help wanted' 1, label pemula lain 0.",
+    "Skew berat: seluruh 20 issue sampel diperbarui/ditutup pada sweep massal leestott 2026-12-09 (14:43-21:29 UTC) setelah label no-issue-activity dari github-actions[bot]; sampel bukan kohort klaim yang organik dan segar.",
+    "Tidak ada successful_claim terverifikasi dalam sampel: satu-satunya PR eksternal merged, KovioTools #1968, tidak memiliki komentar klaim (silent winner) sehingga tidak dihitung; PR merged leestott #1988/#1989 adalah core self-merge dan dikecualikan.",
+    "Status core disimpulkan dari author_association COLLABORATOR dan pola author=merged_by (leestott); endpoint collaborators tidak dipakai.",
+    "Cross-references timeline yang berupa issue lain dari bot (mis. #1699-#1760 pada banyak issue) dikeluarkan sebagai bukti PR; hanya URL /pull/ dalam repo yang diverifikasi."
+  ]
+}

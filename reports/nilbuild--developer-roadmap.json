@@ -1,0 +1,45 @@
+{
+  "version": 4,
+  "repo": "nilbuild/developer-roadmap",
+  "sample_scope": "Search API per label (repo:nilbuild/developer-roadmap is:issue is:closed, updated desc): 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0 pada retry terpace setelah 403 awal, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0; union berlabel=0 (<8) sehingga fallback ke 20 issue closed terbaru keseluruhan yang ditemukan lewat daftar issues inti (state=closed, sort=updated desc, PR disingkirkan) karena kuota Search sekunder nyaris habis. Dibaca semantik per issue: semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan PR cross-referenced beserta author/merged/merged_by/body. Sampel: 10354, 10436, 10469, 10483, 10511, 10534, 10549, 10553, 10554, 10556, 10557, 10562, 10609, 10636, 10662, 10663, 10664, 10681, 10687, 10708 (updated 2026-11-03 s/d 2026-12-12).",
+  "sampled_issue_numbers": [10663, 10662, 10708, 10681, 10687, 10664, 10636, 10609, 10562, 10354, 10557, 10436, 10469, 10483, 10553, 10556, 10554, 10549, 10534, 10511],
+  "confidence": "low",
+  "narrative": "Pola dominan dalam sampel fallback ini bukan klaim newcomer menuju PR tergabung, melainkan perbaikan langsung oleh core dan penutupan massal oleh maintainer. Tidak ada satu pun dari sembilan label pemula yang menghasilkan issue; union berlabel adalah 0. Kolaborator jcanalesluna menangani sendiri perbaikan kecil konten/tautan/ejaan dan menutup issue pada detik yang sama dengan komentar singkat seperti pada #10687, #10636, #10609, #10554, dan #10534, tanpa klaim eksternal, tanpa assignment kepada pelapor, dan tanpa PR cross-referenced. Pada 2026-11-11 sekitar pukul 08:09 UTC jcanalesluna melakukan sapuan backlog dengan templat yang sama, menutup permintaan fitur/roadmap/proyek baru (#10562, #10436, #10469, #10483, #10553) meski teksnya menyatakan permintaan dapat masuk backlog situs; penutupan di API tetap tampak completed sehingga closed tidak selalu berarti selesai diperbaiki lewat PR. Satu-satunya PR eksternal yang terhubung ke sampel, PR #10555 dari Chapman412 untuk #10483, ditutup tanpa merge beberapa menit sebelum issue-nya disapu. Assignment hanya muncul dua kali dan keduanya dari jcanalesluna kepada arikchakma (#10708 dan #10557), yang kemudian menutup issue assigned-nya sendiri tanpa PR yang terhubung; pelapor #10708 mengonfirmasi perbaikan setelahnya. Dua klaim komentator eksternal pada pasangan Feature Flags (#10663 dan #10662) tidak diikuti assignment maupun PR dan keduanya ditutup not_planned oleh nilbuild pada 2026-12-12. Maka gerbang nyata di repo ini adalah keputusan maintainer atas node, konten, dan prioritas backlog, bukan mekanisme claim-assign yang tersedia untuk newcomer.",
+  "how_take": {
+    "claim": "Komentar klaim memang ditulis eksternal, misalnya saumyabaranwal di #10663 dan yunushc di #10662, tetapi tidak ada bukti klaim itu mengubah status: tidak ada assignment, tidak ada PR dari pengklaim, dan kedua issue ditutup not_planned oleh nilbuild. Pada #10662 pengklaim sendiri mengakui node baru harus dibuat roadmap maintainer terlebih dahulu dan PR baru dapat diajukan setelah node/ID tersedia.",
+    "assign": "Assignment hampir tidak menjadi jalur klaim newcomer. Tidak ditemukan self-assign, bot assign, tenggat, atau unassign dalam sampel. Satu-satunya assignment adalah jcanalesluna menugaskan arikchakma pada #10708 dan #10557; arikchakma kemudian menutup keduanya sendiri tanpa PR cross-referenced, sehingga assignment lebih tampak sebagai pembagian kerja internal/core daripada undangan terbuka.",
+    "pr": "PR bukan jalur dominan untuk perbaikan yang terlihat di thread issue. Perbaikan kecil dinyatakan langsung oleh kolaborator dengan komentar seperti Fixed/Removed dan close pada timestamp yang sama, tanpa PR terhubung di timeline. Satu PR eksternal dalam sampel, #10555 untuk roadmap Data Governance #10483, ditutup unmerged tepat sebelum sapuan backlog; body PR itu juga menegaskan graf interaktif dan node ID dipertahankan oleh layanan roadmap, bukan diauthoring di repo ini. Tidak ada rantai claim eksternal menuju PR milik pengklaim yang tergabung dalam sampel.",
+    "close": "Penutupan didominasi jcanalesluna, sering pada detik yang sama dengan komentar atau sapuan massal 2026-11-11 untuk permintaan fitur/roadmap/proyek yang dimasukkan backlog. nilbuild menutup pasangan Feature Flags #10662/#10663 sebagai not_planned. arikchakma menutup dua issue yang ditugaskan kepadanya. Karena itu state_reason completed pada beberapa penutupan backlog tetap bukan bukti PR eksternal tergabung; closed sering berarti diperbaiki langsung core, ditunda ke backlog, atau ditolak sebagai not planned."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "saumyabaranwal",
+      "quote": "Hey, I would like to work on this issue",
+      "issue_number": 10663,
+      "issue_url": "https://github.com/nilbuild/developer-roadmap/issues/10663",
+      "outcome": "Klaim komentar tidak diikuti assignment atau PR; issue ditutup not_planned oleh nilbuild pada 2026-12-12 tanpa PR cross-referenced dari pengklaim."
+    },
+    {
+      "author_login": "yunushc",
+      "quote": "Hi! I’d be happy to contribute this Feature Flags node to the Backend roadmap.",
+      "issue_number": 10662,
+      "issue_url": "https://github.com/nilbuild/developer-roadmap/issues/10662",
+      "outcome": "Pengklaim menyatakan siap membuat PR setelah maintainer membuat node dan menetapkan ID, tetapi tidak ada assignment/PR lanjutan; issue ditutup not_planned oleh nilbuild pada 2026-12-12."
+    }
+  ],
+  "steps": [
+    "Jangan menargetkan label good first issue/beginner di repo ini: kesembilan label pemula yang dicari menghasilkan 0 issue closed, jadi cari bug konten spesifik atau pantau keputusan maintainer, bukan jalur klaim berlabel.",
+    "Untuk usulan node/roadmap baru, kirim deskripsi dan resource yang sudah rapi di issue tetapi jangan mengklaim dapat langsung membuat node: pada #10662 kontributor menyatakan node harus dibuat roadmap maintainer dan ID ditetapkan dulu sebelum PR konten diajukan.",
+    "Hindari mengandalkan komentar 'saya mau mengerjakan' sebagai pengunci tugas; pada #10663 dan #10662 klaim semacam itu tidak menghasilkan assignment atau PR dan berakhir not_planned, jadi tunggu penugasan eksplisit maintainer sebelum menghabiskan pekerjaan besar.",
+    "Untuk tautan mati, ejaan, atau teks roadmap yang salah, laporkan URL/node target secara presisi dengan bukti; pola #10636, #10554, dan #10687 menunjukkan perbaikan kecil biasanya diambil dan ditutup langsung kolaborator pada hari yang sama.",
+    "Periksa sapuan backlog sebelum membuka PR roadmap/fitur baru: beberapa request ditutup massal pada 2026-11-11 dan PR #10555 untuk #10483 ditutup unmerged beberapa menit sebelum issue-nya disapu, jadi konfirmasi penerimaan topik oleh maintainer terlebih dahulu."
+  ],
+  "caveats": [
+    "Confidence rendah: sampel adalah fallback 20 closed terbaru karena union berlabel pemula=0 (<8), bukan kohort issue beginner; label beginner-friendly sempat 403 karena secondary Search rate limit lalu retry terpace menghasilkan 0.",
+    "Sampel sangat miring oleh sapuan 2026-11-11 oleh jcanalesluna dan penutupan nilbuild pada 2026-12-12, sehingga mencerminkan triage maintainer terbaru lebih daripada jalur newcomer historis.",
+    "Status core jcanalesluna disimpulkan dari author_association COLLABORATOR pada komentar dan perilakunya sebagai fixer/closer/assigner; arikchakma diperlakukan sebagai assignee internal dari pola assignment dan self-close, tetapi endpoint kolaborator tidak diverifikasi terpisah.",
+    "Perbaikan konten dapat mendarat langsung oleh maintainer atau melalui layanan roadmap di luar PR GitHub di repo ini; tidak adanya PR cross-referenced dipakai sebagai bukti tidak adanya rantai claim-PR eksternal dalam sampel, bukan bukti tidak ada perubahan situs sama sekali.",
+    "Hanya satu PR eksternal terhubung (#10555, closed unmerged) ditemukan pada sampel; PR tersebut dicatat di narasi/how_take dan tidak dimasukkan sebagai successful_claim karena pengauthornya tidak menulis klaim di issue dan PR tidak tergabung."
+  ]
+}

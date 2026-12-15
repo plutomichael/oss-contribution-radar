@@ -1,0 +1,201 @@
+{
+  "version": 4,
+  "repo": "spring-projects/spring-boot",
+  "sample_scope": "Label asli yang diminta (good first issue, good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted) masing-masing dicari terpisah via Search API repo:spring-projects/spring-boot is:issue is:closed sort updated desc, pace 2.2s dengan retry 403 (403 secondary rate-limit muncul pada beginner dan first-timers-only, retry lebih lama tetap 0 untuk bentuk persis itu): semua 0, union 0 (<8). Daftar label repo aktual menunjukkan padanan berprefix 'status: first-timers-only' dan 'status: ideal-for-contribution' (juga 'status: team-only'); sesuai prosedur skill, keduanya dicari terpisah: status: first-timers-only = 30 closed, status: ideal-for-contribution = 8 closed, union 38. Sampel = 20 terbaru dari union itu berdasarkan updated_at (rentang updated 2020-12-21 s.d. 2026-10-24 karena bump komentar 2026 pada #34713; tanggal closed aktual 2020-2023, plus #42905 closed 2024-10-29). Fallback newest-20-closed-overall yang sempat diambil isinya hanya batch upgrade dependency 2026-12-15 oleh snicoll berlabel status: team-only tanpa komentar/PR eksternal, sehingga tidak dipakai sebagai sampel utama. Per issue dibaca semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-referenced dalam repo ini.",
+  "sampled_issue_numbers": [
+    34713,
+    42905,
+    36957,
+    36958,
+    34638,
+    32984,
+    32107,
+    31896,
+    26766,
+    30055,
+    28389,
+    28291,
+    27881,
+    26074,
+    26878,
+    26371,
+    26207,
+    25128,
+    25127,
+    24568
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel berlabel status: first-timers-only / status: ideal-for-contribution adalah klaim manual yang digerbang maintainer, bukan bot assign dan bukan balapan PR bebas. Pendatang baru berkomentar singkat meminta izin/mengaku berminat, lalu maintainer yang aktif di thread (teramati snicoll, wilkinsona, philwebb, dan mbhave yang berperilaku sebagai assigner) membalas bahwa issue menjadi milik peminta dan secara manual men-assign akun peminta dalam hitungan menit; contohnya zoosm3 pada #26207, omaryaya pada #36957, dan normandra pada #36958, semuanya langsung berujung pada PR peminta sendiri yang kemudian ditutup dengan komentar maintainer 'Closing in favor of PR'. Gerbang sesungguhnya untuk label first-timers-only adalah kelayakan sebagai pendatang baru: pada #31896 wilkinsona berulang kali menolak hezean, Adyel, dan zantoichi setelah memeriksa profil mereka, dan hanya menerima Kalpesh-18 yang belum pernah membuka PR; pada #25128 klaim kedua anudeepg bahkan sempat di-assign lalu di-unassign agar pendatang lain mendapat giliran. Assignment tidak selalu stabil atau wajib: beberapa issue ideal-for-contribution diselesaikan pemenang PR senyap tanpa klaim/assign sama sekali (StitzL pada #27881, lower-case pada #26371, radoslawdabrowski pada #26074, LouieWickDing yang membuka PR #42909/#42910 pada #42905 sebelum di-assign), dan pada #28291 avillalain yang mengklaim justru di-assign ke akun tim spring-contributor. Pendaratan PR juga khas Spring Boot: hampir semua PR realizing di sampel berstatus closed dengan merged=false di API, issue ditutup maintainer pada detik yang sama dengan komentar 'Closing in favor of PR #...', dan label status: superseded ditambahkan; ini adalah alur merge-with-amendments/cherry-pick tim (pada #42905 philwebb menyatakan tim akan menerapkan PR ke branch yang benar saat merge, dan mhalbritter menjelaskan penutupan issue berlabel superseded ketika PR masuk), bukan kegagalan. Reporter-fix seperti frosiere pada #32984 dan russellyou pada #32107 dicatat sebagai konteks tetapi tidak dihitung sebagai klaim eksternal berhasil.",
+  "how_take": {
+    "claim": "Klaim dilakukan dengan komentar publik singkat yang menanyakan izin/minat kepada maintainer yang sedang aktif di issue, misalnya 'Can I pick this up?' atau 'I would like to claim this issue'. Tidak ditemukan perintah bot seperti /assign di sampel. Untuk status: first-timers-only, maintainer menyaring profil: yang sudah berpengalaman ditolak secara eksplisit (#31896: hezean, Adyel, zantoichi), klaim kedua oleh orang yang baru saja menyelesaikan issue lain juga ditolak/dicabut demi memberi giliran (#25128: anudeepg), dan PR balapan tanpa klaim lebih dulu ditahan (#34638: krzyk diminta memberi kesempatan kepada Abhijeetmishr yang sudah di-assign).",
+    "assign": "Assignment bersifat manual oleh maintainer setelah komentar klaim diterima, biasanya disertai balasan 'the issue is yours / it's all yours' dan event ASSIGNED oleh orang yang sama (snicoll, wilkinsona, philwebb; mbhave juga meng-assign dalam perilaku assigner meski author_association-nya CONTRIBUTOR). Tidak ada deadline/unassign otomatis yang teramati di sampel; pengecualian nyata adalah unassign sadar pada #25128 demi rotasi pendatang baru, dan #30055 di mana bclozel (MEMBER) awalnya meng-assign dirinya sendiri lalu me-unassign untuk membuka issue sebagai first-timers-only. Beberapa issue ideal-for-contribution selesai tanpa assignment sama sekali, dan #28291 di-assign ke akun spring-contributor bukan ke peminta avillalain.",
+    "pr": "PR oleh peminta yang di-assign umumnya dibuat dalam hitungan jam dan dirujuk silang ke issue (sering dengan Resolves/Fixes #N atau yang setara); maintainer kemudian menutup PR tanpa merge tombol GitHub (merged=false di sampel) sambil menutup issue 'in favor of' PR itu dan menerapkan perubahan dengan amendments ke branch yang tepat. Path alternatif yang teramati: langsung membuka PR terhadap main dan tim yang meneruskannya (#42905), dan pemenang PR senyap tanpa komentar klaim pada issue ideal-for-contribution (#27881, #26371, #26074). Kegagalan PR nyata antara lain PR reporter #26879 pada #26878 dan PR balapan #34676 pada #34638, yang keduanya ditutup tidak menjadi rujukan akhir.",
+    "close": "Issue umumnya ditutup oleh maintainer dengan komentar 'Closing in favor of PR #X' (atau 'Closing in favour of') pada detik yang sama dengan event CLOSED, diikuti demilestone dan penambahan label status: superseded; state_reason sering completed tetapi kadang not_planned meski ditutup mengfavoritkan PR, jangan ditafsir harfiah. Karena tim menerapkan PR via merge-with-amendments, PR pelaksana biasanya closed merged=false, jadi 'closed' di sini berarti resolved via PR tersebut untuk kasus-kasus 'in favor of', bukan penolakan. Tidak ditemukan penutupan massal oleh bot stale di sampel berlabel ini; bot spring-projects-issues hanya tampak melakukan unlabeled rutin."
+  },
+  "successful_claims": [
+    {
+      "author_login": "martindacos",
+      "quote": "I will take a look to my first issue :)",
+      "issue_number": 24568,
+      "issue_url": "https://github.com/spring-projects/spring-boot/issues/24568",
+      "pr_number": 24582,
+      "pr_url": "https://github.com/spring-projects/spring-boot/pull/24582"
+    },
+    {
+      "author_login": "anudeepg",
+      "quote": "I am interested to contribute, Can I claim this issue ?",
+      "issue_number": 25127,
+      "issue_url": "https://github.com/spring-projects/spring-boot/issues/25127",
+      "pr_number": 25173,
+      "pr_url": "https://github.com/spring-projects/spring-boot/pull/25173"
+    },
+    {
+      "author_login": "melburne",
+      "quote": "Hi @philwebb , Can I pick this one up if no one else is working on it?",
+      "issue_number": 25128,
+      "issue_url": "https://github.com/spring-projects/spring-boot/issues/25128",
+      "pr_number": 25265,
+      "pr_url": "https://github.com/spring-projects/spring-boot/pull/25265"
+    },
+    {
+      "author_login": "zoosm3",
+      "quote": "Hello, I am interested in the contribution.",
+      "issue_number": 26207,
+      "issue_url": "https://github.com/spring-projects/spring-boot/issues/26207",
+      "pr_number": 26209,
+      "pr_url": "https://github.com/spring-projects/spring-boot/pull/26209"
+    },
+    {
+      "author_login": "GauthamM-official",
+      "quote": "@bclozel Hi, Shall I work on this?",
+      "issue_number": 30055,
+      "issue_url": "https://github.com/spring-projects/spring-boot/issues/30055",
+      "pr_number": 30078,
+      "pr_url": "https://github.com/spring-projects/spring-boot/pull/30078"
+    },
+    {
+      "author_login": "avillalain",
+      "quote": "@mbhave I would like to work on this issue.",
+      "issue_number": 28291,
+      "issue_url": "https://github.com/spring-projects/spring-boot/issues/28291",
+      "pr_number": 28362,
+      "pr_url": "https://github.com/spring-projects/spring-boot/pull/28362"
+    },
+    {
+      "author_login": "Kalpesh-18",
+      "quote": "Hey @wilkinsona am I eligible to work on it?",
+      "issue_number": 31896,
+      "issue_url": "https://github.com/spring-projects/spring-boot/issues/31896",
+      "pr_number": 31912,
+      "pr_url": "https://github.com/spring-projects/spring-boot/pull/31912"
+    },
+    {
+      "author_login": "omaryaya",
+      "quote": "I would like to claim this issue, please.",
+      "issue_number": 36957,
+      "issue_url": "https://github.com/spring-projects/spring-boot/issues/36957",
+      "pr_number": 36971,
+      "pr_url": "https://github.com/spring-projects/spring-boot/pull/36971"
+    },
+    {
+      "author_login": "normandra",
+      "quote": "Hello, I would like to claim this issue please",
+      "issue_number": 36958,
+      "issue_url": "https://github.com/spring-projects/spring-boot/issues/36958",
+      "pr_number": 36964,
+      "pr_url": "https://github.com/spring-projects/spring-boot/pull/36964"
+    },
+    {
+      "author_login": "krzyk",
+      "quote": "@philwebb Can I work on this one?",
+      "issue_number": 34713,
+      "issue_url": "https://github.com/spring-projects/spring-boot/issues/34713",
+      "pr_number": 34764,
+      "pr_url": "https://github.com/spring-projects/spring-boot/pull/34764"
+    },
+    {
+      "author_login": "Abhijeetmishr",
+      "quote": "@philwebb @wilkinsona Can I pick this up ?",
+      "issue_number": 34638,
+      "issue_url": "https://github.com/spring-projects/spring-boot/issues/34638",
+      "pr_number": 34749,
+      "pr_url": "https://github.com/spring-projects/spring-boot/pull/34749"
+    },
+    {
+      "author_login": "bartoszJaszczak",
+      "quote": "Hi, Is this issue still free? Can I work on it? @mbhave @nandishkotadia",
+      "issue_number": 26766,
+      "issue_url": "https://github.com/spring-projects/spring-boot/issues/26766",
+      "pr_number": 28361,
+      "pr_url": "https://github.com/spring-projects/spring-boot/pull/28361"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "anudeepg",
+      "quote": "Can i claim this issue as well to fix ?",
+      "issue_number": 25128,
+      "issue_url": "https://github.com/spring-projects/spring-boot/issues/25128",
+      "outcome": "Sudah di-assign sesaat oleh scottfrederick lalu di-unassign wilkinsona: philwebb menolak klaim kedua agar first-timer lain dapat giliran; issue diselesaikan melburne (PR #25265)."
+    },
+    {
+      "author_login": "hezean",
+      "quote": "Hi, can you give me a chance to work on it? Many thanks!",
+      "issue_number": 31896,
+      "issue_url": "https://github.com/spring-projects/spring-boot/issues/31896",
+      "outcome": "Ditolak wilkinsona karena profil menunjukkan sudah berpengalaman; first-timers-only dipertahankan untuk pendatang baru sejati."
+    },
+    {
+      "author_login": "Adyel",
+      "quote": "Do you think I am eligible for this `first-timers-only` Issue?",
+      "issue_number": 31896,
+      "issue_url": "https://github.com/spring-projects/spring-boot/issues/31896",
+      "outcome": "Ditolak wilkinsona (dikutip 60 kontribusi dalam setahun terakhir) dan diarahkan ke label status: ideal-for-contribution."
+    },
+    {
+      "author_login": "zantoichi",
+      "quote": "I think I can tackle this if you want me to try!",
+      "issue_number": 31896,
+      "issue_url": "https://github.com/spring-projects/spring-boot/issues/31896",
+      "outcome": "Ditolak wilkinsona karena sudah pernah memiliki pull request yang di-merge; maintainer ingin membantu orang yang benar-benar belum melewati proses PR."
+    },
+    {
+      "author_login": "krzyk",
+      "quote": "Sorry I didn't know I need to mention that I wanted to work on this.",
+      "issue_number": 34638,
+      "issue_url": "https://github.com/spring-projects/spring-boot/issues/34638",
+      "outcome": "PR balapan #34676 ditutup tanpa dijadikan rujukan akhir: wilkinsona meminta memberi kesempatan kepada Abhijeetmishr yang sudah di-assign; issue ditutup mengfavoritkan PR Abhijeetmishr."
+    },
+    {
+      "author_login": "nandishkotadia",
+      "quote": "I am interested in picking this up. Can I work on the same?",
+      "issue_number": 26766,
+      "issue_url": "https://github.com/spring-projects/spring-boot/issues/26766",
+      "outcome": "Tidak pernah di-assign/di-PR-kan; mbhave baru membalas sebulan kemudian menanyakan masih berminat, lalu bartoszJaszczak mengambil alih dan PR-nya ditutup mengfavoritkan issue."
+    },
+    {
+      "author_login": "skryvets",
+      "quote": "This is my first issue as well as PR that I submitted here:",
+      "issue_number": 26878,
+      "issue_url": "https://github.com/spring-projects/spring-boot/issues/26878",
+      "outcome": "Reporter langsung membuka PR #26879 tanpa klaim/assign; PR itu ditutup tidak mengfavoritkan, issue kemudian diselesaikan PR vignesh1992 #28138."
+    }
+  ],
+  "steps": [
+    "Pilih label yang padan dengan profilmu: 'status: first-timers-only' hanya jika kamu benar-benar belum pernah berkontribusi/open-source PR (maintainer memeriksa profil seperti pada #31896), sedangkan 'status: ideal-for-contribution' untuk yang sudah pernah berkontribusi di OSS tetapi belum di Spring Boot; jangan mengambil first-timers-only bila sudah berpengalaman karena akan ditolak sopan dan diarahkan pergi.",
+    "Berkomentar klaim singkat dan spesifik ilmu: sebut maintainer yang aktif di thread (mis. pola 'Hi @snicoll, I would like to claim this issue, please') lalu tunggu balasan eksplisit 'the issue is yours' dan event assignment manual; jangan langsung membuka PR balapan — krzyk pada #34638 harus mengalah kepada peminta yang sudah di-assign.",
+    "Jangan menumpuk klaim: menyelesaikan satu first-timers-only tidak memberi hak mengambil yang kedua; anudeepg di-unassign dari #25128 persis karena maintainer ingin pendatang lain mendapat giliran, jadi ambil satu issue sampai selesai dan dinilai.",
+    "Buka PR dari fork terhadap main cukup aman — tim menyatakan mereka yang menerapkan PR ke branch milestone yang benar saat merge (termasuk forward-port); tetap tulis kaitan jelas ke issue (Resolves/Fixes/For #N) dan pertanyaan klarifikasi di thread issue seperti yang dilakukan GauthamM-official dan davidh44, karena maintainer menjawab substansi di sana.",
+    "Harapkan penutupan khas Spring Boot: komentar maintainer 'Closing in favor of PR #...' pada issue, label status: superseded, dan PR kamu closed dengan merged=false karena tim menerapkan perubahan via merge-with-amendments; jangan mengartikannya sebagai penolakan, dan pantau branch rilis bila PR-mu belum muncul di versi yang kamu harapkan."
+  ],
+  "caveats": [
+    "Label beginner persis yang diminta semuanya 0 termasuk setelah retry 403 dengan backoff; temuan label repo berprefix status: first-timers-only (30 closed) dan status: ideal-for-contribution (8 closed) adalah padanan aktual repo, dan sampel memakai keduanya — perubahan label ini dicatat eksplisit agar tidak dikira labelling tidak ada.",
+    "Fallback newest-20-closed-overall sempat diambil tetapi isinya batch massal 'Upgrade to Spring ...' 2026-12-15 oleh snicoll berlabel status: team-only tanpa komentar dan tanpa PR eksternal (semuanya closed berurutan dalam hitungan detik), sehingga tidak informatif untuk alur pendatang baru dan hanya dilaporkan sebagai konteks.",
+    "Klasifikasi core/maintainer disimpulkan secara perilaku dari author_association MEMBER/CONTRIBUTOR dan pola assign/close (mbhave berasosiasi CONTRIBUTOR tetapi bertindak sebagai assigner/penutup), bukan dari daftar collaborator terverifikasi.",
+    "Hampir semua PR pelaksana merged=false; kesimpulan 'berhasil' bertumpu pada komentar maintainer 'Closing in favor of PR' + penutupan issue, konsisten dengan label repo 'for: merge-with-amendments' dan penjelasan alur pada #42905, bukan pada flag merged API.",
+    "Cross-repo dan nomor asing dikeluarkan: PR #57 pada timeline #34713 berasal dari repo lain (sb11-otboo-team3) dan PR #57 milik spring-boot sendiri dari 2013 tidak terkait, jadi tidak dipakai sebagai bukti.",
+    "Satu anomali: pada #28389 davidh44 menyatakan sudah memulai PR dan wilkinsona menutup 'in favor of your PR', tetapi tidak ada event cross-referenced PR dalam timeline yang diambil, sehingga tidak dimasukkan ke successful_claims.",
+    "Sampel adalah newest-20 berdasarkan updated_at dari union berlabel berprefix; condong ke issue historis 2020-2023 (label-label ini kini banyak berstatus superseded) dengan satu bump komentar 2026 pada #34713, jadi pola assign manual ini mungkin tidak mencerminkan praktik maintainer saat ini sepenuhnya.",
+    "Reporter-fix (frosiere #32984, russellyou #32107 sebagai author issue sekaligus author PR) dan pemenang PR senyap tanpa klaim (StitzL #27881, lower-case #26371, radoslawdabrowski #26074, LouieWickDing #42905) sengaja tidak dihitung sebagai successful_claims eksternal dan hanya dibahas di narrative."
+  ]
+}

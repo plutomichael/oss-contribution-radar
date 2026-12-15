@@ -1,0 +1,59 @@
+{
+  "version": 4,
+  "repo": "openai/codex",
+  "sample_scope": "Search API per-label closed (is:issue is:closed, updated desc, paced 2.2s, 403 retry): good first issue=2, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0 (after paced retry following initial 403s), first-timers-only=0, starter=0, help wanted=0; union=2 (<8) sehingga fallback ke 20 issue closed terbaru overall (updated desc). Dibaca penuh per issue: semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan PR cross-referenced/disebut di komentar. Rentang created_at sampel 2026-05-01..2026-12-15, updated_at 2026-12-14..2026-12-15 (banyak closed lebih lama lalu ter-update oleh komentar Desember).",
+  "sampled_issue_numbers": [
+    68126,
+    67818,
+    21415,
+    68114,
+    24094,
+    20554,
+    68083,
+    57847,
+    56861,
+    68093,
+    54921,
+    67918,
+    56971,
+    22506,
+    67638,
+    68013,
+    34871,
+    50376,
+    55937,
+    68007
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di 20 issue closed terbaru ini bukan klaim-pemula lalu PR eksternal yang di-merge, melainkan triase internal: github-actions[bot] memberi label dan dugaan duplikat dalam menit pertama, lalu issue ditutup oleh pelapor sendiri, oleh maintainer/core (etraut-openai, fcoury-oai), atau sebagai not_planned/duplicate, tanpa PR dari pengklaim eksternal. Satu-satunya klaim eksplisit 'please assign it to me' (akhil9tiet di #67818, disertai analisis root-cause) tidak menghasilkan assignment untuknya; sekitar sehari kemudian etraut-openai meng-assign dirinya sendiri dan menutup issue dengan 'will be addressed in an upcoming release', tanpa PR cross-referenced. Assignment yang teramati semuanya core self-assign (etraut-openai di #67818/#67918/#67638/#34871, fcoury-oai di #50376 setelah joesavona di-unassign oleh etraut-openai). Kontribusi eksternal yang ada berupa reproduksi/root-cause/prototype (mis. Finkyky di #67918, prototype BiDi eisharplus di #34871 yang justru meminta 'maintainer-owned fix', workaround LimFang di forknya untuk #56971), bukan rantai claim→PR merge sendiri di repo ini. PR yang disebut menyelesaikan sebagian issue (#63844/#63845 untuk #34871, #68004 untuk #50376) ber-author dan merged_by permasalahan bot yang sama (copyberry[bot]), sehingga dikeluarkan sebagai core/bot self-merge, bukan successful claim pemula.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang terbukti bekerja di sampel. Satu klaim eksplisit, akhil9tiet di #67818 ('I'm interested in working on this — please assign it to me.'), diabaikan sebagai assignment: ia tidak pernah di-assign, tidak ada PR darinya yang di-cross-reference, dan issue ditutup core. Komentar reproduksi/root-cause dari non-core (#67918, #34871) juga bukan klaim dan tidak berujung assignment.",
+    "assign": "Assignment hanya dilakukan core kepada core, terutama self-assign: etraut-openai menugaskan dirinya sendiri di #67818, #67918, #67638, dan #34871; di #50376 joesavona yang di-assign di awal di-unassign oleh etraut-openai lalu fcoury-oai di-assign dan menutupnya. Tidak ada assign-by-bot untuk pemula, tidak ada deadline/unassign karena klaim eksternal yang mandek, dan tidak ada contoh pengklaim eksternal yang di-assign dalam sampel.",
+    "pr": "Tidak ada PR eksternal yang ter-cross-reference dan merged sebagai resolusi issue dalam sampel. Perbaikan yang dirujuk di komentar berasal dari pipeline internal: #63844/#63845 (untuk #34871) dan #68004 (untuk #50376) author sekaligus merged_by adalah copyberry[bot], dan maintainer biasanya hanya berkomentar 'will be addressed in an upcoming release'/'included in an upcoming release' tanpa menautkan PR pengklaim. Cross-reference timeline didominasi issue lain (dan dua PR #1 asing di repo lain, lihat caveats), bukan PR penyelesaian di openai/codex.",
+    "close": "Close tidak selalu berarti fixed oleh PR. Pelapor menutup sendiri banyak issue (#68126, #68114 duplicate, #68093 setelah menyatakan root-cause-nya salah, #20554, #57847, #56861, #54921, #55937, #68007), sering setelah bot github-actions[bot] menyarankan duplikat. Core menutup sisanya sebagai completed/not_planned (mis. auto-close kurang upvote #21415, perilaku Markdown yang memang diharapkan #68083, bug eksternal psmux #68013) atau dengan janji rilis mendatang (#67818, #67918, #34871). Satu issue ditutup linear[bot] (#56971)."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "akhil9tiet",
+      "quote": "I'm interested in working on this — please assign it to me.",
+      "issue_number": 67818,
+      "issue_url": "https://github.com/openai/codex/issues/67818",
+      "outcome": "Tidak di-assign dan tidak ada PR darinya yang ter-cross-reference/merged; etraut-openai self-assign pada 2026-12-14T23:44Z lalu menutup issue pada 2026-12-15 dengan 'This will be addressed in an upcoming release.' Klaim eksternal dilewati, core mengambil alih."
+    }
+  ],
+  "steps": [
+    "Jangan mengandalkan komentar 'please assign it to me' (#67818): di sampel itu tidak menghasilkan assignment. Jika ingin diambil serius, bawa bukti sekelas root-cause terverifikasi per file/fungsi, tetapi tetap sadari assignment di repo ini terbukti hanya diberikan core untuk core.",
+    "Sebelum berkomentar panjang, cek dugaan duplikat dari github-actions[bot] (muncul dalam ~1-2 menit di banyak issue sampel) dan tautkan reproduksi silang yang terbeda jelas; banyak issue berakhir ditutup pelapor sebagai duplicate/completed tanpa maintainer menyentuhnya.",
+    "Tulis komentar dalam bentuk yang dipakai maintainer untuk mengambil alih secara internal: versi persis, jalur kode (mis. parser di codex-rs/mermaid/src/parse.rs pada #67918), dan bedakan output logis vs tampilan terminal (pada #34871) — prototipe eksternal sekalipun di sana tidak diubah menjadi assignment, melainkan dibalas dengan perbaikan internal.",
+    "Ekspektasikan jalur penyelesaian berupa komentar core 'will be addressed in an upcoming release' dan PR bot/internal (copyberry[bot] #63844/#63845/#68004), bukan merge PR pengklaim atau penutupan otomatis oleh PR-mu; verifikasi di rilis berikutnya, bukan dari status assignment."
+  ],
+  "caveats": [
+    "Fallback wajib: union berlabel pemula hanya 2 (<8), jadi sampel adalah 20 closed terbaru overall, bukan kohor beginner; confidence rendah dan temuan 'tidak ada successful claim' berlaku untuk sampel fallback ini, bukan bukti mutlak bahwa repo tidak pernah menerima pemula.",
+    "Label 'easy pickings' sempat 403 berulang (secondary rate limit token bersama), lalu retry paced mengembalikan total_count=0; label lain 0 tanpa retry yang habis.",
+    "Skew updated desc: updated_at Desember 2026 sebagian adalah necrobump komentar, bukan tanggal close (mis. #21415 closed 2026-07-01 sebagai not_planned tetapi ter-update 2026-12-15, #22506 closed 2026-05-13). Urutan sampel mengikuti updated_at API sesuai instruksi.",
+    "Dua cross-reference bernomor PR 1 adalah repo asing (LimFang/codex#1 untuk #56971, kittu181707/AfterClose#1 untuk #34871) dan dikeluarkan sebagai bukti PR di openai/codex; mengambil openai/codex/pull/1 akan menghasilkan PR tak terkait.",
+    "Status core disimpulkan secara perilaku dari login -openai/-oai, author_association CONTRIBUTOR, dan pola assign/close/merge; endpoint collaborators tidak dipakai. PR #63844/#63845/#68004 dikeluarkan karena author==merged_by==copyberry[bot] (core/bot self-merge).",
+    "Sebagian besar sampel adalah bug dukungan aplikasi/CLI (kapasitas model, latensi, mikrofon OS), bukan issue kode yang jelas untuk pemula, sehingga alur take-issue pemula memang nyaris tidak terwakili."
+  ]
+}

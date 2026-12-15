@@ -1,0 +1,82 @@
+{
+  "version": 4,
+  "repo": "trekhleb/javascript-algorithms",
+  "sample_scope": "Search API per-label (closed, updated desc, 2.2s pacing, retry 403): 'good first issue'=0, 'good-first-issue'=0 (403 awal, retry terjadwal mengonfirmasi 0), 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0 (403 awal, retry terjadwal mengonfirmasi 0), 'help wanted'=0; union berlabel=0 (<8) sehingga fallback ke 20 issue closed terbaru overall (total_count=239). Dibaca penuh per issue: semua komentar, timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED), assignees, dan detail semua PR cross-reference dalam repo. Tanggal issue sampel dibuat 2022-03-21 s.d. 2026-05-29, ditutup 2023-11-14 s.d. 2026-09-02.",
+  "sampled_issue_numbers": [
+    873,
+    889,
+    2168,
+    2038,
+    2049,
+    2116,
+    2112,
+    2055,
+    2105,
+    2077,
+    2047,
+    2054,
+    2050,
+    2037,
+    1042,
+    2033,
+    1142,
+    1157,
+    1120,
+    1125
+  ],
+  "confidence": "low",
+  "narrative": "Di sampel fallback ini tidak ada label pemula sama sekali (kesembilan label dicari satu per satu, semuanya 0 untuk issue closed), sehingga sampel 20 closed terbaru didominasi issue spam/test/ucapan terima kasih yang ditutup maintainer, bukan alur kontributor pemula. Pada tiga issue substantif polanya konsisten PR-first tanpa assignment: tidak ada satu pun event ASSIGNED/UNASSIGNED dan tidak ada assignee di ke-20 issue. Di #889, Yash-Var meminta assignment kepada Rudxain dan dijawab bahwa Rudxain tidak punya wewenang untuk itu, lalu disarankan langsung membuka PR berisi 'Fixes #889'; Rudxain sendiri (pelapor issue) sudah membuka PR beberapa menit kemudian, PR itu ditutup tak digabung pada 2025 dan issue akhirnya ditutup not_planned oleh Rudxain pada 2026. Sebaliknya itsamirhn di #873 menyatakan niat membuat PR, PR #916 dibuka di hari yang sama, tetapi baru digabung trekhleb pada 2026 (sekitar empat tahun kemudian) dan issue ditutup saat itu juga. Di #2049 empat PR dari tiga penulis berlomba memperbaiki gambar README yang rusak, tidak satu pun digabung (dua masih open, dua closed tak digabung), dan trekhleb menutup issue dengan commit langsung pada 2026. Jadi gerbangnya bukan klaim/assignment, melainkan antrean review dan merge oleh trekhleb, dengan risiko PR macet bertahun-tahun, kalah balapan PR diam-diam, atau maintainer memperbaiki sendiri.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim/assignment yang berfungsi di sampel: kontributor menyatakan niat di komentar lalu langsung membuka PR di hari yang sama, contohnya itsamirhn di #873 ('I'm going to create a PR and fix this issue.', PR #916 dibuka hari yang sama). Permintaan assignment dari Yash-Var di #889 kepada pelapor Rudxain ditolak secara eksplisit karena Rudxain tidak punya wewenang, dan Yash-Var tidak pernah membuka PR.",
+    "assign": "Tidak ada assignment yang teramati: 0 event ASSIGNED/UNASSIGNED pada timeline ke-20 issue dan tidak ada assignees pada satu pun issue sampel. Satu-satunya percakapan tentang assignment (#889) menunjukkan pelapor sendiri menyatakan tidak berwenang memberi assignment; saran yang diberikan adalah membuka PR dengan 'Fixes #889'/'Closes #889'.",
+    "pr": "PR-first dan tanpa perlindungan assignment, sehingga rawan balapan: di #2049 empat PR (sowmya-rebbavarapu #2053, DeoJin #2114 dan #2119, haroldfabla2-hue #2159) semuanya mengklaim 'Fixes/Closes #2049' di body dan tidak satu pun digabung. PR yang digabung di sampel hanya #916 milik itsamirhn, digabung trekhleb pada 2026 sekitar empat tahun setelah dibuka 2022; PR pelapor #892 di #889 ditutup tak digabung pada 2025 setelah terbuka sejak 2022.",
+    "close": "Penutupan didominasi trekhleb (14 dari 20 issue sampel), sisanya ditutup pelapor sendiri/self-close; 'closed' sering bukan berarti terselesaikan karena sampel fallback berisi spam/test issue, duplicate, dan not_planned (#889). Pada kasus terselesaikan, close terjadi bersamaan dengan merge oleh trekhleb (#873/#916), atau trekhleb menutup issue dengan commit langsungnya sendiri sementara PR eksternal dibiarkan tak digabung (#2049, commit 2c1d2d70)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "itsamirhn",
+      "quote": "I'm going to create a PR and fix this issue.",
+      "issue_number": 873,
+      "issue_url": "https://github.com/trekhleb/javascript-algorithms/issues/873",
+      "pr_number": 916,
+      "pr_url": "https://github.com/trekhleb/javascript-algorithms/pull/916"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Yash-Var",
+      "quote": "@Rudxain I want to fix this issue can you assign it to me .....",
+      "issue_number": 889,
+      "issue_url": "https://github.com/trekhleb/javascript-algorithms/issues/889",
+      "outcome": "Permintaan assignment kepada pelapor Rudxain dijawab tidak berwenang dan disarankan membuka PR 'Fixes #889'; Rudxain sudah membuka PR #892, Yash-Var tidak membuka PR apa pun, PR #892 akhirnya closed tak digabung (2025-11-27) dan issue ditutup not_planned oleh Rudxain (2026-09-02)."
+    },
+    {
+      "author_login": "Rudxain",
+      "quote": "I'm gonna open a PR",
+      "issue_number": 889,
+      "issue_url": "https://github.com/trekhleb/javascript-algorithms/issues/889",
+      "outcome": "Reporter-fix (pelapor = penulis PR): PR #892 dibuka 2022-05-31, closed tak digabung 2025-11-27, issue ditutup not_planned oleh Rudxain sendiri 2026-09-02; bukan klaim eksternal."
+    },
+    {
+      "author_login": "DeoJin",
+      "quote": "replace the dead external permutation lock image in the permutations README",
+      "issue_number": 2049,
+      "issue_url": "https://github.com/trekhleb/javascript-algorithms/issues/2049",
+      "outcome": "Kutipan dari body PR #2114 (bukan komentar issue): PR tidak digabung dan masih open; issue ditutup trekhleb dengan commit langsung 2026-05-20, dari total 4 PR untuk issue yang sama tidak satu pun digabung (balapan PR tanpa klaim di komentar)."
+    }
+  ],
+  "steps": [
+    "Jangan minta assignment (termasuk ke pelapor issue): di #889 jalur satu-satunya yang disarankan adalah langsung membuka PR dengan 'Fixes #889' atau 'Closes #889' di body PR.",
+    "Buka PR di hari yang sama dengan komentar niat; di #889 PR perantara sudah dibuka Rudxain sekitar 18 menit setelah ia menjawab Yash-Var, dan di #873 PR #916 dibuka di hari yang sama dengan komentar niat itsamirhn.",
+    "Sebelum membuka PR, periksa cross-reference issue untuk PR yang sudah ada: di #2049 empat PR bertumpuk untuk perbaikan yang sama dan tidak satu pun digabung karena maintainer menutup issue dengan commit langsung.",
+    "Harapkan antrean merge yang sangat panjang oleh trekhleb: PR #916 dibuka 2022 dan baru digabung 2026, PR #892 dibuka 2022 dan ditutup tak digabung 2025; buat PR sekecil mungkin dan tetap mergeable sambil menunggu.",
+    "Untuk perbaikan README/gambar seperti #2049, verifikasi aset yang dituju benar-benar ada (path lokal ./images/...) karena maintainer dapat memperbaiki sendiri dan menutup PR eksternal tanpa merge."
+  ],
+  "caveats": [
+    "Confidence low: tidak ada issue berlabel pemula (union 0 dari 9 label), sehingga dipakai fallback 20 closed terbaru overall yang skew berat ke spam/test/ucapan terima kasih dan penutupan massal oleh trekhleb; hanya 3 dari 20 issue yang substantif (#873, #889, #2049).",
+    "Dua label ('good-first-issue', 'starter') sempat 403 secondary rate-limit pada pencarian awal; retry terjadwal terpisah kemudian mengonfirmasi total_count=0 untuk keduanya.",
+    "Status core disimpulkan secara perilaku dari data (trekhleb adalah satu-satunya merger dan penutup dominan 14/20; author_association PR #916 adalah CONTRIBUTOR), bukan dari daftar collaborator yang diambil terpisah.",
+    "Satu failed_claim (DeoJin #2049) mengutip body PR #2114 dan telah ditandai sebagai kutipan PR, bukan komentar issue; penulis #2049 lainnya tidak menulis komentar klaim sama sekali.",
+    "Tidak ditemukan bot assign/stale pada sampel ini; penutupan self-close dan not_planned terjadi manual oleh pengguna/maintainer."
+  ]
+}

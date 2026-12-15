@@ -1,0 +1,66 @@
+{
+  "version": 4,
+  "repo": "AUTOMATIC1111/stable-diffusion-webui",
+  "sample_scope": "Search API per label (closed, updated desc, maks 30/label, pacing 2,2s, retry 403 dengan backoff): 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0; union berlabel=0 (<8) sehingga fallback ke 20 issue closed terbaru overall (updated desc). Retry 403 pada sebagian label akhirnya berhasil dengan total 0, tidak ada label exhausted. Per issue dibaca semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees saat ini/riwayat assign, dan detail semua PR cross-referenced dalam repo ini.",
+  "sampled_issue_numbers": [
+    12342,
+    17324,
+    1120,
+    3756,
+    17485,
+    17489,
+    17490,
+    7359,
+    9041,
+    4181,
+    13101,
+    8984,
+    17437,
+    17436,
+    13734,
+    16229,
+    17410,
+    17383,
+    15434,
+    17404
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di sampel fallback 20 issue closed terbaru ini bukan claim-assign-PR, melainkan tanpa assignment sama sekali: tidak ditemukan satu pun event ASSIGNED/UNASSIGNED dan tidak ada assignee aktif pada 20 issue yang dibaca penuh. Label beginner yang dicari semuanya nol, sehingga sampel bergeser ke laporan bug lama yang ter-bump pada 2026 dan sejumlah issue promosi/spam otomatis yang ditutup sendiri pelapornya (mis. #17436/#17437 SuperCompress, #17489/#17490 CSOAI, #17383 Starlog, #17485, #17404). Penutupan paling sering dilakukan reporter sendiri setelah workaround lokal berhasil (mis. #1120 venv python3-venv, #7359 instalasi ulang, #9041 config LoRA, #15434 ROCm), bukan oleh merger PR. Hanya sedikit penutupan collaborator: catboxanon menutup #12342 sebagai duplikat dan #13101 karena sysinfo tidak dilampirkan. Satu-satunya issue dengan PR cross-referenced dalam repo ini, #8984, menunjukkan jalur PR-first senyap yang gagal: u7ko4 membuka PR #9498 lalu #9504 tanpa komentar klaim, keduanya closed unmerged, lalu collaborator menutup issue berbulan-bulan kemudian karena perbaikan dinilai sudah masuk lewat jalur lain. Satu-satunya klaim eksplisit, meetcodz menulis /assign di #17410, tidak memicu assignment, PR, atau kelanjutan apa pun sebelum reporter menutup issue. Workaround di komentar (snippet DirectML di #3756, fork DirectML lshqqytiger) juga tidak menjadi PR upstream yang merged dalam sampel. Jadi gerbangnya bukan antrian klaim, melainkan PR yang benar-benar merged oleh maintainer atau issue yang ditutup reporter/collaborator setelah diskusi workaround.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang terbukti bekerja di sampel. meetcodz menulis persis '/assign' di #17410, tetapi timeline tidak menunjukkan ASSIGNED, assignee, maupun PR lanjutan. Klaim lain tidak berbentuk komentar sama sekali: u7ko4 langsung membuka PR 'Fix #8984' (#9504) tanpa komentar klaim di issue #8984.",
+    "assign": "Tidak ada assign oleh bot atau maintainer pada 20 issue yang dibaca: nol event ASSIGNED/UNASSIGNED dan daftar assignees kosong. /assign di #17410 tidak direspons sistem assignment mana pun dalam thread tersebut, jadi jangan mengandalkan assignment sebagai tanda issue sudah diambil atau dilindungi dari kontributor lain.",
+    "pr": "PR bersifat PR-first dan senyap: kontributor mengirim PR yang mengacu ke issue, lalu maintainer yang menentukan merge. Contohnya u7ko4 mengirim #9498 dan #9504 untuk #8984, keduanya closed unmerged; pola lain adalah workaround dijual sebagai snippet/fork di komentar (#3756: snippet get_optimal_device dan fork DirectML lshqqytiger) tanpa PR upstream merged di thread itu. Tidak ada successful claim eksternal claim->PR merged sendiri yang terverifikasi di sampel ini.",
+    "close": "Close paling sering oleh reporter sendiri (1120, 3756, 4181, 7359, 9041, 13734, 15434, 16229, 17404, 17410, dan issue promosi yang ditarik sendiri), bukan oleh merger pada detik yang sama. Collaborator seperti catboxanon menutup sebagian kecil sebagai duplikat (#12342) atau karena sysinfo hilang (#13101), dan menutup #8984 setelah menilai fix sudah masuk lewat jalur LyCORIS/networks.py. Artinya 'closed' di repo ini tidak otomatis berarti PR newcomer merged; state_reason completed pun sering hanya berarti reporter menutup thread-nya."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "meetcodz",
+      "quote": "/assign",
+      "issue_number": 17410,
+      "issue_url": "https://github.com/AUTOMATIC1111/stable-diffusion-webui/issues/17410",
+      "outcome": "Klaim /assign tidak menghasilkan event ASSIGNED, assignee, atau PR dari meetcodz; issue ditutup reporter ghazel pada 2026-06-04 setelah workaround instalasi CLIP dibagikan komentar lain. Tidak ada assign bot/manusia yang terlihat di timeline."
+    },
+    {
+      "author_login": "u7ko4",
+      "quote": "Fix #8984",
+      "issue_number": 8984,
+      "issue_url": "https://github.com/AUTOMATIC1111/stable-diffusion-webui/issues/8984",
+      "outcome": "Bukan klaim komentar melainkan PR-first tanpa komentar klaim di issue: PR #9498 ditutup tanpa merge pada 2023-04-09 dan PR #9504 (judul dikutip verbatim) ditutup tanpa merge pada 2023-05-15. Collaborator catboxanon kemudian menutup issue 2023-08-07 dengan menyatakan perbaikan sudah masuk lewat jalur LyCORIS/networks.py dan rilis 1.5.0, jadi PR eksternal ini stuck/superseded, bukan merged."
+    }
+  ],
+  "steps": [
+    "Jangan menaruh harapan pada /assign atau label beginner: pada #17410 '/assign' dari meetcodz tidak menghasilkan assignee. Perlakukan issue sebagai tidak terkunci dan langsung kerjakan PR yang siap direview, dengan tautan dan 'Fixes #<nomor>' yang eksplisit seperti pola judul PR u7ko4 pada #8984.",
+    "Untuk laporan bug, lampirkan sysinfo yang dihasilkan WebUI sejak awal: catboxanon menutup #13101 justru karena sysinfo wajib tidak dilampirkan ('If you submit your report without including the sysinfo file, the report will be closed'), dan pada #7359 diskusi baru bergerak setelah versi gradio/python/torch dan console error F12 dibagikan.",
+    "Sertakan lingkungan uji persis seperti badan PR #9504 (OS, browser, GPU) dan hasil reproduce lokal; workaround yang hanya berupa snippet komentar (#3756 DirectML, #9041 config.json LoRA) berhenti sebagai tips thread dan tidak tercatat sebagai kontribusi upstream merged.",
+    "Sebelum mengulang PR LoRA/LyCORIS seperti #8984, periksa dulu apakah rework upstream sudah memuat fix-nya: catboxanon akhirnya menutup #8984 karena perbaikan sudah ada di networks.py/1.5.0, sehingga PR #9498/#9504 yang dibuat April 2023 closed unmerged pada Mei 2023 dan tersisih oleh jalur lain.",
+    "Pantau thread sampai penutupan nyata dan jangan anggap komentar 'Resolved' atau tutup oleh reporter sebagai merge: pada #4181 dan #8984 reporter berulang kali berkomentar Resolved/menutup-buka kembali, sedangkan penutupan akhir #8984 datang dari collaborator berbulan-bulan setelah PR eksternalnya mati."
+  ],
+  "caveats": [
+    "Confidence low: seluruh label beginner yang diminta bernilai 0, sehingga sampel adalah fallback 20 closed terbaru overall (updated desc), bukan kohort beginner issue.",
+    "Skew updated desc kuat: sampel memuat issue lama 2022-2024 yang ter-bump hingga 2026 (mis. #1120, #3756 ditutup reporter 2026-10-25, #16229 ditutup reporter 2026-06-14) dan issue promosi/otomatis yang ditutup sendiri (#17324, #17383, #17436, #17437, #17489, #17490).",
+    "Hanya 1 dari 20 issue (#8984) yang memiliki PR cross-referenced dalam repo ini; PR itu closed unmerged. Cross-reference ke issue/PR repo lain (mis. fork brkirch pada #1120, ROCm pada #15434, KohakuBlueleaf LyCORIS pada #8984) yang muncul di timeline tidak dihitung sebagai PR penyelesaian dalam repo ini.",
+    "Status core disimpulkan secara perilaku dari author_association (COLLABORATOR pada catboxanon/mezotaken/w-e-w) dan peran penutup/penilai, bukan dari endpoint collaborators.",
+    "Tidak ditemukan klaim eksternal yang berujung pada PR merged sendiri di sampel ini, sehingga successful_claims sengaja kosong; hasil ini adalah temuan sampel fallback, bukan bukti bahwa repo ini tidak pernah menerima PR newcomer merged di luar sampel."
+  ]
+}

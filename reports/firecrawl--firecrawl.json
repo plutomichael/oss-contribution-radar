@@ -1,0 +1,126 @@
+{
+  "version": 4,
+  "repo": "firecrawl/firecrawl",
+  "sample_scope": "Search API per label is:issue is:closed sort updated desc (pace 2.2s, retry 403): good first issue=21, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0. Union=21, tanpa fallback. Sampel newest 20 by updated_at (2024-05-21 s.d. 2026-05-22); #116 adalah union ke-21 yang terpotong. Per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan setiap PR cross-referenced; PR yang hanya ditautkan di komentar (#196/#213/#504) ikut difetch.",
+  "sampled_issue_numbers": [
+    354,
+    701,
+    794,
+    782,
+    736,
+    812,
+    916,
+    822,
+    70,
+    390,
+    121,
+    152,
+    194,
+    208,
+    217,
+    73,
+    81,
+    82,
+    108,
+    71
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominannya bukan claim-bot atau assignment untuk pemula, melainkan label good first issue yang sebagian besar ditempel nickscamara pada 2024 lalu dibiarkan: mayoritas klaim eksternal generik (prithvi2226 di #390 dan #152, vipul-69-ax di #782/#794/#736, tysoncung di #354) tidak pernah dibalas, tidak di-assign, dan tidak berujung PR yang di-merge, sementara issue akhirnya ditutup core — sering oleh mogery dengan komentar sangat singkat — berbulan-bulan atau bertahun-tahun kemudian. Satu-satunya rantai claim eksternal yang terverifikasi sampai PR merge oleh core adalah simonha9 di #81 (PR #190 di-merge nickscamara) dan mattjoyce di #194 (PR #196 dan #213 di-merge rafaelsideguide); keduanya bukan klaim satu kalimat, melainkan diskusi teknis dengan maintainer yang membuka jalan, pada kasus simonha9 setelah menunggu dependensi #151 selesai. mattjoyce juga satu-satunya eksternal yang terlihat di-assign secara eksplisit oleh nickscamara. Selebihnya assignment adalah core yang menugaskan dirinya sendiri (rafaelsideguide di #70/#390/#108/#208, mogery di #701/#736), PR core yang di-merge sendiri dikecualikan dari klaim sukses, dan ada pemenang diam (silent PR) Keredu #73->#186 serta chand1012 #82->#119 tanpa komentar klaim sama sekali. PR eksternal tanpa diskusi pendahuluan yang memadai (#800, #818, #828, #837, #963) semuanya closed tanpa merge, sehingga gerbang nyatanya adalah respons maintainer pada pertanyaan teknis yang spesifik, bukan sekadar menyatakan minat.",
+  "how_take": {
+    "claim": "Claim dilakukan lewat komentar bebas, tanpa perintah bot yang terlihat di sampel. Klaim generik seperti \"Can I try this issue?\" (prithvi2226, #390) dan \"Would love to work on this\" (vipul-69-ax, #794) diabaikan. Yang berhasil adalah klaim yang disertai pertanyaan teknis spesifik: simonha9 menanyakan sumber 429 dari spec (#81) dan mattjoyce bertanya proses publish saat itu (#194); keduanya dilanjutkan diskusi dengan maintainer.",
+    "assign": "Tidak ada assignment bot dan tidak ada pola /assign. Assignment yang terlihat terutama core self-assign (rafaelsideguide meng-assign dirinya di #70/#390/#208 dan di-assign nickscamara di #108; mogery di #701/#736). Satu assignment eksternal eksplisit: mattjoyce di-assign nickscamara pada 2024-05-28, sehari setelah ia mulai berkontribusi dan sehari sebelum PR-nya muncul. Sebaliknya simonha9 tidak pernah di-assign sama sekali di #81 namun tetap berhasil setelah rafaelsideguide menulis \"You can proceed with implementing\" setelah dependensinya selesai.",
+    "pr": "PR eksternal bisa menang diam-diam tanpa klaim pada era awal 2024 (Keredu #186 untuk #73; chand1012 #119 untuk #82, keduanya di-merge nickscamara), bisa juga melalui diskusi lalu PR yang ditautkan manual di komentar issue (mattjoyce #196/#213 di #194, yang tidak muncul sebagai cross-reference timeline). Kegagalan dominan sesudahnya adalah PR langsung ditutup tanpa merge: Sanix-Darker #800 (#354), txrp0x9 #818/#828/#837 (#812/#701/#822), RutamBhagat #963 (#916), dan PR core rafaelsideguide #823 untuk #736. Closed tanpa merge di repo ini bukan berarti issue gagal selamanya — issue tetap terbuka lama lalu ditutup core terpisah dari nasib PR-nya.",
+    "close": "Penutupan hampir selalu oleh core (nickscamara, rafaelsideguide, mogery), baik pada detik yang sama dengan merge PR core-nya, maupun berbulan-bulan kemudian dengan komentar minimal (mogery menutup #736 dengan \"done\", #794 dengan jawaban singkat \"Just rawHtml should work\", dan satu gelombang penutupan 2025-09-28 untuk #701/#782/#794). \"Closed\" karena itu tidak otomatis berarti PR eksternal yang bersangkutan di-merge. Dua issue (#121, #152) ditutup eksplisit karena inactivity setelah berlabel stale, dan #70 ditutup not_planned karena fitur di-deprecate."
+  },
+  "successful_claims": [
+    {
+      "author_login": "simonha9",
+      "quote": "Would love to take this - I see from openapi spec a 429 can be returned from:",
+      "issue_number": 81,
+      "issue_url": "https://github.com/firecrawl/firecrawl/issues/81",
+      "pr_number": 190,
+      "pr_url": "https://github.com/firecrawl/firecrawl/pull/190"
+    },
+    {
+      "author_login": "mattjoyce",
+      "quote": "I'm interested in this topic, it's an area I want to learn more about.",
+      "issue_number": 194,
+      "issue_url": "https://github.com/firecrawl/firecrawl/issues/194",
+      "pr_number": 196,
+      "pr_url": "https://github.com/firecrawl/firecrawl/pull/196"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "tysoncung",
+      "quote": "I'm interested in working on this issue. Could you provide more context about what you're looking for?",
+      "issue_number": 354,
+      "issue_url": "https://github.com/firecrawl/firecrawl/issues/354",
+      "outcome": "Tidak di-assign dan tidak membuka PR; issue ditutup core mogery pada 2026-05-22 dengan pengumuman PHP SDK sudah ada. PR eksternal lain (#800 Sanix-Darker) juga closed tanpa merge."
+    },
+    {
+      "author_login": "vipul-69-ax",
+      "quote": "Hi can I give this a try?",
+      "issue_number": 782,
+      "issue_url": "https://github.com/firecrawl/firecrawl/issues/782",
+      "outcome": "Tanpa balasan maintainer, tanpa assignment dan tanpa PR; issue ditutup mogery pada 2025-09-28. Klaim serupa dev-787 dengan rencana teknis juga tidak direspons."
+    },
+    {
+      "author_login": "dev-787",
+      "quote": "Hi , I’d love to work on improving the parsing for query string tables (like the Datadog docs example you shared).",
+      "issue_number": 782,
+      "issue_url": "https://github.com/firecrawl/firecrawl/issues/782",
+      "outcome": "Rencana teknis rinci tetap tanpa assignment/PR; ditutup mogery pada 2025-09-28 tanpa penjelasan penyelesaian."
+    },
+    {
+      "author_login": "sikehish",
+      "quote": "I'd like to take this up. Any specific file that you'd want me to look into?",
+      "issue_number": 812,
+      "issue_url": "https://github.com/firecrawl/firecrawl/issues/812",
+      "outcome": "Tidak di-assign dan tidak membuka PR atas namanya; PR #818 txrp0x9 closed tanpa merge, issue ditutup mogery pada 2025-06-20 setelah komentar lain menyebut bug tampaknya sudah teratasi."
+    },
+    {
+      "author_login": "txrp0x9",
+      "quote": "Seems like a small change, links seem to extracted on the raw HTML before applying excludeTags",
+      "issue_number": 701,
+      "issue_url": "https://github.com/firecrawl/firecrawl/issues/701",
+      "outcome": "PR #828 miliknya closed tanpa merge; issue (milik sekaligus assign kepada core mogery) baru ditutup mogery pada 2025-09-28."
+    },
+    {
+      "author_login": "RutamBhagat",
+      "quote": "This PR adds asyncio support to the python SDK.",
+      "issue_number": 916,
+      "issue_url": "https://github.com/firecrawl/firecrawl/issues/916",
+      "outcome": "Kutipan dari body PR #963 (bukan komentar claim di issue): PR closed tanpa merge pada 2025-03-18; issue ditutup rafaelsideguide pada 2025-05-05 dan komentar sesudahnya masih bertanya apakah masih tersedia."
+    },
+    {
+      "author_login": "prithvi2226",
+      "quote": "Can I try this issue?",
+      "issue_number": 390,
+      "issue_url": "https://github.com/firecrawl/firecrawl/issues/390",
+      "outcome": "Klaim generik diabaikan; core rafaelsideguide men-assign dirinya sendiri dan PR #504-nya di-merge nickscamara, issue ditutup keesokan harinya."
+    },
+    {
+      "author_login": "prithvi2226",
+      "quote": "@rafaelsideguide Is this issue still open?",
+      "issue_number": 152,
+      "issue_url": "https://github.com/firecrawl/firecrawl/issues/152",
+      "outcome": "Maintainer sempat mengundang implementasi secara eksplisit, tetapi tanpa PR issue berlabel stale ini ditutup karena inactivity oleh rafaelsideguide pada 2024-07-01."
+    }
+  ],
+  "steps": [
+    "Jangan berhenti pada klaim generik: ajukan pertanyaan teknis yang bisa dijawab maintainer dalam satu putaran, seperti simonha9 soal endpoint mana yang mengembalikan 429 (#81) atau mattjoyce soal proses publish berjalan (#194) — klaim satu kalimat berulang kali tidak dibalas di #390/#782/#794.",
+    "Tanyakan dependensi yang memblokir sebelum menulis kode: #81 sempat diberi label blocked dan baru bisa dikerjakan setelah #151 selesai, lalu rafaelsideguide secara eksplisit mempersilakan simonha9 melanjutkan.",
+    "Jangan menunggu assignment sebagai syarat mulai: simonha9 tidak pernah di-assign di #81, sedangkan mattjoyce baru di-assign nickscamara keesokan harinya setelah diskusi teknis (#194). Assignment di repo ini dominan untuk core yang menugaskan dirinya sendiri.",
+    "Tautkan PR secara eksplisit di komentar issue beserta maksud Fixes #N, meniru mattjoyce yang menautkan #196/#213 di thread #194; beberapa PR tidak tercatat sebagai cross-reference timeline sehingga tautan manual adalah bukti yang terbaca maintainer.",
+    "Tindak lanjuti dengan cepat dan ping maintainer bernama (nickscamara/rafaelsideguide/mogery): #152 ditutup karena inactivity hanya ~18 hari setelah implementasi diundang, dan klaim 2025 tanpa follow-up (vipul-69-ax, dev-787) berakhir ditutup tanpa assignment maupun PR."
+  ],
+  "caveats": [
+    "Sampel tergeser versi lama: hampir semua issue berasal dari batch label good first issue 2024 oleh nickscamara, lalu ditutup/ter-necrobump pada 2025-2026, terutama gelombang penutupan mogery 2025-09-28; ini bukan kohort pemula terkini.",
+    "Search API beberapa kali 403 (secondary rate limit) tetapi semua label berhasil setelah retry berjenjang; nol untuk sembilan label lain adalah hasil retry, bukan kegagalan sekali coba.",
+    "Dua cross-reference timeline tahun 2026 yang tidak terkait substansi (#3399 di #73 dan #4687 di #916, keduanya PR PDF self-merged abimaelmartell) dikecualikan sebagai referensi asing/spurious dan tidak dihitung.",
+    "Status core disimpulkan dari author_association (MEMBER/COLLABORATOR) pada komentar/timeline serta pola merger; PR self-merge core (#132, #211, #218) dan PR core (#504) dikecualikan dari successful_claims.",
+    "Tanggal closed_at beberapa PR eksternal tak ter-merge tercatat 2026-09-30 (#800/#828/#837) yang lebih baru dari penutupan issue-nya; anomali tanggal ini dicatat apa adanya dari API dan tidak mengubah klasifikasi merged=false.",
+    "Tidak ada bot assignment, bot stale bernama, atau mekanisme /assign yang teramati dalam 20 thread sampel; klaim tentang ketiadaan bot terbatas pada sampel berlabel ini."
+  ]
+}

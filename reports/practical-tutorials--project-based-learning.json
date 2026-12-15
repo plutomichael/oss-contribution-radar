@@ -1,0 +1,74 @@
+{
+  "version": 4,
+  "repo": "practical-tutorials/project-based-learning",
+  "sample_scope": "Search API per-label closed, updated desc: 'good first issue'=2, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0 (hasil retry terjadwal setelah 403 awal), 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=2; union=2 (<8) sehingga fallback ke 20 issue closed terbaru overall (updated 2024-09-22 s/d 2026-11-10). Per issue dibaca: issue detail, semua komentar, timeline (ASSIGNED/CLOSED/CROSS_REFERENCED), assignees saat ini, dan detail semua PR cross-referenced di repo ini.",
+  "sampled_issue_numbers": [
+    588,
+    900,
+    939,
+    917,
+    836,
+    721,
+    887,
+    859,
+    858,
+    697,
+    755,
+    740,
+    729,
+    649,
+    547,
+    670,
+    617,
+    638,
+    636,
+    630
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di sampel fallback ini bukan claim-assign-PR, melainkan PR-first tanpa assignment: dalam 20 issue tidak ada satu pun peristiwa ASSIGNED/UNASSIGNED di timeline dan tidak ada assignee, termasuk pada issue perbaikan link yang substantif. PR yang benar-benar merged oleh maintainer tuvtran adalah pemenang senyap tanpa komentar klaim — PR #873 (morning-verlu, #858), PR #874 (morning-verlu, #859), dan PR #898 (Sushanth012, #887) dibuka langsung dengan 'Closes #...' lalu digabung dalam batch 2026-07-04, sehingga menurut aturan analisis ketiganya dicatat sebagai konteks naratif, bukan successful_claims. Sebaliknya klaim eksplisit justru gagal: LucasHerreroo mengklaim #900 dan membuka PR #924, tetapi PR itu closed tanpa merge bersama dua PR pesaing (#902, #909), PR #946 masih open saat pengambilan data, dan issue akhirnya ditutup reporter tracedynamics; fengfeng-zi menyiapkan fix untuk #836 (dan PR serupa #850 untuk #721) tetapi PR #849/#850 closed tanpa merge dan tuvtran menutup issue lewat direct commit sendiri; Anshuman-Jha-01 mengumumkan 'Fixed in the PR: #703' untuk #697 tetapi PR #703 juga closed tanpa merge. Sisa sampel didominasi issue kosong/junk yang ditutup pelapornya sendiri dalam menit yang sama, sehingga 'closed' di repo ini sering tidak berarti resolved oleh PR eksternal.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim formal yang terbukti di sampel. Klaim sesekali berupa komentar sukarela ('I'd like to take this' oleh LucasHerreroo di #900; 'I prepared a minimal README-only fix...' oleh fengfeng-zi di #836), tetapi klaim itu tidak mengikat siapa pun dan tidak mencegah PR pesaing. Mayoritas perbaikan merged masuk tanpa komentar klaim sama sekali (PR #873, #874, #898).",
+    "assign": "Tidak ada assignment dalam sampel: nol peristiwa ASSIGNED/UNASSIGNED dan nol assignee pada 20 issue. Tidak ditemukan bot assign, perintah /assign, atau penolakan assign oleh maintainer — assignment tampaknya memang bukan bagian alur repo ini.",
+    "pr": "Jalur yang bekerja adalah membuka PR langsung ke README yang me-referensikan issue ('Closes #858/#859/#887'), dengan validasi link (curl status 404 diganti URL arsip/baru 200, git diff --check) di badan PR; tuvtran menggabungkan dalam batch. Modus gagalnya nyata: PR closed tanpa merge dan digantikan direct commit maintainer (#849/#850 vs commit tuvtran untuk #836/#721), atau balapan PR untuk satu issue (#902/#909/#924/#946 pada #900) yang semuanya tidak ter-merge.",
+    "close": "Penutupan tidak konsisten: pada PR ter-merge, tuvtran men-merge dan issue tertutup pada detik yang sama (#858, #859, #887); pada jalur commit langsung, tuvtran menutup issue setelah commit-nya (#836, #721); pada #900 dan #697 issue ditutup reporter (tracedynamics, Insomniac2904) tanpa PR ter-merge di rantainya; dan banyak issue kosong ditutup pelapornya sendiri. Jadi 'closed' bukan bukti fix ter-merge."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "LucasHerreroo",
+      "quote": "I'd like to take this. Plan: replace the three dead links with verified Wayback Machine snapshots (and keep the entries in the list), rather than removing them.",
+      "issue_number": 900,
+      "issue_url": "https://github.com/practical-tutorials/project-based-learning/issues/900",
+      "outcome": "Gagal: PR #924 closed tanpa merge (2026-08-07); PR pesaing #902 dan #909 juga closed tanpa merge, PR #946 masih open saat fetch; issue ditutup reporter tracedynamics (completed) pada 2026-09-23 tanpa PR ter-merge dalam rantainya."
+    },
+    {
+      "author_login": "fengfeng-zi",
+      "quote": "I prepared a minimal README-only fix for this broken-link report and will open a PR shortly.",
+      "issue_number": 836,
+      "issue_url": "https://github.com/practical-tutorials/project-based-learning/issues/836",
+      "outcome": "PR tidak ter-merge: PR #849 closed tanpa merge pada 2026-07-04, bersamaan dengan direct commit tuvtran (2554640) yang menghapus link yang sama dan menutup issue; pola sama terulang di #721 (PR #850 closed tanpa merge, ditutup commit tuvtran) tanpa komentar klaim di issue itu."
+    },
+    {
+      "author_login": "Anshuman-Jha-01",
+      "quote": "Fixed in the PR: #703",
+      "issue_number": 697,
+      "issue_url": "https://github.com/practical-tutorials/project-based-learning/issues/697",
+      "outcome": "Gagal: PR #703 yang diumumkan closed tanpa merge (2026-08-08); issue ditutup reporter Insomniac2904 pada 2026-01-29 tanpa bukti PR ter-merge."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: tidak ada assignee/bot assign di sampel — buka PR langsung yang me-referensikan issue dengan 'Closes #<nomor>' seperti PR #873/#874/#898 yang ter-merge.",
+    "Buktikan link-nya di badan PR: cantumkan status lama (mis. curl 404/timeout) dan URL pengganti yang terverifikasi 200 (arsip Wayback atau URL baru resmi), plus git diff --check — pola inilah yang lolos batch merge tuvtran 2026-07-04.",
+    "Kerjakan satu issue link dengan diff README minimal; beberapa PR pesaing untuk issue yang sama (#902/#909/#924/#946 pada #900) semuanya berakhir closed tanpa merge atau masih open.",
+    "Komentar klaim saja tidak melindungi pekerjaan: klaim LucasHerreroo di #900 dan pengumuman PR di #697/#836 tidak menghasilkan merge — kirim PR yang bersih sejak awal dan pantau thread-nya.",
+    "Waspadai jalur commit langsung maintainer: bila PR eksternal dibiarkan lalu ditutup tanpa merge, tuvtran dapat mengimplementasikan fix yang sama lewat commit sendiri (#836, #721) — bukan penolakan substansi, tetapi PR Anda tidak ter-merge."
+  ],
+  "caveats": [
+    "Confidence low: label beginner-related hanya menghasilkan union 2 issue closed, sehingga sampel adalah fallback 20 closed terbaru overall, bukan kohort issue pemula.",
+    "Sampel fallback sangat terdistorsi: belasan issue kosong/junk (mis. #588, #939, #917, #755, #740) yang ditutup pelapor sendiri — bukan evidence alur kontribusi.",
+    "Ordering updated desc mengangkat issue 2026 yang baru saja disentuh; klaim 'newest' bukan sampel cohort bersih.",
+    "Status core (tuvtran MEMBER) hanya terlihat eksplisit pada komentar #836 (authorAssociation MEMBER); peran core lain disimpulkan dari pola merge/close berulang.",
+    "PR #946 untuk #900 masih open pada saat fetch; outcome balapan PR itu dapat berubah setelah pengambilan data.",
+    "Quote diverifikasi sebagai substring persis dari body komentar penulis pada issue yang dinamai; successful_claims kosong secara sadar karena satu-satunya PR ter-merge (#873, #874, #898) adalah silent PR winner tanpa klaim."
+  ]
+}

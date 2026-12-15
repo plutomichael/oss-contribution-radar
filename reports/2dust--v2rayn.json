@@ -1,0 +1,38 @@
+{
+  "version": 4,
+  "repo": "2dust/v2rayN",
+  "sample_scope": "Search API per label (repo:2dust/v2rayN is:issue is:closed, sort updated desc, pace 2.2s, retry 403): 'good first issue'=5, 'help wanted'=3, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0 (setelah 4x retry 403 rate-limit), 'first-timers-only'=0, 'starter'=0. Union=8, deduped, tidak fallback (batas <8 tidak terpenuhi). Sampel = kedelapan issue berlabel tersebut, updated 2020-12-31 s.d. 2026-10-23: [1200, 6624, 4539, 7444, 5621, 1206, 2509, 83]. Per issue dibaca semua komentar (paginate), timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan setiap PR cross-referenced di repo ini (hanya #4539 punya: PR #5865, #8970).",
+  "sampled_issue_numbers": [1200, 6624, 4539, 7444, 5621, 1206, 2509, 83],
+  "confidence": "low",
+  "narrative": "Pola dominan di kedelapan issue berlabel pemula yang tertutup ini bukan claim-assign-PR, melainkan PR-first tanpa klaim dan tanpa assignment: tidak ada satu pun event ASSIGNED/UNASSIGNED dan assignees kosong di semua sampel, dan tidak ditemukan komentar klaim dari kontributor eksternal. Pemilik repo 2dust secara eksplisit menunggu PR dari orang lain, misalnya di #5621 ia menulis 'Waiting for someone to pr' dan di #6624 '等待有人帮忙处理' lalu dua bulan kemudian '至今无人 PR' (sampai sekarang tidak ada yang membuat PR), tetapi issue-issue itu akhirnya ditutup 2dust berbulan-bulan sampai bertahun-tahun kemudian tanpa PR di repo ini, sehingga 'closed' di sini sering berarti tidak dikerjakan atau mentok, bukan selesai. Sebagian besar sampel bahkan bukan tugas pemula yang bisa diambil: #4539 adalah thread dukungan raksasa soal mode Tun yang dibuat 2dust sendiri (200 komentar), #1206 dan #83 adalah thread dukungan/wiki PAC lama, #2509 selesai karena penjelasan konfigurasi dari kontributor dan ditutup pelapornya sendiri, dan #7444 hanya menjadi catatan rujukan workaround variabel lingkungan Deepin. Satu-satunya PR eksternal yang terhubung ke sampel dan berhasil merge, PR #8970 oleh DHR60 di #4539, tidak didahului komentar klaim apa pun di issue dan judulnya ('Protect xhttp split address') tidak berkaitan dengan isi issue Tun tersebut, jadi itu pemenang PR senyap yang tidak bisa dihitung sebagai klaim sukses. PR eksternal lain yang terhubung, PR #5865 oleh fishaffair, ditutup tanpa merge keesokan harinya. Dengan demikian gerbang nyata repo ini adalah: tidak ada mekanisme take, newcomer harus langsung mengirim PR yang relevan, dan perhatian serta keputusan maintainer-lah yang menentukan, bukan antrean klaim.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang berfungsi di sampel: tidak ada komentar 'saya mau mengerjakan' dari kontributor eksternal di kedelapan issue, dan maintainer justru mengundang PR tanpa klaim, mis. 2dust di #5621: 'Waiting for someone to pr'. Di #6624 ia menulis '等待有人帮忙处理' (menunggu seseorang membantu menangani) dan kemudian '至今无人 PR'. Acceptance bukan lewat klaim, melainkan lewat PR yang dikirim langsung.",
+    "assign": "Tidak ada assignment sama sekali dalam sampel: nol event ASSIGNED/UNASSIGNED pada timeline kedelapan issue dan assignees selalu kosong, juga tidak ada bot assign atau deadline/unassign. Label 'good first issue'/'help wanted' di sini tidak terikat pada siapa pun.",
+    "pr": "Jalur PR bersifat langsung dan senyap: kontributor mengirim PR ke repo ini tanpa klaim terlebih dahulu, lalu 2dust memutuskan. PR #8970 oleh DHR60 (terhubung ke #4539) di-merge 2dust pada hari yang sama tanpa komentar klaim di issue; sebaliknya PR #5865 oleh fishaffair ditutup tanpa merge keesokan harinya. Referensi PR repo lain tidak dihitung, mis. pelapor #5621 hanya menautkan PR v2rayNG #3521 di komentar, tanpa PR di repo ini. Mayoritas issue sampel tidak menghasilkan PR sama sekali.",
+    "close": "Issue ditutup terutama oleh 2dust, sering sangat lama setelah komentar terakhir dan tanpa penyelesaian di thread: #6624 dibuka 2025-02 dan ditutup 2026-07 setelah mentok soal signing/nama asli Apple Developer untuk Homebrew Cask, #4539 thread Tun dibuat 2023-12 dan ditutup 2026-04, #5621 ditutup 2024-12 tanpa PR. Pengecualian: #2509 ditutup pelapor qianxuu setelah kontributor chika0801 menjelaskan konfigurasi port hysteria, dan #1200 yang bertuliskan '[deleted]' ditutup pelapornya SekiBetu. 'Closed' karena itu tidak sama dengan resolved."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "fishaffair",
+      "quote": "I think it is a good idea to enable back a little delay for to solve this.",
+      "issue_number": 4539,
+      "issue_url": "https://github.com/2dust/v2rayN/issues/4539",
+      "outcome": "Kutipan dari body PR #5865 (bukan komentar klaim di issue; fishaffair tidak berkomentar di #4539). PR 'enable delay before deleting tun' dibuka 2024-10-19 terhadap issue Tun #4539 dan ditutup tanpa merge keesokan harinya (2024-10-20), merged=false, tanpa komentar klaim/assign sebelumnya."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign atau klaim: dalam sampel tidak ada assign/pengambilan formal, dan 2dust di #5621/#6624 menunggu PR masuk ('Waiting for someone to pr', '等待有人帮忙处理'); kirim PR langsung dan tautkan ke issue-nya.",
+    "Untuk isu Tun seperti #4539, sertakan bukti yang memang diminta maintainer di thread: config.json hasil generate v2rayN (bukan tunConfig lama), log error sing-box, versi v2rayN dan inti yang dipakai, dan hasil coba dengan template config sing-box; tanpa itu thread hanya menjadi laporan dukungan berulang.",
+    "Jangan mengambil #6624 (Homebrew Cask untuk Mac) sebagai tugas kode biasa: thread menunjukkan terhalang signing dan keharusan nama asli Apple Developer yang tidak bisa dianonimkan, dan tap pihak ketiga Brewforge sudah ada; tanpa menyelesaikan hambatan signing/identitas itu, PR cask tidak akan lolos CI Homebrew.",
+    "Bedakan repo ini dari fork/saudara: menautkan PR di repo lain (mis. v2rayNG #3521 yang dikutip di #5621) tidak menyelesaikan issue di 2dust/v2rayN; PR harus masuk ke repo ini dan lolos keputusan 2dust.",
+    "Ingat 'closed' tidak berarti selesai: banyak issue berlabel pemula di sampel ditutup 2dust berbulan-bulan kemudian tanpa PR (mis. #5621, #6624), jadi periksa komentar terakhir maintainer sebelum menginvestasikan waktu, dan jangan anggap label 'good first issue' sebagai jaminan tugas masih terbuka atau mudah."
+  ],
+  "caveats": [
+    "Sampel kecil (8 issue) dan sangat miring ke masa lalu: updated 2020-12-31 s.d. 2026-10-23, termasuk thread dukungan raksasa #4539 (200 komentar), #1206 (96), dan #83 (45) yang membengkokkan label 'help wanted'/'good first issue' jauh dari arti tugas pemula.",
+    "Label 'easy pickings' sempat 403 rate-limit empat kali (retry dengan backoff) sebelum akhirnya mengembalikan 0; label lain mengembalikan 0 pada percobaan pertama, tetapi beban rate-limit token bersama membuat hitungan 0 untuk label berekor panjang kurang pasti daripada label dengan hasil positif.",
+    "Status core disimpulkan secara perilaku dari authorAssociation OWNER (2dust) dan pola merge/close; tidak ada klaim sukses eksternal yang lolos saringan, dan satu-satunya PR merge eksternal (#8970 oleh DHR60) adalah pemenang senyap tanpa komentar klaim serta judulnya tidak terkait isi issue, sehingga tidak dimasukkan ke successful_claims.",
+    "PR lintas-repo yang disebut di komentar (v2rayNG #3521 di #5621; Homebrew homebrew-cask #241609 di #6624) dikeluarkan sebagai bukti penyelesaian di repo ini.",
+    "Tidak ditemukan bot penutup/assign di sampel; penutupan terutama oleh 2dust atau pelapor, dan tidak ada bukti pola yang lebih baru karena issue berlabel pemula di repo ini sangat sedikit."
+  ]
+}

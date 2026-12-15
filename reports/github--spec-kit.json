@@ -1,0 +1,60 @@
+{
+  "version": 4,
+  "repo": "github/spec-kit",
+  "sample_scope": "Search API per beginner label (closed, updated desc, 2.2s pacing, 403 retry): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0 after 403 retries (0 on paced rerun), easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=2 (#1030,#218); union=2 (<8) so fallback to newest 20 closed overall (total_count=1915), updated 2026-12-11..2026-12-15 in search order, issues created 2026-08-19..2026-12-14. Per issue read all comments, ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED timeline, assignees, and cross-referenced PR details in github/spec-kit only.",
+  "sampled_issue_numbers": [
+    5849,
+    4433,
+    5821,
+    5822,
+    5838,
+    5833,
+    5830,
+    5829,
+    5382,
+    5825,
+    5824,
+    5818,
+    5800,
+    5810,
+    5813,
+    5811,
+    4200,
+    4410,
+    4423,
+    4524
+  ],
+  "confidence": "low",
+  "narrative": "Di sampel fallback 20 closed issues (bukan sampel berlabel pemula, karena union berlabel hanya 2), pola dominan bukan claim->assign->PR. Tidak ada satu pun event ASSIGNED/UNASSIGNED dan semua assignees kosong. Sebanyak 12 issue adalah submission katalog extension/preset (mis. #5813,#5818,#5821,#5822,#5838): reporter mengisi template, bot github-actions membuatkan PR katalog (mis. #5814,#5819,#5844,#5845,#5843), lalu KSchlobohm me-merge dan menutup issue; reporter vasyltretiakov juga berulang menutup issue versinya sendiri dengan komentar superseded oleh versi lebih baru (#5811,#5825,#5829,#5830,#5833,#5849). Issue fitur lama #4200,#4410,#4423,#4433,#4524 ditutup bot stale sebagai not_planned setelah 60 hari tanpa aktivitas, walau #4423 sempat punya PR penghapusan core #5053 oleh mnriem (COLLABORATOR, self-merge sehingga dieksklusi) dan #4433 punya PR diagnostik #4556 dari Yi-111-a yang di-merge mnriem tanpa menutup issue-nya. Satu-satunya permintaan claim eksplisit, Yash-Chindam di #4200, tidak pernah di-assign: maintainer mnriem meminta reporter TheovanKraay menyelidiki dulu, lalu PR reporter #4259 closed unmerged dan #4389 tetap open. Pemula/eksternal yang berhasil masuk justru silent PR winner tanpa komentar claim: quetzal-china sebagai reporter-fix #5801 untuk #5800, dan jipeng6036-del #5812 untuk issue dhjohan #5810, keduanya di-merge mnriem. Di #5382, markuswondrak menutup issue-nya sendiri sambil menunjuk PR #5383 (yang body-nya Closes #5366), sementara PR eksternal aarjang #5678 untuk bagian preset tetap open. Jadi gerbangnya adalah PR langsung yang terhubung ke issue dan penilaian maintainer/bot, bukan assignment.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang bekerja di sampel: satu-satunya permintaan eksplisit Yash-Chindam di #4200 ('could this issue be assigned to me for implementation?') tidak menghasilkan assignment maupun PR darinya di issue itu. Kontributor eksternal yang PR-nya di-merge (#5801 quetzal-china, #5812 jipeng6036-del, #4556 Yi-111-a) tidak meninggalkan komentar claim sama sekali, sehingga mereka dicatat sebagai silent PR winner/reporter-fix, bukan successful claim.",
+    "assign": "Tidak ada assignment yang teramati: nol event ASSIGNED/UNASSIGNED di 20 timeline dan semua issue berassignees kosong. Bot hanya memberi label triage/assessment (bug-assess, feature-assess, author-needs-info/proof) dan, untuk submission katalog, komentar '<!-- catalog-assign-bot --> cc @github/spec-kit-maintainers' oleh github-actions[bot] yang mengundang maintainer, bukan menugaskan kontributor.",
+    "pr": "PR langsung yang menautkan issue adalah jalurnya: #5801 'Closes #5800', #5812 'Fixes #5810', dan #4556 diagnostik di-merge mnriem tanpa assign sebelumnya. Untuk katalog, PR dibuat bot github-actions dari issue submission (#5814,#5819,#5843,#5844,#5845) lalu di-merge KSchlobohm. Kegagalan nyata: PR reporter #4259 di #4200 closed unmerged (penggantinya #4389 masih open) dan PR aarjang #5678 di #5382 masih open saat issue ditutup reporter.",
+    "close": "Penutupan bukan selalu berarti selesai: github-actions[bot] menutup massal sebagai not_planned setelah stale 60 hari (peringatan di hari ke-60, tutup 30 hari kemudian) pada #4200,#4410,#4423,#4433,#4524 tanggal 2026-12-11/15. Katalog yang di-merge ditutup KSchlobohm; reporter menutup sendiri submission yang di-supersede (#5811 dst.) atau yang ditarik (#5824 oleh compnew2006); #5382 ditutup reporter-nya sendiri."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "Yash-Chindam",
+      "quote": "could this issue be assigned to me for implementation?",
+      "issue_number": 4200,
+      "issue_url": "https://github.com/github/spec-kit/issues/4200",
+      "outcome": "Tidak pernah di-assign (nol ASSIGNED event); maintainer mnriem meminta reporter TheovanKraay menyelidiki perbandingan Workflows/Presets (label feature-needs-clarification), Yash tidak membuka PR di issue ini, PR reporter #4259 closed unmerged dan #4389 open, issue lalu stale-closed not_planned oleh github-actions[bot] 2026-12-11."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: di 20 sampel tidak ada ASSIGNED; minta 'could this issue be assigned to me' di #4200 tidak dijawab dengan assignment. Langsung buka PR yang menautkan issue (Closes/Fixes #N) seperti #5801/#5812 yang di-merge mnriem tanpa tahap assign.",
+    "Untuk bug/feature, tanggapi penilaian bot 5 tahap (bug-assess/feature-assess) dan label author-needs-info/author-needs-proof dari maintainer (contoh #4433) dengan bukti reproduksi substantif sebelum label stale; bot menutup not_planned setelah 60 hari diam + 30 hari sejak peringatan, dan komentar 'still relevant' saja ditolak bot.",
+    "Untuk feature baru, selaraskan dulu batas kepemilikan dengan maintainer sebelum mengimplementasi: di #4200 mnriem mengarahkan pengecekan Workflows/Presets dan memberi label feature-needs-clarification kepada reporter, bukan kepada pengklaim.",
+    "Untuk katalog extension/preset, kirim issue lewat template submission dengan field lengkap (ID, version, repository/download URL bertag rilis, lisensi/dokumentasi); github-actions[bot] akan membuat PR katalognya dan KSchlobohm me-merge bila validation-passed, jadi jangan buat PR katalog manual yang bersaing.",
+    "Bila versi submissionmu digantikan rilis lebih baru, tutup issue lama sendiri dengan komentar superseded dan tautkan issue baru (pola vasyltretiakov #5811->#5813->#5818->#5838->#5849), bukan membiarkannya menggantung sampai stale-bot."
+  ],
+  "caveats": [
+    "Fallback wajib: union berlabel beginner hanya 2 (help wanted #1030,#218 yang tidak masuk sampel fallback), jadi sampel adalah 20 closed terbaru secara umum, bukan kohort pemula; confidence low.",
+    "Label 'beginner' sempat 403 berulang saat pencarian awal (secondary rate limit token bersama) dan baru 0 pada rerun terpacing; label lain 0 pada pencarian terpacing 2.2s.",
+    "Skew kuat ke submission katalog bot bulan Desember 2026 (12 dari 20) dan sapuan stale-bot 2026-12-11 (updated-desc tertarik ke penutupan massal), bukan aktivitas fitur/bug biasa.",
+    "Cross-reference lintas repo dieksklusi sebagai bukti PR: PR AzureCosmosDB/spec-kit-cosmosdb#7 dan issue TortoiseWolfe/spec-kit-extension-wireframe#3 di #4200/#4410/#4423/#4524.",
+    "Status core disimpulkan dari author_association COLLABORATOR dan pola merger berulang (mnriem, KSchlobohm) tanpa endpoint collaborators; PR self-merge core #5053 oleh mnriem dieksklusi dari klaim eksternal.",
+    "Tidak ada komentar claim dari pemenang PR silent (#5801,#5812,#4556), sehingga successful_claims sengaja kosong menurut aturan bukti; PR aarjang #5678 yang masih open di #5382 dicatat di narasi sebagai PR stuck, bukan failed claim karena tidak ada komentar claim."
+  ]
+}

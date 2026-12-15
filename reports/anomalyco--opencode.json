@@ -1,0 +1,115 @@
+{
+  "version": 4,
+  "repo": "anomalyco/opencode",
+  "sample_scope": "Search API per label (repo:anomalyco/opencode is:issue is:closed, sort updated desc, per_page=30, pacing 2.2s, retry 403 dengan backoff): 'good first issue' total_count=34 fetched=30; 'good-first-issue'=0; 'beginner-friendly'=0; 'beginner'=0; 'easy'=0 (setelah retry 403); 'easy pickings'=0; 'first-timers-only'=0 (setelah retry 403); 'starter'=0; 'help wanted'=0. Union label=30, >=8 sehingga tanpa fallback closed-overall. Diambil 20 terbaru berdasarkan updated_at: [4581,3025,4474,4422,4533,4332,3431,3322,5535,4825,13363,5569,1822,3432,5920,2586,6849,5592,4885,5880]. Untuk tiap issue dibaca SEMUA komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-referenced di repo ini.",
+  "sampled_issue_numbers": [
+    4581,
+    3025,
+    4474,
+    4422,
+    4533,
+    4332,
+    3431,
+    3322,
+    5535,
+    4825,
+    13363,
+    5569,
+    1822,
+    3432,
+    5920,
+    2586,
+    6849,
+    5592,
+    4885,
+    5880
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel adalah klaim informal lewat komentar minat lalu assign manual oleh maintainer, terutama rekram1-node, yang langsung mengundang PR — bukan gerbang assign yang ketat. Contoh yang berhasil: nwthomas berkomentar ingin membantu di #3025, rekram1-node me-unassign adamdotdevin dan meng-assign nwthomas, lalu PR #3636 miliknya di-merge rekram1-node; riatzukiza menulis 'I'll take a swing at this.' di #3322, di-assign, dan PR #3405 di-merge thdxr; nalin-singh di #5592 dan ShpetimA di #5920 juga berakhir PR merged oleh rekram1-node. Namun assign sering dilewati: PR #5889 untuk #5880 merged tanpa satu pun komentar klaim dari pengarangnya (silent PR winner), ShpetimA merged di #5920 padahal assignee tercatat fwang, dan #5569 serta #3432 adalah reporter-fix (pengarang issue = pengarang PR, Eric162 dan oribarilan). Gerbang nyata justru sesudah PR: banyak issue ditumpuk PR duplikat yang semuanya closed-unmerged (#4533 dengan 8 PR, #4422 dengan 4 PR dari klaim berurutan LTS2/sainzs/StressTestor, #3431, #4332, #4825), assignee bisa stall tanpa PR (#4332, nwthomas hanya bertanya klarifikasi), dan github-actions[bot] menutup issue diam 60/90 hari sehingga 'closed' sering bukan berarti resolved (#4581, #3431, #4332). Beberapa issue provider selesai di repo eksternal models.dev (#4581 via fifthfrankie, #4474 via cau1k) sebelum akhirnya ditangani core. PR core self-merge dan fix core (mis. #4474 PR #25721 oleh rekram1-node, self-merged) dikeluarkan dari klaim sukses eksternal.",
+  "how_take": {
+    "claim": "Klaim berbentuk komentar minat di issue, mengikuti CONTRIBUTING yang dikutip nwthomas di #3025 ('make a comment indicating interest'). maintainer sering merespons langsung di thread dan mengundang PR, misalnya rekram1-node di #3322/#5592. Tetapi klaim tidak mengunci issue: di #4422 tiga orang (LTS2, sainzs, StressTestor) menyatakan minat berurutan tanpa assign, dan di #5920 PR merged datang dari ShpetimA yang hanya berkomentar 'i fixed it creating pr in a minute'.",
+    "assign": "Assign dilakukan manual oleh manusia, dominan rekram1-node (sekali bot github-actions[bot] meng-assign kommander di #13363 dan rekram1-node sendiri di #6849/#5920, lalu maintainer membatalkan/mengganti). Assign bisa berpindah (adamdotdevin di-unassign lalu nwthomas di-assign di #3025; ImGoomes menyerahkan ke edlsh di #4885). Tidak ada bukti deadline/unassign otomatis karena stall; #4332 tetap ter-assign ke nwthomas yang stall sampai bot menutup issue. Assignee bukan syarat PR: #5880 silent winner dan #5920 (assignee fwang, merger PR ShpetimA).",
+    "pr": "PR-first sangat diterima dan sering menjadi jalur utama, termasuk PR tanpa klaim/assign. Kegagalan tipikal adalah race PR duplikat yang closed-unmerged beruntun (#4533: #7956/#11822/#14759/#15806/#19634/#19772/#20397/#22859; #4825: klaim dibenkobit #5117 unmerged lalu disusul banyak PR lain unmerged). Untuk issue provider/LSP, fix yang benar bisa di repo models.dev terpisah (#4581, #4474) — maintainer mengarahkan ke sana di komentar. PR yang berhasil umumnya direspons/dimerge rekram1-node atau thdxr setelah diskusi klarifikasi di issue.",
+    "close": "Penutupan campur: merger oleh rekram1-node/thdxr untuk PR merged; rekram1-node menutup manual setelah PR merged (#3025, ditutup belakangan setelah goniz mengingatkan); dan penutupan massal oleh github-actions[bot] setelah 60/90 hari tanpa aktivitas (#4581, #4422, #4533 komentar bot, #3431, #4332, #3322). Karena itu closed != resolved di repo ini — beberapa issue tertutup bot padahal PR-nya unmerged semua, dan #4581 tertutup bot padahal substansinya sudah selesai via models.dev."
+  },
+  "successful_claims": [
+    {
+      "author_login": "nwthomas",
+      "quote": "Hey all, I'm interested in helping out.",
+      "issue_number": 3025,
+      "issue_url": "https://github.com/anomalyco/opencode/issues/3025",
+      "pr_number": 3636,
+      "pr_url": "https://github.com/anomalyco/opencode/pull/3636"
+    },
+    {
+      "author_login": "riatzukiza",
+      "quote": "I'll take a swing at this.",
+      "issue_number": 3322,
+      "issue_url": "https://github.com/anomalyco/opencode/issues/3322",
+      "pr_number": 3405,
+      "pr_url": "https://github.com/anomalyco/opencode/pull/3405"
+    },
+    {
+      "author_login": "nalin-singh",
+      "quote": "I can take this up, if not already being worked on",
+      "issue_number": 5592,
+      "issue_url": "https://github.com/anomalyco/opencode/issues/5592",
+      "pr_number": 5703,
+      "pr_url": "https://github.com/anomalyco/opencode/pull/5703"
+    },
+    {
+      "author_login": "ShpetimA",
+      "quote": "i fixed it creating pr in a minute",
+      "issue_number": 5920,
+      "issue_url": "https://github.com/anomalyco/opencode/issues/5920",
+      "pr_number": 5994,
+      "pr_url": "https://github.com/anomalyco/opencode/pull/5994"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "LTS2",
+      "quote": "Hi, I'd like to take this issue. Could you assign it to me?",
+      "issue_number": 4422,
+      "issue_url": "https://github.com/anomalyco/opencode/issues/4422",
+      "outcome": "Meminta assign tetapi tidak pernah di-assign (timeline hanya self-assign/unassign rekram1-node di Nov 2025); klaim berikutnya dari sainzs dan StressTestor juga tanpa assign, 4 PR yang meng-Closes #4422 semuanya closed-unmerged, issue ditutup github-actions[bot] setelah 60 hari diam."
+    },
+    {
+      "author_login": "dibenkobit",
+      "quote": "I've started working on this, will open a PR soon.",
+      "issue_number": 4825,
+      "issue_url": "https://github.com/anomalyco/opencode/issues/4825",
+      "outcome": "Di-assign rekram1-node dan PR #5117 dibuka, tetapi PR itu closed-unmerged; disusul PR-PR lain (#12469/#13834/#13839/#15809/#16076/#18749) juga unmerged, issue ditutup thdxr tanpa PR eksternal yang merged."
+    },
+    {
+      "author_login": "ImGoomes",
+      "quote": "Hi, I'd like to work on this issue.",
+      "issue_number": 4885,
+      "issue_url": "https://github.com/anomalyco/opencode/issues/4885",
+      "outcome": "Menyerahkan klaim secara eksplisit ('you can go ahead with the issue, I've started but didn't finished yet!') setelah edlsh bertanya; edlsh lalu di-assign dan PR #5658 milik edlsh yang merged (superseding #5239)."
+    },
+    {
+      "author_login": "Taqinou",
+      "quote": "If not, I’d be happy to take it and open a PR to fix the small-window input bug.",
+      "issue_number": 4332,
+      "issue_url": "https://github.com/anomalyco/opencode/issues/4332",
+      "outcome": "Menawarkan mengambil alih karena assignee nwthomas stall, tetapi tidak pernah di-assign dan tidak ada PR merged miliknya (4 PR dari orang lain semuanya closed-unmerged); issue ditutup bot setelah 90 hari diam."
+    }
+  ],
+  "steps": [
+    "Tulis komentar minat eksplisit di issue (mengikuti CONTRIBUTING, seperti nwthomas di #3025) dan tag/mention maintainer yang aktif di thread, terutama rekram1-node — assign manual olehnya adalah respons umum, tetapi jangan menunggu assign untuk mulai.",
+    "Siapkan PR yang terhubung (Closes #N) sejak awal: jalur PR-first diterima bahkan tanpa assign (#5920 ShpetimA berhasil saat assignee-nya fwang; #5880 merged tanpa klaim sama sekali).",
+    "Cek dulu PR terbuka/tertutup yang sudah meng-Closes issue yang sama — race duplikat adalah penyebab gagal terbanyak (#4533, #4422, #4825, #3431); jika sudah ada pendekatan yang hidup, koordinasikan di issue, jangan kirim implementasi paralel yang setara.",
+    "Untuk issue provider/model/LSP, periksa apakah fix yang diminta maintainer ada di repo models.dev (bukan opencode): #4581 selesai via models.dev#419 dan #4474 via models.dev#405/#409 — PR di repo yang benar jauh lebih mulus.",
+    "Beri update progres berkala di issue: bot github-actions[bot] menutup issue diam setelah 60/90 hari (#4422, #4332, #3431, #4581), jadi issue yang hidup oleh komentar/PR tidak ikut tersapu penutupan massal.",
+    "Jawab pertanyaan klarifikasi maintainer/reporter dengan repro konkret (terminal/OS/versi) — di #4332 dan #3025 diskusi klarifikasi adalah tahap yang menentukan apakah PR dilanjutkan maintainer."
+  ],
+  "caveats": [
+    "Sampel adalah 20 terbaru dari 30 union berlabel berdasarkan updated_at, sehingga skew oleh bump bot/reopen/aktivitas lama (mis. #4581 ter-update komentar 2026-08 setelah ditutup bot); bukan kohort issue baru.",
+    "Hanya label 'good first issue' yang terisi (34 closed); label lain 0 setelah retry 403 berbackoff untuk 'easy' dan 'first-timers-only' — label-label itu dilaporkan 0 dari respons Search setelah retry, bukan dari percobaan pertama.",
+    "Cross-reference lintas-repo dibuang dari bukti PR di repo ini: mis. #4533 PR#1 milik aniasse/opencode dan PR#7 milik zoe531, #3322 PR#5 milik fork riatzukiza, #4825 PR#9 milik zoe531, #2586 opentui#568 terpetakan keliru ke opencode#568 (milik morgvanny), dan #4474 models.dev#410 ter-fetch sebagai 404 di repo ini.",
+    "Status core disimpulkan secara perilaku dari author_association (MEMBER/CONTRIBUTOR) dan pola assign/merge/close oleh rekram1-node/thdxr; endpoint collaborators tidak dipakai. PR dengan author==merged_by (mis. #4474 PR#25721 rekram1-node) diperlakukan sebagai kerja core dan dikeluarkan.",
+    "Reporter-fix tidak dihitung sebagai klaim sukses eksternal: #5569 (Eric162) dan #3432 (oribarilan) pengarang issue = pengarang PR merged; keduanya dicatat di narasi saja.",
+    "'Closed' tidak diverifikasi sebagai resolved per issue: penutupan bot 60/90 hari dan penutupan manual thdxr tanpa PR merged (#4825) dibaca dari komentar/timeline penutup, bukan dari status saja."
+  ]
+}

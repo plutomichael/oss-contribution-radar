@@ -1,0 +1,118 @@
+{
+  "version": 4,
+  "repo": "storytold/photocraft",
+  "sample_scope": "Search API per label (closed, updated desc, pace 2.2s, retry 403 dengan backoff): 'good first issue' 0, 'good-first-issue' 0, 'beginner-friendly' 0, 'beginner' 0, 'easy' 0, 'easy pickings' 0, 'first-timers-only' 0, 'starter' 0, 'help wanted' 1; union berlabel = 1 (<8) sehingga fallback ke 20 issue closed terbaru secara keseluruhan (total closed 7121). Repo memang punya label 'good first issue' dan 'help wanted' (terverifikasi dari daftar label repo), tetapi hampir tidak ada issue closed berlabel itu. Per issue dibaca: semua komentar, timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED/dll.), assignees, dan detail semua PR cross-reference dalam repo. Rentang pembuatan issue sampel: 2026-10-24 sampai 2026-12-14; semua ditutup 2026-12-15 oleh autocraft-bot[bot].",
+  "sampled_issue_numbers": [
+    9156,
+    9659,
+    9728,
+    9945,
+    10553,
+    11527,
+    12060,
+    12412,
+    12568,
+    12590,
+    12806,
+    13097,
+    13164,
+    13433,
+    14184,
+    14894,
+    18671,
+    24063,
+    24087,
+    24209
+  ],
+  "confidence": "medium-low",
+  "narrative": "Pola dominan di 20 issue closed terbaru ini adalah PR-first tanpa assignment: tidak ada satu pun event ASSIGNED/UNASSIGNED di timeline sampel dan semua issue berassignees kosong, jadi 'mengambil' issue berarti berkomentar sukarela lalu membuka PR sendiri, bukan menunggu ditugaskan. Klaim yang berhasil terlihat pada komentar seperti 'I'd like to take this one' atau 'I'm taking this one' yang diikuti PR berisi 'Fixes #<issue>' oleh orang yang sama dan akhirnya merged (mis. slafebre di #9156, HEOJUNFO di #12412, dholzric di #14184/#18671, yoriswind di #24087, crastinator di #24209). Sebagian besar pemenang merged justru tanpa klaim komentar sama sekali — PR langsung muncul dan cross-reference (mis. SofiaAFigueredo #9663 untuk #9659, ljkx #13027 untuk #12806, NaufalDzz #13446 untuk #13433, Bobderto #24468 untuk #12568) — sehingga klaim komentar bukan syarat dan bukan gerbang resmi. Merge tidak terjadi segera setelah PR jadi: banyak PR tertahan berminggu-minggu lalu merged beramai-ramai pada 2026-12-15 (batch bot), dan issue ditutup autocraft-bot[bot] beberapa detik setelah merge. Kegagalan nyata ada: rmsff mengklaim #14184 dan membuka #14557, tetapi PR itu ditutup tanpa merge dan isu diambil alih dholzric; luised00 mengklaim #14894 lalu melepasnya ('I'm releasing this one') karena kodenya pindah ke craft-libs. Ada juga konteks core yang harus disingkirkan: dylanmtaylor (MEMBER) berulang kali berkomentar 'I'm working on this in #...' dan mem-merge PR-nya sendiri untuk #10553/#11527/#12060/#12590/#13097 — ini pekerjaan maintainer, bukan klaim eksternal. Reporter-fix tercatat di #9945 (penulis issue denstu473 juga penulis PR merged #9949) dan tidak dihitung sebagai klaim eksternal. Bot sangat aktif di hulu: ticket-craft[bot] memberi label/prioritas dan menyarankan isu terkait, autocraft-bot[bot] memberi label 'bugfix', mem-merge (sebagian PR tercatat merged_by autocraft-bot[bot]), dan menutup issue.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim formal dan tidak ada assignment. Pengambil eksternal berkomentar sukarela dengan kalimat singkat ('I'd like to take this one', 'I'm taking this one', 'Working on this.') kadang disertai rencana file/fungsi, lalu langsung membuka PR. Komentar klaim bersifat pemberitahuan, bukan reservasi yang dijaga maintainer: rmsff (#14184) dan luised00 (#14894) sama-sama berkomentar demikian lalu gagal/lepas. Banyak pemenang bahkan tanpa komentar klaim sama sekali.",
+    "assign": "Tidak ada assign dalam sampel: 0 event ASSIGNED/UNASSIGNED pada 20 timeline, assignees selalu kosong, tidak ada bot /assign dan tidak ada maintainer yang menugaskan. Label 'in progress' dari ticket-craft[bot] muncul di sebagian issue (#13097, #14184) sesudah PR terkait muncul, bukan sebagai tanda kunci siapa yang mengerjakan.",
+    "pr": "PR adalah jalurnya: kontributor membuka PR dari fork dengan 'Fixes #<issue>' di body/title, sering sejak hari yang sama dengan klaim/issue. PR bisa lama tertahan lalu merged dalam batch bot pada 2026-12-15 (banyak merged_at menumpuk di jam yang sama), bukan merge segera oleh reviewer manusia yang terlihat di thread. Ras balapan terjadi: dua PR untuk #9728 (Lcoding15 #10390 merged vs ferenc-einreinhof #11664 closed unmerged), dan #14894 selesai lewat PR di repo saudara storytold/craft-libs (#3175 oleh ljkx) bukan PR PhotoCraft. Kegagalan berbentuk PR closed unmerged setelah klaim (rmsff #14557, luised00 #15453).",
+    "close": "Issue ditutup autocraft-bot[bot], umumnya 1–2 detik setelah PR merged (pola batch 2026-12-15 untuk hampir semua sampel). Di sampel ini 'closed' berarti resolved oleh PR merged yang ter-link, bukan sapuan stale: tidak terlihat penutupan massal tanpa fix. Pengecualian jalur: #14894 ditutup bot setelah merge di craft-libs, dan #9945 adalah reporter-fix (author issue = author PR)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "slafebre",
+      "quote": "I'd like to take this one.\n\nI think the grain comes from the 8-bit dither on brush strokes (`dither8` in `crates/paint/src/render.rs`). Before a stroke's",
+      "issue_number": 9156,
+      "issue_url": "https://github.com/storytold/photocraft/issues/9156",
+      "pr_number": 11708,
+      "pr_url": "https://github.com/storytold/photocraft/pull/11708"
+    },
+    {
+      "author_login": "HEOJUNFO",
+      "quote": "I'd like to take this one. The clipped path (`composite_atop_any` in `crates/compose/src/composite.rs`) never reads Transparency Shapes Layer, while the",
+      "issue_number": 12412,
+      "issue_url": "https://github.com/storytold/photocraft/issues/12412",
+      "pr_number": 13112,
+      "pr_url": "https://github.com/storytold/photocraft/pull/13112"
+    },
+    {
+      "author_login": "dholzric",
+      "quote": "Taking this over: the earlier claim's PR #14557 was closed on 2026-11-18 and nothing has followed since. The fix is in PhotoCraft's own code, as the issue's",
+      "issue_number": 14184,
+      "issue_url": "https://github.com/storytold/photocraft/issues/14184",
+      "pr_number": 23784,
+      "pr_url": "https://github.com/storytold/photocraft/pull/23784"
+    },
+    {
+      "author_login": "dholzric",
+      "quote": "Working on this.",
+      "issue_number": 18671,
+      "issue_url": "https://github.com/storytold/photocraft/issues/18671",
+      "pr_number": 19348,
+      "pr_url": "https://github.com/storytold/photocraft/pull/19348"
+    },
+    {
+      "author_login": "yoriswind",
+      "quote": "Taking this Mixer Brush Alt-click regression. I will restore paint loading from the Invert layer mask while keeping the refusal for ordinary strokes on the",
+      "issue_number": 24087,
+      "issue_url": "https://github.com/storytold/photocraft/issues/24087",
+      "pr_number": 24098,
+      "pr_url": "https://github.com/storytold/photocraft/pull/24098"
+    },
+    {
+      "author_login": "crastinator",
+      "quote": "I'm taking this one. Plan: give the Layers panel menu's Layer menu rows the Layer menu's enabled state in command_states, with a test that New Layer… greys in",
+      "issue_number": 24209,
+      "issue_url": "https://github.com/storytold/photocraft/issues/24209",
+      "pr_number": 24231,
+      "pr_url": "https://github.com/storytold/photocraft/pull/24231"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "rmsff",
+      "quote": "I'm taking this one. Plan: the change in `crates/engine/src/cmd/type_spell_cmds.rs`, `crates/ui-egui/src/panels/type_panels_ui.rs`, as the issue's Where says,",
+      "issue_number": 14184,
+      "issue_url": "https://github.com/storytold/photocraft/issues/14184",
+      "outcome": "PR #14557 ditutup tanpa merge pada 2026-11-18; tidak ada tindak lanjut, lalu dholzric mengambil alih di #14184 dan PR-nya #23784 yang merged."
+    },
+    {
+      "author_login": "luised00",
+      "quote": "I'd like to take this one. Plan: in `drag_shadow`, truncate the new angle instead of rounding it (non-negative angles only, since negative ones weren't",
+      "issue_number": 14894,
+      "issue_url": "https://github.com/storytold/photocraft/issues/14894",
+      "outcome": "PR #15453 ditutup tanpa merge pada hari yang sama; luised00 menulis 'I'm releasing this one' karena kode sudut pindah ke craft-libs, dan isu diselesaikan lewat PR craft-libs, bukan PR PhotoCraft-nya."
+    }
+  ],
+  "steps": [
+    "Komentari klaim singkat di issue dengan rencana konkret (file/fungsi/test yang akan disentuh, seperti dholzric di #14184 atau HEOJUNFO di #12412) — ini tidak mengunci issue, tetapi menandai niat dan membuat takeover oleh orang lain terlihat sebagai takeover, bukan balapan diam-diam.",
+    "Langsung buka PR dari fork dengan 'Fixes #<nomor issue>' di title/body dan commit yang bisa direbase; jangan menunggu assignment atau jawaban maintainer, karena tidak ada yang menugaskan di repo ini.",
+    "Periksa PR lain yang sudah cross-reference ke issue yang sama sebelum mulai (mis. duplikat #9728: #10390 vs #11664) — jika sudah ada PR sejenis yang berjalan, koordinasikan di komentar alih-alih membuka PR tandingan yang berisiko closed unmerged.",
+    "Siapkan PR untuk antrean merge batch: banyak PR merged berminggu-minggu kemudian sekaligus oleh bot, jadi jaga branch tetap bisa di-merge (rebase/hindari konflik) dan jangan anggap PR yang lama diam berarti ditolak.",
+    "Jika kode yang harus diubah ternyata sudah pindah ke storytold/craft-libs (kasus #14894), kerjakan dan ajukan PR di sana lalu tautkan ke issue PhotoCraft; mempertahankan PR di PhotoCraft setelah kode pindah berakhir closed unmerged seperti #15453.",
+    "Jika PR Anda ditutup tanpa merge dan tidak ada tindak lanjut (pola rmsff #14557), pantau issue-nya: orang lain dapat mengambil alih secara terbuka — jangan biarkan klaim lama menggantung tanpa update."
+  ],
+  "caveats": [
+    "Fallback wajib: union berlabel beginner hanya 1 issue 'help wanted' (<8), sehingga sampel adalah 20 closed terbaru keseluruhan, bukan kohor beginner; confidence diturunkan menjadi medium-low dan temuan tidak boleh digeneralisasi sebagai pengalaman 'good first issue'.",
+    "Skew batch: hampir semua issue sampel ditutup dan PR-nya merged pada 2026-12-15 dalam batch bot yang sama (autocraft-bot[bot]), sehingga waktu tunggu/merge di sampel ini tidak mewakili ritme normal repo.",
+    "Search API terkena 403 rate-limit sekunder selama pencarian per label; semua label diulang dengan pace 2,2 detik + backoff hingga berhasil, tetapi hitungan 0 untuk label selain 'help wanted' tetap bergantung pada keberhasilan retry tersebut.",
+    "Status core disimpulkan dari author_association MEMBER/CONTRIBUTOR dan pola perilaku (dylanmtaylor berkomentar 'I'm working on this' dan mem-merge PR sendiri); endpoint collaborators tidak diverifikasi terpisah.",
+    "merged_by kosong/None pada sebagian PR merged di API, sementara PR lain tercatat merged_by autocraft-bot[bot]; klaim 'batch bot' disimpulkan dari merged_at yang menumpuk dan penutupan issue oleh autocraft-bot[bot] beberapa detik sesudahnya.",
+    "PR cross-repo (storytold/craft-libs #3175/#8934 untuk #14894) dicatat sebagai konteks penyelesaian, bukan sebagai PR PhotoCraft dalam successful_claims; pemenang PR tanpa komentar klaim (silent PR winners) sengaja tidak dimasukkan ke successful_claims dan hanya dibahas di narrative.",
+    "Issue #9945 adalah reporter-fix (penulis issue = penulis PR merged) dan issue bot autocraft (#24063/#24087/#24209) adalah follow-up otomatis; keduanya dibaca sebagai konteks, bukan bukti jalur klaim eksternal murni."
+  ]
+}

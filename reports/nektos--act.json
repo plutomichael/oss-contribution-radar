@@ -1,0 +1,73 @@
+{
+  "version": 4,
+  "repo": "nektos/act",
+  "sample_scope": "Search API per label (repo:nektos/act is:issue is:closed, updated desc, pace 2.2s): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union labelled=0 (<8). Repo label list inspected (40 labels): no beginner variant; nearest meta/first-time-contributor closed issues=0 and needs-work closed=30 (triage label, not beginner, not used as cohort). Fallback: newest 20 closed overall, sampled_issue_numbers in updated-desc order [6173,6166,2768,6057,6095,2219,2222,2239,6149,973,1600,1803,1856,1929,2047,2196,2313,2368,2374,2400]. Per issue all comments, paginated timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED), assignees, and cross-referenced in-repo PR details were read (6174,6167,6109,6147,6096,6097,6152,6055,6150,6230,5986).",
+  "sampled_issue_numbers": [
+    6173,
+    6166,
+    2768,
+    6057,
+    6095,
+    2219,
+    2222,
+    2239,
+    6149,
+    973,
+    1600,
+    1803,
+    1856,
+    1929,
+    2047,
+    2196,
+    2313,
+    2368,
+    2374,
+    2400
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan pada sampel 20 issue closed terbaru (fallback, bukan kohor beginner) adalah penutupan massal oleh bot stale, bukan penyelesaian lewat klaim: ke-20 issue berlabel stale dan ditutup github-actions[bot] dengan state_reason not_planned setelah 90 hari tanpa aktivitas plus masa tenggang 14 hari, tanpa satu pun event ASSIGNED/CURRENT assignees dan tanpa komentar klaim yang bisa diverifikasi. PR yang terkait justru memperlihatkan jalur tanpa assign: pelapor langsung membuka PR pendamping (chuckatkins #6173 ke PR #6174, wg-vn #6166 ke #6167, xenjke #6095 ke #6096, yardenshoham #6149 ke #6150) tetapi keempat PR reporter-fix itu masih open saat issue-nya ditutup bot, sehingga open PR tidak menahan stale-close. Kegagalan di sampel bersifat balapan/duplikasi PR dan PR tak bergerak: pada #6095 ada tiga PR (#6096 pelapor, #6097 vanhci yang closed unmerged, #6152 McNultyyy yang kemudian di-retitle agar tidak mengklaim menutup issue), pada #6057 PR #6109 AruneshDwivedi closed unmerged sementara PR sejenis #6055 jun-mercury masih open. Satu-satunya PR merged yang menyentuh sampel, #6230, ditulis dan di-merge oleh cplee (author==merged_by, jalur core) untuk #6149 dan bukan klaim eksternal. Karena itu tidak ada successful_claims yang lolos syarat claim lalu assign lalu PR merged sendiri; yang ada hanya reporter-fix yang stuck, PR duplikat yang kalah, dan penutupan bot.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang terlihat di 20 thread: tidak ada komentar claim/assign-me dan tidak ada event ASSIGNED. Bukti terdekat adalah niat lemah tanpa tindak lanjut, ubrmnsh di #2219 ('i'll try to raise a pr...') yang tidak diikuti PR, dan pengumuman PR langsung seperti McNultyyy di #6095. Mengumumkan PR bukan klaim yang diakui; di #6095 McNultyyy sendiri mengakui PR pelapor #6096 punya preseden.",
+    "assign": "Tidak ada assignment oleh bot maupun maintainer pada sampel (0 event ASSIGNED, 0 assignee aktif). Tidak ada bukti /assign, deadline unassign, atau penolakan assign eksplisit; tahap assign praktis tidak ada dan kontributor bergerak lewat PR-first tanpa penugasan.",
+    "pr": "PR dibuka langsung, sering oleh pelapor dalam hitungan menit (6096 satu menit setelah #6095; 6167 dan 6174 segera setelah issue), dan ini adalah mode masuk utama, bukan PR setelah assign. Mode gagalnya nyata: PR duplikat balapan (#6097 closed unmerged 4 hari setelah dibuka; #6109 closed unmerged), PR reporter-fix yang dibiarkan open berbulan-bulan (#6167, #6174, #6096, #6150), dan PR raksasa yang sengaja ditandai do-not-review (#6147, +3800/-205, dipecah ke PR kecil). Merge adalah bottleneck review/owner: komentar ChristopherHX di #973 menyebut hanya owner cplee yang bisa merge saat maintainer lain tidak bisa.",
+    "close": "Penutupan sampel hampir seluruhnya bot: 20/20 ditutup github-actions[bot] karena stale (peringatan 90 hari, tutup 14 hari kemudian, state_reason not_planned), bukan karena PR merged. Closed di repo ini pada kohor ini tidak berarti resolved; beberapa issue yang PR-nya masih open pun tetap ditutup stale, dan #6149 ditutup stale meski perbaikan badge-nya sudah di-merge lewat PR core cplee #6230."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "McNultyyy",
+      "quote": "Opened https://github.com/nektos/act/pull/6152 for this.",
+      "issue_number": 6095,
+      "issue_url": "https://github.com/nektos/act/issues/6095",
+      "outcome": "PR duplikat #6152 di-retitle agar tidak mengklaim menutup #6095, diakui kalah preseden dari PR pelapor #6096 ('That PR has precedence'), masih open; issue akhirnya ditutup bot stale."
+    },
+    {
+      "author_login": "vanhci",
+      "quote": "Fixes #6095 - adds missing queue field to the concurrency-mapping definition in workflow_schema.json",
+      "issue_number": 6095,
+      "issue_url": "https://github.com/nektos/act/issues/6095",
+      "outcome": "Quote dari body PR #6097 (bukan komentar claim di issue). PR balapan closed unmerged pada 2026-05-24, empat hari setelah dibuka; issue tidak tertutup olehnya dan kemudian stale-closed."
+    },
+    {
+      "author_login": "ubrmnsh",
+      "quote": "i'll try to raise a pr, you can also if you want to :)",
+      "issue_number": 2219,
+      "issue_url": "https://github.com/nektos/act/issues/2219",
+      "outcome": "Niat PR tanpa PR yang menyusul di thread (tidak ada cross-referenced PR dari ubrmnsh); issue berlanjut sebagai diskusi workaround .actrc lalu ditutup bot stale bertahun-tahun kemudian."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu label beginner atau assign: repo ini tidak memakai label beginner/help-wanted pada closed issues (union=0) dan sampel menunjukkan 0 assignment, jadi masuk lewat PR pertama yang check dulu cross-reference issue agar tidak kalah balapan/duplikat seperti #6097 dan #6109.",
+    "Utamakan PR kecil yang siap merge dalam satu scope (pola yang diakui preseden di #6095 adalah PR schema-only #6096 dari pelapor, bukan PR raksasa #6147 bertanda do-not-review); sertakan Fixes #N yang benar dan test yang relevan karena merge bergantung pada owner cplee.",
+    "Jaga issue tetap beraktivitas sebelum 90 hari: semua 20 issue sampel ditutup github-actions[bot] setelah peringatan stale 90 hari + 14 hari, dan PR yang masih open (#6174, #6167, #6096, #6150) tidak mencegah issue pelapornya ditutup stale.",
+    "Bila hanya bisa membuka PR pendamping sebagai pelapor, dorong review secara aktif dan jangan anggap PR open sebagai perlindungan issue; bila PR sejenis sudah ada (mis. #6055 untuk #6109), kolaborasi/rebasing ke PR yang lebih dulu lebih baik daripada membuka PR mutex yang sama."
+  ],
+  "caveats": [
+    "Confidence low: labelled union = 0 untuk sembilan label exact yang diminta, varian repo meta/first-time-contributor juga 0 pada closed issues, sehingga sampel adalah fallback newest-20-closed-overall sesuai instruksi, bukan kohor beginner yang terlabeli.",
+    "Skew sampel ekstrem: ke-20 issue adalah stale-sweep github-actions[bot] (state_reason not_planned, closed Nov-Dec 2026 termasuk issue lama 2023-2024 yang dibangkitkan bot), sehingga temuan menggambarkan jalur issue yang tidak tertangani sampai stale, bukan tingkat keberhasilan klaim newcomer secara umum.",
+    "Tidak ada successful_claims: tidak ditemukan rantai eksternal claim->own merged PR di sampel; satu PR merged terkait (#6230) adalah core self-merge cplee (author==merged_by) dan dikeluarkan sesuai aturan.",
+    "Cross-referenced asing (repo lain, mis. AnswerDotAI/mdhtml#73, fritz-fritz/osmatrix, coderabbitai[bot] di repo tak terkait) dikeluarkan dari bukti; hanya PR ber-URL nektos/act/pull yang diverifikasi lewat REST pulls.",
+    "Status core disimpulkan secara perilaku dari author_association/merged_by dan komentar ChristopherHX di #973 mengenai cplee sebagai owner yang bisa merge; endpoint collaborators tidak dipakai.",
+    "Quote vanhci berasal dari body PR #6097, bukan komentar di issue (ditandai di outcome); dua quote lain verbatim dari komentar issue."
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "version": 4,
+  "repo": "tensorflow/models",
+  "sample_scope": "Search API per-label (repo:tensorflow/models is:issue is:closed, sort updated desc, per-label, pace 2.2s, retry 403): 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=error (403 exhausted retries), 'beginner'=error (403 exhausted retries), 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=84. Repo label list confirms only 'good first issue' and 'help wanted' among the queried beginner labels exist. Union >=8 via 'help wanted', no fallback; newest 20 by updated_at sampled (updated 2020-02-07 to 2023-01-17, created 2017-01-18 to 2020-06-27). Per issue read: all comments, ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED timeline (paginated), current assignees, and every cross-referenced in-repo PR (author/merged/merged_by/body); PR #2805 mentioned in #2771 comments also fetched.",
+  "sampled_issue_numbers": [
+    8744,
+    8376,
+    2267,
+    4967,
+    1881,
+    2386,
+    1257,
+    917,
+    2771,
+    5932,
+    5016,
+    4781,
+    4753,
+    4302,
+    3934,
+    3930,
+    3323,
+    3074,
+    3022,
+    2838
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominannya bukan klaim->assign->PR->merge, melainkan bantuan tanpa antrean klaim: label 'help wanted' (84 closed, satu-satunya label pemula yang menghasilkan sampel; 'good first issue' ada sebagai label tetapi 0 closed) hampir selalu dipasangkan maintainer dengan label 'stat:contributions welcome', dan assignee yang terpasang adalah code owner yang ditugaskan tensorflowbutler otomatis saat issue dibuat atau maintainer secara manual (mis. #5016, #4967, #4753), bukan orang yang mengklaim di komentar. Klaim eksternal di komentar tidak pernah berujung assignment kepada pengklaim dalam sampel ini: yaceben di #5932 dan divyanshj16 di #2838 menawarkan diri tanpa PR dan tanpa assign, lalu issue ditutup sapuan stale. Dua PR dalam repo yang terhubung ke sampel (#5158 untuk #5016 oleh reporter Aksei dan #3018/#2805 untuk #2771 oleh reporter frederictost) sama-sama closed unmerged, sehingga tidak ada rantai klaim eksternal->PR merged sendiri yang dapat diverifikasi; successful_claims kosong adalah hasil jujurnya. Penutupan didominasi bot: 13 issue ditutup tensorflowbutler pada sapuan 2020-02-07 setelah peringatan 29-01-2020, dan #8376 ditutup google-ml-butler sebagai stale pada 2023-01-03, bukan sebagai resolved. Sebagian issue yang ditutup dengan cara itu bahkan diberi label 'help wanted' sesudah tutup (#8744 dilabeli 2023-01-17 setelah closed 2022-11-24), jadi sampel ini terutama mendokumentasikan pola historis 2017-2020, bukan jalur pemula saat ini.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim formal. Pengklaim hanya berkomentar menawarkan diri (yaceben #5932: 'I could do a PR for this if it is considered pertinent.'; divyanshj16 #2838: 'I would like to take this up. Can somebody guide me in the correct direction?'), dan komentar itu tidak memicu assignment dalam sampel. Undangan resmi berbentuk label maintainer 'stat:contributions welcome' (mis. #3323, #4753, #4302), sering disertai pernyataan maintainer seperti pkulzc di #4302 dan aquariusjay di #4753/#3930 bahwa kontribusi dipersilakan tanpa rencana internal.",
+    "assign": "Assignment adalah routing kepemilikan, bukan pemberian tugas kepada pengklaim. tensorflowbutler meng-assign code owner segera setelah issue dibuat (mis. #4967 ke k-w-w, #4753/#3930 ke karmel lalu diteruskan maintainer ke aquariusjay), dan maintainer merotasi antar-owner (karmel->bousmalis di #5016; robieta->pkulzc di #4302). Beberapa issue menumpuk banyak assignee sekaligus (#8744 empat orang, #2267 tiga maintainer pada 2020, tiga tahun setelah dibuat). Tidak ada contoh assignee berubah menjadi pengklaim eksternal karena komentar klaim.",
+    "pr": "PR eksternal yang terhubung ke sampel tidak pernah merged: Aksei (reporter #5016) membuka PR #5158 dan frederictost (reporter #2771) membuka PR #2805 lalu #3018, keduanya closed merged=false; gustavz di #3930 mendapat izin maintainer ('would this be interesting as pull request?') tetapi hanya menghasilkan repo eksternal, bukan PR merged di repo ini. Maintainer berulang kali meminta PR langsung di komentar (#2771, #2386, #1257 dengan pesan 'Fixes #thisbug'), jadi isyaratnya adalah PR-first tanpa reservasi, dengan risiko PR tertinggal tanpa review sampai sapuan stale.",
+    "close": "Close mayoritas berarti bot menyapu, bukan resolved. 13 dari 20 issue ditutup tensorflowbutler dalam sapuan 2020-02-07 setelah template peringatan 7 hari; #8376 ditutup google-ml-butler[bot] sebagai stale; #8744 ditutup reporternya setelah label stalled. Beberapa penutupan manual maintainer menandai issue 'appears to be resolved' tanpa PR (#1881 oleh angerson), dan #917 ditutup setelah maintainer menyatakan paket pip awal tersedia. Jadi status closed pada sampel ini tidak dapat dibaca sebagai merged."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "yaceben",
+      "quote": "I could do a PR for this if it is considered pertinent.",
+      "issue_number": 5932,
+      "issue_url": "https://github.com/tensorflow/models/issues/5932",
+      "outcome": "No PR and no assignment to claimant; issue unassigned by jeffin07 (2019-06-06) and closed by tensorflowbutler stale sweep 2020-02-07."
+    },
+    {
+      "author_login": "divyanshj16",
+      "quote": "I would like to take this up. Can somebody guide me in the correct direction?",
+      "issue_number": 2838,
+      "issue_url": "https://github.com/tensorflow/models/issues/2838",
+      "outcome": "No assignment and no PR followed; closed by tensorflowbutler stale sweep 2020-02-07."
+    },
+    {
+      "author_login": "KranthiGV",
+      "quote": "I would attempt to fix it for Python 3 and send a PR.",
+      "issue_number": 1257,
+      "issue_url": "https://github.com/tensorflow/models/issues/1257",
+      "outcome": "Reporter-fix intention acknowledged by aselle with Fixes #N instruction, but no PR in repo; closed by maintainer jaeyounkim 2020-05-02 without merged PR."
+    },
+    {
+      "author_login": "Aksei",
+      "quote": "I am not very familiar with github, but I think I managed to do a PR. Did it work out?",
+      "issue_number": 5016,
+      "issue_url": "https://github.com/tensorflow/models/issues/5016",
+      "outcome": "Reporter-fix: PR #5158 opened next day, closed unmerged (merged=false); issue later closed by tensorflowbutler stale sweep 2020-02-07, assignee remained core owner bousmalis."
+    },
+    {
+      "author_login": "frederictost",
+      "quote": "I've published a pull request to fix this issue.",
+      "issue_number": 2771,
+      "issue_url": "https://github.com/tensorflow/models/issues/2771",
+      "outcome": "Reporter-fix: PRs #2805 and #3018 both closed unmerged (merged=false); issue closed by tensorflowbutler stale sweep 2020-02-07."
+    },
+    {
+      "author_login": "gustavz",
+      "quote": "would this be interesting as pull request?",
+      "issue_number": 3930,
+      "issue_url": "https://github.com/tensorflow/models/issues/3930",
+      "outcome": "Maintainer aquariusjay welcomed a PR, but work stayed in external repo (no in-repo PR); issue closed by tensorflowbutler stale sweep 2020-02-07."
+    }
+  ],
+  "steps": [
+    "Bedakan 'stat:contributions welcome' dari 'help wanted' saja: maintainer yang memasang label pertama (mis. skye di #3323, pkulzc di #4302) adalah pemilik yang harus di-mention dengan tautan PR, bukan tensorflowbutler yang memasang assignee owner saat issue dibuat.",
+    "Jangan menunggu assignment setelah mengklaim di komentar: dalam sampel klaim yaceben (#5932) dan divyanshj16 (#2838) tidak menghasilkan assign maupun PR, jadi kirim PR (atau tautan diff siap-review) sebagai tindak lanjut klaim, dengan 'Fixes #N' seperti yang diminta aselle di #1257.",
+    "Sebutkan owner/assignee yang terpasang saat membuka PR dan minta review eksplisit: kedua PR reporter dalam sampel (#5158 di #5016, #2805/#3018 di #2771) closed unmerged tanpa merged_by, jadi PR tanpa ping ke owner berisiko tertinggal.",
+    "Kerjakan di dalam repo ini, bukan repo eksternal: gustavz (#3930) dan VastoLorde95 (#2267) membangun di luar repo/fork pribadi dan tidak ada PR mereka yang merged di tensorflow/models.",
+    "Balas sapuan stale tensorflowbutler/google-ml-butler dalam jendela 7 hari dengan reproduksi/progres terbaru atau issue ditutup otomatis (#5016, #5932, #8376), dan periksa apakah label 'help wanted' dipasang sebelum atau sesudah close (#8744) sebelum menganggap issue itu undangan aktif untuk pemula."
+  ],
+  "caveats": [
+    "Confidence low: sampel hanya 'help wanted' (label 'good first issue' 0 closed); label 'beginner-friendly' dan 'beginner' gagal karena 403 berulang (secondary rate limit) setelah retry, bukan terbukti 0, meskipun daftar label repo tidak memuat keduanya.",
+    "Sample skew berat ke masa lalu: issue dibuat 2017-2020, 13 ditutup dalam sapuan tensorflowbutler yang sama pada 2020-02-07; ordering updated desc dan label retroaktif (#8744 dilabeli 'help wanted' setelah closed) membuat sampel ini tidak mewakili jalur pemula saat ini.",
+    "Cross-references lintas-repo dikeluarkan sebagai bukti PR (mis. #2386 dirujuk labelImg #113/#380; #1881 dirujuk repo lain); hanya PR di tensorflow/models yang dihitung, termasuk #2805 yang hanya disebut di komentar #2771.",
+    "Status core disimpulkan secara perilaku dari pola assign/close oleh maintainer dan bot (tensorflowbutler, google-ml-butler), bukan dari daftar collaborator yang diverifikasi; tidak ada PR merged dalam sampel untuk menilai core self-merge.",
+    "Timeline dan komentar dibaca lengkap per issue dari REST API (paginated); tidak ada truncasi yang diketahui, tetapi body issue panjang dipotong dalam cache kerja — tindak lanjut klaim tetap diverifikasi dari komentar utuh yang tersimpan."
+  ]
+}

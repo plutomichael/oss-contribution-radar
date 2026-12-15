@@ -1,0 +1,102 @@
+{
+  "version": 4,
+  "repo": "bytedance/deer-flow",
+  "sample_scope": "Search API per label (repo:bytedance/deer-flow is:issue is:closed, sort updated desc, pace 2.2s, retry 403): good first issue=1 (#441, older, not in newest 20), good-first-issue=0, beginner-friendly=0, beginner=0, easy=0 (after two 403 retries), easy pickings=0, first-timers-only=0, starter=0, help wanted=38. Union=38 labelled closed issues (>=8, no fallback to closed-overall). Sample=newest 20 by updated_at 2026-06-09..2026-09-23 (updated range). Per issue read: all comments, full timeline (ASSIGNED/CLOSED/CROSS_REFERENCED/labelled), current assignees, and every cross-referenced PR under bytedance/deer-flow (author, merged, merged_by, title/body).",
+  "sampled_issue_numbers": [3380, 3124, 4243, 3338, 4619, 4416, 4415, 4418, 4417, 3489, 4043, 3107, 3963, 3162, 3642, 2000, 3474, 3189, 3390, 2904],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel 20 issue 'help wanted' terbaru (bukan label pemula khusus; hanya 1 issue 'good first issue' closed di seluruh union dan lebih tua dari sampel) adalah PR-first dengan klaim opsional, bukan antrian assign yang teratur: mayoritas issue diselesaikan kolaborator/member (ShenAC-SAC, fancyboi999, Huixin615, ggnnggez, RykerFeng, Vanzeren, hetaoBackend) atau pemenang PR senyap tanpa komentar klaim sama sekali, misalnya felix-windsor #4624 untuk #4619 dan ly-wang19 #3428 di tengah empat PR bersaing untuk #3162. Klaim eksternal yang benar-benar berlanjut ke PR sendiri yang merged hanya terlihat pada pola 'rencana substantif lalu di-assign maintainer': ShitK pada #4416/#4417/#4418, hata33 pada #3390, dan wcy12378 pada #3124. Gerbangnya adalah persetujuan cakupan oleh maintainer sebelum assign (#4243: usulan fixture JSON mandiri ditolak fancyboi999 lalu slice sempit disetujui; #3124: switch penuh ke Markdown ditahan, versi opt-in minimal yang merged), bukan bot /assign. Balapan PR dan klaim yang macet adalah bukti kelas satu: PR duplikat ditutup tidak merged pada #3162, #3390, #3474, #4418; klaim HarperZ9 dan nankingjing pada slice #4243 tidak pernah mendarat sebagai PR mereka; lancy69 menyerahkan #3124 secara sukarela kepada wcy12378. WillemJiang menjadi merger dominan di hampir semua PR sampel dan menutup issue pada detik yang sama dengan merge; penutupan 'completed' tanpa merge juga terjadi ketika maintainer menyatakan tidak bisa direproduksi (#3338) atau hanya dokumentasi yang diperjelas (#2904).",
+  "how_take": {
+    "claim": "Klaim berbentuk komentar substansif di issue itu sendiri (bukan /assign bot): kontributor eksternal menuliskan reproduksi/root cause dan rencana cakupan, lalu menunggu maintainer menyetujui sebelum mengklaim. Contoh yang berhasil: ShitK membuka dengan rencana 5 poin di #4416 dan menyesuaikan arah setelah dibalas ShenAC-SAC; hata33 memposting analisis root cause lengkap di #3390 sebelum PR. Klaim kosong pun pernah ditolak secara halus: lancy69 mundur di #3124 dengan 'I haven't start. You may take it :)' setelah wcy12378 membuka PR. Di banyak issue tidak ada klaim sama sekali dan PR langsung muncul (mis. #4619, #3642). Untuk umbrella issue seperti seri stabilitas #3107, ShenAC-SAC secara eksplisit meminta: 'please claim it in the corresponding child issue' — klaim harus di child issue, bukan di umbrella.",
+    "assign": "Assignment diberikan manual oleh maintainer setelah membaca rencana, bukan oleh bot: ShenAC-SAC meng-assign ShitK pada #4416/#4417/#4418 (menit setelah komentar klaim), fancyboi999 meng-assign hata33 pada #3390 dan reporter aooohan sebelumnya, Huixin615 meng-assign Vanzeren pada #3963 dengan '分配给你啦'. Tidak terlihat perintah /assign, deadline, atau unassign karena stagnan di sampel. Issue yang dikerjakan core sering self-assign (ggnnggez pada #3338/#4043, Vanzeren pada #4415, hetaoBackend pada #3474). Label 'help wanted' sendiri biasanya dipasang maintainer saat triase (WillemJiang/ShenAC-SAC), kadang beberapa hari setelah issue dibuat (#2000: 8 Apr dibuat, 12 Apr dilabel; #2904: 12 Mei dibuat, 21 Mei dilabel), jadi label bukan bukti kohort pemula.",
+    "pr": "PR-first dan sering menjadi balapan: satu issue dapat menarik tiga-enam PR ( #3162 empat PR, hanya #3428 merged; #3390 PR core #3448 ditutup tidak merged lalu #3481 dari hata33 merged; #3474 PR assignee #3494 merged dan PR pesaing hata33 #3501 ditutup tidak merged; #4418 PR duplikat he-yufeng #4436 kalah dari #4422). PR senyap tanpa klaim/assign juga merged (#4624 untuk #4619). Kualitas gerbangnya adalah cakupan sempit dan bukti: maintainer menolak proposal terlalu besar (#3124 switch penuh Markdown; #4243 kontrak JSON mandiri) dan menyetujui slice minimal/opt-in dengan test regresi. PR yang merged hampir selalu berformat Fixes/Closes #N; beberapa PR terkait hanya 'Related/Partially addresses' dan tidak menutup issue (#3252, #4279 pada #3124).",
+    "close": "Penutupan didominasi WillemJiang: pada jalur merged, issue ditutup olehnya pada detik yang sama dengan merged_at (mis. #4416/#4417/#4418, #3390, #3162). Jalur lain: assignee/core menutup manual berminggu-minggu setelah PR merged (#3489 ditutup hetaoBackend 12 hari setelah #3740 merged, dengan komentar penjelas), umbrella ditutup setelah child issues selesai (#3107 oleh ShenAC-SAC), atau ditutup 'completed' tanpa PR dari thread itu karena dinyatakan tidak bisa direproduksi pada commit yang disebut reporter (#3338 oleh ggnnggez) atau perbaikan dokumentasi oleh core (#2904). Tidak ada penutupan massal oleh stale bot pada sampel ini; 'closed' umumnya berarti resolved oleh merge atau keputusan maintainer, tetapi tetap harus dibaca per thread."
+  },
+  "successful_claims": [
+    {
+      "author_login": "ShitK",
+      "quote": "你好，我想尝试处理这个 issue。初步阅读代码后，我计划采用以下方案：",
+      "issue_number": 4416,
+      "issue_url": "https://github.com/bytedance/deer-flow/issues/4416",
+      "pr_number": 4448,
+      "pr_url": "https://github.com/bytedance/deer-flow/pull/4448"
+    },
+    {
+      "author_login": "ShitK",
+      "quote": "你好，我想认领这个问题。我计划先在请求入口校验显式传入但尚未支持的运行参数和流模式，然后同步调整前端允许列表、API 文档及契约测试。",
+      "issue_number": 4417,
+      "issue_url": "https://github.com/bytedance/deer-flow/issues/4417",
+      "pr_number": 4430,
+      "pr_url": "https://github.com/bytedance/deer-flow/pull/4430"
+    },
+    {
+      "author_login": "ShitK",
+      "quote": "你好，我想认领这个问题。我已经在当前 main 分支复现了 _tool_message_event() 和 _serialize_message() 两条路径中 artifact 丢失的问题。",
+      "issue_number": 4418,
+      "issue_url": "https://github.com/bytedance/deer-flow/issues/4418",
+      "pr_number": 4422,
+      "pr_url": "https://github.com/bytedance/deer-flow/pull/4422"
+    },
+    {
+      "author_login": "hata33",
+      "quote": "I'd like to help with this issue. Here is my analysis of the root cause and a proposed minimal fix.",
+      "issue_number": 3390,
+      "issue_url": "https://github.com/bytedance/deer-flow/issues/3390",
+      "pr_number": 3481,
+      "pr_url": "https://github.com/bytedance/deer-flow/pull/3481"
+    },
+    {
+      "author_login": "wcy12378",
+      "quote": "I'd like to take this one. Opened #5545 with a deliberately minimal, opt-in fix:",
+      "issue_number": 3124,
+      "issue_url": "https://github.com/bytedance/deer-flow/issues/3124",
+      "pr_number": 5545,
+      "pr_url": "https://github.com/bytedance/deer-flow/pull/5545"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "lancy69",
+      "quote": "I'd like to work on this.",
+      "issue_number": 3124,
+      "issue_url": "https://github.com/bytedance/deer-flow/issues/3124",
+      "outcome": "Mundur sukarela: setelah wcy12378 membuka #5545, lancy69 membalas 'I haven't start. You may take it :)' dan PR wcy12378 yang merged. Klaim tanpa PR dan tanpa assign resmi."
+    },
+    {
+      "author_login": "HarperZ9",
+      "quote": "Perfect, thank you. I will take this exact first slice and link the backend PR here.",
+      "issue_number": 4243,
+      "issue_url": "https://github.com/bytedance/deer-flow/issues/4243",
+      "outcome": "Slice tool.call/tool.outcome yang disetujui fancyboi999 tidak pernah mendarat sebagai PR HarperZ9; #4243 ditutup oleh PR kontrak MiaoRuidx #4342, dan slice itu kemudian diambil alih orang lain tanpa PR yang merged di thread ini."
+    },
+    {
+      "author_login": "nankingjing",
+      "quote": "Picking up the `tool.call` / `tool.outcome` slice that HarperZ9 proposed on 2026-07-17 (and you blessed the same day), since no PR has landed for it.",
+      "issue_number": 4243,
+      "issue_url": "https://github.com/bytedance/deer-flow/issues/4243",
+      "outcome": "Klaim lanjutan atas slice yang sama; tidak ada PR nankingjing yang merged di thread, dan sebulan kemudian PeaceMaker-best masih harus bertanya siapa yang aktif mengerjakan (handoff yang belum jelas)."
+    },
+    {
+      "author_login": "aooohan",
+      "quote": "本地已修复，如需可PR。",
+      "issue_number": 3390,
+      "issue_url": "https://github.com/bytedance/deer-flow/issues/3390",
+      "outcome": "Reporter-fix yang tidak menjadi PR: fancyboi999 meng-assign aooohan dan menyemangati PR, tetapi enam hari kemudian hata33 mengklaim dengan analisis sendiri, di-assign, dan PR #3481-nya yang merged. Reporter tidak pernah membuka PR di thread ini."
+    }
+  ],
+  "steps": [
+    "Tulis komentar klaim substantif di issue (atau child issue untuk seri umbrella seperti #3107): reproduksi di main saat ini, root cause yang diduga, dan batas cakupan PR secara eksplisit — pola inilah yang membuat ShenAC-SAC/fancyboi999 langsung meng-assign (ShitK di #4416-#4418, hata33 di #3390). Klaim satu kalimat tanpa rencana tidak pernah berujung assign di sampel.",
+    "Usulkan slice sesempit mungkin dan siap didiskusikan dulu: maintainer menolak perubahan format penuh (#3124) dan kontrak abstrak mandiri (#4243), tetapi menyetujui versi opt-in/minimal dengan test regresi sebagai bukti. Sebutkan apa yang sengaja TIDAK dikerjakan PR-mu.",
+    "Setelah komentar klaim, minta assign secara eksplisit kepada maintainer yang membalas (tidak ada bot pengassign); jangan menganggap komentar klaim = ter-assign, dan jangan mulai dari umbrella issue #3107 — klaim child issue-nya (#3112-#3122).",
+    "Cek timeline CROSS_REFERENCED sebelum dan selama mengerjakan: repo ini PR-first dan balapan itu nyata (#3162 empat PR, #4418 PR duplikat kalah, #3474 PR pesaing ditutup). Jika orang lain sudah membuka PR untuk issue yang sama, koordinasikan di thread atau tawarkan handoff secara terbuka seperti wcy12378/lancy69 di #3124, daripada membuka PR duplikat senyap.",
+    "Tulis PR dengan Fixes #N dan bukti regresi (test yang merah sebelum fix), lalu bersiaplah bahwa WillemJiang adalah merger/penutup dominan: issue yang merged ditutupnya pada detik yang sama, jadi PR harus benar-benar merge-ready, bukan sekadar terbuka."
+  ],
+  "caveats": [
+    "Label sampel hampir seluruhnya 'help wanted' (38 dari 38 union termasuk #441 satu-satunya 'good first issue'), yang dipasang maintainer saat triase — kadang berhari-hari setelah issue dibuat (#2000, #2904, #3390) — sehingga sampel ini bukan kohort beginner yang terkurasi dan tidak boleh dibaca sebagai jalur 'good first issue'.",
+    "Label 'easy' sempat 403 dua kali dan berhasil pada retry lanjutan (total 0); label lain 0 tanpa retry tambahan. Race rate-limit token bersama disebutkan agar kekosongan label tidak dibaca berlebihan.",
+    "Status core (kolaborator/member) disimpulkan secara perilaku dari author_association pada komentar (COLLABORATOR untuk ShenAC-SAC, fancyboi999, Huixin615, ggnnggez, WillemJiang, RykerFeng, Vanzeren, hetaoBackend, kibabsquirrel) dan dominasi merged_by WillemJiang; endpoint collaborators tidak dipakai. Klaim oleh kolaborator (mis. RykerFeng #3489, Vanzeren #3963/#4415) dikeluarkan dari successful_claims sebagai pekerjaan core.",
+    "Dua issue umbrella (#3107, #4243) me-referensikan banyak child issue/PR; PR yang menutup child issue (#3130/#3131 untuk #3120/#3112 dst.) tidak dihitung sebagai klaim atas umbrella itu sendiri, dan PR terkait yang hanya 'Refs/Partially addresses' (#3252, #4279, #4365) diperlakukan sebagai konteks.",
+    "Pemenang PR senyap (felix-windsor #4624, ly-wang19 #3428, MiaoRuidx #4342, sherxlg-gif #5678) dicatat di naratif tetapi tidak dihitung sebagai successful_claims karena tidak ada komentar klaim yang dapat dikutip; kegagalan PR tanpa komentar klaim (mis. yu-xin-c #3171, he-yufeng #4436) juga hanya dibahas di naratif/how_take.",
+    "Timeline berisi banyak event 'referenced' commit dari fork eksternal (squash-merge/sync) yang diabaikan sebagai bukti; hanya CROSS_REFERENCED PR di repo bytedance/deer-flow yang dipakai. Sampel newest-20 by updated_at miring ke issue yang baru ditutup/dibump pada 2026 dan tidak mewakili issue lama.",
+    "Kutipan failed_claims lancy69 diambil dari komentar klaim pertamanya; pengunduran dirinya ('I haven't start. You may take it :)') dikutip dalam outcome."
+  ]
+}

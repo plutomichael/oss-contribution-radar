@@ -1,0 +1,100 @@
+{
+  "version": 4,
+  "repo": "langchain-ai/langchain",
+  "sample_scope": "Search API per label is:issue is:closed sort updated desc, pace 2.2s retry 403: good first issue total_count=22 (returned 22), good-first-issue=0, beginner-friendly=0, beginner=unverified (403 berulang sampai retry habis), easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=84 (returned 30). Union dedup 52 issue berlabel; fallback tidak dipakai karena union >=8. Sampel 20 terbaru union by updated_at: [29277,32489,30924,30704,29323,31505,4880,30870,21983,32067,36952,19646,30333,29530,32020,32252,31576,30524,32637,31976]. Per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-referenced di repo ini. Rentang created sampel 2023-05-17 sampai 2026-04-22; updated 2024-11-06 sampai 2026-12-15 (skew necrobump, lihat caveats).",
+  "sampled_issue_numbers": [29277, 32489, 30924, 30704, 29323, 31505, 4880, 30870, 21983, 32067, 36952, 19646, 30333, 29530, 32020, 32252, 31576, 30524, 32637, 31976],
+  "confidence": "medium",
+  "narrative": "Pola dominannya berubah oleh waktu. Pada utas lama, klaim informal tanpa assignment bisa langsung menjadi PR merged: klaudialemiec menulis 'I will start!' di #21983 lalu PR #22001 digabung baskaryan keesokan hari, dan pada umbrella docs #29277 Yeonseolee ('Would it be alright if I take over and help with the remaining updates?') serta colichar ('Hi, I'd like to contribute to this issue as well.') mendapat PR #30355 dan #31043 yang digabung ccurme tanpa event ASSIGNED sama sekali di timeline. Sebaliknya pada utas 2026, gerbangnya adalah assignment/approved issue-link dari maintainer: banyak PR eksternal di #32489, #30704, #29323, dan #31505 tertutup otomatis dalam hitungan detik sampai menit karena pengarang belum di-assign, persis seperti yang dilaporkan lakshayt7, Wareeday, xiangnuans, dan SmaranReddy di komentar mereka. Di #32489 ccurme bahkan men-assign dirinya sendiri pada 2026-02-11 dan akhirnya menutup issue sebagai not_planned pada 2026-08-07 dengan arahan memakai ChatOpenAI, setelah belasan PR eksternal bernasib sama. Pola serupa: eyurtsev menjadi assignee #32067 dan seluruh PR eksternal gagal, sedangkan di #30870 SrijanShovit memang di-assign mdrxy tetapi tidak pernah menggabung PR sendiri; mdrxy kemudian menjadi pengarang sekaligus penggabung PR inti #35233. Penutupan sering bukan resolusi: robin-agent[bot] menutup #30924, #29323, #4880, dan #31505 sebagai not_planned/stale, dosubot menandai stale, dan reporter khteh menutup sendiri #30704. Beberapa pemenang merged tanpa klaim komentar sama sekali (mis. dv-gorasiya di #30333, ademicho123 di #30524, nandanadileep di #31976) dicatat sebagai silent winner di narasi, bukan successful claim.",
+  "how_take": {
+    "claim": "Dua era terlihat. Era awal: komentar klaim singkat cukup, misalnya klaudialemiec 'I will start!' (#21983) dan Yeonseolee/colichar pada umbrella docs #29277, tanpa assignment. Era 2026 pada issue berlabel external/help wanted: klaim harus diikuti assignment maintainer agar PR eksternal tidak ditutup otomatis; banyak komentar berbunyi meminta assign supaya PR bisa dibuka kembali/diproses (xiangnuans #31505, SmaranReddy #29323, Wareeday #29277).",
+    "assign": "Assignment adalah gerbang utama saat ini, dilakukan manual oleh maintainer, bukan bot assign: mdrxy meng-assign SrijanShovit di #30870 setelah ia meminta ('Hey @mdrxy I want to take this up. Could you assign this to me?'), tetapi pada #32489 dan #31505 ccurme meng-assign dirinya sendiri dan pada #32067 mdrxy meng-assign eyurtsev, sehingga issue tertutup bagi klaim eksternal. Tidak ada contoh /assign bot yang berhasil di sampel; tanpa assign/approved-link, automation menutup PR eksternal dalam detik.",
+    "pr": "PR harus menautkan issue yang sudah di-approve/di-assign; PR eksternal tanpa itu auto-closed nyaris seketika (#30704 PR #36692/#36950, #32489 belasan PR, #29323 PR #37052 tertutup dalam 29 detik). Jika lolos, maintainer yang menggabung (ccurme, baskaryan, eyurtsev pada kasus lama) dan PR kecil satu file/halaman docs paling sering berhasil. PR yang dibuat sebelum assign umumnya tidak survive untuk di-reopen kecuali maintainer setuju meng-assign pengarangnya.",
+    "close": "Close tidak selalu berarti resolved. Merge PR yang menautkan issue menutup sebagian issue lama, tetapi banyak penutupan dilakukan bot robin-agent[bot]/dosubot sebagai not_planned atau stale (#30924, #29323, #4880, #31505, #21983 2024), oleh maintainer sebagai cleanup (mdrxy #32067/#32252, ccurme #32489), atau oleh reporter sendiri (khteh #30704: 'I am closing this as I don't use this product')."
+  },
+  "successful_claims": [
+    {
+      "author_login": "klaudialemiec",
+      "quote": "I will start!",
+      "issue_number": 21983,
+      "issue_url": "https://github.com/langchain-ai/langchain/issues/21983",
+      "pr_number": 22001,
+      "pr_url": "https://github.com/langchain-ai/langchain/pull/22001"
+    },
+    {
+      "author_login": "Yeonseolee",
+      "quote": "Would it be alright if I take over and help with the remaining updates?",
+      "issue_number": 29277,
+      "issue_url": "https://github.com/langchain-ai/langchain/issues/29277",
+      "pr_number": 30355,
+      "pr_url": "https://github.com/langchain-ai/langchain/pull/30355"
+    },
+    {
+      "author_login": "colichar",
+      "quote": "Hi, I'd like to contribute to this issue as well.",
+      "issue_number": 29277,
+      "issue_url": "https://github.com/langchain-ai/langchain/issues/29277",
+      "pr_number": 31043,
+      "pr_url": "https://github.com/langchain-ai/langchain/pull/31043"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "SrijanShovit",
+      "quote": "Hey @mdrxy I want to take this up. Could you assign this to me?",
+      "issue_number": 30870,
+      "issue_url": "https://github.com/langchain-ai/langchain/issues/30870",
+      "outcome": "Di-assign mdrxy pada hari yang sama, tetapi tidak ada PR eksternalnya yang merged; mdrxy kemudian menjadi pengarang sekaligus penggabung PR inti #35233 (2026-02-15) yang menutup issue 2026-06-11. Klaim lanjutan slepybear, mattiagaggi, dan MestreY0d4-Uninter juga gagal (PR #36755/#36951 tertutup tak merged)."
+    },
+    {
+      "author_login": "Wareeday",
+      "quote": "I prepared the TrajectoryEvalChain fix and opened PR #42257, but the bot closed it because I am not assigned to the issue.",
+      "issue_number": 29277,
+      "issue_url": "https://github.com/langchain-ai/langchain/issues/29277",
+      "outcome": "PR #42257 (dan duplikat #42256) tertutup bot pada 2026-12-04 karena belum di-assign; ia meminta assign agar PR dapat di-reopen. Tidak ada event ASSIGNED di timeline dan PR tidak merged. Issue asli sebenarnya sudah ditutup eyurtsev sejak 2025-06-04 (necrobump)."
+    },
+    {
+      "author_login": "lakshayt7",
+      "quote": "I opened a PR for this here: https://github.com/langchain-ai/langchain/pull/36692",
+      "issue_number": 30704,
+      "issue_url": "https://github.com/langchain-ai/langchain/issues/30704",
+      "outcome": "PR #36692 tertutup automation 29 detik setelah dibuka karena memerlukan approved issue link untuk kontribusi eksternal; ia meminta maintainer meng-assign/membuka kembali. Tidak pernah merged; issue akhirnya ditutup reporter khteh sendiri 2026-06-16."
+    },
+    {
+      "author_login": "xiangnuans",
+      "quote": "Could you please assign me to #31505 so the PR can pass the issue-link policy?",
+      "issue_number": 31505,
+      "issue_url": "https://github.com/langchain-ai/langchain/issues/31505",
+      "outcome": "PR #36265 tertutup pada hari yang sama tanpa merged karena issue-link policy; permohonan assign tidak dikabulkan (assignee tetap ccurme). Issue ditutup robin-agent[bot] sebagai not_planned/stale 2026-06-14."
+    },
+    {
+      "author_login": "SmaranReddy",
+      "quote": "I'd like to work on this issue. I've already implemented a fix that merges stop tokens from model_kwargs with runtime stop parameters and deduplicates them.",
+      "issue_number": 29323,
+      "issue_url": "https://github.com/langchain-ai/langchain/issues/29323",
+      "outcome": "PR #37052 tertutup 29 detik setelah dibuka; ia meminta maintainer meng-assign agar bisa reopen, tanpa hasil. Pendahulunya Nitin75408 (#35130) juga tidak merged. Issue ditutup robin-agent[bot] sebagai stale/not_planned 2026-06-14."
+    },
+    {
+      "author_login": "antonio-mello-ai",
+      "quote": "Waiting for maintainer assignment before opening a PR, as per the repo's contribution guidelines.",
+      "issue_number": 29530,
+      "issue_url": "https://github.com/langchain-ai/langchain/issues/29530",
+      "outcome": "Menunda PR menunggu assignment, lalu menemukan kode yang disebut issue sudah dihapus core (eyurtsev); PR kecilnya #36167 tidak merged dan mdrxy menggabung PR serupanya sendiri #36168 hari yang sama (core self-merge, dikeluarkan dari klaim sukses). Issue ditutup mdrxy 2026-03-23."
+    }
+  ],
+  "steps": [
+    "Sebelum membuka PR eksternal, pastikan issue sudah berlabel external/help wanted DAN kamu di-assign maintainer aktifnya (mdrxy untuk core, ccurme untuk docs/openai di sampel ini); PR tanpa assign/approved issue-link ditutup bot dalam hitungan detik (#30704, #32489, #29323).",
+    "Kirim satu komentar klaim yang memuat pendekatan konkret + file yang akan disentuh, lalu tag maintainer yang benar-benar mengerjakan issue itu; komentar generik 'I'd like to work on this' berulang kali tidak pernah menghasilkan assignment di #32489/#31505.",
+    "Jangan kejar issue yang assignee-nya maintainer sendiri (ccurme di #32489/#31505, eyurtsev di #32067): di sampel, issue semacam itu berakhir ditutup maintainer/bot sebagai not_planned, bukan diberikan ke pengklaim eksternal.",
+    "Untuk umbrella docs #29277/#21983, kerjakan tepat satu halaman/modul yang dinyatakan belum disentuh PR lain dan pastikan contohnya benar-benar jalan (permintaan eksplisit ccurme di #29277); PR docs yang lolos di era awal adalah PR kecil satu file yang digabung ccurme/baskaryan.",
+    "Jika PR ter-auto-close karena belum assign, jangan membuka PR duplikat baru (pola ini berulang gagal di #32489 dan #29277); minta assign + reopen di issue yang sama dengan ringkasan root-cause dan fix siap.",
+    "Beri repro minimal dengan versi paket terkini di klaim pertamamu agar tidak ditutup robin-agent[bot]/dosubot sebagai stale/not_planned (#30924, #31505) sebelum maintainer sempat menilai fix-mu."
+  ],
+  "caveats": [
+    "Label 'beginner' tidak terverifikasi: Search API mengembalikan 403 berulang sampai retry habis (total_count tercatat None di sample_scope), jadi union 52 hanya dari label lain yang terverifikasi.",
+    "Sampel adalah 20 terbaru by updated_at dari union berlabel, bukan kohort segar: banyak issue lama ter-necrobump pada 2026 (mis. #29277 ditutup 2025 tetapi dikomentari/diperdebatkan lagi sampai 2026-12-04, #4880/#21983 dari 2023-2024), sehingga pola era-awal dan era-automation tercampur dalam satu sampel.",
+    "Cross-reference lintas-repo dikeluarkan sebagai bukti: nomor PR asing yang bertabrakan dengan nomor PR repo ini (mis. PR fork LovelyRajput/Abdelrahman-Nashaat di #29277, PR gaia #573 di #30704) tidak dihitung; fetch PR memakai URL repo target sehingga nomor tabrakan semacam PR #1/#2 hwchase17 yang muncul dari cross-ref asing diperlakukan sebagai artefak tabrakan, bukan bukti resolusi.",
+    "Status core disimpulkan secara perilaku dari author_association (MEMBER/COLLABORATOR) serta pola pengarang=penggabung/penutup (mis. mdrxy PR #35233/#36168, ccurme meng-assign diri sendiri), bukan dari daftar collaborator resmi.",
+    "PR merged tanpa komentar klaim (silent winner: dv-gorasiya #30333, ademicho123 #30524, nandanadileep #31976, nightcityblade #32252, maang-h di #21983) sengaja tidak dimasukkan ke successful_claims karena tidak ada kutipan klaim yang dapat diverifikasi.",
+    "Sebagian besar klaim gagal pada 2026 adalah klaim pada issue yang sudah lama dormant; tidak ada bukti di sampel bahwa maintainer yang sama akan meng-assign issue yang baru dibuka, jadi how_take untuk issue baru diturunkan dari pola assignment/auto-close yang sama."
+  ]
+}

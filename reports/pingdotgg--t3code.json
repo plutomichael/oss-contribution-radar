@@ -1,0 +1,75 @@
+{
+  "version": 4,
+  "repo": "pingdotgg/t3code",
+  "sample_scope": "Search API per label (repo:pingdotgg/t3code is:issue is:closed, sort updated desc, pace 2.2s, retry 403): good first issue=4, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0 (setelah 4x retry 403), first-timers-only=0, starter=0, help wanted=3; union=7 (<8) sehingga fallback ke 20 issue closed terbaru secara keseluruhan (total_count=11425 saat pencarian). Untuk ke-20 issue dibaca seluruh komentar, timeline (event ASSIGNED/CLOSED/CROSS_REFERENCED), assignees, dan detail semua PR cross-referenced/termention in-repo. created_at sampel 2026-09-06 s.d. 2026-12-15; updated_at pencarian 2026-12-15T05:51:17Z s.d. 2026-12-15T07:44:27Z (banyak issue terdorong oleh sapuan penutupan 15 Des 2026).",
+  "sampled_issue_numbers": [
+    51893,
+    47168,
+    47762,
+    33639,
+    38327,
+    10363,
+    56383,
+    56400,
+    56357,
+    14869,
+    25582,
+    56365,
+    56376,
+    56378,
+    56343,
+    56321,
+    56316,
+    56305,
+    27860,
+    38702
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di 20 issue sampel bukanlah claim lalu assign, melainkan PR-first tanpa penugasan: tidak ditemukan satu pun event ASSIGNED/UNASSIGNED di timeline ke-20 issue dan tidak ada komentar klaim eksternal sebelum PR. Issue biasanya ditutup oleh core (juliusmarminge sebagai MEMBER paling sering, juga t3dotgg/shivamhwp) dan perbaikan sering dikerjakan core sendiri lewat PR-nya sendiri yang di-merge sendiri atau oleh core lain pada detik yang sama dengan penutupan issue, misalnya #56383 (PR core juliusmarminge #56406 merged_by dirinya sendiri) dan #56400 (#56408, self-merge yang sama); rantai seperti itu dikeluarkan sebagai core self-merge. PR eksternal yang merged tanpa komentar klaim sebelumnya adalah pemenang PR yang diam, bukan claim: garyzheng0714-lang #56372 pada #51893 (issue ditutup duplicate ke arah #56372), serta irisan-irisan forced-colors oleh Yen-US dan voltcrash yang terikat pada #47762 sementara PR core #47774 yang menutup issue. Satu-satunya reporter-fix yang jelas adalah #47168: penulis issue nibarAhmed membuka PR #47178 sendiri (Fixes #47168), di-merge shivamhwp, nol komentar, tanpa klaim. Sebaliknya banyak PR eksternal tertutup tanpa merge dalam sapuan massal, misalnya PR reporter #10364, #18068, dan #24943 pada #10363 (yang akhirnya diselesaikan PR core #35042), PR Fastdesigner #23449 pada #14869, PR charhubbie #41572 pada #33639, PR samkelly880 #27860 pada #27860, PR r-near #38703 pada #38702, dan PR torztomasz #25617 pada #25582. Gerbang nyatanya adalah keputusan triage core: bisa-reproduksi atau tidak, duplicate, atau feature-request yang ditolak ke Discussions; klaim tidak memberi perlindungan apa pun karena memang tidak ada mekanisme assign.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang dipakai di sampel: nol komentar klaim eksternal sebelum PR di 20 thread, dan tidak ada bot /assign yang terlihat. Kontributor langsung membuka PR (sering dengan Fixes #N atau Related) tanpa reservasi issue; contohnya nibarAhmed pada #47168 dan garyzheng0714-lang pada #51893 sama-sama muncul langsung dengan PR, bukan dengan komentar klaim. Permintaan izin yang paling mendekati klaim adalah Jacksondr5 pada #10363 yang bertanya apakah PR kecil khusus dev runner boleh diambil, dan itu tidak menghasilkan assign apa pun.",
+    "assign": "Assign praktisnya tidak ada: nol event ASSIGNED/UNASSIGNED di seluruh timeline sampel dan assignees kosong saat issue ditutup. Tidak ada rotasi, deadline, atau pencabutan assign yang teramati. Penugasan implisit hanya berupa keputusan maintainer atas PR mana yang diambil, misalnya komentar Jacksondr5 sendiri di #10363 yang mencatat PR #10364 ditutup karena aturan kepemilikan server butuh kesepakatan maintainer dan #18068 karena terlalu besar untuk kontributor tak-tervouch; ia lalu mempersempit diri ke setengah dev-tooling saja.",
+    "pr": "PR adalah satu-satunya jalur masuk dan sifatnya balapan tanpa reservasi: beberapa PR eksternal dapat menempel pada satu issue (pada #47762 ada sebelas PR tertaut; pada #25582 sepuluh) dan core memilih potongan mana yang di-merge. PR eksternal yang merged biasanya sempit dan membawa bukti reproduksi sebelum/sesudah; yang tidak terpilih ditutup tanpa merge, sering berkelompok pada sapuan yang sama (misalnya beberapa PR #27860/#38702/#25582/#14869 ditutup tanpa merge pada 2026-12-15). PR core yang menyelesaikan issue kerap di-author dan di-merge oleh core sendiri pada detik yang sama dengan closed_at issue.",
+    "close": "Penutupan adalah tindakan core, bukan efek otomatis merge eksternal semata: juliusmarminge, t3dotgg, dan shivamhwp menutup dengan komentar template (duplicate: This is the same problem as #56372/#53103; feature-request: asks for new behaviour rather than reporting a defect, diarahkan ke Discussions; tidak-bisa-reproduksi: I tried to reproduce this on the current build and could not, pada #25582/#27860/#56321/#56316). Closed tidak selalu berarti resolved; beberapa issue ditutup not_planned/duplicate, dan bantahan reporter setelah penutupan pada #56321 dan #56316 tidak membuka kembali issue maupun menghasilkan PR in-repo."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "Fastdesigner",
+      "quote": "@juliusmarminge I opened a focused fix in #23449, with failing-before/passing-after regression tests and labelled before/after evidence.",
+      "issue_number": 14869,
+      "issue_url": "https://github.com/pingdotgg/t3code/issues/14869",
+      "outcome": "PR #23449 ditutup tanpa merge pada 2026-12-15; perbaikan akhirnya di-merge sebagai PR core juliusmarminge #56373 (self-merge) yang menutup issue. PR eksternal lain untuk issue yang sama (#21814 Project516) juga ditutup tanpa merge."
+    },
+    {
+      "author_login": "charhubbie",
+      "quote": "Made a solution for that, check it out whenever you guys have time. #41572",
+      "issue_number": 33639,
+      "issue_url": "https://github.com/pingdotgg/t3code/issues/33639",
+      "outcome": "PR #41572 ditutup tanpa merge; issue sebelumnya sudah ditutup t3dotgg dan oleh juliusmarminge diarahkan ke Discussions sebagai feature request, bukan bug tracker. Komentar ini memakai label AI 'responding on behalf of charhubbie'."
+    },
+    {
+      "author_login": "nomobuilds",
+      "quote": "It fails with `expected 'downloading' to be 'installed'` and passes with [8e546b2]",
+      "issue_number": 56316,
+      "issue_url": "https://github.com/pingdotgg/t3code/issues/56316",
+      "outcome": "Issue ditutup not_planned oleh juliusmarminge dengan klaim tidak-bisa-reproduksi tepat sebelum komentar ini; perbaikan yang ditawarkan hanya berupa commit di fork eksternal (nomobuilds/t3-fork), tidak ada PR in-repo, dan cross-reference sesudahnya hanya ke repo profil penulis, bukan t3code."
+    }
+  ],
+  "steps": [
+    "Jangan menaruh waktu untuk claim/assign: tidak ada assign di jalur ini, jadi langsung kerjakan dan buka PR yang sempit dengan Fixes #N (bukan sekadar Related) plus bukti reproduksi sebelum/sesudah seperti pola PR yang merged.",
+    "Beri reproduksi yang bisa dicek maintainer pada commit tertentu: komentar triage core selalu menyebut commit main, lingkungan, dan langkah isolasinya; issue tanpa reproduksi yang dapat diulang ditutup could-not-reproduce (#27860, #25582, #56321, #56316) dan PR-nya ikut tertutup tanpa merge.",
+    "Persempit ruang lingkup sampai ke irisan yang tidak butuh keputusan desain maintainer: pada #10363 PR server yang menyentuh aturan kepemilikan ditutup karena butuh maintainer agreement dan yang besar ditolak sebagai unvouched, sedangkan irisan dev-runner kecil akhirnya merged sebagai #37888.",
+    "Bedakan bug dari feature request sejak awal: permintaan perilaku baru ditutup not_planned dan diarahkan ke Discussions (#33639, #56376, #56378, #56343), jadi PR untuk itu tanpa keputusan maintainer hampir pasti tidak diambil.",
+    "Cek duplikat secara agresif sebelum membuka PR: issue duplicate ditutup dengan template ke issue kanonis (#51893 ke #56372, #38702 ke #53103) dan PR yang terikat pada issue duplikat tertutup tanpa merge.",
+    "Siapkan PR untuk sapuan massal: banyak PR eksternal dibiarkan berminggu-minggu lalu ditutup tanpa merge berkelompok (contohnya pada 2026-12-15), jadi jaga PR tetap kecil, ter-rebase, dan responsif terhadap pertanyaan reproduksi maintainer."
+  ],
+  "caveats": [
+    "Sampel adalah fallback: label beginner hanya berjumlah 7 closed (good first issue=4, help wanted=3), sehingga 20 closed terbaru secara keseluruhan dipakai dan bukan kohort beginner; keyakinan rendah.",
+    "label easy pickings sempat 4x HTTP 403 sebelum kembali 0 pada retry terakhir; label lain yang 0 diasumsikan benar-benar kosong pada saat pencarian.",
+    "Sampel sangat miring ke sapuan penutupan 2026-12-15 (hampir semua updated_at pencarian pada hari itu) termasuk penutupan massal PR tanpa merge dan issue not_planned/duplicate, bukan pengalaman newcomer yang stabil dari waktu ke waktu.",
+    "Status core disimpulkan dari author_association (MEMBER/COLLABORATOR) dan perilaku merge/close yang teramati, bukan dari daftar collaborator resmi yang diambil terpisah.",
+    "Cross-reference keluar repo (misalnya Jacksondr5/j5code#517 pada #10363) dikecualikan sebagai bukti PR; hanya PR dalam pingdotgg/t3code yang dinilai. PR eksternal yang merged tanpa komentar klaim sebelumnya dicatat sebagai pemenang diam di narrative, bukan successful claim, dan reporter-fix #47168 tidak dihitung sebagai klaim eksternal.",
+    "Komentar template core menyisipkan komentar HTML (factory:duplicate, factory:feature-request) dan satu komentar memakai label AI; kutipan failed_claims diverifikasi sebagai substring verbatim dari komentar penulis yang dinamai."
+  ]
+}

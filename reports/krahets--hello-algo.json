@@ -1,0 +1,69 @@
+{
+  "version": 4,
+  "repo": "krahets/hello-algo",
+  "sample_scope": "Fallback closed-overall (labelled union empty): per-label Search API closed counts all 0 — good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0 (confirmed after paced 403 retry), easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union=0 (<8) so newest 20 closed overall by updated desc (fallback total_count=291), updated 2024-07-14T10:23:24Z..2026-11-23T17:22:22Z in issue records (sample updated_at range 2026-03-12..2026-11-23 plus necrobumped old issues). Read per issue: all comments (paginated), timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, current assignees, and cross-referenced PR author/merged/merged_by/title/body; PRs only mentioned in comments (#1831, #1908, #1910) fetched separately.",
+  "sampled_issue_numbers": [
+    1996,
+    2018,
+    2044,
+    1904,
+    1954,
+    1970,
+    1846,
+    1903,
+    1955,
+    1550,
+    1907,
+    1909,
+    1972,
+    1920,
+    1934,
+    817,
+    1887,
+    1858,
+    1853,
+    1421
+  ],
+  "confidence": "low",
+  "narrative": "Di sampel fallback 20 issue tertutup ini tidak ada mekanisme claim/assign: nol event ASSIGNED/UNASSIGNED dan nol assignee aktif, dan tidak ada label pemula sama sekali. Pola dominan adalah maintainer/owner krahets yang membaca, memperbaiki sendiri, menggabungkan PR-nya sendiri, lalu menutup issue dalam batch (misalnya sapuan 2026-10-10), sementara banyak issue sekadar pertanyaan yang ditutup dengan penjelasan atau not_planned. Kontributor eksternal yang berhasil umumnya tidak mengklaim dulu: mereka membuka PR langsung (Senrian untuk #1853/PR #1859 dan codetypess untuk #817/PR #1831, keduanya digabung krahets) — pemenang PR senyap ini bukan claim sehingga tidak dimasukkan ke successful_claims. Reporter-fix berulang terjadi (mazezen pada #1907/PR #1908 dan #1909/PR #1910; llx280051 pada #1996/PR #2000 setelah PR duplikat #1999 ditutup tanpa merge), dan itu dicatat sebagai pola, bukan claim eksternal. Tawaran sukarela tanpa PR (#1550, #817) tidak berlanjut menjadi assign/PR. Jadi gerbangnya bukan klaim, melainkan PR langsung yang kecil dan jelas plus keputusan maintainer untuk menggabungkan atau menutup.",
+  "how_take": {
+    "claim": "Tidak ada klaim formal yang teramati. Tidak ada komentar 'ambil issue ini' yang diikuti assign/PR dari pengklaim eksternal dalam 20 thread. Sukarelawan hanya menawar di komentar (#1550: varriyaswanth2002 menawarkan soal LeetCode C++; #817: Evilrabbit520 berjanji meneliti dan mengirim PR EPUB) tanpa PR lanjutan. Jalan yang benar-benar dipakai: buka PR langsung tanpa klaim (Senrian #1859, codetypess #1831) atau perbaiki issue yang kamu laporkan sendiri (mazezen, llx280051).",
+    "assign": "Tidak ada assign. Timeline 20 issue tidak memuat satu pun event ASSIGNED/UNASSIGNED dan tidak ada assignee aktif. Tidak ada bot assign, tidak ada penolakan assign eksplisit — tahap ini memang tidak ada. krahets (OWNER) muncul sebagai pemberi komentar, penulis PR core, penggabung, dan penutup.",
+    "pr": "PR-first dan digabung maintainer: PR eksternal yang sah berlabel Fixes #N dan merged_by=krahets, bukan author==mergedBy. PR core krahets dikecualikan (PR #1974 dan #1975 author==mergedBy=krahets; PR #1976 untuk #1954 ditutup tanpa merge namun issue tetap ditutup completed). Kegagalan nyata: PR duplikat pertama llx280051 #1999 ditutup unmerged beberapa menit setelah dibuka lalu diganti #2000 yang akhirnya digabung sebulan kemudian dalam batch yang sama dengan PR komplementer Mar-isa-web #2024. Perubahan eksternal yang digabung biasanya sempit: satu baris typo, satu format komentar, atau sinkronisasi antar-edisi bahasa.",
+    "close": "Mayoritas ditutup krahets, sering sedetik setelah komentar/PR digabung (batch 2026-10-10 untuk banyak issue lama). 'Closed completed' tidak selalu berarti PR issue itu digabung: #1846 dan #1904 ditutup dengan janji perbaikan rilis/situs berikutnya, #1954 ditutup completed padahal PR-nya unmerged, dan pertanyaan ditolak (#1970 not_planned: di luar cakupan buku). Reporter menutup sendiri hanya kasus sepele (#1887, dan #1920 oleh resetsix setelah diskusi). Tidak ada penutupan bot/stale yang teramati di sampel."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "varriyaswanth2002",
+      "quote": "I would like to solve the leetcode questions in c++ if you want , or give the important questions",
+      "issue_number": 1550,
+      "issue_url": "https://github.com/krahets/hello-algo/issues/1550",
+      "outcome": "Tawaran coding LeetCode C++ disambut non-maintainer dengan 'feel free to open a PR' (#1550, 2026-06-22) tetapi tidak ada assign dan tidak ada PR dari varriyaswanth2002 pada thread; issue akhirnya ditutup krahets 2026-10-10 setelah maintainer sendiri menambahkan bagian exercises per bab. Klaim tanpa PR tidak menghasilkan apa-apa."
+    },
+    {
+      "author_login": "Evilrabbit520",
+      "quote": "后续我会研究并提交新的PR，尝试生成新的电子书格式",
+      "issue_number": 817,
+      "issue_url": "https://github.com/krahets/hello-algo/issues/817",
+      "outcome": "Reporter #817 berjanji meneliti dan mengirim PR EPUB (2023-10-06); diskusi panjang berlanjut, tetapi PR yang digabung untuk EPUB adalah PR #1831 milik codetypess (merged_by=krahets, 2025-12-30) dan rilis diumumkan krahets 2026-01-01. Janji reporter tidak menjadi PR-nya sendiri — ia digantikan kontributor PR senyap lain."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu klaim/assign — tidak ada di repo ini (nol ASSIGNED di seluruh sampel). Langsung buka PR kecil yang menautkan Fixes #N ke issue yang kamu kerjakan, seperti Senrian pada #1853/PR #1859.",
+    "Untuk typo/contoh kode di satu edisi bahasa, periksa edisi bahasa lain yang membawa teks sama: PR #2024 yang digabung melengkapi #2000 dengan memperbaiki file en/ja/ko/ru/zh-hant yang sama, satu baris per file, tanpa menyentuh file lain.",
+    "Reporter-fix diterima sebagai jalur normal: mazezen melaporkan #1907/#1909 lalu menggabungkannya sendiri lewat PR #1908/#1910 (digabung krahets) — kamu boleh membuka PR untuk issue yang baru kamu laporkan, tanpa menjadi pengklaim orang lain.",
+    "Hindari PR duplikat yang tumpang-tindih: PR pertama llx280051 #1999 untuk #1996 ditutup unmerged dan baru #2000 yang digabung; periksa PR terbuka untuk typo yang sama sebelum membuka PR kedua untuk issue yang sama.",
+    "Tawaran kontribusi besar tanpa PR tidak bergerak: di #1550 tawaran LeetCode C++ hanya berujung dorongan 'open a PR' dari non-maintainer dan tidak ada assign. Kirim kode/PR-nya, jangan berhenti di komentar penawaran.",
+    "Harapkan keputusan dan penggabungan hanya dari krahets dan bisa tertunda sebagai batch: #2000 dibuka 2026-10-24 tetapi digabung 2026-11-23, dan belasan issue lama ditutup sekaligus 2026-10-10. Issue bersifat pertanyaan/saran fitur (bukan tugas) biasanya ditutup dengan penjelasan cakupan, bukan dikerjakan."
+  ],
+  "caveats": [
+    "Sampel fallback: kesembilan label pemula menghasilkan 0 (beginner dikonfirmasi 0 setelah retry 403 terpacing; label lain lalu terkonfirmasi 0 dengan pacing lebih lambat), union <8 sehingga dipakai 20 closed terbaru overall — confidence rendah dan cakupan dinyatakan apa adanya.",
+    "Skew updated-desc: sampel memuat issue lama yang ter-necrobump/ditutup massal (#817 dari 2023, #1421 dan #1550 dari 2024) serta sapuan penutupan krahets 2026-10-10; ini bukan kohort issue baru yang representatif.",
+    "Tidak ada event ASSIGNED/UNASSIGNED sama sekali di timeline REST yang diambil; klaim tidak adanya assign bersifat sampel ini, bukan bukti mutlak untuk seluruh riwayat repo.",
+    "PR yang hanya disebut dalam komentar (#1908, #1910 untuk #1907/#1909; #1831 untuk #817) tidak muncul sebagai CROSS_REFERENCED di timeline issue, tetapi sudah diambil langsung lewat endpoint pulls untuk verifikasi author/merged_by.",
+    "Status core disimpulkan dari author_association (krahets=OWNER; kontributor eksternal umumnya CONTRIBUTOR/NONE) dan perilaku merger/penutup, bukan dari daftar collaborator yang diambil terpisah.",
+    "#1954 ditutup completed oleh krahets padahal PR #1976-nya closed unmerged; jalur pendaratan perbaikannya (commit langsung) tidak diverifikasi dalam pengambilan ini, jadi hanya dicatat apa adanya.",
+    "Reporter-fix (mazezen, llx280051) dan pemenang PR senyap (Senrian, codetypess) sengaja tidak dimasukkan ke successful_claims karena tidak ada rantai claim eksternal -> PR sendiri -> merge; keduanya dibahas di narrative/how_take."
+  ]
+}

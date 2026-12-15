@@ -1,0 +1,82 @@
+{
+  "version": 4,
+  "repo": "mrdoob/three.js",
+  "sample_scope": "Search API per label (closed, updated desc, pace 2.2s, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0 (setelah retry 403), beginner=0, easy=0 (setelah retry 403), easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union berlabel=0 (<8) sehingga fallback ke 20 issue closed terbaru keseluruhan (updated desc 2026-12-09 sampai 2026-12-15). Per issue dibaca: semua komentar, timeline (ASSIGNED/CLOSED/CROSS_REFERENCED), assignees saat ini, dan detail semua PR cross-referenced yang terverifikasi di repo ini.",
+  "sampled_issue_numbers": [
+    35979,
+    35819,
+    32168,
+    26555,
+    35932,
+    35899,
+    35893,
+    35855,
+    32920,
+    31805,
+    33559,
+    31521,
+    35923,
+    35902,
+    35621,
+    35894,
+    35903,
+    35904,
+    35901,
+    34311
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominannya bukan claim-assign, melainkan triase langsung oleh core: dalam 20 issue sampel tidak ada satu pun event ASSIGNED/UNASSIGNED dan assignee selalu kosong, serta tidak ada komentar klaim eksplisit dari pendatang baru selain catatan tentatif Spiri0 di #32168. Mugen87 (COLLABORATOR) mendominasi label, komentar penentu, penutupan, dan sering menjadi penulis PR perbaikan itu sendiri dalam hari yang sama, misalnya #35923, #35902 (di-merge sunag), #35894, dan #35904, semuanya tanpa klaim dari pihak luar. Jalur penutupan kedua adalah 'sudah teratasi di r187/dev': HEOJUNFO memverifikasi dengan benchmark/reproduksi di dev lalu Mugen87 menutup #32168, #26555, #35932, #31521, dan #31805, sehingga PR luar yang datang kemudian menjadi mubazir. PR mandiri tanpa klaim kadang menang bila core menyetujuinya, seperti PR JayDev-27 #35897 untuk #35893 yang di-merge sunag dan PR arodic #35778 untuk #35621 yang di-merge Mugen87, tetapi keduanya adalah pemenang senyap tanpa komentar klaim, bukan bukti mekanisme take-issue. Sebaliknya PR luar yang sempit berulang kali ditutup tanpa merge karena core memilih perubahan desain yang lebih luas: PR reporter sendiri #35900 untuk #35899 digantikan PR Mugen87 #35938, dan dua PR luar #35884/#35936 untuk #35855 digantikan PR Mugen87 #35937 meskipun ia sebelumnya mempersilakan PR. Issue yang ditolak atau di luar kendali three.js ditutup not_planned dengan arahan ke upstream, misalnya saran performa #35819 ditolak tanpa trace A/B, laporan Safari #35903 diarahkan ke WebKit, dan laporan driver Pixel #34311 diarahkan ke Chromium/Android. Tidak ada penutupan massal oleh bot stale dalam sampel ini.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang tercatat: tidak ada `/assign`, tidak ada komentar 'saya kerjakan' yang diakui core, dan tidak ada event ASSIGNED pada 20 sampel. Satu-satunya niat tentatif adalah Spiri0 di #32168 ('I don't know if I'll have time to look at it next week. I'll try.') yang tidak berlanjut menjadi PR. Undangan eksplisit pun bukan assign: di #35855 Mugen87 menulis 'feel free to file your changes (Option 1) as a PR', tetapi PR luar tetap kalah oleh PR core sendiri.",
+    "assign": "Tidak ada assignment. Semua issue sampel memiliki assignees kosong dan timeline tanpa ASSIGNED/UNASSIGNED; core tidak menetapkan pemilik, tidak ada rotasi, dan tidak ada pelepasan karena tidak ada kemajuan. Siapa pun yang membuka PR tampaknya dipersilakan tanpa reservasi, sehingga perlindungan terhadap pekerjaan paralel sepenuhnya bergantung pada kecepatan dan kesesuaian desain dengan core.",
+    "pr": "Jalur yang bekerja adalah PR langsung yang terhubung ke issue (`Fixed #N`/`Related issue`) dan disetujui core, sering di-merge oleh Mugen87 atau sunag. Pemenang senyap dari luar memang ada (JayDev-27 #35897, arodic #35778, serta kontributor pailhead/shotamatsuda/aarxa pada issue CI #33559 yang ditulis core gkjohnson), tetapi banyak PR luar ditutup tanpa merge: EnesKartal #35826 untuk #35819, berktugates #35946 untuk #35932, dan gjija #34864/#34865 untuk #32168/#31521 menjadi tidak relevan karena perbaikan lain sudah masuk. Kegagalan paling jelas adalah pengambilan alih desain oleh core: #35900 ditutup oleh #35938 dan #35884/#35885/#35936 ditutup oleh #35937.",
+    "close": "Penutupan dilakukan manusia core, terutama Mugen87, kadang sunag atau mrdoob, bukan bot. 'Closed' campuran artinya: selesai karena PR core di-merge (35923/35902/35894/35904), selesai karena sudah diperbaiki di r187/dev menurut verifikasi orang lain (32168/26555/35932/31521/31805), ditutup not_planned sebagai penolakan/usulan tidak layak atau masalah browser/driver upstream (35819/35903/34311/32920/35901), dan satu penutupan keamanan oleh mrdoob pada #35979. Karena itu state_reason dan komentar penutup wajib dibaca; closed tidak selalu berarti PR issue itu di-merge."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "Spiri0",
+      "quote": "I don't know if I'll have time to look at it next week. I'll try.",
+      "issue_number": 32168,
+      "issue_url": "https://github.com/mrdoob/three.js/issues/32168",
+      "outcome": "Klaim tentatif tanpa PR dan tanpa assign; issue akhirnya ditutup Mugen87 sebagai selesai karena sudah tidak error sejak r187 via PR lain (#34871), bukan lewat pekerjaan Spiri0."
+    },
+    {
+      "author_login": "OndrejSpanel",
+      "quote": "There is already PR submitted with a fix, #35900",
+      "issue_number": 35899,
+      "issue_url": "https://github.com/mrdoob/three.js/issues/35899",
+      "outcome": "Reporter-fix: PR #35900 milik OndrejSpanel (pelapor issue) ditutup tanpa merge; Mugen87 menilai perbaikan itu hanya 'tip of the iceberg' lalu men-merge PR desainnya sendiri #35938 yang secara eksplisit menutup #35900."
+    },
+    {
+      "author_login": "lukedale7776-web",
+      "quote": "Reset each action's loop count before an absolute seek.",
+      "issue_number": 35855,
+      "issue_url": "https://github.com/mrdoob/three.js/issues/35855",
+      "outcome": "Kutipan dari body PR #35884 (bukan komentar issue): PR ditutup tanpa merge setelah Mugen87, yang sebelumnya mempersilakan file PR, men-merge PR-nya sendiri #35937 untuk issue yang sama."
+    },
+    {
+      "author_login": "FrosterDL",
+      "quote": "`AnimationMixer.setTime()` zeroed each action's `time` but kept its `_loopCount`, so loops from earlier playback still counted against the repetitions.",
+      "issue_number": 35855,
+      "issue_url": "https://github.com/mrdoob/three.js/issues/35855",
+      "outcome": "Kutipan dari body PR #35936 (bukan komentar issue): PR balapan kedua ini juga ditutup tanpa merge dan digantikan PR core Mugen87 #35937 yang turut menangani cache CubicInterpolant."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign atau klaim: tidak ada assign di sampel. Langsung siapkan PR yang terhubung jelas ke issue, tetapi periksa dulu komentar core terbaru karena perbaikan bisa diambil alih atau digantikan desain core (contoh #35900 digantikan #35938, #35884/#35936 digantikan #35937).",
+    "Uji di r187 dan branch dev sebelum membuka PR: banyak issue ditutup sebagai sudah teratasi hanya dari verifikasi benchmark/reproduksi di dev (HEOJUNFO pada #32168/#26555/#35932, lalu Mugen87 menutup), jadi PR untuk bug yang sudah hilang akan ditutup tanpa merge.",
+    "Untuk klaim performa, lampirkan bukti terukur yang bisa direplikasi di dev, bukan hanya angka aplikasi sendiri: Mugen87 menolak usulan #35819 dan meminta trace A/B Performance panel r187 versus patch; verifikasi terukur HEOJUNFO adalah yang meyakinkan core pada #35932.",
+    "Diskusikan ruang lingkup desain dengan Mugen87 sebelum PR besar: perbaikan sempit yang hanya menambal gejala ditolak bila core menilai perlunya perubahan API/desain yang lebih luas, seperti deprecasi flag DEFAULT_MATRIX_* pada #35899.",
+    "Bedakan bug three.js dari bug browser/driver sebelum memaksakan PR: #35903 diarahkan melapor ke WebKit dan #34311 ke Chromium/Android oleh core, jadi reproduksi lintas browser/perangkat dan pemeriksaan fiddle dev adalah gerbang pertama.",
+    "Harapkan core men-merge, menolak, atau menulis perbaikan pengganti sendiri; kelengkapan PR gaya maintainer (regression test yang gagal sebelum patch, hasil lint/unit/e2e, penjelasan file terkait) yang membedakan PR luar yang di-merge senyap seperti #35897/#35778 dari PR yang ditutup."
+  ],
+  "caveats": [
+    "Sampel fallback, bukan sampel beginner: kesembilan label pemula menghasilkan 0 issue closed, sehingga 20 issue closed terbaru keseluruhan dipakai dan confidence diturunkan. Label beginner-friendly dan easy sempat 403 lalu terkonfirmasi 0 setelah retry terpacing (2.2 dtk).",
+    "Sampel sangat miring ke sapuan triase Desember 2026: updated-desc didominasi issue lama yang ditutup ulang pada 2026-12-09--2026-12-15 oleh Mugen87 (termasuk verifikasi HEOJUNFO terhadap r187/dev), bukan kohort pendatang baru yang segar.",
+    "Status core disimpulkan dari authorAssociation (OWNER/COLLABORATOR) dan pola perilaku merge/close (mrdoob, Mugen87, sunag, gkjohnson, WestLangley); endpoint collaborators tidak diverifikasi terpisah.",
+    "Cross-reference lintas-repo dibuang sebagai bukti PR three.js, misalnya PR fiftyone #7989 dan cape-physics #20/#18 pada #33559, lug-layout #1569 pada #35621, serta referensi luar pada #34311; angka PR dalam repo ini diverifikasi lewat html_url.",
+    "Kutipan lukedale7776-web dan FrosterDL berasal dari body PR mereka (#35884/#35936), bukan komentar issue, karena keduanya tidak pernah berkomentar klaim di issue; keduanya ditandai sebagai kutipan PR dalam outcome.",
+    "Tidak ada bot stale/github-actions yang menutup sampel ini; coderabbitai[bot] hanya muncul sebagai aktor cross-reference pada #33559, bukan penutup."
+  ]
+}

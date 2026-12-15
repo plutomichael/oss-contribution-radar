@@ -1,0 +1,80 @@
+{
+  "version": 4,
+  "repo": "gin-gonic/gin",
+  "sample_scope": "Search API per label (closed, updated desc, per_page=30, pacing 2.2s + retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0 (retry terpisah setelah exhaustion awal juga 0), easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=21. Union berlabel=21 (>=8, tanpa fallback ke closed overall); diambil 20 terbaru berdasarkan updated_at dan semua dibaca penuh (komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, PR cross-referenced). Rentang updated_at sampel: 2015-05-31 sampai 2026-02-24, dengan 19 dari 20 berasal dari 2015-2019. has_issues=true.",
+  "sampled_issue_numbers": [
+    1084,
+    742,
+    604,
+    1818,
+    1678,
+    1670,
+    1522,
+    602,
+    774,
+    1023,
+    374,
+    281,
+    246,
+    873,
+    769,
+    514,
+    503,
+    252,
+    42,
+    314
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan pada sampel berlabel gin-gonic/gin bukan claim oleh pendatang baru, melainkan self-assign dan self-merge core: appleboy, thinkerou, javierprovecho, dan manucorporat berkali-kali meng-assign diri sendiri lalu membuat PR sendiri yang ia merge atau ditutup core, misalnya #769/#770, #774/#775, dan #873/#936 oleh appleboy, serta #1670/#1671 oleh thinkerou. Label satu-satunya yang terisi adalah help wanted (21 closed; semua label beginner lain 0), dan label itu tampak dipasang massal pada issue lama, bukan kurasi good-first-issue saat ini. Sukarelawan eksternal yang menawarkan bantuan di #1522, #246, dan #281 tidak pernah di-assign ke issue tersebut dan tidak menghasilkan PR di repo ini; issue-nya ditutup core bertahun-tahun kemudian. Dua PR eksternal yang benar-benar merged dan menutup issue sampel, vkd #1745 untuk #1678 dan easonlin404 #1029 untuk #742, tidak didahului komentar claim: vkd memposting reproduksi/analisis akar masalah lalu PR, dan easonlin404 mengumumkan PR-nya di komentar, sehingga keduanya adalah silent PR winner, bukan claim berurutan. Karena itu tidak ada successful_claims yang terverifikasi dari sampel ini. Penutupan sering berarti keputusan core atau lewatnya waktu, bukan penyelesaian oleh pengambil eksternal: #1084 dibahas sejak 2017 dan baru ditutup austinheap pada 2026-02-24, #604 dan #503 ditutup javierprovecho tanpa PR penutup, dan #314 diselesaikan manucorporat lewat commit langsung.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim pendatang baru yang terlihat di sampel: tidak ada komentar 'saya ambil issue ini' yang kemudian di-assign dan berujung PR merged miliknya sendiri. Komentar eksternal yang ada bersifat tawaran umum, misalnya thefury di #1522 dan tadeumaia di #246, dan keduanya tidak diikuti assignment maupun PR di repo ini.",
+    "assign": "Assignment yang tercatat adalah self-assignment core: appleboy meng-assign dirinya di #769, #774, #873, #742; thinkerou di #1670; manucorporat di #246; javierprovecho di #1084 tidak assign siapa pun. Tidak ditemukan bot assign, perintah /assign, rotasi, deadline unassign, atau penolakan assignment eksplisit di sampel ini.",
+    "pr": "PR yang menutup issue sampel umumnya buatan core dan sering di-merge sendiri (appleboy #770/#775/#936, thinkerou #1671). Pengecualian eksternal, vkd dan easonlin404, masuk tanpa claim pendahuluan: vkd membuka #1716 (tidak merged) lalu #1745 (merged oleh thinkerou untuk #1678), easonlin404 membuka #1029 (merged oleh javierprovecho untuk #742) dengan komentar pengumuman PR, bukan claim.",
+    "close": "Penutupan didominasi core: thinkerou, appleboy, javierprovecho, atau manucorporat menutup setelah PR core merged, keputusan/diskusi, atau bertahun-tahun dormant (mis. #1084 ditutup 2026 setelah dibuka 2017; #604, #503, #281 ditutup tanpa PR penutup). Jadi closed di sampel ini sering bukan bukti pengambil eksternal menyelesaikan pekerjaan."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "thefury",
+      "quote": "This is something I'd be happy to help out on.",
+      "issue_number": 1522,
+      "issue_url": "https://github.com/gin-gonic/gin/issues/1522",
+      "outcome": "Tidak pernah di-assign dan tidak ada PR di gin-gonic/gin; pekerjaan website dipindah core ke repo gin-gonic/website, issue ditutup thinkerou pada 2018-11-25."
+    },
+    {
+      "author_login": "tadeumaia",
+      "quote": "@manucorporat, I would like to help on this effort.",
+      "issue_number": 246,
+      "issue_url": "https://github.com/gin-gonic/gin/issues/246",
+      "outcome": "Tidak di-assign (assignee tetap manucorporat/core sendiri) dan tidak ada PR eksternal; issue ditutup javierprovecho pada 2017-07-02 tanpa PR penutup di repo ini."
+    },
+    {
+      "author_login": "DanielLaubacher",
+      "quote": "Was a decision made to move forward with Hugo? I would like to contribute.",
+      "issue_number": 1522,
+      "issue_url": "https://github.com/gin-gonic/gin/issues/1522",
+      "outcome": "Tidak di-assign dan tidak ada PR di gin-gonic/gin; core (appleboy/thinkerou) membuat repo website terpisah, issue ditutup thinkerou pada 2018-11-25."
+    },
+    {
+      "author_login": "nazwa",
+      "quote": "I might go through them all if I have more time tonight.",
+      "issue_number": 314,
+      "issue_url": "https://github.com/gin-gonic/gin/issues/314",
+      "outcome": "Tidak ada PR dari nazwa; manucorporat (core/kontributor awal) memperbaiki lewat commit langsung pada hari yang sama dan menutup issue 2015-05-31, jadi tawaran itu tersalip core."
+    }
+  ],
+  "steps": [
+    "Jangan mengandalkan label beginner: di gin-gonic/gin semua label beginner yang dicari berjumlah 0 dan hanya help wanted lama (21 closed) yang terisi, jadi baca thread issue dan tentukan sendiri apakah pekerjaan masih terbuka.",
+    "Jangan menunggu di-assign: assignment di sampel adalah self-assign core (appleboy/thinkerou/javierprovecho), dan tawaran umum seperti di #1522/#246 tidak pernah berubah menjadi assignment atau PR.",
+    "Tiru jalur eksternal yang benar-benar merged: posting reproduksi dan analisis akar masalah konkret di issue (seperti vkd di #1678), lalu kirim PR yang secara eksplisit menautkan/memperbaiki nomor issue tersebut.",
+    "Untuk perubahan fitur seperti BindQuery di #742, sertakan contoh penggunaan yang bisa dijalankan di komentar/PR seperti yang dilakukan easonlin404, karena maintainer sempat menolak kebutuhan fitur itu sebelum PR akhirnya merged oleh javierprovecho.",
+    "Antisipasi core mengambil alih: di #314 manucorporat memperbaiki lewat commit langsung di hari yang sama, dan banyak issue sampel ditutup core tanpa PR eksternal, jadi PR eksternal harus cepat, sempit, dan siap direview/dimerge core."
+  ],
+  "caveats": [
+    "Sampel sangat historis: 19 dari 20 issue ber-updated_at 2015-2019 (hanya #1084 yang updated 2026), sehingga pola ini adalah bukti praktik era tersebut dan label help wanted hasil pelabelan massal lama, bukan kohort pendatang baru terkini.",
+    "Label beginner lain semuanya 0 pada Search API (beginner diverifikasi ulang terpisah setelah retry exhaustion awal dan tetap 0); tidak ada starter/good-first-issue pool yang bisa disampling.",
+    "Core status disimpulkan dari authorAssociation MEMBER/CONTRIBUTOR dan perilaku merger/assigner/closer di thread, bukan dari daftar collaborator terpisah.",
+    "PR cross-repo yang muncul di timeline (mis. website repo untuk #1522 dan contrib untuk #42) tidak dihitung sebagai PR penutup di gin-gonic/gin; silent PR winner vkd/easonlin404 sengaja tidak dicantumkan sebagai successful_claims karena tidak ada komentar claim pendahuluan.",
+    "Core self-merge dan reporter/core-resolver dikeluarkan dari successful_claims sesuai definisi analisis; keberadaan mereka tetap dipakai sebagai bukti pola dominan di narrative."
+  ]
+}

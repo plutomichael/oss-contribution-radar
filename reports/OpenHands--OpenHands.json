@@ -1,0 +1,158 @@
+{
+  "version": 4,
+  "repo": "OpenHands/OpenHands",
+  "sample_scope": "Search API per label (repo:OpenHands/OpenHands is:issue is:closed, sort updated desc, pace 2.2s, retry 403 dengan backoff) pada 2026-12-15. 'good first issue': total_count 206, halaman pertama 30; 'good-first-issue', 'beginner', 'easy', 'easy pickings', 'starter', 'help wanted': 0 terverifikasi pada panggilan yang selesai; 'beginner-friendly' dan 'first-timers-only' menghabiskan retry 403 (secondary rate limit) sehingga 0-nya TIDAK terverifikasi. Union labelled dari halaman pertama = 30 (>=8, tanpa fallback closed-overall). Diambil newest 20 by updated_at dan dibaca penuh: semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED (2 halaman bila perlu), assignees, dan 47 PR in-repo yang di-cross-reference beserta author/merged/merged_by/state-nya.",
+  "sampled_issue_numbers": [
+    15797,
+    15833,
+    15795,
+    15774,
+    15671,
+    15643,
+    6252,
+    15776,
+    15830,
+    15819,
+    15948,
+    3397,
+    3325,
+    15576,
+    15573,
+    15683,
+    15660,
+    16051,
+    12279,
+    13030
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di OpenHands/OpenHands adalah balapan PR tanpa gate assignment. Issue berlabel good first issue biasanya langsung dibanjiri panduan dari jamiechicago312 dan pemeriksaan bot github-actions (issue-readiness-check) soal label ready-for-dev, lalu beberapa kontributor membuka PR yang bersaing untuk issue yang sama: #15797 memiliki empat PR, #15795 lima termasuk PR fork, #15576 lebih dari lima, dan #12279 enam PR yang semuanya berakhir closed tanpa merge sebelum bot stale menutupnya sebagai not_planned. Assignment dengan pengecualian historis: pada #3325 neubig menugaskan JanumalaAkhilendra yang kemudian tidak menghasilkan PR, sedangkan pada #6252 enyst secara eksplisit menulis bahwa kontributor tidak memerlukan assignment; kasus serupa #13030 di mana fury0928 di-assign dan PR #13691-nya closed tanpa merge. Klaim verbal sering tidak menahan siapa pun—Shraddha2685 menawarkan diri di beberapa issue tanpa pernah di-assign, JayLay0310 mundur karena PR #16145 georgeglarson sudah menutup celah yang sama, dan Amazinghorseli menahan implementasi lokalnya menunggu ready-for-dev sampai DevinVinson menyatakan issue #15833 tidak lagi valid. Gerbang nyata justru label ready-for-dev: pr-description-check menolak PR yang issue tertautnya belum berlabel itu, terbukti oleh PR #16192 yang hijau tetapi stuck di #15774 dan pada #15576 di mana labels baru dipasang juanmichelini sesaat sebelum penutupan. Penutupan sering dilakukan MEMBER belakangan dengan komentar singkat seperti 'This is fixed' atau usulan penutupan dari all-hands-bot berdasarkan merged PR, dan sebagian issue ditutup completed tanpa PR in-repo yang merged dalam jejak timeline—misalnya #15819 yang dirujuk ke perbaikan agent-canvas#1865 yang dimigrasi, dan #15948 yang kedua PR-nya closed tanpa merge. Dengan demikian, yang menentukan bukan siapa yang mengaku atau di-assign, melainkan PR siapa yang pertama merged oleh maintainer dan apakah issue-nya lolos readiness check.",
+  "how_take": {
+    "claim": "Klaim bersifat informal dan tidak eksklusif: kontributor menulis 'I'd like to work on this issue' atau 'Opened #... to fix this' (ShiHuiwen-creat di #15797, opensource-joe di #15576, rishavnaskar di #15573), tetapi komentar serupa dari orang lain di issue yang sama tidak ditindaklanjuti dengan reservasi. Bot good-first-issue pada #12279 bahkan menulis 'No need to ask for permission', dan beberapa pemenang merged PR tidak pernah berkomentar sama sekali di issue (silent, dicatat di narasi saja).",
+    "assign": "Assignment jarang dan bukan prasyarat dalam sampel 2026. Dua assignment historis (#3325 tahun 2024, #13030) tidak berujung merged PR dari assignee, dan enyst di #6252 menegaskan kontributor tidak memerlukan assignment. Pengecualian prosedural yang nyata adalah label ready-for-dev dari bot issue-readiness-check: PR tidak dapat lolos Validate PR description bila issue tertaut belum memuat ready-for-dev beserta label tipe bug/enhancement (kasus #15774: PR #16192 stuck; #15576: label dipasang maintainer sesaat sebelum tutup).",
+    "pr": "PR adalah arena sesungguhnya dan bersifat balapan: banyak PR pesaing untuk satu issue dibuka berurutan, yang merged tidak harus yang pertama berkomentar. Contoh terverifikasi: ShiHuiwen-creat #16227 mengalahkan #16225/#16462 di #15797, opensource-joe #16453 di antara lima PR di #15576, georgeglarson #16145 mendahului patch duplikat JayLay0310 di #15643. PR umumnya memakai 'Fixes/Closes #N' dan bagian HUMAN/AGENT dengan checkbox pengujian manusia; PR yang issue-nya belum ready-for-dev dapat mentok di pr-description-check meski CI hijau (#16192, #17285 dan #17445 masih open pada #15774).",
+    "close": "Issue umumnya ditutup manusia berlabel MEMBER/COLLABORATOR (DevinVinson, neubig, VascoSch92, enyst, hieptl, juanmichelini) atau bot, tidak selalu pada detik yang sama dengan merge: #15643 merged 2026-08-23 tetapi baru ditutup 2026-09-25 setelah komentar proposed closure dari all-hands-bot; #15797 ditutup DevinVinson bersamaan merged #16227. 'Closed/completed' tidak selalu berarti ada merged external PR di repo ini (#15819 via agent-canvas yang dimigrasi, #15948 kedua PR-nya unmerged, #15833 dinyatakan tidak lagi valid), dan penutupan stale oleh github-actions[bot] bersifat not_planned (#12279, dan sempat #3325 sebelum dibuka kembali)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "ShiHuiwen-creat",
+      "quote": "Hi, I'd like to work on this issue. I'll keep the change focused on the README: make the correct UI URL prominent for each installation method and add concise,",
+      "issue_number": 15797,
+      "issue_url": "https://github.com/OpenHands/OpenHands/issues/15797",
+      "pr_number": 16227,
+      "pr_url": "https://github.com/OpenHands/OpenHands/pull/16227"
+    },
+    {
+      "author_login": "georgeglarson",
+      "quote": "I'll have a go at this one. Proposal OpenHands/agent-canvas#2 is the plan.",
+      "issue_number": 15643,
+      "issue_url": "https://github.com/OpenHands/OpenHands/issues/15643",
+      "pr_number": 16145,
+      "pr_url": "https://github.com/OpenHands/OpenHands/pull/16145"
+    },
+    {
+      "author_login": "opensource-joe",
+      "quote": "Opened #16453 to fix this.",
+      "issue_number": 15576,
+      "issue_url": "https://github.com/OpenHands/OpenHands/issues/15576",
+      "pr_number": 16453,
+      "pr_url": "https://github.com/OpenHands/OpenHands/pull/16453"
+    },
+    {
+      "author_login": "rishavnaskar",
+      "quote": "Opened #16243 for this one — also added an E2E test that covers the cmd-click case.",
+      "issue_number": 15573,
+      "issue_url": "https://github.com/OpenHands/OpenHands/issues/15573",
+      "pr_number": 16243,
+      "pr_url": "https://github.com/OpenHands/OpenHands/pull/16243"
+    },
+    {
+      "author_login": "LosAveRoad",
+      "quote": "Hi @neubig, I’d like to work on this issue.",
+      "issue_number": 6252,
+      "issue_url": "https://github.com/OpenHands/OpenHands/issues/6252",
+      "pr_number": 17123,
+      "pr_url": "https://github.com/OpenHands/OpenHands/pull/17123"
+    },
+    {
+      "author_login": "faraz-shamim",
+      "quote": "Working on it.",
+      "issue_number": 3325,
+      "issue_url": "https://github.com/OpenHands/OpenHands/issues/3325",
+      "pr_number": 5004,
+      "pr_url": "https://github.com/OpenHands/OpenHands/pull/5004"
+    },
+    {
+      "author_login": "jpelletier1",
+      "quote": "PR: https://github.com/OpenHands/OpenHands/pull/16966",
+      "issue_number": 15830,
+      "issue_url": "https://github.com/OpenHands/OpenHands/issues/15830",
+      "pr_number": 16966,
+      "pr_url": "https://github.com/OpenHands/OpenHands/pull/16966"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Shraddha2685",
+      "quote": "Hi! I’ve reviewed this issue and would like to work on it as my open-source contribution.",
+      "issue_number": 15795,
+      "issue_url": "https://github.com/OpenHands/OpenHands/issues/15795",
+      "outcome": "Tidak pernah di-assign dan tidak membuka PR yang terverifikasi di thread; VascoSch92 (MEMBER) menutup issue dengan menyatakan README sudah tercakup dan berterima kasih atas tawaran Shraddha2685."
+    },
+    {
+      "author_login": "Amazinghorseli",
+      "quote": "Hi maintainers — I have a local implementation and regression test for #15833.",
+      "issue_number": 15833,
+      "issue_url": "https://github.com/OpenHands/OpenHands/issues/15833",
+      "outcome": "Menahan PR sampai ada label ready-for-dev dan konfirmasi maintainer; DevinVinson (MEMBER) kemudian menutup issue sebagai tidak lagi valid karena UI automation baru menggantikan pola lama, tanpa merged PR miliknya."
+    },
+    {
+      "author_login": "sainikhiljuluri",
+      "quote": "Heads-up on a process snag rather than a nudge: #16192 fixes this and is green, but `pr-description-check` requires the linked issue to carry `ready-for-dev`",
+      "issue_number": 15774,
+      "issue_url": "https://github.com/OpenHands/OpenHands/issues/15774",
+      "outcome": "PR #16192 miliknya tetap open/stuck karena pr-description-check mensyaratkan label ready-for-dev yang tidak pernah terpasang otomatis; DevinVinson akhirnya menutup issue dan PR-PR ekstra dengan meminta issue baru bila masih ada reproduksi valid."
+    },
+    {
+      "author_login": "JayLay0310",
+      "quote": "I'll stand down and avoid opening a duplicate PR.",
+      "issue_number": 15643,
+      "issue_url": "https://github.com/OpenHands/OpenHands/issues/15643",
+      "outcome": "Mundur sukarela setelah membandingkan patch lokalnya dengan PR #16145 milik georgeglarson dan menilai tidak ada kasus berbeda yang terlewat; #16145 yang akhirnya merged oleh neubig."
+    },
+    {
+      "author_login": "JanumalaAkhilendra",
+      "quote": "i want to work on this issue , if it is still open , please assign it to me .",
+      "issue_number": 3325,
+      "issue_url": "https://github.com/OpenHands/OpenHands/issues/3325",
+      "outcome": "Di-assign oleh neubig (MEMBER) pada 2024-10-08, tetapi tidak ada PR darinya di thread; faraz-shamim kemudian membuka PR #5004 yang merged dan issue ditutup enyst, sementara JanumalaAkhilendra tercatat masih sebagai assignee."
+    },
+    {
+      "author_login": "fury0928",
+      "quote": "Hi @jpelletier1 would you assign me?",
+      "issue_number": 13030,
+      "issue_url": "https://github.com/OpenHands/OpenHands/issues/13030",
+      "outcome": "Di-assign oleh jpelletier1 dan membuka PR #13691, tetapi PR itu closed tanpa merge; issue akhirnya ditutup jpelletier1 tanpa merged external PR yang terverifikasi di sampel."
+    },
+    {
+      "author_login": "jessicalang2595",
+      "quote": "Could you please assign this issue to me?",
+      "issue_number": 12279,
+      "issue_url": "https://github.com/OpenHands/OpenHands/issues/12279",
+      "outcome": "Tidak pernah di-assign; banyak PR pesaing (#12314, #13309, #14468, #14598, #14692, #14860) semuanya closed tanpa merge dan github-actions[bot] menutup issue sebagai not_planned karena 50 hari inaktivitas/stale."
+    }
+  ],
+  "steps": [
+    "Sebelum menulis kode, periksa kolom komentar dan cross-referenced PR yang sudah ada: pola repo ini adalah balapan, jadi PR pesaing yang sudah approved/mergeable (seperti #16145 pada #15643) membuat patch duplikat sia-sia—JayLay0310 mundur setelah menemukan itu.",
+    "Pastikan issue sudah memuat label ready-for-dev plus label tipe (bug/enhancement), dan untuk bug bot mensyaratkan Steps to Reproduce yang merujuk run method yang didukung (agent-canvas, npm run, atau app.all-hands.dev/canvas), Actual Behavior berisi screenshot/video, serta Acceptance Criteria berbentuk checklist; bila belum, mintalah maintainer melengkapi/memperbaiki issue karena pr-description-check akan menahan PR-mu (kasus #15774 dan #6252).",
+    "Jangan menunggu assignment—enyst di #6252 menyatakan assignment tidak diperlukan; nyatakan niatmu secara singkat di issue lalu langsung buka PR yang menautkan 'Fixes #N', karena klaim verbal tidak mengunci issue dari kontributor lain.",
+    "Isi template PR secara lengkap termasuk bagian HUMAN (centang pengujian manusia) dan AGENT serta bukti pengujian, dan sebutkan issue-number secara eksplisit; beberapa PR tersangkut hanya pada validasi deskripsi PR, bukan pada diff-nya.",
+    "Jaga issue tetap hidup dari stale bot (peringatan 40 hari lalu tutup dalam 10 hari, atau tutup otomatis setelah 50 hari inaktivitas seperti #12279): posting tautan PR dan status progres sebelum tenggat, dan bila PR pesaing terlanjur merged, mundurlah secara eksplisit seperti JayLay0310 alih-alih membuka duplikat."
+  ],
+  "caveats": [
+    "Dua label ('beginner-friendly' dan 'first-timers-only') tidak terverifikasi karena panggilan Search menghabiskan retry 403 secondary rate-limit (backoff 5/10/15/20 detik); angka 0 untuk keduanya dalam log fetch bukan bukti ketiadaan, dan totalcount 'good first issue' tetap dominan (206 closed) sehingga arah sampel utamanya tetap berlabel.",
+    "Sampel adalah newest 20 dari halaman pertama 30 hasil 'good first issue' yang diurutkan updated desc, sehingga miring ke issue yang baru saja disentuh bot/maintainer; dua issue tua (#3325, #3397 dari 2024) masuk karena necrobump pembaruan 2026 dan dilaporkan apa adanya.",
+    "Status core disimpulkan secara perilaku dari author_association (MEMBER/COLLABORATOR) dan pola merged_by/closer; endpoint collaborators tidak dipakai. PR dengan author==merged_by dikecualikan sebagai self-merge core (mis. #13380 oleh hieptl dan release bot #16785), bukan keberhasilan newcomer.",
+    "PR cross-repo tidak dihitung sebagai bukti merge di repo ini, meski beberapa penyelesaian dirujuk ke sana (agent-canvas#1865 untuk #15819, agent-canvas#1430 yang di-re-land menjadi #16145, agent-canvas#656 pendahulu #15948); PR dari fork (mis. cnbei/OpenHands#1) juga dikeluarkan.",
+    "Beberapa penutupan 'completed' tidak memiliki merged PR in-repo yang ter-cross-reference (#15948, #15819, #15671 yang komentarnya merujuk #16173 di luar timeline), sehingga close tidak diperlakukan sebagai bukti klaim sukses; hanya rantai komentar-klaim -> PR milik sendiri yang merged oleh orang lain yang masuk successful_claims."
+  ]
+}

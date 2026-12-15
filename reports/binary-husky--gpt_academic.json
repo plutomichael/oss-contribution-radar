@@ -1,0 +1,40 @@
+{
+  "version": 4,
+  "repo": "binary-husky/gpt_academic",
+  "sample_scope": "Search API per label (repo:binary-husky/gpt_academic is:issue is:closed, updated desc, pace 2.2s, retry 403): 'good first issue'=4, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=5; union dedup=8 (overlap #21 bertanda keduanya), tepat mencapai ambang >=8 sehingga TIDAK fallback ke closed overall dan sampel hanya 8 dari target ~20. Dibaca penuh per issue: semua komentar (paginate), timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED/LABELED, assignees, dan setiap PR cross-referenced (tidak ada satu pun). Rentang created 2023-03-21 s.d. 2024-01-28, closed 2023-09-10 s.d. 2025-02-08.",
+  "sampled_issue_numbers": [
+    1,
+    21,
+    279,
+    297,
+    953,
+    1316,
+    1521,
+    1522
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di kedelapan issue berlabel pemula ini bukan claim-assign-PR-merge, melainkan label tanpa mekanisme take-out apa pun: tidak ditemukan satu pun komentar klaim dari kontributor eksternal, tidak ada PR yang cross-referenced dari issue mana pun, dan satu-satunya ASSIGNED adalah pemilik repo binary-husky menugaskan dirinya sendiri ke #1 sepuluh detik sebelum menutupnya. Label 'good first issue'/'help wanted' seluruhnya dipasang binary-husky, sebagian besar dalam satu hari sejak issue dibuat (mis. #297 dan #279 pada 2023-04-03, #1521/#1522 bersamaan 2024-01-28), tetapi isinya mayoritas bukan tugas coding pemula: #1 adalah thread dukungan proxy yang membengkak menjadi 296 komentar dan terus dikomentari sampai 2025-02-12 jauh setelah ditutup 2023-09-10, #279 diskusi kuota OpenAI 32 komentar, #953 promosi repo eksternal milik pelapornya sendiri (elphen-wang/FreeAI) tanpa PR di repo ini, dan #21 hanya tautan rekomendasi repo prompt. #297, #1521 dan #1522 nol komentar; penutupannya massal oleh pemilik: #279 dan #297 ditutup pada detik yang sama 2023-11-18T08:08:47Z, dan #953, #1316, #1521, #1522 ditutup berurutan dalam kurang dari empat menit pada 2025-02-08, tanpa penjelasan penyelesaian di thread. Analogi reporter-fix terdekat pun tidak menjadi PR: pelapor #1522 menulis '改好了' (sudah saya perbaiki) dan menempelkan potongan kode di badan issue, namun tidak ada PR di repo ini dan issue tetap disapu-tutup setahun kemudian. Karena itu tidak ada successful_claims maupun failed_claims yang dapat diverifikasi dari sampel ini; 'closed' di sini berarti dibersihkan pemilik, bukan resolved via PR eksternal.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang teramati: di semua thread tidak ada komentar eksternal yang menyatakan mengambil issue, meminta assignment, atau dinegosiasikan batas waktu. Komentar eksternal yang ada adalah dukungan teknis (#1, #279, #953), saran satu baris (#1316 dari grothen soal latexdiff), atau pelapor menempelkan kode sendiri di badan issue #1522 — bukan klaim yang diakui maintainer. Label pemula tidak memesan issue untuk siapa pun.",
+    "assign": "Assignment praktis tidak ada untuk kontributor eksternal. Timeline kedelapan issue tidak memuat ASSIGNED/UNASSIGNED kepada orang luar; assignees kosong di tujuh issue, dan satu-satunya assignment adalah binary-husky menugaskan dirinya sendiri pada 2023-09-10T09:25:21Z sepuluh detik sebelum menutup #1. Tidak ada bot assign, deadline, atau unassign stokastik.",
+    "pr": "Tidak ada PR cross-referenced dari kedelapan issue sampel, sehingga jalur PR pemula tidak terverifikasi dari kohort ini. Dua usaha yang menyerupai kontribusi tidak pernah menjadi PR di repo ini: potongan kode Gemini di badan #1522 oleh pelapornya, dan #953 yang mengarahkan ke repo eksternal elphen-wang/FreeAI (bahkan berlanjut ke issue FreeAI#2). Mengirim kode hanya sebagai teks issue atau di repo lain terbukti berakhir tanpa merge di sini.",
+    "close": "Semua issue ditutup oleh pemilik binary-husky sendiri, sering lewat sapuan massal tanpa komentar penutup: #279 dan #297 pada detik identik 2023-11-18T08:08:47Z, lalu #953/#1316/#1521/#1522 berurutan 2025-02-08 pukul 12:52-12:55 UTC; #21 ditutup 2023-12-23 sembilan bulan setelah satu-satunya komentar pemilik. Seluruhnya tercatat state_reason=completed meski tanpa PR, dan #1 tetap menerima komentar publik sampai 2025, jadi 'closed' bukan bukti masalah selesai."
+  },
+  "successful_claims": [],
+  "failed_claims": [],
+  "steps": [
+    "Jangan menanti assignment atau ack klaim: tidak ada bot/maintainer yang menugaskan kontributor eksternal di sampel; sebut binary-husky langsung di issue dengan rencana konkret, lalu kerjakan — label 'good first issue'/'help wanted' tidak menahan issue untukmu.",
+    "Ubah kode menjadi PR sungguhan di repo ini dengan 'Fixes #<nomor>' dan reproduksi/langkah uji di badan PR; menempelkan diff di badan issue seperti #1522 atau membangun repo eksternal seperti #953 (FreeAI) berakhir tanpa ter-merge dan disapu-tutup pemilik.",
+    "Bedakan issue dukungan (#1 proxy, #279 kuota) dari tugas kode: untuk yang pertama, kontribusi yang realistis adalah dokumentasi/troubleshooting (config.py, check_proxy.py, wiki) yang ditautkan jelas, bukan mengklaim thread 296 komentar sebagai milikmu.",
+    "Tulis PR yang mandiri dan siap-merge tanpa diskusi lanjutan: pemilik menutup issue berlabel berbulan-bulan/tahun kemudian secara massal tanpa penjelasan (#279+#297 satu detik; empat issue pada 2025-02-08), jadi konteks hanya di issue akan hilang.",
+    "Berkomunikasi dalam Bahasa Mandarin bila mengomentari issue lama: thread sampel didominasi Bahasa Mandarin dan label dipasang pemilik dalam hitungan jam, termasuk batch '高价值 Issue'/'help wanted' yang sama ke issue berbeda (#279, #1521, #1522)."
+  ],
+  "caveats": [
+    "Sampel hanya 8 issue: gabungan berlabel mencapai tepat 8 (good first issue=4, help wanted=5, overlap #21), di bawah target ~20; sesuai aturan ambang >=8 tidak dilakukan fallback closed-overall, sehingga confidence rendah.",
+    "Label tidak menandakan tugas pemula yang sesungguhnya: mayoritas isi adalah dukungan pengguna (#1, #279), promosi repo eksternal (#953), atau rekomendasi tautan (#21); label 'good first issue'/'help wanted' dipasang binary-husky, umumnya <1 hari setelah issue dibuat dan terkadang bersamaan ke beberapa issue.",
+    "Penutupan massal pemilik terlihat pada sapuan 2023-11-18 (dua issue detik yang sama) dan 2025-02-08 (empat issue <4 menit) tanpa komentar resolusi; updated-desc mendahulukan issue tua yang sempat ramai, terutama #1 dengan 296 komentar yang berlanjut hingga 2025-02-12 setelah closed.",
+    "Endpoint collaborators mengembalikan 403 (token tanpa push access), sehingga status core disimpulkan secara perilaku dari author_association OWNER dan aktor timeline (binary-husky), bukan daftar collaborator resmi.",
+    "#1 memuat puluhan cross-reference ke issue dukungan lain di repo yang sama dan satu ke repo elphen-wang/FreeAI; semuanya bukan PR penyelesaian dan dikeluarkan sebagai bukti take-issue, sesuai aturan cross-repo.",
+    "Karena tidak ada PR cross-referenced sama sekali di sampel, jalur sukses eksternal di repo ini tidak dapat dibuktikan maupun disangkal melampaui kohort berlabel ini; laporan ini hanya mengklaim absennya klaim/assign/PR di kedelapan thread yang dibaca penuh."
+  ]
+}

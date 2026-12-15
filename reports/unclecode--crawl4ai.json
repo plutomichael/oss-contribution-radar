@@ -1,0 +1,56 @@
+{
+  "version": 4,
+  "repo": "unclecode/crawl4ai",
+  "sample_scope": "Search API closed, updated desc, label per-label terpisah dengan pacing 2.2s dan retry 403: 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0; union berlabel=0 (<8), jadi fallback ke 20 issue closed terbaru secara keseluruhan (total_count=1042), bukan empty sample. 20 issue dibaca penuh: semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-referenced di repo ini. Isi sampel: closed_at mayoritas batch 2026-11-20 (rilis v0.9.6), ditambah #2642 (2026-11-28, duplikat ditutup reporter) dan #2708 (2026-12-13, paket pihak ketiga). Label repo sendiri 🌱 Good first issue / 💪 - Beginner / ✍️ Help Wanted (emoji) tidak ada di daftar label yang diinstruksikan; pengecekan terpisah menunjukkan 💪 - Beginner=8 closed dan ✍️ Help Wanted=3 closed, 🌱 Good first issue=0 closed, tetapi sampel tetap mengikuti instruksi fallback.",
+  "sampled_issue_numbers": [2708, 2493, 2642, 2374, 2382, 2416, 2417, 2460, 2469, 2472, 2474, 2483, 2490, 2520, 2529, 2550, 2551, 2554, 2566, 2584],
+  "confidence": "low-medium",
+  "narrative": "Pola dominan di 20 issue closed terbaru (fallback, bukan sampel berlabel beginner) adalah PR-first tanpa assignment: tidak ada satu pun dari 20 issue yang memiliki assignee dan tidak ada event ASSIGNED di timeline manapun, sedangkan merger pada semua PR yang merged adalah ntohidi (COLLABORATOR). Komentar klaim assign ada tetapi tidak menghasilkan assignment: siva23367 meminta assign di #2382 dan #2417 tanpa respons assign dan tanpa PR darinya, lalu core menutup keduanya lewat PR core sendiri yang di-merge sendiri oleh ntohidi (#2448 dan #2489). Satu-satunya rantai klaim eksplisit menuju PR eksternal yang merged adalah prassu017 di #2460, yang bertanya 'Could I be assigned?' tetapi tetap membuka PR #2461 yang kemudian di-merge ntohidi tanpa pernah di-assign. Di luar itu, PR eksternal yang merged di sampel (8 PR) sebagian besar adalah reporter-fix oleh penulis issue sendiri (mis. HhH666-ux #2550/#2551/#2554, Steve-20-ai #2529, michaelkillgta #2469) atau pemenang diam-diam tanpa komentar klaim (Hugo-DDT #2374 lewat PR #2375, GoldArowana #2520 lewat PR #2523), sehingga tidak dihitung sebagai successful_claims. Jalur kegagalan yang berulang adalah PR eksternal ditutup unmerged lalu disupersede fix core yang lebih luas (#2421/#2514 digantikan #2532 di #2416; #2491 digantikan #2519 di #2490; #2567/#2572 digantikan #2576 di #2566; #2422 digantikan #2489 di #2417). Penutupan issue didominasi komentar template ntohidi 'This is fixed in #... and released in v0.9.6' secara batch pada 2026-11-20, sehingga 'closed' sering berarti fix core dirilis, bukan PR newcomer yang merged.",
+  "how_take": {
+    "claim": "Klaim berbentuk komentar ada tetapi tidak mengikat dan tidak diperlukan. prassu017 menulis 'I'd like to take this. I'll reproduce it on `main` and open a PR shortly. Could I be assigned?' di #2460, tidak pernah di-assign, namun PR-nya #2461 merged. Sebaliknya siva23367 meminta assign di #2382 ('Could you please assign this issue to me') dan #2417 ('I would like to fix this issue, please assign it to me @siosig') tanpa memperoleh assignment maupun PR. Mayoritas kontributor eksternal yang PR-nya merged tidak berkomentar klaim sama sekali (reporter-fix atau PR diam-diam).",
+    "assign": "Tidak ada assignment di repo ini pada sampel: assignees kosong di ke-20 issue dan timeline tidak menunjukkan event ASSIGNED/UNASSIGNED. Tidak ada bot assign dan tidak ada penolakan assign eksplisit dari maintainer; permintaan assign sederhana diabaikan secara diam-diam (kasus siva23367 di #2382 dan #2417). Menyebut reporter pun tidak memicu assignment (#2417 menyebut @siosig).",
+    "pr": "PR-first dan sering menjadi balapan: satu issue dapat menarik beberapa PR eksternal yang bersaing (#2416: #2421 zhongxiao-chang, #2514 hakarrr, lalu core #2532; #2566: #2567 HhH666-ux, #2572 Dani-Google, lalu core #2576; #2493: #2495 rtmalikian masih open saat issue ditutup oleh core #2558). Pola berulang: PR eksternal ditutup unmerged, lalu ntohidi menulis fix core sendiri yang lebih luas, meng-merge sendiri, dan menutup issue (mis. pernyataan ntohidi di #2416 bahwa ia akan membuat satu fix yang mencakup #2421). PR eksternal yang merged umumnya berlingkup satu fix kecil dengan repro jelas, atau reporter-fix dari penulis issue; semua merge dilakukan ntohidi. Maintainer juga menegur target branch: PR #2552 untuk #2550 disebut perlu menargetkan develop, bukan main.",
+    "close": "Close didominasi ntohidi (COLLABORATOR) dengan komentar template rilis, sering dalam batch massal 2026-11-20 untuk v0.9.6, jauh setelah PR merged maupun setelah PR eksternal ditutup unmerged — jadi closed tidak berarti PR newcomer menang. Contoh lain: SohamKukreti (COLLABORATOR) menutup #2708 pada detik yang sama dengan komentarnya bahwa crawl4ai-mcp adalah paket pihak ketiga; reporter menutup sendiri #2642 sebagai duplikat (#2643). Tidak ditemukan penutupan bot/stale di sampel ini. Beberapa PR yang di-cross-reference setelah issue closed tetap open (#2495, #2609 pada #2493) dan tidak mengubah status issue."
+  },
+  "successful_claims": [
+    {
+      "author_login": "prassu017",
+      "quote": "I'd like to take this. I'll reproduce it on `main` and open a PR shortly. Could I be assigned?",
+      "issue_number": 2460,
+      "issue_url": "https://github.com/unclecode/crawl4ai/issues/2460",
+      "pr_number": 2461,
+      "pr_url": "https://github.com/unclecode/crawl4ai/pull/2461"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "siva23367",
+      "quote": "Could you please assign this issue to me",
+      "issue_number": 2382,
+      "issue_url": "https://github.com/unclecode/crawl4ai/issues/2382",
+      "outcome": "Tidak pernah di-assign (assignees tetap kosong, tanpa event ASSIGNED) dan tidak membuka PR; issue ditutup lewat fix core ntohidi #2448 yang di-merge sendiri oleh ntohidi dan dirilis di v0.9.6. PR eksternal lain untuk issue ini, #2384 oleh cristianchiriac, juga ditutup unmerged."
+    },
+    {
+      "author_login": "siva23367",
+      "quote": "I would like to fix this issue, please assign it to me @siosig",
+      "issue_number": 2417,
+      "issue_url": "https://github.com/unclecode/crawl4ai/issues/2417",
+      "outcome": "Tidak pernah di-assign dan tidak membuka PR; PR eksternal #2422 oleh Ha1baraA11 ditutup unmerged, lalu core ntohidi memperbaiki lewat #2489 yang di-merge sendiri dan menutup issue pada batch rilis v0.9.6."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: di 20 issue sampel tidak ada assignee sama sekali dan permintaan 'assign me' (siva23367 di #2382/#2417) tidak dijawab dengan assignment — langsung buka PR yang menautkan issue-nya.",
+    "Targetkan branch develop, bukan main: ntohidi secara eksplisit menegur PR #2552 untuk #2550 karena menargetkan main dan menyatakan PR perlu menargetkan develop.",
+    "Sertakan repro konkret dan diagnosis akar masalah di issue/PR: komentar repro offline zhongxiao-chang di #2416 dan laporan terperinci mendapat pengakuan maintainer, sedangkan PR tanpa konteks mudah disupersede fix core.",
+    "Buat PR sekecil dan sesatu-tujuan mungkin: issue yang sama menarik beberapa PR pesaing (#2416 dan #2566 masing-masing tiga PR), dan yang menang adalah fix tunggal yang merged oleh ntohidi; PR eksternal yang merged di sampel berlingkup satu perubahan sempit.",
+    "Jika Anda penulis laporan bug dengan lokasi kode yang presisi, jalur reporter-fix terbukti bekerja: HhH666-ux (#2550, #2551, #2554), Steve-20-ai (#2529), dan michaelkillgta (#2469) melaporkan lalu membuka PR sendiri yang di-merge ntohidi.",
+    "Harapkan issue tetap terbuka sampai batch rilis core: banyak issue ditutup ntohidi sekaligus pada 2026-11-20 dengan template 'fixed in #X and released in v0.9.6', jadi issue yang belum tertutup bukan tanda PR Anda ditolak — tetapi PR yang ditutup unmerged lalu digantikan fix core (#2532, #2519, #2576) tidak dibuka kembali oleh maintainer."
+  ],
+  "caveats": [
+    "Sampel fallback karena union label yang diinstruksikan = 0 (<8): label beginner versi repo sendiri memakai nama emoji (🌱 Good first issue, 💪 - Beginner, ✍️ Help Wanted) yang tidak termasuk daftar instruksi, jadi 20 issue ini adalah closed terbaru secara umum, bukan kohor newcomer berlabel beginner; confidence diturunkan karenanya.",
+    "Ordering updated-desc pada repo dengan 1042 closed issue mencondongkan sampel ke batch penutupan rilis v0.9.6 (2026-11-20) dan issue yang baru saja bumped (#2708, closed_at=updated_at), bukan distribusi issue baru yang tipikal.",
+    "Status core disimpulkan dari author_association (ntohidi dan SohamKukreti = COLLABORATOR) dan pola perilaku (ntohidi adalah merger pada semua PR merged di sampel); endpoint collaborators tidak dicek terpisah.",
+    "PR core self-merge (ntohidi author=merged_by: #2448, #2489, #2519, #2532, #2558, #2559, #2575, #2576, #2585) dan PR core-resolver SohamKukreti (#2473, #2475, #2485) dikeluarkan dari successful_claims sesuai aturan; PR eksternal yang merged tanpa komentar klaim (Hugo-DDT #2375, GoldArowana #2523) dan reporter-fix dicatat di narasi saja, tidak dihitung sebagai klaim sukses.",
+    "Timeline memuat cross-reference lintas-repo (mis. nomor kecil dari repo lain pada #2374 dan #2460) yang bukan PR repo ini dan dikeluarkan sebagai bukti; hanya PR dengan html_url di unclecode/crawl4ai yang diikuti detailnya.",
+    "Beberapa timeline sangat pendek (1 komentar: #2472, #2474, #2483, #2529, #2554) karena issue dan fix core berjalan secepat itu; tidak ditemukan penutupan bot/stale di sampel, tetapi absennya bot di 20 issue terbaru tidak membuktikan tidak adanya sweep bot pada sampel yang lebih tua."
+  ]
+}

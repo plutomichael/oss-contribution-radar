@@ -1,0 +1,59 @@
+{
+  "version": 4,
+  "repo": "Fission-AI/OpenSpec",
+  "sample_scope": "Search API per label (closed, updated desc, paced 2.2s, 403 retry): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0 (good first issue/help wanted re-checked after rate-limit with clean 0 results; repo label list does contain 'good first issue' and 'help wanted'). Labelled union 0 (<8), so fallback: newest 20 closed overall (696 total). Sampled 20: 2436,2375,2355,2400,2410,1966,2412,2424,2406,2385,2390,2372,2363,2337,2330,2325,2331,2316,2322,2299. Per issue read all comments, ASSIGNED/CLOSED/CROSS_REFERENCED timeline, assignees, and every cross-referenced PR in this repo.",
+  "sampled_issue_numbers": [
+    2436,
+    2375,
+    2355,
+    2400,
+    2410,
+    1966,
+    2412,
+    2424,
+    2406,
+    2385,
+    2390,
+    2372,
+    2363,
+    2337,
+    2330,
+    2325,
+    2331,
+    2316,
+    2322,
+    2299
+  ],
+  "confidence": "low-medium",
+  "narrative": "Pola dominan di 20 issue closed terbaru (fallback, karena 0 closed berlabel beginner/help wanted) bukanlah claim->assign->PR oleh pendatang, melainkan jalur inti yang tertutup: TabishB dan ChrisPaliqaw berulang kali menjadi reporter, penulis PR, merger, dan penutup issue yang sama (mis. #2412/PR2413, #2410/PR2418, #2400/PR2402, #2390/PR2392, #2385/PR2394, #2406/PR2408 semuanya author==merged_by), sehingga tidak ada rantai claim eksternal yang dapat dihitung sebagai successful_claims. Issue dari pelapor eksternal umumnya diperbaiki diam-diam oleh core tanpa assign: #2322 dari blackakula ditutup PR TabishB #2326, #2337 dari cmrd-senya ditutup dengan komentar TabishB bahwa sudah fixed oleh #2338 di main, #2363 dari denys-diedov dikerjakan TabishB lewat #2365, dan #2299 showcase komunitas dari ccalabro dimasukkan TabishB ke PR batch #2324. Satu-satunya klaim eksternal eksplisit, MannXo di #2316 (\"I'm interested in picking this up\"), tidak menghasilkan PR darinya; sehari kemudian TabishB membuka dan self-merge PR #2329. Assign hampir tidak ada: satu-satunya ASSIGNED adalah ChrisPaliqaw menugaskan dirinya sendiri di #2436 setelah PR #2437 terbit, lalu PR itu di-merge TabishB. PR eksternal lama Patodo #1473 yang di-cross-reference di #2355 masih open/unmerged dan issue itu akhirnya ditutup oleh fitur preset core (#2394). Close biasanya terjadi sedetik setelah merge oleh author/merger yang sama, bukan oleh bot; pengecualian #2424 adalah test feedback yang ditutup sendiri reporter-nya sebagai not_planned.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang dipakai di sampel. Komentar minat satu-satunya dari eksternal, MannXo di #2316, diabaikan dan core mengerjakan sendiri lewat PR #2329; klaim verbal hanya muncul dari core (ChrisPaliqaw di #2436/#2355) yang memang sudah mengerjakan PR-nya sendiri. Pendatang tidak bisa mengandalkan komentar 'I'm interested' sebagai reservasi issue.",
+    "assign": "Hampir tidak ada assignment. Dari 20 issue hanya #2436 yang punya event ASSIGNED, dan itu self-assign oleh ChrisPaliqaw setelah PR #2437 dibuat. Tidak ditemukan bot assign, perintah /assign, deadline, atau unassign di sampel; issue eksternal dibiarkan tanpa assignee lalu core mengambil alih lewat PR.",
+    "pr": "PR yang landing adalah PR core: pola author==merged_by untuk TabishB/ChrisPaliqaw, dengan body 'Closes #N' dan verifikasi rinci (vitest/dry-run). PR eksternal yang terlihat adalah #1473 milik Patodo yang masih open/unmerged saat issue terkait #2355 ditutup oleh PR core #2394, dan duplikat internal clay-good #1995/#1996 di #1966 di mana #1996 ditutup sebagai superseded. Tidak ada race PR eksternal yang dimenangkan pendatang di sampel ini.",
+    "close": "Close biasanya sedetik setelah merge, dilakukan author PR atau merger core (TabishB, ChrisPaliqaw, alfred-openspec), sehingga closed di repo ini dominan berarti resolved oleh PR yang sama. Bot hanya muncul sebagai cross-reference asing (github-actions[bot] dari heyu-ai/openspectra) dan coderabbitai[bot], bukan penutup. Satu not_planned adalah #2424 test feedback yang ditutup pelapornya sendiri."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "MannXo",
+      "quote": "I'm interested in picking this up. Happy to discuss approach if needed.",
+      "issue_number": 2316,
+      "issue_url": "https://github.com/Fission-AI/OpenSpec/issues/2316",
+      "outcome": "Tidak ada PR dari MannXo dan tidak ada assign; TabishB membuka PR #2329 dan self-merge, menutup #2316 pada 2026-11-30. Klaim minat tanpa PR segera kalah oleh core takeover."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign atau balasan atas komentar minat: di #2316 komentar MannXo tidak menghasilkan assign, dan TabishB mengambil alih dalam sehari. Buka PR yang menautkan 'Closes #N' segera setelah menyatakan minat, atau issue akan dikerjakan core.",
+    "Untuk issue docs kecil (mis. perintah Nix usang di #2316), siapkan PR siap-merge dengan verifikasi eksplisit seperti pola PR #2329 (versi Nix yang diuji, perintah upgrade/remove yang benar), karena core menilai dari bukti verifikasi di body PR.",
+    "Untuk Community Showcase (#2436, #2299), pelapor hanya mengirim data listing (nama, repo, lisensi, install); eksekusi penambahan halaman dilakukan core secara batch (#2324, #2437). Kirim data lengkap dalam format issue template bila ingin listingmu diproses, jangan berharap di-assign.",
+    "Hindari mengandalkan label 'good first issue'/'help wanted': keduanya ada di daftar label repo tetapi 0 issue closed sampel berlabel itu. Pilih issue needs-triage yang belum punya cross-referenced PR core, karena begitu PR core muncul (#2365, #2326, #2329) issue praktis sudah tertutup jalur kontributornya.",
+    "Bila PR-mu di-cross-reference issue besar seperti kerabat #2355, waspada PR eksternal bisa tertinggal open berbulan-bulan (#1473) sementara core menutup issue lewat fitur lain (#2394); pantau dan rebase/konfirmasi ke maintainer daripada menganggap PR yang sudah terpasang otomatis menang."
+  ],
+  "caveats": [
+    "Fallback sample: labelled closed union = 0 untuk sembilan label yang diuji (per-label terverifikasi, termasuk re-check good first issue dan help wanted setelah 403 secondary rate-limit), sehingga confidence diturunkan dan 20 issue terbaru overall dipakai.",
+    "Sampel newest-updated sangat skew ke Desember 2026 dan didominasi issue/PR core yang dibuat dan ditutup di hari yang sama oleh TabishB/ChrisPaliqaw; pola pendatang dari periode lebih lama tidak terwakili.",
+    "Status core disimpulkan secara behavioral (author==merged_by berulang, actor penutup/assigner dominan, author_association CONTRIBUTOR); endpoint collaborators tidak dipakai untuk memverifikasi keanggotaan formal.",
+    "Cross-reference asing dari heyu-ai/openspectra (#277/#274 via github-actions[bot]) dan PR prototype #2391 (throwaway, not for merge) dikeluarkan sebagai bukti resolusi.",
+    "Issue #2337 menyebut PR #2338 yang fixed di main menurut komentar TabishB tetapi tidak muncul sebagai CROSS_REFERENCED di timeline yang terambil; dicatat sebagai konteks, bukan bukti PR eksternal."
+  ]
+}

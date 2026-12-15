@@ -1,0 +1,49 @@
+{
+  "version": 4,
+  "repo": "morluto/rea",
+  "sample_scope": "Search API per-label (repo:morluto/rea is:issue is:closed, updated desc, paced 2.2s, 403 retries): good first issue 0, good-first-issue 0 (after repeated 403 retries, verified 0 on recheck), beginner-friendly 0, beginner 0, easy 0, easy pickings 0, first-timers-only 0, starter 0, help wanted 2 (#1022, #958, both Oct 2026, not in newest-20 fallback). Union=2 (<8), so fallback to newest 20 closed overall, updated 2026-12-14. Per issue read all comments, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, and cross-referenced PR author/merged/merged_by/title/body.",
+  "sampled_issue_numbers": [17467, 17522, 17480, 7742, 19459, 479, 18644, 8700, 16850, 3282, 17932, 16911, 19408, 19407, 19331, 16507, 15316, 16556, 5523, 16557],
+  "confidence": "low",
+  "narrative": "Pola dominan di sampel fallback newest-20 ini bukan claim-assign, melainkan PR-first tanpa reservasi: tidak satu pun dari 20 issue memiliki event ASSIGNED/UNASSIGNED atau assignee aktif saat ditutup, dan tidak ada bot assign yang terlihat. Satu-satunya klaim eksplisit 'I'd like to pick this up' (#7742, KartikeyaNainkhwal) tidak berujung PR miliknya; fix yang merged adalah PR ID-VerNe #11750 dan vincentkoc menutup issue sebagai fallback outcome. Sebaliknya, pemenang umumnya senyap: anant8140 merged tanpa komentar klaim di #16911/#16507/#16556/#16557, sx4im di #19459, cpruijsen di #3282, RishTheFish21 di #5523. Komentar yang ada biasanya pengumuman PR setelah PR dibuka, seperti 1yash0804 di #17932 (PR #18766 merged) dan PCTEJA di #19408. Reporter-fix juga berulang: XiaoBinGan membuka dan mem-merge PR untuk tiga issue miliknya (#17467, #17522, #17480), begitu pula thehobbit85 (#16850), jjanow (#19331), dan PCTEJA (#19408); ini dicatat sebagai konteks reporter, bukan klaim eksternal. Gerbang nyata repo adalah balapan PR: PR ganda/serupa ditutup tanpa merge (rekcilyssup tiga kali melawan PR XiaoBinGan yang merged, nikhilsaxena04 melawan 1yash0804 dengan judul identik, RanaZaid26194 melawan sx4im di #19459, Afloat16/SlappeHaring/codewithnayab di #18644, Som0111 di #5523, iamcipherdev di #15316). Core juga ikut balapan: vincentkoc merged PR sendiri (#19410, #19419) dan PR saingannya #19413 closed unmerged; morluto OWNER dan N0zoM1z0 COLLABORATOR menangani issue core #479/#15316. Hampir semua issue ditutup vincentkoc, mayoritas pada sweep 14 Dec 2026, termasuk penutupan non-fix seperti unreproduced (#8700).",
+  "how_take": {
+    "claim": "Tidak ada mekanisme reservasi yang terbukti dipakai. Hanya satu klaim verbal eksplisit di sampel: KartikeyaNainkhwal 'I'd like to pick this up.' di #7742, yang tidak menghasilkan PR miliknya. Komentar eksternal lain adalah pengumuman PR (1yash0804 #17932 'Opened PR #18766 addressing this issue', PCTEJA #19408 'Draft PR #19411 is up for this'), dan mayoritas pemenang merged tanpa komentar klaim sama sekali.",
+    "assign": "Tidak ada assignment di sampel: 20/20 issue tanpa assignee dan tanpa event ASSIGNED/UNASSIGNED pada timeline yang dibaca. Tidak ditemukan bot /assign atau maintainer yang menugaskan newcomer; issue core #479 dan #15316 (author morluto) juga tidak pernah ter-assign. Jadi tahap assign praktis tidak ada, bukan 'menolak assign' secara eksplisit.",
+    "pr": "PR-first race: siapa pun langsung membuka PR, PR pertama yang layak merged oleh vincentkoc (umumnya merged_by=vincentkoc; pengecualian #18655 merged_by N0zoM1z0) menang, duplikat ditutup unmerged. Contoh: tiga PR rekcilyssup (#19276/#19275/#19278) closed unmerged melawan PR reporter XiaoBinGan yang merged; nikhilsaxena04 #18765 kalah dari 1yash0804 #18766 berjudul identik. Reporter-fix lazim (XiaoBinGan, thehobbit85, jjanow, PCTEJA). Core self-merge dikecualikan: morluto #500/#15396/#15583/#16508 dan vincentkoc #19410/#19419 merged sendiri.",
+    "close": "Ditutup hampir selalu oleh vincentkoc (COLLABORATOR), sering beberapa detik sesudah komentar penutupnya dan terkonsentrasi pada 14 Dec 2026 (sweep penutupan massal terhadap updated-desc). Penutupan tidak selalu berarti fix: #8700 closed as unreproduced setelah kontrol Windows Server 2025 Medium/High pass, #7742 ditutup terhadap fallback outcome #11750 padahal native Windows/WSL tetap enhancement terpisah, #479 ditutup karena perilaku guard saat ini. Cross-reference tracker oleh CassieFox23 dan event referenced forkiq bot adalah noise triage, bukan resolusi."
+  },
+  "successful_claims": [
+    {
+      "author_login": "1yash0804",
+      "quote": "Opened PR #18766 addressing this issue — cc @morluto @vincentkoc for review.",
+      "issue_number": 17932,
+      "issue_url": "https://github.com/morluto/rea/issues/17932",
+      "pr_number": 18766,
+      "pr_url": "https://github.com/morluto/rea/pull/18766"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "KartikeyaNainkhwal",
+      "quote": "I'd like to pick this up.",
+      "issue_number": 7742,
+      "issue_url": "https://github.com/morluto/rea/issues/7742",
+      "outcome": "Klaim verbal tanpa PR dari dirinya di thread; ID-VerNe PR #11750 merged (fallback manual-recovery) dan vincentkoc menutup #7742 terhadap outcome itu, native Windows/WSL Wakaru dinyatakan enhancement terpisah."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign: langsung buka PR yang menautkan Fixes/Refs ke issue dan cc @morluto @vincentkoc seperti 1yash0804 di #17932; tidak ada reservasi yang melindungi pekerjaanmu.",
+    "Sebelum dan selama bekerja, cek PR terbuka lain untuk issue yang sama: sampel penuh duplikat (rekcilyssup, nikhilsaxena04, RanaZaid26194, Afloat16/dkk.) dan hanya satu yang merged dari vincentkoc, sisanya closed unmerged.",
+    "Bawa repro terukur dari fixture/test repo sendiri (gaya issue XiaoBinGan dan PR test #19460 sx4im pada SystemRoot): klaim di #7742 yang hanya berbasis riset upstream kalah oleh PR implementasi ID-VerNe.",
+    "Untuk laporan native/Windows, sertakan versi REA, host, level integritas/token, dan kontrol elevated vs Medium (pelajaran #8700), karena issue ditutup unreproduced ketika kontrol tersebut pass di Windows Server 2025.",
+    "Rebase ke main terbaru sebelum minta review: morluto di #16557 dan Afloat16 di #18644 menegaskan PR perlu rebase/integrasi main, dan PR yang sudah teratasi sebagian di main tetap bisa kalah balapan."
+  ],
+  "caveats": [
+    "Fallback: label beginner union hanya 2 (help wanted #1022/#958, keduanya Oct 2026 dan di luar newest-20), sehingga sampel adalah 20 closed umum terbaru, bukan kohort beginner; confidence low.",
+    "good-first-issue sempat 403 berulang (secondary rate limit) sebelum retry berhasil 0; label lain 0 pada percobaan pertama yang sukses.",
+    "Skew tanggal: updated desc terkonsentrasi pada sweep penutupan 14 Dec 2026 oleh vincentkoc, termasuk issue Sept-Nov 2026, jadi sampel bukan alur kontributor baru yang segar secara temporal.",
+    "Status core disimpulkan dari authorAssociation OWNER (morluto) dan COLLABORATOR (vincentkoc, N0zoM1z0) pada komentar/timeline; endpoint collaborators tidak dicek terpisah.",
+    "Cross-reference lintas-repo (ID-VerNe/rea PR #2 dan issue #1/#7 pada #7742) dan tracker issues (#5653, #3796) dikecualikan sebagai bukti resolusi; hanya PR di morluto/rea yang dihitung.",
+    "PR yang kalah balapan tanpa komentar klaim (rekcilyssup, nikhilsaxena04, RanaZaid26194, Som0111, iamcipherdev, Afloat16, SlappeHaring, codewithnayab) tidak masuk failed_claims karena schema menuntut quote klaim verbatim; kegagalan mereka dibuktikan di narrative dari status merged=false.",
+    "Detail review komentar di dalam PR (bukan metadata/title/body PR) tidak difetch; penilaian PR bersumber dari status merged/merged_by dan cross-reference timeline."
+  ]
+}

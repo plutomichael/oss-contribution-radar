@@ -1,0 +1,111 @@
+{
+  "version": 4,
+  "repo": "google-gemini/gemini-cli",
+  "sample_scope": "Search API per-label (closed, updated desc, pace 2.2s + retry 403): good first issue=47, help wanted=462 (halaman pertama 100 diambil), good-first-issue/beginner-friendly/beginner/easy pickings/first-timers-only/starter=0; label easy habis 5 retry 403 sehingga 0-nya tidak terverifikasi. Union=139 issue; sampel=newest 20 by updated_at, updated 2026-09-18 s.d. 2026-12-10, tanpa fallback karena union >=8. Dibaca per issue: semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-referenced/ter-link (termasuk PR yang melampaui batas awal lalu dilengkapi manual).",
+  "sampled_issue_numbers": [
+    15404,
+    22589,
+    29338,
+    27790,
+    25689,
+    28052,
+    21836,
+    4191,
+    25369,
+    25590,
+    24333,
+    25693,
+    29600,
+    19440,
+    18884,
+    19985,
+    18087,
+    12345,
+    21729,
+    22193
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominannya adalah klaim yang digerbang bot, bukan klaim bebas: kontributor berkomentar /assign dan bot gemini-cli[bot] langsung memberi assign hanya jika issue berlabel help wanted dan belum ada assignee; jika sudah ter-assign bot menolak dengan pesan already assigned dan mengarahkan ke daftar Help Wanted, dan jika issue hanya berlabel good first issue bot menolak dengan alasan reserving self-assignment hanya untuk help wanted (terlihat di #29338 dan #27790). Tidak ada antrean klaim. Assign bersifat rapuh karena bot mencabutnya otomatis setelah 7 hari tanpa PR yang open dan ready for review (bukan draft). Pola ini terlihat pada rotasi berulang di #15404, #22589, #25689, dan #28052, ditambah pencabutan manual oleh maintainer cocosheng-g karena 14 hari inaktivitas pada periode lebih awal. Gerbang berikutnya adalah balapan PR yang senyap: sebagian besar issue sampel akhirnya diselesaikan oleh kontributor eksternal yang membuka PR tanpa komentar klaim sama sekali di issue (misalnya diegogodinezr di #29338 dan #29600, jesussamuel-byte di #25693/#19985/#21729/#18884, villahernandez-coder di #25590/#25689), sering kali ketika assignee resmi macet atau PR-nya tertutup tanpa merge. Hanya dua rantai klaim-eksplisit-menuju-own-merged-PR yang terverifikasi di sampel; sisanya adalah pemenang senyap, fix pelapor yang gagal, epic/tracking yang ditutup maintainer, atau issue not_planned. Penutupan hampir selalu dilakukan manusia (terutama DavidAPierce) setelah PR eksternal di-merge atau dinyatakan working-as-intended/sudah-fixed, bukan oleh bot stale semata di sampel ini.",
+  "how_take": {
+    "claim": "Satu-satunya mekanisme klaim adalah komentar /assign (kadang /unassign). Bot gemini-cli[bot] menerima hanya untuk issue help wanted yang belum ter-assign; untuk issue good first issue saja bot menolak verbatim 'We're reserving self-assignment for issues that have been marked with the `help wanted` label.' Contoh penolakan: parveshsaini di #27790 dan ykakade di #29338; untuk issue yang sudah ter-assign bot menjawab 'this issue is already assigned' tanpa daftar tunggu (Famous077, Suryansh1987, luqq-md di #15404). Klaim prosa tanpa /assign ('Picking this up...') juga muncul (gaurav0107, amelidev di #22193) tetapi tidak menciptakan eksklusivitas apa pun.",
+    "assign": "Assign dilakukan bot gemini-cli[bot] dalam hitungan detik setelah /assign yang valid, bukan oleh maintainer (pengecualian awal: jacob314 men-assign pelapor imadraude di #21836, cocosheng-g men-assign gjuggler di #22193). Assign hanya stabil bila ada PR open ready-for-review dalam 7 hari: bot berulang kali unassign dengan pesan 'more than 7 days since you were assigned ... we require a PR that is open and ready for review (not a draft) within 7 days' (#15404: Neal006 di-unassign 5 kali meski berulang kali /assign ulang dengan menyebut PR #30088; #22589: TravisHaa→ArmaanAmoli→bababananaa→krishbuilds01; #25689: R0SEWT berbulan-bulan lalu dicabut). Sebelum otomasi 7-hari itu, cocosheng-g mencabut assign manual karena inaktivitas 14 hari (#19985, #21836, pencabutan Haz3-jolt di #18087).",
+    "pr": "PR landing lewat balapan tersebar, bukan lewat assignee resmi: banyak kontributor membuka PR fix yang sama tanpa klaim dan tanpa menghormati assign orang lain (#27790 menumpuk belasan PR; #21729 sekurangnya 8 PR untuk satu missing return; #28052 sekurangnya 6 PR). Kontributor eksternal yang menang adalah pemenang senyap di PR cross-reference mereka sendiri dan di-merge oleh maintainer (DavidAPierce di hampir semua kasus; self-merge core seperti gundermanc di #19440 dan jacob314 di #18087 dikecualikan sebagai bukan jalur newcomer). PR pelapor sering gagal juga: yashodipmore #21729 (PR #21730), polaris-arch #25590 (PR #25605), jasonsuhari #24333 (PR #24398), imadraude #21836 (#21838/#21840), gjuggler #22193 (#22331) semuanya closed tanpa merge. PR raksasa multi-bug (kunalrawat425 #28484 muncul di banyak issue) tidak pernah jadi resolver di sampel.",
+    "close": "Issue ditutup manusia, bukan bot: DavidAPierce menutup hampir semua issue teratasi tepat setelah PR pilihan di-merge, dengan komentar 'fixed with <PR>' (#21729) atau 'resolved in a previously merged and released PR' (#28052). Closed tidak selalu berarti resolved: #22589 ditutup not_planned oleh DavidAPierce karena perilaku dinyatakan working as intended meski PR senyap #30094 masih open; #12345 ditutup not_planned (devr0306) sebagai status/need-information; #4191 adalah tracking roadmap maintainer-only yang ditutup DavidAPierce sebagai outdated; #19440 epic linter hygiene ditutup setelah workstream selesai. Bot github-actions[bot] hanya menandai stale di #4191 dan tidak menutup issue sampel."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Neal006",
+      "quote": "/assign\n\nPR is up in #30088.",
+      "issue_number": 15404,
+      "issue_url": "https://github.com/google-gemini/gemini-cli/issues/15404",
+      "pr_number": 30088,
+      "pr_url": "https://github.com/google-gemini/gemini-cli/pull/30088"
+    },
+    {
+      "author_login": "amelidev",
+      "quote": "Picking up  @gaurav0107 https://github.com/google-gemini/gemini-cli/pull/28183",
+      "issue_number": 22193,
+      "issue_url": "https://github.com/google-gemini/gemini-cli/issues/22193",
+      "pr_number": 29378,
+      "pr_url": "https://github.com/google-gemini/gemini-cli/pull/29378"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "parveshsaini",
+      "quote": "I'd like to take this one. The fix is the two-paren removal described above; I've reproduced the leak and have a regression test ready",
+      "issue_number": 27790,
+      "issue_url": "https://github.com/google-gemini/gemini-cli/issues/27790",
+      "outcome": "Bot menolak self-assign karena issue hanya berlabel good first issue tanpa help wanted; PR #27936 (milik pelapor) ditutup tanpa merge. Issue akhirnya diselesaikan PR senyap #29994 oleh jvargassanchez-dot, di-merge DavidAPierce."
+    },
+    {
+      "author_login": "AbbasFullstack",
+      "quote": "I'd like to work on this.\n\nPlan:\n- Detect rootless Podman via `podman info`\n- Append `--userns=keep-id` only when rootless",
+      "issue_number": 29338,
+      "issue_url": "https://github.com/google-gemini/gemini-cli/issues/29338",
+      "outcome": "Tanpa klaim /assign (issue good first issue saja, bukan help wanted); PR #29718 ditutup tanpa merge meski direproduksi reviewer. Issue diselesaikan PR senyap #30118 oleh diegogodinezr."
+    },
+    {
+      "author_login": "theshloksschauhan",
+      "quote": "/assign",
+      "issue_number": 15404,
+      "issue_url": "https://github.com/google-gemini/gemini-cli/issues/15404",
+      "outcome": "Diberi assign bot dua kali (Feb & 19 Okt 2026); PR #20238 ditutup tanpa merge, lalu bot gemini-cli[bot] mencabut assign karena >7 hari tanpa PR ready-for-review. Klaim berulang Famous077/Suryansh1987/luqq-md ditolak bot sebagai sudah ter-assign."
+    },
+    {
+      "author_login": "Shivangisharma4",
+      "quote": "/assign",
+      "issue_number": 19985,
+      "issue_url": "https://github.com/google-gemini/gemini-cli/issues/19985",
+      "outcome": "Ter-assign bot 23 Feb 2026 dan PR #20175 dibuka, tetapi PR ditutup karena inaktivitas; cocosheng-g mencabut assign 10 Apr 2026. Penerus KoushikAD1234 juga tidak menghasilkan PR tertaut."
+    },
+    {
+      "author_login": "KoushikAD1234",
+      "quote": "I would like to take this issue and submit a PR. Hence self assigning this PR : /assign",
+      "issue_number": 19985,
+      "issue_url": "https://github.com/google-gemini/gemini-cli/issues/19985",
+      "outcome": "Ter-assign 18 Mei 2026 tetapi tidak ada PR tertaut di thread; issue akhirnya diselesaikan PR senyap #29581 oleh jesussamuel-byte. Pola sama di #18087: PR #27415 miliknya tetap open tanpa merge, digantikan PR #29586."
+    },
+    {
+      "author_login": "likhith-adithya",
+      "quote": "/assign",
+      "issue_number": 29600,
+      "issue_url": "https://github.com/google-gemini/gemini-cli/issues/29600",
+      "outcome": "Ter-assign bot 2 Okt 2026 dan membuka PR #29705 yang tetap open tanpa merge; issue diselesaikan PR senyap #29766 oleh diegogodinezr tiga belas hari kemudian."
+    }
+  ],
+  "steps": [
+    "Periksa label sebelum /assign: hanya help wanted yang membuka self-assign bot; good first issue saja pasti ditolak bot. Jika help wanted belum ada, minta maintainer menambahkannya dengan komentar niat yang spesifik (CONTRIBUTING dikutip godququ5-code di #27790) dan jangan membuka PR berulang sebelum label itu ada, karena PR komunitas di #27790 ditutup bot setelah 14 hari justru karena label hilang.",
+    "Kirim komentar persis /assign hanya saat tidak ada assignee; jika sudah ter-assign, bot menolak tanpa antrean sehingga satu-satunya jalur adalah memantau siklus unassign 7-hari bot dan berkomentar lagi tepat setelah slot kosong, seperti rotasi ArmaanAmoli→bababananaa→krishbuilds01 di #22589.",
+    "Buka PR non-draft yang ready-for-review dan tertaut Fixes #<issue> dalam 7 hari pertama sejak assign; PR yang dibuka setelah assign tetapi masih draft/tertutup karena inaktivitas tetap memicu unassign dan penutupan PR (Shivangisharma4 #19985, theshloksschauhan #15404). Bila bot telanjur unassign, /assign ulang sambil menyebut nomor PR seperti pola Neal006 di #15404.",
+    "Jangan anggap assign memberi eksklusivitas: pemenang merge di sampel ini mayoritas membuka PR senyap tanpa klaim, jadi periksa PR cross-referenced terbaru sebelum bekerja dan buat satu PR fokus satu issue; PR mega multi-bug #28484 yang menumpang ke banyak issue tidak pernah menang.",
+    "Jangan ping maintainer untuk review: scidomino secara eksplisit menolak di #25693 ('I don't review PRs just because people ping me'); biarkan PR antre di proses review normal dan perbarui thread issue dengan tautan PR bila diminta."
+  ],
+  "caveats": [
+    "Label easy: 5 retry 403 (secondary rate limit token bersama) habis tanpa hasil, sehingga count 0 untuk easy tidak terverifikasi; label lain terverifikasi 0 dan union tetap besar dari good first issue (47) + help wanted (halaman pertama 100 dari 462).",
+    "Sampel newest-20 by updated_at mengarah ke penutupan Okt-Des 2026 dan beberapa issue lama yang ter-bump bot/tracking (#4191 roadmap, #19440 epic, #12345 dari 2025); ini bukan kohort newcomer segar dan proporsi pemenang senyap bisa berbeda di issue yang lebih baru.",
+    "Status core disimpulkan secara perilaku dari author_association (MEMBER/COLLABORATOR) dan pola merged_by==author (gundermanc, jacob314); endpoint collaborators tidak dipakai.",
+    "Beberapa PR cross-reference awal melampaui batas pengambilan 12 PR per issue (#27790, #25693) sehingga PR resolver #29994 dan #29769 diambil kembali secara manual dan terverifikasi merged_by=DavidAPierce; referensi silang lintas-repo dari mention komentar tidak dihitung sebagai bukti.",
+    "Tidak ada klaim sukses yang dihitung dari pemenang senyap: untuk #29338/#29600/#19985/#21729/#18884/#25693/#25590/#25689/#25369/#24333/#21836/#27790 resolver eksternal tidak meninggalkan komentar klaim di issue, sehingga dicatat di narasi saja sesuai aturan bukti."
+  ]
+}

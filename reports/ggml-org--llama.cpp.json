@@ -1,0 +1,97 @@
+{
+  "version": 4,
+  "repo": "ggml-org/llama.cpp",
+  "sample_scope": "Search API per-label (repo:ggml-org/llama.cpp is:issue is:closed, sort updated desc, per_page 20, pace 2.2s, retry 403): 'good first issue' total_count=163 returned=20; 'help wanted' total=91 returned=20; 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0 (403 on 4 attempts, confirmed 0 on paced retry), 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0 (403 on 4 attempts, confirmed 0 on paced retry), 'starter'=0. Deduplicated union=34. Labelled union >=8 so no fallback; newest 20 by updated_at sampled (updated 2026-07-04 to 2026-12-02). Per issue dibaca: semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-referenced di repo ini (plus PR #6857 yang hanya disebut di komentar #6849). 14 dari 20 issue ditutup dalam sweep yang sama oleh ngxson pada 2026-07-04.",
+  "sampled_issue_numbers": [
+    2838,
+    10732,
+    21547,
+    20632,
+    5040,
+    18509,
+    17634,
+    10688,
+    9628,
+    7073,
+    6855,
+    6849,
+    6537,
+    6316,
+    5239,
+    1765,
+    2923,
+    3326,
+    4718,
+    10819
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominannya bukan klaim-assign-PR yang rapi, melainkan PR-first tanpa assignment: dari 20 issue berlabel pemula/help-wanted yang ditutup terbaru, assignment formal hanya muncul di #20632 (zeel2104, lalu allozaur/ServeurpersoCom), #6537 (TevinWang oleh phymbert), dan #2923 (nhhung1810 oleh ggerganov, dicabut 5 hari kemudian), dan ketiganya gagal berujung merge oleh pengklaim. Sebaliknya PR yang benar-benar merge umumnya datang diam-diam tanpa komentar klaim: kunnis #6531 di #2838, mattpulver #2267 di #2923, vriesdemichael #5487 di #5040, MuoDoo #24033 di #21547 (merge dan close detik yang sama oleh CISC), dan linsen458-spec #28697 di #10732 (juga detik yang sama oleh ngxson). Hanya satu rantai klaim eksplisit ke PR merge sendiri yang terverifikasi dalam sampel: nvrxq di #10819. Gerbang sebenarnya adalah penerimaan maintainer saat review/merge, bukan assignment. Selain itu 14 issue ditutup ngxson dalam sweep 2026-07-04 dengan alasan campuran completed/not_planned/duplicate, termasuk issue tanpa PR sama sekali (#5239, #3326, #9628, #10688), sehingga 'closed' di repo ini sering berarti dibersihkan karena basi/usang, bukan selesai dikerjakan. Komentar klaim pada 2026 dari kontributor baru (mis. di #1765, #3326, #5239, #21547) umumnya tidak dijawab maintainer dan tidak berujung assignment.",
+  "how_take": {
+    "claim": "Klaim bersifat informal dan opsional: komentar seperti 'Can I take on this issue as a first contribution?' (TevinWang, #6537) atau 'I would like to work on it. Could you assign it to me?' (zeel2104, #20632). Banyak kontributor langsung membuka PR tanpa klaim sama sekali, dan PR diam-diam itulah yang merge (MuoDoo di #21547, linsen458-spec di #10732). Tidak ada bot klaim/assign di sampel; github-actions[bot] hanya menutup issue stale (#21547, #5040), bukan meng-assign.",
+    "assign": "Assignment manual oleh maintainer/collaborator, jarang dan tidak stabil. pwilkin meng-assign zeel2104 di #20632, lalu allozaur mencabutnya dua bulan kemudian dan mengambil alih bersama ServeurpersoCom (COLLABORATOR). phymbert (pelapor sekaligus COLLABORATOR) meng-assign TevinWang di #6537. ggerganov meng-assign nhhung1810 di #2923 pada hari yang sama, lalu unassign 5 hari kemudian tanpa PR darinya. Issue oleh core sendiri (mis. #10688, #5239, #2923 oleh ggerganov MEMBER; #18509 oleh CISC MEMBER yang juga self-merge PR #19682) dikeluarkan dari hitungan klaim eksternal.",
+    "pr": "PR-first dan balapan PR adalah norma. #20632 menampung PR #21141 (zeel2104, masih open tak merge), #25263, #27401 (ServeurpersoCom COLLABORATOR, merge oleh ggerganov tetapi komentarnya sendiri menyatakan PR UI itu tidak menutup kebutuhan sampler issue), dan #28189, semuanya bersaing tanpa assignment yang mengikat. #7073 punya tiga PR tak merge (8210, 9482, 10618). Reporter-fix juga ada: prfd (pelapor #6855) membuka dua PR sendiri (#6958, #8359), keduanya tak merge. Template PR meminta self-reported review complexity (terlihat di PR ilan-theodoro #10131).",
+    "close": "Close sering bukan resolusi. Pada 2026-07-04 ngxson menutup 14 issue sampel sekaligus (completed/not_planned/duplicate), termasuk yang tanpa PR merge (#9628 completed padahal phymbert berkomentar Cannot reproduce; #10688 not_planned karena 'outdated' menurut ngxson). Penutupan yang benar-benar karena merge biasanya terjadi detik yang sama oleh merger: CISC menutup #21547 bersamaan merge #24033, ngxson menutup #10732 bersamaan merge #28697, dan #10819 ditutup ngxson belakangan dengan komentar 'Added via .../pull/10940'. Bot stale menutup #21547 pada Mei 2026 sebelum dibuka lagi oleh CISC."
+  },
+  "successful_claims": [
+    {
+      "author_login": "nvrxq",
+      "quote": "I would like to try to implement this feature, I already have a PR. Is it still relevant?",
+      "issue_number": 10819,
+      "issue_url": "https://github.com/ggml-org/llama.cpp/issues/10819",
+      "pr_number": 10940,
+      "pr_url": "https://github.com/ggml-org/llama.cpp/pull/10940"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "zeel2104",
+      "quote": "I would like to work on it. Could you assign it to me?",
+      "issue_number": 20632,
+      "issue_url": "https://github.com/ggml-org/llama.cpp/issues/20632",
+      "outcome": "Di-assign pwilkin, PR #21141 miliknya tetap open dan tidak merge; allozaur mencabut assignment-nya pada 2026-06-02 dan mengambil alih bersama ServeurpersoCom (COLLABORATOR), yang PR #27401-nya sendiri dinyatakan bukan penutup kebutuhan sampler issue ini."
+    },
+    {
+      "author_login": "nhhung1810",
+      "quote": "have some small experience with beam search and I think that I can help, can I work on this PR @ggerganov",
+      "issue_number": 2923,
+      "issue_url": "https://github.com/ggml-org/llama.cpp/issues/2923",
+      "outcome": "Di-assign ggerganov pada 2023-09-03 lalu di-unassign 5 hari kemudian tanpa PR darinya; PR merge di issue ini datang diam-diam dari mattpulver (#2267), dan issue akhirnya ditutup not_planned oleh ngxson dalam sweep 2026-07-04."
+    },
+    {
+      "author_login": "TevinWang",
+      "quote": "Hi! Can I take on this issue as a first contribution?",
+      "issue_number": 6537,
+      "issue_url": "https://github.com/ggml-org/llama.cpp/issues/6537",
+      "outcome": "Di-assign oleh phymbert (pelapor/COLLABORATOR); PR #6831 tidak pernah merge, dinyatakan obsolete dan berkonflik pada 2025-12-14, ia tetap tercatat assignee saat issue ditutup dalam sweep ngxson 2026-07-04."
+    },
+    {
+      "author_login": "Zheyuan-Lin",
+      "quote": "Hi! I'm a student contributor and I'd like to work on this issue.",
+      "issue_number": 1765,
+      "issue_url": "https://github.com/ggml-org/llama.cpp/issues/1765",
+      "outcome": "Tanpa respons maintainer, tanpa assignment dan tanpa PR; issue ditutup not_planned oleh ngxson dalam sweep 2026-07-04, sekitar sebulan setelah komentar klaimnya."
+    },
+    {
+      "author_login": "LeonxLJX",
+      "quote": "I'd like to take this one (`Eval bug: Gemma4 fails with NotImplemented: map: filter-mapp`).",
+      "issue_number": 21547,
+      "issue_url": "https://github.com/ggml-org/llama.cpp/issues/21547",
+      "outcome": "Tanpa assignment/respons; PR diam-diam #24033 dari MuoDoo-lah yang di-merge CISC pada 2026-11-02 (detik yang sama dengan penutupan issue), bukan PR dari pengklaim ini."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: mayoritas PR merge di sampel datang tanpa komentar klaim (MuoDoo #24033, linsen458-spec #28697, mattpulver #2267). Langsung buka PR yang ter-link ke issue dengan keyword (ngxson secara eksplisit meminta nvrxq men-link PR-nya dengan keyword di #10819), lalu pertahankan PR sampai di-merge maintainer.",
+    "Jika ingin klaim, tulis eksplisit dan sebut maintainer yang relevan (ggerganov, pwilkin, phymbert, ngxson, CISC sesuai area), tetapi anggap assignment tidak mengunci apa pun: zeel2104 dicabut setelah 2 bulan (#20632), nhhung1810 dicabut setelah 5 hari (#2923), TevinWang tetap assignee di #6537 tetapi PR-nya obsolete/conflict dan issue ditutup sweep.",
+    "Minta arahan desain sejak awal lewat draft PR: ggerganov menyarankan nhhung1810 membuka draft PR 'so we can give recommendations during the development' dan menulis example C++ terpisah dengan logging luas (#2923); isi juga self-reported review complexity sesuai template PR.",
+    "Berikan reproduksi konkret (perintah build/run, model, log) sebelum/saat PR: kegagalan reproduksi menutup issue (#9628), sedangkan klaim 2026 di #10732 yang berencana mereproduksi dulu tidak berujung PR merge dari pengklaimnya, dan PR merge justru datang dari kontributor lain.",
+    "Jaga PR tetap rebased dan responsif terhadap review: PR TevinWang #6831 macet karena conflict/global variable tidak ideal, dan #20632 menumpuk empat PR pesaing karena tidak ada yang mengunci arah desain; tanyakan arah yang diinginkan maintainer bila ada beberapa opsi implementasi.",
+    "Periksa usia dan relevansi label sebelum berinvestasi: banyak label lama menempel pada feature request/roadmap bertahun-tahun (#4718, #2923, #5239, #1765) yang akhirnya ditutup not_planned dalam sweep 2026-07-04; konfirmasi dulu ke maintainer bahwa issue masih relevan dan ruang lingkupnya masih diinginkan (seperti pertanyaan sanjayahari di #7073)."
+  ],
+  "caveats": [
+    "Sampel sangat bias oleh sweep: 14 dari 20 issue ditutup ngxson pada 2026-07-04 dalam hitungan menit, dengan state_reason completed/not_planned/duplicate yang tidak selalu berarti ada PR merge; urutan updated desc menumpuk issue lama yang baru dibersihkan, bukan kohort issue baru.",
+    "Label 'beginner' dan 'first-timers-only' terkena HTTP 403 pada empat percobaan awal (secondary rate limit token bersama), lalu terkonfirmasi total_count=0 pada retry ter-pace; label lain langsung 0.",
+    "Status core disimpulkan dari author_association GitHub (MEMBER/COLLABORATOR) dan perilaku merger/closer di thread, bukan dari daftar kolaborator terpisah; PR oleh COLLABORATOR (ServeurpersoCom #27401 di #20632, compilade #9396 di #6849, ngxson #8262 self-merge di #6849) dan self-merge MEMBER (CISC #19682 di #18509) dikeluarkan dari successful_claims sebagai pekerjaan core.",
+    "Cross-reference lintas-repo (mis. PR/issue dari repo saudara yang muncul di timeline #2838, #20632, #6849) dikeluarkan; hanya PR ber-URL ggml-org/llama.cpp/pull yang dihitung. PR #6857 di #6849 hanya disebut di komentar (terverifikasi merge oleh ggerganov), tetapi autornya tidak menyatakan klaim formal sehingga tidak dimasukkan ke successful_claims.",
+    "Timeline dan komentar dipaginasi 100 per halaman; issue dengan komentar sangat panjang (#6849: 84 komentar) dibaca penuh dari API."
+  ]
+}

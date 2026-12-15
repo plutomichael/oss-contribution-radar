@@ -1,0 +1,29 @@
+{
+  "version": 4,
+  "repo": "openai/whisper",
+  "sample_scope": "Search API per label (repo:openai/whisper is:issue is:closed, sort updated desc, pace 2.2s, retry 403): 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=403 pada percobaan awal lalu 0 pada retry terpaced, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0; union=0 (<8). Fallback newest 20 closed overall juga 0: search repo:openai/whisper is:issue is:closed total_count=0 dan is:issue (semua status) total_count=0. Metadata repo: has_issues=false, has_projects=false. Sebagai pembanding, search is:pr is:closed total_count=270 dan list issues state=closed hanya mengembalikan pull request (mis. #2921, #2919, #2918), bukan issue. Tidak ada thread issue untuk dibaca; sampled_issue_numbers kosong secara struktural, bukan karena kegagalan fetch.",
+  "sampled_issue_numbers": [],
+  "confidence": "high",
+  "narrative": "Di openai/whisper tidak ada jalur take-issue yang dapat diamati karena fitur Issues dinonaktifkan: metadata GitHub menunjukkan has_issues=false, dan Search API mengembalikan total_count=0 untuk is:issue dalam status apa pun, termasuk 20 pencarian closed terbaru sebagai fallback. Kesembilan label pemula yang dicari semuanya 0 pada pencarian closed yang terpaced; label 'beginner' sempat 403 karena secondary rate limit, tetapi retry terpaced mengonfirmasi 0, sehingga kekosongan ini bukan artefak rate limit. Akibatnya tidak ada komentar klaim, peristiwa ASSIGNED/CLOSED/CROSS_REFERENCED, assignee, maupun PR cross-referenced dari issue yang bisa dibaca secara semantik di sampel ini, dan tidak ada rantai claim->assign->PR->merge dari kontributor eksternal yang dapat diverifikasi. Repository tetap menerima kontribusi lewat pull request (270 PR closed terdeteksi dalam search pembanding, dan endpoint list issues mengembalikan PR), tetapi README tidak memuat kata issue, pull request, maupun contributing, dan tidak ada berkas CONTRIBUTING.md di root maupun .github/, jadi tidak ada prosedur klaim, penugasan, atau penutupan issue yang didokumentasikan di repo ini. Pola dominan yang terverifikasi adalah PR-only tanpa issue tracker.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim berbasis issue di repo ini: tidak ada issue yang bisa diklaim karena has_issues=false dan search is:issue total_count=0 untuk semua label pemula yang dicari. Tidak ada komentar klaim verbatim yang ditemukan karena tidak ada thread issue sama sekali.",
+    "assign": "Tidak ada penugasan: tidak ada assignee, bot assign, atau penolakan assign oleh maintainer yang dapat diamati, karena tidak ada issue. Setiap klaim tentang siapa yang menugaskan di repo ini tidak memiliki bukti dalam sampel.",
+    "pr": "Kontribusi yang terverifikasi hanya lewat pull request: search is:pr is:closed mengembalikan total_count=270 dan endpoint issues state=closed mengembalikan PR seperti #2921, #2919, dan #2918. Karena issue tidak ada, PR tidak dapat ditautkan ke issue penampung klaim di repo ini; rantai claim->PR->merge dari issue tidak dapat dibangun tanpa mengarang evidence.",
+    "close": "Tidak ada penutupan issue yang dapat diamati: search is:issue is:closed total_count=0. Penutupan dalam konteks repo ini hanya dapat berarti PR yang ditutup/di-merge, bukan resolusi issue oleh klaim eksternal."
+  },
+  "successful_claims": [],
+  "failed_claims": [],
+  "steps": [
+    "Jangan mencari label pemula atau membuka issue di openai/whisper: has_issues=false dan search is:issue total_count=0 untuk semua label dan semua status, jadi jalur claim/assign tidak ada di repo ini.",
+    "Siapkan perubahan sebagai pull request yang berdiri sendiri dengan deskripsi, pengujian, dan konteks (mis. versi Python/PyTorch/ffmpeg yang relevan seperti disebut README) di dalam PR itu sendiri, karena tidak ada CONTRIBUTING.md dan README tidak memuat panduan issue/PR.",
+    "Jangan mengasumsikan PR akan ditautkan otomatis ke issue penampung atau ditugaskan ke siapa pun; tidak ada proses assign/close issue yang terverifikasi untuk diandalkan sebagai gerbang masuk."
+  ],
+  "caveats": [
+    "Sampel kosong secara struktural: has_issues=false dan search is:issue (semua status) total_count=0; ini adalah pengecualian bernama untuk validator yang mensyaratkan sampled_issue_numbers non-kosong, bukan issue yang sengaja dikosongkan.",
+    "Label 'beginner' dan beberapa query awal terkena HTTP 403 secondary rate limit pada token bersama; retry terpaced dengan backoff kemudian mengembalikan 200 total_count=0 (beginner) dan 0 untuk label lain, sehingga nol label diverifikasi setelah retry.",
+    "Tidak dilakukan proxy-sampling PR sebagai issue: angka PR (#2921, #2919, #2918) hanya dipakai sebagai bukti pembanding bahwa repo hidup lewat PR (search is:pr is:closed total_count=270), bukan sebagai sampled_issue_numbers.",
+    "Tidak ada CONTRIBUTING.md (root atau .github/) dan README tidak memuat panduan contributing/issue/pull request pada pemeriksaan raw README, jadi tidak ada jalur take-issue terdokumentasi yang dapat dikutip.",
+    "open_issues_count=202 pada metadata bukan bukti issue terbuka, karena has_issues=false dan is:issue total=0; angka itu konsisten dengan PR terbuka yang ikut terhitung di field tersebut.",
+    "Core self-merge, core resolver, bot, dan balapan PR tidak dapat dinilai dari sisi issue karena tidak ada thread issue; klasifikasi semacam itu dengan sengaja tidak diisi daripada diarang."
+  ]
+}

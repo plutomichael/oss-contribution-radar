@@ -1,0 +1,118 @@
+{
+  "version": 4,
+  "repo": "freeCodeCamp/freeCodeCamp",
+  "sample_scope": "Search API per label (is:issue is:closed, sort updated desc, pace 2.2s, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0 (setelah retry 403), easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=3370. Union label=100 (halaman pertama help wanted), >=8 sehingga tanpa fallback; diambil 20 issue terbaru berdasarkan updated_at (updated 2026-11-04 sampai 2026-12-14; created 2024-05-14 sampai 2026-12-08). Per issue dibaca seluruh komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignee saat ini dan historis, serta detail setiap PR cross-referenced di repo ini.",
+  "sampled_issue_numbers": [
+    71918,
+    71399,
+    71692,
+    71856,
+    71783,
+    70139,
+    54796,
+    71494,
+    71820,
+    71691,
+    68228,
+    68028,
+    71627,
+    55941,
+    71722,
+    71697,
+    71565,
+    71532,
+    71530,
+    71535
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di 20 issue sampel adalah PR-first tanpa assignment: tidak ada satu pun event ASSIGNED/UNASSIGNED dan tidak ada assignee di semua timeline, dan maintainer berulang kali menegaskan bahwa repo ini tidak menugaskan issue. Komentar klaim ('I'd like to work on this issue') karena itu tidak mengikat apa pun — pemenang ditentukan oleh PR yang pertama secara komprehensif menyelesaikan scope yang telah disepakati maintainer, bukan oleh siapa yang lebih dulu berkomentar. Contohnya pada #71918 dua orang mengklaim (#71918) tetapi PR yang di-merge adalah #71980 oleh Sidsmartz yang tidak pernah berkomentar, sementara PR #71921 yang menyelesaikan scope persis seperti arahan maintainer ditutup tanpa merge; pada #68228 SpinachDigital mengklaim lalu EulenisT yang diam-diam membuka PR #71803 yang di-merge. Gate sesungguhnya adalah triage maintainer: PR yang dibuka sebelum issue ditandai siap kontribusi berulang kali ditutup tanpa merge (mis. tiga PR pada #71494 ditutup 18 Nov 2026 saat masih menunggu triage, #71694 pada #71627, dan PR pertama #71691), lalu setelah maintainer (umumnya Sembauke, majestic-owl448, atau huyenltnguyen) menuliskan scope yang presisi, PR baru yang mengikuti scope itu dalam hitungan jam di-merge — #71851, #71778, #71847. Satu-satunya rantai claim→PR-merge eksternal yang bersih di sampel adalah syedryaaan pada #71783, dan bahkan itu pun baru berhasil pada PR keduanya (#71859) setelah scope dikonfirmasi maintainer. Sebagian besar pemenang merged PR tidak pernah mengklaim sama sekali (silent PR winners) dan dicatat sebagai konteks, bukan claim sukses. Closure hampir selalu terjadi pada detik yang sama ketika PR pemenang di-merge oleh maintainer; pengecualian penting adalah #55941 yang ditutup maintainer sebagai tidak actionable dengan catatan implementasi kemungkinan ditangani staf, dan #71722 yang ditutup penulisnya sendiri (MEMBER) tanpa cross-referenced PR sehingga dikeluarkan dari analisis kontribusi eksternal.",
+  "how_take": {
+    "claim": "Klaim hanya berupa komentar sukarela ('Hi! I'd like to work on this issue') dan tidak memberikan hak apa pun. Di #71399 Jaskiranjot-Kaur langsung dijawab maintainer bahwa issue belum ditriage dan repo 'typically do not assign issues'; di #68028 permintaan assign lazytech614 ditolak dengan jawaban yang sama. Banyak pemenang (Sidsmartz #71980, EulenisT #71803, JoshuaCaba #71832) tidak pernah berkomentar klaim sama sekali, sehingga klaim komentar tidak memprediksi pemenang.",
+    "assign": "Tidak ada assignment sama sekali: nol event ASSIGNED/UNASSIGNED dan nol assignee pada ke-20 issue sampel. Maintainer menegaskan ini secara eksplisit, misalnya huyenltnguyen pada #71722: 'We typically do not assign issues. Instead, we accept the most quality contribution followed by the one that is made first', dan majestic-owl448 pada #54796 dengan formula yang sama. Permintaan 'assign me' (ShailendraKuswaha26 pada #71856, MuhammadAhmad67889 pada #71494) tidak pernah dipenuhi dan tidak berpengaruh.",
+    "pr": "Perlombaan PR pertama-yang-komprehensif setelah triage. Setelah maintainer menulis scope presisi (mis. langkah-langkah Step 47/48/50 pada #71783, use editableContents pada #71918, helper _getPetMoodMembers pada #71494), PR yang mengikutinya di-merge dalam hitungan jam; PR duplikat yang bersaing ditutup tanpa merge (#71542 vs #71557, #71541 vs #71539, lima PR pada #71399). PR yang dibuka sebelum triage selesai ditutup bersama-sama saat maintainer membersihkan antrean (18-19 Nov 2026 pada #71494/#71691/#71627) dan penulisnya dipersilakan mengajukan ulang sesuai scope baru. Reporter-fix dikecualikan: ShakilUrRehman21 membuka issue sekaligus PR untuk #71692 dan #71691.",
+    "close": "Issue hampir selalu ditutup oleh maintainer yang me-merge PR pemenang pada detik yang sama (mis. Sembauke men-merge #71980 lalu menutup #71918 dua detik kemudian; pola yang sama di #71870/#71856, #71859/#71783). 'Closed' karena itu biasanya berarti resolved via merge, kecuali #55941 yang ditutup huyenltnguyen sebagai tidak actionable ('we may eventually add camping sounds, but the implementation will likely be handled by staff') dan #71722 yang ditutup penulis MEMBER-nya tanpa PR cross-referenced."
+  },
+  "successful_claims": [
+    {
+      "author_login": "syedryaaan",
+      "quote": "I'd love to take ownership of this issue and contribute a fix.",
+      "issue_number": 71783,
+      "issue_url": "https://github.com/freeCodeCamp/freeCodeCamp/issues/71783",
+      "pr_number": 71859,
+      "pr_url": "https://github.com/freeCodeCamp/freeCodeCamp/pull/71859"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "parasjadaun",
+      "quote": "Hi! I'd like to work on this issue.",
+      "issue_number": 71918,
+      "issue_url": "https://github.com/freeCodeCamp/freeCodeCamp/issues/71918",
+      "outcome": "Klaim tidak berbuah PR atas namanya; kontributor lain (Sampo1511) mengklaim hal serupa dua hari kemudian, PR HawkForge #71921 ditutup tanpa merge, dan PR senyap Sidsmartz #71980 yang di-merge."
+    },
+    {
+      "author_login": "Jaskiranjot-Kaur",
+      "quote": "Hi! I would like to work on this issue.",
+      "issue_number": 71399,
+      "issue_url": "https://github.com/freeCodeCamp/freeCodeCamp/issues/71399",
+      "outcome": "Dijawab maintainer bahwa issue belum ditriage dan solution belum disepakati; usulan lanjutan di thread tidak menjadi PR yang di-merge, pemenang akhir PR senyap JoshuaCaba #71832."
+    },
+    {
+      "author_login": "MuhammadAhmad67889",
+      "quote": "Please assign the issue to me if that works.",
+      "issue_number": 71494,
+      "issue_url": "https://github.com/freeCodeCamp/freeCodeCamp/issues/71494",
+      "outcome": "Tidak pernah di-assign; PR-nya #71594 ditutup tanpa merge pada 18 Nov 2026 saat issue masih menunggu triage, lalu PR senyap SachinKumar-York #71851 di-merge setelah scope maintainer ditulis 1 Des 2026."
+    },
+    {
+      "author_login": "lazytech614",
+      "quote": "Hi, I'd like to work on this issue. Could you please assign it to me?",
+      "issue_number": 68028,
+      "issue_url": "https://github.com/freeCodeCamp/freeCodeCamp/issues/68028",
+      "outcome": "Permintaan assign ditolak eksplisit oleh majestic-owl448 pada komentar berikutnya; tiga PR pendahulu termasuk milik pengklaim lain ditutup tanpa merge, pemenang PR senyap NikolaKrtinic #71831 yang membangun di atas PR basi #68120."
+    },
+    {
+      "author_login": "AjayKumarOnly",
+      "quote": "Hi, I'd like to work on this.",
+      "issue_number": 71627,
+      "issue_url": "https://github.com/freeCodeCamp/freeCodeCamp/issues/71627",
+      "outcome": "PR-nya #71694 ditutup tanpa merge sebelum triage; setelah Sembauke mengonfirmasi scope 24 Nov 2026, SpinachDigital dan satyam-257 sama-sama menyatakan akan mengambil alih, tetapi yang di-merge adalah PR senyap Supravisor #71778."
+    },
+    {
+      "author_login": "Habanerrroo",
+      "quote": "Hi, I am a student contributor, and I would like to work on this issue. Is it still available?",
+      "issue_number": 54796,
+      "issue_url": "https://github.com/freeCodeCamp/freeCodeCamp/issues/54796",
+      "outcome": "PR-nya #66923 (catatan instruksi) ditutup tanpa merge; issue sisa bertahun-tahun dengan sedikitnya sembilan PR pesaing yang semuanya tanpa merge kecuali PR senyap SubaashNair #68906 yang akhirnya di-merge 2 Des 2026."
+    },
+    {
+      "author_login": "LeonxLJX",
+      "quote": "I'd like to take this one (`Ambient camping sounds in freecodecamp website`).",
+      "issue_number": 55941,
+      "issue_url": "https://github.com/freeCodeCamp/freeCodeCamp/issues/55941",
+      "outcome": "Klaim yang sama diposting tiga kali dalam satu hari di dua issue (#54796 dan #55941) tanpa PR atas namanya; PR Tahir-Mehrekule #70146 ditutup tanpa merge dan issue akhirnya ditutup maintainer sebagai tidak actionable."
+    },
+    {
+      "author_login": "ShailendraKuswaha26",
+      "quote": "assign me this issue i would like to work upon it",
+      "issue_number": 71856,
+      "issue_url": "https://github.com/freeCodeCamp/freeCodeCamp/issues/71856",
+      "outcome": "Klaim masuk 5 Des 2026, dua hari setelah PR jeethgame #71870 dibuka dan hari yang sama dengan merge-nya; tidak pernah di-assign dan tidak membuka PR dalam thread."
+    }
+  ],
+  "steps": [
+    "Tunggu sinyal triage yang eksplisit sebelum membuka PR: label 'help wanted' yang ditambah maintainer disertai komentar scope (Sembauke, majestic-owl448, huyenltnguyen), bukan sekadar label yang sudah ada sejak issue dibuat — PR yang dibuka saat status masih 'waiting triage'/'discussing' ditutup massal tanpa merge (#71494, #71691, #71627).",
+    "Jangan minta assignment dan jangan berhenti pada komentar klaim: maintainer menolak assign secara eksplisit ('we accept the first pull request that comprehensively solves the issue'), jadi langsung kirim PR 'Closes #N' yang lengkap dengan checklist guidelines; klaim komentar tidak menahan siapa pun.",
+    "Ikuti scope maintainer secara harfiah dan buktikan kasus negatifnya, bukan hanya kasus lolos: misalnya cek bahwa jawaban yang salah tetap gagal pada #71918, member yang dihapus tetap gagal pada #71494, dan hitung sesi dengan room yang hilang (undefined) pada #71783 — PR yang hanya mengimplementasikan setengah scope kalah dari PR pesaing.",
+    "Berlomba pada kecepatan setelah scope keluar: beberapa issue menerima dua sampai lima PR pesaing dalam 24-48 jam (#71530, #71535, #71399), jadi submit PR yang sudah lulus tes lokal segera; jika PR lama penulis lain sudah basi, bangun di atasnya dan sebutkan itu secara eksplisit seperti #71831 terhadap #68120.",
+    "Untuk issue kurikulum, jalankan tes challenge yang dituju beserta linter dan verifikasi preview untuk beberapa ukuran layar (pola scope maintainer selalu meminta ini, mis. #71627); untuk issue client, sertakan bukti e2e/manual pada viewport yang relevan seperti yang dilakukan pemenang #71874 dan #71831."
+  ],
+  "caveats": [
+    "Hanya label 'help wanted' yang menghasilkan sampel: delapan label beginner lain semuanya 0 di repo ini (label 'beginner' sempat 403 dan baru terkonfirmasi 0 setelah retry), sehingga 'beginner' di freeCodeCamp secara de facto berarti 'help wanted', yang didominasi issue kurikulum v9.",
+    "Sampel newest-20 berdasarkan updated_at miring ke issue lama yang di-necrobump sampai 2026 (#54796 dibuat 2024, #55941 dibuat 2024, #68228/#68028 dibuat Jun 2026); pola triage-nya tetap terbaca tetapi bukan kohort newcomer segar.",
+    "Cross-reference dari repo asing (bot radar TrendingTea, Ankur-Kataria/oss-contribute, dan fork hrshkshri/freeCodeCamp PR #1) dikeluarkan sebagai bukti; hanya PR di bawah freeCodeCamp/freeCodeCamp yang dinilai.",
+    "Status core disimpulkan secara perilaku dari authorAssociation (MEMBER) serta pola merger/closer/assigner pada timeline; endpoint collaborators tidak dikueri. PR author==merged_by (mis. PR MEMBER #70129 pada #70139, #56644 pada #54796) dan penutupan #71722 oleh penulis MEMBER tanpa PR cross-referenced dikeluarkan sebagai pekerjaan core.",
+    "Reporter-fix ShakilUrRehman21 pada #71692 dan #71691 (penulis issue = penulis PR pemenang) dicatat sebagai konteks dan tidak dihitung sebagai successful claim eksternal; pemenang senyap sepenuhnya juga tidak dihitung sebagai claim.",
+    "Satu-satunya rantai claim→merge eksternal yang bersih di sampel adalah syedryaaan #71783→#71859; keberhasilan itu pun terjadi pada percobaan kedua setelah scope maintainer diklarifikasi, sehingga confidence keseluruhan medium."
+  ]
+}

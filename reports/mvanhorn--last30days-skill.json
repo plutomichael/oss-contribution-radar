@@ -1,0 +1,75 @@
+{
+  "version": 4,
+  "repo": "mvanhorn/last30days-skill",
+  "sample_scope": "Search API per-label (closed, updated desc, paced 2.2s, 403 retry): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0 (after 403 retries), easy=0, easy pickings=0, first-timers-only=0, starter=0 (after 403 retries), help wanted=1; union=1 <8 so fallback newest 20 closed overall (358 closed total). Sampled 20 issues [1812,1840,1856,1795,1351,1801,1828,1816,1800,1817,1823,1799,1757,1670,1680,1722,1723,1736,1740,1745], created 2026-10-31..2026-12-09, closed mostly 2026-12-11. Per issue read all comments, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, and cross-referenced/mentioned PR details.",
+  "sampled_issue_numbers": [
+    1812,
+    1840,
+    1856,
+    1795,
+    1351,
+    1801,
+    1828,
+    1816,
+    1800,
+    1817,
+    1823,
+    1799,
+    1757,
+    1670,
+    1680,
+    1722,
+    1723,
+    1736,
+    1740,
+    1745
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di sampel fallback 20 issue tertutup ini adalah PR-first tanpa tahap claim/assign sama sekali: 18 dari 20 issue tidak punya komentar klaim, tidak ada satu pun yang pernah di-assign (assignees selalu kosong, tidak ada event ASSIGNED di timeline), dan issue ditutup oleh iliaal beberapa detik setelah PR terkait di-merge dalam batch merge 2026-12-11. Tiga issue spam/kosong (#1812, #1840, #1856) ditutup not_planned oleh iliaal tanpa PR. Di issue completed, kontributor membuka PR yang ter-cross-reference langsung, sering beberapa menit sampai beberapa hari setelah issue dibuat, tanpa komentar 'saya kerjakan': pemenang senyap seperti zhangkom (#1801 lewat PR#1854, #1828 lewat PR#1829, #1800 lewat PR#1853), YiyuZh (#1816/PR#1818, #1817/PR#1819, #1757/PR#1766), es-77 (#1823/PR#1824), dan mr-codastic (#1351/PR#1855). Pola kedua yang sangat kuat adalah reporter-fix: shuhuNB515 menulis issue yang sangat detail lalu membuka PR-nya sendiri untuk issue yang sama (#1795/PR#1798, #1670/PR#1671, #1680/PR#1681, #1722/PR#1725, #1723/PR#1726, #1736/PR#1737, #1740/PR#1741, #1745/PR#1749), semuanya di-merge. Satu-satunya klaim eksplisit di komentar sebelum PR adalah aliabbas-muhammadi di #1799, yang lalu membuka PR#1852 dan di-merge. Gerbang nyatanya bukan assignment melainkan balapan PR yang bisa di-merge: di #1757 PR milik reporter sendiri (#1764) ditutup tanpa merge karena PR senyap YiyuZh (#1766) yang menang, dan di #1799 PR rudycelekli (#1778) ditutup tanpa merge setelah PR#1852 aliabbas-muhammadi terpilih. Tidak ada bot assign/claim, tidak ada deadline unassign, dan tidak ada penolakan maintainer terhadap assignment karena assignment memang tidak dipakai.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang dipakai. 18/20 issue sampel nol komentar klaim; kontributor langsung membuka PR (cross-reference muncul bersamaan dengan pembuatan PR, mis. #1795 dibuat 03:15:50Z dan PR#1798 shuhuNB515 03:17:11Z). Satu-satunya klaim komentar adalah aliabbas-muhammadi di #1799 ('I'm working on a fix... I'll open a PR with a regression test') lalu PR#1852 menit kemudian; itu pengecualian, bukan syarat.",
+    "assign": "Tidak ada assignment sama sekali di sampel: assignees kosong pada semua 20 issue dan tidak ada event ASSIGNED/UNASSIGNED di timeline mana pun, juga tidak ada bot /assign. Siapa pun boleh langsung mengerjakan lewat PR; tidak ada yang ditunjuk maintainer.",
+    "pr": "PR-first race yang digerbangi merger tunggal: PR yang ter-cross-reference dengan 'Fixes #N'/'Closes #N' dan menyertakan regression test akhirnya di-merge oleh iliaal, lalu issue ditutup detik itu juga (mis. PR#1726 merged 01:53:10Z, #1723 closed 01:53:12Z). PR yang kalah balapan ditutup tanpa merge (PR#1764 di #1757 kalah dari PR#1766; PR#1778 di #1799 kalah dari PR#1852), dan PR ter-mention lama yang tidak ter-merge seperti PR#1010 di badan #1817 juga tidak dipakai.",
+    "close": "Penutupan completed dilakukan iliaal tepat setelah merge (batch 2026-12-11, selisih detik), jadi closed di sini hampir selalu berarti resolved via PR yang di-merge. Pengecualian: tiga issue kosong/spam (#1812, #1840, #1856) ditutup not_planned oleh iliaal yang sama tanpa PR/komentar — penutupan manual maintainer, bukan bot stale (tidak ada komentar bot selain satu komentar sampah robinskumar9206-bot di #1351 yang tidak terkait klaim)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "aliabbas-muhammadi",
+      "quote": "I reproduced this on main (8 runs re-seeing one URL fill all 6 slots and push out the older finding) and I'm working on a fix",
+      "issue_number": 1799,
+      "issue_url": "https://github.com/mvanhorn/last30days-skill/issues/1799",
+      "pr_number": 1852,
+      "pr_url": "https://github.com/mvanhorn/last30days-skill/pull/1852"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "rudycelekli",
+      "quote": "fix(library): count distinct sightings before the search limit",
+      "issue_number": 1799,
+      "issue_url": "https://github.com/mvanhorn/last30days-skill/issues/1799",
+      "outcome": "Bukan klaim komentar melainkan PR senyap (kutipan = judul PR#1778, diverifikasi verbatim dari objek PR). PR ditutup tanpa merge (merged=false); pemenangnya PR#1852 aliabbas-muhammadi yang sebelumnya menyatakan akan mengerjakan fix di komentar. PR#1778 baru muncul sebagai cross-reference oleh iliaal pada menit penutupan."
+    },
+    {
+      "author_login": "shuhuNB515",
+      "quote": "fix(competitors): keep peer order independent of query completion order",
+      "issue_number": 1757,
+      "issue_url": "https://github.com/mvanhorn/last30days-skill/issues/1757",
+      "outcome": "Reporter-fix yang kalah balapan (kutipan = judul PR#1764, bukan komentar klaim): PR milik pelapor issue ini ditutup tanpa merge, sedangkan PR senyap YiyuZh #1766 di-merge iliaal dan issue ditutup completed."
+    }
+  ],
+  "steps": [
+    "Jangan buang waktu menunggu assignment atau menulis komentar claim: di repo ini tidak ada assignee di 20/20 issue sampel; langsung buka PR yang ter-link ke issue (Fixes #N di body) — itu satu-satunya sinyal yang terbaca timeline.",
+    "Tulis issue reproduksi sedetail kontributor dominan repo ini (shuhuNB515): panggil fungsi persisnya (mis. planner._comparison_entities), tampilkan output aktual vs diharapkan, dan buka PR perbaikanmu sendiri tidak lama setelahnya; 8 dari PR pemenang di sampel adalah reporter-fix semacam ini termasuk reporter yang sama.",
+    "Sertakan regression test yang gagal di parent commit dan lolos dengan fix-mu — pola ini muncul berulang di body PR pemenang (mis. PR#1726, PR#1737, PR#1741 menyebut uv run pytest / regression coverage); PR pendahulu yang lemah di pengujian kalah dari PR yang lebih lengkap.",
+    "Bergerak cepat dan anggap ini balapan: dua PR untuk satu issue ditutup tanpa merge di sampel (#1764 dan #1778), dan keterlambatan membuat PR lain yang menang; merge dilakukan iliaal dalam batch sehingga PR yang sudah siap merge (hijau) yang terpilih saat batch penutupan.",
+    "Untuk issue kosmetik/docs saja (mis. #1351 tentang ChatGPT Work), PR lewat jalur 'Closes #N' tanpa klaim juga bisa menang seperti mr-codastic PR#1855 — fokus pada diff yang menutup issue secara eksplisit, bukan pada diskusi di issue."
+  ],
+  "caveats": [
+    "Sampel fallback: label beginner hanya menghasilkan 1 closed issue (help wanted=1, semua label beginner lain=0 setelah retry 403; beginner dan starter sempat 403 empat kali sebelum sukses 0), jadi 20 issue ini adalah closed overall terbaru, bukan kohort beginner terlabel — confidence low.",
+    "Skew waktu: hampir semua completed issue di sampel di-merge/ditutup dalam satu batch oleh iliaal pada 2026-12-11 (created Nov 30–Dec 9), sehingga pola ini mencerminkan satu sesi merge maintainer, bukan pasti throughput normal repo.",
+    "Status core disimpulkan secara perilaku (iliaal sebagai satu-satunya merged_by/closer di semua completed issue; mvanhorn tidak muncul sebagai aktor di thread sampel).",
+    "Cross-reference asing disingkirkan: event cross-referenced di #1670 menunjuk #1688 yang ternyata issue (bukan PR) — tidak dihitung sebagai PR fixing.",
+    "Reporter-fix (issue author = PR author, terutama shuhuNB515) sengaja tidak dimasukkan ke successful_claims karena bukan klaim eksternal atas issue orang lain; pemenang senyap tanpa komentar klaim juga tidak dimasukkan, sesuai aturan evidence-only. Kutipan failed_claims adalah judul PR verbatim karena tidak ada komentar klaim dari penulis tersebut."
+  ]
+}

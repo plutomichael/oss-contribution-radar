@@ -1,0 +1,99 @@
+{
+  "version": 4,
+  "repo": "moby/moby",
+  "sample_scope": "Search API closed per label individual (updated desc): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0 sesudah retry 403 paced 2.2s, starter=0, help wanted=22. Daftar label repo diperiksa: label beginner aktual moby adalah exp/beginner=434 closed (juga exp/intermediate, exp/expert). Sampel = union 100 terbaru exp/beginner + 22 help wanted (118 unik), diambil 20 terbaru updated desc (updated 2026-04-08..2026-11-20; created 2014..2026). Per issue dibaca semua komentar, timeline ASSIGNED/UNCLOSED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-reference moby/moby (46 PR unik terfetch).",
+  "sampled_issue_numbers": [
+    54221,
+    29865,
+    53582,
+    49679,
+    46747,
+    49947,
+    53273,
+    7477,
+    53267,
+    36402,
+    49972,
+    52570,
+    45233,
+    52650,
+    52652,
+    52601,
+    51942,
+    51209,
+    52355,
+    23345
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di moby/moby bukan klaim-terassign, melainkan PR-first tanpa reservasi: dari 20 issue hanya ada satu event ASSIGNED di seluruh timeline sampel, yaitu tonistiigi men-assign dirinya sendiri pada #29865 tahun 2017 dan issue itu akhirnya ditutup not_planned pada 2026. Klaim informal dalam komentar tidak mengunci issue; Abubacarr075 pada #49679 disemangati vvoland tetapi tidak mendaratkan PR, issue selesai lewat PR ogulcanaydogan #52313, dan AdarshPettappa pada #46747 tidak berlanjut sampai ogulcanaydogan mengambil alih lewat #52317. Banyak pemenang justru senyap tanpa klaim: Bortlesboat #53322 untuk #53273, pathakpriyanshu #53121 untuk #36402, MD-Mushfiqur123 #52698 untuk #52570, takumi12311123 #52736 untuk #52601, dan VedantMadane #52364 untuk #51209. Gerbangnya adalah review dan merge oleh core (terutama thaJeztah dan vvoland), bukan assignment: PR yang kalah atau mandek ditinggalkan, misalnya JasonColapietro #53438 kalah balapan dari #53322, majiayu000 #51793 ditutup tanpa merge lalu digantikan #53121, dan lohitkolluri harus membuka PR vendor-sync baru #52786 setelah fix upstream swarmkit #3237 menggantikan #52715. Klaim yang berhasil hanya yang langsung diikuti PR sendiri yang di-merge core, seperti arcusbuilds pada #53267. Reporter-fix dan core self-merge juga muncul dan dikeluarkan dari hitungan klaim eksternal, misalnya acouvreur sebagai reporter sekaligus penulis #52651 dan thaJeztah/vvoland yang menulis sekaligus me-merge PR-nya sendiri.",
+  "how_take": {
+    "claim": "Klaim bersifat informal dan opsional: komentar pendek seperti arcusbuilds pada #53267 atau ogulcanaydogan pada #46747, tanpa bot /assign dan tanpa reservasi. Klaim tidak menghentikan orang lain, terbukti pada #49679 dan #51209 klaiman awal tidak menjadi pendarat; banyak PR merged bahkan tanpa klaim sama sekali.",
+    "assign": "Hampir tidak ada assignment. Satu-satunya event ASSIGNED dalam sampel adalah tonistiigi self-assign pada #29865 (2017) yang tetap assignee sampai ditutup not_planned 2026 oleh vvoland. Tidak ditemukan maintainer meng-assign newcomer, bot assign, deadline, atau unassign karena mandek; yang sering terjadi adalah klaim senyap lalu core mengambil alih atau PR lain menang.",
+    "pr": "PR pertama yang dapat di-review core dan lolos yang menang, dengan tautan Fixes #N pada body. Kegagalan lazim berupa kalah balapan (#53438 vs #53322 pada #53273), PR ditutup tanpa merge lalu digantikan penulis baru (#51793 lalu #53121 pada #36402), atau fix swarm yang harus mendarat dulu di swarmkit hulu sebelum vendor-sync baru di moby (lohitkolluri #52715 diganti #52786). Merge dilakukan core, terutama thaJeztah dan vvoland, bukan oleh klaiman.",
+    "close": "Issue terutama ditutup manual oleh core (thaJeztah/vvoland dan pendahulunya) setelah PR merged, kadang berhari-hari sesudahnya; close tidak selalu berarti PR klaiman menang. #29865 ditutup not_planned, #51942 ditutup not_planned setelah dinyatakan masalah NVIDIA Container Toolkit, dan #54221 ditutup completed oleh reporter coln1 yang mengonfirmasi fix tanpa cross-reference PR di timeline sampel. Bot GordonTheTurtle hanya melaporkan flaky Seen again, bukan menutup sebagai resolusi."
+  },
+  "successful_claims": [
+    {
+      "author_login": "arcusbuilds",
+      "quote": "I would like to work on it",
+      "issue_number": 53267,
+      "issue_url": "https://github.com/moby/moby/issues/53267",
+      "pr_number": 53317,
+      "pr_url": "https://github.com/moby/moby/pull/53317"
+    },
+    {
+      "author_login": "ogulcanaydogan",
+      "quote": "I'd like to work on this. The bug is that when HealthStartPeriod < HealthStartInterval, the daemon waits for the full HealthStartInterval before the next probe",
+      "issue_number": 46747,
+      "issue_url": "https://github.com/moby/moby/issues/46747",
+      "pr_number": 52317,
+      "pr_url": "https://github.com/moby/moby/pull/52317"
+    },
+    {
+      "author_login": "ardnaxelarak",
+      "quote": "In that case I'd like to pick this up and take a shot at it since it doesn't look too hard.",
+      "issue_number": 23345,
+      "issue_url": "https://github.com/moby/moby/issues/23345",
+      "pr_number": 23830,
+      "pr_url": "https://github.com/moby/moby/pull/23830"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Abubacarr075",
+      "quote": "I am new to open source and would like to take a shot at this issue",
+      "issue_number": 49679,
+      "issue_url": "https://github.com/moby/moby/issues/49679",
+      "outcome": "Disemangati vvoland dan dipersilakan membuka PR, tetapi tidak ada PR merged darinya; issue akhirnya diselesaikan ogulcanaydogan lewat PR #52313 dan ditutup vvoland dengan komentar Done in PR tersebut."
+    },
+    {
+      "author_login": "AdarshPettappa",
+      "quote": "Hello, I would like to work on fixing this bug, could I get permission on contributing to it and any other details of it would also be helpful!",
+      "issue_number": 46747,
+      "issue_url": "https://github.com/moby/moby/issues/46747",
+      "outcome": "Meminta izin/detail tetapi tidak ada PR darinya dan tidak di-assign; urutan berikutnya PR Kturfah02 #49035 ditutup tanpa merge, lalu ogulcanaydogan mengambil alih dan merged #52317."
+    },
+    {
+      "author_login": "jasonoh11",
+      "quote": "Hello, I'm interested in contributing and would like to work on this feature if it's available.",
+      "issue_number": 51209,
+      "issue_url": "https://github.com/moby/moby/issues/51209",
+      "outcome": "Disambut thaJeztah dan sempat mengusulkan EnableFullDuplex, tetapi tidak ada PR darinya dalam cross-reference; issue diselesaikan VedantMadane lewat PR #52364."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign: tulis komentar niat yang singkat bila mau, lalu langsung buka PR dengan Fixes: <url issue> karena klaim tidak mengunci issue dan klaiman #49679/#46747 dapat disalip penulis lain.",
+    "Untuk issue exp/beginner yang juga berlabel exp/intermediate (mis. #29865, #46747), baca seluruh komentar core lebih dulu untuk memastikan scope dan duplikat masih hidup sebelum coding.",
+    "Untuk flaky help wanted, reproduksi dengan test spesifik yang disebut issue/dump GordonTheTurtle dan sebutkan bukti run percobaan pada PR, seperti arcusbuilds pada #53267; flaky Windows/test timing adalah jalur masuk yang terbukti.",
+    "Bila akar masalah ada di swarmkit hulu, kejar PR hulunya dulu lalu buka vendor-sync PR baru di moby setelah upstream merged, pola lohitkolluri #52715 yang diganti #52786, jangan mengedit file vendored secara membabi buta.",
+    "Ikuti gate review core moby: commit signed-off (git commit -s) sesuai CONTRIBUTING, deskripsikan verifikasi/changelog relevan, dan pertahankan PR tetap bisa di-merge thaJeztah/vvoland; hanya merge mereka yang menutup issue."
+  ],
+  "caveats": [
+    "Sampel updated-desc miring ke issue lama yang necrobumped/ditutup 2026 (created 2014-2026, mis. #7477 dan #29865), jadi bukan kohort beginner segar; exp/beginner total 434 closed tetapi hanya 100 terbaru yang diambil ke union.",
+    "Label help wanted (22) bukan label beginner moby dan memuat issue expert/plugin eksternal (#51209 exp/expert, #51942 CDI/NVIDIA) sehingga sampel campuran; first-timers-only 0 sesudah retry 403.",
+    "Cross-reference lintas-repo (sibling openshift origin, bollard, tolgee, socket-proxy, NVIDIA toolkit) dikeluarkan sebagai bukti PR moby; nomor PR collision diverifikasi via html_url.",
+    "Status core disimpulkan dari authorAssociation MEMBER/CONTRIBUTOR dan pola merger/closer berulang (thaJeztah, vvoland), bukan dari collaborators endpoint.",
+    "#54221 tidak memiliki cross-referenced PR di timeline sehingga penulis fix tidak dapat diatribusikan dari data sampel; reporter-fix #52650 dan self-merge core tidak dihitung sebagai successful_claims.",
+    "Timeline #7477 sangat panjang (204 event, 105 komentar) dibaca via pagination; event selain assign/close/cross-reference diringkas."
+  ]
+}

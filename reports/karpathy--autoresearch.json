@@ -1,0 +1,46 @@
+{
+  "version": 4,
+  "repo": "karpathy/autoresearch",
+  "sample_scope": "Search API per beginner label (closed, sort updated desc, per_page=100, paced 2.2s, retry 403): 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0 (after 4x 403 retries), 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0 (after 4x 403 retries), 'help wanted'=0; union=0 (<8) so FALLBACK to newest 20 closed issues overall (Search total_count=61), updated 2026-03-26 to 2026-09-24. Per issue read here (not packs): full issue, all comments, full timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED/converted_to_discussion), assignees, and every in-repo cross-referenced PR with author/merged/merged_by/body. Sampled: 643,640,638,551,631,602,629,64,550,523,395,501,491,479,466,444,418,424,262,409.",
+  "sampled_issue_numbers": [643, 640, 638, 551, 631, 602, 629, 64, 550, 523, 395, 501, 491, 479, 466, 444, 418, 424, 262, 409],
+  "confidence": "low",
+  "narrative": "Pola dominan di 20 issue closed terbaru (fallback karena semua label pemula 0) bukan claim-assign-PR, melainkan penutupan/konversi oleh core: tidak ada satu pun event ASSIGNED/UNASSIGNED dan tidak ada assignee di seluruh sampel, dan collaborator svlandeg menutup atau mengonversi hampir semua thread ke Discussions pada hari yang sama (#643, #602, #418, #501, #491, #466, #444, #424, #409) karena isinya pertanyaan/diskusi, bukan bug yang bisa diambil. Mayoritas sampel adalah pertanyaan pemakaian, promosi proyek luar, spam/tidak jelas, dan keluhan LICENSE berulang (#38) yang ditolak sebagai duplikat. Hanya dua issue yang terhubung ke PR di repo ini, dan keduanya gagal sebagai rantai claim eksternal: pada #262 reporter mango766 mengumumkan fix dan membuka PR #263, tetapi PR itu ditutup tanpa merge sementara PR bisu (tanpa komentar claim) kaizen-38 #342 yang di-merge karpathy; svlandeg sendiri mencatat sudah ada beberapa PR terbuka untuk bug yang sama. Pada #64, mvanhorn membuka PR #79 yang juga ditutup tanpa merge, lalu reporter menutup issue dengan menyatakan pekerjaan pindah ke PR #331 shichangs yang masih terbuka (stuck). Jadi tidak ditemukan satu pun successful_claim eksternal berupa komentar claim oleh penulis PR yang kemudian di-merge sendiri; pemenang merge pada #262 adalah silent PR winner, bukan claim.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang terlihat di sampel: 0 dari 20 issue (baru maupun lama dalam sampel) memiliki komentar klaim 'saya ambil ini' yang diikuti assignment. Klaim verbal hanya muncul sebagai pengumuman PR: mvanhorn pada #64 ('I've submitted a minimal mitigation for this in PR #79...') dan reporter mango766 pada badan #262 ('I've prepared a fix for this.'). Komentar klaim semacam itu tidak mengunci issue dan tidak mencegah PR saingan.",
+    "assign": "Tidak ada assignment sama sekali dalam sampel: nol event ASSIGNED/UNASSIGNED, semua assignees kosong, tidak ada bot assign dan tidak ada penolakan assign eksplisit karena stage itu tidak pernah terjadi. svlandeg (COLLABORATOR) muncul sebagai penutup/konverter, bukan assigner; karpathy hanya muncul sebagai merger pada PR #342.",
+    "pr": "PR-first tanpa gerbang assignment, sehingga rawan race: pada #262 beberapa PR terbuka untuk bug yang sama ('There's already several PRs open for this, I've linked them all.' — svlandeg), PR reporter #263 ditutup tanpa merge dan PR bisu kaizen-38 #342 yang di-merge karpathy yang menang. Pada #64 PR #79 mvanhorn ditutup tanpa merge dan PR pengganti #331 shichangs masih open/stuck. Tidak ada PR yang di-merge oleh penulisnya sendiri setelah claim dalam sampel.",
+    "close": "Close tidak berarti resolved. Penutupan didominasi core: svlandeg menutup issue pertanyaan/spam/iklan dengan komentar singkat ('Closing, not an `autoresearch` issue.' pada #638; 'I'll close this for now' pada #643) atau mengonversinya ke Discussion (#418, #501, #491, #466, #444, #424, #409). Reporter menutup sendiri pada #64 (mengalihkan ke PR #331 yang masih open) dan #551/#550 ditutup reporter tanpa komentar. Satu-satunya penutupan yang benar-benar menyelesaikan bug lewat merge adalah #262, ditutup karpathy bersamaan dengan merge PR #342."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "mvanhorn",
+      "quote": "I've submitted a minimal mitigation for this in PR #79. Adds a structured results.json output so agents can read metrics without parsing free-form stdout.",
+      "issue_number": 64,
+      "issue_url": "https://github.com/karpathy/autoresearch/issues/64",
+      "outcome": "PR #79 ditutup tanpa merge (closed, merged=false); issue kemudian ditutup reporter dengan menyatakan mitigasi pindah ke PR #331 shichangs yang masih open/stuck. Tidak ada assignment kapan pun."
+    },
+    {
+      "author_login": "mango766",
+      "quote": "I've prepared a fix for this.",
+      "issue_number": 262,
+      "issue_url": "https://github.com/karpathy/autoresearch/issues/262",
+      "outcome": "Reporter-fix (kutipan dari badan issue reporter sendiri): PR #263 miliknya ditutup tanpa merge pada saat karpathy me-merge PR saingan #342 oleh kaizen-38; svlandeg mencatat beberapa PR sudah terbuka untuk bug yang sama. Kalah race PR-first tanpa assignment."
+    }
+  ],
+  "steps": [
+    "Jangan buang waktu dengan komentar claim/assign: dalam 20 closed terbaru tidak ada satu pun assignment; langsung kirim PR yang kecil dan spesifik (pola yang menang pada #262 adalah fix notebook satu sel di analysis.ipynb dengan 'Fixes #262'), dan cek dulu PR terbuka lain agar tidak kalah race seperti #263.",
+    "Tulis issue sebagai bug yang bisa direproduksi, bukan pertanyaan: pertanyaan pemakaian (#643, #602, #409) dan diskusi ide (#418, #466) ditutup/dikonversi svlandeg ke Discussions pada hari yang sama; pertanyaan baru sebaiknya dibuka sebagai Discussion.",
+    "Jangan buka issue LICENSE: #629, #523, #395 semuanya ditutup dengan rujukan ke #38 dan pernyataan README sudah MIT ('No need for a PR'); core secara eksplisit menolak PR untuk itu.",
+    "Hindari topik platform/ekspansi besar di issue: usulan MPS+SDPA #640 ditutup dengan arahan fork/README platform-support, dan usulan umum/generalize (#444, #491, #501) dikonversi ke discussion — preferensi core adalah fork di luar repo, bukan upstream.",
+    "Harapkan merger adalah core (karpathy me-merge #342), bukan penulis: buat PR self-contained yang mudah di-merge tanpa konflik (PR #79 kalah dan penggantinya #331 diklaim 'rebased on current main with no merge conflicts'), dan jangan mengandalkan 'Fixes #N' untuk mengunci pekerjaan."
+  ],
+  "caveats": [
+    "Fallback wajib: union label pemula = 0, sehingga sampel adalah 20 closed terbaru secara umum (bukan khusus pemula); confidence low. Dua label ('beginner', 'starter') hanya terverifikasi 0 setelah 4 retry 403 secondary-rate-limit — perlakukan sebagai belum sepenuhnya terverifikasi, tujuh label lain bersih 0.",
+    "Sampel updated-desc skew ke issue 2026 (repo dibuat 2026-03-06, pushed_at 2026-03-26): didominasi pertanyaan/diskusi/spam yang segera ditutup core, bukan kohort issue yang diambil kontributor; hanya 1 dari 20 berlabel (bug pada #262).",
+    "Status core disimpulkan secara behavioral dari author_association di payload (svlandeg=COLLABORATOR, karpathy=merger/OWNER-like) tanpa endpoint collaborators terpisah.",
+    "Referensi lintas-repo pada #64 (PR #3 brencon, #56 stxkxs) dan #262 (#338, #1195 dari repo lain) dikeluarkan sebagai bukti flow repo ini; hanya PR in-repo #79/#331 dan #263/#342 yang dibaca penuh.",
+    "PR #342 kaizen-38 adalah silent PR winner (merge tanpa komentar claim) sehingga sengaja tidak dicatat sebagai successful_claim; successful_claims kosong adalah temuan, bukan kegagalan sampling.",
+    "Tidak ada bot claim/assign yang terlihat di sampel; tidak ada timeline yang terpotong (semua <=7 event selain cross-reference)."
+  ]
+}

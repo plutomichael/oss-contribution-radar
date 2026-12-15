@@ -1,0 +1,53 @@
+{
+  "version": 4,
+  "repo": "hindsightai/hindsight",
+  "sample_scope": "Search API per label (is:issue is:closed, sort updated desc, pace 2.2s, retry 403): 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0 (setelah beberapa retry 403 pada run pertama, run ulang menghasilkan 0), 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0; union 0 (<8). Daftar label repo sebenarnya hanya 12 label (core, integration, integration:coding-agents, integration:hermes, integration:openclaw, oracle-tests, p0, p1, p2, p3, security, waiting-for-external) — tidak ada varian label pemula, jadi tidak ada substitusi varian. Fallback: 20 closed issue terbaru overall (updated desc). Per issue dibaca semua komentar, timeline (labeled/assigned/cross-referenced/referenced/closed), assignees, dan detail PR cross-reference dalam repo.",
+  "sampled_issue_numbers": [6498, 7392, 7023, 7350, 7269, 7071, 7396, 7355, 7444, 6554, 7367, 7233, 7425, 7046, 7366, 7345, 7344, 7475, 7231, 6564],
+  "confidence": "high",
+  "narrative": "Pola dominan di sampel fallback 20 closed issue terbaru adalah jalur tertutup untuk kontributor luar: CONTRIBUTING.md menyatakan secara eksplisit 'We don't accept pull requests from outside the Hindsight team' dan PR eksternal ditutup tanpa review, sehingga tidak ada mekanisme claim-to-assign-to-PR-to-merge untuk newcomer. Seluruh 20 issue tidak memiliki assignee dan tidak memiliki event ASSIGNED; satu-satunya otomasi awal adalah bot github-actions[bot] yang memberi label core/integration. Hampir semua issue ditutup oleh kolaborator yang sama, nicoloboschi (authorAssociation COLLABORATOR), pada batch 14-15 Desember 2026, melalui PR yang ia tulis dan merge sendiri — misalnya PR #7519 menutup empat issue docs sekaligus (#7046, #7233, #7366, #7425), PR #7513 menutup tiga issue CI (#7344, #7345, #7475), dan PR #7487 menutup dua issue openclaw (#7023, #7392) — atau melalui direct commit yang dirujuk di timeline pada detik yang sama dengan penutupan. Kontributor luar yang muncul hanya memberi diagnosis, reproduksi, atau tautan patch cabang pribadi di komentar (skybleak333 pada #7444, balabommablock-cpu pada #7367, todddickerson pada #7392), tetapi tidak satu pun menjadi PR yang bergabung atas namanya; perbaikannya diimplementasikan ulang dan di-merge sebagai PR core. Satu-satunya penutupan non-fix adalah #7071 yang dipindahkan maintainer ke diskusi Hugging Face karena topiknya tentang model, bukan server. Dengan demikian penutupan di repo ini berarti 'core memilih mengerjakan dan menyelesaikan', bukan bukti ada kontributor eksternal yang berhasil mengambil issue.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim untuk orang luar. CONTRIBUTING.md menolak PR eksternal secara eksplisit ('We don't accept pull requests from outside the Hindsight team. PRs opened by external contributors are closed without review'), jadi komentar 'saya kerjakan' tidak membuka jalur resmi. Yang ada di sampel hanya komentar diagnosis/reproduksi/patch cabang pribadi dari luar (mis. skybleak333 pada #7444 menautkan cabang patch miliknya), yang dipakai core sebagai bahan pertimbangan, bukan sebagai klaim assignment.",
+    "assign": "Tidak ada assignment dalam 20/20 sampel: semua issue assignees=[] dan timeline tidak menunjukkan event ASSIGNED/UNASSIGNED. Bot github-actions[bot] hanya menambahkan label area (core atau integration:openclaw) beberapa detik setelah issue dibuat. Tidak ditemukan bot assign, perintah /assign, atau penolakan assign oleh maintainer — assignment memang bukan bagian dari alur repo ini.",
+    "pr": "PR yang menutup issue dalam sampel semuanya ditulis dan di-merge sendiri oleh core: 13 PR yang diverifikasi (#7487, #7498, #7500, #7510, #7513, #7519, #7524, #7525, #7532, #7534, #7535, #7540, #7551) ber-author nicoloboschi (COLLABORATOR) dan merged_by nicoloboschi, sering menutup beberapa issue sekaligus dalam satu PR batch. Beberapa issue lain ditutup lewat direct commit yang dirujuk timeline (event referenced) tanpa PR eksternal. Ini adalah core self-merge yang menurut aturan analisis dikeluarkan dari successful_claims; tidak ada PR eksternal yang bergabung dalam sampel.",
+    "close": "Penutupan dilakukan nicoloboschi, biasanya pada detik yang sama dengan commit terakhir atau merge PR batch-nya (mis. #7231 dan #7344 ditutup pada timestamp commit yang sama; kelompok #7046/#7233/#7366/#7425 ditutup berurutan pada 14 Desember 17:19 UTC saat PR #7519 selesai). 'Closed' di repo ini umumnya berarti core telah menyelesaikan perbaikannya, kecuali #7071 yang ditutup maintainer setelah isinya dipindahkan ke diskusi Hugging Face. Tidak ditemukan penutupan massal oleh stale bot dalam sampel."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "skybleak333",
+      "quote": "I have a patch in [`fix/append-retry-applies-once`]",
+      "issue_number": 7444,
+      "issue_url": "https://github.com/hindsightai/hindsight/issues/7444",
+      "outcome": "Patch ditautkan sebagai cabang pribadi di komentar, bukan PR dalam repo; issue diselesaikan lewat PR core #7510 (author dan merger nicoloboschi) dan ditutup 2026-12-14. Konsisten dengan CONTRIBUTING.md: PR eksternal ditutup tanpa review."
+    },
+    {
+      "author_login": "balabommablock-cpu",
+      "quote": "Looks like the code is the intended side and only the README is behind.",
+      "issue_number": 7367,
+      "issue_url": "https://github.com/hindsightai/hindsight/issues/7367",
+      "outcome": "Usulan perbaikan README tidak diambil apa adanya; core menutup issue lewat PR #7532 miliknya sendiri yang mengubah perilaku kode (recall memakai decision model global) dan ditutup 2026-12-14."
+    },
+    {
+      "author_login": "todddickerson",
+      "quote": "Follow-up with the cause and a local fix that held.",
+      "issue_number": 7392,
+      "issue_url": "https://github.com/hindsightai/hindsight/issues/7392",
+      "outcome": "Perbaikan lokal dilaporkan di komentar issue sendiri; tidak ada PR eksternal yang bergabung. Issue ditutup lewat PR core #7487 (nicoloboschi, author sekaligus merger) pada 2026-12-15."
+    }
+  ],
+  "steps": [
+    "Jangan buka pull request untuk repo ini: CONTRIBUTING.md menyatakan PR dari luar tim ditutup tanpa review. Saluran resmi orang luar adalah issue dengan template bug report atau feature request, atau GitHub Discussions untuk pertanyaan/ide.",
+    "Tulis laporan yang bisa langsung dipickup core: versi persis, langkah reproduksi, dan bila sudah tahu lokasinya sebutkan file/fungsi yang dicurigai — pola inilah yang dipakai issue yang benar-benar ditutup core, mis. #7355 (menunjuk MAX_QUESTIONS di decision_rerank_interface.py) dan #7046 (tabel file:baris + target pengganti untuk link 404).",
+    "Bila sudah punya patch, tautkan cabang/commit pribadi di komentar issue sebagai bukti diagnosis (seperti skybleak333 pada #7444), tetapi jangan mengharapkan patch itu di-merge atas nama Anda; di sampel, core selalu mengimplementasikan ulang lewat PR-nya sendiri.",
+    "Untuk kesalahan docs/README, berikan lokasi file:baris dan redaksi pengganti yang konkret (#7046, #7366, #7367) — issue semacam ini ditutup core dalam PR batch docs terpusat (#7519), bukan lewat PR kontributor.",
+    "Topik evaluasi model di luar server dapat dipindahkan maintainer ke diskusi Hugging Face (#7071 ditutup setelah isinya dipindah ke hindsight-ai/hs-decide-1-flash/discussions) — ajukan materi model di forum model, bukan sebagai issue server."
+  ],
+  "caveats": [
+    "Sampel adalah fallback: repo tidak memiliki label pemula apa pun (daftar 12 label tidak memuat varian good-first/beginner/easy/help-wanted), sehingga 20 issue ini adalah closed issue terbaru secara umum, bukan kohort beginner; label 'easy' sempat terkena 403 sekunder dan baru terkonfirmasi 0 pada retry run ulang.",
+    "Sort updated desc terkonsentrasi pada batch penutupan 14-15 Desember 2026 oleh satu kolaborator (nicoloboschi), sehingga sampel sangat miring ke pola core-batch-fix dan tidak mewakili proporsi historis repo.",
+    "Status core disimpulkan dari authorAssociation (COLLABORATOR untuk nicoloboschi) dan pola author==merged_by pada seluruh PR yang diverifikasi; endpoint collaborators tidak dipakai.",
+    "Cross-reference lintas-repo (mis. PR mitodl/ol-llm #61 pada #6498 dan issue-issue eksternal pada #6554/#7071) dikecualikan sebagai bukti PR; hanya PR dalam hindsightai/hindsight yang diverifikasi (13 PR).",
+    "Kegagalan fetch awal memuat detail PR cross-reference kosong karena pemeriksaan field pull_request pada timeline REST; seluruh PR terkait kemudian diambil ulang secara eksplisit per nomor dan diverifikasi author/merged_by-nya di prs.json lokal.",
+    "successful_claims kosong adalah hasil yang disengaja dan sesuai bukti: tidak ada rantai claim eksternal -> PR sendiri yang ter-merge dalam sampel, dan CONTRIBUTING.md memang menutup jalur tersebut."
+  ]
+}

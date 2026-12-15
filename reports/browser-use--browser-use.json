@@ -1,0 +1,78 @@
+{
+  "version": 4,
+  "repo": "browser-use/browser-use",
+  "sample_scope": "Search API per-label (repo:browser-use/browser-use is:issue is:closed, sort updated desc, paced 2.2s + retry 403): good first issue=7, help wanted=5, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0 (last two 403 on first pass, confirmed 0 on paced retry). Labelled union=12 unique issues (>=8, no fallback to closed-overall). All 12 read in full: all comments, ASSIGNED/CLOSED/CROSS_REFERENCED timeline, assignees, and every cross-referenced PR plus PRs mentioned in comments (#1829, #1710, #1706, #2104, #2105 checked). Closed/updated range 2024-11-17 to 2025-09-07 (1830 bumped 2025-06-09).",
+  "sampled_issue_numbers": [762, 102, 1728, 1830, 1628, 1726, 1525, 1431, 62, 439, 124, 17],
+  "confidence": "medium",
+  "narrative": "Pola dominan di 12 issue terlabel ini bukan claim lalu assign: tidak ada satu pun klaim eksternal yang berujung pada PR gabungan milik pengklaim sendiri dengan komentar klaim sebelum bekerja. Tiga assignment yang tercatat semuanya core menugaskan dirinya sendiri (Cfomodz di #762 dan #439, pirate di #1728), bukan memberikan issue kepada newcomer. PR eksternal yang benar-benar digabung justru silent winners tanpa komentar klaim: limingzhong61 #1767 untuk #1728, sandeepsalwan1 #1688 untuk #1628, dan maxcomperatore #1532/#1534 untuk #1525/#1431, semuanya digabung oleh pirate. Shyanil (#439) dan Saksham1387 (#124) juga berkomentar/membuat PR tanpa klaim pendahuluan; #124 adalah reporter-fix karena Saksham1387 adalah pelapor sekaligus penulis PR #126 yang digabung gregpr07, menewaskan PR saingan #160 dan klaim sesudahnya. Klaim yang eksplisit justru gagal: RutamBhagat (#102) dan KhalidAlHabbash (#762) PR-nya ditutup tidak digabung, ajuijas (#1628) dan Pranavjeet-Naidu (#62) tidak pernah di-assign, dan ameeetgaikwad/C0mRD (#124) kalah balapan dari PR pelapor. Penutupan sering bukan otomatis saat merge: #1728 baru ditutup pirate sekitar tujuh minggu setelah PR digabung setelah pelapor memastikan perbaikan di 0.3.3, #1628 ditutup pelapor Saik0s, dan #102 ditutup Cfomodz berbulan-bulan kemudian dengan merujuk PR self-merge core #2104/#2105. Dua issue ditutup not_planned oleh pirate karena perubahan arah core (#1726 dukungan Firefox dihapus, #62 digantikan fokus patchright).",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim resmi/bot di sampel. Newcomer menulis misalnya 'Can I solve this issue?' kepada @pirate (#1628, ajuijas) atau 'Would like to take this @gregpr07' (#124, ameeetgaikwad), tetapi thread tidak menunjukkan balasan assignment kepada mereka. Sebaliknya semua PR eksternal yang digabung (limingzhong61 #1767, sandeepsalwan1 #1688, maxcomperatore #1532/#1534) datang tanpa komentar klaim sama sekali, jadi gerbang nyata adalah PR yang bisa digabung, bukan klaim di komentar.",
+    "assign": "Assignment praktis tidak diberikan kepada pengambil eksternal di sampel. Satu-satunya event ASSIGNED adalah self-assign core: Cfomodz menugaskan dirinya sendiri di #762 (2025-02-22) dan #439 (2025-02-21), pirate menugaskan dirinya sendiri di #1728 (2025-05-24). Tidak ada penugasan kepada ajuijas, RutamBhagat, KhalidAlHabbash, atau pengklaim lain, dan tidak ada deadline/unassign yang tercatat; issue #762/#439 tetap berlabel assignee core itu sampai ditutup.",
+    "pr": "PR eksternal digabung oleh core yang berbeda dari penulisnya (pirate menggabungkan #1767, #1688, #1532, #1534; gregpr07 menggabungkan #126), tetapi sering tanpa klaim pendahuluan dan kadang disambiguasi dengan PR duplikat dari penulis sama (Shyanil: #919 ditutup tidak digabung, #834 digabung di #439) atau PR balapan antar-orang (#160 vishwamartur ditutup tidak digabung saat #126 Saksham1387 reporter-fix digabung di #124). PR dengan tautan semantik longgar juga tidak otomatis menyelesaikan issue terkait: #1875 Anirudha619 digabung untuk #1876 dan hanya ter-cross-reference di #1830, yang selesai oleh commit pirate di main. Self-merge core dikecualikan sebagai bukti newcomer, misalnya pirate #1829 dan mertunsall #2104/#2105 (penulis==merged_by).",
+    "close": "'Closed' tidak selalu berarti merge PR terkait pada saat itu juga. pirate menutup langsung pada detik yang sama dengan merge untuk #1525/#1431 dan menutup not_planned #1726/#62 karena pivot (Firefox dihapus, fokus patchright), Cfomodz menutup #102 berbulan-bulan kemudian dengan merujuk #2104/#2105 dan #762 lama setelah PR #813 tidak digabung, pelapor Saik0s menutup #1628, dan pelapor tgaldes menutup #17 setelah gregpr07 mengatakan sudah mendorong perbaikan langsung tanpa PR. Tidak ada penutupan bot/stale di 12 thread ini."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "RutamBhagat",
+      "quote": "Hey @gregpr07 I would like to work on this issue issue",
+      "issue_number": 102,
+      "issue_url": "https://github.com/browser-use/browser-use/issues/102",
+      "outcome": "Dipersilakan gregpr07 ('you can also push the PR'), tetapi PR #107 ditutup tidak digabung (2024-12-26) untuk tugas rewrite git history; issue akhirnya ditutup Cfomodz 2025-08-29 dengan merujuk PR self-merge core mertunsall #2104/#2105, bukan PR RutamBhagat."
+    },
+    {
+      "author_login": "Jashwanth537",
+      "quote": "hey @gregpr07 , I'm new to the codebase. Can I pick this up, if not solved yet?",
+      "issue_number": 102,
+      "issue_url": "https://github.com/browser-use/browser-use/issues/102",
+      "outcome": "Tidak ada assign dan tidak ada PR darinya; issue ditutup Cfomodz sekitar dua bulan kemudian (2025-08-29) atas dasar PR core lain."
+    },
+    {
+      "author_login": "KhalidAlHabbash",
+      "quote": "@MagMueller Is this bug still open? I want to take a shot at this.",
+      "issue_number": 762,
+      "issue_url": "https://github.com/browser-use/browser-use/issues/762",
+      "outcome": "Tidak ada assignment (assignee tetap Cfomodz yang self-assign) dan tidak ada PR darinya; PR silent mannaandpoem #813 ditutup tidak digabung, issue baru ditutup MagMueller 2025-09-07 tanpa PR eksternal yang digabung."
+    },
+    {
+      "author_login": "ajuijas",
+      "quote": "@pirate Can I solve this issue?",
+      "issue_number": 1628,
+      "issue_url": "https://github.com/browser-use/browser-use/issues/1628",
+      "outcome": "Tidak pernah terlihat di-assign; PR silent sandeepsalwan1 #1688 digabung pirate (2025-05-15) dan issue ditutup pelapor Saik0s kemudian, bukan PR ajuijas."
+    },
+    {
+      "author_login": "Pranavjeet-Naidu",
+      "quote": "Is this issue still open ? if yes , i would like to take a look at using Pyppeteer considering the usage of python",
+      "issue_number": 62,
+      "issue_url": "https://github.com/browser-use/browser-use/issues/62",
+      "outcome": "Tidak ada assign/PR; pirate menutup issue not_planned (2025-04-27) dengan alasan core beralih ke dukungan patchright di main."
+    },
+    {
+      "author_login": "ameeetgaikwad",
+      "quote": "Would like to take this @gregpr07",
+      "issue_number": 124,
+      "issue_url": "https://github.com/browser-use/browser-use/issues/124",
+      "outcome": "Kalah balapan: komentar datang setelah PR #126 milik pelapor Saksham1387 dibuka; #126 digabung gregpr07, ameeetgaikwad tidak membuat PR/assign."
+    },
+    {
+      "author_login": "C0mRD",
+      "quote": "I would like to work on this @gregpr07",
+      "issue_number": 124,
+      "issue_url": "https://github.com/browser-use/browser-use/issues/124",
+      "outcome": "Kalah balapan yang sama dengan ameeetgaikwad; PR pelapor #126 digabung dan PR saingan vishwamartur #160 ditutup tidak digabung, C0mRD tidak membuat PR."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign: di sampel tidak ada pengklaim eksternal yang di-assign (hanya Cfomodz/pirate self-assign di #762/#439/#1728), dan semua PR eksternal yang digabung datang tanpa komentar klaim — langsung kirimkan PR terfokus dengan 'Fixes #N' yang menjelaskan issue, seperti silent winners #1532/#1534 dan #1688.",
+    "Periksa PR yang sudah terbuka dan versi main terbaru sebelum mulai: #124 menunjukkan PR pelapor #126 mengalahkan klaim sesudahnya dan PR balapan #160; #439 menunjukkan PR duplikat Shyanil #919 ditutup sementara #834 digabung; #1728/#1830 hanya selesai setelah pengujian di main/0.3.3.",
+    "Konfirmasi arah core sebelum pekerjaan besar yang bisa dibatalkan pivot: #1726 ditutup not_planned setelah pirate menghapus dukungan Firefox, #62 ditutup not_planned demi patchright, dan PR rewrite-history #107 untuk #102 tidak digabung (penyelesaian datang dari self-merge core #2104/#2105).",
+    "Setelah PR digabung, jangan asumsikan issue tertutup: #1728 tetap terbuka ~7 minggu sampai pelapor mengonfirmasi di 0.3.3 lalu pirate menutupnya, dan #1628 ditutup pelapornya sendiri — ping pelapor/core dengan bukti pengujian di main agar issue ditutup."
+  ],
+  "caveats": [
+    "Sampel kecil dan historis: union terlabel hanya 12 issue (good first issue=7, help wanted=5, tujuh label lain terverifikasi 0 setelah retry paced; pass pertama good-first-issue/starter sempat 403), seluruhnya sudah ditutup antara 2024-11-17 dan 2025-09-07, jadi pola assign/claim saat ini bisa berbeda.",
+    "Tidak ada successful_claims yang terverifikasi karena semua penulis PR yang digabung adalah silent winners, reporter-fix (#124 Saksham1387), atau pengumum setelah PR dibuat (Shyanil #439) — bukan karena tidak ada kontribusi eksternal yang digabung.",
+    "Status core (pirate, Cfomodz, gregpr07, MagMueller, mertunsall) disimpulkan secara perilaku dari self-assign, label, merge, dan close berulang di thread; endpoint collaborators tidak diperiksa.",
+    "PR yang hanya disebut di komentar tanpa cross-reference (#1829, #1710, #1706, #2104, #2105) diperiksa terpisah dan self-merge core di antaranya dikecualikan dari bukti newcomer; PR #1875 untuk #1830 ternyata bertaut 'Fixes #1876' sehingga tidak dihitung sebagai penyelesaian claim untuk #1830."
+  ]
+}

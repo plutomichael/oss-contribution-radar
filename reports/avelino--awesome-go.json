@@ -1,0 +1,108 @@
+{
+  "version": 4,
+  "repo": "avelino/awesome-go",
+  "sample_scope": "Per-label Search API (repo:avelino/awesome-go is:issue is:closed, sort updated desc, pace 2.2s, retry 403): 'good first issue'=0, 'good-first-issue'=6 (#6592, #6643, #6915, #6675, #5136, #5541), 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=36. Di daftar label repo hanya 'good-first-issue' dan 'help wanted' dari label yang dicari yang benar-benar ada. Union berlabel=36 (>=8) sehingga tidak fallback; diambil ~20 terbaru berdasarkan updated desc dan DIBACA PENUH (semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, detail PR cross-ref ber-html_url repo ini). Sampel_sampel interleaving issue 2026 hasil revival komentar baru (mis. #1931, #1446 tersentuh 2026) dengan issue lama dari era core berbeda.",
+  "sampled_issue_numbers": [
+    6592,
+    6643,
+    6915,
+    6685,
+    1931,
+    6675,
+    5136,
+    1446,
+    5541,
+    5379,
+    4244,
+    4868,
+    4114,
+    4869,
+    4864,
+    4837,
+    4635,
+    4026,
+    4210,
+    4264
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan BUKAN claim-lalu-assign, melainkan triase owner lalu PR langsung tanpa assignment: 18 dari 20 issue tidak pernah punya event ASSIGNED dan assignees kosong sepanjang hidupnya. Klaster terbaru (6592, 6643, 6915, 6675 plus 6685 berlabel help wanted) menunjukkan pola yang sama berulang: avelino (OWNER) membalas dengan diagnosis sangat spesifik (file/fungsi: regex coverage di .github/scripts/check-quality/main.go dan join label di pr-quality-check.yaml untuk #6643; cacheFilePath()/parseRepoURL() untuk #6915; pin goldmark v1.6.0 di go.mod untuk #6675; allowlist sebelum template.HTML untuk #6685; perintah memindah satu baris Kong menjaga urutan alfabetis untuk #6592) dan secara eksplisit mengundang PR ('A PR is welcome', 'Want to send a PR?', 'good first contribution for Hacktoberfest'), lalu PR eksternal di-merge avelino dan issue ditutup avelino pada detik yang sama dengan merge. Di klaster ini pemenang PR campuran claim berkomentar (katepallewarprathmesh-sketch di #6643/#6675, huntermatthews reporter-fix di #6592) dan pemenang diam tanpa komentar claim sama sekali (Kiddo4993 di #6915, chaitanya-y20 di #6685) — yang diam tidak dicatat sebagai successful_claims karena tidak ada kutipan claim. Satu-satunya rantai claim-assign-PR yang bersih adalah #5379: phanirithvij (COLLABORATOR) sempat mengambil alih ('I'll work on this in a pr'), lalu meng-unassign dirinya sendiri dan meng-assign Arnav-2004 setelah Arnav berkomentar, dan PR Arnav di-merge yassinebenaid (COLLABORATOR). Assignment lain hanya #1931 (2018): avelino meng-assign 9 orang sekaligus termasuk dirinya dan orang-orang core saat itu, tidak terkait penyelesaian akhirnya. Sisa sampel menunjukkan sisi lain label 'help wanted': issue diskusi kebijakan/kurasi yang sangat luas (#1446, #4244), issue checklist stale-repo (#5136, dibuka alexbozhenko sebagai test issue untuk PR-nya sendiri #5127 dan akhirnya ditutup reporternya sendiri sambil menyatakan workflow masih rusak), serta sampah/spam yang ditutup massal avelino (#4864, #4837, #4635, #4210, dan batch penutupan 2023-05-01 untuk #4114/#4869). Kegagalan nyata berupa claim berkomentar tanpa PR (Kwynto di #4026, aashutoshrathi di #1446, takeover Ma124 di #1931 yang tidak berujung PR merged terverifikasi dan issue-nya ditutup owner 2021) dan PR balap diam yang ditutup unmerged (morning-verlu #6593 dan Aryan9891 #6797 untuk #6592; dua percobaan pertama paulburlumi #4886/#4887 sebelum #4896-nya merged untuk #4868 — paulburlumi adalah pemenang diam hasil retry, bukan failed_claim karena ia tidak pernah berkomentar claim). PR dari avelino sendiri (#6860 untuk #6592) dan issue checklist core phanirithvij (#5541, ditutup dirinya sendiri) dikeluarkan sebagai core resolver/self-merge.",
+  "how_take": {
+    "claim": "Claim bersifat informal, opsional, dan tidak mengunci apa pun: buktinya katepallewarprathmesh-sketch menulis 'I'd like to take this up for Hacktoberfest!' (#6675) dan 'I'd like to claim this issue' (#6643) — dua-duanya dibalas avelino sekadar 'thanks for picking this up... in my review queue', tanpa assignment — sementara pemenang di #6915, #6685, #4868, #4026 tidak menulis claim sama sekali. Balapan nyata terjadi di #6592: dua PR diam (morning-verlu, Aryan9891) ditutup unmerged sementara reporter huntermatthews yang bertanya 'Should I attempt a patch?' dan mendapat restu avelino yang akhirnya merged.",
+    "assign": "Assignment praktis tidak ada: 18/20 issue tidak pernah di-ASSIGNED dan assignees selalu kosong. Pengecualian hanya #5379 (handover phanirithvij ke Arnav-2004 pada 2024-10-04, di detik yang sama dengan komentar 'sure') dan #1931 (assignment massal 9 orang oleh avelino pada 2018-07-06 termasuk core). Tidak ada bot yang meng-assign; tutupnya issue oleh bot stale pun tidak terlihat di sampel ini.",
+    "pr": "Jalurnya adalah PR langsung, kecil dan satu-perubahan, sering dibuka dalam hitungan jam setelah komentar triase avelino (Kiddo4993 <1 jam setelah #6915; katepallewarprathmesh-sketch sehari setelah #6675/#6643), tetapi merge-nya bisa jauh kemudian (PR #6739 dibuka 2026-10-04, merged 2026-11-28 oleh avelino). Merge dilakukan core: avelino untuk klaster 2026 dan #4868/#4026, phanirithvij untuk #4264 (reporter-fix diam cglotr) dan PR terkait #5136, yassinebenaid untuk #5379. Tidak ada self-merge eksternal di sampel; satu-satunya PR author==core adalah #6860 oleh avelino untuk #6592 yang dikeluarkan dari bukti claim.",
+    "close": "Close mengikuti merge secara harfiah pada klaster terbaru: avelino menutup #6915, #6685, #6675, #6643 pada timestamp closed PR-nya. Pola lain: reporter menutup sendiri (#6592 oleh huntermatthews setelah patch-nya merged, #4244 oleh frederikhors untuk diskusi kebijakan, #5136 oleh alexbozhenko), core menutup issue-nya sendiri (#5541 oleh phanirithvij), dan penutupan massal owner untuk sampah/diskusi basi (#4864, #4837, #4635, #4210 pada 2022-2023; #4114/#4869 pada batch 2023-05-01T21:00-01Z). Closed karena itu tidak selalu berarti selesai: #5136 ditutup reporter sambil menyatakan workflow run-check.yaml masih rusak dan butuh orang lain."
+  },
+  "successful_claims": [
+    {
+      "author_login": "katepallewarprathmesh-sketch",
+      "quote": "Hi @avelino, I'd like to take this up for Hacktoberfest!",
+      "issue_number": 6675,
+      "issue_url": "https://github.com/avelino/awesome-go/issues/6675",
+      "pr_number": 6738,
+      "pr_url": "https://github.com/avelino/awesome-go/pull/6738"
+    },
+    {
+      "author_login": "katepallewarprathmesh-sketch",
+      "quote": "Hi @avelino, I’d like to claim this issue.",
+      "issue_number": 6643,
+      "issue_url": "https://github.com/avelino/awesome-go/issues/6643",
+      "pr_number": 6739,
+      "pr_url": "https://github.com/avelino/awesome-go/pull/6739"
+    },
+    {
+      "author_login": "Arnav-2004",
+      "quote": "@yassinebenaid and @phanirithvij I noticed that this issue has been inactive for a while. I'd be happy to work on it if it's still relevant.",
+      "issue_number": 5379,
+      "issue_url": "https://github.com/avelino/awesome-go/issues/5379",
+      "pr_number": 5422,
+      "pr_url": "https://github.com/avelino/awesome-go/pull/5422"
+    },
+    {
+      "author_login": "huntermatthews",
+      "quote": "Should I attempt a patch?",
+      "issue_number": 6592,
+      "issue_url": "https://github.com/avelino/awesome-go/issues/6592",
+      "pr_number": 6860,
+      "pr_url": "https://github.com/avelino/awesome-go/pull/6860"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Kwynto",
+      "quote": "I wanted to solve this problem.",
+      "issue_number": 4026,
+      "issue_url": "https://github.com/avelino/awesome-go/issues/4026",
+      "outcome": "Tidak membuka PR: setelah berjam-jam memeriksa ia mengaku tidak dapat mereproduksi masalah ('Perhaps this issue needs to be closed?'); issue akhirnya selesai lewat PR diam benschoch #4408 yang di-merge avelino."
+    },
+    {
+      "author_login": "aashutoshrathi",
+      "quote": "@avelino Can I take this task?",
+      "issue_number": 1446,
+      "issue_url": "https://github.com/avelino/awesome-go/issues/1446",
+      "outcome": "Tidak ada PR darinya dan tidak pernah di-assign; issue diskusi kurasi yang sangat luas ini ditutup avelino pada 2020-08-12 dan percakapan dialihkan ke issue baru #3211 (mrKappen), tanpa penyelesaian oleh pengklaim."
+    },
+    {
+      "author_login": "Ma124",
+      "quote": "@avelino yes, I'd be very happy to do so.",
+      "issue_number": 1931,
+      "issue_url": "https://github.com/avelino/awesome-go/issues/1931",
+      "outcome": "Menerima takeover eksplisit dari avelino ('can you assume this implementation along with this issue?') pada 2020-07-13, tetapi tidak ada PR merged atas namanya yang terverifikasi di timeline repo; issue dengan 9 assignee sejak 2018 itu ditutup avelino pada 2021-05-13 tanpa PR implementasinya."
+    }
+  ],
+  "steps": [
+    "Ambil hanya dari label 'good-first-issue' (ejaan dengan strip; 'good first issue' berspasi = 0 closed) plus 'help wanted'/'security', lalu baca komentar triase avelino sampai tuntas — diagnosis file/fungsinya (cacheFilePath/parseRepoURL di #6915, regex di .github/scripts/check-quality/main.go pada #6643, pin goldmark di go.mod pada #6675) adalah spesifikasi fix-nya, bukan judul issue.",
+    "Kirim komentar claim pendek ala katepallewarprathmesh-sketch atau Arnav-2004 (nyatakan mau mengambil + versi/target PR yang akan dibuka), lalu langsung buka PR kecil satu perubahan: bump satu dependensi ke versi yang disebut owner, pindah satu baris README, atau satu fix CI — jangan menunggu assignment, karena 18/20 issue tidak pernah di-assign.",
+    "Untuk PR yang menyentuh README (pindah kategori seperti Kong di #6592, tambah kategori seperti Reflection di #5379), jaga urutan alfabetis dan sertakan link forge + pkg.go.dev untuk entri terkait; avelino memperingatkan bot tetap memintanya bahkan untuk sekadar memindah baris.",
+    "Sebelum membuka PR, periksa cross-reference yang sudah menempel di issue agar tidak menjadi PR balap ketiga yang ditutup unmerged seperti morning-verlu #6593 dan Aryan9891 #6797 pada #6592; issue yang sudah punya PR merged diam (mis. #6915 oleh Kiddo4993) sudah selesai.",
+    "Hindari issue checklist/diskusi raksasa berlabel help wanted tanpa scope PR tunggal (#5136 daftar stale-repo, #1446 'Please curate this list', #1931, #4244, #4869) — di sampel semuanya berakhir ditutup owner/reporter sebagai diskusi atau test-issue, bukan oleh pengklaim.",
+    "Siapkan menunggu review queue owner: PR #6739 dibuka 2026-10-04 baru merged/closed 2026-11-28 oleh avelino, dan #6737 butuh tiga minggu; jangan membuka PR duplikat/retry diam-diam seperti seri #4886/#4887/#4896 pada #4868 kecuali PR sebelumnya benar-benar ditutup."
+  ],
+  "caveats": [
+    "Sampel berlabel (bukan fallback): union 36 issue (6 good-first-issue + 36 help wanted, tanpa tumpang tindih berarti di 20 teratas) sehingga 20 terbaru berdasarkan updated desc dipakai; karena sorting updated, issue lama yang disentuh komentar 2026 (#1931, #1446) masuk berdampingan dengan klaster bug 2026 yang sesungguhnya actionable — pola era 2017-2021 (assignment massal #1931, diskusi IssueHunt) tidak boleh dibaca sebagai pola saat ini.",
+    "Label beginner lain ('good first issue' berspasi, 'beginner-friendly', 'beginner', 'easy', 'easy pickings', 'first-timers-only', 'starter') semuanya 0 closed dan tidak ada di daftar label repo; yang hidup hanya 'good-first-issue' (6 closed, 4 di antaranya klaster 2026) dan 'help wanted' (36 closed, banyak spam/diskusi).",
+    "successful_claims hanya memuat rantai komentar-claim -> PR merged sendiri -> issue closed: pemenang diam tanpa komentar claim (Kiddo4993 #6915, chaitanya-y20 #6685, benschoch #4026, cglotr reporter-fix #4264, paulburlumi #4868 setelah dua PR unmerged) sengaja tidak dicatat, dan baru disebut di narasi. huntermatthews (#6592) adalah reporter-fix yang berkomentar sebelum PR, dicatat sebagai successful_claim dengan catatan reporter-fix.",
+    "Core yang dikeluarkan dari bukti: avelino (OWNER; termasuk PR-nya #6860 untuk #6592 dan semua penutupan massalnya), phanirithvij dan yassinebenaid (COLLABORATOR; pengambil-alih awal #5379, merger #4264, pembuat/penutup checklist #5541), serta assignee massal 2018 di #1931. Status core diambil dari author_association OWNER/COLLABORATOR pada komentar/PR dan merged_by; endpoint collaborators repo tidak dapat diakses token (403 push access) sehingga tidak dicek terpisah.",
+    "Cross-reference lintas-repo (mis. PR #1 di fork katepallewarprathmesh-sketch/awesome-go dan issue fork lain pada timeline #6643/#5136/#4026) adalah collision nomor dan dikeluarkan; hanya PR ber-html_url di avelino/awesome-go yang dihitung. PR #5384 untuk #5136 hanya disebut komentar (42atomys) dan tidak muncul sebagai cross-reference terverifikasi, sehingga tidak dijadikan bukti rantai.",
+    "failed_claims hanya untuk claim berkomentar yang gagal; kegagalan tanpa komentar (PR diam morning-verlu/Aryan9891 ditutup unmerged pada #6592, dua PR pertama paulburlumi pada #4868) dicatat di narasi saja. Beberapa komentar minat kabur di #1446 (bketelsen, hewiefreeman, mainrs) tidak dihitung claim formal karena tidak menjanjikan PR dan tidak pernah ditanggapi assignment."
+  ]
+}

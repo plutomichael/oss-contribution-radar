@@ -1,0 +1,82 @@
+{
+  "version": 4,
+  "repo": "openclaw/openclaw",
+  "sample_scope": "Search API per label is:issue is:closed sort=updated desc (pace 2.2s, retry 403): good first issue=19, help wanted=5, good-first-issue/beginner-friendly/beginner/easy pickings/first-timers-only=0; easy dan starter tidak terverifikasi karena retry 403 secondary-rate-limit habis. Union label terverifikasi=23 sehingga tidak fallback; diambil 20 terbaru by updated_at. Per isu dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-reference dalam repo (PR asing dari timeline dibuang).",
+  "sampled_issue_numbers": [
+    221697,
+    221696,
+    221569,
+    219408,
+    156985,
+    114927,
+    107391,
+    157491,
+    103849,
+    103729,
+    103954,
+    104865,
+    103736,
+    105439,
+    102250,
+    102915,
+    75,
+    100661,
+    123,
+    1681
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominannya bukan klaim-assign, melainkan balapan PR senyap yang diputuskan core. Dari 20 isu tertutup berlabel pemula, komentar klaim eksternal hanya muncul di #100661, #156985, dan #1681, dan ketiganya gagal: Hackerismydream kalah dari PR senyap ZOOWH #100697, PR myagizmaktav #157046 ditutup dan tersupersesi roboclaw-bot #191294, serta PR joeynyc #1900/#4455 ditutup tanpa merge. Sebaliknya pemenang eksternal seperti xialonglee (#114927/PR #115491), destire-mio (#103954/PR #104495, #102250/PR #105258), xiaobao-k8s (#105439/PR #105614), BryanTegomoh (#107391/PR #107660), dan ZOOWH (#102915/PR #102971) tidak pernah mengklaim di isu; mereka langsung membuka PR yang di-merge steipete atau vincentkoc, sering pada detik yang sama dengan penutupan isu. Assignment hampir hanya self-assign core (VACInc di #221697/#221696, vyctorbrzezowski di #221569, steipete di #103736), sementara bot clawsweeper[bot] memasang label, mereview reproduksi current-main, dan kadang menjalankan auto-implementasi tanpa menugaskan manusia. Banyak isu juga berakhir lewat PR self-merge core setelah PR eksternal mandek (#103849 oleh steipete #111072, #103729 oleh steipete #111049, #103736 oleh steipete #105289), satu reporter-fix (#104865 oleh arcabotai sendiri), atau penutupan bot atas isu raksasa usang #75. Gerbang nyatanya adalah kecepatan, reproduksi current-main yang bersih, dan PR yang bisa diselamatkan maintainer, bukan komentar 'saya ambil'.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang mengikat. Komentar ambil-kerja ada (#100661 Hackerismydream, #156985 myagizmaktav) tetapi tidak memberi hak: keduanya kalah dari PR lain. Mayoritas pemenang eksternal adalah silent PR winner tanpa komentar klaim sama sekali, misalnya ZOOWH, xialonglee, dan destire-mio.",
+    "assign": "Assignment nyaris tidak dipakai untuk kontributor luar. Yang teramati adalah self-assign core: VACInc menugaskan dirinya di #221697/#221696, vyctorbrzezowski di #221569, daniel-lxs di #219408, steipete di #103736. clawsweeper[bot] hanya memberi label/review dan antrean auto-implementasi (opt-out disebut di komentar progresnya), bukan assign ke manusia.",
+    "pr": "PR-first race. Satu isu menarik banyak PR duplikat dalam hari yang sama (#103849, #103954, #102250, #107391 masing-masing dengan banyak PR tertutup tanpa merge). Yang di-merge biasanya PR kecil terfokus dengan Fixes #N dan bukti reproduksi; steipete/vincentkoc/daniel-lxs/jalehman yang men-merge, kerap sedetik sebelum isu tertutup. Core juga sering mengambil alih dan men-merge versi sendiri (steipete #111072, #111049, #105289), jadi PR eksternal yang mandek biasanya ditutup sunyi, bukan dinegosiasikan.",
+    "close": "Penutupan umumnya oleh merger pada timestamp yang sama dengan merge (mis. #219408: PR #219428 merge 18:45:51Z, isu tutup 18:45:52Z oleh daniel-lxs). Jalur lain: clawsweeper[bot] menutup isu yang sudah diperbaiki di main (#156985) atau isu mega-usang #75, dan VACInc menutup dua isu benchmark miliknya (#221697/#221696) sebagai completed walau PR terkaitnya tertutup tanpa merge. Jadi 'closed/completed' tidak selalu berarti PR pengklaim yang merge."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "Hackerismydream",
+      "quote": "I'll take this and open a focused PR with regression coverage.",
+      "issue_number": 100661,
+      "issue_url": "https://github.com/openclaw/openclaw/issues/100661",
+      "outcome": "Klaim tidak mengamankan apa pun: PR miliknya #100726 ditutup tanpa merge, sedangkan PR senyap ZOOWH #100697 di-merge vincentkoc dan isu ditutup pada 2026-07-06."
+    },
+    {
+      "author_login": "myagizmaktav",
+      "quote": "I'd like to take this one (I see the ClawSweeper auto-implementation stopped twice before completion; happy to step back if a maintainer or the bot",
+      "issue_number": 156985,
+      "issue_url": "https://github.com/openclaw/openclaw/issues/156985",
+      "outcome": "PR #157046 ditutup tanpa merge dan dinyatakan tersupersesi oleh PR roboclaw-bot #191294 ('Supersedes #157046'); isu kemudian ditutup clawsweeper[bot] sebagai sudah diperbaiki di main."
+    },
+    {
+      "author_login": "joeynyc",
+      "quote": "PR submitted for the **image paste support** portion: #1900",
+      "issue_number": 1681,
+      "issue_url": "https://github.com/openclaw/openclaw/issues/1681",
+      "outcome": "PR #1900 dan pengajuan ulang #4455 sama-sama ditutup tanpa merge; steipete menutup isu pada 2026-01-26 sebelum #4455 muncul."
+    },
+    {
+      "author_login": "jiakeboge",
+      "quote": "I'd like to pick up the remaining two features from this issue:",
+      "issue_number": 1681,
+      "issue_url": "https://github.com/openclaw/openclaw/issues/1681",
+      "outcome": "Tidak ada PR terkait dari jiakeboge di thread; isu ditutup steipete sekitar satu jam kemudian dan fitur sisanya tidak terbukti dikerjakan lewat isu ini."
+    }
+  ],
+  "steps": [
+    "Periksa cross-reference PR dan label clawsweeper:fix-shape-clear/current-main-repro lebih dulu; ulasan bot di #219408 menegaskan 'there is no need for a second PR', jadi jangan membuka PR duplikat bila sudah ada PR aktif yang layak.",
+    "Jangan menunggu assign atau cukup berkomentar 'I'll take this' — klaim seperti itu tetap kalah di #100661 dan #156985. Langsung kirim PR kecil terfokus dengan 'Fixes #N', reproduksi current-main, dan regression test.",
+    "Aktifkan 'Allow edits from maintainers' pada PR: pola penyelamatan core terlihat pada PR steipete #111049 yang mewajibkan izin edit maintainer agar branch bisa dibantu dan di-merge, bukan ditutup.",
+    "Jaga scope satu batas file/fungsi dan sebutkan path+fungsi persis seperti isu hasil reproduksi clawsweeper; PR pemenang yang terbaca (xiaobao-k8s #105614, destire-mio #104495) sempit dan langsung menjawab diagnosis isu.",
+    "Balas cepat dan pantau thread: banyak PR pesaing ditutup tanpa merge pada hari yang sama, dan steipete/vincentkoc men-merge pemenang lalu menutup isu dalam hitungan detik, jadi keterlambatan berarti kalah balapan.",
+    "Bila clawsweeper[bot] mengumumkan auto-implementation yang antre (seperti #157491), bergerak lebih cepat atau nyatakan secara eksplisit di thread bahwa Anda sudah memiliki branch/PR agar tidak tersupersesi implementasi bot/core (pelajaran dari #156985)."
+  ],
+  "caveats": [
+    "Label easy dan starter tidak terverifikasi: retry 403 secondary rate limit habis pada kedua label itu, sehingga union 23 hanya dari label terverifikasi (good first issue 19 + help wanted 5, overlap 1).",
+    "Urutan updated desc mencondongkan sampel ke isu yang baru disentuh bot/core dan isu mega lama yang ditutup lambat (#75 dengan 568 event timeline, #123, #1681 dari Januari 2026); ini cohort penutupan, bukan cohort klaim pemula yang bersih.",
+    "Status core disimpulkan secara perilaku dari self-merge, merge orang lain, assign-diri, dan penutupan (steipete berasosiasi CONTRIBUTOR tetapi bertindak sebagai owner; vincentkoc/VACInc/vyctorbrzezowski MEMBER; roboclaw-bot dan clawsweeper[bot] bot kolaborator).",
+    "Tidak ditemukan satu pun rantai eksternal claim->PR-sendiri-di-merge di sampel; successful_claims sengaja kosong. Pemenang senyap dicatat di naratif, bukan dihitung sebagai klaim.",
+    "Timeline #75 memuat banyak cross-reference lintas-repo; hanya PR ber-url openclaw/openclaw yang dipakai sebagai bukti, sisanya dibuang.",
+    "Dua isu VACInc (#221697/#221696) berstatus completed dengan PR tertutup tanpa merge; alasan penyelesaian di luar PR tersebut tidak terverifikasi dari thread, jadi tidak dipakai sebagai pola sukses."
+  ]
+}

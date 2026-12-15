@@ -1,0 +1,54 @@
+{
+  "version": 4,
+  "repo": "DietrichGebert/ponytail",
+  "sample_scope": "Search API per label (repo:DietrichGebert/ponytail is:issue is:closed, updated desc, pace 2.2s + retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0 (setelah retry 403), easy pickings=0, first-timers-only=0, starter=0 (setelah retry 403), help wanted=0; union labelled=0 (<8) sehingga fallback newest 20 closed overall (updated 2026-12-10T03:01:34Z sampai 2026-12-11T01:04:06Z; semua 20, kecuali dua di 2026-12-11, closed pada batch 2026-12-10). Per issue dibaca: issue body, semua komentar, timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED), assignees, dan 30 PR cross-referenced di repo ini (author, merged/merged_by, state, title/body).",
+  "sampled_issue_numbers": [
+    1611,
+    1586,
+    1587,
+    1588,
+    1589,
+    1206,
+    1480,
+    1398,
+    1327,
+    1223,
+    1498,
+    1312,
+    1443,
+    1553,
+    1257,
+    1470,
+    1452,
+    1560,
+    1482,
+    1490
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominannya adalah PR-first tanpa klaim dan tanpa assign sama sekali: pada 20 issue sampel tidak ada satu pun komentar klaim dari siapa pun, tidak ada event ASSIGNED/UNASSIGNED, dan semua issue assignees=[]. Pekerjaan diambil dengan langsung membuka PR berisi 'Fixes #N'. PR eksternal yang di-merge DietrichGebert (OWNER) antara lain NavpreetSSidhu #1217 untuk #1206, AnuragVerma777 #1322 untuk #1312, Vaibhav2824 #1446 untuk #1443, helmipradita #1453 untuk #1452, mirfalltnixein #1559 untuk #1553, zhangkom #1593/#1594/#1595 untuk #1588/#1589/#1586, markjoin123 #1597 untuk #1587, dan calixtemaraquin #1616 untuk #1611 (body PR itu sendiri berkata mengikuti usulan move dari @kyzdes) — semuanya diam tanpa klaim di issue-nya, jadi tidak ada yang boleh dicatat sebagai successful_claim. Reporter-fix yang berhasil: danieldutu (reporter #1257) lewat #1258 dan FernandoMrq (reporter #1560) lewat #1561. Sebaliknya reporter-fix yang macet/stuck: wswsadadbaba123 (reporter #1223) PR #1224 masih open, shaikn6 (reporter #1327) PR #1328 masih open, dan daviorlando (reporter #1398) PR #1399 masih open, sementara ketiga issue-nya ditutup completed lewat PR core DietrichGebert sendiri #1624. Race PR juga nyata: #1206 punya #1217 (merged) melawan #1235 dari 08raviyadav (closed unmerged), #1452 punya #1453 (merged) melawan #1581 dari Yuvraj0967 (closed unmerged), #1553 punya #1559 (merged) melawan #1604 dari Neelesh-FS-Dev (closed unmerged, PR yang juga menyentuh #1257/#1470). Serial Afloat16 (reporter #1470/#1480/#1482/#1490/#1498) seluruhnya closed unmerged (#1471/#1481/#1483/#1491/#1499), tetapi tiga di antaranya di-port/di-adaptasi core menjadi #1623 (melanjutkan #1471), #1622 (adapted from #1483), dan #1624 (port of #1499) — PR core self-merge author==merged_by, jadi dikecualikan dari klaim eksternal; #1490 dijawab lewat #1603 dari spontanplanlos (merged), sedangkan #1480 ditutup completed tanpa PR fix/komentar penutup yang tertaut di timeline. Semua 20 issue ditutup oleh DietrichGebert, mayoritas dalam batch 2026-12-10, sermon/merge PR sering sedetik sebelum close; tidak ada bot penutup di sampel. Closed di sini hampir selalu berarti resolved oleh merge/port core, bukan bot sweep.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim di sampel: 0 komentar klaim pada 20 issue (komentar yang ada hanya pengukuran makarasty di #1480, tambahan repro Kooooojun di #1398, 'Having the same issue...' Schillman di #1586, dan komentar penutup OWNER). Siapa pun mengambil issue dengan membuka PR langsung (mis. zhangkom untuk #1586/#1588/#1589), tanpa pernah menulis klaim di issue.",
+    "assign": "Tidak ada assignment sama sekali: 20/20 assignees kosong, 0 event ASSIGNED/UNASSIGNED di timeline, tidak ada bot assign maupun maintainer yang menugaskan. Karena union closed berlabel beginner (good first issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted) semuanya 0, tidak ada jalur beginner terlabel yang terverifikasi dan sampel ini fallback closed-overall.",
+    "pr": "PR-first dan raced: pemenang merged oleh DietrichGebert (#1217, #1322, #1446, #1453, #1559, #1593, #1594, #1595, #1597, #1616, plus reporter-fix #1258/#1561), tetapi PR yang kalah ditutup unmerged (#1235, #1471, #1481, #1483, #1491, #1499, #1581, #1604) dan tiga reporter-PR masih open saat diambil (#1224, #1328, #1399). Kegagalan tidak selalu akhir: core mem-port PR eksternal yang ditutup menjadi self-merge (#1499->#1624, #1483->#1622, #1471->#1623), jadi diff yang bersih dan bisa di-port adalah jalur nyata kedua menuju merge.",
+    "close": "Semua 20 issue ditutup DietrichGebert (OWNER), mayoritas sedetik setelah PR fix di-merge atau commit core mendarat, dan bergerombol pada 2026-12-10 (dua sisanya 2026-12-11) — maintainer melakukan batch-merge/port/close atas PR-pr Oktober–Desember. Komentar penutup OWNER hanya pada sebagian (#1223/#1327/#1398 'Fixed in #1624', #1490 'Fixed on main by #1603', #1589 'Fixed by #1594 and #1217'); sisanya close senyap tepat setelah merge. Tidak ada penutup bot dan tidak ada stale sweep di sampel, jadi state_reason=completed memang berarti resolved, kecuali #1480 yang ditutup tanpa penjelas."
+  },
+  "successful_claims": [],
+  "failed_claims": [],
+  "steps": [
+    "Jangan menunggu klaim/assign (tidak pernah terjadi di 20/20 sampel): langsung buka PR dengan 'Fixes #N' di body, seperti #1217, #1595, #1616 yang merged tanpa satu pun komentar klaim.",
+    "Tulis issue/PR dengan reproduksi presisi file:line + fixture (pola dominan reporter seperti Afloat16/makarasty/zhangkom di hooks/band/* dan hooks/ponytail-config.js) — PR semacam itu yang berulang kali di-merge atau minimal di-port core.",
+    "Cek PR terbuka yang sudah ada untuk issue yang sama sebelum membuka PR baru: #1206, #1452, dan #1553 masing-masing menarik dua PR bersaing, dan yang kalah ditutup unmerged pada hari batch-merge.",
+    "Jaga diff tetap kecil dan terisolasi per issue agar mudah di-port: tiga PR Afloat16 yang ditutup unmerged (#1471/#1483/#1499) tetap mendarat lewat #1623/#1622/#1624 setelah core mengadaptasikannya ke writer lock terbaru.",
+    "Reporter boleh mengerjakan issue-nya sendiri (danieldutu #1258 dan FernandoMrq #1561 merged), tetapi jangan berasumsi PR reporter menang: PR reporter #1224/#1328/#1399 masih open sementara issue-nya diselesaikan core via #1624 — tetap pantau dan rebase, bukan mengandalkan status reporter.",
+    "Bersiap menunggu batch maintainer: PR Oktober (#1217, #1446) baru di-merge 2026-12-10; close oleh DietrichGebert biasanya sedetik setelah merge, jadi merge-nya, bukan assign, adalah satu-satunya sinyal selesai."
+  ],
+  "caveats": [
+    "Fallback total: tidak ada closed issue berlabel beginner/help-wanted (semua 9 label=0 setelah pace 2.2s dan retry 403 untuk 'easy'/'starter'), sehingga sampel adalah 20 closed terbaru secara umum — confidence low dan bukan kohort beginner.",
+    "Skew batch: seluruh sampel closed 2026-12-10/11 oleh satu OWNER (DietrichGebert) atas PR Oktober–Desember 2026; pola 'tanpa klaim/assign' konsisten 20/20 di batch ini, tetapi bisa berbeda di luar jendela sweep tersebut.",
+    "Tidak ada klaim teks sama sekali di sampel, sehingga successful_claims dan failed_claims sengaja kosong: PR merged dicatat di narrative sebagai pemenang diam (silent), bukan klaim; PR stuck/kalah juga bukan failed claim.",
+    "Cross-repo refs dikecualikan: referensi timeline seperti markjoin123/ponytail#1 (untuk #1587) dan andreagiusti96/ponytail#1 (untuk #1553) adalah fork PR dengan nomor tabrakan, bukan PR di DietrichGebert/ponytail, dan tidak dipakai sebagai bukti.",
+    "Core self-merge dikecualikan: #1622/#1623/#1624 (author==merged_by DietrichGebert) adalah port/adaptasi core atas PR eksternal dan tidak dihitung sebagai keberhasilan eksternal apa pun.",
+    "#1480 ditutup completed tanpa PR fix atau komentar penutup yang tertaut di timeline (PR reporternya #1481 ditutup unmerged pada menit yang sama), jadi nasib fix-nya tidak terverifikasi dari thread issue.",
+    "Status core disimpulkan dari author_association OWNER pada komentar dan merged_by/actor DietrichGebert; endpoint collaborators tidak dipakai."
+  ]
+}

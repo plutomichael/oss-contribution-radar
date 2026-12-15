@@ -1,0 +1,92 @@
+{
+  "version": 4,
+  "repo": "danielmiessler/SecLists",
+  "sample_scope": "Search API per label (closed, updated desc, per_page=20): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0 (setelah retry 403 paced), easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=29. Union labelled = 20 newest help wanted; tidak fallback ke closed-overall. Label repo aktual hanya 9 (abandoned, bug, ci/cd, duplicate, enhancement, help wanted, n/a, question, wordlist), jadi tidak ada varian beginner lain. Sampel 20 issue: [1011, 1210, 1277, 614, 677, 439, 440, 929, 54, 397, 504, 436, 235, 1048, 880, 958, 320, 898, 574, 377]. Per issue dibaca semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-referenced dalam repo.",
+  "sampled_issue_numbers": [
+    1011,
+    1210,
+    1277,
+    614,
+    677,
+    439,
+    440,
+    929,
+    54,
+    397,
+    504,
+    436,
+    235,
+    1048,
+    880,
+    958,
+    320,
+    898,
+    574,
+    377
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di SecLists bukanlah claim-assignment-bot, melainkan PR-first tanpa assignment newcomer: maintainer berulang kali menjawab 'Please open up a PR!' atau 'Feel free to open up a PR' (#439, #440, #377, #880), lalu kontributor eksternal membuka PR dan maintainer (g0tmi1k/ItsIgnacioPortal, COLLABORATOR) yang me-merge-nya. Assignment yang muncul justru self-assign maintainer g0tmi1k yang kemudian di-unassign massal pada 2021-08-27 saat label help wanted ditambahkan (#397, #439, #440, #436, #574) — bukan reservasi issue untuk newcomer. Satu pengecualian nyata adalah #1277: dineshg0pal bertanya 'Hi, can I work on this?', ItsIgnacioPortal menyetujui dan men-assign-nya, tetapi PR #1311 miliknya ditutup tidak merged dan issue berakhir not_planned. Klaim informal singkat kadang berhasil, misalnya molangning menulis 'im adding this' di #320 lalu PR #932 merged oleh g0tmi1k, dan 'this looks interesting to implement' di #677 sebelum PR #931 merged; sebaliknya klaim rf-peixoto 'I can do this' di #677 tidak menghasilkan PR darinya dan digantikan molangning, serta ug-archive-23hdf mengumumkan PR di #1210 tetapi PR #1304 ditutup tidak merged. Banyak pemenang PR yang silent tanpa klaim di issue (drwetter #492 untuk #439/#440, molangning #924 untuk #377, StepSisStuck #1100 untuk #929) sehingga tidak dihitung sebagai successful_claims. Reporter-fix juga nyata: kazkansouh menawarkan diri di badan #397 lalu PR #442 merged, dan barisbogdan (reporter #898) membuka PR #935 yang merged — keduanya dicatat sebagai konteks, bukan klaim eksternal. Issue sering tetap terbuka bertahun-tahun setelah PR merged dan baru ditutup dalam sweep maintainer (#439/#440 merged 2020, ditutup 2025-02-22 dengan 'Fixed in #492'), sehingga close tidak berarti tanggal penyelesaian. Pada #1011, rangkaian PR 0xBassia (#1318, #1319, #1320) semua closed tidak merged menurut API, tetapi issue ditutup collaborator dengan commit dan komentar terima kasih kepada 0xBassia — bukti adaptasi/daratan ulang oleh core, bukan merge PR utuh.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim formal/bot. Polanya PR-first: kontributor langsung membuka PR setelah undangan maintainer seperti 'Please open up a PR!' (#439). Deklarasi informal di komentar ada dan kadang mendahului PR merged milik sendiri, misalnya molangning 'im adding this' (#320). Bertanya 'can I work on this?' (#1277) juga terjadi, tetapi itu pengecualian, bukan syarat.",
+    "assign": "Assignment hampir selalu untuk maintainer, bukan newcomer. g0tmi1k berulang kali self-assign lalu unassign dirinya pada 2021-08-27 bersamaan penambahan label help wanted (#397, #439, #440, #436, #574, #880). Tidak terlihat deadline, rotasi, atau unassign karena tidak ada progres dari assignee eksternal. Pengecualian: #1277 dineshg0pal di-assign ItsIgnacioPortal setelah izin komentar, tetapi PR-nya tetap tidak merged dan issue not_planned. #504 di-assign ke danielmiessler dan jhaddix untuk dimintai pendapat, bukan untuk dikerjakan newcomer.",
+    "pr": "PR eksternal yang merged adalah jalur utama (mis. #924 molangning, #932 molangning, #931 molangning, #492 drwetter, semuanya merged_by g0tmi1k/ItsIgnacioPortal). Kegagalan nyata berupa PR ditutup tidak merged: #1304 milik ug-archive-23hdf, #1311 milik dineshg0pal, dan rangkaian #1318/#1319/#1320 milik 0xBassia pada #1011 yang menurut API closed unmerged meski issue-Code kemudian ditutup collaborator dengan commit. Review core menuntut PR scoped satu tujuan: #1319 dibuka ulang 'clean PR' karena #1318 membundel commit tak terkait, lalu diminta lagi sebagai generator script di #1320. PR tanpa klaim issue tetap bisa merged, jadi klaim bukan gerbang merge.",
+    "close": "Issue hampir selalu ditutup maintainer (ItsIgnacioPortal atau g0tmi1k), sering jauh setelah merge — sweep 2023-11-24, 2024-12-20, dan 2025-02-22 menutup banyak issue lama dengan komentar 'Fixed in #492' atau 'Done! Thanks to @molangning'. Karena itu status closed tidak sama dengan tanggal merge, dan sebagian closed adalah not_planned/tanpa resolusi (#235, #504, #1277, #1048 tidak ada jawaban reporter). Tidak ditemukan penutupan massal oleh bot stale dalam sampel ini."
+  },
+  "successful_claims": [
+    {
+      "author_login": "molangning",
+      "quote": "im adding this",
+      "issue_number": 320,
+      "issue_url": "https://github.com/danielmiessler/SecLists/issues/320",
+      "pr_number": 932,
+      "pr_url": "https://github.com/danielmiessler/SecLists/pull/932"
+    },
+    {
+      "author_login": "molangning",
+      "quote": "this looks interesting to implement",
+      "issue_number": 677,
+      "issue_url": "https://github.com/danielmiessler/SecLists/issues/677",
+      "pr_number": 931,
+      "pr_url": "https://github.com/danielmiessler/SecLists/pull/931"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "dineshg0pal",
+      "quote": "Hi, can I work on this?",
+      "issue_number": 1277,
+      "issue_url": "https://github.com/danielmiessler/SecLists/issues/1277",
+      "outcome": "Diizinkan dan di-assign ItsIgnacioPortal, membuka PR #1311, tetapi PR ditutup tidak merged (2026-05-09) dan issue berakhir not_planned; tidak ada bukti merge miliknya."
+    },
+    {
+      "author_login": "rf-peixoto",
+      "quote": "I can do this. Could you tell me which exact file you intend to use?",
+      "issue_number": 677,
+      "issue_url": "https://github.com/danielmiessler/SecLists/issues/677",
+      "outcome": "Menawarkan diri mengerjakan #677 tetapi tidak ada PR darinya dalam sampel; solusi akhir datang dari molangning lewat PR #931 yang merged oleh g0tmi1k — klaim tersuperseded."
+    },
+    {
+      "author_login": "ug-archive-23hdf",
+      "quote": "Hi! I am working on a PR that directly addresses this request",
+      "issue_number": 1210,
+      "issue_url": "https://github.com/danielmiessler/SecLists/issues/1210",
+      "outcome": "Mengumumkan PR Brazilian Portuguese, PR #1304 dibuka tetapi ditutup tidak merged (2026-04-01); issue kemudian ditutup core dengan catatan hanya Bengali yang masih hilang."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: di SecLists tidak ada bot claim/asignasi newcomer. Ikuti undangan maintainer yang berulang ('Please open up a PR!' / 'Feel free to open up a PR' di #439, #440, #377) dan langsung buka PR; bila ingin menandai niat, tulis deklarasi singkat di issue seperti 'im adding this' (#320) — tetapi deklarasi itu tidak mengunci issue.",
+    "Satu PR, satu tujuan dan satu folder wordlist. Jangan bundel file tak terkait dalam PR yang sama: rangkaian #1318→#1319→#1320 di #1011 menunjukkan core meminta clean PR scoped, lalu meminta generator script alih-alih dump wordlist mentah.",
+    "Di badan PR cantumkan sumber upstream secara eksplisit (repo/file asal, lisensi bila ada) dan path folder tujuan yang sudah ada — PR #932 meniru trickest/wordlists, #492 mengganti lang-german.txt dengan sumber gist yang disebutkan; PR tanpa sumber jelas tidak punya preseden merge di sampel ini.",
+    "Sebelum membuka PR, cek duplikasi terhadap isi repo saat ini: #880 ditolak implisit karena file yang diusulkan sudah ada persis sebagai Fuzzing/files-ext.txt, dan #958 baru selesai setelah import Pwdb-Public (#979) — bukan dengan membuat folder baru dari nol.",
+    "Jangan anggap issue yang masih terbuka berarti PR gagal: maintainer menutup issue dalam sweep bertahun-tahun kemudian (PR #492 merged 2020, issue #439/#440 baru ditutup 2025). Ukur keberhasilan dari merged_by maintainer (g0tmi1k/ItsIgnacioPortal) pada PR Anda, bukan dari tanggal close issue.",
+    "Bila maintainer meminta pengerjaan ulang, kerjakan di PR baru yang bersih dan sebutkan PR sebelumnya di badan PR (pola #1319 'Re-opening as a clean PR ..., The previous PR bundled unrelated ... commits') daripada menumpuk commit perbaikan pada PR yang sudah ditolak arahnya."
+  ],
+  "caveats": [
+    "Sampel hanya label help wanted: repo tidak memiliki label beginner/good-first-issue sama sekali (daftar label aktual diverifikasi via API, hanya 9 label), dan 8 label exact lain dari tugas semuanya 0. Label beginner pada label beginner menghasilkan satu kali 403 yang di-retry paced hingga sukses 0.",
+    "Label help wanted sering ditambahkan retroaktif secara massal oleh g0tmi1k pada 2021-08-27, bersamaan unassign dirinya sendiri, pada issue yang dibuat bertahun-tahun sebelumnya — pada #439/#440 label itu bahkan ditambahkan setelah PR #492 merged. Jadi label bukan bukti kohort pemula yang disiapkan sejak awal.",
+    "Skew tanggal kuat: sampel adalah 20 closed help wanted terbaru menurut updated desc, tetapi isinya didominasi issue 2016-2024 yang baru ditutup dalam sweep 2023-2025; hanya #1011, #1210, #1277 yang berasal dari 2024-2026. Pola assign dapat berubah sejak itu.",
+    "Status core disimpulkan dari author_association COLLABORATOR/OWNER di API dan perilaku merge/close (g0tmi1k, ItsIgnacioPortal, danielmiessler, jhaddix), bukan dari daftar collaborator terpisah. PR di mana author==merged_by (mis. banyak PR docs ItsIgnacioPortal di #929 dan #54) dikeluarkan dari klaim eksternal.",
+    "Pada #1011 ketiga PR 0xBassia tercatat merged=false di API meskipun issue ditutup dengan commit dan ucapan terima kasih core kepada kontributor; kami tidak menghitungnya sebagai successful_claim karena tidak ada klaim di komentar issue dan tidak ada PR merged — klasifikasinya adalah adaptasi core, dicatat di narasi.",
+    "PR cross-referenced dari repo lain tidak ditemukan yang lolos filter; semua PR yang dikutip berada di bawah danielmiessler/SecLists (html_url diverifikasi saat fetch)."
+  ]
+}

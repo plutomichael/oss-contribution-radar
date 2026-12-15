@@ -1,0 +1,136 @@
+{
+  "version": 4,
+  "repo": "nexu-io/open-design",
+  "sample_scope": "Search API per label (is:issue is:closed, updated desc, pace 2.2s, retry 403): good first issue total 269 (30 returned), help wanted total 474 (30 returned), good-first-issue/beginner-friendly/easy/easy pickings/starter 0, beginner dan first-timers-only 0 setelah retry 403. Union berlabel >8 sehingga tanpa fallback; diambil 20 issue closed terbaru berdasarkan updated_at. Tanggal closed sampel 2026-05-22 s.d. 2026-12-03. Per issue dibaca semua comment, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference (ditambah PR yang disebut di komentar seperti #4899/#5907).",
+  "sampled_issue_numbers": [
+    9709,
+    3225,
+    9600,
+    8792,
+    8791,
+    3189,
+    728,
+    7613,
+    1853,
+    6186,
+    4104,
+    8407,
+    5905,
+    4717,
+    8173,
+    8282,
+    2622,
+    7775,
+    5000,
+    4891
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di nexu-io/open-design bersifat terpusat pada gatekeeper lefarcen: issue berlabel good first issue/help wanted hampir selalu diikuti komentar lefarcen yang mengonfirmasi bug, memetakan file/fix yang sempit, lalu mengundang komentar `/claim` (penanda synclo-community-invitation) dan meminta estimasi waktu. Claim sendiri berupa komentar `/claim` polos atau dengan rencana scope; lefarcen kemudian yang meng-assign (atau mengumumkan klaim atas nama orang lain seperti pada #1853/#5905 yang tidak punya komentar klaim dari orangnya), dan issue hanya dinyatakan tetap terbuka sampai PR pilihan mendarat. Dari 20 issue, hanya tiga rantai eksternal terverifikasi penuh dari klaim pengklaim sendiri menuju PR miliknya yang di-merge orang lain: maxmilian pada #3225, roian6 pada #7613, dan PratikRai0101 pada #8407. Selebihnya bocor di setiap tahap: #5000 berganti tiga pengklaim (om0852, i-win-again, AdwaitDate) tanpa satu pun PR merge; #2622 dan #3225 mengalami PR kandidat yang dibiarkan draft/dilepas karena tidak aktif lalu dibuka lagi untuk /claim; #4104 adalah reporter yang mengklaim bugnya sendiri lalu sunyi berbulan-bulan meski berulang diingatkan; #7613 adalah balapan tiga PR diam-diam saat PR pengklaim #7619 akhirnya merge. Banyak penyelesaian bukan klaim eksternal sama sekali: fix oleh reporter (#8792 marcodellemarche, #8282 chenlei-github, #4717 cbeaulieu-gt, #4891 HD-L), pemenang PR senyap tanpa klaim (#8791 aazminu, #7775 matthew6s, #8173 aron-intframe, #6186 oleh lorenzozanee setelah PR reporter #6187 macet konflik), fix bot/core (#5905 lewat #5907 open-design-crew[bot]), atau penutupan tanpa PR sama sekali (#9709 pulih di sisi server dan ditutup lefarcen, #9600 ditutup open-design-crew[bot] setelah audit). Penolakan eksplisit juga muncul: Pranay623 dan Shraddha2685 ditolak karena PR yang sudah diklaim orang lain tidak boleh dikerjakan paralel. Jadi penutupan di sampel berarti campuran resolved-by-merge, superseded, tidak lagi repro, sweep 2026-10-08 oleh AmyShang-alt, dan bot-close — bukan jaminan ada PR eksternal yang merge.",
+  "how_take": {
+    "claim": "Klaim dilakukan dengan komentar `/claim` pada issue yang sudah dipetakan lefarcen (sering polos, kadang ditambah scope/estimasi). Lefarcen merespons dengan pertanyaan timeline (beberapa jam, 1-3 hari, seminggu, lebih lama) dan memakai jawaban itu untuk mengatur check-in; kegagalan merespons berujung pengingat berulang. Contoh berhasil: maxmilian, roian6. Contoh yang ditolak karena sudah ada PR/pengklaim: Pranay623 (#8791) dan Shraddha2685 (#8407).",
+    "assign": "Tidak ada assign otomatis oleh bot klaim; lefarcen (CONTRIBUTOR tetapi secara perilaku gatekeeper) yang meng-assign secara manual setelah /claim, kadang juga mengumumkan klaim atas nama orang lain tanpa komentar /claim dari yang bersangkutan (#1853 mturac, #5905 mturac). Klaim bersifat sementara dan dapat dicabut: PR/penugasan yang tidak aktif dilepas (UNASSIGNED oleh lefarcen), PR dibiarkan sebagai draft agar bisa dilanjutkan, dan label good first issue/help wanted dipasang lagi (#5000, #2622, #8792). Serah-terima antar-pengklaim pernah terjadi (#3189 Priyanshudotdev ke soham-0-0-7).",
+    "pr": "PR dibuka setelah assign dan diumumkan lefarcen di issue (kadang PR yang diumumkan lefarcen tidak bisa diverifikasi sebagai cross-reference atau bahkan 404, misalnya #1854 dan #5977). Balapan nyata terjadi: #3225 punya PR #3040/#3411 yang mati sebelum #4250 milik pengklaim merge, dan #7613 punya tiga PR kandidat xxiaoxiong yang kalah dari #7619. Pemecahan menang adalah PR pertama yang landing: tidak ada merge-claim otomatis, merger adalah core (lefarcen, AmyShang-alt, ivy-ting, Siri-Ray, nettee). PR reporter atau PR senyap juga sering memenangkan fix tanpa rantai klaim eksternal.",
+    "close": "Penutupan dilakukan merger/core pada detik yang sama dengan merge (mis. #8409 dan #7619), atau oleh lefarcen/AmyShang-alt setelah fix dinyatakan landed/superseded/tidak lagi repro. Closed tidak selalu berarti PR pengklaim merge: #3189 ditutup sebagai tidak repro meski PR pengklaim tidak merge, #5000 ditutup nettee padahal tiga PR klaim terakhir tidak merge, gelombang 2026-10-08 oleh AmyShang-alt menutup banyak issue, dan #9600 ditutup open-design-crew[bot]. Komentar pasca-tutup kadang membuka investigasi/issue lanjutan baru."
+  },
+  "successful_claims": [
+    {
+      "author_login": "maxmilian",
+      "quote": "/claim\n\nWill implement the `OD_ALLOWED_INTERNAL_HOSTS` operator allowlist as mapped out above — keep the default private-IP SSRF guard for asset /",
+      "issue_number": 3225,
+      "issue_url": "https://github.com/nexu-io/open-design/issues/3225",
+      "pr_number": 4250,
+      "pr_url": "https://github.com/nexu-io/open-design/pull/4250"
+    },
+    {
+      "author_login": "roian6",
+      "quote": "/claim\n\nI can take this. The MCP bridge currently ignores the directory's activeWorkspaceId when selecting an already-verified active membership, so a",
+      "issue_number": 7613,
+      "issue_url": "https://github.com/nexu-io/open-design/issues/7613",
+      "pr_number": 7619,
+      "pr_url": "https://github.com/nexu-io/open-design/pull/7619"
+    },
+    {
+      "author_login": "PratikRai0101",
+      "quote": "/claim",
+      "issue_number": 8407,
+      "issue_url": "https://github.com/nexu-io/open-design/issues/8407",
+      "pr_number": 8409,
+      "pr_url": "https://github.com/nexu-io/open-design/pull/8409"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Priyanshudotdev",
+      "quote": "/claim",
+      "issue_number": 3189,
+      "issue_url": "https://github.com/nexu-io/open-design/issues/3189",
+      "outcome": "Claim pertama (#3189) lalu serah terima ke soham-0-0-7; PR terkait #3839 karya xxiaoxiong ditutup tanpa merge (2026-06-13), Priyanshudotdev menyatakan tidak bisa mengerjakan dan meminta penugasan dialihkan."
+    },
+    {
+      "author_login": "soham-0-0-7",
+      "quote": "Hi! I would love to work on this issue. Could you please assign it to me?",
+      "issue_number": 3189,
+      "issue_url": "https://github.com/nexu-io/open-design/issues/3189",
+      "outcome": "Di-assign dan membuka PR #4707, tetapi PR itu ditutup tanpa merge pada 2026-06-29; issue ditutup AmyShang-alt dengan alasan tidak lagi repro di main, bukan karena PR soham-0-0-7 merge."
+    },
+    {
+      "author_login": "om0852",
+      "quote": "Issue #5000\n    In Chinese locale mode, the New Project modal still shows two hardcoded English strings:\n    - modal title: New project\n    - bottom",
+      "issue_number": 5000,
+      "issue_url": "https://github.com/nexu-io/open-design/issues/5000",
+      "outcome": "Di-assign lefarcen, PR #5064 ditutup tanpa merge; lefarcen kemudian melepas penugasan om0852 dan menerimanya digantikan i-win-again (#5000)."
+    },
+    {
+      "author_login": "i-win-again",
+      "quote": "/claim\nI think his account is flagged/banned. Till then I would like to claim this issue. It will take me few hours to fix this. \nThnx",
+      "issue_number": 5000,
+      "issue_url": "https://github.com/nexu-io/open-design/issues/5000",
+      "outcome": "Di-assign setelah om0852 hilang, membuka PR #5125; PR itu ditutup tanpa merge (2026-07-07) dan issue dibuka lagi untuk komunitas, lalu i-win-again di-unassign (#5000)."
+    },
+    {
+      "author_login": "Jyatin",
+      "quote": "/claim",
+      "issue_number": 2622,
+      "issue_url": "https://github.com/nexu-io/open-design/issues/2622",
+      "outcome": "Di-assign, PR #7304 tidak aktif/tidak merge, lefarcen melepas penugasan dan membuka lagi untuk /claim; Jyatin sempat bilang akan resume tetapi PR tetap closed tanpa merge pada 2026-10-08 (#2622)."
+    },
+    {
+      "author_login": "aronheredi",
+      "quote": "/claim\n",
+      "issue_number": 4104,
+      "issue_url": "https://github.com/nexu-io/open-design/issues/4104",
+      "outcome": "Reporter yang mengklaim bug-nya sendiri, di-assign lefarcen, tetapi selama Juni-Oktober 2026 berulang kali diingatkan tanpa PR/kemajuan dan akhirnya issue ditutup oleh aronheredi sendiri tanpa PR perbaikan (#4104)."
+    },
+    {
+      "author_login": "Pranay623",
+      "quote": "hi @marcodellemarche can you assign this issue to me as it will be my first for this project ",
+      "issue_number": 8791,
+      "issue_url": "https://github.com/nexu-io/open-design/issues/8791",
+      "outcome": "Meminta assign setelah PR #8794 sudah naik; lefarcen menolak penugasan kedua agar tidak ada fix paralel, lalu PR #8794 karya aazminu di-merge ivy-ting (#8791)."
+    },
+    {
+      "author_login": "Shraddha2685",
+      "quote": "Hi! I’ve reviewed this issue and would like to work on it as my open-source contribution. Could you please confirm if the issue is still available and if",
+      "issue_number": 8407,
+      "issue_url": "https://github.com/nexu-io/open-design/issues/8407",
+      "outcome": "Menawarkan diri setelah #8407 sudah diklaim PratikRai0101; lefarcen menolak fix paralel karena PR #8409 sudah approved/checks green, dan PR itu kemudian merge oleh AmyShang-alt (#8407)."
+    }
+  ],
+  "steps": [
+    "Komentari `/claim` di issue yang sudah diundang lefarcen, tambahkan scope file yang akan disentuh dan estimasi (beberapa jam/1-3 hari/seminggu) — lefarcen menanyakan ini sebelum assign, dan first-claim yang aktif yang dipertahankan.",
+    "Jaga klaim tetap hidup dengan update berkala: setiap komentar/progress note/PR menahan claim, sedangkan keheningan memicu check-in lefarcen berulang, lalu PR dibiarkan draft, penugasan dilepas, dan issue dibuka lagi untuk pengklaim berikutnya (#2622, #4104, #8792).",
+    "Sebelum mulai, cek apakah sudah ada PR yang diumumkan lefarcen di thread; meminta assign setelah PR orang lain naik ditolak (#8791, #8407) — pilih issue good first issue lain yang belum diklaim.",
+    "Kerjakan fix sesempit petunjuk lefarcen di issue (file dan test regresi yang disebutkannya) dan sebutkan issue pada PR; beberapa PR senyap dapat memenangkan balapan (#7613, #3225), jadi kecepatan menuju PR yang bisa di-review menentukan.",
+    "Setelah PR naik, pantau thread PR untuk reviewer yang ditunjuk dan persetujuan maintainer untuk Actions workflow bila diminta (#4891); issue sengaja dibiarkan terbuka sampai PR benar-benar merge oleh core.",
+    "Jika kamu menemukan root-cause kedua di luar scope issue, pisahkan sebagai issue/PR terpisah seperti pada #8282/#8284 agar fix klaimmu tidak melebar dan macet."
+  ],
+  "caveats": [
+    "Sampel 20 terbaru berdasarkan updated desc dari union label good first issue/help wanted (269 dan 474 total closed) sehingga condong ke issue yang baru-baru ini disentuh bot/gatekeeper, termasuk penutupan massal 2026-10-08; bukan kohort newcomer acak.",
+    "Label beginner dan first-timers-only beberapa kali menerima 403/secondary rate limit di Search API; setelah retry paced hasilnya 0, tetapi label tersebut tidak terverifikasi sekuat dua label yang berhasil.",
+    "Status core disimpulkan secara perilaku (lefarcen meng-assign/mengundang klaim/mengumumkan PR, AmyShang-alt/ivy-ting/Siri-Ray/nettee me-merge/menutup) karena authorAssociation di banyak komentar adalah CONTRIBUTOR/NONE; tidak ada bukti self-merge pengklaim eksternal (author==merged_by) pada PR terverifikasi di sampel.",
+    "Dua PR yang diumumkan lefarcen tidak terverifikasi: #1854 (#1853) dan #5977 (#5000) mengembalikan 404 dan tidak muncul sebagai cross-reference di timeline; keduanya tidak dihitung sebagai keberhasilan dan perlu dicatat sebagai anomali thread/bot.",
+    "Fix oleh reporter (#8792, #8282, #4717, #4891, itlackey pada #6186) dan pemenang PR senyap (#8791, #7775, #8173, lorenzozanee pada #6186) dicatat dalam narasi tetapi sengaja tidak dimasukkan ke successful_claims karena bukan klaim eksternal yang terverifikasi.",
+    "Issue #728 adalah pertanyaan Linux jangka panjang dengan banyak PR terkait, bukan satu jalur take-issue; beberapa cross-reference timeline adalah issue lanjutan atau repo lain (mis. #5000 ke avinashkamat48/avinashkamat48#2, #728 ke neilime/workstation-manager) dan dikecualikan sebagai bukti PR.",
+    "Timeline beberapa issue sangat panjang dan komentar pembuka dari open-design-bot[bot] mendominasi volume; pembacaan fokus pada komentar klaim/assign/PR/close, bukan seluruh diskusi produk."
+  ]
+}

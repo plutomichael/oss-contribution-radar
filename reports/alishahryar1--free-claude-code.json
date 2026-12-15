@@ -1,0 +1,74 @@
+{
+  "version": 4,
+  "repo": "Alishahryar1/free-claude-code",
+  "sample_scope": "Search API per-label (closed, updated desc, pace 2.2s + retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union=0 (<8) sehingga fallback ke 20 issue closed terbaru keseluruhan (total closed saat search=827). Daftar label repo memang memuat 'good first issue' dan 'help wanted', tetapi keduanya 0 closed pada pencarian per-label. Dua pencarian label yang tidak ada di daftar label repo (easy, easy pickings) sempat kena 403/secondary rate limit dan retry paced tetap 0. Per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-referenced.",
+  "sampled_issue_numbers": [
+    2700,
+    2693,
+    2689,
+    2653,
+    2677,
+    2658,
+    2647,
+    2651,
+    2654,
+    2668,
+    2674,
+    880,
+    2552,
+    2640,
+    2637,
+    2634,
+    2624,
+    2602,
+    2603,
+    2397
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di 20 issue closed terbaru (fallback, bukan kohort berlabel pemula) adalah tanpa klaim dan tanpa assignment: nol event ASSIGNED/UNASSIGNED di seluruh timeline sampel dan semua assignees kosong, serta tidak ada komentar klaim 'saya ambil' dari kontributor eksternal. Issue ditutup langsung oleh OWNER Alishahryar1, sering beberapa detik setelah komentar penjelasannya, dan banyak yang bukan resolusi kode melainkan dukungan pengguna: API key buruk (#2693), rate-limit provider (#2654), model sudah tidak ada (#2668), 'Non issue' (#2603), atau fitur yang dialihkan ke Claude Code/Codex (#2647, #2651). Bot github-actions hanya memberi label needs-fcc-version/gating fcc-doctor, tidak menutup issue dalam sampel ini. Kontributor eksternal yang berhasil tidak mengklaim dulu: Tanishq-1 membuka PR #2666 untuk #2653 dan di-merge OWNER, dan reporter rodricksz4h5 sendiri membuka PR #2659 untuk #2658 (reporter-fix) yang di-merge OWNER; keduanya silent PR winners, bukan successful_claims karena tidak ada quotes klaim. Kegagalan terlihat pada PR yang kalah dari PR OWNER atau tidak di-merge: PR Aniketchavan7 #2493 untuk #2397 closed tanpa merge lalu OWNER merge PR #2592 yang lebih sempit, PR shuhuNB515 #2569 untuk #2397 masih open, dan PR reporter SebasSotoA #881 untuk #880 masih open sementara issue ditutup OWNER sebagai resolved via dokumentasi README. Tiga PR self-merge OWNER (#2685 untuk #2674, #2589 untuk #2552, #2592 untuk #2397) dikeluarkan sebagai pekerjaan core.",
+  "how_take": {
+    "claim": "Tidak ditemukan mekanisme klaim dalam sampel: tidak ada komentar kontributor yang meminta diambil/assign, dan tidak ada ASSIGNED. Yang terdekat adalah pengumuman setelah PR dibuka, misalnya shuhuNB515 mengomentari #2397 bahwa ia membuka #2569. Kontributor eksternal yang PR-nya merge (Tanishq-1 #2666, rodricksz4h5 #2659) tidak meninggalkan komentar klaim sama sekali, sehingga keduanya dicatat sebagai silent PR winners di naratif, bukan successful_claims.",
+    "assign": "Tidak ada assignment oleh bot maupun maintainer dalam 20 issue ini: 0 event assigned/unassigned, assignees selalu kosong, dan timeline hanya labeled/cross-referenced/closed. OWNER Alishahryar1 yang berkomentar dan menutup, bukan menugaskan siapa pun. Tidak ada bukti penolakan assign secara eksplisit; assign memang tidak dipakai sebagai gerbang.",
+    "pr": "Jalur yang bekerja adalah PR langsung tanpa klaim/assign, idealnya body memuat 'Fixes #N' (PR #2659, #2666) dan di-merge oleh OWNER. Kegagalan nyata: PR #2493 (Aniketchavan7) untuk #2397 closed unmerged dan digantikan PR OWNER #2592 yang cakupannya lebih sempit; PR #2569 (shuhuNB515) dan PR #881 (SebasSotoA, reporter #880) masih open/unmerged saat issue sudah ditutup dengan cara lain. PR self-merge OWNER (#2685/#2589/#2592) bukan bukti jalur newcomer.",
+    "close": "Penutup dominan adalah OWNER Alishahryar1, sering dalam hitungan detik setelah komentar terakhirnya atau setelah PR-nya sendiri merge (#2674, #2552, #2397), dan beberapa reporter menutup issue-nya sendiri (#2637, #2634, #2624). Close tidak selalu berarti fix ter-merge: banyak issue dukungan ditutup dengan jawaban OWNER, issue #880 ditutup sebagai resolved via README padahal PR reporter #881 masih open, dan #2653/#2674 ditutup OWNER setelah fix dirilis/di-merge PR lain. Bot hanya melabeli needs-fcc-version/validator versi, bukan menutup."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "Aniketchavan7",
+      "quote": "Android Studio Rabbit 2 Antigravity ACP agents and custom Gemini clients send `sessionId`",
+      "issue_number": 2397,
+      "issue_url": "https://github.com/Alishahryar1/free-claude-code/issues/2397",
+      "outcome": "Bukan komentar klaim: kutipan dari body PR #2493. PR closed tanpa merge (merged=false); issue kemudian ditutup OWNER setelah PR OWNER #2592 (self-merge, dikeluarkan dari analisis newcomer) di-merge dengan cakupan lebih sempit."
+    },
+    {
+      "author_login": "shuhuNB515",
+      "quote": "I opened #2569 to add `error_messages` to the trace and a metadata-only summary of Gemini `contents` (no part text logged).",
+      "issue_number": 2397,
+      "issue_url": "https://github.com/Alishahryar1/free-claude-code/issues/2397",
+      "outcome": "PR #2569 yang diumumkan masih open/unmerged pada saat fetch, sementara #2397 sudah ditutup OWNER lewat PR #2592; usaha tracing/logging ini tidak masuk fix yang menutup issue."
+    },
+    {
+      "author_login": "SebasSotoA",
+      "quote": "fix(cli): sync proxy env to ~/.claude/settings.json for agent workers",
+      "issue_url": "https://github.com/Alishahryar1/free-claude-code/issues/880",
+      "issue_number": 880,
+      "outcome": "Kutipan adalah judul PR #881 milik reporter sendiri (bukan komentar klaim). PR #881 masih open/unmerged; OWNER menutup #880 sebagai resolved via dokumentasi README (login/onboarding), bukan lewat merge PR tersebut."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu klaim/assignment: dalam sampel tidak ada ASSIGNED sama sekali, jadi langsung buka PR yang terhubung ke issue dengan 'Fixes #N' di body seperti PR #2659 (untuk #2658) dan PR #2666 (untuk #2653), karena dua-duanya merge tanpa komentar klaim pendahulu.",
+    "Untuk laporan bug, sertakan output `fcc-doctor` JSON lengkap di body issue: github-actions[bot] berulang kali memasang label needs-fcc-version dan meminta paste output itu, dan tanpa itu OWNER cenderung hanya menjawab singkat lalu menutup (mis. #2693, #2654).",
+    "Buat PR sesempit dan semergeable mungkin: PR eksternal #2493 untuk #2397 closed unmerged lalu OWNER merge PR-nya sendiri #2592 dengan rute lebih sempit, jadi cakupan melebar berisiko digantikan diff OWNER.",
+    "Jika issue adalah instalasi Windows yang gagal pada uv (pola #2653/#2677), targetkan jalur Ensure-Uv/eksekusi install.ps1 — fix yang akhirnya dirilis lewat v6.19.79 adalah PR #2666 tentang execution-policy bypass; setelah fix dirilis OWNER menutup duplikat dan meminta rerun install command.",
+    "Jangan anggap close = PR kamu merge: issue bisa ditutup OWNER sebagai resolved via README/release (#880, #2677) atau digantikan PR OWNER (#2397) sementara PR eksternal tetap open, jadi pantau timeline cross-reference, bukan hanya status issue."
+  ],
+  "caveats": [
+    "Sampel fallback: union per-label beginner = 0 (<8), sehingga dipakai 20 closed terbaru keseluruhan (827 closed); sampel ini didominasi laporan dukungan pengguna akhir, bukan issue berlabel pemula, sehingga confidence low.",
+    "Label 'easy' dan 'easy pickings' sempat terkena 403 secondary rate limit pada Search API; retry paced tetap menghasilkan 0 dan kedua label tidak ada di daftar label repo, tetapi label yang ada ('good first issue','help wanted') juga 0 closed.",
+    "Urutan updated desc memasukkan issue #880 (dibuat Juni 2026, ditutup Juli 2026) karena cross-reference Desember 2026, dan #2397 (Nov 2026); sampel bukan kohort segar murni.",
+    "Tidak ada event ASSIGNED/UNASSIGNED pada satu pun timeline sampel, status core disimpulkan dari authorAssociation OWNER dan pola merged_by/closer Alishahryar1; endpoint collaborators tidak dicek terpisah.",
+    "Dua cross-reference asing dikeluarkan dari bukti PR: PR #2666 di source issue #2677 adalah issue lain, dan cross-reference dari fork MysticCoss pada #2653 di luar repo target.",
+    "PR self-merge OWNER (#2685, #2589, #2592) dan reporter-fix (rodricksz4h5 #2658->#2659; SebasSotoA #880->#881) tidak dihitung sebagai successful_claims eksternal; Tanishq-1 #2666 adalah silent PR winner tanpa komentar klaim."
+  ]
+}

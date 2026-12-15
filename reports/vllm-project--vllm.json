@@ -1,0 +1,151 @@
+{
+  "version": 4,
+  "repo": "vllm-project/vllm",
+  "sample_scope": "Search API per label (repo:vllm-project/vllm is:issue is:closed, sort updated desc, per-label dipanggil terpisah, jeda 2.2s, retry 403): good first issue total_count=209 (100 diambil), good-first-issue=0, beginner-friendly=0, beginner=0, easy=0 (retry terpisah setelah 403 awal juga 0), easy pickings=0, first-timers-only=0, starter=0, help wanted=159 (100 diambil). Union dari 200 item pertama dua label yang ada = 151 issue unik; tidak fallback karena >=8. Sampel = 20 terbaru berdasarkan updated_at dari union itu. Tanggal updated sampel: 2026-07-14 sampai 2026-11-16. Untuk tiap issue dibaca issue body, semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR same-repo yang ter-cross-reference/ter-mention (149 PR unik diambil; PR lintas-repo dieksklusi dari bukti resolver).",
+  "sampled_issue_numbers": [
+    25094,
+    31624,
+    32588,
+    31683,
+    50128,
+    31414,
+    9129,
+    14003,
+    15647,
+    20778,
+    31823,
+    21014,
+    31479,
+    37141,
+    28407,
+    29405,
+    34391,
+    14002,
+    50130,
+    24629
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel 20 issue tertutup berlabel beginner/help-wanted ini bukan klaim eksklusif yang rapi, melainkan klaim informal tanpa jaminan, assignment yang inkonsisten, lalu balapan PR yang panjang. Banyak komentar 'can I take/assign me' tidak pernah berujung assignment (mis. youneedgreg di #31624) atau berujung assignment tetapi tanpa PR jadi (aadeshupadhyay di #32588, xiefan46 di #15647 yang tetap ter-assign sampai bot menutup issue). Maintainer juga secara eksplisit menolak kepemilikan eksklusif pada issue payung: di #31479 jeejeelee menulis tidak akan menunjuk satu orang karena banyak model MM yang harus dikerjakan, dan di #50128 hmellor memberi dua orang pengukuran sekaligus dengan kalimat 'I won't exclusively assign this to you'. Akibatnya beberapa issue jadi ajang PR balapan/duplikat: #31624, #32588, #31414, dan #28407 masing-masing menarik belasan PR dengan pendekatan hampir sama, hampir semuanya ditutup tanpa merge, dan pemenangnya sering baru merge berbulan-bulan kemudian — kadang oleh penulis yang tidak pernah membuat komentar klaim yang jelas di issue (silent PR winner seperti yuvalluria di #31624 lewat PR #65987, TobyB1702 di #32588 lewat PR #41131, amitm02 di #14002 lewat PR #19057 setelah PR pertamanya #18700 ditutup). Penutupan issue pun tidak berarti selesai: sejumlah issue ditutup github-actions[bot] sebagai stale/not_planned (#14003, #21014, #37141, #31823) atau tetap terbuka berbulan-bulan setelah PR resolver-nya merge lalu baru ditutup bot (#29405: PR #29828 merge 2026-02-04 tetapi issue baru ditutup bot 2026-08-13; #34391: PR #37376 merge 2026-04-13 tetapi issue ditutup bot 2026-08-07). Hanya sebagian kecil yang mengikuti rantai bersih klaim→assign→PR sendiri→merge oleh orang lain, misalnya mu-hashmi (#29405→PR #29828), Taimys (#50128→PR #58918), dan EricccYang (#34391→PR #37376). Issue tracking/payung (#9129 CMake, #31479 LoRA tower/connector, #24629 custom-op) adalah pengecualian struktural: satu issue menampung banyak subtask/model, sehingga 'selesai' dicapai lewat banyak PR kecil per subtask, bukan satu PR penutup.",
+  "how_take": {
+    "claim": "Klaim berbentuk komentar bebas ('can I take this', 'Working on it.', 'Can I kindly be assigned...') tanpa format bot yang mengikat. Klaim sering tidak direspons maintainer sama sekali (#31624), direspons dengan assignment (#29405, #34391), atau direspons dengan penolakan eksklusivitas: 'I won't exclusively assign this to you' (#50128, hmellor) dan 'I won't assign a dedicated person to complete it' (#31479, jeejeelee). Klaim juga tidak mencegah orang lain: di #32588 aadeshupadhyay diberi izin oleh reporter dr75, tetapi Flux/Frenzyknight dan kemudian banyak penulis PR lain tetap masuk.",
+    "assign": "Assignment adalah keputusan manual maintainer per issue, bukan otomatis dari klaim. Ada yang langsung di-assign setelah klaim (mu-hashmi oleh DarkLight1337 di #29405; EricccYang oleh ProExpertProg di #34391; elizabetht oleh robertgshaw2-redhat di #31823), ada yang multi-assignee sekaligus (#50128: aditya701 + eslam-ahmed43, lalu keduanya di-unassign dan diganti Taimys), ada rotasi assignee (#31683: k4rth33k → Waknis; #25094: morrison-turnansky → zou3519/eellison), dan ada yang tidak pernah di-assign sama sekali meski berlabel good first issue (#28407, #31414, #31624). Tidak tampak deadline/unassign otomatis karena inactivity di sampel; assignee yang mangkrak dibiarkan sampai issue ditutup bot (#15647 xiefan46, #31823 elizabetht).",
+    "pr": "PR landing lewat balapan 'yang merge duluan dan lolos review/CI yang menang', bukan lewat klaim. Bukti terkuat adalah issue dengan banyak PR duplikat yang ditutup tanpa merge dan satu pemenang yang merge berbulan-bulan kemudian: #31624 (PR #32081, #35677, #35680, #46766, #50227, #50748, #60209 semua closed-unmerged; pemenang #65987 oleh yuvalluria), #31414 (belasan PR unify/rename flashinfer, tidak ada yang merge; issue ditutup manual oleh mgoin), #32588 (≥6 PR terbuka bersamaan menurut komentar spacecheck; pemenang #41131), #28407 (belasan PR pesan error DCP; yang merge adalah PR awal #28443 oleh WorldExplored). PR yang ditutup tanpa merge sering hilang karena stale/inactivity bot, bukan karena ditolak eksplisit. Penulis yang menang umumnya bukan pengklaim yang di-assign (#14002, #31624, #32588).",
+    "close": "Penutupan issue tidak andal menandakan penyelesaian. Tiga mode terlihat: (1) maintainer menutup manual dengan alasan selesai/usang (#28407 oleh LucasWilkinson: pesan sudah membaik tetapi VLLM_ATTENTION_BACKEND deprecated; #9129 oleh LucasWilkinson: deprioritized; #31414 oleh mgoin tanpa PR merge), (2) github-actions[bot] menutup sebagai stale/not_planned setelah 90+30 hari tanpa aktivitas (#14003, #15647, #21014, #31683, #31823, #37141), dan (3) issue dibiarkan terbuka lama setelah PR merge lalu baru ditutup bot (#29405 setelah PR #29828 merge; #34391 setelah PR #37376 merge) atau ditutup manual oleh reporter/maintainer jauh setelah merge (#32588 oleh dr75 sesama penulis issue, #14002 oleh WoosukKwon pada detik yang sama dengan merge PR #19057). Jadi 'closed' di repo ini harus diverifikasi ke PR resolver-nya."
+  },
+  "successful_claims": [
+    {
+      "author_login": "mu-hashmi",
+      "quote": "@NickLucche I'd love to try this, new to the repo and excited to make my first contribution. Can you assign it to me?",
+      "issue_number": 29405,
+      "issue_url": "https://github.com/vllm-project/vllm/issues/29405",
+      "pr_number": 29828,
+      "pr_url": "https://github.com/vllm-project/vllm/pull/29828"
+    },
+    {
+      "author_login": "Taimys",
+      "quote": "Hi, I’d like to take this if nobody is already working on it.",
+      "issue_number": 50128,
+      "issue_url": "https://github.com/vllm-project/vllm/issues/50128",
+      "pr_number": 58918,
+      "pr_url": "https://github.com/vllm-project/vllm/pull/58918"
+    },
+    {
+      "author_login": "EricccYang",
+      "quote": "Hi, may i take this topic?",
+      "issue_number": 34391,
+      "issue_url": "https://github.com/vllm-project/vllm/issues/34391",
+      "pr_number": 37376,
+      "pr_url": "https://github.com/vllm-project/vllm/pull/37376"
+    },
+    {
+      "author_login": "WorldExplored",
+      "quote": "Working on it.",
+      "issue_number": 28407,
+      "issue_url": "https://github.com/vllm-project/vllm/issues/28407",
+      "pr_number": 28443,
+      "pr_url": "https://github.com/vllm-project/vllm/pull/28443"
+    },
+    {
+      "author_login": "Zyyeric",
+      "quote": "I can work on this",
+      "issue_number": 31479,
+      "issue_url": "https://github.com/vllm-project/vllm/issues/31479",
+      "pr_number": 31652,
+      "pr_url": "https://github.com/vllm-project/vllm/pull/31652"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "aadeshupadhyay",
+      "quote": "@dr75 can I take this issue?",
+      "issue_number": 32588,
+      "issue_url": "https://github.com/vllm-project/vllm/issues/32588",
+      "outcome": "Diizinkan reporter dr75 dan di-assign NickLucche (2026-01-20), tetapi tidak pernah membuka PR; issue akhirnya diperbaiki PR #41131 oleh TobyB1702 dan ditutup dr75."
+    },
+    {
+      "author_login": "youneedgreg",
+      "quote": "Can I kindly be assigned to work on this ?",
+      "issue_number": 31624,
+      "issue_url": "https://github.com/vllm-project/vllm/issues/31624",
+      "outcome": "Komentar klaim pertama di issue; tidak pernah di-assign oleh maintainer dan tidak membuka PR yang merge. Issue menjadi balapan banyak PR dan akhirnya diselesaikan PR #65987 oleh yuvalluria."
+    },
+    {
+      "author_login": "ishrith-gowda",
+      "quote": "Hi @robertgshaw2-redhat, I have GPU access and will investigate fixing CPU tensor contiguity in the ModelOpt weight loader.",
+      "issue_number": 31624,
+      "issue_url": "https://github.com/vllm-project/vllm/issues/31624",
+      "outcome": "Membuka PR #32081 (pendekatan .contiguous()) yang ditutup tanpa merge; PR lanjutannya #47580 masih terbuka saat issue ditutup. Arah GPU-first/strided-nya didiskusikan maintainer tetapi PR-nya tidak landing."
+    },
+    {
+      "author_login": "Waknis",
+      "quote": "I picked up a startup-only fix for #31683 / #37714 and have a PR-ready branch.",
+      "issue_number": 31683,
+      "issue_url": "https://github.com/vllm-project/vllm/issues/31683",
+      "outcome": "Di-assign robertgshaw2-redhat menggantikan k4rth33k dan membuka PR #37757, tetapi PR ditutup tanpa merge pada hari yang sama issue ditutup bot stale (2026-10-29)."
+    },
+    {
+      "author_login": "rajanyadav0307",
+      "quote": "Please assign it to me, I can take this.",
+      "issue_number": 31414,
+      "issue_url": "https://github.com/vllm-project/vllm/issues/31414",
+      "outcome": "Tidak pernah di-assign; PR #31476 ditutup tanpa merge. Belasan PR unify/rename flashinfer lain menyusul, semuanya closed-unmerged, dan issue ditutup manual mgoin tanpa resolver merge."
+    },
+    {
+      "author_login": "xiefan46",
+      "quote": "Hi @WoosukKwon, I am interested in working on this issue. Could you assign this issue to me?",
+      "issue_number": 15647,
+      "issue_url": "https://github.com/vllm-project/vllm/issues/15647",
+      "outcome": "Di-assign youkaichao dan aktif berdiskusi teknis dengan WoosukKwon/LucasWilkinson, tetapi tidak pernah membuka PR (hanya PR #15691 oleh pendahulunya lengrongfu yang juga closed-unmerged). Issue ditutup bot stale/not_planned."
+    },
+    {
+      "author_login": "elizabetht",
+      "quote": "@ProExpertProg I would like to work on this.. Could you explain the feature a little more?",
+      "issue_number": 31823,
+      "issue_url": "https://github.com/vllm-project/vllm/issues/31823",
+      "outcome": "Di-assign robertgshaw2-redhat dan membuka PR #33751, tetapi PR tidak pernah merge (ditutup 2026-09-06, hari yang sama issue ditutup bot); andikarachman yang menawarkan bantuan dan reaganjlee yang menawarkan mengambil alih juga tidak menghasilkan PR merge."
+    },
+    {
+      "author_login": "hardikkgupta",
+      "quote": "Can I work on this? If possible, can you assign it to me?",
+      "issue_number": 21014,
+      "issue_url": "https://github.com/vllm-project/vllm/issues/21014",
+      "outcome": "Dijawab 'Sure!' oleh mgoin tetapi tidak tampak assignment/PR darinya; PR Triton NVFP4 dari penulis lain (#22523, #23166, #38338) semuanya closed-unmerged dan issue ditutup bot."
+    }
+  ],
+  "steps": [
+    "Sebelum mengklaim, buka tab cross-referenced PR di timeline issue: di repo ini klaim tidak mengunci apa pun, dan issue seperti #31624/#31414/#32588 sudah punya banyak PR balapan dengan pendekatan yang sama persis (.contiguous(), rename flashinfer, cumulative timestamps). Ambil potongan yang belum ada PR-nya (model/subtask lain) atau bantu menyelesaikan PR balapan yang paling maju, bukan membuat duplikat baru.",
+    "Untuk issue payung/tracking (#31479 LoRA per-model, #9129 CMake per-item, #24629 per-kernel), sebutkan secara eksplisit model/subtask yang diambil dan hasil duplicate-check-mu (pola yang berhasil dipakai anshulkulhari7/TANGBUDU/coldpark di #31479). Maintainer seperti jeejeelee justru meminta koordinasi antar-kontributor model, bukan assignment tunggal.",
+    "Klaim cukup satu komentar singkat ke maintainer yang men-label issue (mis. robertgshaw2-redhat, DarkLight1337/NickLucche, hmellor, ProExpertProg) plus bukti awal (benchmark GPU yang dipakai, seperti Taimys di #50128 atau EricccYang di #34391). Assignment bersifat manual dan bisa multi-orang atau diganti, jadi jangan berhenti hanya karena sudah di-assign — dorong sampai PR terbuka.",
+    "Patuhi checklist deskripsi PR di AGENTS.md (purpose/test plan/test result) — PR #51516 ditutup hanya karena deskripsinya tidak patuh, lalu harus dibuat ulang sebagai #51523. Sertakan benchmark before/after di hardware spesifik (H100/B200/RTX5090 dll.) karena banyak issue berlabel good first issue ternyata isu performa kernel yang hanya bisa dinilai dari angka.",
+    "Jaga PR tetap hidup dari stale-bot: PR yang idle berbulan-bulan ditutup tanpa merge (#31073, #41432, #33878 di #9129; #21651 di #14003). Balas komentar bot/inactivity atau minta re-review maintainer secara berkala, dan setelah PR merge, ping maintainer/reporter untuk menutup issue — bukti #29405 dan #34391 menunjukkan issue yang sudah selesai pun dibiarkan terbuka berbulan-bulan sampai ditutup bot.",
+    "Verifikasi tanggal dan status subtask sebelum mulai: checklist issue tracking sering sudah basi (item pertama #9129 sudah selesai di PR lain; kandidat di #28407 sudah tidak relevan setelah VLLM_ATTENTION_BACKEND deprecated). Tanyakan di issue subtask mana yang masih terbuka, seperti yang dilakukan mhetrerajat di #9129."
+  ],
+  "caveats": [
+    "Sampel 'newest 20 by updated desc' sangat miring ke issue lama yang baru saja disentuh bot stale pada 2026-08 s.d. 2026-11 (banyak closed_at 2026-08-07 s.d. 2026-10-05 oleh github-actions[bot]); ini bukan kohort issue beginner segar, sehingga pola yang terlihat lebih mencerminkan nasib issue yang mangkrak/balapan daripada pengalaman kontributor baru saat ini.",
+    "Label 'help wanted' di vLLM juga ditempelkan maintainer ke issue performa/fitur besar yang ditulis core sendiri (#25094, #25184/#34391, #24629, #14003) dan ke issue payung/tracking (#9129 sejak 2024, #31479, #24629), bukan hanya tugas beginner yang terdefinisi baik; generalisasi 'good first issue' untuk sampel ini harus hati-hati.",
+    "Label easy sempat mengenai secondary rate limit (403) pada panggilan awal; retry terpisah setelahnya mengonfirmasi total_count=0, tetapi label lain selain good first issue/help wanted semuanya 0 pada pencarian ini sehingga union praktis hanya dari dua label tersebut.",
+    "Status core (MEMBER/COLLABORATOR/CONTRIBUTOR) diambil dari author_association pada komentar dan perilaku assign/merge; tidak ada pemanggilan endpoint collaborators terpisah. PR self-merge (author==merged_by, mis. #52766 oleh hmellor, #52261 oleh noooop) dan PR oleh maintainer sebagai resolver diperlakukan sebagai konteks core, bukan successful claim eksternal.",
+    "Cross-reference lintas-repo (mis. pytorch/pytorch, fork Asthenia0412/vllm, llm-compressor) muncul di timeline tetapi dieksklusi sebagai bukti penyelesaian same-repo; hanya PR dengan html_url di vllm-project/vllm yang dinilai. Beberapa PR follower yang muncul setelah issue closed (mis. #64247, #62942) juga tidak dihitung sebagai resolver.",
+    "Kutipan klaim diverifikasi sebagai substring verbatim komentar penulis di issue yang dinamai, dipotong <=160 karakter sebagai prefix/frasa utuh tanpa parafrase. Silent PR winner (penulis PR merge tanpa komentar klaim sebelumnya, mis. yuvalluria #65987, TobyB1702 #41131, amitm02 #19057) sengaja tidak dimasukkan ke successful_claims dan hanya dibahas di narasi."
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "version": 4,
+  "repo": "anuraghazra/github-readme-stats",
+  "sample_scope": "Search API per label (closed, updated desc, 2.2s pacing, retry 403/429): 'good first issue'=12, 'help wanted'=31, 'good-first-issue'/'beginner-friendly'/'beginner'/'easy'/'easy pickings'/'first-timers-only'/'starter'=0; label 'beginner' dan 'easy pickings' sempat kena rate-limit dan baru terkonfirmasi 0 setelah retry. Union labelled=32 sehingga tidak ada fallback ke closed-overall; diambil 20 issue labelled terbaru menurut updated_at. Per issue dibaca seluruh komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED/LABELED (termasuk halaman 2 untuk #136 dan #1955 yang >100 event), assignees, dan detail semua PR cross-referenced maupun yang disebut di komentar. Rentang pembuatan sampel 2020-07-21 s.d. 2023-06-21; penutupan berkisar 2020 s.d. 2025-09-17.",
+  "sampled_issue_numbers": [
+    1053,
+    764,
+    393,
+    1989,
+    2866,
+    1649,
+    2434,
+    1650,
+    136,
+    2157,
+    2074,
+    2055,
+    2032,
+    1760,
+    1774,
+    1990,
+    2030,
+    1659,
+    1955,
+    1902
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominannya adalah klaim manual lewat komentar yang menunjuk maintainer rickstaa (COLLABORATOR): kontributor menulis ingin mengerjakan isu, rickstaa membalas dan menetapkan assignee secara manual pada hari yang sama, lalu kontributor mengirim PR sendiri yang di-merge oleh maintainer. Contoh utuh terlihat pada #1650 (arndom), #2074 (lostgirljourney), #2032 (Jagrutiti lalu shivam1646 untuk sisa file), dan #2055 (Pranav2612000 setelah pelapor menyerahkan tugas). Tidak ditemukan bot assign; komentar '/assign' bukan mekanisme di repo ini. Gerbang sebenarnya adalah respons dan diskresi rickstaa: ia beberapa kali mengarahkan scope (misalnya membatasi #2032 per file), menolak klaim kedua saat sudah ada assignee (#2074), dan meng-unassign orang yang mundur (#764, #1649, #1053, #1989). Sebagian besar klaim berantai terjadi pada gelombang Hacktoberfest Oktober 2022, ketika banyak isu dokumentasi/docstring dibuka sekaligus oleh rickstaa. Ada juga pemenang diam yang tidak pernah mengklaim: nekiwo pada #1774 dan iwbc-mzk pada #1649 mengirim PR yang langsung merged setelah assignee sebelumnya mundur, serta Jagrutiti pada #2030 yang PR #2051-nya merged sebelum ada assignment formal. PR yang merged tidak selalu berarti penutupan cepat: PR vzsky #2107 untuk #764 dibuka Oktober 2022 tetapi baru merged dan menutup dua isu (#764 dan #1053) pada September 2025. Sebaliknya core self-merge (misalnya anuraghazra pada #136/PR #240 dan rickstaa pada #2434/PR #2519) dikeluarkan dari klaim sukses, dan beberapa isu ditutup lewat commit langsung core tanpa PR eksternal yang merged (#1760, #1990), sehingga 'closed' tidak selalu sama dengan 'PR newcomer merged'.",
+  "how_take": {
+    "claim": "Klaim dilakukan dengan berkomentar langsung (sering men-tag @rickstaa) menyatakan ingin mengerjakan, misalnya arndom pada #1650 dan lostgirljourney pada #2074. Pada isu #2055 klaim bahkan melewati reporter: Pranav2612000 bertanya kepada pelapor, pelapor menyerahkan, baru kemudian di-assign. Tanpa klaim pun PR bisa menang (nekiwo #1774, iwbc-mzk #1649), jadi klaim adalah jalur utama tetapi bukan syarat mutlak.",
+    "assign": "Assignment sepenuhnya manual oleh maintainer, didominasi rickstaa (COLLABORATOR) dengan OWNER anuraghazra sesekali; tidak ada bot assign. Assign biasanya diberikan segera setelah komentar klaim disetujui rickstaa, kadang ditolak bila isu sudah punya assignee aktif (klaim cjdomacena pada #2074 ditolak karena lostgirljourney sudah di-assign). Assignment bersifat lunak: beberapa assignee mengundurkan diri sendiri dan di-unassign tanpa sanksi (#764 asifurrahaman754, #1649 adi-uchiha lalu Jaya-sys), dan rickstaa secara aktif men-unassign/mengalihkan (#1053 ke PR #2107).",
+    "pr": "PR kontributor yang di-merge maintainer adalah jalur normal: PR berjudul/deskripsi merujuk nomor isu (misalnya 'Fixes #2074', 'Issue #764'), rickstaa review lalu merge, sering disertai label hacktoberfest-accepted bila disebut di PR (#1649). Kegagalan nyata meliputi PR konflik yang harus dibuat ulang (adi-uchiha #2092 ditutup tanpa merge lalu diganti #2103 pada #2030), PR menggantung bertahun-tahun (#2107), dan PR terjemahan yang ditutup tanpa merge (#1223). Isu docstring #2032 secara eksplisit dipecah menjadi beberapa PR per kelompok file oleh kontributor berbeda.",
+    "close": "Penutupan umumnya dilakukan maintainer yang sama detik dengan merge PR (rickstaa/qwerty541/anuraghazra), tetapi tidak selalu berarti PR newcomer: #1760 dan #1990 ditutup dengan komentar 'Implemented/Solved by <commit-hash>' oleh rickstaa setelah assignee tidak menghasilkan PR yang terlihat di thread, #1955 ditutup setelah PR rsk2 #1995 merged (rickstaa juga membantu memperbaiki branch-nya), dan #1989/#2157 ditutup not_planned oleh keputusan core. Bot stale hanya muncul pada isu lama (#393, #764 versi 2021) dan bukan pola penutupan sampel labelled ini."
+  },
+  "successful_claims": [
+    {
+      "author_login": "arndom",
+      "quote": "Hey, I would like to work on this, please assign it to me",
+      "issue_number": 1650,
+      "issue_url": "https://github.com/anuraghazra/github-readme-stats/issues/1650",
+      "pr_number": 2099,
+      "pr_url": "https://github.com/anuraghazra/github-readme-stats/pull/2099"
+    },
+    {
+      "author_login": "vzsky",
+      "quote": "If no one is currently assign, I can work on this one.",
+      "issue_number": 764,
+      "issue_url": "https://github.com/anuraghazra/github-readme-stats/issues/764",
+      "pr_number": 2107,
+      "pr_url": "https://github.com/anuraghazra/github-readme-stats/pull/2107"
+    },
+    {
+      "author_login": "lostgirljourney",
+      "quote": "I want to get assigned to this.",
+      "issue_number": 2074,
+      "issue_url": "https://github.com/anuraghazra/github-readme-stats/issues/2074",
+      "pr_number": 2229,
+      "pr_url": "https://github.com/anuraghazra/github-readme-stats/pull/2229"
+    },
+    {
+      "author_login": "Jagrutiti",
+      "quote": "I would like to work on this one.",
+      "issue_number": 2032,
+      "issue_url": "https://github.com/anuraghazra/github-readme-stats/issues/2032",
+      "pr_number": 2101,
+      "pr_url": "https://github.com/anuraghazra/github-readme-stats/pull/2101"
+    },
+    {
+      "author_login": "shivam1646",
+      "quote": "Hey @rickstaa can I work on this for the remaining files?",
+      "issue_number": 2032,
+      "issue_url": "https://github.com/anuraghazra/github-readme-stats/issues/2032",
+      "pr_number": 2129,
+      "pr_url": "https://github.com/anuraghazra/github-readme-stats/pull/2129"
+    },
+    {
+      "author_login": "Ayushi96",
+      "quote": "Hey @rickstaa, could you please assign this issue to me ?",
+      "issue_number": 2030,
+      "issue_url": "https://github.com/anuraghazra/github-readme-stats/issues/2030",
+      "pr_number": 2094,
+      "pr_url": "https://github.com/anuraghazra/github-readme-stats/pull/2094"
+    },
+    {
+      "author_login": "Pranav2612000",
+      "quote": "@Sxvxgee do you plan to work on this? Or can I pick it up?",
+      "issue_number": 2055,
+      "issue_url": "https://github.com/anuraghazra/github-readme-stats/issues/2055",
+      "pr_number": 2075,
+      "pr_url": "https://github.com/anuraghazra/github-readme-stats/pull/2075"
+    },
+    {
+      "author_login": "kaisugi",
+      "quote": "I'd like to update Japanese translation ✋",
+      "issue_number": 393,
+      "issue_url": "https://github.com/anuraghazra/github-readme-stats/issues/393",
+      "pr_number": 404,
+      "pr_url": "https://github.com/anuraghazra/github-readme-stats/pull/404"
+    },
+    {
+      "author_login": "rsk2",
+      "quote": "Hi @rickstaa, I would like to contribute.",
+      "issue_number": 1955,
+      "issue_url": "https://github.com/anuraghazra/github-readme-stats/issues/1955",
+      "pr_number": 1995,
+      "pr_url": "https://github.com/anuraghazra/github-readme-stats/pull/1995"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "asifurrahaman754",
+      "quote": "Hi, can i work on this? @rickstaa",
+      "issue_number": 764,
+      "issue_url": "https://github.com/anuraghazra/github-readme-stats/issues/764",
+      "outcome": "Di-assign rickstaa di hari yang sama lalu unassign sendiri karena alasan pribadi; tugas dialihkan ke vzsky yang PR-nya akhirnya merged."
+    },
+    {
+      "author_login": "asifurrahaman754",
+      "quote": "Hi, i would like work on this",
+      "issue_number": 2074,
+      "issue_url": "https://github.com/anuraghazra/github-readme-stats/issues/2074",
+      "outcome": "Di-assign lalu di-unassign keesokan harinya atas permintaan sendiri; lostgirljourney mengambil alih dan PR-nya merged."
+    },
+    {
+      "author_login": "adi-uchiha",
+      "quote": "I want to work on this. Can i go ahead ?",
+      "issue_number": 1649,
+      "issue_url": "https://github.com/anuraghazra/github-readme-stats/issues/1649",
+      "outcome": "Di-assign, lalu minta di-unassign karena ujian; Jaya-sys juga di-unassign sendiri, dan isu akhirnya diselesaikan PR silent iwbc-mzk #2868."
+    },
+    {
+      "author_login": "Jaya-sys",
+      "quote": "Hey I want to work on this issue? Can you assign this issue to me?",
+      "issue_number": 1649,
+      "issue_url": "https://github.com/anuraghazra/github-readme-stats/issues/1649",
+      "outcome": "Di-assign lalu unassign sendiri sehari setelahnya setelah meminta klarifikasi detail; tidak ada PR darinya."
+    },
+    {
+      "author_login": "adi-uchiha",
+      "quote": "hey there, I want to work on this.",
+      "issue_number": 1053,
+      "issue_url": "https://github.com/anuraghazra/github-readme-stats/issues/1053",
+      "outcome": "Di-assign lalu di-unassign beberapa hari kemudian setelah rickstaa memutuskan isu ini diselesaikan lewat PR #2107 (vzsky), bukan PR-nya sendiri."
+    },
+    {
+      "author_login": "mohitsaxenaknoldus",
+      "quote": "Hey, can I work on this?",
+      "issue_number": 1989,
+      "issue_url": "https://github.com/anuraghazra/github-readme-stats/issues/1989",
+      "outcome": "Di-assign lalu di-unassign; isu ditutup not_planned pada 2023 setelah pendekatan cloud-function dari core (PR #2178 rickstaa) menggantikan rencana awal."
+    },
+    {
+      "author_login": "vj-codes",
+      "quote": "@rickstaa hey this issue seems to be inactive by the assigned person, can I create a PR for the ones I found? Thanks in advance!",
+      "issue_number": 2032,
+      "issue_url": "https://github.com/anuraghazra/github-readme-stats/issues/2032",
+      "outcome": "Diizinkan membuat PR dan sempat di-assign, tetapi tidak ada PR darinya di thread; perbaikan merged lewat PR Jagrutiti #2101 dan shivam1646 #2129."
+    },
+    {
+      "author_login": "curly210102",
+      "quote": "Update readme_cn.md to newest readme.md which is updated in Jul 20, 2021, #fede678",
+      "issue_number": 393,
+      "issue_url": "https://github.com/anuraghazra/github-readme-stats/issues/393",
+      "outcome": "PR #1223 ditutup tanpa merge pada 2024; isu induk akhirnya ditutup 2025 dengan keputusan core menghapus README terjemahan, bukan menerimanya."
+    }
+  ],
+  "steps": [
+    "Klaim dengan komentar yang men-tag @rickstaa secara spesifik (bukan /assign dan bukan sekadar '+1'), sebutkan scope yang sanggup kamu kerjakan; assignment adalah keputusan manual rickstaa.",
+    "Tunggu balasan assign sebelum mulai bila memungkinkan, tetapi bila rickstaa bilang 'feel free to create a pull request' tanpa assign formal, PR langsung tetap bisa merged — pola ini terlihat pada #2032 (vj-codes diizinkan) dan pemenang diam #1774/#1649.",
+    "Di isu besar seperti docstring #2032 atau defaults README #2030, tawarkan subset eksplisit (file/bagian tertentu) dan koordinasikan di thread; rickstaa menerima beberapa PR berurutan dari orang berbeda untuk sisa scope yang sama.",
+    "Bila berhalangan, minta unassign secara eksplisit dan cepat seperti asifurrahaman754/Jaya-sys — isu langsung dialihkan ke orang lain; diam sebagai assignee justru membuat maintainer menindaklanjuti (#1053, #1989).",
+    "Tulis 'Fixes #N' (atau rujukan nomor isu yang jelas) di PR dan sebutkan Hacktoberfest bila relevan; merge dan penutupan isu biasanya dilakukan rickstaa/qwerty541 pada detik yang sama dengan merge.",
+    "Bersiaplah PR bisa menggantung lama: ping maintainer di issue/PR dengan sopan dan spesifik (contoh vzsky #2107 menunggu ±3 tahun sebelum merged), jangan membuka PR duplikat untuk scope yang sama."
+  ],
+  "caveats": [
+    "Sampel updated-desc terdistorsi necrobump dan gelombang Hacktoberfest Oktober 2022: banyak isu dibuka rickstaa sekaligus pada 2022-10-01/02, sehingga pola assign-manual bisa jadi artefak era itu, bukan praktik repo selamanya.",
+    "Label 'beginner' dan 'easy pickings' sempat kena secondary rate-limit (403) dan baru terkonfirmasi 0 setelah retry ber-paced; label lain 0 tanpa retry.",
+    "Timeline #136 dan #1955 melebihi 100 event; halaman 2 diambil agar event assign/close tidak terpotong. Cross-reference ke issue lain (bukan PR) diperlakukan sebagai konteks, bukan bukti resolusi.",
+    "Status core disimpulkan dari author_association (OWNER/COLLABORATOR) dan pola merged_by/actor di timeline, bukan dari daftar collaborator terpisah.",
+    "Tidak semua penutupan adalah resolusi PR newcomer: #1989 dan #2157 not_planned, #2866 ditolak OWNER, #1760/#1990 ditutup via commit core; core self-merge (author==merged_by, mis. #136 PR #240, #2434 PR #2519) dikeluarkan dari successful_claims, dan pemenang diam tanpa klaim dicatat di narasi bukan sebagai klaim sukses."
+  ]
+}

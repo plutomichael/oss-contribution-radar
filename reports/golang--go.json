@@ -1,0 +1,82 @@
+{
+  "version": 4,
+  "repo": "golang/go",
+  "sample_scope": "Search API per-label (repo:golang/go is:issue is:closed, sort updated desc, pace 2.2s, retry 403): 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0 (sempat 403, retry terjadwal lalu diverifikasi ulang =0), 'first-timers-only'=0, 'starter'=0, 'help wanted'=1981 total_count (100 pertama diambil). Union labelled=100, jadi TIDAK fallback ke closed overall. Sampel = 20 terbaru berdasarkan updated_at dari union tersebut (updated 2026-11-24 s.d. 2026-12-14; created 2016-04-29 s.d. 2026-06-02 — skew kuat ke issue lama yang baru diperbarui/ditutup). Per issue dibaca SEMUA komentar (paginate), timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED/REFERENCED (paginate), assignees, dan semua PR golang/go yang ter-cross-reference atau disebut di komentar (64574, 74692, 75250, 76325, 79434, 81448, 83350, 83671) beserta author/state/merged/body-nya.",
+  "sampled_issue_numbers": [
+    64108,
+    23140,
+    76631,
+    37465,
+    67108,
+    76119,
+    76689,
+    53446,
+    42239,
+    79782,
+    74759,
+    15490,
+    28178,
+    32918,
+    74656,
+    75223,
+    31024,
+    75275,
+    78346,
+    76340
+  ],
+  "confidence": "low",
+  "narrative": "Di golang/go tidak ada alur klaim pemula yang teratur dalam sampel 20 issue 'help wanted' tertutup terbaru ini: label pemula khas GitHub semuanya nol, sehingga satu-satunya label yang hidup adalah 'help wanted' dengan 1981 issue, dan sampel terbarunya didominasi issue lama (2016-2023) yang baru ditutup pada akhir 2025-2026 oleh core atau bot. Mekanisme landing yang sebenarnya adalah Gerrit CL, bukan GitHub PR: gopherbot mencatat 'Change https://go.dev/cl/... mentions this issue' dan menutup issue dengan commit yang sama, sedangkan PR GitHub kontributor eksternal tampak sebagai mirror yang ditutup tanpa merged (mis. PR 83671 fernandozuher untuk #42239 dan PR 75250 callthingsoff untuk #75223 sama-sama closed, merged=false, bersamaan dengan CL yang menyebut issue itu), sehingga merged=false di sini bukan bukti gagal. Klaim eksplisit dari non-core jarang dan tidak stabil: fengzixu pada #28178 hanya dijawab 'Go for it.' tanpa penugasan formal dan tidak menghasilkan PR, tawaran aditya-7562 pada #74759 diarahkan h9jiang untuk mengubah komentar sumber di repo tools, dan DylanSp pada #64108 hanya tentatif sebelum mauri870 (MEMBER) mengambil alih sendiri. Sebagian besar penyelesaian adalah pekerjaan core yang self-assign atau ditutup manusia/bot (mknyszek pada #15490, adonovan pada #74656, jba pada #76689 yang ditutup sebagai duplikat, seankhliao menutup #23140 sebagai working-as-intended dan #53446 setelah CL core 778780 mendarat), PR eksternal yang senyap tanpa komentar klaim (raffr85 PR 79434 pada #53446 masih open dan tersalip CL core, javabetatester PR 83350 terkait #78346, denizkoekden PR 81448 yang justru 'Updates #67108' tetapi 'Fixes #79249'), reporter-fix (alexandre-daubois melaporkan sekaligus mengerjakan #76340), serta penutupan bot (gopherbot WaitingForInfo pada #67108, watchflakes pada #79782). Dua keberhasilan eksternal yang terlihat pun tidak memenuhi syarat successful_claims versi skema ini: fernandozuher adalah pemenang PR senyap tanpa komentar klaim pada #42239, dan dev-vmpyr memang mengklaim #74759 serta CL tools 848006-nya mendarat, tetapi tidak ada nomor PR GitHub di golang/go untuk dicantumkan — karena itu daftar successful_claims dikosongkan secara jujur, bukan diisi dengan tautan karangan.",
+  "how_take": {
+    "claim": "Tidak ada perintah klaim/bot-assign. Orang luar biasanya berkomentar bebas ('I would like to handle it. Could you give this issue to me? @bradfitz' — fengzixu, #28178; 'I'd like to work on this issue' — dev-vmpyr, #74759), tetapi jawaban maintainer tidak selalu berujung assignment (#28178 hanya 'Go for it.'). Banyak kontributor eksternal langsung mengirim PR/CL tanpa komentar klaim sama sekali (silent PR winners seperti fernandozuher #42239).",
+    "assign": "Assignment formal adalah aksi manusia/core, bukan bot klaim: maintainer menugaskan diri sendiri (mauri870 pada #64108, adonovan pada #74656, mknyszek pada #15490) atau menugaskan orang lain (adonovan menugaskan jba pada #76689, h9jiang menugaskan dev-vmpyr pada #74759), dan rsc mencabut assignment lama secara massal pada 2022-06-23 (#15490, #28178, #37465). Tidak ada deadline/unassign otomatis untuk pengklaim eksternal dalam sampel; kegagalan lebih sering berupa tidak adanya tindak lanjut (#28178 di-ping setelah ~8 bulan) daripada pencabutan.",
+    "pr": "Jalur PR yang nyata adalah Gerrit: CL di go-review.googlesource.com ditinjau core, dan gopherbot/pull[bot] menutup PR GitHub mirror tanpa status merged saat commit CL mendarat. Kegagalan PR eksternal yang teramati: tersalip CL core (PR 79434 raffr85 untuk #53446 tetap open sementara CL 778780 core mendarat), ditolak reviewer sebagai terlalu spesifik (CL 251518 untuk #28178), di-rollback karena mematahkan tes internal Google lalu diperdebatkan ulang (CL 710176/712840 untuk #75223/#31024, akhirnya diteruskan ke #75859), tidak mengubah hasil (CL 223797 untuk #37465 diverifikasi klauspost tetap regresi dan punya masalah lock-ordering), dan PR yang hanya 'Updates' issue ini sambil me-fix issue lain (PR 81448 untuk #67108).",
+    "close": "Penutupan issue paling sering dilakukan gopherbot tepat setelah commit CL mendarat (CLOSED dengan commit_id, mis. #74656, #75275 tidak termasuk pola ini, #42239, #76340), atau manusia core/bot dalam arti lain: seankhliao menutup sebagai working-as-intended/duplikat/sudah error (#23140, #53446, #76689), klauspost menutup issue laporannya sendiri sebagai tidak lagi relevan (#37465), xieyuschen (MEMBER, sekaligus pelapor) menutup #75275 karena 'fixed once I upgraded', dan gopherbot menutup tanpa fix karena WaitingForInfo (#67108, 2024) atau tidak ada aktivitas watchflakes 6 bulan (#79782). Jadi 'closed' di golang/go berarti resolved hanya bila ada commit CL penutupnya."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "fengzixu",
+      "quote": "I would like to handle it. Could you give this issue to me? @bradfitz",
+      "issue_number": 28178,
+      "issue_url": "https://github.com/golang/go/issues/28178",
+      "outcome": "Dijawab bradfitz 'Go for it.' tanpa ASSIGNED formal ke fengzixu di timeline; di-ping odeke-em pada 2019, tidak ada PR darinya, lalu ToastCheng mencoba CL 251518 yang dinilai reviewer terlalu spesifik. Issue ditutup seankhliao (MEMBER) pada 2026-11-28 tanpa fix."
+    },
+    {
+      "author_login": "ToastCheng",
+      "quote": "Just noticed this issue has been open for a while, I would like to give it a try",
+      "issue_number": 28178,
+      "issue_url": "https://github.com/golang/go/issues/28178",
+      "outcome": "CL 251518 muncul tetapi, menurut cryty13 pada 2026, reviewer Damien menilai contoh CONNECT terlalu spesifik untuk dimasukkan; issue akhirnya ditutup seankhliao pada 2026-11-28 tanpa PR merged dari ToastCheng."
+    },
+    {
+      "author_login": "aditya-7562",
+      "quote": "I’d love to help improve the documentation around enabling `.gotmpl` (Go template) support in VS Code with `gopls`.",
+      "issue_number": 74759,
+      "issue_url": "https://github.com/golang/go/issues/74759",
+      "outcome": "h9jiang (MEMBER) mempersilakan CL tetapi menegaskan perubahan harus di repo tools (komentar sumber gopls), bukan vscode-go; tidak ada CL/PR dari aditya-7562 di thread. Setahun lebih kemudian dev-vmpyr mengambil issue ini dan CL tools 848006 mendarat, menutup issue."
+    },
+    {
+      "author_login": "DylanSp",
+      "quote": "I'll look into sending a patch to update the docs for the current tip, though I can't commit to it.",
+      "issue_number": 64108,
+      "issue_url": "https://github.com/golang/go/issues/64108",
+      "outcome": "Pelapor bersifat tentatif ('can't commit'); mauri870 (MEMBER) self-assign dan mengajukan CL 547795/PR 64574 sendiri (core). Issue ditutup seankhliao pada 2025-12-13 dengan catatan #58458 telah diimplementasikan, bukan lewat patch pelapor."
+    }
+  ],
+  "steps": [
+    "Jangan meniru alur 'ambil label good first issue': di golang/go semua label pemula itu nol; filter yang hidup adalah 'help wanted' ditambah NeedsFix/Documentation dan pemilik tim (@golang/<team>) yang disebut maintainer — dan periksa apakah issue itu benar-benar masih ingin difix, karena banyak yang akhirnya ditutup working-as-intended/duplikat (mis. #23140, #76689).",
+    "Sebut pemilik yang relevan saat mengklaim (pola yang berhasil dijawab core: cc ke @golang/runtime, @golang/pkgsite, atau maintainer bernama seperti h9jiang pada gopls), lalu jangan menunggu assignment: pada #28178 balasan 'Go for it.' tidak membuat assignment formal, jadi kirim CL-nya langsung dan sebutkan issue-nya di deskripsi CL.",
+    "Kirim kontribusi sebagai Gerrit CL (go.dev/cl), bukan hanya GitHub PR: PR GitHub di repo ini adalah mirror yang akan ditutup unmerged oleh pull[bot] saat CL-nya mendarat, jadi pantau status CL di Gerrit, bukan status merged PR; PR yang tetap open padahal CL core sejudul sudah mendarat (PR 79434) adalah tanda tersalip.",
+    "Untuk issue x/tools/gopls, x/pkgsite, dan x/mobile yang ditracking di golang/go, buat CL di repo asalnya (golang/tools, golang/pkgsite): h9jiang secara eksplisit menolak perubahan di vscode-go untuk #74759 dan mengarahkan ke komentar sumber di tools, dan CL 848006 dev-vmpyr di repo tools itulah yang akhirnya menutup issue-nya.",
+    "Sediakan reproduksi presisi atau benchmark sebelum-sesudah yang bisa dijalankan maintainer: #67108 hanya bergerak setelah pelapor membuktikan crash dengan 'go version' berulang dan menguji CL lewat gotip, sedangkan tanpa info itu gopherbot menutupnya sebagai WaitingForInfo; untuk regresi performa (#37465), CL yang tidak mengubah benchmark terukur tidak menyelesaikan issue.",
+    "Untuk issue Proposal/FeatureRequest, jangan langsung mengimplementasikan: #15490 harus melewati proposal review mingguan rsc (likely-accept lalu accepted) dan tetap dipegang assignee core bertahun-tahun — pantau label Proposal-Accepted dan milestone early-in-cycle dari gopherbot sebelum menulis kode."
+  ],
+  "caveats": [
+    "Semua label pemula selain 'help wanted' bernilai 0 pada saat pengambilan; sampel karena itu adalah 20 terbaru dari 100 pertama 'help wanted' berdasarkan updated_at, bukan kohor pemula — didominasi issue 2016-2023 yang ditutup/diperbarui akhir 2025-2026 (termasuk penutupan massal oleh MEMBER dan bot), sehingga pola 'take' yang teramati lebih mencerminkan penanganan core atas backlog lama daripada pengalaman pemula saat ini.",
+    "Label 'easy pickings' sempat mengembalikan HTTP 403 (secondary rate limit token bersama) dan berhasil pada retry terjadwal dengan total_count=0, kemudian diverifikasi ulang sekali lagi tetap 0; label lain tidak menunjukkan error.",
+    "Status core disimpulkan secara perilaku (author_association MEMBER/CONTRIBUTOR, pola self-assign, merged_by/closer, dan komentar gopherbot); endpoint collaborators tidak dipakai, jadi klasifikasi core-vs-eksternal untuk beberapa CONTRIBUTOR berumur panjang (mis. mknyszek, klauspost) bersifat inferensial.",
+    "Penulis CL Gerrit tidak diambil dari GitHub: untuk CL yang hanya disebut gopherbot (mis. #31024, #76119, #78346), atribusi penulis fix tidak dapat dipastikan dari data GitHub saja dan tidak diklaim sebagai keberhasilan eksternal.",
+    "successful_claims kosong disengaja: fernandozuher (#42239) adalah pemenang PR senyap tanpa komentar klaim, dev-vmpyr (#74759) mengklaim dengan komentar dan CL tools 848006-nya mendarat tetapi tidak memiliki nomor PR GitHub di golang/go, alexandre-daubois (#76340) adalah reporter-fix, dan mauri870 (#64108) adalah MEMBER yang self-assign — semuanya dikeluarkan oleh aturan anti-fabrikasi, bukan karena tidak ada kontribusi eksternal sama sekali.",
+    "Cross-reference dari repo asing (mis. PR pulumi, cilium, DobbyVPN pada timeline #64108/#31024/#67108) diperlakukan sebagai noise dan dikeluarkan dari bukti; hanya PR golang/go yang diverifikasi html_url-nya."
+  ]
+}

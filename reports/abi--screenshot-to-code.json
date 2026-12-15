@@ -1,0 +1,80 @@
+{
+  "version": 4,
+  "repo": "abi/screenshot-to-code",
+  "sample_scope": "Per-label Search API closed updated desc: 'good first issue'=5, 'good-first-issue'=0 (403 retries exhausted), 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0 (403 retries exhausted), 'starter'=0, 'help wanted'=0; union=5 (<8) sehingga fallback newest 20 closed overall (total closed=285). Dibaca per issue: semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-referenced/mentioned di repo ini. Rentang closed_at sampel 2024-03-20 sampai 2026-11-16 (updated desc, beberapa issue lama ter-necrobump komentar setelah close).",
+  "sampled_issue_numbers": [
+    636,
+    599,
+    606,
+    534,
+    535,
+    554,
+    398,
+    532,
+    488,
+    530,
+    524,
+    520,
+    517,
+    514,
+    506,
+    276,
+    494,
+    272,
+    472,
+    485
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di 20 issue tertutup terbaru ini bukan klaim-assign-PR, melainkan triase solo oleh owner abi tanpa assignment sama sekali: di seluruh sampel tidak ada satu pun assignee dan tidak ada event ASSIGNED/UNASSIGNED di timeline. abi (OWNER) menjawab lalu menutup banyak issue dalam menit yang sama, termasuk pertanyaan setup/support (#606, #472, #494), laporan kosong/vague yang langsung ditutup (#517, #524), dan issue yang ditolak sebagai 'AI slop' (#506). Perbaikan sesungguhnya sering landing sebagai commit langsung abi, misalnya Dockerfile pada #514 yang ia tutup sendiri dengan tautan commit, bukan PR eksternal yang di-merge. Dua PR eksternal yang ter-cross-reference justru closed unmerged: PR #600 oleh v-Woody (reporter #599 sendiri) ditutup tanpa merge lalu abi berkomentar akan memperbaiki dan menutup #599 sebulan kemudian dengan pesan 'Should be fixed now with latest', dan PR #572 oleh 04cb untuk #534 juga closed unmerged sebelum reporter fury0928 menutup issue-nya sendiri. Kapasitas review dinyatakan eksplisit sebagai gerbang utama: pada #535 abi menjawab tawaran kontribusi fury0928 dengan 'For the most part, I don't have the time to accept PRs to this repo', dan pada #276 ia menunda tawaran PR Azure dari ashsmith88 karena backlog PR. Sisanya adalah penutupan oleh reporter sendiri (#636, #398, #488, #520, #532 not_planned) atau tanpa resolusi kode sama sekali, sehingga tidak ditemukan rantai claim eksternal menuju PR merged miliknya sendiri di sampel ini.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim di sampel: tidak ada komentar 'saya ambil/assign saya' yang diikuti assignment. Yang ada adalah izin bertanya — fury0928 menanyakan pendapat abi di #534 dan menawarkan PR di body #535 ('I'd like to contribute with one PR for email validation update'), serta ashsmith88 menawarkan PR di komentar #276 — keduanya tidak berujung assignment maupun PR merged dari penulis komentar tersebut.",
+    "assign": "Tidak pernah ada assignment: assignees kosong pada ke-20 issue dan timeline tidak memuat ASSIGNED/UNASSIGNED. Tidak ditemukan bot assign, perintah /assign, atau batas waktu pengerjaan; owner abi adalah satu-satunya aktor triase yang muncul berulang (OWNER), dibantu penutupan mandiri oleh reporter.",
+    "pr": "PR eksternal bertaut issue tidak jalan sebagai jalur sukses di sampel ini: PR #600 (v-Woody, reporter #599) dan PR #572 (04cb, untuk #534) keduanya closed dengan merged=false. Perbaikan yang benar-benar landing dilakukan abi secara langsung via commit (mis. #514) atau diklaim selesai lewat komentar owner (#599 'Should be fixed now with latest'), bukan lewat merge PR eksternal. abi juga menyatakan keterbatasan waktu untuk menerima PR pada #535 dan backlog review pada #276.",
+    "close": "Penutupan didominasi abi (OWNER), sering detik/menit setelah komentar terakhirnya, dan 'closed' tidak berarti PR merged: state_reason completed dipakai juga untuk support, laporan kosong, dan 'Closed for being AI slop' (#506). Beberapa issue ditutup reporter sendiri (#636, #398, #488, #520) dan dua ditutup not_planned oleh reporter (#532, #530 oleh abi). Tidak terlihat stale-bot massal pada sampel ini."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "fury0928",
+      "quote": "I'd like to contribute with one PR for email validation update.",
+      "issue_number": 535,
+      "issue_url": "https://github.com/abi/screenshot-to-code/issues/535",
+      "outcome": "Tawaran kontribusi di body issue ditolak secara kapasitas oleh abi ('don't have the time to accept PRs'); tidak ada PR dari fury0928 pada issue ini, issue ditutup reporter sendiri 2026-04-23."
+    },
+    {
+      "author_login": "v-Woody",
+      "quote": "When a client connects to `/generate-code` and disconnects abnormally (close code 1006) before sending parameters, the backend crashes with a `RuntimeError`:",
+      "issue_number": 599,
+      "issue_url": "https://github.com/abi/screenshot-to-code/issues/599",
+      "outcome": "Kutipan dari body PR #600 miliknya (bukan komentar claim; tidak ada komentar klaim di issue): PR #600 closed unmerged (merged=false), abi menyatakan akan memperbaiki sendiri dan menutup #599 kemudian tanpa merge PR tersebut. Reporter-fix yang gagal merge."
+    },
+    {
+      "author_login": "04cb",
+      "quote": "If session construction fails after client creation, the client was never closed.",
+      "issue_number": 534,
+      "issue_url": "https://github.com/abi/screenshot-to-code/issues/534",
+      "outcome": "Kutipan dari body PR #572 miliknya (tanpa komentar klaim di issue; bukan reporter issue): PR #572 Fixes #534 closed unmerged (merged=false), lalu reporter fury0928 menutup #534 sendiri."
+    },
+    {
+      "author_login": "ashsmith88",
+      "quote": "it was relatively simple and could create a PR if people are interested still @jme418",
+      "issue_number": 276,
+      "issue_url": "https://github.com/abi/screenshot-to-code/issues/276",
+      "outcome": "Tawaran PR Azure di komentar tidak ditindaklanjuti: abi menjawab sedang backlog PR dan tidak punya waktu review; tidak ada PR dari ashsmith88 yang ter-cross-reference/merged pada issue ini (issue sudah lebih dulu ditutup abi 2024)."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment atau menulis komentar klaim: tidak ada satu pun ASSIGNED/assignee di 20 issue sampel — perlakukan issue sebagai PR-first langsung ke abi, dan tanyakan dulu kesediaan review karena abi eksplisit menyatakan keterbatasan waktu menerima PR (#535, #276).",
+    "Buka PR yang terikat jelas ke issue (mis. 'Fixes #N' seperti pola PR #600/#572) dengan diff sekecil mungkin; ingat kedua PR eksternal sampel justru closed unmerged dan fix akhirnya dikerjakan abi langsung, jadi PR yang besar/sulit direview berisiko tidak di-merge.",
+    "Tulis issue dengan repro konkret, log terminal backend+frontend, dan screenshot: issue kosong template (#524) atau tanpa detail (#517) langsung ditutup, dan laporan generik/auto (#506) ditutup abi sebagai 'AI slop'.",
+    "Bedakan pertanyaan support/setup dari pekerjaan kode: untuk error instalasi/API key/Poetry abi biasanya menjawab singkat lalu menutup (#606, #472, #514 via commit Dockerfile langsung) — jangan mengandalkan label 'good first issue' (hanya 5 closed) sebagai jalur masuk di repo ini.",
+    "Pantau thread sampai abi merespons: penutupan sering terjadi dalam menit yang sama dengan komentar owner atau oleh reporter sendiri, dan komentar pasca-close bisa muncul berbulan kemudian (#272, #276) tanpa membuka kembali alur kontribusi."
+  ],
+  "caveats": [
+    "Fallback karena label beginner union hanya 5 (<8): 'good first issue'=5 closed, label beginner lain 0; sampel 20 adalah closed overall terbaru (updated desc), bukan kohort beginner — confidence rendah untuk generalisasi ke issue berlabel.",
+    "Search label 'good-first-issue' dan 'first-timers-only' menghabiskan 5x retry 403 (secondary rate limit) dan dicatat 0; angka label lain berasal dari respons sukses. Label repo aktual hanya memuat 'good first issue' dan 'help wanted' di antara label yang dicari.",
+    "Urutan updated desc menyertakan issue lama yang ter-necrobump komentar setelah close (#272 ditutup 2024-05-23 lalu dikomentari sampai 2025-02; #276 ditutup 2024-03-20 lalu dikomentari 2025-03) dan satu issue 2026-11-16 (#636) — sampel bukan kohort segar yang seragam.",
+    "Status core disimpulkan dari author_association di payload (abi=OWNER) dan perilaku (penutup/penjawab berulang); endpoint collaborators tidak dicek terpisah.",
+    "Dua PR yang disebut di komentar tanpa cross-reference lintas-repo (mis. branch cristianorevil di #276/#494) tidak dianggap bukti PR repo ini; hanya PR dengan html_url abi/screenshot-to-code yang dihitung."
+  ]
+}

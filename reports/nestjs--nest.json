@@ -1,0 +1,62 @@
+{
+  "version": 4,
+  "repo": "nestjs/nest",
+  "sample_scope": "Search API per label (closed, updated desc, pace 2.2s, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0 (setelah retry 403), easy pickings=0 (setelah retry 403), first-timers-only=0, starter=0, help wanted=0; union=0 (<8) sehingga fallback newest 20 closed overall (total_count=6010), updated desc. Dibaca penuh per issue: semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan PR cross-reference dalam repo. Issue: 18891,14876,18858,18855,18835,18829,18123,18824,18815,18814,18813,18812,18809,18810,18811,18807,18805,18763,18767,18768 (created 2025-03-28 s/d 2026-12-13). Catatan label repo: daftar label aktual memakai prefix 'good first issue 👍' (16 closed) dan 'type: help wanted :slightly_smiling_face:' yang tidak tertangkap query exact-label di atas.",
+  "sampled_issue_numbers": [18891, 14876, 18858, 18855, 18835, 18829, 18123, 18824, 18815, 18814, 18813, 18812, 18809, 18810, 18811, 18807, 18805, 18763, 18767, 18768],
+  "confidence": "low",
+  "narrative": "Pola dominan di 20 issue closed terbaru ini bukan klaim-assign-PR, melainkan PR-first tanpa assignment sama sekali: tidak ada satu pun event ASSIGNED/UNASSIGNED dan tidak ada assignee di seluruh sampel, dan hampir semua issue ditutup langsung oleh maintainer kamilmysliwiec (MEMBER), sering dalam hitungan jam dan dalam batch beruntun. Dari 20 issue, 12 berstatus not_planned dan 8 completed. Gerbang utamanya adalah penilaian scope oleh maintainer, bukan antrean klaim: misalnya empat issue refactor internal jyx-07 (#18812-#18815) dan #18809 ditolak dengan alasan yang sama bahwa refactor internal tanpa masalah konkret tidak diambil, #18835 ditunda ke major version berikutnya karena mengubah nama level log akan breaking, #18858 ditutup karena forwardRef memang placeholder dan solusinya dokumentasi di repo docs, dan #18855 ditutup (PR eksternalnya #18857 ikut ditutup unmerged) karena REPL adalah development tool. PR eksternal banyak dibuka langsung oleh pelapor tanpa komentar klaim: yang merged adalah reporter-fix, yaitu shoutoutuoadi325 pada #18824 (PR #18825) dan Johannes7549 pada #18768 (PR #18771), keduanya merged_by kamilmysliwiec; satu-satunya rantai klaim eksternal yang terbaca di komentar adalah Chathula pada #14876, yang mengumumkan PR MagicFileTypeValidator (#14881, lalu backport #14948) dan keduanya merged oleh kamilmysliwiec. Sebaliknya PR-first tanpa klaim berulang kali gagal di gerbang yang sama: #18857 (xixi-box), #18834 (amshivang, issue-nya #18829 justru diperbaiki commit langsung maintainer 95b4985a5b), #18806 (betselot49), #18764 (zelalem61), #18770 (Johannes7549 untuk #18767, meski PR-nya yang lain untuk #18768 merged), dan #18124 (heartical, untuk diskusi platform Bun #18123, diarahkan maintainer untuk diterbitkan sebagai paket 3rd-party). PR #18892 untuk #18891 dikecualikan sebagai kerja core karena penulisnya micalevisk berasosiasi MEMBER. Tidak ada bot penutup/assigner yang terlihat di sampel; penutupan adalah keputusan maintainer per issue.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim/assign yang terbaca: nol event ASSIGNED di 20 issue dan tidak ada komentar 'saya ambil issue ini' yang berujung assign. Yang ada adalah komentar minat yang tidak mengunci apa pun, misalnya Syed-Harrum-10 di #18829 ('Im interested in contributing... Could you please guide me...') yang tidak diikuti assign maupun PR darinya, dan pengumuman PR-first seperti Chathula di #14876. Jadi 'mengambil' issue di repo ini secara praktik berarti langsung membuka PR yang terhubung (umumnya Fixes #N di body PR), bukan mendaftar sebagai assignee.",
+    "assign": "Tidak ada assign oleh bot maupun maintainer di sampel; kolom assignees kosong di semua issue yang dibaca dan timeline tidak memuat event assigned/unassigned. Maintainer juga tidak menawarkan assign sebagai gantinya membalas dengan keputusan scope (ambil, tolak not_planned, tunda ke major, atau perbaiki sendiri dengan commit langsung seperti pada #18829).",
+    "pr": "PR-first adalah jalur satu-satunya, dan nasibnya ditentukan penilaian maintainer kamilmysliwiec atas scope: PR merged bila bug-nya konkret dan diterima (Chathula #14881/#14948 untuk #14876; reporter-fix #18825 untuk #18824 dan #18771 untuk #18768), ditolak tanpa merge bila dianggap di luar scope (PR #18806, #18764, #18770 ditutup unmerged bersama penutupan issue-nya), atau dikalahkan commit langsung maintainer (#18834 ditutup unmerged pada menit yang sama ketika #18829 ditutup dengan commit 95b4985a5b). Kegagalan lain yang terbaca: ide platform baru Bun (#18124) ditutup setelah maintainer menyarankan paket 3rd-party, dan #18810/#18811 ditutup completed karena sudah fixed di v12.1.2 terlepas dari kode lama yang dikutip pelapor.",
+    "close": "Close hampir selalu dilakukan maintainer kamilmysliwiec sendiri, bukan bot dan bukan efek otomatis merge semata: 12 dari 20 issue berstatus not_planned (ditolak/tidak akan dikerjakan, termasuk yang PR eksternalnya ikut ditutup unmerged), 8 completed (termasuk yang sudah fixed di rilis lama seperti #18810/#18811, dan yang diperbaiki commit langsung maintainer seperti #18829). 'Closed' di repo ini karenanya bukan sinonim 'resolved oleh PR Anda': penutupan adalah keputusan scope maintainer, sering beruntun dalam satu batch (misalnya #18812-#18815 dan #18809-#18811 pada 2026-11-30)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Chathula",
+      "quote": "@kamilmysliwiec @mag123c  I filed a PR to introduce `MagicFileTypeValidator` . i am looking for feedback to improve this and merge quickly.",
+      "issue_number": 14876,
+      "issue_url": "https://github.com/nestjs/nest/issues/14876",
+      "pr_number": 14881,
+      "pr_url": "https://github.com/nestjs/nest/pull/14881"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Syed-Harrum-10",
+      "quote": "Hi! Im interested in contributing to this issue iam currently exploring the ValidationPipe and I think this would be a great opportunity",
+      "issue_number": 18829,
+      "issue_url": "https://github.com/nestjs/nest/issues/18829",
+      "outcome": "Komentar minat tanpa assign; maintainer memperbaiki sendiri dengan commit langsung 95b4985a5b, issue ditutup completed, dan PR eksternal lain (#18834 amshivang) ditutup unmerged pada menit yang sama."
+    },
+    {
+      "author_login": "xixi-box",
+      "quote": "Fixes #18855",
+      "issue_number": 18855,
+      "issue_url": "https://github.com/nestjs/nest/issues/18855",
+      "outcome": "PR-first tanpa komentar klaim di issue (kutipan dari body PR #18857); maintainer menolak dengan alasan REPL development tool, issue ditutup not_planned dan PR #18857 ditutup unmerged."
+    },
+    {
+      "author_login": "amshivang",
+      "quote": "Fixes #18829.",
+      "issue_number": 18829,
+      "issue_url": "https://github.com/nestjs/nest/issues/18829",
+      "outcome": "PR-first tanpa komentar klaim di issue (kutipan dari body PR #18834); kalah oleh commit langsung maintainer 95b4985a5b, PR #18834 ditutup unmerged bersamaan dengan penutupan issue."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign atau label beginner: tidak ada event ASSIGNED di sampel, jadi langsung buka PR dengan 'Fixes #N' di body bila ingin mengerjakan issue, dan sebutkan dengan jelas bug konkret yang bisa direproduksi.",
+    "Saring dulu scope-nya: maintainer menolak internal refactor tanpa masalah konkret (#18812-#18815, #18809), opsi yang jarang dipakai (#18805), dan perubahan breaking yang ditunda ke major (#18835); issue semacam itu hampir pasti not_planned beserta PR-nya.",
+    "Cek versi dan duplikat sebelum menulis kode: #18810 dan #18811 ditutup karena sudah fixed di v12.1.2, dan #18829 diperbaiki commit langsung maintainer sehingga PR eksternal #18834 ditutup unmerged.",
+    "Untuk platform/package baru di luar core (misalnya platform Bun pada #18123/#18124), maintainer mengarahkan menerbitkannya sebagai paket 3rd-party terlebih dahulu; PR in-core untuk itu ditutup.",
+    "Tulis komentar pengumuman PR di issue dengan mention maintainer bila PR sudah dibuka (pola Chathula di #14876 yang PR-nya #14881/#14948 merged oleh kamilmysliwiec); komentar minat saja tanpa PR (Syed-Harrum-10 di #18829) tidak menghasilkan assign."
+  ],
+  "caveats": [
+    "Confidence low: per-label exact beginner menghasilkan union 0 sehingga sampel adalah fallback 20 closed overall terbaru (updated desc), bukan kohort issue beginner; label aktual repo memakai prefix ('good first issue 👍' 16 closed, 'type: help wanted :slightly_smiling_face:') yang terlewat query exact dan tidak dipakai sebagai sampel sesuai instruksi fallback.",
+    "Label easy dan easy pickings sempat 403 dan selesai hanya setelah retry dengan backoff (hasil akhir 0); label lain langsung 0.",
+    "Sampel sangat skew ke maintainer batch-closure akhir Nov-Des 2026 (kamilmysliwiec menutup belasan issue dalam hitungan menit, mayoritas not_planned), plus satu issue lama #14876 (2025) yang terangkat oleh komentar necrobump 2026-12-11; pola ini belum tentu mewakili issue beginner historis.",
+    "Status core disimpulkan dari author_association MEMBER/CONTRIBUTOR dan perilaku merged_by/closer yang terlihat di thread, bukan dari daftar collaborator terverifikasi.",
+    "Satu-satunya successful_claim adalah rantai PR-first yang diumumkan di komentar issue; reporter-fix yang merged tanpa komentar klaim (#18824/#18825 shoutoutuoadi325, #18768/#18771 Johannes7549) dan PR core MEMBER (#18891/#18892 micalevisk) sengaja tidak dihitung sebagai klaim eksternal dan hanya dicatat di naratif.",
+    "Cross-reference asing dikecualikan sebagai bukti (misalnya github/advisory-database#5453/#5455 pada #14876 dan facty-dev/nest#3 pada #18763); PR #15003 pada #14876 adalah backport terpisah yang tidak merged dan tidak dipakai sebagai bukti klaim."
+  ]
+}

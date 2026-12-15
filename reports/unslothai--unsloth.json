@@ -1,0 +1,76 @@
+{
+  "version": 4,
+  "repo": "unslothai/unsloth",
+  "sample_scope": "Search API per label (repo:unslothai/unsloth is:issue is:closed, sort updated desc, pace 2.2s, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0 (setelah retry 403), easy pickings=0 (setelah retry 403), first-timers-only=0, starter=0, help wanted=0. Union label closed=0 (<8), jadi fallback ke 20 issue closed terbaru keseluruhan (total closed saat pencarian=5315). Label good first issue dan help wanted ada di daftar label repo, tetapi pencarian open untuk keduanya juga 0. Sampel fallback berdasarkan updated_at: 2026-12-12 s.d. 2026-12-14 (issue dibuat 2026-04-25 s.d. 2026-12-14). Untuk setiap issue dibaca semua komentar, timeline (ASSIGNED/CLOSED/CROSS_REFERENCED/reopened/referenced), assignees, dan detail semua PR cross-referenced; PR yang hanya disebut di komentar (#17666, #22183, #5301, #19316) juga diambil detailnya. Bukan sampel beginner-labelled; kesimpulan berlaku untuk alur kontributor eksternal umum di repo ini pada jendela tersebut.",
+  "sampled_issue_numbers": [
+    23558,
+    15532,
+    22228,
+    13094,
+    21543,
+    21945,
+    22180,
+    23441,
+    23342,
+    23301,
+    23287,
+    20240,
+    23208,
+    22956,
+    23164,
+    22957,
+    23162,
+    21488,
+    22947,
+    5180
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominannya bukan klaim lalu assignment: pada 20 issue closed terbaru (fallback karena label beginner untuk issue closed berjumlah 0), assignment hampir selalu berupa self-assign maintainer danielhanchen, sering berkelompok pada 2026-12-13/14 pukul 09:13-09:14 dan 03:24 UTC, yaitu setelah PR eksternal dibuka dan kadang hanya beberapa jam sebelum merge/close, bukan gerbang untuk kontributor luar. Kontribusi eksternal yang berhasil pada umumnya PR-first: kontributor membuka PR yang merujuk issue (misalnya SubaashNair pada #20240 berkomentar akan mengerjakan lalu membuka #20372; LuisBrel pada #23342 mengumumkan PR yang pada menit yang sama sudah dibuat), dan danielhanchen yang menggabungkannya. Sebagian besar kemenangan lain adalah reporter-fix, yaitu pelapor sekaligus penulis PR yang digabung (xinxuxin pada #23164/#22957/#23287/#23162, ajavanma pada #23301), atau pemenang PR senyap tanpa komentar klaim sama sekali (CAOShurong pada #22956, PR #23148); keduanya tidak dihitung sebagai klaim eksternal berhasil. Core self-merge masih ramai, misalnya danielhanchen menyelesaikan #13094 dengan PR #13137 miliknya sendiri dan #23441 dengan #23479 miliknya sendiri, dikecualikan dari klaim sukses. Jalur PR eksternal bisa mandek atau tersisih: PR LuisBrel #23331 untuk #23301 masih open setelah PR reporter ajavanma #23305 digabung, dan PR KrishPatel1905 #15827 untuk #15532 masih open saat issue ditutup oobabooga dengan merujuk implementasi lain #17666. Setelah merge, danielhanchen berulang kali menutup lalu reopen dengan pesan Fixed in #..., meminta pelapor/verifier mengonfirmasi di main dan menutup kembali; oobabooga juga melakukan sapuan penutupan pada 2026-12-14 untuk issue yang sudah terkonfirmasi. Tidak ditemukan penutupan massal oleh bot stale pada sampel ini.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim beginner yang bekerja. Satu-satunya komentar saya-akan-kerjakan yang jelas sebelum PR adalah SubaashNair di #20240, tetapi PR-nya dibuka 14 menit kemudian tanpa assignment kepadanya. Pola lain adalah pengumuman PR yang sudah jadi (LuisBrel di #23342: komentar 2 detik setelah PR dibuat), reporter langsung membuka PR perbaikan untuk laporannya sendiri (xinxuxin, ajavanma), atau PR senyap tanpa komentar (CAOShurong di #22956). Berkomentar mau mengambil issue tanpa PR tidak terbukti membuka jalan di sampel ini.",
+    "assign": "Assignment adalah self-assign maintainer, terutama danielhanchen menugaskan dirinya sendiri (terlihat bertumpuk 2026-12-13/14 09:13-09:14 dan 03:24 UTC), sering sesudah PR eksternal dibuka dan mendekati merge. NilayYadav (COLLABORATOR) menugaskan dirinya pada #22228. Tidak ada assign-to-newcomer, rotasi, deadline, atau pencabutan assignment karena macet yang terlihat pada sampel; assignee bukan syarat untuk membuka PR.",
+    "pr": "PR-first dan selektif: buka PR yang terhubung ke issue, dan maintainer yang sama (danielhanchen) menggabungkannya. Balapan PR nyata terjadi di #23301 (#23305 reporter digabung, #23331 LuisBrel dibiarkan open). PR kontributor juga bisa tetap open saat issue ditutup lewat implementasi lain (#15827 vs #17666 untuk #15532). PR kolaborator yang ditutup tanpa merge juga ada (#5293/#5299 untuk #5180, #22282 untuk #22228) dengan perbaikan mendarat lewat PR atau commit lain, jadi PR yang closed-unmerged tidak selalu berarti usulannya ditolak total.",
+    "close": "Penutupan adalah tindakan maintainer/verifier, bukan otomatis saat merge: danielhanchen sering merge lalu closed+reopened+Fixed in #... agar pelapor mengonfirmasi di main, lalu pelapor menutupnya (xinxuxin, ajavanma, JTSERVERS sebagai reporter #23342). oobabooga menutup sapuan pada 2026-12-14 untuk issue terkonfirmasi (#21543, #21945, #22180, #15532). Closed juga bisa berarti not_planned karena tidak bisa direproduksi (#23208 oleh danielhanchen) atau reporter menutup sendiri karena sudah dikerjakan di tempat lain (#21488, #23558), jadi closed tidak selalu berarti resolved oleh PR issue tersebut."
+  },
+  "successful_claims": [
+    {
+      "author_login": "SubaashNair",
+      "quote": "I'll work on this. I plan to add a server-side Restart action for LAN and Remote access, so the service can be cycled in one step even if the remote session",
+      "issue_number": 20240,
+      "issue_url": "https://github.com/unslothai/unsloth/issues/20240",
+      "pr_number": 20372,
+      "pr_url": "https://github.com/unslothai/unsloth/pull/20372"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "LuisBrel",
+      "quote": "Fix proposed in #23330's sibling PR — see the eject PR linked from my contributions: the Loaded Models eject now sends expected_load_id (resident_load_id from",
+      "issue_number": 23301,
+      "issue_url": "https://github.com/unslothai/unsloth/issues/23301",
+      "outcome": "PR #23331 miliknya masih open dan belum digabung; issue diselesaikan lewat PR saing #23305 milik reporter ajavanma yang digabung danielhanchen. Balapan PR_first yang kalah, bukan ditolak dengan komentar penolakan; LuisBrel sendiri menawarkan maintainer mengambil salah satu pendekatan."
+    },
+    {
+      "author_login": "KrishPatel1905",
+      "quote": "Resolves #15532\n\n### Summary\nExtends Unsloth Studio's tool framework with an optional **Visual Computer Use mode** for local vision-capable AI agents (such as",
+      "issue_number": 15532,
+      "issue_url": "https://github.com/unslothai/unsloth/issues/15532",
+      "outcome": "Kutipan dari body PR miliknya (tidak ada komentar klaim di issue). PR #15827 masih open saat issue ditutup oobabooga pada 2026-12-14 dengan merujuk implementasi Computer Use lain, PR #17666 oleh shimmyshimmer yang digabung danielhanchen; PR-nya tersisih/mandek, bukan digabung."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment atau label beginner: di repo ini assignee hampir selalu danielhanchen sendiri. Langsung buka PR yang terhubung jelas ke issue bila punya perbaikan, dengan komentar singkat berisi rencana seperti SubaashNair di #20240.",
+    "Sebelum membuka PR, periksa PR cross-referenced dan PR open lain pada issue yang sama; #23301 punya dua PR bersaing (#23305 digabung, #23331 tetap open) dan #15532 ditutup via PR lain (#17666) sementara #15827 tetap open. Duplikasi senyap adalah risiko utama.",
+    "Sertakan bukti reproduksi/verifikasi ala thread yang digabung: lingkungan Studio eksak, langkah reproduksi pada client/rute Studio, dan nama test yang dijalankan atau commit main hasil konfirmasi; reporter-fix xinxuxin/ajavanma berulang kali menutup issue dengan konfirmasi di main, dan danielhanchen me-reopen issue hanya untuk konfirmasi semacam itu.",
+    "Setelah PR digabung, verifikasi di main/commit merge yang disebut maintainer dan balas/komentari hasilnya; pola close di sini adalah danielhanchen closed lalu reopened dengan Fixed in #..., lalu verifier atau reporter yang menutup kembali.",
+    "Beri detail lingkungan yang tidak bisa direproduksi maintainer (GPU/driver/runtime persis seperti didiskusikan di #22180 dan #23208); laporan yang tidak bisa direproduksi ditutup not_planned oleh danielhanchen, sedangkan bukti driver/GPU spesifik membuat thread ditindaklanjuti sampai tuntas."
+  ],
+  "caveats": [
+    "Sampel adalah fallback, bukan issue beginner-labelled: semua label beginner yang dicari berjumlah 0 untuk closed (easy dan easy pickings sempat 403 lalu retry tetap 0), dan label good first issue/help wanted yang ada di daftar label repo juga 0 untuk open; jadi tidak ada kohort beginner yang bisa dinilai dan kesimpulan hanya untuk kontributor eksternal umum. Confidence rendah karena itu.",
+    "Urutan updated desc sangat miring ke sapuan 2026-12-12 s.d. 14 (penutupan oobabooga 2026-12-14, self-assign massal danielhanchen, dan necrobump #5180 dari April yang diperbarui Desember); pola assignment/PR bisa berubah di luar jendela seminggu itu (issue dibuat 2026-04-25 s.d. 2026-12-14).",
+    "Status core disimpulkan perilaku dan authorAssociation (danielhanchen/oobabooga MEMBER, LeoBorcherding/NilayYadav/Lyxot COLLABORATOR) dari payload API, bukan dari daftar kolaborator terpisah; kontributor dengan asosiasi CONTRIBUTOR diperlakukan eksternal.",
+    "Reporter-fix (xinxuxin, ajavanma) dan pemenang PR senyap (CAOShurong #22956; LuisBrel #23342 yang PR-nya digabung tanpa klaim sebelum PR) sengaja tidak dimasukkan ke successful_claims agar tidak menggembungkan klaim eksternal; mereka dibahas di narrative/how_take.",
+    "Setiap issue sampel memiliki timeline pendek (maksimal 19 event) dan semua halaman komentar/timeline terambil; tidak ada truncasi timeline yang berarti. PR yang hanya disebut di komentar (#17666, #22183, #5301, #19316) diambil terpisah dan tidak diperlakukan sebagai cross-reference timeline.",
+    "Tidak ditemukan bot stale/penutupan massal bot pada sampel ini; penutupan massal yang terlihat adalah maintainer oobabooga pada 2026-12-14 untuk issue yang sudah terkonfirmasi di thread."
+  ]
+}

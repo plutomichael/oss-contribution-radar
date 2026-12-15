@@ -1,0 +1,84 @@
+{
+  "version": 4,
+  "repo": "NationalSecurityAgency/ghidra",
+  "sample_scope": "Search API per label (closed, updated desc, per_page=20, pace 2.2s, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0*, beginner=0, easy=0*, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union labelled=0 (<8), sehingga fallback ke newest 20 closed overall (total_count=4813). *beginner-friendly dan easy mendapat HTTP 403 berulang sampai retry habis, jadi nol untuk dua label itu tidak terverifikasi penuh. Sampel fallback: 20 issue [10470,10452,9607,7418,9586,10203,10397,9434,10050,10410,9873,9926,3480,9988,10430,10387,5873,4961,1173,10426], didominasi closure massal 2026-12-08 s.d. 2026-12-14 plus beberapa issue lama yang terdorong update (3480,5873,4961,1173). Untuk tiap issue dibaca SEMUA komentar (paginate), timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED (paginate), assignees, dan setiap PR cross-referenced dalam repo yang sama (author, merged/merged_by, state, body).",
+  "sampled_issue_numbers": [
+    10470,
+    10452,
+    9607,
+    7418,
+    9586,
+    10203,
+    10397,
+    9434,
+    10050,
+    10410,
+    9873,
+    9926,
+    3480,
+    9988,
+    10430,
+    10387,
+    5873,
+    4961,
+    1173,
+    10426
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di sampel ini BUKAN claim oleh newcomer: tidak ditemukan mekanisme claim/assign untuk kontributor luar, tidak ada label beginner yang terverifikasi, dan issue ditangani lewat assignment internal oleh maintainer inti kepada diri sendiri atau maintainer lain (ryanmkurtz meng-assign GhidorahRex, dragonmacher, ghizard, d-millar, dan dirinya sendiri; label 'Status: Internal' berulang). Kontributor luar yang berhasil umumnya tidak mengklaim issue sama sekali — mereka membuka PR langsung, sering sebagai reporter-fixes dengan 'Fixes #N' (CUB3D #9607/PR#9666, romanmikhailov #9586/PR#9587, zerotohero3 #10397/PR#10398, DORA-B #9434/PR#9435-9438, FlashHit #9873/PR#9974), atau sebagai pemenang senyap tanpa komentar claim (ThreadCrash PR#10442 untuk #9988 dan PR#10441 untuk #10430, kaayzouee PR#10293 untuk #3480, semuanya di-merge ryanmkurtz). Gate sesungguhnya adalah review dan keputusan maintainer inti: banyak PR eksternal ditutup TANPA merged (mis. PR#9666, #9587, #10398, #9435-9438, #10418, #10061/#10069, #9943) namun issue tetap ditutup pada batch yang sama oleh ryanmkurtz dengan commit yang di-referensikan di timeline, sehingga fix mendarat sebagai commit inti, bukan merge GitHub — closed-unmerged di sini bukan bukti penolakan. Satu-satunya pengumuman 'akan membuka PR' yang jelas sebelum PR merged adalah lzandman di #10387 (PR#10391 merged). Kegagalan terlihat pada PR lama yang kualitasnya diakui belum cukup (esaulenka di #5873 menawarkan PR#2843 'as is'), pada pendekatan eksternal yang digantikan pendekatan inti ('we ended up taking a slightly different approach' di #9926), dan pada issue yang ditutup bukan karena fix melainkan working-as-intended/duplikat/out-of-scope (#10452, #4961, #1173, #10426).",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang dipakai di sampel: tidak ditemukan komentar 'saya ambil issue ini', tidak ada bot /assign, dan tidak ada label beginner terverifikasi. Yang muncul adalah PR langsung tanpa claim (ThreadCrash, kaayzouee), reporter-fix dengan PR sendiri (CUB3D, FlashHit, DORA-B), atau pengumuman akan membuka PR setelah diagnosis panjang di komentar (lzandman di #10387: 'I have a fix that stops the lookup at the end of the item... I'll open a pull request for it.').",
+    "assign": "Assignment adalah langkah internal sesudah issue triage, bukan gerbang untuk kontributor luar: ryanmkurtz/GhidorahRex/dragonmacher meng-assign maintainer inti (GhidorahRex, dragonmacher, ghizard, d-millar, ryanmkurtz sendiri) dan memberi label 'Status: Internal'. Dalam beberapa kasus assignment ke inti terjadi SETELAH PR eksternal cross-reference masuk (#9607: PR#9666 lalu assigned ke GhidorahRex; #9586 dan #10397 serupa), jadi assignment menandai siapa yang akan menuntaskan/review, bukan siapa yang boleh mengerjakan. Di #3480 assignee lama caheckman akhirnya di-unassign dan diganti ryanmkurtz pada hari penutupan.",
+    "pr": "PR eksternal adalah jalur masuk nyata, biasanya kecil dan spesifik (satu bug SLEIGH/loader/PDB) dengan 'Fixes #N', reproduksi, dan bukti compile lokal. Nasibnya bercabang: sebagian di-merge resmi oleh ryanmkurtz (PR#9974 FlashHit, PR#10293 kaayzouee, PR#10441+#10442 ThreadCrash, PR#10391 lzandman), sebagian besar ditutup tanpa merged sementara issue ditutup dengan commit inti pada batch 2026-12-11 (PR#9666, #9587, #10398, #9435-9438, #10061, #10069, #10418) — pola cherry-pick/commit langsung oleh inti, bukan merge GitHub. Kegagalan PR: ditutup unmerged dan digantikan pendekatan inti (#9943 di #9926), atau PR lama berkualitas belum cukup (#2843 yang ditawarkan esaulenka di #5873).",
+    "close": "Issue hampir selalu ditutup oleh maintainer inti, terutama ryanmkurtz, sering pada menit yang sama dengan merge PR eksternal atau dalam batch massal 2026-12-11 20:07 UTC untuk banyak issue sekaligus, kadang hanya dengan komentar 'Fixed by <commit/PR>' (#9607, #10470). 'Closed' karena itu tidak selalu berarti PR pelapor di-merge: closed bisa berarti fix mendarat sebagai commit inti, sudah fixed di tempat lain, working as intended (#10452), duplikat/out-of-scope (#4961, #1173, #10426), atau reporter menutup sendiri setelah masalahnya hilang (#5873 oleh zds518). Tidak ditemukan closure massal oleh stale bot di sampel ini."
+  },
+  "successful_claims": [
+    {
+      "author_login": "lzandman",
+      "quote": "I have a fix that stops the lookup at the end of the item. Lengths do not change. On `blender.exe` Defined Strings then takes 2 s and Search for Strings 6 s",
+      "issue_number": 10387,
+      "issue_url": "https://github.com/NationalSecurityAgency/ghidra/issues/10387",
+      "pr_number": 10391,
+      "pr_url": "https://github.com/NationalSecurityAgency/ghidra/pull/10391"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "DORA-B",
+      "quote": "Hi, a quick update: #9435, #9436, #9437, and #9438 have all been rebased onto the current master, and the affected SLEIGH languages compile locally.",
+      "issue_number": 9434,
+      "issue_url": "https://github.com/NationalSecurityAgency/ghidra/issues/9434",
+      "outcome": "Reporter-fix: empat PR (#9435-9438) direbase berulang, tetap harus compile SLEIGH lokal dan menunggu review; semua PR ditutup tanpa merged dan issue ditutup ryanmkurtz dengan commit inti yang direferensikan — fix mendarat lewat inti, bukan merge PR pelapor."
+    },
+    {
+      "author_login": "TeaShaman-cyber",
+      "quote": "We prepared and tested a minimal patch that changes only the push ordering in `Ghidra/Processors/CR16/data/languages/CR16C.sinc`",
+      "issue_number": 10410,
+      "issue_url": "https://github.com/NationalSecurityAgency/ghidra/issues/10410",
+      "outcome": "Reporter-fix yang didiskusikan panjang dengan GhidorahRex (referensi manual CR16C per halaman) lalu PR#10418 dibuka; PR ditutup tanpa merged, issue ditutup ryanmkurtz dengan commit inti — kontribusi pelapor diteruskan sebagai commit inti, bukan merge."
+    },
+    {
+      "author_login": "esaulenka",
+      "quote": "I am also ran into same issue few years ago. I am even made some changes. But unfortunatelly it is not a good enough quality to add it to the master branch.",
+      "issue_number": 5873,
+      "issue_url": "https://github.com/NationalSecurityAgency/ghidra/issues/5873",
+      "outcome": "Menawarkan PR lama #2843 'as is' untuk instruksi PowerPC VLE/SPE2 tanpa spesifikasi resmi; GhidorahRex tidak menemukan referensi yang cocok dan issue akhirnya ditutup reporter (#5873, 'working as intended') karena kode terdekripsi ternyata disassemble dengan benar — tidak ada merge."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu label beginner atau assignment: di sampel tidak ada jalur claim/assign untuk outsider — langsung siapkan PR kecil satu-fix dengan 'Fixes #N' dan assign implisit akan jatuh ke maintainer inti (GhidorahRex/dragonmacher/ghizard/ryanmkurtz) setelah PR masuk.",
+    "Untuk bug prosesor/SLEIGH, buktikan dari sumber primer: kutip manual/ISA per halaman, contoh encoding mentah, output objdump/binutils pembanding, dan hasil compile SLEIGH lokal plus uji before/after (pola DORA-B di #9434, TeaShaman-cyber di #10410, Pankraz76 di #10050) — tanpa itu diskusi berhenti seperti #5873.",
+    "Diskusikan rancangan dengan assignee inti di issue SEBELUM finalisasi (GhidorahRex mengoreksi urutan push EXCP dan representasi PC di #10410; dragonmacher/lzandman memakai reproduction biner publik besar di #10387) — patch yang disepakati di komentar lebih mudah diteruskan inti.",
+    "Berikan reproduksi yang bisa dijalankan semua orang (biner publik yang bisa diunduh, skrip, atau fixture sintetis 4-byte seperti #10410) dan angka before/after yang terukur; diagnosis tanpa artefak publik jarang bergerak di sampel ini.",
+    "Harapkan PR bisa ditutup tanpa 'merged' tapi issue ditutup dengan commit inti (PR#9666, #9587, #10398, #10418): pantau timeline issue, rebase berkala ke master seperti DORA-B, dan jangan menafsirkan closed-unmerged sebagai penolakan.",
+    "Jangan membuka PR raksasa multi-isu: PR yang masuk akal di sampel bersifat atomik per constructor/loader/PDB record dan menyebut file SLEIGH/Java persis yang diubah; PR terkait lain (FlashHit #9976/#9983) dibuka terpisah per issue, bukan digabung."
+  ],
+  "caveats": [
+    "Sampel BUKAN beginner-labelled: union label terverifikasi = 0, sehingga dipakai fallback newest 20 closed overall (total_count 4813) dengan confidence low; dua label (beginner-friendly, easy) mendapat HTTP 403 berulang sampai retry habis, jadi nol untuk keduanya belum terverifikasi penuh.",
+    "Skew waktu kuat: mayoritas issue ditutup dalam batch ryanmkurtz pada 2026-12-08 s.d. 2026-12-11 (banyak closed pada 20:07 UTC yang sama), ditambah issue lama yang terdorong aktivitas baru (#3480 sejak 2022, #5873 sejak 2023, #4961/#1173 dari 2019-2023) — sampel ini menggambarkan triage inti terkini, bukan kohort newcomer.",
+    "Status 'inti' disimpulkan secara perilaku dari timeline (siapa meng-assign, men-label 'Status: Internal', me-merge, dan menutup issue secara berulang: ryanmkurtz, GhidorahRex, dragonmacher, ghizard, d-millar, caheckman) karena authorAssociation tidak tersedia konsisten di REST response yang diambil; jangan perlakukan label 'Status: Internal' sebagai bukti keanggotaan formal tersendiri.",
+    "Banyak PR eksternal berstatus closed dengan merged=false padahal issue ditutup dengan commit yang direferensikan timeline; tanpa fetch commit-by-commit, laporan ini hanya menyatakan fix mendarat sebagai commit inti (bukan membuktikan cherry-pick per baris).",
+    "Cross-reference lintas-repo dikeluarkan sebagai bukti PR: dua issue.ts di repositori TeaShaman-cyber/theseus-research yang muncul di timeline #10410 tidak dihitung sebagai PR Ghidra.",
+    "Reporter-fixes (author issue = author PR: CUB3D, romanmikhailov, zerotohero3, DORA-B, TeaShaman-cyber, FlashHit) dicatat di narasi tetapi TIDAK dimasukkan ke successful_claims kecuali ada pengumuman claim di komentar issue; pemenang senyap tanpa komentar claim (ThreadCrash, kaayzouee) juga dikeluarkan dari successful_claims sesuai kaidah evidence-only."
+  ]
+}

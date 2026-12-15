@@ -1,0 +1,97 @@
+{
+  "version": 4,
+  "repo": "public-apis/public-apis",
+  "sample_scope": "Search API per label (repo:public-apis/public-apis is:issue is:closed, sort updated desc, pace 2.2s, retry 403): good first issue=4, good-first-issue=0, beginner-friendly=0 (setelah retry 403 secondary-rate-limit), beginner=0, easy=0, easy pickings=0 (setelah retry 403), first-timers-only=0, starter=0, help wanted=0; union berlabel=4 issue [1590,2107,2913,3104] <8 sehingga FALLBACK ke 20 closed terbaru keseluruhan (updated desc, sampel ter-update 2026-12-04 s.d. rewrite bot-bump). Per issue dibaca: semua komentar (paginate), timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED (paginate, #3104: 491 event, 94 komentar), assignees saat ini, dan detail semua PR cross-referenced di repo ini (author, merged, merged_by, body).",
+  "sampled_issue_numbers": [
+    9330,
+    8792,
+    8416,
+    8433,
+    1700,
+    7583,
+    7089,
+    7601,
+    7435,
+    7416,
+    7236,
+    6933,
+    7059,
+    6806,
+    3104,
+    6599,
+    6672,
+    6387,
+    6244,
+    3484
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di sampel fallback 20 closed terbaru adalah PR-first tanpa klaim dan tanpa assignment: tidak ada satu pun event assigned/unassigned dan tidak ada assignee di semua issue yang dibaca, sehingga 'mengambil issue' secara praktis berarti langsung membuka PR yang bersih, bukan meminta izin atau menunggu ditunjuk. Bukti klaim tekstual justru gagal: di #9330 reporter yakasuka secara eksplisit menahan pekerjaan untuk dirinya sendiri ('no PR is needed from anyone') setelah sdhanushh dan kashishbharti350 bertanya apakah boleh mengerjakan, PR keeplay20 #9339 ditutup tidak merged, dan PR reporter sendiri #9355 juga ditutup tidak merged lalu #9873 masih open saat issue ditutup sendiri oleh reporter. Di #3104, mega-thread pengumuman tata-kelola berlabel good first issue, permintaan assign seperti bhaveshsonje dan btwitsPratyush tidak pernah menghasilkan assignment; maintainer justru mengarahkan kontributor ke fork public-apis-dev karena proyek dinyatakan standstill. PR yang benar-benar merged oleh commit10 umumnya adalah pemenang diam (silent) tanpa komentar klaim — misalnya perbaikan satu-link di #7089 (QIU-Guanzong #7320, aniruddhaadak80 #7487/#7488, my6014 #7565), penghapusan duplikat di #7583 (#7620 dan #7645 keduanya merged), serta PR kedua aashish254 di #7435 (#7551) dan #7416 (#7552) setelah PR pertama ditutup tidak merged — sehingga tidak ada rantai claim-komentar → PR-merged sendiri dari kontributor eksternal yang dapat diverifikasi sebagai successful_claim di sampel ini. Reporter-fix juga ada dan dikeluarkan dari hitungan klaim eksternal: arsalanyavari menulis #8416 lalu mem-merged-kan PR-nya sendiri #8417 (merged_by commit10, bukan self-merge oleh author). Penutupan sering dilakukan commit10 pada saat merge, tetapi 'closed/completed' saja tidak berarti selesai: banyak issue kosong/spam ditutup sendiri oleh pelapor (#8792, #7601, #7236, #8433) dan #3104/#3484 ditutup completed di tengah protes komunitas soal penutupan itu sendiri.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang dihormati: bertanya 'is it still available / please assign me' (#9330 sdhanushh & kashishbharti350; #3104 btwitsPratyush, bhaveshsonje, harshitak4) tidak menghasilkan assignment atau reservasi. Di #9330 reporter bahkan menolak bantuan ('I am tracking this cleanup myself, so no PR is needed from anyone'). Klaim yang sesungguhnya adalah PR itu sendiri, dan untuk checklist besar (#7089) tawaran subset dari 0x4B-traveler yang meminta arahan maintainer tidak berlanjut ke PR dari orang itu.",
+    "assign": "Assignment tidak ditemukan sama sekali: nol event assigned/unassigned dan nol assignee pada seluruh 20 issue (termasuk #3104 berlabel good first issue dengan 94 komentar). Permintaan assign eksplisit di #3104 dijawab maintainer dengan pengalihan ke fork lain ('Currently the project is standstill... contribute to public-apis-dev'), bukan dengan penunjukan. Tidak ada bot assign yang terlihat di timeline sampel.",
+    "pr": "Perlombaan PR tanpa reservasi adalah gerbangnya. Maintainer/commit10 memilih PR yang paling rapi dan diterapkan ke master terkini: #7416 PR pertama Aryan1309006 #7422 ditutup tidak merged, lalu PR kedua aashish254 #7552 yang merged; #7435 pola sama (#7451 ditutup, #7551 merged); #7583 dua PR penghapusan entry yang sama (#7620 minutechreview dan #7645 kuishou68) sama-sama merged. Untuk checklist repo-wide #7089, PR parsial satu-entry/satu-kategori yang merged (bukan klaim seluruh 89 link), sementara PR Gaalbu #7345/#7346 dan PR Pirate Weather orackle #7204/CJstate #7217 yang open menunjukkan PR terbuka tidak menjamin apa pun. PR reporter-fix (#8416→#8417 arsalanyavari; #9330 yakasuka #9355/#9873 yang tidak merged) dicatat terpisah dan tidak dihitung sebagai klaim eksternal.",
+    "close": "commit10 adalah penutup sekaligus merger dominan di sampel (10 dari merger dan penutupan), biasanya menutup issue pada detik merge PR yang menyelesaikan. matheusfelipeog menutup issue tata-kelola (#1700, #6387, #6244). Tetapi close ≠ resolved: pelapor menutup sendiri issue kosong/problem terselesaikan (#8792 janelsaldarriagaguts-cloud, #7601 Hackernaina, #7236 xuanxuan9929, #8433 erockwork, #6806 rexblade58, dan reporter #9330 yakasuka menutup issue-nya sendiri saat PR-nya masih open), dan #3104/#3484 ditutup completed 2026-07-15 meski komentar sesudahnya mempertanyakan penutupan tersebut."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "sdhanushh",
+      "quote": "Hi! I'm a beginner in open source and would like to work on this issue as my first contribution.",
+      "issue_number": 9330,
+      "issue_url": "https://github.com/public-apis/public-apis/issues/9330",
+      "outcome": "Reporter yakasuka menjawab bahwa ia menangani cleanup ini sendiri dan tidak butuh PR dari siapa pun; tidak ada assignment, issue kemudian ditutup sendiri oleh reporter setelah PR reporter #9873 masih open."
+    },
+    {
+      "author_login": "kashishbharti350",
+      "quote": "Hi! I'd love to contribute to this issue. Is it still available?",
+      "issue_number": 9330,
+      "issue_url": "https://github.com/public-apis/public-apis/issues/9330",
+      "outcome": "Tidak ada respons penetapan tugas dan tidak ada PR dari pengklaim; issue ditutup reporter yakasuka sebagai completed saat PR reporter sendiri #9873 masih open."
+    },
+    {
+      "author_login": "keeplay20",
+      "quote": "I had already raised a PR yesterday for the removal of the link https://github.com/public-apis/public-apis/pull/9339",
+      "issue_number": 9330,
+      "issue_url": "https://github.com/public-apis/public-apis/issues/9330",
+      "outcome": "PR #9339 'Remove 5 dead API links (fixes #9330)' ditutup tidak merged; pekerjaan diambil alih reporter lewat PR #9355 (juga ditutup tidak merged) dan #9873 (open), bukan diberi assignment."
+    },
+    {
+      "author_login": "0x4B-traveler",
+      "quote": "Hi, I’d like to help with a focused subset of this cleanup.",
+      "issue_number": 7089,
+      "issue_url": "https://github.com/public-apis/public-apis/issues/7089",
+      "outcome": "Menawarkan subset section Development pada checklist 89 dead-link #7089 dan menunggu arahan maintainer; tidak ada PR dari orang ini di cross-reference, issue ditutup commit10 setelah PR-PR parsial orang lain merged."
+    },
+    {
+      "author_login": "bhaveshsonje",
+      "quote": "How can I contribute to this open source project for my open source class? Please assign me a task.",
+      "issue_number": 3104,
+      "issue_url": "https://github.com/public-apis/public-apis/issues/3104",
+      "outcome": "Maintainer pawelborkar menjawab proyek standstill dan mengarahkan ke fork public-apis-dev/public-apis; tidak ada assignment dan tidak ada PR pengklaim yang merged untuk issue pengumuman ini."
+    },
+    {
+      "author_login": "btwitsPratyush",
+      "quote": "Hi maintainers! I'd love to contribute to this issue as part of my open-source journey. Could you please assign it to me if it's still open?",
+      "issue_number": 3104,
+      "issue_url": "https://github.com/public-apis/public-apis/issues/3104",
+      "outcome": "Permintaan assign tidak dijawab dengan assignment (nol event assigned di seluruh sampel), issue pengumuman #3104 kemudian ditutup completed tanpa PR dari pengklaim."
+    }
+  ],
+  "steps": [
+    "Jangan minta assign atau izin klaim di komentar: di #9330 reporter cleanup dead-link justru menyatakan ia menangani sendiri ('no PR is needed from anyone') dan di #3104 permintaan assign tidak pernah menghasilkan assignee. Langsung kerjakan PR kecil yang siap merge, atau jangan sentuh issue yang pelapornya sudah menyatakan akan mengerjakannya sendiri.",
+    "Untuk issue dead-link, kirim PR satu entry atau satu kategori per PR dengan bukti curl: URL lama 404/410 dan pengganti resmi 200, seperti pola merged di #7089 (QIU-Guanzong #7320 untuk 1inch, my6014 #7565 untuk Alpaca) — jangan mengklaim seluruh checklist 89 link sekaligus.",
+    "Sebelum membuka PR, cari PR terbuka dengan entry/URL yang sama persis: di #7583 dua PR penghapus entry IPS Online sama-sama merged, dan di #7416/#7435 PR pertama ditutup tidak merged lalu PR kedua sesudah rebase ke master terkini yang diambil maintainer. PR yang sudah basi/conflict dengan master kalah.",
+    "Patuhi format baris README secara ketat sesuai checklist PR repo ini: terurut alfabetis dalam kategori, deskripsi ≤100 karakter tanpa tanda baca akhir, Auth/HTTPS/CORS terisi benar, setiap kolom dipad dengan satu spasi, lima kolom utuh, dan semua perubahan disquash menjadi satu commit — PR #7089/#7416 yang gagal bukan ditolak karena ide, melainkan digantikan PR lain yang formatnya lolos.",
+    "Tulis Fixes/Closes #N atau Related to #N secara eksplisit dan sebutkan verifikasi URL lama vs baru di body PR (pola #7320, #7645, #7565); PR tanpa tautan issue dan tanpa bukti link-check mudah tertinggal di antrean repo list ini.",
+    "Verifikasi hasil dari state PR (merged), bukan dari status issue: #3104 dan #3484 berstatus closed/completed tanpa resolusi, dan reporter #9330 menutup issue-nya sendiri saat PR #9873 masih open — 'closed' di repo ini sering berarti dibersihkan pelapor/maintainer, bukan merged."
+  ],
+  "caveats": [
+    "Sampel fallback: label beginner hanya menghasilkan union 4 closed issue sehingga dipakai 20 closed terbaru keseluruhan; hanya #3104 dari union berlabel itu yang masuk sampel fallback, dan #3104 adalah mega-thread pengumuman tata-kelola (491 timeline event, 194 cross-reference PR yang sebagian besar hanya mention PR lama/tidak terkait), bukan issue tugas — cross-reference di dalamnya tidak dipakai sebagai bukti klaim selain permintaan assign di komentar.",
+    "Dua label (beginner-friendly, easy pickings) sempat terkena 403 secondary rate-limit pada Search API dan berhasil pada retry terpace; hitungan 0 untuk keduanya berasal dari retry tersebut.",
+    "Urutan updated desc mendominasi sampel oleh issue kosong/spam satu-baris yang ditutup sendiri pelapor (#8792, #7601, #7236, #6599, #6672) dan oleh bump lama (#1700 dibuat 2021, #3484, #3104); sampel bukan kohort newcomer yang segar.",
+    "Tidak ada event assigned/unassigned dan tidak ada assignee pada satu pun dari 20 issue; kesimpulan 'tidak ada assignment' adalah absensi teramati yang konsisten, bukan bukti bahwa maintainer tidak pernah assign di luar sampel.",
+    "Status core disimpulkan secara behavioral dari author_association dan pola merger/closer (commit10 dominan sebagai merger+closer; matheusfelipeog/pawelborkar COLLABORATOR); tidak ditemukan self-merge (author==merged_by) di antara PR merged yang relevan, dan merged_by commit10 yang bukan author diperlakukan sebagai merge maintainer, bukan self-merge.",
+    "PR merged tanpa komentar klaim (mis. #7565, #7620, #7645, #7551, #7552, #8417 reporter-fix, #7069 deepshekhardas untuk issue gibberish #7059) sengaja tidak dimasukkan ke successful_claims karena tidak ada klaim tekstual yang dapat diverifikasi; nama-nama itu disebut di narrative sebagai pemenang diam/reporter-fix.",
+    "Cross-reference lintas-repo/mention lama pada #3104 dan #1700 (mis. PR #160 dan #2509 yang ter-mention) bukan resolusi issue tersebut; hanya PR yang html_url dan body-nya jelas menaut ke issue sampel yang dipakai sebagai bukti alur PR."
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "version": 4,
+  "repo": "sherlock-project/sherlock",
+  "sample_scope": "Search API per label (closed, updated desc, pace 2.2s, retry 403 dengan backoff): good first issue=2, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=12; union=14 (>=8 sehingga TANPA fallback ke closed overall). Sampel = 14 issue berlabel terbaru menurut updated_at (2019-01-06 sampai 2026-03-17): [2652,2228,578,2249,654,36,313,610,235,21,113,155,37,95]. Untuk tiap issue dibaca seluruh komentar (terpaginasi), timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED), assignees, dan detail semua PR cross-referenced di repo ini plus PR yang disebut di komentar (#593/#599 pada #578).",
+  "sampled_issue_numbers": [
+    2652,
+    2228,
+    578,
+    2249,
+    654,
+    36,
+    313,
+    610,
+    235,
+    21,
+    113,
+    155,
+    37,
+    95
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan dari 14 issue berlabel yang dibaca penuh adalah PR-first tanpa assignment: tidak ada satu pun event ASSIGNED/UNASSIGNED dan tidak ada assignee di sampel, termasuk dua issue 'good first issue' terbaru. Pada #2652 (LinkedIn HTTP 999), komentar hanya berisi pertanyaan arah perbaikan (Gauravpadam, KingSlayer-KS, sonianuj287) dan satu permintaan assign yang tidak ditindaklanjuti (SunilKumarPradhan, Desember 2025, tanpa assign dan tanpa PR); pemenang akhirnya adalah PR 2824 oleh vatsalgargg yang di-merge ppfeister pada 2026-03-17 tanpa komentar klaim apa pun di issue, sementara dua PR pesaing (#2689 Ankit-06679 dan #2729 Alessio-Falcini) ditutup unmerged beberapa hari kemudian. Pola sama pada #2249: PR 2263 oleh ntexe di-merge ppfeister, satu-satunya komentar ntexe di issue hanyalah tautan '#2263' setelah PR dibuka, bukan klaim sebelumnya. Di luar dua issue itu, sebagian besar sampel adalah issue help-wanted lama yang ditangani core sendiri, self-merge, dibahas tanpa solusi, atau ditutup core (#37, #610, #235, #113, #21, #36), dan satu kasus PR eksternal yang direstrukturisasi core (#578: PR 593 richardgetz ditutup unmerged lalu hoadlck membuat-self-merge #599). Jadi gerbangnya bukan klaim/assign, melainkan siapa yang membuka PR yang bisa diuji maintainer paling dulu dan sesuai batasan desain yang maintainer tetapkan di thread.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang dihormati di thread: tidak ditemukan event assigned pada 14 issue. Komentar yang menyerupai klaim tidak menghasilkan assign, misalnya SunilKumarPradhan di #2652 meminta ditugaskan secara eksplisit tetapi tidak pernah di-assign dan akhirnya tidak membuka PR. Pemenang aktual (vatsalgargg #2824 pada #2652, ntexe #2263 pada #2249) tidak meninggalkan komentar klaim sama sekali, sehingga mereka adalah pemenang PR senyap, bukan klaim yang berhasil.",
+    "assign": "Tidak ada pemberian tugas oleh maintainer maupun bot di sampel: nol event ASSIGNED, nol assignee saat ini pada semua issue. Maintainer ppfeister/sdushantha/hoadlck mengarahkan lewat komentar desain (mis. pada #2652 melarang modifikasi site-specific di core dan mengarahkan ke atribut headers di data.json), bukan dengan meng-assign orang.",
+    "pr": "Perlombaan PR langsung: buka PR yang menutup issue (mis. ntexe PR2263 'Closes #2249', vatsalgargg PR2824 untuk #2652), maintainer menguji dengan flag -j nomor-PR (ppfeister pada #2652) lalu me-merge satu PR dan menutup yang kalah tanpa merge (#2689 dan #2729 ditutup unmerged setelah #2824 merge). Kegagalan lain: PR eksternal dapat direstrukturisasi core dan di-self-merge menggantikannya (#593 richardgetz ditutup unmerged, diganti #599 hoadlck pada #578), dan perubahan arah maintainer dapat mematikan PR sepenuhnya (#36: kelvindecosta PR38/PR106 unmerged setelah maintainer berubah pikiran soal PyPI).",
+    "close": "Issue ditutup oleh maintainer/core yang me-merge PR, sering pada detik yang sama dengan merge (ppfeister pada #2652 dan #2249, sdushantha pada #654), atau oleh core yang menstrukturisasi ulang pengganti (#599 lalu #578 ditutup hoadlck). 'Closed' tidak selalu berarti masalah selesai: #578 tetap dikomentari pengguna 'Still facing this issue' sampai 2025, dan beberapa issue help-wanted lama ditutup core sebagai diskusi/usang (#2228 pelanggaran fair-use Vercel, #313 ditutup sdushantha dengan 'I think I'll just close it'), bukan oleh resolusi PR eksternal."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "SunilKumarPradhan",
+      "quote": "Hello I would like work on this issue , could you please assiggn this to me",
+      "issue_number": 2652,
+      "issue_url": "https://github.com/sherlock-project/sherlock/issues/2652",
+      "outcome": "Meminta assign secara eksplisit tetapi tidak pernah di-assign (tidak ada event ASSIGNED), tidak membuka PR; issue kemudian diselesaikan PR 2824 oleh vatsalgargg yang di-merge ppfeister, sehingga klaim ini tidak berlanjut."
+    },
+    {
+      "author_login": "richardgetz",
+      "quote": "Okay I figured it out. Instagram has an extra measure in place that doesn't allow HEAD requests. I'll fork and make a pull request.",
+      "issue_number": 578,
+      "issue_url": "https://github.com/sherlock-project/sherlock/issues/578",
+      "outcome": "PR 593 miliknya ditutup unmerged; hoadlck merestrukturisasi gagasannya menjadi PR 599 dan me-self-merge PR tersebut, lalu menutup issue. Arah root-cause-nya dipakai, tetapi PR-nya sendiri tidak di-merge."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: tidak ada event ASSIGNED di sampel, jadi langsung buka PR yang menutup issue dan tinggalkan komentar singkat berisi nomor PR di issue (pola ntexe pada #2249 dengan komentar '#2263' untuk PR 2263).",
+    "Untuk perbaikan deteksi situs, ikuti batas desain maintainer di thread: pada #2652 ppfeister melarang patch site-specific di core dan mengarahkan ke atribut headers di skema data.json; siapkan pengujian yang bisa direplikasi maintainer lewat `sherlock -j <nomor-PR> --site <Situs> {username}` yang ia pakai untuk menguji PR 2689.",
+    "Berlomba untuk menjadi PR yang bisa diuji/merge lebih dulu: pada #2652 tiga PR bersaing untuk satu issue dan hanya #2824 yang di-merge, dua lainnya (#2689, #2729) ditutup unmerged tanpa negosiasi klaim.",
+    "Jelaskan root-cause dengan presisi di issue/PR karena core dapat merestrukturisasi PR eksternal menjadi PR-nya sendiri: richardgetz menemukan Instagram menolak HEAD request pada #578, PR 593-nya ditutup unmerged dan hoadlck me-self-merge restrukturisasi #599.",
+    "Meminta 'assign me' saja tidak membuka jalan (SunilKumarPradhan pada #2652 tidak di-assign dan tidak mengerjakan PR); yang menentukan adalah PR yang siap, kecil, dan sesuai arah yang ditetapkan maintainer di komentar."
+  ],
+  "caveats": [
+    "Sampel-label sangat miring ke lama: hanya 2 dari 14 issue berlabel 'good first issue' (#2652, #2249), sisanya 12 'help wanted' historis (2019-2021); urutan updated desc juga mencakup necrobump, misalnya #578 yang ditutup 2020 tetapi masih dikomentari sampai 2025.",
+    "Label beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter menghasilkan 0 setelah retry 403 berbackoff; kampanye label pemula nyaris tidak ada di repo ini selain good first issue.",
+    "Status core disimpulkan secara perilaku dari author_association (MEMBER/COLLABORATOR) dan pola merged_by/closer; endpoint collaborators tidak diverifikasi khusus.",
+    "Cross-reference lintas repo dikecualikan: PR 99 yang disebut pada #95 berstatus 404 di sherlock-project/sherlock (kemungkinan repo lama TheYahya/sherlock), sehingga tidak dipakai sebagai bukti merge.",
+    "successful_claims kosong secara sengaja: pemenang PR eksternal yang terverifikasi (vatsalgargg #2824, ntexe #2263, Luidiblu #650 yang PR-nya dibuka 2020-06-20 sebelum komentar diskusinya, billyb2 #684) tidak memiliki komentar klaim sebelum PR di issue, sehingga tidak memenuhi definisi klaim->PR sendiri; self-merge core (hoadlck) dan reporter-fix (cclauss pada #235) juga dikecualikan."
+  ]
+}

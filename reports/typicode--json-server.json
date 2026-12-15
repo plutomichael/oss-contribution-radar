@@ -1,0 +1,74 @@
+{
+  "version": 4,
+  "repo": "typicode/json-server",
+  "sample_scope": "Search API per-label (repo:typicode/json-server is:issue is:closed, sort updated desc, pace 2.2s, retry 403): 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=403 setelah retry habis, 'first-timers-only'=0 (setelah retry), 'starter'=0, 'help wanted'=2 (#221, #254, keduanya issue 2016 yang ditutup 2016/2018). Daftar label repo hanya 8 (bug, dependencies, duplicate, enhancement, help wanted, invalid, question, wontfix) sehingga tidak ada label pemula lain. Union berlabel=2 (<8), sehingga fallback ke 20 closed overall terbaru (total_count fallback=576). Untuk ke-20 issue dibaca semua komentar, timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED), assignees, dan detail PR cross-reference dalam repo.",
+  "sampled_issue_numbers": [
+    1774,
+    1773,
+    1534,
+    1754,
+    286,
+    1740,
+    1734,
+    1732,
+    1726,
+    1727,
+    1628,
+    710,
+    1554,
+    1702,
+    1632,
+    1643,
+    1638,
+    1649,
+    1668,
+    1689
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan dalam sampel fallback ini bukan claim-assign maintainer, melainkan eksekusi langsung oleh maintainer dan PR eksternal tanpa klaim. Pada 20 issue tidak ditemukan satu pun event ASSIGNED/UNASSIGNED dan semua assignees kosong saat fetch. typicode menutup 15 dari 20 issue, sering tanpa komentar sama sekali (mis. #1754 'Test' dan #1628 berbadan kosong ditutup diam-diam; #1740 berisi package.json asal ditutup not_planned), jadi status closed tidak berarti resolved — 17 berstate_reason completed termasuk yang kosong, dan hanya 3 yang not_planned (#286, #1727, #1740). Sebaliknya 5 issue ditutup reporter sendiri (#1774, #1773, #1534, #286, #1734), termasuk #1773 yang bertanya 'Would you accept a PR...' lalu ditutup penulisnya 8 detik kemudian tanpa jawaban. Tiga PR eksternal yang benar-benar terkait issue dalam repo semuanya berakhir closed unmerged: #1669 (crackedsdev untuk #1668) ditolak typicode dengan alasan postinstall bermasalah bagi end user; #1733 (jara505 untuk #1732) ditutup unmerged setelah typicode berkata akan memperbaiki sendiri lalu 'Fixed'; #1711 (danielalanbates untuk #710) ditutup unmerged beberapa jam sebelum typicode menutup issue tanpa penjelasan. Fix yang terkonfirmasi pembacaannya berasal dari core: #1734 diselesaikan PR #1735 milik typicode (self-merged, dikeluarkan dari klaim sukses eksternal) dan reporter asagi820 mengonfirmasi lalu menutup issue. Karena itu tidak ada successful_claims eksternal yang bisa diverifikasi dalam sampel ini; gerbang nyatanya adalah penerimaan maintainer saat review/merge, bukan klaim atau assignment.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang teramati. Di 20 thread tidak ada komentar eksternal yang mengambil issue lalu diikuti assignment; satu-satunya tawaran eksplisit, #1773 oleh Anubhavsingh311 ('Would you accept a PR that adds /docs (Swagger UI)...'), ditutup sendiri 8 detik kemudian tanpa respons maintainer. Kontributor eksternal yang bergerak melakukannya PR-first tanpa komentar klaim di issue: crackedsdev (#1669 untuk #1668), jara505 (#1733 untuk #1732), dan danielalanbates (#1711 untuk #710).",
+    "assign": "Tidak ada assignment yang teramati: nol event ASSIGNED/UNASSIGNED pada timeline ke-20 sampel dan field assignees kosong untuk semua issue saat fetch. Tidak ada bot /assign, rotasi, atau penugasan oleh typicode dalam sampel; 'assign' secara praktis tidak ada, dan maintainer mengambil/menolak pekerjaan lewat komentar dan penutupan langsung.",
+    "pr": "PR landing ditentukan penerimaan typicode, bukan assign. Ketiga PR eksternal terkait issue (#1669, #1733, #1711) closed unmerged: #1669 ditolak eksplisit soal postinstall pada #1668; #1733 tersupersede fix core setelah typicode menulis 'I'll fix it'/'Fixed' pada #1732; #1711 ditutup diam-diam lalu #710 ditutup typicode tanpa komentar. Kontrasnya, perbaikan #1734 benar-benar landing lewat PR #1735 milik typicode sendiri (merged_by=typicode) — core self-merge, bukan kemenangan newcomer.",
+    "close": "typicode menutup 15 dari 20 issue; reporter menutup 5 sisanya. Penutupan maintainer sering seketika dengan komentar singkat (#1727 ditolak not_planned oleh typicode pada timestamp yang sama dengan komentar penolakannya; #1554 ditutup bersama komentar lisensi oleh typicode) atau tanpa komentar sama sekali (#1754, #1628, #1740, #1649). Karena 17 issue berlabel state_reason completed termasuk yang kosong/test, 'closed' di repo ini bukan bukti resolusi; bot stale tidak terlihat sebagai penutup utama dalam sampel."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "crackedsdev",
+      "quote": "fix: add postinstall script to build CLI after npm install",
+      "issue_number": 1668,
+      "issue_url": "https://github.com/typicode/json-server/issues/1668",
+      "outcome": "PR-first tanpa komentar klaim/assign di issue (kutipan dari judul PR #1669). PR ditutup unmerged 2026-01-28; typicode menolak alasannya di issue ('adding a post install script would create problems for end users') lalu menutup issue menit yang sama."
+    },
+    {
+      "author_login": "jara505",
+      "quote": "fix: prevent duplicate IDs on POST /:name",
+      "issue_number": 1732,
+      "issue_url": "https://github.com/typicode/json-server/issues/1732",
+      "outcome": "PR-first tanpa komentar klaim/assign di issue (kutipan dari judul PR #1733). PR ditutup unmerged 2026-03-20; typicode menulis 'I'll fix it' lalu 'Fixed' dan menutup issue — pola core mengambil alih/supersede, bukan merge PR eksternal."
+    },
+    {
+      "author_login": "danielalanbates",
+      "quote": "Fix #710: Doesn't update on changes to DB?",
+      "issue_number": 710,
+      "issue_url": "https://github.com/typicode/json-server/issues/710",
+      "outcome": "PR-first tanpa komentar klaim/assign di issue (kutipan dari judul PR #1711, dibuat dengan bantuan Claude Sonnet 4.6 menurut body PR). PR ditutup unmerged 2026-02-26 00:57Z; issue ditutup typicode 07:09Z hari sama tanpa komentar penjelasan."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu klaim/assignment — tidak ada assign yang teramati di 20 issue; kirim PR kecil yang fokus dengan 'Fixes #N' dan reproduksi, dan anggap review typicode sebagai gerbangnya.",
+    "Untuk bug CLI seperti #1668, jangan usulkan postinstall build: PR #1669 ditutup unmerged setelah typicode menyatakan postinstall akan bermasalah bagi end user; tawarkan jalur dev/dokumentasi yang tidak berjalan saat instalasi pengguna.",
+    "Sertakan reproduksi minimal persis (versi, db.json, curl/langkah) seperti #1726 dan #1734 — issue terstruktur semacam itu yang ditindaklanjuti core (typicode: 'fixed' pada #1726; PR #1735 untuk #1734), sedangkan banyak issue samar ditutup diam-diam.",
+    "Sebelum mengerjakan fitur, cek apakah maintainer sudah menolak arah serupa: #1727 X-Total-Count ditolak not_planned seketika dan #286 watch-sebagai-module ditutup not_planned setelah bertahun-tahun — konfirmasi penerimaan lebih dulu untuk usulan fitur baru.",
+    "Hindari necrobump '+1' pada issue closed lama seperti #1534 (49 komentar sampai 2026 pada issue yang ditutup reporter pada 2024); buat issue baru yang spesifik bila masih relevan."
+  ],
+  "caveats": [
+    "Sampel adalah fallback, bukan kohort pemula: hanya 2 closed issue berlabel 'help wanted' (#221/#254, dari 2016), semua label pemula lain 0; 'easy pickings' menghabiskan retry 403 tetapi daftar label repo (8 label) membuktikan label itu tidak ada.",
+    "Urutan updated desc sangat terdistorsi usia/necrobump: sampel memuat #286 (dibuat 2016) dan #710 (dibuat 2018) yang baru ditutup 2026, serta #1534 yang ditutup 2024 tetapi terus dikomentari sampai 2026-05.",
+    "Confidence low karena fallback dan sampel lama; pola 'tanpa assignment' teramati kuat di sampel tetapi bukan bukti universal untuk semua era repo.",
+    "Cross-reference PR #1 pada #1534 adalah PR repo lain (jaypoojara/project-dashboard) dan kebetulan bentrok nomor dengan PR lama typicode/json-server; keduanya dikeluarkan sebagai bukti. PR #1735 untuk #1734 disebut di komentar reporter dan terverifikasi via REST sebagai PR typicode (self-merged, core).",
+    "Status core disimpulkan dari author_association OWNER (typicode) dan merged_by=typicode; endpoint collaborators tidak dipakai.",
+    "Tidak ada penutupan bot/stale yang teridentifikasi dalam sampel; 15 penutupan oleh typicode dan 5 oleh reporter terverifikasi dari timeline."
+  ]
+}

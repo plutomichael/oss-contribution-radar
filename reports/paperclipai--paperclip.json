@@ -1,0 +1,53 @@
+{
+  "version": 4,
+  "repo": "paperclipai/paperclip",
+  "sample_scope": "Search API per label (repo:paperclipai/paperclip is:issue is:closed, updated desc, pace 2.2s, retry 403): 'good first issue'=1 (#632), 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0 (retry paced setelah 403 awal), 'easy'=0, 'easy pickings'=0 (retry paced setelah 403 awal), 'first-timers-only'=0, 'starter'=0, 'help wanted'=0. Union berlabel=1 (<8), sehingga fallback ke 20 issue closed terbaru keseluruhan (updated desc). Closed_at sampel: 2026-11-25 s.d. 2026-12-14. Per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-referenced di repo ini.",
+  "sampled_issue_numbers": [25139, 5534, 11864, 11893, 11913, 12480, 25076, 20303, 24738, 22839, 24279, 24700, 24629, 23545, 24250, 14517, 24331, 24412, 10684, 24377],
+  "confidence": "low",
+  "narrative": "Pola dominan di 20 issue closed terbaru ini bukan claim-assign-PR, melainkan PR-first tanpa assignment: tidak ada satu pun dari 20 issue yang memiliki event ASSIGNED/UNASSIGNED atau assignee, dan tidak ditemukan komentar klaim dari kontributor eksternal yang diikuti PR merge miliknya sendiri, sehingga successful_claims kosong secara jujur. Gerbang nyatanya adalah perlombaan PR dan penutupan oleh commitperclip[bot]/Prospector: pada #5534 sedikitnya tujuh PR eksternal bersaing untuk bug yang sama dan hanya #17229 (TheJohnzo, merged_by commitperclip[bot]) yang merge tanpa komentar klaim, sementara #13647, #14089, #15660 dan PR lain tetap terbuka; pada #10684 banyak PR tumpang tindih (mis. #11026) ditutup tanpa merge lalu issue ditutup bot dengan mengutip #23018, padahal komentar sesudahnya menyebut fix itu tidak membantu di bubblewrap 0.12; pada #20303 dan #24331 PR-PR kompetitor juga masih terbuka saat issue ditutup pelapor. Sebagian issue ditutup pelapor sendiri sebagai duplikat atau tanpa PR sama sekali (#25139, #24700, #25076, #24377), sebagian lagi adalah reporter-fix oleh pelapor sendiri (#11864/#11893/#11913 oleh qasimsethi-code, semua PR-nya closed unmerged), dan yang benar-benar merge sering berupa self-merge yang dikeluarkan dari hitungan eksternal (#24721/#24879 oleh devinfoley, #24673/#24674 oleh cryppadotta, #22851 oleh cryppadotta). Pemenang senyap seperti #17229, #19446 (cryppadotta, merged_by devinfoley, pada #14517) dan #23018 (prascli, merged_by commitperclip[bot]) dicatat dalam narasi ini, bukan sebagai klaim berhasil, karena tidak ada kutipan klaim mereka di issue.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang terbukti di sampel: 0/20 issue mempunyai komentar klaim kontributor eksternal. Yang ada adalah pengumuman PR setelah PR dibuka, misalnya Sergio-LPA di #5534 dan dasgltd di #10684. Keduanya berakhir sebagai PR macet/ditutup tanpa merge, jadi bukan bukti jalur claim resmi.",
+    "assign": "Assignment praktis tidak ada: 0 event ASSIGNED/UNASSIGNED dan semua assignees kosong di 20 issue. Tidak ada bot assign, tidak ada penolakan assign oleh maintainer, dan tidak ada rotasi assignee yang teramati; menunggu di-assign berarti diam.",
+    "pr": "PR langsung adalah jalurnya: kontributor membuka PR yang me-Refs/Fixes issue, sering bersamaan dengan orang lain untuk bug sama (#5534, #10684, #24331, #24279). PR yang merge umumnya digabung commitperclip[bot] (mis. #17229, #23018) atau orang lain (#19446 oleh devinfoley), dengan isi PR mengikuti format Thinking Path berbahasa teknis sederhana; self-merge (#24721, #24673, #22851) dikeluarkan sebagai kerja core/internal, bukan klaim eksternal. Kegagalan lazimnya bukan ditolak eksplisit, melainkan dibiarkan terbuka berbulan-bulan lalu issue-nya ditutup dengan mengutip PR lain.",
+    "close": "Penutupan didominasi tiga aktor: pelapor menutup duplikat/issue sendiri (#25139, #24700, #11864, #24331), commitperclip[bot] menutup dengan mengutip PR merged lain (#5534 oleh #17229, #24250 oleh #23018, #23545 oleh #22851) atau menyatakan sudah fixed di branch saat ini lewat pipeline Prospector (#24738, #24629), dan penutup yang mengklaim completed padahal PR eksternal masih terbuka (#20303). Closed di repo ini karenanya tidak otomatis berarti PR penyelesaian milik pengambil issue sudah merge."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "Sergio-LPA",
+      "quote": "I opened #14089 for this half.",
+      "issue_number": 5534,
+      "issue_url": "https://github.com/paperclipai/paperclip/issues/5534",
+      "outcome": "PR #14089 tetap open dan tidak merge; issue akhirnya ditutup commitperclip[bot] dengan mengutip PR lain #17229 (TheJohnzo) yang merged_by commitperclip[bot]. Persaingan PR parsial di issue yang sama dibiarkan macet terbuka."
+    },
+    {
+      "author_login": "dasgltd",
+      "quote": "Opened #11026 with the one-line ordering fix plus a regression test.",
+      "issue_number": 10684,
+      "issue_url": "https://github.com/paperclipai/paperclip/issues/10684",
+      "outcome": "PR #11026 closed tanpa merge (2026-10-29). Issue kemudian ditutup commitperclip[bot] mengutip #23018, tetapi komentar-komentar setelah penutupan menyebut reorder #23018 tidak membantu pada bubblewrap 0.12.0."
+    },
+    {
+      "author_login": "james8814",
+      "quote": "We deployed the same change, ported to our fork, on the same instance.",
+      "issue_number": 20303,
+      "issue_url": "https://github.com/paperclipai/paperclip/issues/20303",
+      "outcome": "PR #22116 tetap open dan tidak merge; issue ditutup pelapor phenix3443 sebagai selesai, lalu dikomentari kontributor lain bahwa tidak ada fix merged dan full-row read masih ada di master."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu claim atau assignment: tidak satu pun dari 20 issue sampel punya assignee/event ASSIGNED, jadi langsung buka PR yang me-Refs/Fixes nomor issue bila ingin mengerjakan.",
+    "Sebelum membuka PR, baca seluruh thread dan PR cross-referenced yang sudah ada; issue ramai seperti #5534 (tujuh PR) dan #10684 menunjukkan PR parsial yang tumpang tindih dibiarkan terbuka, bukan di-assign ulang.",
+    "Tulis badan PR dengan format Thinking Path ala PR yang merged di sampel (#17229, #19446): uraikan rantai sebab dari kode terpengaruh sampai manfaat fix, dan tautkan issue secara eksplisit.",
+    "Bila commitperclip[bot]/Prospector meminta repro di master, fixture, atau keputusan perilaku (seperti pada #23545), jawab langsung di issue dengan bukti versi master terkini; tidak menjawab berisiko issue ditutup bot sebagai already fixed (#24738, #24629).",
+    "Setelah issue ditutup bot dengan mengutip PR merged lain, verifikasi di build/tag yang disebut dan komentar di situ bila masih repro (pola ini dipakai pelapor #23545/#24250, dan komentar sesudah penutupan #10684 tetap menjadi bukti); jangan berasumsi PR terbuka milikmu yang menutup issue."
+  ],
+  "caveats": [
+    "Sampel fallback, bukan sampel berlabel: label beginner hanya menyumbang 1 issue closed di seluruh repo (#632, tidak masuk sampel fallback), jadi confidence low dan pola ini menggambarkan alur closed terbaru, bukan jalur newcomer berlabel.",
+    "Label 'beginner' dan 'easy pickings' sempat 403 berulang pada percobaan awal; paced retry terpisah kemudian mengembalikan 0 untuk keduanya, dicatat apa adanya.",
+    "Updated-desc skew: banyak issue ditutup massal pada 2026-12-11/2026-12-14 oleh pelapor yang sama (qasimsethi-code) atau commitperclip[bot], sehingga sampel condong ke sapuan penutupan akhir tahun, bukan kohort issue baru.",
+    "Cross-reference lintas-repo dibuang sebagai bukti: nomor PR #1, #2, #4, #6 dan #1150 pada timeline tidak ada di paperclipai/paperclip (404) dan berasal dari repo lain.",
+    "Status core disimpulkan secara perilaku dari author_association, pola merged_by, dan self-merge (author == merged_by pada #24721, #24673, #24674, #22851 dikeluarkan); endpoint collaborators tidak dipakai.",
+    "Penutupan bot commitperclip[bot]/Prospector tidak diperlakukan sebagai resolusi oleh PR pengklaim; beberapa issue yang dikutipnya sebagai merged tetap punya PR eksternal terbuka (#20303, #24331, #5534)."
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "version": 4,
+  "repo": "netdata/netdata",
+  "sample_scope": "Search API per label (closed, updated desc, 2.2s pacing, 403 retry): good first issue=27, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=228. Labelled union fetched =124 unique (first 100 help-wanted + 27 good-first-issue, deduped); >=8 so no fallback. Newest 20 by updated_at read in full (issue, all comments, ASSIGNED/UNASSIGNED/LABELED/CLOSED/CROSS_REFERENCED timeline, assignees, every cross-referenced/mentioned PR with author/merged_by/association): 4819,12140,9640,18359,4813,7388,3235,17284,3089,10881,9420,12396,16135,13432,2176,6038,6730,13360,3817,3381. Created 2017-05-10..2024-08-18, closed 2019-03-10..2026-11-05 (updated-desc skew toward old resurfaced threads).",
+  "sampled_issue_numbers": [
+    4819,
+    12140,
+    9640,
+    18359,
+    4813,
+    7388,
+    3235,
+    17284,
+    3089,
+    10881,
+    9420,
+    12396,
+    16135,
+    13432,
+    2176,
+    6038,
+    6730,
+    13360,
+    3817,
+    3381
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan BUKAN claim-komentar pendatang lalu assign bot, melainkan maintainer/core mengambil alih: dari 20 issue, penyelesaian terbanyak adalah PR self-merge ilyam8 (MEMBER) atau penutupan maintainer tanpa PR sama sekali, dan label help wanted/good first issue sering ditambahkan bertahun-tahun setelah issue dibuat, bahkan sesudah ditutup (13360 dilabeli good first issue 2022-07-14, dua hari setelah closed; 10881 dilabeli 2022-11-14). Tidak ada satu pun rantai claim-komentar -> PR merged oleh pengklaim yang bersih di sampel: figur terdekat adalah Dim-P pada 13432 yang self-assign 2023-04-07 lalu membuka PR 14875 tiga jam kemudian dan di-merge ilyam8, tanpa komentar klaim (kutipannya dari body PR), sementara keberhasilan diam-diam lain seperti araemo PR8913 pada 3381 dan tycho PR10201 pada 9640 adalah silent PR winner yang di-merge core (vlvkobal/Ferroin) dan tidak dihitung sebagai klaim. Sebaliknya klaim lisan tanpa assign formal macet: pada 12396 underhood sebagai assignee memberi izin kepada ckcckk dan deekshithpranav, tetapi tidak ada yang di-assign ulang atau membuka PR dan issue ditutup ilyam8 tanpa PR. PR eksternal yang stuck juga nyata: PR8682 FedericoCeratto untuk ClickHouse ditutup unmerged dan isu 4813 baru selesai empat tahun kemudian lewat PR go.d self-merge ilyam8; pola sama terlihat pada PR10144 thiagoftsm (7388), PR9499 nmindz (9420), dan PR9793 amoss (3381) yang tidak di-merge. Issue collector baru (4813 ClickHouse, 4819 Kafka) memakai model sponsor: maintainer meminta pengguna yang bersedia menentukan metrik/alarm dan menguji di produksi, dan tanpa sponsor issue bisa parkir bertahun-tahun sebelum core menulis collector go.d sendiri.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim komentar (/assign atau bot) yang terlihat. Pengambilan biasanya tidak terucap: maintainer/core self-assign (ilyam8 pada 9640, 7388, 4813; underhood pada 12396 yang dibuatnya sendiri) atau cakrit/Ferroin menunjuk orang lain. Pendatang yang bertanya boleh mencoba mendapat izin lisan (ckcckk dan deekshithpranav pada 12396: 'Sure you can have a go at it') tetapi izin itu tidak mengubah assignee dan tidak berujung PR. Satu-satunya self-take eksternal sejenis adalah Dim-P yang self-assign pada 13432 lalu langsung membuka PR.",
+    "assign": "Assign dilakukan manusia, bukan bot, dan sering tidak stabil: cakrit/ilyam8/Ferroin/tkatsoulas men-assign dan me-rotate (6038 cakrit -> cosmix -> stelfrag; 10881 Ferroin -> ReifiedException+maneamarius lalu di-unassign -> tkatsoulas; 3381 vlvkobal/mfundul di-assign lalu langsung di-unassign pada 2018-11-19). Tidak ada deadline/unassign otomatis karena keterlambatan yang terlihat; issue bisa berassignee core bertahun-tahun (3235 dan 3089 tetap berassignee vlvkobal sampai ditutup ilyam8).",
+    "pr": "PR yang menyelesaikan sampel didominasi core self-merge (ilyam8: PR9641, PR13363, PR13995, PR17536, PR17743, PR18383; thiagoftsm self-merge PR14309 pada 6038) sehingga dikecualikan sebagai keberhasilan pendatang. PR eksternal yang di-merge core ada (Dim-P PR14875 di-merge ilyam8; araemo PR8913 di-merge vlvkobal untuk isu saudara #7871; tycho PR10201 di-merge Ferroin untuk #9640) tetapi tanpa klaim komentar. Kegagalan lazimnya diam: PR ditutup unmerged setelah issue lama berganti arah, misalnya migrasi python.d ke go.d (7388 smartd_log digantikan go.d smartctl PR17536 ilyam8; 6730 nginx_plus ditutup wontfix lalu dihapus PR13995 ilyam8 dan diarahkan ke go.d.plugin) atau collector komunitas dipindah ke repo netdata/community (4813).",
+    "close": "Close hampir selalu oleh MEMBER/core (ilyam8 paling sering, juga ktsaou, tkatsoulas, cpipilas, thiagoftsm), kadang pada detik yang sama dengan merge PR self-merge, kadang bertahun-tahun setelah PR terkait. Close tidak selalu berarti resolved: 2176 dan 3089 ditutup ilyam8 sebagai feature request yang dipindah ke forum/dire-evaluasi, 3235 ditutup karena low interest, 6730 ditutup wontfix, 17284 ditutup wontfix dengan instruksi workaround systemd, 16135 ditutup tkatsoulas dengan tautan guide tanpa PR. stale[bot] sempat menandai tetapi penutupan di sampel bukan sweep bot massal."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Dim-P",
+      "quote": "This PR adds the option to send push notifications to phones and/or PCs via PUT/POST requests, using https://ntfy.sh.",
+      "issue_number": 13432,
+      "issue_url": "https://github.com/netdata/netdata/issues/13432",
+      "pr_number": 14875,
+      "pr_url": "https://github.com/netdata/netdata/pull/14875"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "ckcckk",
+      "quote": "@underhood Thanks for your reply, I will deal with this issue next.",
+      "issue_number": 12396,
+      "issue_url": "https://github.com/netdata/netdata/issues/12396",
+      "outcome": "Assignee underhood menjawab 'Sure you can have a go at it' tetapi tidak pernah me-assign ulang dan ckcckk tidak pernah membuka PR; issue ditutup ilyam8 pada 2023-12-22 tanpa PR yang meresolusi (assignee tetap underhood)."
+    },
+    {
+      "author_login": "deekshithpranav",
+      "quote": "Hey @underhood, I am new to the project and if the issue is still not resolved I would really like to give it a go to actually start my open-source journey.",
+      "issue_number": 12396,
+      "issue_url": "https://github.com/netdata/netdata/issues/12396",
+      "outcome": "Meminta assign secara eksplisit; underhood hanya menjawab ragu karena ckcckk lebih dulu menyatakan minat. Tidak ada assign, tidak ada PR, issue sama ditutup tanpa PR pada 2023-12-22."
+    },
+    {
+      "author_login": "FedericoCeratto",
+      "quote": "This is an initial version. The selection of metrics could be improved and some metrics could be grouped together.",
+      "issue_number": 4813,
+      "issue_url": "https://github.com/netdata/netdata/issues/4813",
+      "outcome": "PR8682 Add Clickhouse Python collector (kutipan dari body PR, bukan komentar issue) ditutup unmerged; issue baru selesai 2024-05-24 lewat PR17743 go.d clickhouse oleh ilyam8 self-merge, dan versi python sempat diarahkan ke repo netdata/community."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign dari komentar klaim: pada 12396 izin lisan dari assignee tidak mengubah apa pun. Jika maintainer berkata boleh mencoba, self-assign issue itu hari yang sama (precedens Dim-P pada 13432: self-assign lalu PR dalam hitungan jam) dan buka PR yang terhubung, jangan hanya menyatakan minat di komentar.",
+    "Periksa timeline LABELED/ASSIGNED sebelum mengerjakan: label good first issue/help wanted sering ditambahkan belakangan (13360 setelah closed, 10881 lebih dari setahun setelah dibuat) dan assignee core bisa sudah menanganinya (ilyam8 di banyak issue, underhood di 12396). Konfirmasi ke assignee aktif itu, bukan ke label.",
+    "Untuk issue collector/fitur baru (pola 4813/4819 sponsor, 18359 zfs, 12140 pg_stat_statements), maintainer pertama-tama meminta data konkret: output perintah persis (zpool list -v -p -L, contoh baris pg_stat_statements, output sudo -n -l pada 9640). Kirimkan output mentah itu dulu; tanpa sponsor/pengguna yang menentukan metrik dan alarm, issue collector bisa parkir bertahun-tahun.",
+    "Cek apakah komponennya sedang dimigrasikan python.d -> go.d sebelum berinvestasi: 7388, 6730, dan 4813 semua berakhir dengan python.d ditinggalkan/dihapus dan digantikan implementasi go.d oleh core. PR eksternal di jalur yang sedang ditinggalkan cenderung ditutup unmerged (PR10144, PR8682) atau tidak pernah di-review sampai core mengambil alih.",
+    "Tulis PR dengan template repo (Summary/Fixes/Component Name/Test Plan) dan tautkan 'Fixes #N' eksplisit, seperti PR14875 Dim-P dan PR14309: PR tanpa kaitan jelas hanya dibahas sebagai 'related' (PR10201 tycho untuk 9640, PR8913 araemo untuk #7871) dan tidak otomatis menutup issue yang sedang kamu kerjakan.",
+    "Jika kamu bukan assignee dan issue lama tidak bergerak, ping assignee aktif dengan progress konkret (diff/output debug), karena rotasi assign bersifat manual dan tidak ada deadline (6038, 10881, 3381 berganti/kehilangan assignee setelah berbulan-bulan; 12396 dibiarkan terbuka 2022-03 sampai 2023-12 tanpa PR)."
+  ],
+  "caveats": [
+    "Sampel updated-desc sangat miring ke thread lama yang ter-resurface: 20 issue mencakup pembuatan 2017-2024 dan banyak label help wanted/good first issue yang ditambahkan retroaktif, termasuk setelah closing (13360), sehingga sampel bukan kohort pendatang baru yang representatif untuk Netdata saat ini.",
+    "Union hanya dari halaman pertama Search per label (help wanted terpotong pada 100 dari total_count 228); 228 lebih tua dari 100 teratas tidak masuk pool, tetapi 20 teratas by updated_at dari pool itu yang dibaca penuh.",
+    "Status core disimpulkan dari author_association MEMBER/CONTRIBUTOR dan pola perilaku (self-merge, closing berulang oleh ilyam8/ktsaou); kontributor berulang seperti thiagoftsm, Dim-P, dan tkatsoulas yang self-merge atau men-triage diperlakukan sebagai core-adjacent, sehingga keberhasilan Dim-P adalah satu-satunya entri eksternal dan kutipannya berasal dari body PR14875 (bukan komentar klaim) karena tidak ada komentar klaim di issue 13432.",
+    "Silent PR winner tidak dihitung sebagai klaim: araemo PR8913 (3381/#7871) dan tycho PR10201 (9640) di-merge core tanpa komentar klaim dari penulisnya pada issue sampel; reporter-assisted core fix (Finkregh memasok output zpool pada 18359, lalu ilyam8 self-merge PR18383) juga tidak dihitung sebagai klaim eksternal.",
+    "PR stuck yang tidak menjadi failed_claim karena penulisnya core-adjacent/self-merger di tempat lain: thiagoftsm PR10144 pada 7388, amoss PR9793 pada 3381, nmindz PR9499 pada 9420 — semuanya closed unmerged dan issue diselesaikan/diambil alih core bertahun-tahun kemudian.",
+    "Cross-reference lintas repo muncul di beberapa timeline (mis. go.d.plugin PR992 untuk 6730, PR di repo clubanderson untuk 4813) dan tidak dihitung sebagai PR netdata/netdata; hanya PR yang html_url-nya di netdata/netdata yang dipakai sebagai bukti."
+  ]
+}

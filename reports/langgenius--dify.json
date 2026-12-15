@@ -1,0 +1,138 @@
+{
+  "version": 4,
+  "repo": "langgenius/dify",
+  "sample_scope": "Search API per label (closed, sort updated desc, per_page 20): 'good first issue' total_count=574 returned newest 20; label lain diverifikasi 0 pada retry terpace setelah kegagalan 403 awal — beginner-friendly=0, good-first-issue=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0. Union labelled=20 (>=8 sehingga tidak ada fallback ke closed overall). Sampel 20 issue: 47752,46769,24645,45616,43358,29314,35872,36544,35557,44829,44973,40372,28015,37403,39947,36659,42989,41535,38419,40373 (updated_at 2026-09-11 s.d. 2026-12-14). Per issue dibaca semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-referenced di repo yang sama; PR yang disebut di komentar ikut diverifikasi dari timeline/fetch PR.",
+  "sampled_issue_numbers": [
+    47752,
+    46769,
+    24645,
+    45616,
+    43358,
+    29314,
+    35872,
+    36544,
+    35557,
+    44829,
+    44973,
+    40372,
+    28015,
+    37403,
+    39947,
+    36659,
+    42989,
+    41535,
+    38419,
+    40373
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominannya bukan klaim satu issue utuh, melainkan klaim slice sempit pada umbrella refactor backend yang dibuat dan dimoderasi asukaminato0721. Dari 20 issue, 19 berlabel good first issue dari asukaminato0721 (CONTRIBUTOR) dan satu dari QuantumGhost (MEMBER, #29314); banyak yang dibuka dengan PR contoh self-merged oleh penulis issue itu sendiri (mis. #24646 pada #24645, #45619 pada #45616, #40017-#40020 pada #35872, #36750 pada #36659, #40374 pada #40373) sehingga PR contoh itu bukan keberhasilan newcomer eksternal dan dikeluarkan dari successful_claims. Kontributor eksternal yang berhasil menulis klaim spesifik per file/handler, menyatakan tidak overlap dengan klaim/PR terbuka sebelumnya, lalu membuka PR kecil bertuliskan 'Part of #N' mengikuti preseden merged; merger yang sama berulang, terutama asukaminato0721, dengan fatelei, wylswz, crazywoola, dan 41tair pada sebagian thread. Dosubot[bot] sangat aktif memberi daftar file dan rencana teknis, termasuk kepada maintainer, tetapi bot itu bukan pengassign dan bukan merger, dan sarannya kadang ditolak maintainer (mis. #45616). Klaim generik 'please let me know if I can be assigned' tanpa slice berulang tidak menghasilkan PR merged atas nama pengklaim, klaim yang menunggu assignment bisa ditarik, dan PR yang terlambat atau duplikat tertutup tanpa merge. Penutupan issue tidak selalu berarti selesai: github-actions[bot] menutup #24645 dan #28015 karena inactivity lalu issue dibuka lagi, #28015 akhirnya not_planned meski puluhan slice merged, dan pada #36659 PR #43006 sempat menutup umbrella karena frasa 'Fixes #36659' di deskripsi slice. Ada juga pemenang senyap tanpa komentar klaim, misalnya errmakov pada #43358 yang PR #43362-nya merged padahal klaim tertulis justru datang terlambat dari Liyulikeeattingfish dan dijawab bahwa PR sudah ada.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim formal yang konsisten, misalnya /assign bot, pada sampel. Praktik yang berhasil adalah komentar klaim slice: sebut file/handler persis, nyatakan belum overlap dengan klaim atau PR terbuka, dan rujuk PR preseden merged. Contoh myshkin451 pada #36544, ShousenZHANG pada #36659, dan P-r-e-m-i-u-m pada #46769 yang langsung menyebut akan memperbaiki ketiga diagnostics lalu PR-nya merged. Sebaliknya klaim generik berulang dari LeonxLJX pada #36659 dan #39947, serta permintaan assign dataCenter430 pada #24645, tidak diikuti PR merged atas nama mereka. Beberapa newcomer menulis akan menunggu assignment sebelum mulai (jjj-n, RealJasonHu pada #40372); RealJasonHu akhirnya menarik klaimnya, jadi menunggu tanpa PR nyata berisiko slice diambil orang.",
+    "assign": "Assignment bersifat sporadis dan tidak menjadi prasyarat yang seragam. Timeline menunjukkan asukaminato0721 menugaskan beberapa orang sekaligus pada #36544 (m1ng-wym, myshkin451, NwekeChidi, Quantum0uasar, WUMIKE233), menugaskan QianJinGuo setelah klaim slice pada #29314, dan kadang menugaskan dirinya sendiri (#45616, #35872). Pada #40372 assignees akhir a-yeyang, keith991001, dan dorian0326 tidak menjelaskan seluruh klaim slice yang merged. Pada banyak issue yang slice-nya merged, tidak ada assignment untuk pemenang slice tersebut. Jadi assign di Dify untuk sampel ini adalah sinyal koordinasi opsional, bukan gerbang bot yang deterministik.",
+    "pr": "PR yang landas umumnya kecil, per file, per direktori, atau per handler, dan mengikuti pola merged sebelumnya pada umbrella yang sama: hapus server_default duplikat pada #29314, @model_validate pada #36659, @with_session/session eksplisit pada #36544 dan #37403, unbound_session/sqlite_session pada #44973, serta cabut exclusion strict Pyrefly/Ruff pada #24645. Tulisan 'Part of #N' dipakai untuk slice agar umbrella tidak tertutup prematur; kecelakaan sebaliknya terlihat pada #36659 ketika 'Fixes #36659' pada PR slice #43006 menutup issue lebih awal. Kompetisi nyata ada: PR duplikat atau terlambat tertutup tanpa merge pada #43358, #45616, #39947, dan #29314 (termasuk #39886 HandSonic). Author seperti asukaminato0721 dapat menjadi author sekaligus merger pada PR contohnya sendiri; PR seperti itu dikeluarkan sebagai core self-merge, bukan bukti klaim newcomer.",
+    "close": "Issue umumnya ditutup oleh merger/maintainer yang sama setelah slice-slice terakhir merged, terutama asukaminato0721, kadang pada detik yang sama dengan merge PR terakhir (mis. #46769 dan #44829); fatelei dan 41tair juga muncul sebagai penutup/merger pada sebagian thread. Namun close tidak selalu berarti resolved: github-actions[bot] menutup #24645 dan #28015 karena inactivity dan issue dibuka ulang maintainer, dosubot[bot] pernah menutup #35872 sebelum dibuka lagi, dan #28015 berakhir not_planned setelah berulang kali ditutup/dibuka meski banyak PR terkait merged. Pada umbrella, close oleh satu PR tidak boleh dibaca sebagai seluruh scope selesai tanpa membaca komentar slice tersisa."
+  },
+  "successful_claims": [
+    {
+      "author_login": "P-r-e-m-i-u-m",
+      "quote": "I'll take this. The three diagnostics trace cleanly to the model_settings conversion boundary, the header normalization in EgressRequestsSession.send(),",
+      "issue_number": 46769,
+      "issue_url": "https://github.com/langgenius/dify/issues/46769",
+      "pr_number": 46770,
+      "pr_url": "https://github.com/langgenius/dify/pull/46770"
+    },
+    {
+      "author_login": "z0n3ia",
+      "quote": "Hi, I'd like to take on the remaining scope of this issue: cleaning up the leftover unnecessary \\__new__\\ occurrences that are not covered by #44837, plus",
+      "issue_number": 44829,
+      "issue_url": "https://github.com/langgenius/dify/issues/44829",
+      "pr_number": 45307,
+      "pr_url": "https://github.com/langgenius/dify/pull/45307"
+    },
+    {
+      "author_login": "CodeTrainerMan",
+      "quote": "Hi, I would like to take a first slice of this one.\n\nPlan: refactor `TagService.update_tags` in `api/services/tag_service.py` so the rename is applied",
+      "issue_number": 38419,
+      "issue_url": "https://github.com/langgenius/dify/issues/38419",
+      "pr_number": 42449,
+      "pr_url": "https://github.com/langgenius/dify/pull/42449"
+    },
+    {
+      "author_login": "QianJinGuo",
+      "quote": "Hi, I'd like to work on a slice of this cleanup — specifically `api/models/skill.py`, which has 6 redundant `server_default` entries that already have",
+      "issue_number": 29314,
+      "issue_url": "https://github.com/langgenius/dify/issues/29314",
+      "pr_number": 41391,
+      "pr_url": "https://github.com/langgenius/dify/pull/41391"
+    },
+    {
+      "author_login": "ShousenZHANG",
+      "quote": "I'd like to take the remaining `service_api` handlers, specifically these four files:",
+      "issue_number": 36659,
+      "issue_url": "https://github.com/langgenius/dify/issues/36659",
+      "pr_number": 41490,
+      "pr_url": "https://github.com/langgenius/dify/pull/41490"
+    },
+    {
+      "author_login": "myshkin451",
+      "quote": "I’d like to help with this migration while avoiding overlap with @m1ng-wym’s proposed batch.",
+      "issue_number": 36544,
+      "issue_url": "https://github.com/langgenius/dify/issues/36544",
+      "pr_number": 36798,
+      "pr_url": "https://github.com/langgenius/dify/pull/36798"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Liyulikeeattingfish",
+      "quote": "Hi, I'd like to work on this. I understand the migration from pytz to zoneinfo\nacross datetime_utils, schedule_utils, and the extensions, plus the DST",
+      "issue_number": 43358,
+      "issue_url": "https://github.com/langgenius/dify/issues/43358",
+      "outcome": "Ditolak karena sudah ada PR: errmakov menjawab PR #43362 sudah mencakup migrasi penuh dan menunggu review maintainer; tidak ada PR merged atas namanya, dan beberapa PR pesaing lain tertutup tanpa merge."
+    },
+    {
+      "author_login": "LeonxLJX",
+      "quote": "Hi! I'd like to work on this issue. Please let me know if I can be assigned. Thanks!",
+      "issue_number": 36659,
+      "issue_url": "https://github.com/langgenius/dify/issues/36659",
+      "outcome": "Klaim generik berulang meminta assignment tanpa menyebut slice file/handler dan tanpa PR dari namanya di cross-reference issue; tidak tercatat assign untuknya dan tidak ada PR merged miliknya pada issue ini."
+    },
+    {
+      "author_login": "RealJasonHu",
+      "quote": "Update: I am withdrawing this claim so that I do not reserve the slice while waiting for assignment. I found a separate contribution to work on. Please",
+      "issue_number": 40372,
+      "issue_url": "https://github.com/langgenius/dify/issues/40372",
+      "outcome": "Menarik klaim sendiri saat menunggu assignment agar tidak merebut slice; slice api/models/dataset.py PipelineCustomizedTemplate.created_user_name kemudian diambil a-yeyang. Tidak ada PR merged atas namanya pada issue ini."
+    },
+    {
+      "author_login": "HandSonic",
+      "quote": "I'll take a safe slice of this: remove duplicated `server_default` in api/models/agent.py and api/models/credential_permission.py where an equivalent",
+      "issue_number": 29314,
+      "issue_url": "https://github.com/langgenius/dify/issues/29314",
+      "outcome": "PR slice-nya #39886 (agent.py dan credential_permission.py) closed tanpa merged; cleanup kemudian dilanjutkan lewat slice-slice lain oleh kontributor berbeda."
+    },
+    {
+      "author_login": "dataCenter430",
+      "quote": "Would you assign to me pls? I'd love to take this to contribute.",
+      "issue_number": 24645,
+      "issue_url": "https://github.com/langgenius/dify/issues/24645",
+      "outcome": "Meminta assignment tanpa menyebut slice dan tanpa PR dari namanya; issue sempat ditutup bot inactivity lalu dibuka lagi berkali-kali dan akhirnya ditutup maintainer setelah slice-slice lain merged."
+    }
+  ],
+  "steps": [
+    "Bidik umbrella good first issue backend (terutama tulisan asukaminato0721), bukan issue bug umum: minta atau baca daftar file dari thread/Dosu, lalu verifikasi dengan pyrefly/ruff di main terkini bahwa slice yang dipilih benar-benar masih ada dan belum ditangani merged PR.",
+    "Tulis komentar klaim yang sempit: satu file, satu handler, atau satu direktori; sebutkan klaim dan PR terbuka yang sudah ada, pola preseden merged yang diikuti, dan alasan slice itu tidak overlap. Klaim generik tanpa file berulang kali tidak membuahkan assignment maupun PR merged.",
+    "Jangan menahan slice hanya dengan menunggu assignment. Jika maintainer belum menugaskan, tulis scope dengan jelas lalu kerjakan PR kecilnya; RealJasonHu menarik klaim saat menunggu dan slice-nya diambil kontributor lain, sedangkan klaim slice spesifik yang langsung diikuti PR justru yang merged.",
+    "Buka PR per slice dengan tulisan 'Part of #N', bukan 'Fixes #N', untuk umbrella yang masih punya slice tersisa; #36659 sempat tertutup prematur karena frasa Fixes pada PR slice. Sertakan verifikasi yang relevan: pyrefly pada file tersentuh, ruff, dan test terfokus, serta cabut exclusion strict-mode hanya bila memang file itu yang dibersihkan.",
+    "Ikuti preseden merged pada issue yang sama persis (mis. @model_validate untuk #36659, @with_session untuk #36544/#37403, unbound_session/sqlite_session untuk #44973) dan periksa PR terbuka di thread sebelum membuka PR agar tidak menjadi PR duplikat yang tertutup tanpa merge seperti beberapa pesaing pada #43358 dan #45616.",
+    "Siapkan diri untuk direview dan dimerger terutama oleh asukaminato0721 (kadang fatelei, wylswz, crazywoola, atau 41tair); bila PR slice kamu merged tetapi umbrella masih terbuka, jangan klaim issue selesai — lanjutkan hanya pada slice berikutnya yang belum diklaim."
+  ],
+  "caveats": [
+    "Sampel sangat miring: 574 closed berlabel 'good first issue' tetapi 20 terbaru menurut updated hampir semuanya umbrella refactor backend oleh asukaminato0721, jadi pola ini tidak boleh digeneralisasi ke seluruh Dify (frontend, docs, atau bug pengguna) tanpa sampel terpisah.",
+    "Label non-'good first issue' pada percobaan awal sempat terkena secondary rate limit (403) dari Search API; retry terpace kemudian memverifikasi beginner-friendly, good-first-issue, beginner, easy, easy pickings, first-timers-only, starter, dan help wanted masing-masing 0. Label '🙏 help wanted' yang muncul pada sebagian issue adalah label yang berbeda dari query 'help wanted' dan tidak dihitung sebagai label terpisah dalam union.",
+    "Status core disimpulkan secara perilaku (merger/assigner/closer berulang, author_association, dan self-merge author==merged_by), bukan dari daftar collaborator resmi; asukaminato0721 berasosiasi CONTRIBUTOR tetapi berfungsi sebagai penjaga umbrella pada sampel ini.",
+    "Beberapa issue adalah umbrella sangat panjang dengan puluhan sampai lebih dari seratus PR cross-referenced (#24645, #28015, #40372); ringkasan per PR dibatasi pada pola slice dan PR yang relevan dengan klaim yang dikutip, sedangkan PR contoh self-merged dan PR silent-winner tidak dimasukkan ke successful_claims.",
+    "Penutupan bot inactivity dan reopen berkali-kali menandakan closed_at terakhir bukan tanggal penyelesaian substantif; tanggal pada sample_scope adalah updated_at/closed_at terakhir yang tercatat, bukan kohor penyelesaian awal.",
+    "Penghapusan atau perubahan komentar setelah fetch tidak terdeteksi; semua kutipan diverifikasi sebagai substring komentar penulis pada issue yang disebutkan terhadap data mentah yang diambil saat analisis."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 4,
+  "repo": "deepseek-ai/DeepSeek-V3",
+  "sample_scope": "Search API per beginner label (closed, updated desc, pace 2.2s, retry 403): 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0 (after 403 retries), 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0 (after 403 retries), 'help wanted'=0; union labelled=0 (<8) so fallback to newest 20 closed overall (total_count=988 at fetch). Read per issue: all comments, ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED timeline, assignees, and cross-referenced PR details (only PR #1688, open/unmerged, incidental).",
+  "sampled_issue_numbers": [1805, 1668, 1031, 1569, 1566, 1558, 1559, 1574, 1570, 1567, 1568, 1564, 1571, 1576, 1573, 1580, 1581, 1575, 1572, 1605],
+  "confidence": "low",
+  "narrative": "Pola dominan di sampel fallback ini bukan alur ambil-issue untuk pemula sama sekali: tidak ada satu pun dari 20 issue tertutup terbaru yang menunjukkan klaim, assignment, lalu PR eksternal yang merge. Sembilan label pemula yang dicari semuanya 0, sehingga sampel diambil dari closed overall dan ternyata didominasi 17 issue buatan HappinessEV berjudul 'End'/taksonomi yang ditutup sendiri oleh autornya (sering dibuka-tutup ulang, tanpa assignee, tanpa PR), ditambah issue template kosong #1805 yang ditutup sendiri 35 detik setelah dibuat, serta #1668 yang berfungsi sebagai forum diskusi/reproduksi bug layanan DeepSeek Web/API (19 komentar XuZhangxing dan qingkong66, ditutup dan dibuka ulang sendiri oleh pelapor) — bukan antrean kerja kode. Satu-satunya PR yang ter-cross-reference dalam sampel, #1688 karya Afloat16 tentang scale_fmt tensor-parallel, masih open dan tidak terikat sebagai penyelesaian issue mana pun di sampel. #1031 menunjukkan jalur lain: ditutup not_planned oleh github-actions[bot] sebagai stale, bukan karena diperbaiki. Dengan bukti ini, klaim berhasil dan klaim gagal sama-sama kosong secara jujur: tidak ada komentar klaim verbatim yang berujung PR merge sendiri, dan tidak ada klaim yang gagal dengan kutipan yang dapat diverifikasi.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang teramati. Di 20 thread sampel tidak ada komentar 'saya kerjakan/ambil issue ini' yang diikuti assignment atau PR; yang ada adalah diskusi reproduksi (#1668), komentar apresiasi framework (#1558/#1569 dan seri 'End' HappinessEV), dan penutupan sendiri oleh pelapor. Klaim verbal bukan gerbang di repo ini berdasarkan bukti sampel.",
+    "assign": "Tidak ada assignment sama sekali: nol event ASSIGNED/UNASSIGNED dan daftar assignee kosong di seluruh sampel; tidak ada bot assign maupun maintainer yang menugaskan. Issue yang berjalan pun dibiarkan tanpa pemilik sampai ditutup sendiri atau oleh bot stale.",
+    "pr": "Hanya satu PR ter-cross-reference (#1688, Afloat16, 'Preserve activation scale format in tensor-parallel linear layers'), masih open/unmerged ketika dibaca dan tidak menyelesaikan issue sampel mana pun; ia muncul lewat cross-reference qingkong66 di #1668 sehingga diperlakukan sebagai incidental, bukan rantai claim->PR->merge. Tidak ada PR merge eksternal, self-merge core, maupun PR macet yang dapat dinilai sebagai hasil klaim dalam sampel.",
+    "close": "Penutupan didominasi pelapor sendiri: HappinessEV menutup (dan beberapa kali membuka ulang) 17 issue-nya sendiri, kotinaana438-dotcom menutup #1805 sendiri, XuZhangxing menutup/membuka ulang #1668 sendiri; satu-satunya penutup non-pelapor adalah github-actions[bot] di #1031 dengan alasan stale/not_planned. Jadi 'closed' di repo ini pada sampel ini hampir tidak berarti 'resolved' — ia berarti selesai dibahas, ditarik pelapor, atau disapu bot."
+  },
+  "successful_claims": [],
+  "failed_claims": [],
+  "steps": [
+    "Jangan menunggu label pemula atau assignment: kesembilan label beginner yang dicari berjumlah 0 dan tidak ada assignment di sampel, jadi periksa dulu apakah masalahnya memang bug kode di repo ini (bukan bug layanan Web/API seperti #1668 atau spam/forum seperti seri 'End' HappinessEV) sebelum mengerjakan apa pun.",
+    "Jika bugnya kode, kirim PR langsung yang menautkan issue secara eksplisit ('Fixes #N') — gerbang yang teramati adalah PR itu sendiri (#1688 masuk tanpa klaim/assign), bukan klaim verbal di issue.",
+    "Sertakan reproduksi terukur ala #1668 (kondisi toggle, SSE/log, jumlah percobaan dan tingkat keberhasilan) di issue/PR, karena thread sampel yang hidup adalah diskusi bukti reproduksi, bukan negosiasi siapa mengerjakan.",
+    "Jaga issue tetap beraktivitas dan jangan anggap closed=resolved: #1031 ditutup bot stale sebagai not_planned, sedangkan banyak issue hanya ditutup sendiri pelapor; pantau PR sampai benar-benar merge, bukan sampai issue tertutup."
+  ],
+  "caveats": [
+    "Fallback wajib: union berlabel pemula = 0 (<8), sehingga sampel adalah 20 closed overall terbaru berdasarkan updated desc (total_count=988), bukan kohort pemula; confidence rendah karenanya.",
+    "Skew updated-desc sangat kuat: 17 dari 20 issue adalah buatan HappinessEV yang ditutup sendiri dan ter-necrobump hingga 2026-11-22, sehingga sampel hampir tidak mewakili issue kode biasa di repo ini.",
+    "Search API sempat mengembalikan 403 (secondary rate limit) untuk label 'easy' dan 'starter'; retry berjenjang akhirnya berhasil dan tetap 0, tetapi label-label itu tercatat melewati retry.",
+    "Cross-reference lintas-repo dikeluarkan sebagai bukti penyelesaian (mis. deepseek-ai/deepseek-recipe#67 yang muncul di timeline #1668); PR #1688 yang masih open diperlakukan incidental karena hanya ter-cross-reference sekali oleh qingkong66 dan body-nya tidak mengklaim menyelesaikan issue sampel.",
+    "Tidak ada PR merged dalam sampel, jadi tidak ada self-merge core (author==mergedBy) yang bisa diekslusi maupun diverifikasi; status core tidak perlu disimpulkan dan keberhasilan berupa successful_claims=[] adalah hasil jujur, bukan kegagalan fetch."
+  ]
+}

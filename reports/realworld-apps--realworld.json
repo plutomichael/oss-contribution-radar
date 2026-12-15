@@ -1,0 +1,79 @@
+{
+  "version": 4,
+  "repo": "realworld-apps/realworld",
+  "sample_scope": "Search API per label (repo:realworld-apps/realworld is:issue is:closed, sort updated desc, pace 2.2s, retry 403): good first issue=5, good-first-issue=0, beginner-friendly=0, beginner=0 setelah retry tambahan (awalnya 403/exhausted), easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=5 setelah retry tambahan (awalnya 403/exhausted). Union berlabel=8 issue: 532,713,775,736,686,578,352,632 (semua dibaca penuh: comments, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, PR cross-ref same-repo). Karena union =8 (bukan <8), tidak ada fallback resmi; sebagai pembanding praktik terkini juga dibaca penuh 20 closed terbaru overall per 2026-11-02: 1584,1725,1724,1718,982,1710,1709,1708,689,790,662,115,410,1054,1675,1694,525,1634,1374,536. Rentang updated sampel berlabel 2021-04-15 sampai 2025-07-16; pembanding terbaru 2026-01-27 sampai 2026-11-02.",
+  "sampled_issue_numbers": [
+    532,
+    713,
+    775,
+    736,
+    686,
+    578,
+    352,
+    632
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan pada sampel berlabel adalah klaim manual ke maintainer yang sangat lambat merespons, bukan bot assign dan bukan balapan PR yang sehat. Dua keberhasilan eksternal yang bersih (736 dan 686) berasal dari tugas mungil yang dibuat geromegrignon sendiri pada 2021: pemohon meminta secara eksplisit, geromegrignon meng-assign/mempersilakan dalam menit yang sama, lalu PR pemohon di-merge oleh geromegrignon pada hari yang sama. Di luar pola mungil itu, antrean klaim sering menggantung bertahun-tahun tanpa assign (713 dan 532 menerima banyak pertanyaan 'assign me' dari 2022-2025 tanpa assign), atau pemohon terlambat karena PR orang lain sudah merge (775). Tugas berlabel besar seperti 713 (perubahan endpoint V2) dan 532 (Bearer Authentication) akhirnya ditutup tanpa PR eksternal yang merge di repo ini: 713 ditutup geromegrignon sebagai tidak sustainable, 532 ditutup c4ffein karena Bearer tidak kompatibel dengan prefix Token, setelah PR #1646 dari sowmya-rebbavarapu closed tanpa merge. Pembanding 20 closed terbaru memperkuat pergeseran peran: sejak 2026 c4ffein biasanya memperbaiki langsung di spec/demo backend lalu menutup issue di menit yang sama (1725,1724,1718,1709,1708,1675), sementara PR eksternal ke repo spec ini justru kerap closed tanpa merge (1585 dan 1609 untuk 1584, 1641 untuk 1634, 1550 untuk 982). Jadi gate sebenarnya saat ini bukan assignment, melainkan apakah maintainer menilai perbaikan lebih cepat dikerjakan langsung di spec/demo backend daripada men-review PR newcomer.",
+  "how_take": {
+    "claim": "Klaim dilakukan dengan komentar manual meminta izin/assign ke maintainer bernama, misalnya 'Can I take care of this one?' (benjamin-tessem, 736) dan 'I would like to take this one.' (RhnSharma, 686). Tidak ada bot klaim di sampel yang dibaca. Pada issue berantrean panjang (713, 532), komentar serupa dari banyak orang dibiarkan tanpa jawaban assign selama bertahun-tahun.",
+    "assign": "Pada era geromegrignon (2021) assign bersifat personal dan cepat hanya untuk tugas mungil yang jelas: benjamin-tessem di-assign pada 2021-10-01T14:42:35Z beberapa detik setelah geromegignon menjawab 'Sure, go ahead!', dan RhnSharma di-assign 2021-06-23T14:11:27Z setelah maintainer menulis 'Feel free to open a pull request.' Pada tugas v2 besar tidak ada assign sama sekali meskipun berulang kali diminta. Di pembanding 2026, issue terbaru umumnya tidak pernah di-assign ke newcomer; yang aktif menutup/memperbaiki adalah c4ffein.",
+    "pr": "Keberhasilan memakai pola biasa: PR kecil yang menutup issue lalu di-merge maintainer (739 untuk 736, 688 untuk 686, keduanya merged_by geromegrignon bukan self-merge). Modus gagal dominan adalah PR eksternal closed tanpa merge (1646 untuk 532) atau issue ditutup maintainer tanpa PR same-repo sama sekali. Di pembanding terkini, c4ffein berulang kali menyatakan 'Fixed'/'Implemented' di demo backend/spec lalu menutup issue, sehingga PR ke repo ini dapat kalah oleh perbaikan langsung maintainer.",
+    "close": "Penutupan dilakukan maintainer, bukan bot stale di sampel ini: geromegrignon menutup 775/736/686 bersamaan dengan merge PR kecil, tetapi juga menutup 713/352/632/578 sebagai sweep setelah proyek bergeser (v2 tidak sustainable, work-in-progress dipindah ke Discussions). c4ffein menutup 532 (2025) dan hampir seluruh pembanding 2026, sering pada detik yang sama dengan komentar 'Fixed/inilah implementasinya'. 'Closed/completed' di repo ini karena itu tidak selalu berarti PR newcomer merge; bisa berarti maintainer mengimplementasikan sendiri, tugas dinyatakan tidak kompatibel, atau sweep migrasi."
+  },
+  "successful_claims": [
+    {
+      "author_login": "benjamin-tessem",
+      "quote": "Can I take care of this one?",
+      "issue_number": 736,
+      "issue_url": "https://github.com/realworld-apps/realworld/issues/736",
+      "pr_number": 739,
+      "pr_url": "https://github.com/realworld-apps/realworld/pull/739"
+    },
+    {
+      "author_login": "RhnSharma",
+      "quote": "I would like to take this one.",
+      "issue_number": 686,
+      "issue_url": "https://github.com/realworld-apps/realworld/issues/686",
+      "pr_number": 688,
+      "pr_url": "https://github.com/realworld-apps/realworld/pull/688"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "prajalsharma",
+      "quote": "sounds good can i work on this ???",
+      "issue_number": 775,
+      "issue_url": "https://github.com/realworld-apps/realworld/issues/775",
+      "outcome": "Terlambat beberapa menit: PR #776 oleh alebian sudah merged sebelum komentar klaim ini; issue ditutup geromegrignon pada 2021-10-26 dan prajalsharma membalas sudah bingung karena issue masih terlihat open."
+    },
+    {
+      "author_login": "shreycmd",
+      "quote": "Is it this issue resolved if not please assign it to me",
+      "issue_number": 713,
+      "issue_url": "https://github.com/realworld-apps/realworld/issues/713",
+      "outcome": "Tidak pernah di-assign dan tidak ada PR eksternal di repo ini; sehari kemudian geromegrignon menutupnya bersama tugas-tugas v2 lain karena dinyatakan tidak sustainable, bukan karena selesai."
+    },
+    {
+      "author_login": "akofficial10",
+      "quote": "Hi! I'm new to open source and would love to work on this issue. Can I take it?",
+      "issue_number": 532,
+      "issue_url": "https://github.com/realworld-apps/realworld/issues/532",
+      "outcome": "c4ffein membalas sudah ada PR #1646; PR itu closed tanpa merge dan issue ditutup c4ffein pada 2025-07-16 dengan alasan skema Bearer tidak kompatibel dengan prefix Token yang dipakai."
+    }
+  ],
+  "steps": [
+    "Pilih tugas mungil berlingkup file tunggal di repo spec/docs ini (pola 736/686: satu link docs, satu file CODEOWNERS), bukan tugas v2 lintas-spec seperti 713/532 yang dibiarkan bertahun-tahun lalu ditutup tanpa merge.",
+    "Minta assign secara eksplisit ke maintainer yang benar-benar aktif di thread (geromegrignon pada era 2021; c4ffein pada pembanding 2025-2026) dan tunggu jawaban assign sebelum mulai; klaim kecil yang dijawab maintainer dalam menit yang sama adalah pola suksesnya.",
+    "Setelah di-assign, kirim PR pada hari yang sama dan tautkan penutupan issue secara eksplisit; kedua PR sukses (688, 739) merge dalam hitungan jam, bukan berhari-hari kemudian.",
+    "Sebelum berkomentar klaim, periksa timeline dan PR cross-referenced: pada 775, PR #776 sudah merge sebelum klaim masuk, dan pada 532 sudah ada PR #1646, sehingga klaim tambahan hanya menjadi antrean tanpa assign.",
+    "Untuk bug implementasi (frontend/backend contoh), kerjakan di repo implementasi terkait, bukan di repo spec ini: pembanding 982/1584/1634 menunjukkan PR ke repo spec ini closed tanpa merge sementara maintainer memperbaiki spec/demo backend atau implementasi yang mereka pelihara."
+  ],
+  "caveats": [
+    "Sampel berlabel hanya 8 issue dan sangat historis (mayoritas ditutup 2021); label good first issue/help wanted pada repo ini berada di katalog actual repo labels, tetapi tidak ada label beginner lanjutan yang aktif menghasilkan kohort baru dalam sampel.",
+    "Label beginner dan help wanted sempat 403/exhausted pada putaran pertama pace 2.2s; retry tambahan kemudian menghasilkan beginner=0 dan help wanted=5, sehingga union berlabel naik dari 5 menjadi tepat 8 dan fallback 20 overall tidak dipakai sebagai sampel resmi.",
+    "20 closed terbaru overall dibaca sebagai pembanding praktik terkini (nomor tertera di sample_scope) tetapi tidak dimasukkan ke sampled_issue_numbers; beberapa di antaranya sangat didominasi perbaikan langsung c4ffein sehingga tidak menghasilkan klaim eksternal yang memenuhi syarat successful_claims.",
+    "Cross-reference lintas-repo (mis. PR di fork Vishal2002 untuk 982 pada pembanding, issue QAIA untuk 1718, starter-kit untuk 662) dikeluarkan dari bukti PR same-repo; hanya PR ber-URL /realworld-apps/realworld/pull/ yang dihitung.",
+    "Status core (geromegrignon, c4ffein) disimpulkan secara perilaku dari pola assign/merge/close/commit langsung di thread karena authorAssociation pada komentar yang terfetch bernilai None; tidak ada successful_claim yang bergantung pada author=mergedBy.",
+    "PR #1646 (532) dan PR-PR pembanding 1585/1609/1641/1550 berstatus closed dengan merged=false; dibaca sebagai gagal/superseded setelah membaca komentar penutup, bukan diasumsikan otomatis sebagai penolakan kualitas."
+  ]
+}

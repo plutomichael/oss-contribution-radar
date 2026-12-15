@@ -1,0 +1,84 @@
+{
+  "version": 4,
+  "repo": "thedotmack/claude-mem",
+  "sample_scope": "Search API per-label (closed, updated desc, paced 2.2s, retry 403): 'good first issue'=0, 'good-first-issue'=1 (#579), 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0 (403 retries before succeeding), 'starter'=0, 'help wanted'=1 (#2273); union=2 (<8) sehingga fallback ke 20 issue closed terbaru overall (updated desc, updated 2026-12-11 s.d. 2026-12-15; #3763 closed 2026-11-10 dan #3610 plan tracker dibuat 2026-08-16 tetapi baru ter-update/closed Desember). Per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-referenced/termention yang in-repo.",
+  "sampled_issue_numbers": [
+    6530,
+    6619,
+    7229,
+    7218,
+    7227,
+    7228,
+    7230,
+    3763,
+    3610,
+    7074,
+    7179,
+    7143,
+    7156,
+    7154,
+    7152,
+    7142,
+    7141,
+    7133,
+    7111,
+    7090
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel fallback ini adalah PR-first tanpa klaim dan tanpa assignment untuk issue biasa: 18 dari 20 issue tidak pernah/ tidak lagi ber-assignee, dan hanya satu komentar klaim eksplisit di issue yang ditemukan, yaitu shu-chen-dot-ca di #7090 yang langsung diikuti PR-nya sendiri yang di-merge. Sisanya adalah PR yang dibuka langsung oleh kontributor eksternal (sering hanya beberapa jam setelah issue dibuat) tanpa komentar claim di issue, lalu di-merge oleh thedotmack (OWNER) dan issue ditutup pemilik pada detik merge yang sama dengan komentar kredit terpisah untuk reporter dan author PR. Balapan PR duplikat adalah gerbang nyata: pada #7218, #7227, #7230, dan #7179 PR pesaing yang secara teknis relevan ditutup unmerged setelah PR lain lebih dulu di-merge, sementara author yang sama (LuckVd, xixi-box, nanami7777777) juga muncul sebagai pemenang di issue lain pada hari yang sama. Ada juga reporter-fix, yaitu pelapor sekaligus author PR yang di-merge (Screddyice pada #6530/#6619; ZedingZhang pada #7152/#7154/#7156), yang tidak boleh dihitung sebagai klaim eksternal. Pengecualian hanya dua tracker yang di-assign thedotmack ke dirinya sendiri dan Copilot (#3610 plan-22 dan #3763 Q&A); Copilot gagal mulai karena kredit AI habis, dan #3610 diselesaikan lewat konsolidasi owner atas banyak PR komunitas. Sebagian perbaikan #6530/#6619 dinyatakan berada di backend cmem.ai yang tidak publik, sehingga issue dibiarkan terbuka oleh owner lalu akhirnya ditutup oleh reporter sendiri.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang dipakai untuk issue biasa: tidak ditemukan komentar 'saya ambil' selain shu-chen-dot-ca pada #7090 ('I'm taking this one on.'), yang kemudian menjadi author PR #7091 yang di-merge. Kontributor lain tidak mengklaim di issue; mereka langsung membuka PR (mis. nanami7777777, xixi-box, LuckVd, ZedingZhang). Undangan eksplisit owner muncul setelah issue fitur #7141/#7142 ('Notes for anyone building it'/'If you want to build'), bukan sebagai antrian klaim.",
+    "assign": "Untuk 18 issue biasa tidak ada assignment sama sekali (assignees kosong sepanjang timeline). Satu-satunya ASSIGNED adalah #3610 dan #3763, di mana thedotmack meng-assign dirinya sendiri dan Copilot pada 2026-09-22; Copilot kemudian gagal mulai karena 'You don't have sufficient GitHub AI Credits'. Jadi assign bukan gerbang newcomer di repo ini, dan assignment Copilot bukan jalur sukses.",
+    "pr": "PR dibuka langsung dan dinilai sebagai balapan mergeable pertama: PR pemenang umumnya berisi 'Fixes #N' atau 'Refs #N', di-merge oleh thedotmack, dan issue ditutup pada detik yang sama. PR pesaing untuk akar masalah yang sama ditutup unmerged (mis. LuckVd #7223 untuk #7218 kalah dari xixi-box #7220; LuckVd #7241 untuk #7227 kalah dari xixi-box #7231; xixi-box #7181 untuk #7179 kalah dari LuckVd #7184), tetapi author yang sama dapat menang di issue lain (#7228/#7229/#7230 oleh nanami7777777; #7133/#7117 oleh LuckVd). Reporter yang menyertakan pengukuran presisi sering menjadi fixer sendiri (Screddyice #6531/#6620/#6621; joeblackwaslike #7083 untuk #7074; ZedingZhang #7153/#7155/#7157).",
+    "close": "Penutup dominan adalah thedotmack sendiri (sering lewat komentar '— Posted by the Claude-Mem agent') tepat saat PR pemenang di-merge, dengan close_reason completed meski fix 'ships in the next release'. Pengecualian: #6530 dan #6619 ditutup oleh reporter Screddyice pada 2026-12-15 berminggu-minggu setelah PR client-side di-merge karena sisa loop consent berada di cmem.ai; #3610 ditutup thedotmack setelah memutuskan sidecar Chroma dipensiunkan lewat #6828 oleh ojungo69. Bot hanya terlihat sebagai author PR tak-termerge (posthog[bot]) di tracker #3610, bukan sebagai penutup massal di sampel ini."
+  },
+  "successful_claims": [
+    {
+      "author_login": "shu-chen-dot-ca",
+      "quote": "I'm taking this one on.",
+      "issue_number": 7090,
+      "issue_url": "https://github.com/thedotmack/claude-mem/issues/7090",
+      "pr_number": 7091,
+      "pr_url": "https://github.com/thedotmack/claude-mem/pull/7091"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "LuckVd",
+      "quote": "On macOS, `/tmp` is a symlink to `/private/tmp`, and hooks receive the resolved cwd for a session started in `/tmp/<dir>`.",
+      "issue_number": 7218,
+      "issue_url": "https://github.com/thedotmack/claude-mem/issues/7218",
+      "outcome": "Bukan klaim komentar di issue: PR pesaing #7223 ditutup unmerged karena PR xixi-box #7220 lebih dulu di-merge thedotmack dan menutup #7218 pada 2026-12-14. Kutipan dari body PR #7223."
+    },
+    {
+      "author_login": "LuckVd",
+      "quote": "A My Work card whose only title source is the raw ask (`titleSource` `original-human-request` or `explicit-work-state-request`) waits on the human-copy writer",
+      "issue_number": 7227,
+      "issue_url": "https://github.com/thedotmack/claude-mem/issues/7227",
+      "outcome": "Bukan klaim komentar di issue: PR pesaing #7241 ditutup unmerged karena PR xixi-box #7231 lebih dulu di-merge thedotmack dan menutup #7227 pada 2026-12-14. Kutipan dari body PR #7241."
+    },
+    {
+      "author_login": "xixi-box",
+      "quote": "OpenRouter no longer serves `cohere/north-mini-code:free` (its endpoints list was empty when checked on 2026-12-13), yet it remained the shipped",
+      "issue_number": 7179,
+      "issue_url": "https://github.com/thedotmack/claude-mem/issues/7179",
+      "outcome": "Bukan klaim komentar di issue: PR #7181 ditutup unmerged karena PR LuckVd #7184 lebih dulu di-merge thedotmack dan menutup #7179 pada 2026-12-13. Kutipan (awalan verbatim yang dipotong di batas kata) dari body PR #7181."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign/klaim untuk issue biasa: buka PR yang terfokus langsung, tulis 'Fixes #N' (atau 'Refs #N' bila hanya sebagian, seperti #7083 untuk #7074), karena merge pemenang oleh thedotmack sekaligus menutup issue.",
+    "Periksa PR terbuka lain untuk issue yang sama sebelum mulai dan buat diffmu berbeda secara sempit; balapan pesaing sangat sering dan PR kedua yang benar pun ditutup unmerged (mis. #7223, #7241, #7181).",
+    "Sertakan reproduksi terukur yang presisi (query plan, fs_usage, dan stack sample pada #7090; thread count vs memori pada #7143; ukuran koleksi pada #7074): laporan seperti ini yang membuat owner cepat bertindak dan reporter sering diperbolehkan memperbaiki sendiri.",
+    "Gunakan baseline tes sesuai CI repo ini, Bun 1.4.4 yang di-pin, bukan 'latest' (#7229), dan sebutkan hasil tes itu di body PR.",
+    "Tuliskan batas repo secara eksplisit bila penyebabnya lintas sistem: pada #6530/#6619 perbaikan client-side di repo publik di-merge, tetapi loop OAuth consent berada di backend cmem.ai yang tidak terlihat sehingga issue sengaja dibiarkan terbuka owner.",
+    "Untuk tracker plan besar seperti #3610, kirim PR kecil satu-akar-masalah yang bisa dilipat owner ke bundle konsolidasinya dengan kredit author; jangan mengharapkan assignment (di sana hanya thedotmack dan Copilot yang di-assign, dan Copilot gagal karena kredit)."
+  ],
+  "caveats": [
+    "Label beginner hampir kosong (union hanya 2 dari label yang dicari), sehingga sampel adalah fallback 20 closed terbaru overall dan bukan kohort beginner; confidence medium untuk pola take-issue repo saat ini, rendah untuk klaim khusus label beginner.",
+    "Urutan updated desc sangat miring ke Desember 2026: issue yang sama-sama dibuat dan ditutup dalam hitungan jam mendominasi sampel, sementara #3610 (tracker plan dengan 29 komentar dan 165 timeline events, banyak PR komunitas yang dirujuk/dilipat) dan #3763 (Q&A) adalah pengecualian historis yang tetap tertarik ke sampel karena update Desember.",
+    "'first-timers-only' sempat 403 berulang sebelum retry paced berhasil 0; label lain berhasil pada pencarian per-label terpisah.",
+    "Status core disimpulkan secara perilaku dari authorAssociation OWNER dan merged_by/actor penutup yang berulang (thedotmack), bukan dari endpoint collaborators; PR dengan author==merged_by (mis. #3617 dan #4067 oleh thedotmack) dikecualikan sebagai keberhasilan eksternal.",
+    "Cross-reference yang bukan PR in-repo (mis. issue #6616, #3610, dan deretan issue anak plan-22 pada #3610) dikeluarkan dari bukti PR; hanya PR yang berhasil di-fetch dari repo target yang dipakai.",
+    "Hanya satu claim komentar eksplisit yang memenuhi syarat successful_claims; pemenang PR senyap dan reporter-fix dicatat dalam narasi/how_take, bukan dihitung sebagai klaim eksternal."
+  ]
+}

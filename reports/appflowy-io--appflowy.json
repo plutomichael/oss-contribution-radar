@@ -1,0 +1,77 @@
+{
+  "version": 4,
+  "repo": "AppFlowy-IO/AppFlowy",
+  "sample_scope": "Search API per label (repo:AppFlowy-IO/AppFlowy is:issue is:closed, sort updated desc, pace 2.2s, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0 (setelah retry 403), beginner=0, easy=0, easy pickings=0, first-timers-only=0 (setelah retry 403), starter=0, help wanted=159 (100 item halaman pertama). Union berlabel=100, >=8 jadi tanpa fallback ke closed overall. Sampel 20 terbaru menurut updated_at, semuanya berlabel help wanted. Label repo aktual juga punya varian berprefiks yang tidak ada di daftar query tugas: 'good first issue for devs', 'good first issue for experienced devs', 'Rust-starter' (muncul di sebagian sampel). Per issue dibaca: semua komentar, timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED/LABELED), assignees, dan PR cross-reference/ter-sebut di komentar. Rentang close sampel: 2023-06-13 (#1834) sampai 2026-12-13 (#4114); issue tertua dibuat 2022-02-20 (#358).",
+  "sampled_issue_numbers": [4114, 2306, 1020, 1748, 1678, 5229, 4139, 3154, 1849, 1280, 3546, 1704, 4240, 3466, 3465, 4153, 3473, 2609, 358, 1834],
+  "confidence": "medium-low",
+  "narrative": "Pola dominannya bukan klaim-bot atau balapan PR yang teratur, melainkan klaim manual lewat komentar lalu penugasan manual oleh maintainer (annieappflowy atau LucasXu0), dan sesudah itu sering berhenti di tengah jalan. Dari 20 issue help-wanted yang ditutup paling baru ini, hanya satu rantai eksternal yang bersih terbukti: gunjan-l mengklaim #1834, di-assign hari yang sama, lalu PR miliknya sendiri #2046 di-merge LucasXu0. Selebihnya klaim berujung stall: btertoolen (#2306) dan mak2002 (#1678) di-assign tetapi tidak pernah membuka PR, yashgosa (#1280) dan Nike682631 (#358) di-unassign setelah berbulan-bulan tanpa PR, dan migcarde (#1020) bahkan tidak pernah di-assign. Assignment juga tidak eksklusif: #4153 di-assign ke Akila-Kavisinghe tetapi PR yang di-merge (#6769) dibuat Ahad-patel tanpa klaim di issue, dan #2609 adalah reporter-fix oleh yumin2002 sendiri. Banyak issue akhirnya ditutup bertahun-tahun kemudian oleh core sebagai 'supported', duplikat, atau not_planned tanpa PR eksternal sama sekali, termasuk sapuan penutupan 2025-01-03 dan 2026. Jadi gerbang nyatanya adalah mendapat assign manual dari maintainer dan menjaga progres tetap terlihat; claim saja tidak mengunci issue.",
+  "how_take": {
+    "claim": "Klaim dilakukan lewat komentar biasa yang ditujukan ke maintainer, tanpa perintah bot yang terlihat di sampel. Frasanya beragam: 'Hey, I can work on this issue if it is still needed' (btertoolen, #2306), 'Hey there, I would love to fix this issue!' (mak2002, #1678), atau meminta assign secara eksplisit (yashgosa, #1280). Sebagian klaim tidak dibalas dengan assign sama sekali (migcarde di #1020, radar101 di #3546).",
+    "assign": "Assign sepenuhnya manual oleh annieappflowy atau LucasXu0 (tidak ada bot assign di sampel). Mereka men-assign orang yang berkomentar, kadang setelah klarifikasi perilaku yang diharapkan (#1678, #1834), kadang men-assign diri sendiri sebagai core (#1748, #1704). Tidak ada deadline tertulis; yang terlihat adalah unassign/rotasi setelah berbulan-bulan tanpa progres: yashgosa di-unassign dari #1280, Nike682631 dari #358, Xazin digantikan mak2002 di #1678, 0xkelvin digantikan LucasXu0 di #1849. Assignment juga tidak mencegah orang lain mengirim PR yang di-merge (#4153).",
+    "pr": "PR yang berhasil memakai keyword penutup di templat PR (mis. 'Fixes #1834' pada PR #2046 gunjan-l) dan di-merge oleh LucasXu0; keempat PR merged di sampel (#2046, #6769, #2585, #4426) di-merge oleh LucasXu0. Kegagalannya beragam: PR kedua gunjan-l #2253 ditutup tanpa merge, PR campuran #8983 untuk #2306 masih open, dan ada pemenang senyap tanpa klaim (Ahad-patel pada #4153, jpenna pada #2609). Maintainer aktif mengarahkan implementasi ke file/fungsi spesifik lewat komentar (mis. direktori parsers dan 'documentToMarkdown' pada #1834).",
+    "close": "Close hampir selalu manual oleh core (annieappflowy atau LucasXu0), sering bertahun-tahun setelah issue dibuat dan sering tanpa PR eksternal: ditutup sebagai sudah supported (#1020, #1748, #1678), duplikat (#4240), not_planned (#1280, #3546, #3154), atau diverifikasi sudah fixed di versi baru (#1704). Jadi 'closed' di repo ini tidak berarti klaim eksternal berhasil. #4114 ditutup dengan merujuk draft fix di repo AppFlowy-Premium yang disebut belum ship."
+  },
+  "successful_claims": [
+    {
+      "author_login": "gunjan-l",
+      "quote": "If not, I would like to offer my assistance in resolving the issue. Would it be okay if I try to tackle the problem and submit a pull request",
+      "issue_number": 1834,
+      "issue_url": "https://github.com/AppFlowy-IO/AppFlowy/issues/1834",
+      "pr_number": 2046,
+      "pr_url": "https://github.com/AppFlowy-IO/AppFlowy/pull/2046"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "btertoolen",
+      "quote": "Hey, I can work on this issue if it is still needed",
+      "issue_number": 2306,
+      "issue_url": "https://github.com/AppFlowy-IO/AppFlowy/issues/2306",
+      "outcome": "Di-assign annieappflowy pada 2023-05-07, meminta pointer karena baru di Flutter, tidak pernah membuka PR; masih menjadi assignee saat issue ditutup annieappflowy pada 2026-12-07. PR #8983 oleh YadneshTeli yang menyentuh issue ini masih open."
+    },
+    {
+      "author_login": "mak2002",
+      "quote": "Hey there, I would love to fix this issue!",
+      "issue_number": 1678,
+      "issue_url": "https://github.com/AppFlowy-IO/AppFlowy/issues/1678",
+      "outcome": "Di-assign annieappflowy pada 2023-12-16 menggantikan Xazin, meminta pointer ke Xazin, tidak ada PR darinya di thread; issue ditutup annieappflowy pada 2026-04-01 tanpa PR cross-reference."
+    },
+    {
+      "author_login": "yashgosa",
+      "quote": "@LucasXu0 @annieappflowy I would love to work on this issue pls assign it to me",
+      "issue_number": 1280,
+      "issue_url": "https://github.com/AppFlowy-IO/AppFlowy/issues/1280",
+      "outcome": "Di-assign LucasXu0 pada 2023-03-10 dan berjanji membuat PR paling lambat Minggu, tetapi di-unassign pada 2023-09-13 tanpa PR; issue akhirnya ditutup not_planned pada 2025-10-15."
+    },
+    {
+      "author_login": "Nike682631",
+      "quote": "@appflowy is this issue available to work on?",
+      "issue_number": 358,
+      "issue_url": "https://github.com/AppFlowy-IO/AppFlowy/issues/358",
+      "outcome": "Di-assign annieappflowy pada 2022-08-30 setelah moksh-mahajan mundur, progresnya ditagih pada 2022-09-13, lalu di-unassign MayurSMahajan pada 2023-09-10; tidak ada PR di thread dan issue ditutup pada 2024-12-23."
+    },
+    {
+      "author_login": "AmanNegi",
+      "quote": "Hey there, I would love to work on this task! From my understanding we want to add the following to the documentation:",
+      "issue_number": 1834,
+      "issue_url": "https://github.com/AppFlowy-IO/AppFlowy/issues/1834",
+      "outcome": "Menyatakan minat pada 2023-03-02 dan dijawab maintainer, tetapi tidak pernah muncul sebagai assignee di timeline; gunjan-l kemudian di-assign pada 2023-03-15 dan PR-nya #2046 yang di-merge. Klaimnya tersisih tanpa unassign formal."
+    }
+  ],
+  "steps": [
+    "Klaim dengan komentar yang menunjuk maintainer yang melabeli/mengelola area itu (di sampel: annieappflowy atau LucasXu0, untuk editor juga richardshiue/Xazin sebagai mentor) dan minta assign secara eksplisit; tidak ada perintah bot claim/assign di repo ini.",
+    "Sebelum mengambil issue FR yang ambigu, kunci dulu perilaku yang diharapkan di thread (contoh #1678 dan #2306, keduanya dimulai dengan pertanyaan klarifikasi); assign bisa didapat sebelum scope jelas, tetapi stall sesudahnya berujung unassign/rotasi.",
+    "Minta penunjuk file/fungsi spesifik dari maintainer sebelum coding (pola berhasil di #1834: LucasXu0 menunjuk direktori parsers dan fungsi documentToMarkdown), dan posting update progres secara berkala agar tidak di-unassign diam-diam seperti yashgosa (#1280) dan Nike682631 (#358).",
+    "Untuk issue documentation/blog/video (#3465, #3466, #3473), buat issue terpisah lebih dulu di repo AppFlowy-Docs dengan outline (judul issue menjadi judul tulisan) dan minta assign di sana; PR dikirim ke AppFlowy-Docs, bukan ke repo ini.",
+    "Tulis Fixes/closes #<issue> di templat PR dan jangan menganggap assign mengunci issue: PR senyap orang lain bisa di-merge lebih dulu (#4153 di-assign ke Akila-Kavisinghe, tetapi PR Ahad-patel #6769 yang di-merge LucasXu0).",
+    "Baca komentar core terakhir sebelum klaim: banyak issue ditutup core sebagai sudah supported/duplikat/not_planned bertahun-tahun kemudian (#1020, #4240, #1280), jadi pastikan masalahnya masih terbuka di versi berjalan."
+  ],
+  "caveats": [
+    "Sampel hanya dari label 'help wanted' (159 closed, 20 terbaru menurut updated): label persis beginner/course lain di daftar tugas mengembalikan 0, dengan retry 403 untuk beginner-friendly dan first-timers-only tetap 0; daftar label repo mengonfirmasi label-label persis itu memang tidak ada, tetapi repo memakai varian 'good first issue for devs', 'good first issue for experienced devs', dan 'Rust-starter' yang tidak termasuk daftar query tugas dan hanya tertangkap lewat help wanted.",
+    "Skew waktu berat: issue sampel kebanyakan dibuat 2022-2023 dan ditutup pada sapuan 2025-01-03 sampai 2026, jadi pola ini adalah kohort historis, bukan ritme newcomer saat ini; urutan updated desc juga terpengaruh penutupan massal tersebut.",
+    "Cross-reference lintas-repo dikeluarkan sebagai bukti: PR #645 pada timeline #1849 adalah AppFlowy-Web (bukan AppFlowy) dan referensi localsend pada #4139 juga asing; PR #645 di repo AppFlowy adalah PR lama tak terkait yang tertangkap substring URL.",
+    "Status core disimpulkan secara perilaku dari author_association (COLLABORATOR/CONTRIBUTOR) dan peran_assigner/merger/closer yang berulang (annieappflowy, LucasXu0); LucasXu0 berasosiasi CONTRIBUTOR tetapi bertindak sebagai assigner/merger inti di sampel.",
+    "Self-merge/self-resolve core dikeluarkan dari successful_claims: LucasXu0 meng-assign dan menutup sendiri #1748 dan #1704, dan #2609 adalah reporter-fix yumin2002 (PR #2585 menaut ke #2049, bukan klaim eksternal atas #2609); pemenang PR senyap (Ahad-patel #6769, jpenna #4426, YadneshTeli #8983 yang masih open) dicatat di narrative/how_take, bukan sebagai klaim.",
+    "Sebagian penutupan tanpa komentar penutup sama sekali di thread (#2306, #1678), sehingga alasan close disimpulkan dari timeline dan komentar terakhir yang tersedia."
+  ]
+}

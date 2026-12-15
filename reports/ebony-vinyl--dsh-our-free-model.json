@@ -1,0 +1,95 @@
+{
+  "version": 4,
+  "repo": "Ebony-Vinyl/dsh-our-free-model",
+  "sample_scope": "Search API per-label (closed, updated desc, paced 2.2s with 403 retries): 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0; union 0 (<8), so fallback to newest 20 closed overall (597 closed total at fetch). Read per issue: full comments, timeline (ASSIGNED/CLOSED/CROSS_REFERENCED/referenced), assignees, and every same-repo cross-referenced PR (author/merged/merged_by/body). Sample updated 2026-12-12 to 2026-12-14, heavily a 2026-12-12 bulk-close sweep.",
+  "sampled_issue_numbers": [
+    1263,
+    1249,
+    1247,
+    1243,
+    1241,
+    1232,
+    1093,
+    1113,
+    1224,
+    1231,
+    980,
+    983,
+    981,
+    979,
+    1037,
+    1209,
+    1087,
+    149,
+    433,
+    1176
+  ],
+  "confidence": "low",
+  "narrative": "Dominant pattern di sampel 20 issue tertutup terbaru ini adalah PR-first tanpa klaim dan tanpa assignment sama sekali: tidak ada satu pun komentar klaim ('saya ambil'), tidak ada event ASSIGNED/UNASSIGNED, dan semua issue sampel tidak memiliki assignee maupun label pemula (kesembilan label pemula yang dicari berjumlah 0, sehingga sampel adalah fallback closed-overall). Kontribusi eksternal masuk sebagai PR yang langsung menautkan 'Fixes #N' dan digabung oleh core: Entelechy123 (#1245 untuk #1241, #1246 untuk #1243, #1252 untuk #1247, semua di-merge zixin947), KunyQi (#1259 untuk #1249, di-merge zixin947 mengalahkan PR balapan oiupoyt #1261 yang tidak ter-merge), dan oiupoyt (#1163 untuk #149, #1161 untuk #433, di-merge Ebony-Vinyl). Pola kedua adalah PR reporter yang tidak di-merge apa adanya: shuhuNB515 membuka empat PR terperinci untuk issue-nya sendiri (#979/#980/#981/#983 menjadi PR #999/#1000/#998/#997, semuanya unmerged), lalu core menutup keempat issue itu dengan PR bulk miliknya sendiri #1221 dan komentar penjelasan rinci dari Ebony-Vinyl — jadi perbaikan reporter diakui secara materi, tetapi landing-nya lewat implementasi ulang core, bukan PR reporter. Issue lain ditutup core dengan penjelasan (#1037 lewat PR core #1218, #1209 lewat #1220, #1087 lewat #1215/#1174), ditutup pelapor sendiri (#1263 oleh nomoneynolife setelah diagnosis CRLF di komentar, #1231 oleh laolizhennui tanpa komentar), atau ditutup owner sebagai duplikat tanpa perbaikan (#1176 dinyatakan sama dengan #1131; PR oiupoyt #1180 untuk akar masalah yang sama tetap unmerged). Tidak ada bot stale yang terlihat di sampel; penutupan 'completed' sering berarti dijawab/diimplementasikan core, bukan PR pengklaim yang digabung.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim di sampel: nol komentar klaim dan nol assignment pada 20 issue. Orang luar tidak menyatakan 'saya ambil issue ini'; mereka langsung membuka PR. Contoh: Entelechy123 membuka #1245/#1246/#1252 dengan 'Fixes #1241/#1243/#1247' tanpa komentar klaim pendahuluan di issue.",
+    "assign": "Tidak ada assign oleh bot maupun manusia di sampel — tidak ada event ASSIGNED/UNASSIGNED dan assignees selalu kosong, termasuk pada issue berumur yang akhirnya diperbaiki core (#979-#983, #149, #433). Assignment bukan gerbang di repo ini; gerbangnya adalah PR itu sendiri yang dinilai core saat merge.",
+    "pr": "PR-first dan bisa balapan: pada #1249 dua PR eksternal bersaing (KunyQi #1259 digabung zixin947; oiupoyt #1261 dibiarkan unmerged). PR reporter yang sangat terperinci pun dapat tidak digabung apa adanya — empat PR shuhuNB515 (#997-#1000) unmerged dan diperbaiki ulang core dalam PR bulk #1221 milik Ebony-Vinyl (author==merged_by, kerja core). PR eksternal yang digabung selalu oleh core (zixin947 atau Ebony-Vinyl), bukan self-merge.",
+    "close": "Penutupan dilakukan merger/core segera setelah PR core atau bulk-PR digabung (Ebony-Vinyl menutup #979/#980/#981/#983/#1037/#1209/#1087/#149/#433 pada sweep 2026-12-12 dengan komentar 'sudah diperbaiki, lihat #1221/#1220/#1218'), oleh zixin947 pada #1249/#1247/#1243/#1241, oleh pelapor sendiri (#1263, #1231), dan sekali sebagai duplikat tanpa fix (#1176 ke #1131). 'Closed/completed' di sini tidak selalu berarti PR pengklaim digabung."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "shuhuNB515",
+      "quote": "fix(combos): differently spelled chains that slug to one id both survive",
+      "issue_number": 980,
+      "issue_url": "https://github.com/Ebony-Vinyl/dsh-our-free-model/issues/980",
+      "outcome": "Quote is the PR #1000 title (verbatim), not a claim comment — no claim/assign exists in this repo. Reporter-PR closed unmerged; core reimplemented the fix in bulk PR #1221 (Ebony-Vinyl) and closed #980 with an explanatory comment."
+    },
+    {
+      "author_login": "shuhuNB515",
+      "quote": "fix(token-saver): buildOutput keeps stack frames and leaves barely-recognised blobs alone",
+      "issue_number": 981,
+      "issue_url": "https://github.com/Ebony-Vinyl/dsh-our-free-model/issues/981",
+      "outcome": "Quote is PR #998 title (verbatim), not a claim comment. Reporter-PR closed unmerged; superseded by core bulk PR #1221, which closed #981."
+    },
+    {
+      "author_login": "shuhuNB515",
+      "quote": "fix(stream): close flush spills a benign opening prefix, drops only a partial tag",
+      "issue_number": 983,
+      "issue_url": "https://github.com/Ebony-Vinyl/dsh-our-free-model/issues/983",
+      "outcome": "Quote is PR #997 title (verbatim), not a claim comment. Reporter-PR closed unmerged; superseded by core bulk PR #1221, which closed #983."
+    },
+    {
+      "author_login": "shuhuNB515",
+      "quote": "fix(egress): a caller abort does not spend a lane exit's cooldown",
+      "issue_number": 979,
+      "issue_url": "https://github.com/Ebony-Vinyl/dsh-our-free-model/issues/979",
+      "outcome": "Quote is PR #999 title (verbatim), not a claim comment. Reporter-PR closed unmerged; superseded by core bulk PR #1221, which closed #979."
+    },
+    {
+      "author_login": "oiupoyt",
+      "quote": "fix(standalone): report the probe result instead of claiming completion (#1249)",
+      "issue_number": 1249,
+      "issue_url": "https://github.com/Ebony-Vinyl/dsh-our-free-model/issues/1249",
+      "outcome": "Quote is PR #1261 title (verbatim), not a claim comment. Lost a PR race: KunyQi's #1259 was merged by zixin947 and closed #1249; #1261 remains unmerged."
+    },
+    {
+      "author_login": "oiupoyt",
+      "quote": "fix(eac-login): fall back to the legacy link spelling on a pre-binding gateway (#1179)",
+      "issue_number": 1176,
+      "issue_url": "https://github.com/Ebony-Vinyl/dsh-our-free-model/issues/1176",
+      "outcome": "Quote is PR #1180 title (verbatim; PR declares Fixes #1179, same root cause as #1176). PR unmerged; #1176 closed by Ebony-Vinyl as a duplicate of #1131 without a fix landing."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment atau klaim — tidak ada keduanya di repo ini. Langsung buka PR dengan 'Fixes #N' di body, seperti Entelechy123 pada #1245/#1246/#1252.",
+    "Sebelum membuka PR, cari PR terbuka bertema sama: #1249 dimenangkan KunyQi #1259 atas oiupoyt #1261 yang sama-sama valid secara isi, jadi balapan PR-pertama-yang-di-review-core adalah risiko nyata.",
+    "Sertakan bukti terukur di issue/PR, bukan sekadar laporan: sampel yang digabung membawa bisect, log crash, versi Node/DSH, dan langkah reproduksi persis (mis. #1247, #1249), dan PR-nya menyebut test script terkait (lane-exit, effort, combo-advance, standalone-client-regression).",
+    "Hormati trade-off yang dinyatakan di kode/komentar: PR #997 shuhuNB515 gagal digabung apa adanya (diperbaiki ulang di #1221) — pertahankan perilaku yang memang disengaja (mis. DSML opening penuh tetap dibuang) dan pisahkan perubahan agar mudah diambil core.",
+    "Bawa diagnosis akar masalah, bukan hanya gejala: bila akar masalahnya di luar repo (风控 upstream, gateway belum deploy), core cenderung menutup dengan klasifikasi/止损 (#1037/#1087) atau duplikat (#1176), bukan menggabungkan PR."
+  ],
+  "caveats": [
+    "Fallback: kesembilan label pemula berjumlah 0 setelah retry 403 terjadwal (abaikan 0 awal tanpa retry), sehingga sampel adalah 20 closed-overall terbaru, bukan kohort beginner — confidence low.",
+    "Skew waktu: ordering updated-desc didominasi sweep penutupan massal 2026-12-12 oleh Ebony-Vinyl; issue lama (#149, #433, #979-#983) tertutup serentak lewat PR bulk, bukan pola onboarding terkini.",
+    "Core status sebagian disimpulkan dari perilaku (Ebony-Vinyl OWNER/merger; zixin947 berulang kali menjadi merger dan penutup) karena authorAssociation zixin947 tidak selalu tersedia di payload yang dibaca.",
+    "Cross-repo/fork refs dieksklusi sebagai bukti: #149 mereferensikan Curvity/dsh-our-free-model-backup#622 dan #1249 mereferensikan commit fork BandieraRosa; hanya PR same-repo yang dinilai.",
+    "Tidak ada komentar klaim di seluruh sampel, sehingga successful_claims sengaja kosong sesuai aturan silent-PR-winner; kemenangan PR sunyi (Entelechy123, KunyQi, oiupoyt) dicatat di narrative, bukan sebagai klaim.",
+    "Quote pada failed_claims adalah judul PR verbatim (bukan komentar klaim) dan diberi label eksplisit pada outcome; tidak ada kutipan yang dibuat-buat."
+  ]
+}

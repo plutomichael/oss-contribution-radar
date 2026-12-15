@@ -1,0 +1,96 @@
+{
+  "version": 4,
+  "repo": "ZhuLinsen/daily_stock_analysis",
+  "sample_scope": "Search API per-label closed (good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=403 exhausted retries lalu retry paced=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0), union labelled=0 <8 sehingga fallback newest 20 closed overall (total_count=901, updated desc). Repo punya label 'good first issue' dan 'help wanted' tetapi closed count 0. Dibaca per issue: semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED/labelled, assignees saat ini, dan semua PR cross-referenced (author, merged/merged_by, title/body). Rentang created 2026-07-23..2026-12-11, closed 2026-12-06..2026-12-13. 0 ASSIGNED/UNASSIGNED events di 20 issue.",
+  "sampled_issue_numbers": [
+    2732,
+    2789,
+    2719,
+    2717,
+    2812,
+    2811,
+    2420,
+    2071,
+    2796,
+    2795,
+    2790,
+    2760,
+    2776,
+    2767,
+    2761,
+    2781,
+    2773,
+    2771,
+    2774,
+    2779
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominannya bukan klaim-beginner yang di-assign, melainkan jalur PR-langsung tanpa assignment sama sekali: di 20 issue sampel tidak ada satu pun event ASSIGNED/UNASSIGNED dan assignees selalu kosong. Sebanyak 11 issue dibuat ZhuLinsen sendiri dan ditutup PR-nya sendiri yang di-merge sendiri (mis. #2760/PR2763, #2776/PR2778, #2767/PR2769, #2812/PR2814) — itu pekerjaan core, bukan cohort newcomer, dan dikeluarkan dari klaim sukses. Untuk issue pelapor eksternal (#2732 Bowen-Xue-ac2, #2717 nurlanmnn, #2719 SeveNOlogy7, #2790 haveae, #2795/#2796 dreamsmaner), gate sebenarnya adalah reimplementasi core: PR eksternal yang meng-claim Fixes #N ditutup tanpa merge (#2733, #2718, #2737) lalu ZhuLinsen me-merge PR pengganti berbasis main terbaru yang memakai ulang ide/test dan mengkredit penulis asal (#2827, #2806, #2792, #2799/#2798). Satu-satunya rantai claim→PR-sendiri→merge eksternal yang bersih adalah SeveNOlogy7 di #2071: ia mengklaim arah ringan sesuai komentar penutup maintainer di PR #2431, mengirim PR #2744, dan PR itu di-merge ZhuLinsen; PR #2431-nya yang besar mutunya ditutup tanpa merge hingga ia mempersempit scope. Kegagalan lain: dua PR Kanada untuk #2420 (#2469 xxiaoxiong dan #2493 SeveNOlogy7) ditutup tanpa merge dan issue ditutup not_planned karena roadmap pasar inti dan tabrakan suffix .V; PR #2793 SeveNOlogy7 untuk #2789 masih open tanpa merge karena core me-merge PR pengganti #2821 yang mempertahankan commitnya. Bot dsa-openreview-bot memberi analisis di hampir semua issue dan github-actions memberi peringatan stale 7 hari, tetapi keduanya tidak meng-assign siapa pun.",
+  "how_take": {
+    "claim": "Tidak ada antrian klaim/assign. Newcomer menyatakan niat di komentar (mis. SeveNOlogy7 di #2071: '认领此 issue 的轻量方向...') atau langsung membuka PR dengan Fixes #N, lalu menunggu review. Sebagian besar PR eksternal tidak punya komentar klaim di issue; cross-reference PR pertama adalah sinyalnya. Klaim verbal tidak mengunci issue — #2420 punya dua PR pesaing (#2469, #2493) tanpa assign siapa pun.",
+    "assign": "Tidak ada assignment sama sekali di sampel: 0 event ASSIGNED/UNASSIGNED di 20 issue, assignees akhir selalu []. Tidak ada bot /assign, tidak ada penolakan assign eksplisit; mekanisme assign memang tidak dipakai. Issue owner ZhuLinsen langsung datang berpasangan dengan PR-nya sendiri dalam hitungan jam.",
+    "pr": "PR eksternal jarang di-merge apa adanya. Pola berulang: PR eksternal ditutup unmerged, lalu PR core ZhuLinsen di-merge dengan mengintegrasikan ulang untuk main terbaru, menggabungkan issue terkait, dan mengkredit penulis asal di body (#2827 untuk #2732, #2806 untuk #2717+#2719, #2821 mempertahankan 3 commit SeveNOlogy7 dari #2793). Pengecualian sukses: PR #2744 SeveNOlogy7 di-merge langsung oleh ZhuLinsen setelah scope dipersempit ke satu baris ringkas sesuai arahan maintainer pasca-#2431.",
+    "close": "Issue ditutup oleh ZhuLinsen (OWNER), biasanya bersamaan/sesudah PR core pengganti di-merge, bukan oleh PR eksternal yang ter-link. Tutup berarti resolved hanya bila ada PR core yang di-merge; #2420 ditutup not_planned dengan alasan roadmap, #2811 ditutup setelah pelapor mengakui urutan itu memang by-design. Bot stale github-actions hanya memberi peringatan 7 hari; di sampel ia tidak tercatat menutup issue."
+  },
+  "successful_claims": [
+    {
+      "author_login": "SeveNOlogy7",
+      "quote": "认领此 issue 的轻量方向：按维护者在 #2431 关闭评论中的意见，在现有报告区附带**一行极简共识摘要条**——仅展示多/空/中性观点分布（计数）+ 共识度与简要分歧提示",
+      "issue_number": 2071,
+      "issue_url": "https://github.com/ZhuLinsen/daily_stock_analysis/issues/2071",
+      "pr_number": 2744,
+      "pr_url": "https://github.com/ZhuLinsen/daily_stock_analysis/pull/2744"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Bowen-Xue-ac2",
+      "quote": "Dividing by a nonpositive prior average volume could produce `Infinity` or a negative ratio.",
+      "issue_number": 2732,
+      "issue_url": "https://github.com/ZhuLinsen/daily_stock_analysis/issues/2732",
+      "outcome": "Reporter-fix (PR body #2733): PR ditutup tanpa merge; core me-merge PR pengganti #2827 yang mengintegrasikan ulang implementasi dan tesnya, lalu menutup issue. Bukan merge atas PR penulis sendiri."
+    },
+    {
+      "author_login": "nurlanmnn",
+      "quote": "I have a small fix with a test and can open a PR.",
+      "issue_number": 2717,
+      "issue_url": "https://github.com/ZhuLinsen/daily_stock_analysis/issues/2717",
+      "outcome": "Reporter-fix PR #2718 ditutup tanpa merge; issue ditutup oleh PR core gabungan #2806 (Fixes #2717 dan #2719) yang di-merge ZhuLinsen."
+    },
+    {
+      "author_login": "kolinabir",
+      "quote": "`GET /api/v1/stocks/{code}/history` returns `null` for the required `open`/`high`/`low` fields",
+      "issue_number": 2719,
+      "issue_url": "https://github.com/ZhuLinsen/daily_stock_analysis/issues/2719",
+      "outcome": "PR body #2737: PR ditutup tanpa merge; core me-merge #2806 yang menyelesaikan #2719, issue ditutup bersama #2717 oleh ZhuLinsen."
+    },
+    {
+      "author_login": "SeveNOlogy7",
+      "quote": "Closes #2420 — adds Canada (TSX/TSXV) market support end to end:",
+      "issue_number": 2420,
+      "issue_url": "https://github.com/ZhuLinsen/daily_stock_analysis/issues/2420",
+      "outcome": "PR body #2493: PR ditutup tanpa merge (juga PR pesaing #2469 xxiaoxiong); issue ditutup not_planned oleh ZhuLinsen dengan alasan tabrakan arsitektural suffix .V dan fokus roadmap pasar inti di AGENTS.md §0."
+    },
+    {
+      "author_login": "SeveNOlogy7",
+      "quote": "Closes #2789",
+      "issue_number": 2789,
+      "issue_url": "https://github.com/ZhuLinsen/daily_stock_analysis/issues/2789",
+      "outcome": "PR body #2793: PR masih open/tidak di-merge; core me-merge PR pengganti #2821 yang menyatakan mempertahankan 3 commit dan atribusi penulis dari #2793 lalu menutup issue owner-nya sendiri."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign/klaim terkunci — tidak ada mekanisme itu di repo ini (0 ASSIGNED di 20 issue): buka PR langsung dengan Fixes #N dan use cross-reference sebagai sinyal; komentar '认领' bersifat informatif, bukan reservasi (#2420 membuktikan dua PR bisa balapan bersamaan).",
+    "Ambil arah scope dari komentar penutup maintainer/bot OpenReview: di #2071 PR besar #2431 ditutup tanpa merge, lalu PR #2744 yang dipersempit menjadi satu baris consensus strip sesuai arahan maintainer justru di-merge — kecil dan sesuai arahan mengalahkan implementasi lengkap.",
+    "Sediakan reproduksi + regression test dalam PR (pola #2732/#2717/#2719): manfaat realistisnya adalah core mengintegrasikan ulang pekerjaanmu ke main terbaru dan mengkreditmu di body PR pengganti (#2827, #2806), bukan PR-mu sendiri yang ter-merge.",
+    "Baca AGENTS.md §0 / fokus roadmap pasar inti sebelum PR fitur pasar baru: PR Kanada #2469/#2493 untuk #2420 mati not_planned karena tabrakan suffix .V dengan kanonikalisasi ticker dan di luar fokus pasar inti, sesempurna apa pun implementasinya.",
+    "Balas peringatan stale github-actions (7 hari tanpa aktivitas) di issue/PR-mu: bot memberi janji auto-close 7 hari, dan thread yang diam berisiko ditutup tanpa penyelesaian."
+  ],
+  "caveats": [
+    "Fallback sample: union labelled=0 (label repo 'good first issue' dan 'help wanted' ada tetapi closed count 0; label 'easy' tidak ada di daftar label repo, search-nya 403 pada retry awal lalu 0 pada retry paced). Karena itu confidence medium dan sampel adalah 20 closed terbaru overall, bukan cohort beginner.",
+    "11 dari 20 issue adalah loop owner ZhuLinsen (author=merged_by=OWNER) yang dikeluarkan dari successful_claims; status core terverifikasi via author_association OWNER dan merged_by, bukan inferensi semata.",
+    "Kutipan failed_claims #2732/#2719/#2420/#2789 berasal dari body PR penulis (ditandai 'PR body' di outcome) karena tidak ada komentar klaim di issue; kutipan #2071 dari komentar issue dan #2717 dari body issue penulis.",
+    "Ordering updated desc mengutamakan issue yang baru saja ditutup core pada Desember 2026; perilaku historis sebelum gelombang merge Desember ini (dan label beginner yang mungkin sudah dibersihkan) tidak terwakili.",
+    "PR #2793 berstatus open saat fetch; outcome failed/superseded-nya bisa berubah bila kelak di-merge. Cross-reference ke issue #1964 di timeline #2071 adalah issue, bukan PR repo ini, dan dikeluarkan dari bukti PR."
+  ]
+}

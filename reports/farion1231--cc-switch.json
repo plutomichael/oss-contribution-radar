@@ -1,0 +1,66 @@
+{
+  "version": 4,
+  "repo": "farion1231/cc-switch",
+  "sample_scope": "Search API per-label (is:issue is:closed, updated desc, pace 2.2s, retry 403 dengan backoff): 'good first issue'=5 closed (#3265, #6935, #5841, #3481, #593), label lain ('good-first-issue','beginner-friendly','beginner','easy','easy pickings','first-timers-only','starter','help wanted')=0. Union berlabel=5 (<8) sehingga fallback ke 20 issue closed terbaru keseluruhan dari total_count=6301, sorted updated desc (per_page=100 first page). Sampel fallback closed_at 2026-11-02 s.d. 2026-12-15. Per issue dibaca SEMUA komentar (paginate), timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED (paginate), assignees saat ini+riwayat timeline, dan detail setiap PR cross-referenced di repo ini. Tidak ada event assigned/unassigned dan tidak ada assignee di sampel mana pun.",
+  "sampled_issue_numbers": [
+    10417,
+    10582,
+    9461,
+    7962,
+    10212,
+    10536,
+    10496,
+    10519,
+    10571,
+    10542,
+    10546,
+    10548,
+    10554,
+    10570,
+    10558,
+    9714,
+    10559,
+    10562,
+    10524,
+    10553
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di 20 issue closed terbaru ini BUKAN claim lalu assign: tidak ditemukan assign sama sekali (0 assignee, 0 event ASSIGNED/UNASSIGNED pada timeline semua sampel), dan klaim eksplisit 'please assign it to me' pada #10519 tidak dibalas dengan assignment maupun PR dari pengklaim, melainkan respons generik pemilik yang sedang menganalisis lalu issue ditutup oleh rilis v4.0.55. Alur yang terbukti adalah triase yang didominasi pemilik repo farion1231 (OWNER, penutup 14 dari 20 issue; allenxu09 2, funkpopo 1, reporter sendiri 3): pemilik meminta versi persis, OS, aplikasi terkait, langkah reproduksi, dan log yang sudah disensor pin (mis. #9461, #10558), menyatakan penyebabnya, lalu menulis 'sudah menyiapkan perbaikan, akan dirilis pada versi berikutnya' dan menutup banyak issue dalam satu batch rilis v4.0.55 pada 2026-12-14 sekitar pukul 14:37-14:38 UTC (#10519, #10571, #10542, #10546, #10548, #10554, #10570, #10558). Kontributor eksternal yang PR-nya merged umumnya adalah pemenang diam (silent PR winners) tanpa komentar klaim di issue: Can1017 #10526 untuk #10212 (merged oleh allenxu09) dan jsiu93 #10556 untuk #10496/#10559 (merged oleh farion1231) sama sekali tidak mengklaim di thread issue, sehingga tidak dicatat sebagai successful_claims. #10537 adalah reporter-fix (author issue Rain-Swift = author PR) dan bukan klaim eksternal. Ada juga PR eksternal yang gagal/stuck padahal issue-nya closed oleh perbaikan inti/rilis: haveqqq #10566 untuk #10542 closed tanpa merged, zhiwuyazhe-fjr #10222 closed tanpa merged untuk #9714, foorgange #10584 untuk #10417 masih open setelah issue ditutup sebagai sudah didukung, dan PR lama iSanae233 #9281 masih open padahal #10524 sudah ditutup via v4.0.54. Satu klaim ditarik secara eksplisit oleh Jackzigen pada #10559 setelah menemukan PR #10556 yang sudah mengimplementasikan perbaikan. Jadi gerbang nyatanya bukan klaim/assign, melainkan diagnosis pemilik untuk issue yang ditanganinya sendiri dan PR yang langsung dapat direview/merged tanpa pernah mengklaim issue.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang terbukti bekerja di sampel. Satu-satunya permintaan eksplisit, akhil9tiet pada #10519 ('I'd like to work on this — please assign it to me.'), tidak menghasilkan assignment atau PR dari pengklaim; pemilik hanya menjawab sedang menganalisis dan menutup issue lewat rilis. Jackzigen pada #10559 justru menarik klaimnya ('withdrawing my claim') setelah menemukan PR #10556 oleh jsiu93. Komentar investigasi Komikawayi yang menyatakan sedang menelusuri pada #7962 juga bukan klaim kepemilikan atas issue itu karena PR #8006-nya secara eksplisit untuk #7700/kasus terkait, bukan resolusi #7962.",
+    "assign": "Tidak ada assignment dalam bentuk apa pun di sampel: semua 20 issue berakhir tanpa assignee dan timeline tidak menunjukkan event ASSIGNED/UNASSIGNED, bot assign, maupun penolakan maintainer eksplisit. Penugasan bukan tahap dalam alur repo ini pada bukti yang dibaca; issue bergerak langsung dari laporan ke diagnosis pemilik atau ke PR eksternal yang muncul tanpa klaim.",
+    "pr": "PR-first dan sering diam: kontributor mengirim PR yang menautkan issue (Can1017 #10526 untuk #10212, jsiu93 #10556 untuk #10496, Rain-Swift #10537 sebagai reporter-fix untuk #10536) tanpa komentar klaim sebelumnya di issue, lalu di-merge oleh allenxu09/farion1231 yang bukan author PR. Body PR yang merged menonjolkan bagian 'Human Note / 本人说明', ringkasan teknis, dan validasi konkret (mis. pnpm typecheck dan rangkaian test pada #10526; cargo test pada #10537). Kegagalan lazimnya bukan unassign, melainkan PR eksternal closed tanpa merged atau dibiarkan open sementara issue selesai lewat perbaikan inti/rilis (#10566, #10222, #10584, #9281).",
+    "close": "Close didominasi pemilik/core: farion1231 menutup 14 issue, allenxu09 2 (bersamaan detik dengan merge PR eksternal #10526/#10537), funkpopo 1; tiga sisanya reporter menutup sendiri (#9714 oleh reporter setelah penjelasan, #10562 issue kosong '已撤回' oleh Fortytwoo, #10553 oleh Dspecial setelah menyadari itu bukan masalah CC Switch). 'Closed' sering berarti dijawab/di-dup/rilis batch, bukan PR pengklaim yang merged: pernyataan rilis v4.0.55 lalu close berurutan pada #10519/#10571/#10542/#10546/#10548/#10554/#10570/#10558, dan #10559 ditutup farion1231 sebagai duplikat #10496."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "akhil9tiet",
+      "quote": "I'd like to work on this — please assign it to me.",
+      "issue_number": 10519,
+      "issue_url": "https://github.com/farion1231/cc-switch/issues/10519",
+      "outcome": "Tidak di-assign dan tidak ada PR dari pengklaim yang ter-cross-reference; pemilik menjawab generik bahwa penyebab sedang dianalisis, lalu issue ditutup oleh farion1231 dengan pengumuman rilis v4.0.55. Klaim tanpa tindak lanjut assignment/PR."
+    },
+    {
+      "author_login": "Jackzigen",
+      "quote": "deferring to it as the fix and withdrawing my claim.",
+      "issue_number": 10559,
+      "issue_url": "https://github.com/farion1231/cc-switch/issues/10559",
+      "outcome": "Klaim ditarik sendiri setelah menemukan PR #10556 oleh jsiu93 yang sudah mengimplementasikan dukungan keychain gemini:antigravity-unified; ia hanya menyisakan bukti verifikasi independen. PR #10556 kemudian merged oleh farion1231 untuk #10496, dan #10559 ditutup pemilik sebagai duplikat #10496."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: pada sampel tidak ada assign, jadi kirim PR yang menautkan issue secara eksplisit (Fixes/Refs #nomor) alih-alih hanya meminta ditugaskan; permintaan assign akhil9tiet di #10519 tidak menghasilkan apa pun.",
+    "Isi laporan/PR dengan data yang berulang kali diminta pemilik sebelum diagnosis: versi CC Switch persis, OS, Related App, langkah reproduksi yang dapat diulang dalam satu frame/langkah, serta log teredaksi (mis. where.exe codex/codex --version pada #9461, query pragma read-only pada #10558).",
+    "Tulis body PR mengikuti pola PR yang merged di repo ini: bagian Human Note / 本人说明 dalam kata sendiri, Summary teknis yang menunjuk file/fungsi, Related Issue, dan Validation berupa perintah nyata yang benar-benar dijalankan (pnpm typecheck/build:renderer dan jumlah test untuk frontend, cargo test untuk Rust), seperti #10526 dan #10537.",
+    "Sebelum mengerjakan, cari PR yang sudah berjalan untuk gejala yang sama dan tarik klaim/komentar seandainya sudah ada implementasinya: preseden Jackzigen pada #10559 yang menarik klaim demi PR #10556 milik jsiu93, yang akhirnya merged.",
+    "Pantau thread sampai batch rilis: pemilik sering menutup banyak issue sekaligus dengan komentar 'sudah dirilis vX' (kluster v4.0.55, 2026-12-14), bahkan ketika PR eksternal terkait closed tanpa merged (#10566) atau masih open (#10584, #9281); setelah close, balas di thread bila masih ter-reproduksi pada versi baru daripada mengasumsikan PR Anda yang menyelesaikan issue."
+  ],
+  "caveats": [
+    "Confidence low untuk jalur newcomer/beginner: union berlabel beginner hanya 5 (semua 'good first issue': #3265, #6935, #5841, #3481, #593) sehingga dipakai fallback 20 closed terbaru keseluruhan; kelima issue berlabel itu TIDAK termasuk dalam sampel fallback dan tidak dibaca thread-nya, jadi laporan ini tidak membuktikan jalur khusus good-first-issue.",
+    "Skew sampel kuat akibat ordering updated desc dan batch close: banyak issue ditutup berurutan 2026-12-14 pada pengumuman v4.0.55, sementara issue lama #7962 terus dikomentari setelah closed_at-nya dan #10417 menerima komentar reporter setelah closed, sehingga sampel mencerminkan triase/rilis saat ini, bukan kohort newcomer yang stabil.",
+    "Status core disimpulkan secara perilaku dari author_association (OWNER/CONTRIBUTOR), merged_by, dan aktor penutup, karena endpoint collaborators mengembalikan 403 'Must have push access'; farion1231=OWNER jelas, sedangkan allenxu09/funkpopo diperlakukan sebagai core resolver/closer dari pola merge/close berdasar bukti tersebut.",
+    "PR cross-referenced yang nomornya di repo lain disaring berdasarkan html_url repo ini; cross-reference berupa issue (bukan PR) seperti #9850 pada #9461 tidak dihitung sebagai PR. PR yang hanya disebut dalam komentar dibaca bila ter-cross-reference, tetapi pemenang PR yang diam tidak diubah menjadi klaim.",
+    "Search API sempat dipacing/dibatasi rate-limit (403 dengan backoff) namun semua label pada akhirnya terverifikasi: 5 untuk 'good first issue' dan 0 untuk delapan label lain; angka 0 itu hasil retry yang berhasil, bukan kegagalan satu panggilan."
+  ]
+}

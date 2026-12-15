@@ -1,0 +1,75 @@
+{
+  "version": 4,
+  "repo": "d3/d3",
+  "sample_scope": "Search API per label (repo:d3/d3 is:issue is:closed, sort updated desc): good first issue=0, good-first-issue=0, beginner-friendly=0 (percobaan awal kena 403/secondary rate limit 5x retry habis, retry terpace terpisah kemudian mengonfirmasi 0), beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0. Union berlabel=0 (<8), sehingga fallback ke 20 issue closed terbaru secara keseluruhan (total_count=2243). Sampel dibaca penuh per issue: semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-referenced di repo ini. Issue tertua dalam sampel dibuat 2022-10-31 (#3597), terbaru 2026-11-03 (#4150).",
+  "sampled_issue_numbers": [4150, 4078, 4140, 4130, 4127, 4128, 3807, 3791, 4060, 4043, 3691, 3951, 4100, 4124, 4119, 4104, 4099, 3597, 4090, 4082],
+  "confidence": "low",
+  "narrative": "Pola dominannya bukan claim lalu assign, melainkan PR-first tanpa klaim dan tanpa assignment sama sekali. Dari 20 issue closed terbaru (fallback karena semua label beginner kosong), tidak ada satu pun peristiwa ASSIGNED/UNASSIGNED di timeline dan tidak ada assignee di issue mana pun; juga tidak ditemukan komentar klaim sukarelawan. Kontributor eksternal langsung membuka PR yang terhubung ke issue — hukshh #4081 dan tanubhavk #4087 untuk #4078, diogoteles08 #3692 untuk #3691 (issue miliknya sendiri), Vansh0204 #4101 untuk #4100, Khyati-Kapil #4088 untuk #4043, serta Bitshifter-9 #4083 untuk #4082 — tetapi tidak satu pun PR eksternal itu yang digabung: #4081, #4087, #3692, #4101, dan #4083 closed tanpa merge, sedangkan #4088 masih open saat issue-nya sudah ditutup not_planned. Satu-satunya PR yang merged dalam sampel adalah PR4084 oleh Fil (MEMBER/core) yang menggantikan PR eksternal #4083, lalu digabung oleh mbostock (MEMBER) — itu pekerjaan core, bukan keberhasilan newcomer, sehingga successful_claims kosong secara jujur. Mayoritas issue lain ditutup core (mbostock/Fil) sebagai not_planned atau duplicate tanpa PR apa pun, termasuk sapuan massal mbostock pada 2026-05-30 yang menutup banyak issue lama sekaligus (#3791, #4060, #4043, #3691, #3951, #4100, #4124). Gerbang de facto-nya adalah kurasi maintainer pasca-PR: maintainer menilai PR satu per satu, curiga pada PR spam/AI-generated (Fil pada #4043 dan #4060), dan siap menutup issue tanpa mengadopsi PR eksternal atau membuat alternatif core sendiri.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang terlihat dalam sampel: nol komentar klaim, nol assign, nol bot /assign. Kontributor langsung membuka PR yang merujuk issue (mis. hukshh membuka PR #4081 untuk #4078 dan tanubhavk membuka PR #4087 untuk issue yang sama beberapa hari kemudian, tanpa ada yang mengklaim atau ditugaskan). Reporter-fix juga langsung berupa PR: diogoteles08 membuka PR #3692 untuk issue-nya sendiri #3691.",
+    "assign": "Assignment tidak dipraktikkan: tidak ada event ASSIGNED/UNASSIGNED dan tidak ada assignee pada 20 issue sampel, baik oleh manusia maupun bot. Tidak ada pula penolakan eksplisit terhadap assignment; tahap assign memang tidak ada di repo ini untuk issue-issue tersebut.",
+    "pr": "PR eksternal adalah pintu masuk satu-satunya, tetapi tingkat adopsi dalam sampel nol: PR #4081, #4087, #3692, #4101, dan #4083 ditutup tanpa merge, dan PR #4088 untuk #4043 masih open setelah issue-nya ditutup. Kegagalan #4082 bersifat substitusi core: PR eksternal #4083 oleh Bitshifter-9 tidak digabung, maintainer Fil membuat PR alternatif #4084 yang kemudian di-merge oleh mbostock. Komentar Fil pada #4043 (\"We are currently seeing AI-generated PRs and don't want to spend time considering them.\") dan #4060 (\"I'm sorry we are getting PR spammed.\") menunjukkan PR massal/AI dianggap beban kurasi, sehingga PR yang generik mudah dibiarkan tertutup tanpa merge.",
+    "close": "Penutupan dilakukan core (mbostock atau Fil, author_association MEMBER): sebagai not_planned, duplicate, atau completed tanpa referensi PR yang merged. Menutup bukan berarti terselesaikan oleh PR eksternal — pada 2026-05-30 mbostock menyapu dan menutup banyak issue lama sekaligus sebagai not_planned, termasuk yang PR eksternalnya masih open (#4043) atau sudah closed-unmerged (#3691, #4100). Issue #4150 bahkan ditutup oleh reporternya sendiri (zaakiy) tanpa tindak lanjut maintainer."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "hukshh",
+      "quote": "This PR fixes #4078 by updating the deprecated `assert` syntax for import assertions to the new `with` syntax",
+      "issue_number": 4078,
+      "issue_url": "https://github.com/d3/d3/issues/4078",
+      "outcome": "Kutipan dari body PR #4081 (bukan komentar klaim di issue; tidak ada komentar klaim). PR #4081 closed tanpa merge; issue #4078 baru ditutup core (mbostock) pada 2026-11-03 tanpa PR eksternal yang digabung."
+    },
+    {
+      "author_login": "tanubhavk",
+      "quote": "Conservative tooling-only fix: avoid using JSON import assertion syntax (`assert { type: \"json\" }`) in build/config files by reading `package.json` through `fs`",
+      "issue_number": 4078,
+      "issue_url": "https://github.com/d3/d3/issues/4078",
+      "outcome": "Kutipan dari body PR #4087, PR kedua untuk issue yang sama tanpa koordinasi assign (balapan PR senyap). PR #4087 closed tanpa merge."
+    },
+    {
+      "author_login": "Khyati-Kapil",
+      "quote": "This PR fixes #4043.",
+      "issue_number": 4043,
+      "issue_url": "https://github.com/d3/d3/issues/4043",
+      "outcome": "Kutipan dari body PR #4088. PR #4088 masih open (stuck) saat issue #4043 ditutup mbostock sebagai not_planned pada 2026-05-30; tidak pernah digabung."
+    },
+    {
+      "author_login": "diogoteles08",
+      "quote": "I've created the SECURITY.md file following a GitHub's template",
+      "issue_number": 3691,
+      "issue_url": "https://github.com/d3/d3/issues/3691",
+      "outcome": "Kutipan dari body PR #3692. Ini reporter-fix (author issue = author PR) untuk #3691; PR #3692 closed tanpa merge dan issue ditutup mbostock sebagai not_planned pada 2026-05-30."
+    },
+    {
+      "author_login": "Vansh0204",
+      "quote": "Upgraded `commander` from the EOL version `7.2.0` to `12.1.0` using Yarn resolutions.",
+      "issue_number": 4100,
+      "issue_url": "https://github.com/d3/d3/issues/4100",
+      "outcome": "Kutipan dari body PR #4101. PR #4101 closed tanpa merge; mbostock menjelaskan commander adalah dependensi transitif d3-dsv, lalu menutup issue sebagai not_planned pada 2026-05-30."
+    },
+    {
+      "author_login": "Bitshifter-9",
+      "quote": "Yes, there are actual cases in the documentation that the original regex failed to handle correctly:",
+      "issue_number": 4082,
+      "issue_url": "https://github.com/d3/d3/issues/4082",
+      "outcome": "Komentar di issue #4082 (reporter-fix: author issue = author PR #4083). PR #4083 closed tanpa merge; maintainer Fil membuat PR alternatif #4084 yang di-merge mbostock, lalu Fil menutup issue #4082. PR eksternal tersubstitusi perbaikan core."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign atau mengklaim di komentar: dalam sampel tidak ada assign sama sekali, jadi langsung kirim PR kecil yang terhubung eksplisit (mis. Fixes #N) ke issue-nya.",
+    "Buktikan PR-nya manual dan spesifik, bukan PR massal/AI: maintainer Fil secara eksplisit menolak PR yang dicurigai AI-generated atau spam (#4043, #4060); sebutkan kasus nyata di codebase/docs yang gagal, seperti yang diminta Fil berulang kali pada #4082 sebelum akhirnya core membuat alternatif sendiri.",
+    "Periksa apakah perbaikannya milik sub-repo d3 (d3-format, d3-dsv, d3-geo, dst.), karena d3/d3 adalah repo meta/umbrella: #4090 ditutup sebagai duplikat issue d3-format, dan #4100 ternyata soal dependensi transitif d3-dsv, sehingga PR di repo yang salah hanya akan ditutup.",
+    "Hindari menghabiskan usaha pada pertanyaan rilis, CVE, dan permintaan fitur besar: dalam sampel itu semua ditutup core sebagai not_planned/duplicate tanpa PR (#4127, #4130, #4140, #4099, #4128), termasuk sapuan massal mbostock 2026-05-30.",
+    "Siap digantikan patch maintainer: tunjukkan bukti reproduksi yang bisa dipakai ulang dalam PR, karena respons maintainer dalam sampel adalah mengambil alih dan mengadopsi versi core (#4084 menggantikan #4083), bukan menggabungkan PR eksternal apa adanya."
+  ],
+  "caveats": [
+    "Sampel fallback: semua label beginner yang dicari berjumlah 0 untuk issue closed, sehingga 20 issue terbaru secara keseluruhan dipakai dan confidence rendah; ini bukan kohort issue newcomer yang berlabel.",
+    "Urutan updated desc memasukkan issue lama yang ter-necrobump atau tersapu massal (dibuat 2022-10-31 sampai 2026-11-03; banyak ditutup sekaligus 2026-05-30), bukan issue segar.",
+    "Label beginner-friendly awalnya menghabiskan 5 retry 403 (secondary rate limit) lalu terkonfirmasi 0 pada retry terpace terpisah; delapan label lain langsung 0.",
+    "Cross-reference lintas repo pada #4043 dikecualikan sebagai bukti PR d3/d3: WebKit/JetStream PR #124 dan d3/d3-format PR #146; hanya PR di bawah d3/d3 yang dinilai.",
+    "Status core (mbostock, Fil sebagai MEMBER) disimpulkan dari author_association pada issue/komentar/PR dalam data yang diambil, bukan dari endpoint collaborators terpisah.",
+    "Sampel didominasi pertanyaan non-kode (jadwal rilis, CVE, \"apakah D3 mati\") yang ditutup core tanpa PR; ketiadaan successful_claims mencerminkan sampel ini, bukan bukti bahwa tidak ada PR eksternal yang pernah digabung di d3/d3 di luar sampel.",
+    "Kutipan failed_claims untuk hukshh, tanubhavk, Khyati-Kapil, diogoteles08, dan Vansh0204 berasal dari body PR mereka (dinyatakan dalam outcome masing-masing), karena mereka tidak meninggalkan komentar klaim di issue; kutipan Bitshifter-9 berasal dari komentarnya di issue."
+  ]
+}

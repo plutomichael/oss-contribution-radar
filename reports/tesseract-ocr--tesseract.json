@@ -1,0 +1,68 @@
+{
+  "version": 4,
+  "repo": "tesseract-ocr/tesseract",
+  "sample_scope": "Search API per label (closed, updated desc, pace 2.2s, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0 (setelah retry 403), easy pickings=0, first-timers-only=0, starter=0, help wanted=4; union berlabel=4 (<8) sehingga fallback ke 20 issue closed terbaru overall (total closed=2362), updated 2026-11-15 s.d. 2026-12-09, tetapi isi thread jauh lebih lama (2018-2026). Daftar label repo diverifikasi: tidak ada label beginner selain 'help wanted' (ada label teknis: layout analysis, Undefined Behaviour, PDF, dll). Per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR tesseract-ocr yang di-cross-reference (3685,3851,4423,4528,4636,4720,4724,4732,4742,4753,4764,4766,4776).",
+  "sampled_issue_numbers": [
+    3760,
+    4775,
+    4717,
+    4333,
+    4747,
+    4504,
+    1601,
+    1351,
+    4663,
+    4718,
+    2109,
+    4370,
+    3670,
+    3596,
+    4112,
+    4672,
+    4624,
+    4610,
+    4552,
+    3673
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominannya adalah PR-first tanpa claim dan tanpa assignment: pada 20 issue contoh tidak ada satu pun event ASSIGNED/UNASSIGNED di timeline dan semua issue kosong assignee, termasuk issue yang selesai lewat PR eksternal. Pemula yang menang di sampel tidak pernah menulis komentar klaim — eyupcanakman mengirim PR #4528 yang merged oleh stweil untuk #4112, mvanhorn mengirim PR #4636 untuk #4552, dan vjgroup memperbaiki issue-nya sendiri lewat PR #4776 untuk #4775 — ketiganya silent PR winner/reporter-fix, bukan successful_claims karena tidak ada klaim verbal. Sebaliknya banyak issue lama ditutup core sendiri: stweil (MEMBER) self-merge PR #4720 untuk #3596/#3670/#4370, #4724 untuk #2109, #4732 untuk #4718, dan #4753 untuk #3760 (sebagian besar berbantuan Claude Fable 5.2 atas nama stweil), lalu menutup issue pada detik yang sama. Gerbang nyatanya bukan antrean klaim, melainkan reproducer dan bukti uji: pada #3760 stweil berulang menahan fix sampai ada gambar pemicu, dan pada #4717 PR eksternal mvanhorn #4766 ditutup unmerged lalu digantikan fix core #4742 yang di-merge stweil sendiri. Maintainer yang aktif menriage adalah stweil (MEMBER) dan amitdo (COLLABORATOR); penutupan tanpa fix juga ada, misalnya #4672 ditolak, #4747 salah proyek, dan #4333 ditutup karena fix ada di Leptonica hulu, bukan di repo ini.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang dipakai di sampel: tidak ditemukan komentar 'saya kerjakan' yang diikuti assignment atau PR sendiri dari pengklaim eksternal. Menulis niat saja tidak menghasilkan apa-apa — guidovranken pada #1351 berniat membuat PR, tetapi kode fuzzer-nya masuk lewat google/oss-fuzz dan commit-nya dipakai ulang core (stweil) di PR #2350, bukan PR merged atas namanya di repo ini. Jalur yang terbukti adalah langsung mengirim PR (dengan Fixes #N di body bila relevan).",
+    "assign": "Assignment praktis tidak ada: 0 event ASSIGNED/UNASSIGNED dan 0 assignee pada 20 issue sampel, tidak ada bot assign (/assign) yang terlihat. Maintainer (stweil, amitdo) menriage, melabeli, meminta reproducer/retest versi terbaru, tetapi tidak menugaskan issue ke kontributor eksternal di thread-thread ini. Label 'help wanted' hanya ada 4 issue closed di seluruh repo dan bukan jalur masuk pemula yang hidup.",
+    "pr": "PR-first dan sering menjadi balapan dengan core. PR eksternal yang merged: #4528 (eyupcanakman→#4112), #4636 (mvanhorn→#4552), #4776 (vjgroup, reporter-fix→#4775), semuanya merged oleh stweil. PR eksternal #4766 (mvanhorn→#4717) ditutup unmerged dan digantikan PR core #4742 (stweil self-merge) untuk akar masalah yang sama; body #4766 sendiri mengakui make check/test-nya tidak bisa dijalankan di environment-nya. PR core self-merge mendominasi penutupan layout-analysis baru-baru ini (#4720, #4724, #4732, #4753).",
+    "close": "Issue hampir selalu ditutup manusia core setelah fix masuk: stweil menutup #3760, #4775, #4717, #4333, #4718, #2109, #4370, #3670, #3596, #4112, #4552 — sering pada detik yang sama dengan merge PR yang me-’Fixes’ issue itu. amtido/COLLABORATOR menutup #4747 (salah proyek), #4672 (ditolak), #3673 (thread rencana). Reporter menutup sendiri #4504. Tidak ditemukan penutupan massal stale-bot di sampel; ’closed’ tidak selalu berarti fixed (ada ditolak, duplikat seperti #1601, salah proyek, dan menunggu rilis Leptonica hulu untuk #4333)."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "mvanhorn",
+      "quote": "`AddBox` expands the partition's bounding box but leaves its median limits at their constructor values.",
+      "issue_number": 4717,
+      "issue_url": "https://github.com/tesseract-ocr/tesseract/issues/4717",
+      "outcome": "PR-first tanpa claim/assign: PR #4766 yang diumumkannya di komentar ini ditutup unmerged; issue diselesaikan PR core #4742 (stweil, self-merge) yang merged 2026-12-09, lalu #4717 ditutup stweil."
+    },
+    {
+      "author_login": "guidovranken",
+      "quote": "I'll make a PR within a few hours.",
+      "issue_number": 1351,
+      "issue_url": "https://github.com/tesseract-ocr/tesseract/issues/1351",
+      "outcome": "Niat membuat PR tidak menjadi PR merged atas namanya di repo ini: fuzzer masuk lewat google/oss-fuzz #2210, lalu stweil memakai ulang commit-nya di PR tesseract #2350; issue ditutup stweil 2019-03-08."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu claim/assign (tidak ada assignment di sampel): langsung kirim PR mandiri dengan 'Fixes #N' di body, karena pemenang eksternal (#4528, #4636, reporter-fix #4776) semuanya silent PR-first yang di-merge stweil.",
+    "Sertakan reproducer sesederhana mungkin: gambar pemicu minimal atau sanitizer report lengkap. Pada #3760 fix ditahan bertahun-tahun karena tidak ada gambar pemicu ('provide an image which triggers this division by zero'), dan pada #4333 diskusi berhenti di workaround //tmp.",
+    "Jalankan dan laporkan uji yang benar-benar jalan (make check/unit test terkait, build CMake vs Autotools, versi Leptonica/platform): PR #4766 yang kalah mengakui make check-nya tidak jalan, sedangkan #4776 (build terhadap leptonica 1.80 di RHEL) dan #4636 (langkah CI macOS tervalidasi) di-merge.",
+    "Untuk perubahan layout analysis, ukur dampaknya (default PSM, halaman uji/corpus) seperti PR core #4720/#4724; maintainer sensitif regresi OCR dan siap mengganti PR eksternal dengan fix core sendiri bila bukti regresi lemah.",
+    "Harapkan core mengambil alih/menggantikan PR eksternal untuk bug layout yang sulit: tetap responsif, rebase, dan jangan anggap komentar teknis di issue sebagai reservasi pengerjaan."
+  ],
+  "caveats": [
+    "Fallback: union berlabel hanya 4 ('help wanted'; label beginner lain=0 dan daftar label repo memang tidak punya label beginner), jadi sampel adalah 20 closed overall terbaru berdasarkan updated — bukan kohort beginner, confidence diturunkan.",
+    "Skew sampel: urutan updated desc menarik batch penutupan Nov-Des 2026 atas issue lama (2018-2024, mis. #1601, #1351, #2109, #3670, #3673), termasuk fix core self-merge berbantuan Claude atas nama stweil; pola ini adalah keadaan terkini repo, bukan riwayat pemula.",
+    "Label timing: beberapa label diterapkan retroaktif (mis. #4624/#4610 dilabeli amitdo 2026-11-20 setelah lama closed; #4672 dilabeli setelah penolakan) sehingga label bukan bukti status beginner saat issue hidup.",
+    "Cross-repo refs dikecualikan sebagai bukti repo ini: azurelinux PR 20611, guardian/giant PR 724, leptonica issue 594/PR 896, google/oss-fuzz PR 2210; PR tesseract yang hanya di-mention tanpa cross-ref tetap diverifikasi lewat fetch PR langsung.",
+    "Status core disimpulkan dari author_association (MEMBER: stweil; COLLABORATOR: amitdo) dan pola merged_by=author pada PR core; tidak ada event assigned pada sampel sehingga tidak ada rotasi assignee yang teramati.",
+    "PR 3851 (stweil) masih open dan PR 4764 tidak merged — keduanya cross-ref bukan resolver issue sampel; tidak dihitung sebagai kegagalan eksternal.",
+    "Tidak ditemukan penutupan stale-bot di 20 issue ini; pola bot-sweep di luar sampel tidak dinilai."
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "version": 4,
+  "repo": "torvalds/linux",
+  "sample_scope": "Search API per label beginner (closed, updated desc, per_page=20, pacing 2.2s, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0 (setelah 2x403 secondary rate-limit dicoba ulang berhasil 0), starter=0, help wanted=0. Union labelled=0 (<8), sehingga fallback newest 20 closed overall dicoba: Search total_count=0. Verifikasi repo: GET /repos/torvalds/linux has_issues=false, Labels API hanya 1 label ['dependencies'], GET /issues?state=all halaman pertama 0 item, GET /pulls?state=all 404 Not Found. Tidak ada issue yang bisa dibaca komentar/timeline/PR-nya karena populasi issue/PR GitHub repo ini kosong/nonaktif.",
+  "sampled_issue_numbers": [],
+  "confidence": "high untuk temuan tidak adanya jalur take-issue GitHub di repo ini (has_issues=false, semua label pemula 0, fallback closed overall 0, pulls 404 diverifikasi langsung via API); low/tidak berlaku untuk generalisasi pola klaim newcomer karena tidak ada satu pun issue/PR eksternal di GitHub yang bisa dibaca.",
+  "narrative": "Pola dominan di torvalds/linux bukan claim, assign, maupun PR race, melainkan ketiadaan total fitur GitHub untuk issue dan pull request: repo adalah mirror GitHub yang read-only untuk tujuan kontribusi, dengan has_issues=false pada metadata repo, hanya satu label 'dependencies', dan seluruh pencarian closed issue berlabel pemula maupun fallback closed overall menghasilkan total_count=0. Endpoint pulls mengembalikan 404, sehingga tidak ada rantai claim->assign->PR->merge/close yang dapat dibaca semantik dari komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, atau detail PR cross-reference mana pun. Karena itu successful_claims dan failed_claims kosong secara jujur: tidak ada klaim sukses, klaim gagal, PR stuck, reporter-fix, bot closure, maupun core self-merge yang teramati di GitHub, bukan karena pola-pola itu tidak pernah terjadi di proyek kernel secara umum, melainkan karena kanal GitHub repo ini memang tidak dipakai untuk menerima issue/PR. Setiap kesimpulan tentang alur patch kernel di luar GitHub berada di luar cakupan bukti API yang diambil di sini dan tidak diklaim dari thread yang tidak ada.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim di GitHub repo ini: tidak ada issue yang bisa diklaim karena fitur Issues nonaktif (has_issues=false) dan Search API untuk semua label pemula closed menghasilkan 0. Mengomentari klaim di repo ini tidak memiliki target issue.",
+    "assign": "Tidak ada assignment di GitHub repo ini: tidak ada issue, tidak ada assignees, dan tidak ada event ASSIGNED/UNASSIGNED yang dapat diamati. Bot assign maupun penolakan assign oleh maintainer tidak teramati karena tidak ada populasi issue.",
+    "pr": "Tidak ada jalur pull request GitHub di repo ini: GET /repos/torvalds/linux/pulls?state=all mengembalikan 404, dan Search is:pr juga 0 pada verifikasi awal. Tidak ada PR eksternal, PR stuck, atau self-merge core yang dapat diklasifikasi dari GitHub repo ini karena endpoint PR tidak tersedia.",
+    "close": "Tidak ada penutupan issue di GitHub repo ini yang dapat diamati: fallback Search is:issue is:closed total_count=0 dan daftar issues state=all kosong. Close di sini bukan berarti resolved, bot-closed, atau maintainer-closed; tidak ada event CLOSED di populasi kosong ini."
+  },
+  "successful_claims": [],
+  "failed_claims": [],
+  "steps": [
+    "Jangan cari atau klaim issue 'good first issue' di torvalds/linux di GitHub: fitur Issues nonaktif (has_issues=false) dan semua label pemula terverifikasi 0 hasil, satu-satunya label yang ada adalah 'dependencies'.",
+    "Jangan membuka pull request ke mirror GitHub ini sebagai jalur kontribusi: endpoint pulls repo mengembalikan 404, jadi PR GitHub bukan gerbang merge di repo ini.",
+    "Untuk kontribusi kernel, keluar dari alur GitHub torvalds/linux dan ikuti proses patch kernel upstream di luar GitHub (di luar bukti yang dibaca di sini); jangan menganggap komentar/assign/PR di mirror ini akan diproses sebagai take-issue."
+  ],
+  "caveats": [
+    "Sampel kosong terverifikasi, bukan kegagalan pencarian: label first-timers-only sempat 403 secondary rate-limit dua kali, dicoba ulang dengan backoff dan berhasil dengan total_count=0 seperti label pemula lain.",
+    "Validator skill standar (assert sampled_issue_numbers truthy) akan menandai file ini INVALID hanya karena daftar sampel kosong; angka kosong dipertahankan apa adanya sesuai evidence karena mengisi nomor issue apa pun berarti fabrikasi untuk repo dengan has_issues=false.",
+    "Alur kontribusi kernel yang sebenarnya di luar GitHub (daftar surat kernel, patchwork, maintainer subsystem) tidak diambil dan tidak dinilai di analisis ini karena tugas dibatasi pada fetch+read GitHub repo ini.",
+    "open_issues_count=3 pada metadata repo bertentangan dengan has_issues=false, issues list kosong, dan pulls 404; angka metadata itu tidak dipakai sebagai bukti keberadaan issue/PR karena semua endpoint isi mengembalikan kosong/404."
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "version": 4,
+  "repo": "redis/redis",
+  "sample_scope": "Fallback, bukan kohort beginner: Search API per label tertutup (is:issue is:closed, updated desc, per_page 30, pace 2.2s + retry 403) untuk good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0 (setelah retry 403), easy pickings=0, first-timers-only=0 (setelah retry 403), starter=0, help wanted=0; union berlabel=0 (<8) sehingga dipakai 20 issue closed terbaru overall (total_count 4885, updated 2026-11-27 s.d. 2026-12-15). Daftar label repo memang tidak punya label persis itu; yang ada antara lain state:help-wanted, state:needs-coding, state-test-needed, REVIEW-AND-MERGE, safe-to-merge, yang terlewat oleh query label persis pada tugas. Untuk tiap issue dibaca semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-reference/ter-sebut di redis/redis (author, merged, merged_by, body/title).",
+  "sampled_issue_numbers": [
+    16377,
+    16028,
+    16186,
+    15474,
+    16442,
+    16265,
+    16435,
+    16424,
+    16324,
+    14782,
+    14178,
+    16306,
+    16309,
+    16263,
+    16302,
+    15514,
+    16145,
+    15515,
+    15599,
+    16380
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominannya bukan klaim lalu assign, melainkan PR-first tanpa assign: 18 dari 20 issue tidak pernah punya assignee, dan tidak ada ASSIGNED eksternal yang berujung pada PR merge milik pengklaim. Dua pengecualian assign (#16265, #16263) adalah sggeorgiev yang me-assign dirinya sendiri sebagai COLLABORATOR lalu me-merge PR-nya sendiri, jadi dikeluarkan sebagai core self-merge. Pemenang eksternal yang benar-benar merge hampir semuanya silent PR winners tanpa komentar klaim sama sekali — misalnya lazerg (#16442 lewat PR #16445, #16302 lewat PR #16305, dan pemenang lomba di #16186 lewat PR #16187), yxshee (#16309/PR #16374), dan wozhenbang2004 (#16306/PR #16366) — sehingga tidak ada rantai claim→assign→PR→merge eksternal yang terbukti untuk kolom successful_claims yang jujur kosong. Sebaliknya tiga klaim eksplisit yang ada semuanya gagal: Priyanshu1035 di #16324 dipindahkan maintainer ke RediSearch, jackeddisciple di #16028 kalah dari PR lama core ShooterIT #13689 yang di-merge sendiri, dan lavkushry di #16186 adalah komentar ganda dari agen AI OoCoder yang PR-nya tetap open setelah PR lain menang. Lomba PR juga nyata: di #16186 tiga PR (lazerg menang, reporter ushevchenko dan lavkushry tetap open) dan di #15599 empat PR eksternal ditutup unmerged sebelum PR vitahlin yang berbasis PR reporter #15598 akhirnya merge. Reporter-fix hanya terlihat jelas di #16377 (MadestARt reporter sekaligus penulis PR #16379 yang merge), itu pun tanpa komentar klaim. Banyak issue modul (RedisJSON, RediSearch, RedisCP) hanya ditutup maintainer dengan arahan pindah repo, dan sebagian issue lama ditutup massal pada 2026-11-27 oleh sundb setelah PR merge/backport yang sudah ada berbulan-bulan sebelumnya.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim beginner yang berfungsi di sampel: hampir tidak ada yang berkomentar 'saya kerjakan' sebelum PR. Klaim eksplisit yang muncul tidak menghasilkan assign maupun kemenangan — Priyanshu1035 bertanya izin di #16324 lalu issue dipindahkan ke RediSearch, jackeddisciple menawarkan diri di #16028 lalu kalah oleh PR core lama, dan lavkushry memakai komentar agen AI OoCoder dua kali di #16186 lalu kalah lomba. Jalan masuk yang terbukti adalah langsung membuka PR 'Fixes #N', bukan menunggu klaim dijawab.",
+    "assign": "Assign praktis tidak ada untuk kontributor eksternal: 18/20 tanpa assignee dan tanpa event ASSIGNED. Satu-satunya ASSIGNED adalah self-assign core: sggeorgiev me-assign dirinya di #16265 dan #16263 lalu menjadi author sekaligus merger PR-nya sendiri. Tidak ada bot assign, tidak ada deadline/unassign untuk newcomer, dan tidak ada contoh maintainer meng-assign orang eksternal di sampel ini.",
+    "pr": "Perlombaan PR pertama yang dapat di-merge, dengan maintainer sebagai merger dominan (sundb dan ShooterIT berulang kali menjadi merged_by lalu menutup issue dalam hitungan detik). Bukti: #16186 (tiga PR atas issue sama, hanya lazerg yang base-nya sesuai yang merge), #15599 (tianrking, waterWang, baima365-web dan PR reporter semuanya closed unmerged sebelum PR vitahlin berbasis #15598 merge), #16028 (PR eksternal jackeddisciple tetap open sementara PR lama ShooterIT #13689 di-merge oleh dirinya sendiri). Kasus #16435 menunjukkan PR eksternal bisa tertahan open karena fix disebut sudah masuk 8.12 lewat backport, bukan merge di unstable. Jangan menganggap PR terlama yang menang atau PR reporter otomatis menang.",
+    "close": "Penutupan mengikuti merger: sundb/ShooterIT biasanya menutup pada detik yang sama dengan merge (mis. #16377, #16442, #16186, #15599 'Closed via ...pull/15699'). Tapi 'closed' tidak selalu berarti resolved di repo ini: #16324, #16145, #15515 ditutup setelah maintainer menyuruh pindah ke repo modul (RediSearch/RedisJSON), #15514 untuk RedisCP yang dinyatakan bukan komunitas, #16435 ditutup dengan komentar backport 8.12 sementara PR terkait masih open, dan batch #15515/#16145/#15599/#16380 ditutup sundb pada 2026-11-27 berbulan-bulan setelah peristiwa penyelesaian. Ada juga reporter menutup sendiri (#16424 oleh imattas, #14782 oleh nantiferov setelah menunjuk PR core)."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "Priyanshu1035",
+      "quote": "Would it be okay if I take this up and submit a PR ?",
+      "issue_number": 16324,
+      "issue_url": "https://github.com/redis/redis/issues/16324",
+      "outcome": "Ditolak secara tidak langsung: sundb menjawab 'let's move this issue to https://github.com/RediSearch/RediSearch/issues, thx.' dan menutup issue di redis/redis pada hari yang sama; tidak ada assign, tidak ada PR merge di repo ini, tindak lanjut eksternal hanya berupa cross-reference ke RediSearch."
+    },
+    {
+      "author_login": "jackeddisciple",
+      "quote": "I’d be happy to work on this if it hasn’t been picked up internally yet.",
+      "issue_number": 16028,
+      "issue_url": "https://github.com/redis/redis/issues/16028",
+      "outcome": "Kalah oleh pekerjaan core yang sudah ada: pirate329 menunjuk PR ShooterIT #13689 yang masih open sejak 2024, PR jackeddisciple #16052 tetap open/unmerged, lalu ShooterIT me-merge PR-nya sendiri #13689 (self-merge, merged_by=ShooterIT) dan menutup issue — dikeluarkan dari successful claims sebagai core self-merge."
+    },
+    {
+      "author_login": "lavkushry",
+      "quote": "and will propose a fix if it fits the project's contribution guidelines.",
+      "issue_number": 16186,
+      "issue_url": "https://github.com/redis/redis/issues/16186",
+      "outcome": "Komentar 'looking into' diposting dua kali identik oleh agen AI OoCoder (footer agen pada kedua komentar); PR #16213 tetap open dan kalah lomba dari PR lazerg #16187 yang di-merge sundb, yang kemudian menutup issue. PR reporter ushevchenko #16199 juga tetap open."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu slot klaim/assign: di sampel tidak ada assign untuk eksternal, jadi buka PR langsung dengan body 'Fixes #N' (pola pemenang lazerg/yxshee/wozhenbang2004) — komentar 'boleh saya kerjakan?' di #16324 dan #16028 tidak menghasilkan assign apa pun.",
+    "Sebelum membuka PR, baca timeline CROSS_REFERENCED issue itu: di #16186 ada tiga PR bersaing dan di #15599 empat PR ditutup unmerged; PR duplikat yang datang belakangan tanpa base yang lebih baik dibuang maintainer tanpa komentar.",
+    "Periksa PR dormant core yang sudah ada sebelum menulis PR baru: di #16028 ShooterIT akhirnya me-merge PR lamanya #13689 sendiri daripada PR eksternal baru #16052, jadi hidupkan/revitalkan PR lama yang relevan (atau sebutkan eksplisit) alih-alih membuat PR paralel yang akan kalah.",
+    "Pastikan issue memang milik redis/redis (core C server), bukan modul: maintainer sundb menutup #16324/#15515 ke RediSearch, #16145 ke RedisJSON, dan #15514 menyatakan RedisCP bukan proyek komunitas — PR modul yang dibuka di repo salah akan ditutup tanpa review.",
+    "Sertakan reproduksi dan bukti perilaku sebelum/sesudah di PR (pola PR pemenang menyertakan analisis akar-masalah dan, untuk #16186/#16028, uji pty/benchmark); di isu veterant seperti #14178 komentar reproduksi berbulan-bulan dari pelapor tetap tidak jadi PR eksternal yang merge.",
+    "Jika fix sudah disebut masuk rilis/backport (pola #16435: 'This fix was picked to 8.12'), jangan anggap PR unstable-mu akan di-merge — issue bisa ditutup dengan PR-mu masih open."
+  ],
+  "caveats": [
+    "Sampel fallback low-confidence: semua 9 label beginner pada tugas berjumlah 0 setelah retry 403 pada easy dan first-timers-only, sehingga 20 sampled issue adalah closed terbaru overall, bukan kohort beginner; label repo state:help-wanted/state:needs-coding ada tetapi tidak tertangkap query label persis, jadi kesimpulan hanya berlaku untuk pola live redis/redis, bukan skema label state:* yang tidak di-query per tugas.",
+    "Urutan updated desc memiringkan sampel: berisi batch penutupan 2026-11-27 oleh sundb atas issue lama (#15514, #15515, #15599, #16145, #16380) dan issue yang sudah dormant berbulan-bulan (#14178 sejak 2025-07-09, #14782), bukan issue yang baru dikerjakan saat itu.",
+    "Status core disimpulkan secara perilaku dari author_association (MEMBER/COLLABORATOR) plus pola author==merged_by/assigner/closer (sggeorgiev, ShooterIT, sundb, hristostaykov-del); endpoint collaborators tidak dipakai.",
+    "Cross-reference lintas repo dikeluarkan dari bukti pemenangan: RediSearch #12825/#8342, docker-library, dan repo lain yang disebut di timeline #16324/#14178/#14782 tidak dihitung sebagai PR redis/redis.",
+    "Dua nomor yang ter-mention di komentar (#16145 sebagai PR, #14404) memberi 404 saat diambil sebagai PR redis/redis, mengonfirmasi bahwa nomor dalam teks komentar tidak selalu PR di repo ini.",
+    "Tidak ada event UNASSIGNED, bot stale, atau deadline di sampel; absennya bukti itu adalah temuan terbatas sampel 20 issue, bukan bukti repo tidak pernah melakukannya di luar sampel."
+  ]
+}

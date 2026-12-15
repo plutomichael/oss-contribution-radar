@@ -1,0 +1,62 @@
+{
+  "version": 4,
+  "repo": "fatedier/frp",
+  "sample_scope": "Per-label Search API (repo:fatedier/frp is:issue is:closed, sort updated desc, per-label, 2.2s pace, 403 retry backoff): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=7, easy pickings=0, first-timers-only=0, starter=0, help wanted=11; union deduped=15 (>=8 so no fallback to closed-overall). Sampled all 15 union issues newest-updated, updated range 2025-07-20 back to 2016-10-14 (closes mostly 2016-2020). Per issue read: issue body/author/labels/assignees, all comments paginated, full timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED/referenced), and every cross-referenced/comment-mentioned PR (in-repo #3503, comment-mentioned #981; cross-repo ddns-go #590/#682 excluded).",
+  "sampled_issue_numbers": [
+    3162,
+    700,
+    2446,
+    2368,
+    129,
+    1814,
+    666,
+    970,
+    753,
+    959,
+    980,
+    557,
+    560,
+    530,
+    116
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di 15 issue berlabel pemula yang ditutup ini adalah tanpa klaim dan tanpa assignment: di seluruh timeline tidak ada satu pun event ASSIGNED/UNASSIGNED dan assignees selalu kosong, sehingga tidak ada ritual 'ambil issue' yang bisa diamati. Pemilik repo fatedier (OWNER) mendominasi triase, jawaban, commit langsung, dan penutupan; komentar khasnya justru mempersilakan PR langsung tanpa assign, misalnya pada #970 '可以直接提 PR fix。', pada #980 '文档问题可以直接提 PR 修改。', dan pada #959 menanyakan apakah pelapor mau menguji lalu '提个 PR fix？'. Dua tawaran bantuan eksternal yang ada tidak berujung PR eksternal: ningfdx di #3162 menawarkan bantuan pengembangan, tetapi sekitar dua bulan kemudian fatedier sendiri yang mendiagnosis penyebab yamux dan membuka PR #3503 'support wss between frpc and frps' yang ia merge sendiri sebelum menutup issue; streamone di #959 menyatakan bersedia membantu tetapi tidak menguasai Go, lalu fatedier memperbaiki lewat commit langsung. Satu-satunya PR eksternal yang tergabung adalah #981 untuk #980 (bighamx, 'fix typo', digabung fatedier di hari yang sama), tetapi tanpa komentar klaim apa pun dari bighamx di issue, sehingga ini adalah pemenang PR diam (silent PR winner), bukan klaim yang berhasil. Sebagian besar label 'help wanted'/'easy' ternyata bukan tugas kode yang jelas melainkan pertanyaan konfigurasi atau typo (#1814, #666, #560, #530, #970, #980) yang ditutup pelapor sendiri setelah terselesaikan secara lokal atau ditutup fatedier tanpa PR, dan beberapa issue ditutup fatedier tanpa penjelasan atau lewat commit langsung yang direferensikan timeline (#700, #557, #753, #959).",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang teramati. Di 15 timeline tidak ada event ASSIGNED dan tidak ada komentar klaim bergaya 'saya ambil'; dua tawaran terdekat adalah ningfdx di #3162 yang meminta arahan dan berkata bisa membantu mengembangkan, serta streamone di #959 yang berkata bersedia membantu tetapi tidak bisa Go. Keduanya tidak diikuti PR dari penawar dan tidak ada assign balasan dari maintainer. Yang diundang maintainer bukan klaim, melainkan PR langsung: #970, #980, #700, #959 semuanya diarahkan fatedier untuk langsung mengirim PR fix dengan perubahan seminimal mungkin.",
+    "assign": "Tidak ada assignment sama sekali dalam sampel: assignees kosong di semua issue dan timeline tidak memuat ASSIGNED/UNASSIGNED. Tidak ada bot assign, tidak ada deadline, tidak ada rotasi. Satu-satunya kolaborator selain OWNER adalah blizard863 (COLLABORATOR) pada #1814, dan ia pun hanya menjawab pertanyaan konfigurasi lalu menutup issue atas permintaan pelapor, tanpa mengassign siapa pun.",
+    "pr": "PR bukan hasil rantai klaim-assign. Issue yang selesai lewat kode umumnya diperbaiki fatedier lewat commit langsung yang direferensikan timeline (#700 commit 00b9ba9, #959 commit a1ac002/450e0b7) atau PR miliknya sendiri yang ia merge sendiri (#3162 via #3503, author==merged_by==fatedier, dikecualikan sebagai kerja inti). PR eksternal yang tergabung hanya #981 (bighamx) untuk typo README_zh.md pada #980, digabung fatedier tanpa komentar klaim sebelumnya. Syarat yang diucapkan maintainer eksplisit di #700: perubahan sesederhana mungkin, karena perubahan yang terlalu besar mungkin tidak dipertimbangkan untuk masuk ke proyek ini.",
+    "close": "Penutupan didominasi fatedier sendiri, kadang pada detik yang sama dengan merge PR miliknya (#3162/#3503) atau commit langsungnya (#700, #959), kadang tanpa komentar penjelas sama sekali (#2446, #2368, #530, #753 ditutup fatedier berbulan-bulan/tahun setelah komentar terakhir). 'Closed' tidak selalu berarti selesai lewat PR: #1814 ditutup blizard863 setelah pelapor menemukan portnya sendiri sudah terpakai dan meminta ditutup, #666 ditutup pelapor vinsec sendiri setelah masalah konfigurasinya dianggap selesai, dan #560 ditutup pelapor IoTServ sendiri setelah fatedier menjawab 'Thanks!'. Komentar setelah penutupan masih muncul bertahun-tahun kemudian (#700 sampai 2025, #3162 sampai 2025), jadi tanggal updated bukan tanggal penyelesaian."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "ningfdx",
+      "quote": "@fatedier 可否提供一下思路，是否需要再 frp/pkg/plugin/client/https2http.go:78 增加Transport以支持长连接？",
+      "issue_number": 3162,
+      "issue_url": "https://github.com/fatedier/frp/issues/3162",
+      "outcome": "Tawaran bantuan tidak berujung assign maupun PR eksternal; sekitar dua bulan kemudian fatedier mendiagnosis masalah yamux, membuka PR sendiri #3503, men-merge-nya sendiri, dan menutup issue (core took over, dikecualikan sebagai kerja inti)."
+    },
+    {
+      "author_login": "streamone",
+      "quote": "我很愿意帮忙，但是我不会go语言，否则就直接提PR了，抱歉...",
+      "issue_number": 959,
+      "issue_url": "https://github.com/fatedier/frp/issues/959",
+      "outcome": "Pelapor menyatakan bersedia membantu tetapi tidak menguasai Go sehingga tidak bisa mengirim PR seperti yang diundang fatedier; issue lalu diperbaiki fatedier lewat commit langsung (a1ac002/450e0b7) dan ditutup fatedier tanpa PR eksternal."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: dalam 15 issue sampel tidak pernah ada ASSIGNED, jadi langsung kirim PR fix kecil — persis undangan fatedier di #970 ('可以直接提 PR fix。'), #980, dan #959.",
+    "Jaga diff seminimal mungkin sesuai syarat eksplisit fatedier di #700: satu titik perubahan (contohnya satu callback/fix satu baris) jauh lebih mungkin diterima daripada perubahan menyentuh banyak call site; perubahan besar secara eksplisit bisa tidak dipertimbangkan.",
+    "Untuk label easy yang sebenarnya typo/komentar JSON/dokumentasi (#970 tag json di server_common.go:54, #980 README_zh.md, #560 msg.go:184), kirim PR typo satu file seperti pola #981 yang digabung di hari yang sama — jangan hanya berkomentar di issue.",
+    "Jangan berhenti pada tawaran 'saya bisa bantu' di komentar: ningfdx di #3162 menawarkan bantuan dengan menyebut frp/pkg/plugin/client/https2http.go:78, tetapi tanpa PR ia diambil alih core; sertakan diff/PR yang bisa diuji saat menawarkan bantuan dan sebut @fatedier dengan pendekatan konkretnya.",
+    "Sebelum mengklaim issue help wanted, verifikasi dulu apakah ini benar tugas kode: #1814 ternyata port sudah dipakai program lain, #666 ternyata konfigurasi VNC Viewer, dan #129/#116 dijawab maintainer 'tidak paham, riset sendiri' — issue seperti ini berakhir ditutup pelapor/maintainer tanpa PR.",
+    "Tautkan PR ke issue (Fixes #N seperti #3503) dan harapkan fatedier menggabungkan lalu menutup sendiri; commit langsung maintainer adalah akhir yang lazim di repo ini, bukan tanda penolakan."
+  ],
+  "caveats": [
+    "Sampel berlabel kecil dan tua: union hanya 15 issue (easy=7, help wanted=11, overlap 3); tidak ada label good first issue/beginner/starter sama sekali. Semua label dipanggil terpisah dengan pacing 2.2s; label good-first-issue, beginner, dan starter masing-masing sempat 403 dan pulih setelah retry backoff 10/20/30s dengan hasil 0, bukan retry yang habis.",
+    "Skew tanggal kuat: penutupan sampel terjadi 2016-2020 untuk 13 dari 15 issue, tetapi ordering updated-desc terdorong komentar necrobump bertahun-tahun setelah tutup (#700 dan #3162 masih berkomentar pada 2025) dan satu penutupan senyap 2023 (#2446, #2368). Pola ini menggambarkan praktik historis repo, belum tentu praktik maintainer saat ini.",
+    "Referensi lintas-repo dikeluarkan: timeline #700 memuat PR ddns-go #590/#682 dan issue v2ray-core/nps, yang bukan bukti alur take di frp; hanya PR in-repo #3503 (core) dan #981 (eksternal, tanpa klaim) yang relevan.",
+    "Status inti disimpulkan dari authorAssociation OWNER/COLLABORATOR pada komentar (fatedier=OWNER, blizard863=COLLABORATOR) dan pola author==merged_by pada #3503, bukan dari daftar kolaborator terpisah.",
+    "Tidak ditemukan klaim eksternal yang berhasil dalam sampel; successful_claims sengaja kosong. bighamx (#981) dicatat sebagai pemenang PR diam, bukan klaim, karena tidak ada komentar klaim darinya di #980."
+  ]
+}

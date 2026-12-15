@@ -1,0 +1,110 @@
+{
+  "version": 4,
+  "repo": "axios/axios",
+  "sample_scope": "Search API per label (closed, updated desc, pace 2.2s, retry 403 dengan backoff): 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0 (sempat 403 empat kali lalu berhasil 0), 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0; union berlabel=0 (<8) sehingga fallback ke 20 closed issue terbaru overall dari total_count=5042. Seluruh 20 issue dibaca penuh: semua komentar, timeline (ASSIGNED/CLOSED/CROSS_REFERENCED), assignees saat ini, dan setiap PR cross-referenced di repo axios/axios beserta author/merged/merged_by. Tanggal updated sampel 2026-10-27 sampai 2026-12-08, tetapi tanggal pembuatan issue membentang 2023-2026 karena issue lama yang ditutup massal pada 2026-10-27 ikut tersaring sebagai terbaru.",
+  "sampled_issue_numbers": [
+    11533,
+    11505,
+    11160,
+    11432,
+    11409,
+    11402,
+    6179,
+    11403,
+    11407,
+    7008,
+    11251,
+    11282,
+    11285,
+    5698,
+    6353,
+    6950,
+    6051,
+    11176,
+    5662,
+    5979
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel fallback ini adalah PR-first tanpa claim formal: tidak ada satu pun klaim eksternal yang berujung pada PR milik pengklaim sendiri yang merged, sehingga successful_claims kosong secara jujur. Issue yang selesai lewat fix eksternal justru dimenangkan penyerang PR senyap tanpa komentar klaim — Batianxieshen1 (#11534 untuk #11533, mengalahkan PR saingan strawhat0luffy #11540 yang closed unmerged), OMD-123 (#11237 untuk #11160 setelah dua PR-nya sendiri #11231 dan PR orang lain lazerg #11162/Noxtimo #11202 tersisih), PerryLink (#11436 untuk #11432 mengalahkan Narek-Khachikyan #11433), dan lazerg (#11178 untuk #11176 yang dibuka maintainer jasonsaayman sendiri) — semuanya di-merge oleh jasonsaayman. Klaim verbal yang ada (Piyush180 di #11160, Cyberhet dan Hahsmi55 di #11282, kishansinghifs1/Vijay431 di #6950, KrrishSR4/gurjeetsinghchatyal di #7008, Kanhaiyaji di #11251) tidak pernah berujung assign maupun merge miliknya sendiri. Assignment yang terlihat hanya self-assign maintainer jasonsaayman atas backlog lama (#5698, #6353, #6051, #5662, #5979 pada Agustus 2025), yang sebagian besar akhirnya ditutup pada 2026-10-27 tanpa PR sebagai bukan masalah axios lagi (bug Bun, bug MSW, reproduksi lokal maintainer berhasil) atau bukan kebutuhan. Penutupan oleh jasonsaayman mendominasi hampir semua issue dan sering terjadi dalam detik yang sama dengan komentar penutupnya, termasuk penolakan substantif: tiga PR saingan untuk #11505 semuanya closed unmerged karena maintainer menyatakan timeout >2^31-1 ms tidak akan diadopsi, lima PR untuk #11282 ditolak karena combineURLs adalah internal, dan PR #11286 untuk #11285 ditolak karena getUri sudah mencukupi. Reporter-fix juga muncul tetapi bukan klaim eksternal: aelmanaa membuka #11403 lalu me-merge PR-nya sendiri #11404 sebagai CONTRIBUTOR, dan Cyberhet membuka #11285 dengan PR #11286 yang ditolak. Dua merged PR lain adalah kerja core murni yang dikecualikan: jasonsaayman sendiri (#11410 untuk CVE follow-redirects #11409 dan #11411 untuk #11407, di mana PR eksternal lazerg #11408 yang setara justru closed unmerged).",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang berfungsi. Komentar seperti 'Can I take this issue?' (Cyberhet di #11282), 'Hi! I'd like to work on this issue.' (Piyush180 di #11160), dan 'Can I work on this ?' (kishansinghifs1 di #6950) muncul tetapi tidak pernah dibalas dengan assign dan tidak memberi hak apa pun; pemenang merge tidak punya komentar klaim sama sekali (Batianxieshen1 di #11533, PerryLink di #11432). Jalur nyatanya adalah langsung membuka PR yang menaut ke issue.",
+    "assign": "Assign bukan alat untuk kontributor eksternal di sampel ini. Satu-satunya event ASSIGNED adalah jasonsaayman menugaskan dirinya sendiri pada issue backlog lama (#5698, #6353, #6051, #5662, #5979, Agustus 2025), dan assign itu tidak menghasilkan PR eksternal — issue-issue itu kemudian ditutup maintainer pada 2026-10-27 tanpa fix. Tidak ada bot assign (/assign) dan tidak ada rotasi assignee eksternal yang teramati.",
+    "pr": "Perlombaan PR pertama yang dapat di-merge dan disetujui maintainer pada dasarnya yang menentukan. Beberapa issue menarik banyak PR paralel dengan isi hampir sama yang semuanya closed unmerged kecuali satu (#11160: #11162/#11202/#11231/#11233 bot lalu #11237 yang merged; #11282: lima PR semuanya ditolak; #11505: tiga PR semuanya ditolak). Pemenang umumnya memperbarui PR-nya sendiri beberapa kali (OMD-123 mengunggah banyak commit dan dua PR sebelum #11237 merged) dan di-merge oleh jasonsaayman; PR core yang setara (jasonsaayman #11411) dapat menggantikan PR eksternal yang sudah ada (lazerg #11408 closed unmerged). Bot cubic-dev-ai[bot]/playerzero-ai[bot] hanya muncul sebagai cross-reference/commit, bukan pengambil keputusan merge.",
+    "close": "Penutupan hampir selalu oleh maintainer jasonsaayman (MEMBER), sering pada detik yang sama dengan komentar penutupnya — termasuk saat PR merged (#11533, #11160, #11432, #11403) dan saat menolak (#11505 'we won't adopt this as part of axios', #11282, #11285). Closed karena itu tidak selalu berarti resolved: sapuan 2026-10-27 menutup issue lama sebagai bug runtime lain (#6950 Bun, #6051 MSW), tidak dapat direproduksi (#5662, #5979 menurut maintainer), atau bukan kebutuhan (#5698 adapter Electron tidak diperlukan). Tidak ditemukan penutupan massal oleh stale bot pada sampel ini."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "Piyush180",
+      "quote": "Hi! I'd like to work on this issue.",
+      "issue_number": 11160,
+      "issue_url": "https://github.com/axios/axios/issues/11160",
+      "outcome": "Tidak pernah di-assign; PR yang akhirnya merged adalah PR #11237 milik OMD-123, bukan miliknya, dan issue ditutup jasonsaayman pada 2026-11-10."
+    },
+    {
+      "author_login": "Cyberhet",
+      "quote": "Can I take this issue?",
+      "issue_number": 11282,
+      "issue_url": "https://github.com/axios/axios/issues/11282",
+      "outcome": "PR #11283 miliknya closed unmerged bersama empat PR lain (#11308, #11343, #11354, #11356); jasonsaayman menolak dengan alasan combineURLs adalah internal dan tidak boleh menjadi public API, issue ditutup tanpa fix."
+    },
+    {
+      "author_login": "Hahsmi55",
+      "quote": "@axios !! Please assign this issue to me , I would gladly sort it out as soon as possible",
+      "issue_number": 11282,
+      "issue_url": "https://github.com/axios/axios/issues/11282",
+      "outcome": "Tidak pernah di-assign dan tidak ada PR darinya di thread; issue ditutup maintainer tanpa fix pada 2026-10-27 dengan alasan yang sama."
+    },
+    {
+      "author_login": "kishansinghifs1",
+      "quote": "Can I work on this ?",
+      "issue_number": 6950,
+      "issue_url": "https://github.com/axios/axios/issues/6950",
+      "outcome": "Tidak di-assign, tidak ada PR darinya; issue ditutup jasonsaayman pada 2026-10-27 sebagai bug Bun yang sudah diperbaiki di Bun v1.4.x."
+    },
+    {
+      "author_login": "Vijay431",
+      "quote": "Can I work on this?",
+      "issue_number": 6950,
+      "issue_url": "https://github.com/axios/axios/issues/6950",
+      "outcome": "Tidak di-assign, tidak ada PR darinya; akhir yang sama seperti kishansinghifs1, issue ditutup maintainer sebagai bug Bun."
+    },
+    {
+      "author_login": "KrrishSR4",
+      "quote": "Can I take up this Issue",
+      "issue_number": 7008,
+      "issue_url": "https://github.com/axios/axios/issues/7008",
+      "outcome": "Tidak di-assign dan tidak ada PR darinya; satu-satunya PR di thread (#7121 milik riyap03) closed unmerged, issue lalu ditutup maintainer sebagai dugaan kontensi libuv threadpool."
+    },
+    {
+      "author_login": "gurjeetsinghchatyal",
+      "quote": "Hey is this issue still open? Can I work on it ?",
+      "issue_number": 7008,
+      "issue_url": "https://github.com/axios/axios/issues/7008",
+      "outcome": "Tidak di-assign, tidak ada PR darinya; issue ditutup maintainer beberapa bulan kemudian tanpa meminta PR."
+    },
+    {
+      "author_login": "Kanhaiyaji",
+      "quote": "wants to work on this",
+      "issue_number": 11251,
+      "issue_url": "https://github.com/axios/axios/issues/11251",
+      "outcome": "Tidak di-assign, tidak ada PR; jasonsaayman menutup issue dengan meminta reproduksi karena laporan awal tidak memuat reproduksi."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign: buka PR langsung yang menaut issue dengan Fixes/Closes #N; komentar 'Can I take this?' di repo ini tidak pernah menghasilkan assign atau hak pengerjaan dalam sampel (mis. #11282, #6950).",
+    "Sebelum menulis fix, cek timeline issue untuk PR pesaing yang sudah cross-referenced (pola balapan terlihat di #11533, #11160, #11432) dan buat PR yang berbeda secara substantif atau lebih lengkap (runtime + index.d.ts + index.d.cts + dokumentasi sekaligus, seperti pola PR pemenang #11436/#11404), bukan klon guard yang sama.",
+    "Hindari mengusulkan perluasan public API atas helper internal dan nilai ekstrem yang sudah ditolak maintainer: mengekspos combineURLs/isAbsoluteURL (#11285) dan mendukung timeout >2^31-1 ms (#11505) sama-sama ditutup tanpa merge, dengan alasan getUri sudah mencukupi dan 'set timeout: 0' untuk menunggu selamanya.",
+    "Sertakan reproduksi minimal yang dapat dijalankan di issue/PR; issue tanpa reproduksi (#11251) dan laporan dugaan runtime lain yang tidak dapat direproduksi maintainer (#5662, #5979) ditutup tanpa perbaikan, sering setelah bertahun-tahun.",
+    "Iterasikan satu PR lewat banyak commit/push sebelum maintainer meninjau daripada membuka PR duplikat baru — pemenang #11160 sampai lewat #11237 setelah #11231 miliknya sendiri tersisih; PR duplikat paralel atas fix yang sama berulang kali closed unmerged.",
+    "Harapkan adjudikasi dan penutupan sepenuhnya di tangan jasonsaayman (merge olehnya, komentar penutup dan close pada detik yang sama), jadi tujukan ringkasan PR ke keputusan substantif maintainer dan jangan anggap komentar klaim atau assign diri sendiri sebagai perlindungan dari PR core pengganti (contoh lazerg #11408 digantikan core #11411 pada #11407)."
+  ],
+  "caveats": [
+    "Semua label beginner bernilai 0 pada Search API (label 'beginner' sempat 403 empat kali dengan backoff lalu berhasil mengembalikan 0), sehingga sampel adalah fallback 20 closed overall — bukan kohort issue pemula dan confidence diturunkan menjadi medium.",
+    "Urutan updated desc menyaring issue lama yang diperbarui/ditutup massal pada 2026-10-27 oleh jasonsaayman (dibuka sejak 2023, mis. #5698/#5662/#5979), sehingga komposisi sampel miring ke penutupan sapuan, bukan issue baru.",
+    "Status core disimpulkan secara perilaku dari author_association MEMBER/COLLABORATOR serta pola merged_by/closed_by oleh jasonsaayman dan DigitalBrainJS; endpoint collaborators tidak dicek terpisah.",
+    "Cross-reference lintas repo dikecualikan sebagai bukti PR (mis. PR elastic/kibana pada #6179, PR deploygate pada #5662, PR rajnandan1/kener pada #11402) dan hanya dicatat sebagai konteks.",
+    "Tidak ada klaim eksternal yang memenuhi syarat successful_claims (klaim di komentar + PR miliknya sendiri yang merged, di luar reporter-fix dan core self-merge), sehingga daftar tersebut kosong secara sengaja; pemenang PR senyap diceritakan di narrative, bukan dihitung sebagai klaim.",
+    "Badan komentar yang mengandung referensi commit fork eksternal (mis. beberapa commit OMD-123 pada #11160) dibaca sebagai aktivitas iterasi PR, bukan sebagai PR terpisah."
+  ]
+}

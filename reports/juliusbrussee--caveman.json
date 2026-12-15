@@ -1,0 +1,94 @@
+{
+  "version": 4,
+  "repo": "JuliusBrussee/caveman",
+  "sample_scope": "Search API per label (repo:JuliusBrussee/caveman is:issue is:closed, sort updated desc, pace 2.2s, retry 403): 'good first issue'=3 (#8,#9,#10), 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0; union labelled=3 (<8) sehingga FALLBACK ke 20 closed overall terbaru by updated_at, dibaca penuh (semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees saat ini, dan PR cross-referenced termasuk PR yang hanya disebut di komentar). Tanggal sampel fallback kira-kira 2026-05-12 s.d. 2026-12-01 (updated_at); mayoritas ditutup massal 2026-11-23.",
+  "sampled_issue_numbers": [
+    68,
+    947,
+    570,
+    1567,
+    353,
+    1564,
+    1558,
+    1546,
+    1516,
+    1506,
+    1497,
+    1496,
+    1495,
+    1350,
+    1494,
+    1482,
+    1522,
+    1531,
+    1484,
+    1539
+  ],
+  "confidence": "low",
+  "narrative": "Di sampel fallback ini pola dominan bukan klaim melainkan PR-first tanpa assign: dari 20 issue tidak ada satu pun event ASSIGNED/UNASSIGNED di timeline dan tidak ada assignee, serta tidak ditemukan komentar klaim eksternal yang diikuti PR milik pengklaim sendiri yang ter-merge. Kontributor eksternal membuka PR langsung (mis. #100 untuk #68, #1344 untuk #570, #452 yang disebut di #353, #1542 untuk #1484, #1557 untuk #1539, #1524 untuk #1494, #1498 untuk #1482), tetapi PR-PR itu tertutup tanpa merge atau tetap open saat fetch, sedangkan fix-nya diadopsi/dicherry-pick maintainer ke PR triage raksasa milik JuliusBrussee (#1477 mengadopsi #1344, #1529 mengadopsi #1542/#1557/#1524) atau issue ditutup langsung oleh owner sebagai out-of-scope/sudah-fixed di main (#68, #353, #947, #1567). Sebanyak 18 dari 20 issue ditutup oleh JuliusBrussee sendiri, dan belasan issue bot agent-drift/canary (#1494-#1506, #1516, #1546, #1558, #1482) ditutup dalam batch detik-yang-sama pada 2026-11-23T05:09Z sesudah PR #1565 milik owner ter-merge, sehingga 'closed' di repo ini sering berarti 'sudah ditriage/disapu owner', bukan 'PR pengklaim ter-merge'. Tidak ada self-merge eksternal yang memenuhi syarat successful_claim dalam sampel, jadi daftar itu jujur kosong.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang terlihat: nol komentar 'saya kerjakan/assign me' dari eksternal di 20 thread, nol event timeline assigned. Orang langsung membuka PR yang mereferensikan issue (PR #100 'Fixes #68', PR #1542 'Fixes #1484', PR #1557 'Fixes #1539') atau sekadar berkomentar sudah submit PR (#353: alaa-alghazouli). Diamnya thread bukan penolakan — maintainer yang bergerak duluan lewat daily-triage.",
+    "assign": "Tidak ada assignment sama sekali dalam sampel: tidak ada assignee di issue mana pun dan tidak ada event ASSIGNED/UNASSIGNED. Tidak ada bot assign, tidak ada penolakan assign eksplisit; tahap ini praktis tidak ada, digantikan triage owner yang mengadopsi PR orang lain ke branch triage-nya sendiri.",
+    "pr": "PR eksternal jarang ter-merge sebagai PR-nya sendiri. Pola dominannya adopsi: owner cherry-pick/adopt commit kontributor ke PR daily-triage miliknya (#1529 mengadopsi #1542 anirudhqwerty dan #1557 DrSkyle; #1477 mengadopsi #1344 cyrus-za untuk #570; #1529 juga mengadopsi #1524 szsunyuan untuk #1494), lalu PR asal dibiarkan open atau closed unmerged. PR yang kalah total: #100 dan #380/#452 closed unmerged; #1596 (sandman-sh untuk #1567) masih open padahal issue sudah fixed di main oleh commit lain. Semua PR merged dalam sampel adalah self-merge/readme-consistency owner (JuliusBrussee author sekaligus merged_by) sehingga dikeluarkan dari hitungan newcomer.",
+    "close": "Owner menutup hampir semua issue sendiri (18/20; pengecualian reporter palprateek menutup #570 dan SlowFlo menutup #1567 setelah terkonfirmasi fixed). Khususnya belasan issue pada 2026-11-23T05:09Z ditutup berurutan dalam hitungan detik setelah PR #1565 ter-merge — close oleh karena itu sering berarti tersapu batch triage, bukan resolusi per-PR. Issue bot (agent-drift/canary dari github-actions[bot]) bahkan ditutup owner sambil menyatakan pin sengaja TIDAK dibump karena prasyarat AGENTS.md/attestasi lane CI belum terpenuhi (#1516, #1546, #1495)."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "ousamabenyounes",
+      "quote": "Adds a new `skills/caveman-translate/SKILL.md` skill that translates wenyan (Classical Chinese) and caveman-compressed output back into clear English",
+      "issue_number": 68,
+      "issue_url": "https://github.com/JuliusBrussee/caveman/issues/68",
+      "outcome": "Quote dari PR body #100 (bukan komentar issue). PR #100 closed tanpa merge; owner menutup #68 sebagai out of scope (translator hidup di luar caveman) sebulan kemudian. Tanpa klaim/assign."
+    },
+    {
+      "author_login": "alaa-alghazouli",
+      "quote": "I've submitted a PR that fixes the `caveman-shrink` MCP registration.",
+      "issue_number": 353,
+      "issue_url": "https://github.com/JuliusBrussee/caveman/issues/353",
+      "outcome": "Quote dari komentarnya di #353. PR #452 yang disebutkannya closed tanpa merge; owner menutup #353 sebagai fixed dengan perilaku proxy baru tanpa mengaitkan merge PR tersebut."
+    },
+    {
+      "author_login": "cyrus-za",
+      "quote": "Use Bun only when Node is absent, preserving the release pin, arguments and exit status.",
+      "issue_number": 570,
+      "issue_url": "https://github.com/JuliusBrussee/caveman/issues/570",
+      "outcome": "Quote dari PR body #1344. PR #1344 closed unmerged; fix diadopsi owner ke PR #1477 (JuliusBrussee, self-merged) dan shipped v4.1.0; reporter palprateek menutup #570. Bukan merge PR milik pengirim."
+    },
+    {
+      "author_login": "anirudhqwerty",
+      "quote": "Keep the generated OpenCode V1 adapter's project directory, hook map, session contexts and pending prompt/tool hints inside each factory invocation.",
+      "issue_number": 1484,
+      "issue_url": "https://github.com/JuliusBrussee/caveman/issues/1484",
+      "outcome": "Quote dari PR body #1542. PR #1542 masih open/unmerged saat fetch; owner menyatakan fixed di #1529 by adopting #1542, dan #1484 ditutup lewat batch PR #1565 milik owner."
+    },
+    {
+      "author_login": "DrSkyle",
+      "quote": "Registers the `experimental.idle` session hook in the OpenCode V2 plugin.",
+      "issue_number": 1539,
+      "issue_url": "https://github.com/JuliusBrussee/caveman/issues/1539",
+      "outcome": "Quote dari PR body #1557. PR #1557 masih open/unmerged saat fetch; owner cherry-pick commit-nya ke #1529 dan menutup #1539 lewat batch #1565."
+    },
+    {
+      "author_login": "sandman-sh",
+      "quote": "Use cavemanBinForHook(true) for Gemini on win32 to emit &-prefixed PowerShell form, space-safe.",
+      "issue_number": 1567,
+      "issue_url": "https://github.com/JuliusBrussee/caveman/issues/1567",
+      "outcome": "Quote dari PR body #1596. PR #1596 masih open/unmerged; issue sudah fixed di main sejak commit lain (34f6c45, v4.2.0) dan reporter SlowFlo menutup sendiri setelah upgrade."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign/klaim — tidak ada di repo ini pada sampel; langsung buka PR dengan 'Fixes #N' di body dan penjelasan root-cause seperti pola PR #1542/#1557.",
+    "Sertakan repro before/after yang bisa dijalankan (test yang gagal sebelum fix, lolos sesudahnya) dan Signed-off-by/DCO di setiap commit; PR #1518 menunjukkan owner menganggap trailer DCO yang hilang sebagai pelanggaran CONTRIBUTING meski kodenya benar.",
+    "Harapkan adopsi, bukan merge PR-mu sendiri: maintainer menyalin/cherry-pick commit seseorang ke PR daily-triage raksasanya (#1529, #1477) dengan authorship dipertahankan dan PR asalmu bisa tetap open/closed unmerged — pantau PR triage itu, jangan buka PR duplikat tandingan (ada aturan satu PR triage terbuka).",
+    "Verifikasi di host/schema upstream aslinya (mis. event/schema OpenCode V2, shell Windows/PowerShell, versi agent terbaru): triage owner berulang kali menunda karena premis host yang belum terkonfirmasi di kedua pihak (#1539).",
+    "Untuk issue agent-drift dari bot, jangan sekadar menaikkan pin: AGENTS.md mensyaratkan root test hijau dan attestasi 'verified_by' dari lane CI pinned-binary; probe lokal Node 22 oleh owner sendiri ditolak untuk #1495/#1496/#1497/#1516."
+  ],
+  "caveats": [
+    "SAMPEL FALLBACK: union berlabel beginner hanya 3 (#8,#9,#10 'good first issue'; label lain 0 setelah retry 403 dengan backoff) sehingga dipakai 20 closed overall terbaru — bukan kohort newcomer sejati, confidence rendah.",
+    "SKEW updated-desc + batch-close: belasan dari 20 issue adalah issue bot agent-drift/canary (github-actions[bot]) yang ditutup massal 2026-11-23T05:09Z via PR owner #1565, dan sisanya issue triage harian owner; sampel tidak segar dan didominasi jalur maintainer/bot.",
+    "Status core disimpulkan dari author_association OWNER/CONTRIBUTOR dari API serta perilaku (author==merged_by==JuliusBrussee, penutup hampir semua issue); endpoint collaborators tidak dicek terpisah.",
+    "Cross-reference lintas-repo pada timeline (mis. PR jerome-benoit/dotfiles #331 di #1539 dan issue anthropics/claude-code di #947) diverifikasi dari html_url dan dikeluarkan sebagai bukti repo ini; body PR cross-referenced dibaca terpotong 2000 karakter di fetch awal untuk PR pertama, tetapi status/author/merged_by diambil penuh dari endpoint pulls.",
+    "PR yang diadopsi (#1542,#1557,#1524,#1498,#1553,#1596) tercatat masih open pada saat fetch sehingga statusnya bisa berubah sesudahnya; klaim 'diadopsi' bersumber dari komentar owner di issue terkait, bukan dari merge PR asal."
+  ]
+}

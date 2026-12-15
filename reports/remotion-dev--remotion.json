@@ -1,0 +1,127 @@
+{
+  "version": 4,
+  "repo": "remotion-dev/remotion",
+  "sample_scope": "Search API per label (closed, updated desc, pace 2.2s): 'good first issue'=3, 'help wanted'=3, 7 label lain (good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter)=0; label repo hanya memuat 'good first issue' dan 'help wanted' dari daftar itu. Union berlabel=6 (<8) sehingga fallback ke 20 closed terbaru overall (total 4471, updated 2026-12-10..14). Keenam issue berlabel juga dibaca penuh (2021 untuk good first issue, 2026-03 untuk help wanted) sebagai konteks kohort pemula; sampled_issue_numbers memuat 20 fallback + 6 berlabel = 26. Per issue dibaca semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan semua PR cross-reference/ter-mention beserta author/merged/merged_by.",
+  "sampled_issue_numbers": [
+    239,
+    266,
+    294,
+    6778,
+    6783,
+    6911,
+    13345,
+    13514,
+    13623,
+    13626,
+    13897,
+    13898,
+    13905,
+    13959,
+    13960,
+    13965,
+    13992,
+    13993,
+    13999,
+    14005,
+    14007,
+    14010,
+    14018,
+    14019,
+    14028,
+    14032
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan pada sampel fallback terbaru (Desember 2026) adalah PR-first tanpa klaim formal: dari 20 issue, hampir semuanya ditutup JonnyBurger dan tidak ada assigned/unassigned eksternal; tidak ada komentar klaim sebelum PR pada kemenangan senyap seperti PR #14016 (rishabhknowss, #13897) dan PR #14023 (gaurav0107, #13960), yang keduanya di-merge JonnyBurger tanpa assign. Klaim komentar yang eksplisit justru kalah, misalnya saurabhbhoir456 pada #14019 yang PR #14024-nya tidak di-merge karena PR reporter NikhilDhaliya #14020 sudah lebih dulu ada dan di-merge. Balapan PR juga terlihat pada #14007: PR #14008 imeerkhurram ditutup tidak di-merge, sedangkan zyqorbusiness-lab berkomentar reproduksi lalu membuka #14014 yang di-merge. Banyak fallback adalah issue yang dibuat JonnyBurger sendiri atau fix oleh reporter/core (alec-watts, samohovets self-merge), sehingga dikecualikan dari successful_claims. Pada kohort berlabel lama, Tobijudah memang berkomentar lalu PR-nya di-merge (#239/#266/#294, 2021), dengan satu assign eksplisit pada #294, tetapi ketiga issue 'help wanted' 2026 diselesaikan JonnyBurger sendiri tanpa klaim eksternal. Jadi gate saat ini bukan assign, melainkan kecepatan dan kelayakan PR yang di-merge maintainer.",
+  "how_take": {
+    "claim": "Saat ini klaim komentar tidak mengunci issue dan tampaknya tidak diperlukan: kemenangan terbaru #13897 dan #13960 tidak punya komentar klaim sama sekali, hanya PR senyap. Klaim eksplisit saurabhbhoir456 di #14019 ('Hi, I would like to work on this issue if it is still available.') tetap kalah dari PR yang sudah ada. Format klaim yang benar-benar berlanjut ke merge hanya terlihat jelas pada kohort lama Tobijudah ('can hop on this' di #294; 'okay, thanks. On it now' di #266; 'Alright. On it' di #239) dan pada pengumuman reproduksi zyqorbusiness-lab beberapa menit sebelum PR #14014 di #14007.",
+    "assign": "Tidak ada assign eksternal pada 20 issue fallback terbaru; satu-satunya assign adalah samohovets meng-assign dirinya sendiri di #13992 lalu self-merge PR #14039 (core/self-merge, dikecualikan). Satu-satunya assign oleh maintainer kepada kontributor eksternal dalam sampel adalah historis: JonnyBurger meng-assign Tobijudah pada #294 tanggal 2021-04-21, dan PR #306-nya di-merge. Tidak terlihat bot assign, deadline, atau unassign dalam sampel.",
+    "pr": "PR adalah mekanisme sebenarnya: kontributor membuka PR yang merujuk issue (mis. Fixes/Closes #N) dan balapan dimenangkan PR yang di-merge JonnyBurger, bukan yang klaimnya duluan. Contoh kalah: PR #14008 di #14007, PR #14024 di #14019, PR #13550 di #13345, dan PR draft #13134 di #13626 semuanya ditutup tidak di-merge; PR #13510 di #13623 masih terbuka/stuck setelah core menutup issue lewat #13971. PR core/self-merge JonnyBurger dan samohovets dikecualikan dari klaim sukses eksternal.",
+    "close": "Penutupan hampir selalu dilakukan JonnyBurger segera setelah PR yang menang di-merge (atau setelah ia sendiri menyelesaikan issue), sehingga closed biasanya berarti resolved di sampel ini, bukan sweep bot/stale: tidak terlihat penutupan bot massal. Reporter-fix juga ditutup JonnyBurger setelah PR reporter di-merge (mis. alec-watts dan NikhilDhaliya). Pengecualian bermakna adalah #13345 yang ditutup JonnyBurger sebagai bug upstream Firefox tanpa merge PR kontributor."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Tobijudah",
+      "quote": "can hop on this",
+      "issue_number": 294,
+      "issue_url": "https://github.com/remotion-dev/remotion/issues/294",
+      "pr_number": 306,
+      "pr_url": "https://github.com/remotion-dev/remotion/pull/306"
+    },
+    {
+      "author_login": "Tobijudah",
+      "quote": "okay, thanks. On it now",
+      "issue_number": 266,
+      "issue_url": "https://github.com/remotion-dev/remotion/issues/266",
+      "pr_number": 281,
+      "pr_url": "https://github.com/remotion-dev/remotion/pull/281"
+    },
+    {
+      "author_login": "Tobijudah",
+      "quote": "Alright. On it",
+      "issue_number": 239,
+      "issue_url": "https://github.com/remotion-dev/remotion/issues/239",
+      "pr_number": 289,
+      "pr_url": "https://github.com/remotion-dev/remotion/pull/289"
+    },
+    {
+      "author_login": "zyqorbusiness-lab",
+      "quote": "I hit the same thing and reproduced it on current `main` (4.0.549 payload): `RenderMediaParams(out_name=OutNameInputObject(...))` serializes to",
+      "issue_number": 14007,
+      "issue_url": "https://github.com/remotion-dev/remotion/issues/14007",
+      "pr_number": 14014,
+      "pr_url": "https://github.com/remotion-dev/remotion/pull/14014"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "saurabhbhoir456",
+      "quote": "Hi, I would like to work on this issue if it is still available.",
+      "issue_number": 14019,
+      "issue_url": "https://github.com/remotion-dev/remotion/issues/14019",
+      "outcome": "Klaim beginner jelas, tetapi tidak mengunci issue: PR #14024 miliknya ditutup tidak di-merge, sementara PR #14020 dari reporter issue (NikhilDhaliya) yang sudah ada lebih dulu di-merge JonnyBurger."
+    },
+    {
+      "author_login": "imeerkhurram",
+      "quote": "`RenderMediaParams.serialize_params()` and `RenderStillParams.serialize_params()` put `self.out_name` into the payload as is.",
+      "issue_number": 14007,
+      "issue_url": "https://github.com/remotion-dev/remotion/issues/14007",
+      "outcome": "Quote dari body PR #14008 (bukan komentar issue): PR pertama untuk #14007 ini ditutup tidak di-merge dan kalah balapan dari PR #14014 zyqorbusiness-lab yang di-merge JonnyBurger. Tidak ada komentar klaim/assign di issue."
+    },
+    {
+      "author_login": "flipcyde101",
+      "quote": "Skip `AudioContext.getOutputTimestamp()` while waiting for Firefox audio to resume.",
+      "issue_number": 13345,
+      "issue_url": "https://github.com/remotion-dev/remotion/issues/13345",
+      "outcome": "Quote dari ringkasan body PR #13550: PR ditutup tidak di-merge; JonnyBurger menutup issue sebagai bug upstream Firefox dan merekomendasikan stack @remotion/media, bukan fix ini."
+    },
+    {
+      "author_login": "alec-watts",
+      "quote": "#13971 fixed the missing corner declarations reported in #13623.",
+      "issue_number": 13623,
+      "issue_url": "https://github.com/remotion-dev/remotion/issues/13623",
+      "outcome": "Quote dari body PR #13510 milik reporter issue: PR stuck masih terbuka dan tidak di-merge setelah JonnyBurger menutup #13623 lewat PR core #13971. Percobaan reporter-fix yang tertinggal di area @remotion/web-renderer."
+    },
+    {
+      "author_login": "alec-watts",
+      "quote": "Reproduction and evidence in #13626.",
+      "issue_number": 13626,
+      "issue_url": "https://github.com/remotion-dev/remotion/issues/13626",
+      "outcome": "Quote dari body PR #13134 milik reporter issue: PR draft itu ditutup tidak di-merge, lalu JonnyBurger menyelesaikan #13626 lewat PR core #13972."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign atau mengunci lewat komentar: cek cross-referenced PR yang sudah terbuka pada issue, lalu kirim PR Fixes #N yang bisa di-merge secepatnya; klaim saurabhbhoir456 di #14019 kalah hanya karena PR #14020 sudah ada lebih dulu.",
+    "Buka dengan reproduksi konkret dan hasil tes pada issue/PR seperti zyqorbusiness-lab di #14007 (payload sebelum/sesudah dan pytest packages/lambda-python), bukan sekadar menyatakan ingin mengerjakan.",
+    "Untuk issue Studio yang dibuat JonnyBurger dengan screenshot/repro spesifik (mis. #13897, #13960), implementasikan langsung dari body issue; kedua kemenangan senyap itu di-merge tanpa percakapan klaim.",
+    "Hindari menumpuk PR di area yang sedang aktif dikerjakan core/reporter berat seperti @remotion/media dan @remotion/web-renderer sebelum memeriksa PR terbuka: PR draft alec-watts #13134 ditutup dan digantikan PR core #13972, sedangkan #13510 masih stuck terbuka.",
+    "Jika PR-mu adalah satu-satunya yang merujuk issue, tautkan dengan Fixes/Closes #N dan bukti tes; maintainer JonnyBurger yang men-merge PR eksternal lalu menutup issue-nya, jadi PR yang rapi dan terverifikasi lebih menentukan daripada komentar klaim."
+  ],
+  "caveats": [
+    "Sampel fallback 20 closed terbaru didominasi issue Desember 2026 yang dibuat/dikerjakan core (JonnyBurger, samohovets self-merge) dan reporter-fix berulang (alec-watts), sehingga bukan kohort pemula yang bersih; confidence diturunkan ke medium.",
+    "Kohort berlabel hanya 6 (<8) dan bersifat historis: 3 'good first issue' dari 2021 (Tobijudah) dan 3 'help wanted' Maret 2026 yang semuanya diselesaikan JonnyBurger sendiri; praktik 2021 tidak otomatis berlaku sekarang.",
+    "Label 'beginner' dan 'help wanted' sempat terkena 403 sekunder saat Search dan di-retry dengan backoff; daftar label repo mengonfirmasi hanya 'good first issue' dan 'help wanted' yang ada dari daftar yang dicari, jadi label lain yang dilaporkan 0 memang tidak terdaftar di repo.",
+    "Status core disimpulkan secara perilaku dari authorAssociation MEMBER JonnyBurger dan pola merged_by/self-merge (samohovets), bukan dari endpoint collaborators.",
+    "Satu cross-reference pada #14018 menunjuk PR #4 di fork felixpy (luar repo) dan dikecualikan sebagai falsely-numbered/foreign ref; PR yang dihitung untuk #14018 adalah #14022 di repo ini.",
+    "Beberapa quote failed_claims berasal dari body PR (ditandai di outcome), bukan komentar issue, karena penulisnya tidak pernah berkomentar klaim di issue; semua quote diverifikasi sebagai substring verbatim dari data mentah yang diambil."
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "version": 4,
+  "repo": "doocs/advanced-java",
+  "sample_scope": "Per-label Search API (repo:doocs/advanced-java is:issue is:closed, updated desc, per-label dipisah, jeda 2.2s + retry 403): 'good first issue' 0, 'good-first-issue' 0, 'beginner-friendly' 0, 'beginner' 0, 'easy' 0, 'easy pickings' 0, 'first-timers-only' 0, 'starter' 0, 'help wanted' 1 (#287). Union berlabel = 1 (<8) sehingga fallback ke 20 issue closed terbaru secara keseluruhan (total closed 152). Daftar label repo diverifikasi: hanya 'good first issue' dan 'help wanted' yang ada dari daftar query. Dibaca penuh per issue: semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED/LABELED, assignees, dan URL/hasil semua PR cross-referenced (hanya #329 yang punya PR). Tanggal sampel updated: 2021-02-13 s.d. 2026-11-21.",
+  "sampled_issue_numbers": [363, 362, 361, 356, 329, 323, 274, 287, 298, 61, 276, 301, 318, 212, 295, 293, 288, 282, 278, 281],
+  "confidence": "medium-low",
+  "narrative": "Pola dominan di sampel fallback ini bukan klaim-terassign-PR, melainkan repo dokumentasi berbahasa Mandarin di mana issue hampir tidak pernah di-assign: dari 20 issue, tidak ada satu pun ASSIGNED/UNASSIGNED event dan tidak ada assignee di semua thread, termasuk satu-satunya issue berlabel pemula yang tertutup (#287 'Translation', label 'help wanted' sejak 2023-10-09). Di #287 dua orang menawarkan bantuan ('Can I help on this?' pada 2024-02-01 dan 'Puedo ayudar' pada 2024-09-08) tetapi tidak ada balasan maintainer, tidak ada assignment, dan tidak ada PR; issue ditutup core yang sama, yanglbme, pada 2025-04-13 tanpa penyelesaian yang terlihat di thread. Satu-satunya rantai perbaikan substantif adalah #329: pelapor nhatquang0672 menyatakan kesediaan ('I'm willing to do that...') dan maintainer chenqimiao (MEMBER) menyambutnya serta mengizinkan penulisan Inggris yang diterjemahkan via GoogleTranslate/ChatGPT dengan pemeriksaan akhir maintainer, namun pelapor tidak pernah mengirim PR dan tidak pernah di-assign. Empat bulan kemudian Senrian (CONTRIBUTOR) yang tidak pernah berkomentar/klaim di issue mengirim PR #332 yang di-merge yanglbme, lalu PR duplikatnya #338 ditutup tanpa merge dan PR #339 yang mirip di-merge; Senrian adalah silent PR winner, bukan klaim yang terverifikasi, sehingga tidak dimasukkan ke successful_claims. Issue #61 adalah thread rekrutmen raksasa oleh maintainer yanglbme (403 komentar, 2019-2025) berisi permintaan bergabung ke organisasi yang dibalas undangan, bukan klaim untuk mengerjakan issue tertentu dan tanpa PR terkait. Sisanya adalah konten diskusi/pertanyaan dokumentasi yang ditutup core tanpa PR (#323, #298, #276, #301, #282, #281, #212), spam/iklan yang ditutup core (#363, #362, #361, #356, #274, #318), atau sampah berstatus not_planned (#295, #293, #288). Banyak komentar awal adalah auto-reply email QQ dari pengguna yang tidak terkait penyelesaian, dan penutupan massal 2025-04-13 oleh yanglbme menutup thread lama tanpa PR. Jadi gerbang nyatanya adalah PR dokumentasi yang langsung dikirim (bukan assignment), dengan merge oleh maintainer core, sedangkan klaim komentar semata tidak terbukti membawa hasil apa pun di sampel ini.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang berfungsi terlihat: komentar kesediaan bersifat samar dan tidak ditindaklanjuti. Contoh: itsIshwor 'Can I help on this?' dan RobertoHerrera694 'Puedo ayudar' di #287 tidak dibalas dan tidak berujung PR; pelapor #329 nhatquang0672 'I'm willing to do that, but we don't have EN version for this repo. Can we use GoogleTranslate for this case?' disambut maintainer chenqimiao, tetapi ia sendiri tidak mengirim PR. Thread #61 yang ramai adalah permintaan undangan organisasi yang dibalas yanglbme, bukan klaim pengerjaan issue.",
+    "assign": "Tidak ada assignment sama sekali di 20 issue sampel: nol event ASSIGNED/UNASSIGNED dan daftar assignees kosong di semua issue, termasuk #287 dan #329 yang ada komentar kesediaannya. Tidak ditemukan bot assign, perintah /assign, rotasi, atau penolakan eksplisit assignment; assignment tampaknya bukan bagian dari alur repo ini.",
+    "pr": "Penyelesaian hanya lewat PR dokumentasi yang dikirim langsung tanpa klaim/assign: di #329, Senrian mengirim #332 ('修复 Issue #329', di-merge yanglbme 2026-03-30), kemudian #338 (duplikat berbahasa Mandarin, ditutup tanpa merge 2026-04-17) dan #339 (versi Inggris 'fix #329', di-merge yanglbme 2026-04-17). Artinya PR manual pertama yang masuk akal menang; membuka PR duplikat berurutan membuang satu PR. Core juga langsung memperbaiki sendiri tanpa PR eksternal, misalnya #281 ditutup yanglbme dengan commit langsung ('已更新，谢谢反馈').",
+    "close": "Issue ditutup hampir selalu oleh core (terutama yanglbme), bukan otomatis oleh merge: penutupan massal 2025-04-13 dari yanglbme menutup #287, #298, #276, #301, #318 tanpa PR; spam (#363/#362/#361/#356/#274) dan not_planned (#295/#293/#288) juga ditutup core/pelapor. Di #329 issue ditutup yanglbme pada detik yang sama setelah PR #339 di-merge, tetapi di sebagian besar sampel 'closed' berarti dibersihkan/didiskusikan selesai, bukan ter-resolve oleh PR pemula."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "itsIshwor",
+      "quote": "Can I help on this?",
+      "issue_number": 287,
+      "issue_url": "https://github.com/doocs/advanced-java/issues/287",
+      "outcome": "Klaim samar tanpa balasan maintainer, tanpa assignment dan tanpa PR; issue 'help wanted' ditutup yanglbme pada 2025-04-13, lebih dari setahun kemudian, tanpa penyelesaian di thread."
+    },
+    {
+      "author_login": "RobertoHerrera694",
+      "quote": "Puedo ayudar",
+      "issue_number": 287,
+      "issue_url": "https://github.com/doocs/advanced-java/issues/287",
+      "outcome": "Klaim kedua di issue yang sama juga tanpa balasan, tanpa assignment dan tanpa PR; ditutup bersama issue oleh yanglbme pada 2025-04-13."
+    },
+    {
+      "author_login": "nhatquang0672",
+      "quote": "I'm willing to do that, but we don't have EN version for this repo. Can we use GoogleTranslate for this case?",
+      "issue_number": 329,
+      "issue_url": "https://github.com/doocs/advanced-java/issues/329",
+      "outcome": "Pelapor (bukan pengklaim eksternal) disambut maintainer chenqimiao dan diizinkan menulis Inggris lalu menerjemahkan, tetapi tidak pernah di-assign dan tidak mengirim PR; perbaikan dikerjakan orang lain, Senrian, lewat PR #332 dan #339 empat bulan kemudian."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: di seluruh sampel tidak ada satu pun event ASSIGNED, jadi langsung kerjakan dan kirim PR dokumentasi yang menautkan issue (pola yang terbukti: judul/body 'fix #329' / '修复 Issue #329' seperti PR Senrian #332/#339).",
+    "Komentar kesediaan saja tidak cukup dan tidak pernah berujung PR di sampel (#287 dua klaim menggantung); bila berkomentar, pasangkan dengan tautan PR pada hari yang sama, atau lewati komentar klaim dan langsung membuka PR.",
+    "Untuk pelapor berbahasa Inggris, maintainer chenqimiao di #329 secara eksplisit mengizinkan menulis dalam bahasa Inggris lalu menerjemahkan dengan GoogleTranslate/ChatGPT karena maintainer akan memeriksa terjemahan akhir — tawarkan itu secara spesifik, bukan sekadar 'can I help'.",
+    "Ubah PR yang ada ketimbang membuka PR duplikat: Senrian kehilangan PR #338 (ditutup tanpa merge) setelah #332 ter-merge, lalu harus mengirim ulang sebagai #339; perbarui satu PR yang sama agar tidak kalah dari PR-nya sendiri.",
+    "Fokus pada perbaikan dokumentasi satu berkas yang sempit (mis. menandai mode RabbitMQ usang di #329) dan harapkan merge manual oleh yanglbme; jangan mengandalkan label 'good first issue'/'help wanted' — tidak ada issue tertutup berlabel 'good first issue' dan satu-satunya 'help wanted' tertutup (#287) tidak menghasilkan PR sama sekali.",
+    "Abaikan thread rekrutmen #61 dan komentar auto-reply email QQ yang memenuhi banyak issue: keduanya bukan jalur pengerjaan issue, dan penutupan massal core (mis. 2025-04-13) dapat menutup issue lama tanpa PR kapan saja."
+  ],
+  "caveats": [
+    "Fallback: union berlabel hanya 1 issue (#287, 'help wanted'); label lain dari daftar query tidak ada di repo (label repo yang relevan hanya 'good first issue' dan 'help wanted'), sehingga 20 issue terbaru secara keseluruhan dipakai dan confidence diturunkan. Label 'help wanted' pada #287 terpasang sejak 2023-10-09, jauh sebelum penutupan 2025-04-13.",
+    "Sampel fallback sangat miring ke sampah/diskusi: berisi issue spam bertitik/emoticon (#363, #362, #361, #356), iklan rekrutmen (#318), hack-account (#274), not_planned (#295, #293, #288), dan diskusi tanpa PR; hanya #329 yang punya PR cross-referenced eksternal, sehingga kesimpulan tentang klaim pemula bertumpu pada basis bukti yang tipis.",
+    "Urutan updated desc memunculkan thread lama yang terkena necrobump/penutupan massal 2025-04-13 oleh yanglbme (mis. #61 dibuat 2019 dengan 403 komentar, #212 dibuat 2021); sampel bukan kohort issue pemula yang segar.",
+    "Status core disimpulkan dari author_association (MEMBER) dan perilaku merge/close (yanglbme, chenqimiao); endpoint kolaborator tidak dipakai untuk memverifikasi keanggotaan secara terpisah.",
+    "Komentar auto-reply email (QQ) dari pengguna seperti xiaopan1916, lujocom, onions1111 muncul berulang dan bukan klaim; dibaca semantik sebagai noise, bukan kegagalan klaim. Cross-references di #61 adalah issue lain (bukan PR) sehingga tidak dihitung sebagai jalur PR.",
+    "Beberapa label pada #61 ('good first issue', 'help wanted' terpasang 2019-04) tidak lagi tampil di label issue saat ini (hanya 'enhancement'); timeline tidak menunjukkan event unlabeled, jadi perlakuan label historis pada thread rekrutmen itu tidak dijadikan bukti kohort pemula."
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "version": 4,
+  "repo": "pbakaus/impeccable",
+  "sample_scope": "Search API per label (closed, updated desc, 2.2s pacing, 403 retry): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0 (403 retries), easy=0, easy pickings=0, first-timers-only=0, starter=0 (403 retries), help wanted=0. Union labelled=0 (<8), so fallback: newest 20 closed issues overall by updated desc. Sampled: [2003,2177,1746,2057,2073,1994,985,1783,1898,1022,1176,1287,1888,1939,1937,1936,2087,1900,2137,2143]. Per issue read all comments, ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED timeline, assignees, and cross-referenced PR author/merged/merged_by/body.",
+  "sampled_issue_numbers": [2003, 2177, 1746, 2057, 2073, 1994, 985, 1783, 1898, 1022, 1176, 1287, 1888, 1939, 1937, 1936, 2087, 1900, 2137, 2143],
+  "confidence": "low",
+  "narrative": "Pola dominan di sampel fallback 20 closed terbaru adalah perbaikan langsung oleh core, bukan jalur newcomer: mayoritas issue (mis. #2177, #2057, #2073, #1939, #1937, #2137, #2143) tanpa komentar claim dan tanpa assignee, lalu PR karya pbakaus (OWNER) di-merge oleh pbakaus sendiri dan issue ditutup pada detik yang sama. Jalur eksternal yang terbukti adalah issue-first dengan approval maintainer sebelum PR: template PR menegaskan repo issue-first, non-core harus menautkan issue yang di-approve maintainer, dan PR tak diminta bisa ditutup tanpa review. Claim di komentar tidak menghasilkan assignment: hanya 2 dari 20 issue punya event ASSIGNED (#1176 ke pelapornya madsiberian oleh abdulwahabone, dan #1888 ke core abdulwahabone). Satu-satunya rantai claim eksternal sampai PR sendiri yang ter-merge adalah Ethereal49 di #1022 (PR #1185, merged_by pbakaus). Upaya eksternal lain umumnya kalah oleh waktu/keheningan: srobroek diundang maintainer mengerjakan #985 tetapi PR #1118-nya closed unmerged setelah quiet dan konflik, lalu core membangun ulang dari diff-nya di #1353; raflyiswadii (#1287) dan madsiberian (#1176) disetujui tetapi PR-nya tidak ter-merge dan issue ditutup inactive pada sweep 14-12-2026; usulan kvnloo (#1900) dan Vedant-S-Tattimani (#1936) mendahului PR core pbakaus yang ter-merge di hari yang sama tanpa PR eksternal. Close juga bukan selalu resolved: #1783 ditutup unable-to-reproduce, #1898 ditutup upstream, #985 umbrella ditutup setelah sebagian item landed, dan #1022 ditutup setelah scope per-file config ditolak.",
+  "how_take": {
+    "claim": "Claim berbentuk komentar sukarela di issue, bukan mekanisme reservasi. Ethereal49 di #1022 menulis rencana scoped setelah maintainer bertanya ke pelapor apakah masih berniat mengerjakan; raflyiswadii (#1287) justru menahan draft PR sampai approval. PR template repo ini issue-first: kontributor selain pbakaus/abdulwahabone wajib menautkan issue yang approved/requested maintainer, dan unsolicited PR dapat ditutup tanpa review.",
+    "assign": "Assignment praktis tidak ada. Dari 20 issue hanya dua event ASSIGNED: #1176 maintainer abdulwahabone men-assign pelapor/Penulis PR madsiberian setelah approval, dan #1888 core abdulwahabone men-assign dirinya sendiri. Claim komentar (Ethereal49, kvnloo, Vedant) tidak diikuti assignment GitHub.",
+    "pr": "PR eksternal memerlukan approval scope spesifik di issue: #985 maintainer menyetujui item tertentu dan menolak/menunda item lain; #1287 approval mensyaratkan source-only (jangan commit regenerated harness directories), checklist provider di CLAUDE.md, dan timing setelah rilis 4.9.0. Kegagalan lazim adalah PR tertunda lalu konflik/quiet (#1118 srobroek, dibangun ulang core di #1353), PR draft disetujui lalu silent (#1288, #1166), dan PR eksternal #1890 di #1888 kalah dari rangkaian PR core sampai #2140 yang ter-merge.",
+    "close": "Issue umumnya ditutup oleh pbakaus: untuk PR core, close terjadi sedetik setelah merge (author==merged_by==closer). Sweep massal 14-12-2026 menutup banyak issue lama sekaligus, termasuk yang tidak resolved (#1783 unable to reproduce, #1898 upstream skills CLI, #985/#1022 umbrella/partial). Beberapa penutupan inactive menawarkan reopen/fresh PR terhadap main (#1176, #1287)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Ethereal49",
+      "quote": "I'd like to work on this. Plan: follow the reported repro and keep the fix minimal and scoped to the described behavior.",
+      "issue_number": 1022,
+      "issue_url": "https://github.com/pbakaus/impeccable/issues/1022",
+      "pr_number": 1185,
+      "pr_url": "https://github.com/pbakaus/impeccable/pull/1185"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "srobroek",
+      "quote": "This PR covers the three items approved in #985, rebased on current `main`:",
+      "issue_number": 985,
+      "issue_url": "https://github.com/pbakaus/impeccable/issues/985",
+      "outcome": "Quote from his PR #1118 body (no claim comment on issue). Maintainer invited him to PR the approved items, but #1118 closed unmerged after going quiet since Oct 23 review and conflicting with main; core pbakaus rebuilt it in merged PR #1353."
+    },
+    {
+      "author_login": "raflyiswadii",
+      "quote": "A draft implementation is prepared on my fork. PR #1288 is back in draft; I am not requesting review until this issue is approved.",
+      "issue_number": 1287,
+      "issue_url": "https://github.com/pbakaus/impeccable/issues/1287",
+      "outcome": "Maintainer approved and invited reopening #1288 source-only, but no merged PR followed; #1288 closed unmerged and issue closed inactive 2026-12-14 with offer to reopen/link a fresh PR."
+    },
+    {
+      "author_login": "kvnloo",
+      "quote": "I'd like to take this one if it's open.",
+      "issue_number": 1900,
+      "issue_url": "https://github.com/pbakaus/impeccable/issues/1900",
+      "outcome": "Posted a detailed CRLF diagnosis/proposed fix, but made no PR in the cross-references; core pbakaus merged fix PR #2138 and closed the issue the same day the fix landed."
+    },
+    {
+      "author_login": "Vedant-S-Tattimani",
+      "quote": "Hi! I'd like to contribute a fix for this issue.",
+      "issue_number": 1936,
+      "issue_url": "https://github.com/pbakaus/impeccable/issues/1936",
+      "outcome": "Offered to investigate/submit a fix after core PR #2160 was already cross-referenced; pbakaus merged #2160 and closed the issue with no external PR from him."
+    },
+    {
+      "author_login": "madsiberian",
+      "quote": "Adds **ZCode** as a first-class Impeccable provider so skills can install to `.zcode/skills/`",
+      "issue_number": 1176,
+      "issue_url": "https://github.com/pbakaus/impeccable/issues/1176",
+      "outcome": "Quote from his PR #1166 body; reporter was assigned by maintainer abdulwahabone after approval/review, but #1166 closed unmerged and issue closed inactive 2026-12-14 (reopen with fresh PR offered)."
+    },
+    {
+      "author_login": "cavalcanticampos",
+      "quote": "The Pi distribution tells users to run `/impeccable hooks ...`, `/impeccable doctor` and `/impeccable foundations`.",
+      "issue_number": 1888,
+      "issue_url": "https://github.com/pbakaus/impeccable/issues/1888",
+      "outcome": "Quote from his PR #1890 body; no claim comment on issue. #1890 closed unmerged, core PR #1905 also closed unmerged, and pbakaus's #2140 merged and closed the issue."
+    }
+  ],
+  "steps": [
+    "Buka issue lebih dulu dan tunggu approval maintainer dengan scope eksplisit; template PR repo ini menyatakan PR luar non-pbakaus/abdulwahabone tanpa linked approved issue dapat ditutup tanpa review.",
+    "Tulis claim di issue berisi rencana scoped (seperti Ethereal49 di #1022) atau diagnosis teknis konkret; jangan anggap claim sebagai reservasi — claim tidak memicu assignment dan tidak menghalangi PR core.",
+    "Ikuti syarat approval secara harfiah: scope yang disetujui maintainer (mis. item terpilih di #985), source-only tanpa regenerated harness/provider output (#1287, CLAUDE.md), dan jalankan validasi yang diminta maintainer seperti bun run build/test:skill-behavior.",
+    "Jaga PR tetap rebased dan aktif setelah review; PR #1118 yang quiet lalu konflik diambil alih core (#1353), sedangkan #1288/#1166 yang silent setelah approval berakhir closed inactive.",
+    "Sebelum claim, periksa CROSS_REFERENCED di timeline: jika PR core pbakaus sudah terkait issue itu, kemungkinan besar fix-nya sudah berjalan dan close akan menyusul merge core."
+  ],
+  "caveats": [
+    "Fallback sample: union labelled=0 dari 9 label beginner yang dicari individually, sehingga 20 closed terbaru overall dipakai; ini bukan sampel beginner dan confidence rendah. Label beginner dan starter sempat HTTP 403 (secondary rate limit token bersama) dan baru 0 setelah retry paced.",
+    "Sampel sangat miring ke sweep penutupan pbakaus 14-12-2026: banyak closed_at berurutan dalam hitungan menit dengan PR core author==merged_by, jadi proporsi core di sampel ini tidak mewakili kohort issue biasa.",
+    "Status core disimpulkan dari author_association OWNER/COLLABORATOR dan pola author==merged_by (pbakaus OWNER, abdulwahabone COLLABORATOR); PR core seperti #1867 abdulwahabone di #2003 dan semua PR pbakaus dikeluarkan dari successful_claims.",
+    "Dua failed_claims (srobroek, madsiberian, cavalcanticampos) mengutip PR body karena tidak ada claim comment di issue; hal ini dinyatakan eksplisit di outcome. Cross-reference non-PR (#1721 di #1746) bukan PR dan tidak dihitung.",
+    "Timeline ASSIGNED diperiksa terpisah untuk semua 20 issue; hanya #1176 dan #1888 yang punya event assigned."
+  ]
+}

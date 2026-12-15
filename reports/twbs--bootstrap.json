@@ -1,0 +1,97 @@
+{
+  "version": 4,
+  "repo": "twbs/bootstrap",
+  "sample_scope": "Search API per label (repo:twbs/bootstrap is:issue is:closed, sort updated desc, pace 2.2s, retry 403): 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0 (sempat 403, retry paced tetap 0), 'first-timers-only'=0, 'starter'=0, 'help wanted'=26 (item-itemnya berlabel aktual 'help-wanted'); union=26, tanpa fallback karena >=8. Diambil 20 termutakhir by updated_at: 25151,23635,29130,27650,27652,27659,28049,28496,19964,28807,23604,28132,19145,23507,28918,20219,22962,27071,28481,17496 (updated 2021-07-06..2025-04-10, dibuat 2015-2019). Per issue dibaca SEMUA komentar (paginate), timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan 24 PR cross-referenced twbs/bootstrap (author, merged, merged_by, body).",
+  "sampled_issue_numbers": [
+    25151,
+    23635,
+    29130,
+    27650,
+    27652,
+    27659,
+    28049,
+    28496,
+    19964,
+    28807,
+    23604,
+    28132,
+    19145,
+    23507,
+    28918,
+    20219,
+    22962,
+    27071,
+    28481,
+    17496
+  ],
+  "confidence": "medium-low",
+  "narrative": "Di twbs/bootstrap tidak ada mekanisme take-issue untuk newcomer: tidak ada bot assign, tidak ada komentar klaim yang berujung assignment eksternal, dan tidak ada deadline/unassign untuk kontributor luar. Label satu-satunya yang hidup adalah 'help-wanted' (26 issue closed, label lain 0), yang ditempel massal Januari 2021 oleh mdo/XhmikosR ke issue-issue fitur lama (banyak dibuat 2015-2019). Dari 20 sampel, hanya 2 yang punya assignee saat ditutup — keduanya core MEMBER patrickhlauke yang menugaskan dirinya sendiri (#28918, #28481) — ditambah satu assignment core lama (#23635 Johann-S oleh XhmikosR, di-unassign 2022). Klaim verbal eksternal tidak mengunci apa pun: mstill3 menulis 'I can handle this' di #25151 dan hembhagat99 (#25151), mrahhal (#28132), serta dtrunk90 (#27652, yang bahkan diizinkan XhmikosR 'feel free to proceed') tidak pernah membuka PR dan issue-nya ditutup stale. Yang benar-benar mendarat adalah PR eksternal yang didiskusikan dulu di issue lalu di-merge core: RyanBerliner menawarkan POC di #28481 lalu PR #33865-nya di-merge XhmikosR, dan romaricpascal mempresentasikan POC SCSS testing di #28496 lalu PR #36029-nya di-merge mdo. Ada juga pemenang PR senyap tanpa komentar klaim (muhamadamin1992, PR #30621 untuk #27071, di-merge XhmikosR) yang tidak dihitung sebagai klaim sukses. Pola dominan sisanya adalah PR eksternal yang stuck/race tak ter-merge (#19964 punya empat PR: #21882, #27221, #28534, #32690; #37272 untuk carousel ditutup unmerged) dan issue yang dibersihkan core: 9 dari 20 beralasan not_planned, sweep stale 2025-04-10 oleh mdo menutup 6 issue sekaligus, dan penutupan teks 'Closing as stale' oleh mdo pada 2022-04-13. Resolusi oleh core sendiri (GeoSot #33079/#33421, mdo self-merge #34253) dan PR WIP core-ditolak (#31681) bukan jalur newcomer.",
+  "how_take": {
+    "claim": "Tidak ada klaim formal. Komentar niat ('I can handle this' — mstill3 di #25151; 'Would like to try my hand at this' — mrahhal di #28132) tidak menghasilkan assignment maupun reservasi; keduanya hilang tanpa PR. Satu-satunya pola yang bekerja: diskusi/POC panjang di issue sebelum membuka PR (RyanBerliner di #28481 meminta persetujuan tim dan menautkan proof-of-concept commit; romaricpascal di #28496 mempresentasikan setup sass-true/Mocha di fork-nya sebelum PR).",
+    "assign": "Assignment nyaris hanya internal core dan bukan gerbang eksternal. Timeline sampel hanya menunjukkan patrickhlauke (MEMBER) menugaskan dirinya sendiri di #28918 (2019) dan #28481 (2021, actor=assignee), serta XhmikosR menugaskan Johann-S di #23635 yang di-unassign pada 2022. Tidak ada bot assign, tidak ada '/assign', tidak ada pola unassign-karena-lambat untuk non-core — karena non-core memang tidak pernah di-assign di sampel ini.",
+    "pr": "PR-first dan sering race/stuck. Eksternal yang berhasil membuka PR yang di-merge core (merged_by XhmikosR/mdo): RyanBerliner #33865 untuk #28481, romaricpascal #36029 untuk #28496; muhamadamin1992 #30621 untuk #27071 ter-merge tanpa klaim komentar di issue (silent winner). Kegagalan lazim: PR ditutup unmerged (#21882, #27221, #28534, #32690 untuk #19964; #37272 louismaximepiton untuk #27652/#29130; #27646/#25651 pendahulu #28481), atau digantikan PR core. Body PR yang terhubung ke issue memakai 'Fixes #N'/'fix #N'. Review/merge sepenuhnya di tangan core (mdo, XhmikosR, GeoSot, Johann-S).",
+    "close": "Penutupan oleh core (mdo mayoritas, lalu XhmikosR/GeoSot), bukan otomatis oleh merge. Merge PR eksternal tidak menutup issue saat itu juga — #28481 baru ditutup XhmikosR 2021-07-27 setelah PR #33865 merged 2021-05-07, #28496 ditutup mdo dengan 'We shipped this finally!' berbulan-bulan setelah PR-nya. Sebaliknya 9/20 sampel berakhir not_planned lewat sweep stale (mdo menutup 6 issue pada 2025-04-10 dan beberapa pada 2022-04-13 dengan teks 'Closing as stale'), dan beberapa label 'help-wanted' bahkan ditempel SETELAH issue ditutup (#23604). Jadi 'closed' di repo ini sering berarti dibersihkan core, bukan selesai dikerjakan newcomer."
+  },
+  "successful_claims": [
+    {
+      "author_login": "RyanBerliner",
+      "quote": "I'd be glad to put in some time to submit a pr for this - first though I'd like to make sure that the bootstrap team is on board with doing this for v5",
+      "issue_number": 28481,
+      "issue_url": "https://github.com/twbs/bootstrap/issues/28481",
+      "pr_number": 33865,
+      "pr_url": "https://github.com/twbs/bootstrap/pull/33865"
+    },
+    {
+      "author_login": "romaricpascal",
+      "quote": "As part of implementing mixins and functions to help manipulate the utilities map, I wanted to look into having some tests",
+      "issue_number": 28496,
+      "issue_url": "https://github.com/twbs/bootstrap/issues/28496",
+      "pr_number": 36029,
+      "pr_url": "https://github.com/twbs/bootstrap/pull/36029"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "mstill3",
+      "quote": "I can handle this",
+      "issue_number": 25151,
+      "issue_url": "https://github.com/twbs/bootstrap/issues/25151",
+      "outcome": "Klaim verbal tanpa assignment/PR; tidak ada tindak lanjut, lalu issue ditutup not_planned oleh mdo pada sweep stale 2025-04-10."
+    },
+    {
+      "author_login": "hembhagat99",
+      "quote": "Hello @Johann-S . I would like to start contributing to bootstrap. If @mstill3 is not working on this issue, I would like to work on this.",
+      "issue_number": 25151,
+      "issue_url": "https://github.com/twbs/bootstrap/issues/25151",
+      "outcome": "Klaim bersyarat (menunggu mstill3) tanpa respons assign/PR; issue yang sama ditutup stale not_planned 2025-04-10."
+    },
+    {
+      "author_login": "mrahhal",
+      "quote": "Would like to try my hand at this.",
+      "issue_number": 28132,
+      "issue_url": "https://github.com/twbs/bootstrap/issues/28132",
+      "outcome": "Hanya pertanyaan klarifikasi desain; tidak pernah di-assign dan tidak ada PR, lalu mdo menutupnya sebagai stale 2022-04-13 sambil berencana membuka issue plugin v5 terpisah."
+    },
+    {
+      "author_login": "dtrunk90",
+      "quote": "If you wish I can have a look and provide a pull request if i succeed.",
+      "issue_number": 27652,
+      "issue_url": "https://github.com/twbs/bootstrap/issues/27652",
+      "outcome": "Diizinkan XhmikosR ('feel free to proceed') tetapi tidak pernah membuka PR; PR carousel yang ada (#37272 louismaximepiton) ditutup unmerged dan issue ditutup stale not_planned oleh mdo 2025-04-10."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign/klaim: di sampel tidak ada eksternal yang di-assign core. Langsung siapkan PR, tetapi diskusikan dulu arahnya di issue dengan POC/tautan commit (pola RyanBerliner di #28481 dan romaricpascal di #28496) — maintainer menanggapi POC konkret, bukan klaim verbal ('I can handle this' di #25151 menguap).",
+    "Minta persetujuan arah ke satu maintainer/tim yang relevan (mis. @twbs/js-review untuk JS, pola yang dipakai mdo/patrickhlauke di #28481), bukan CC massal core — cvrebert menegur CC 8 core dev di #29130 sebagai tidak sopan.",
+    "Tulis 'Fixes #N' (atau 'fix #N') di body PR agar cross-reference timeline terbentuk dan merge-mu bisa ditelusuri ke issue — pola PR #33865 dan #30621.",
+    "Ekspektasikan review dan merge sepenuhnya oleh core dan bisa sangat lambat/race: #19964 menumpuk empat PR eksternal tak ter-merge, dan PR #30621 yang sudah merged pun diikuti duplikat core #35164 yang unmerged. Jaga PR tetap rebasable dan jawab review; jangan anggap PR terbuka = issue terkunci untukmu.",
+    "Verifikasi dulu bahwa issue masih relevan untuk versi yang aktif sebelum bekerja: banyak issue v3/v4 di sampel ditutup not_planned ('Closing as stale for v4', #23604/#23507) atau dinyatakan sudah teratasi di v5, dan label help-wanted kadang ditempel sesudah penutupan (#23604)."
+  ],
+  "caveats": [
+    "Sampel sangat miring ke masa lalu: 20 issue 'help-wanted' termutakhir by updated_at didominasi sweep stale core (mdo, 2022-04-13 dan 2025-04-10) atas issue fitur 2015-2019 — bukan kohort beginner yang segar, sehingga pola ini menggambarkan cara issue lama mati/merge, bukan pipeline newcomer saat ini.",
+    "Semua label beginner lain 0 hasil; 'help wanted' adalah label aktual 'help-wanted' yang cocok via Search. Label 'easy pickings' sempat terkena 403 lalu retry paced tetap 0 — dicatat apa adanya.",
+    "state_reason GitHub tidak selalu berarti resolusi: beberapa closure berteks 'Closing as stale' oleh mdo tetap tercatat completed (#28132, #20219), jadi klasifikasi akhir memakai teks komentar + timeline, bukan state_reason.",
+    "Status core disimpulkan dari author_association MEMBER/COLLABORATOR pada komentar/PR dan pola merged_by/actor timeline; endpoint collaborators tidak dipakai. PR cross-repo asing (mis. Sonarr, ansible/awx pada #27071) dikeluarkan; hanya PR twbs/bootstrap yang dihitung.",
+    "PR #30621 (muhamadamin1992, merged) adalah silent PR winner tanpa komentar klaim di issue, sehingga sengaja TIDAK masuk successful_claims; resolusi core GeoSot (#33079, #33421) dan self-merge mdo (#34253) dikeluarkan sebagai kerja core."
+  ]
+}

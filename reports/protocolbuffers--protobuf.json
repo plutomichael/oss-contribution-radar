@@ -1,0 +1,99 @@
+{
+  "version": 4,
+  "repo": "protocolbuffers/protobuf",
+  "sample_scope": "Search API per label (repo:protocolbuffers/protobuf is:issue is:closed, sort updated desc, pace 2.2s + retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0 (percobaan pertama 403 secondary rate-limit, retry terjadwal kemudian 0), beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=150. Daftar 84 label repo diperiksa: satu-satunya label pemula/help yang ada adalah 'help wanted' (tidak ada varian good-first-issue dll). Union dari hasil label tersebut (halaman pertama help wanted) diurutkan updated_at desc; 20 teratas dibaca penuh (issue+semua komentar+timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED+assignees+PR cross-ref di repo yang sama). Tanpa fallback closed-overall karena union >=8. Issue tertua dalam sampel dari 2019-2020, kebanyakan tertutup pada sweep 2026.",
+  "sampled_issue_numbers": [
+    31619,
+    24369,
+    10486,
+    10302,
+    23173,
+    19683,
+    18205,
+    15441,
+    6043,
+    7873,
+    7817,
+    23288,
+    25529,
+    23509,
+    18808,
+    27170,
+    26006,
+    24103,
+    26391,
+    26190
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di protobuf adalah PR-first tanpa mekanisme claim resmi: maintainer/core melabeli 'help wanted' lalu menulis bahwa mereka akan menerima/meninjau PR (mis. #23173 'Feel free to send us a PR', #18808 'If someone wants to provide a patch we would review and accept it'), bukan memberi assign yang mengunci issue untuk pendatang baru. Komentar klaim informal ada tetapi tidak mengikat dan sering kalah: Ko496-glitch menawarkan diri di #23173, LeonxLJX mengklaim #24369 bahkan setelah issue ditutup, dan finwe menyerahkan #18808 kepada khdkkhdd setelah tidak bisa menjalankan test suite. Sebaliknya, pemenang terbanyak adalah PR senyap tanpa klaim di thread issue — yashanil98 mengirim PR penutup untuk #10486, #10302, #23173, #19683, dan #18205; jschroedr untuk #24369 dan #23288; rootvector2 (#25529), tyulpan (#26006), dan jonathan-albrecht-ibm (#24103) juga menang tanpa klaim. PR eksternal hampir selalu terlihat merged=false, tetapi PR pemenang ditutup pada detik yang sama ketika copybara-service[bot] menutup issue (selisih 0-1 detik), dan pada #18205 terlihat eksplisit: PR eksternal yashanil98 #28012 ditutup unmerged bersamaan dengan PR copybara #28185 yang merged — artinya fix disinkronkan internal via Copybara, bukan merge tombol GitHub dan bukan penolakan. Penutupan unmerged pada waktu terpisah adalah tanda kalah/stuck: PR 04cb #26270 untuk #26006 ditutup 2 hari kemudian dan digantikan tyulpan, dua PR junekhan untuk #10486 (2024) tidak mendarat sampai yashanil98 pada 2026, dan PR reporter kpavlov00 #26508 untuk #23288 ditutup setelah fix jschroedr mendarat. Reporter-fix terjadi (#27170 mrknight-n1du, #26391 Letheriver2007, #23509 igor-sirotin) tetapi dicatat terpisah, bukan klaim eksternal. Assign yang muncul bersifat routing internal core dan tidak stabil (diassign lalu segera/tengah jalan di-unassign), bukan gerbang newcomer. Sebagian issue 'help wanted' lama ditutup manual maintainer pada sweep Juni 2026 tanpa PR sama sekali sehingga closed tidak selalu berarti resolved.",
+  "how_take": {
+    "claim": "Tidak ada reservasi resmi/bot /assign yang mengunci issue dalam sampel. Maintainer biasanya hanya mengundang PR: #31619 'We would accept a PR that disables this behavior ... if you'd like to send us a fix', #10302 'We would accept a PR to improve this error message', #18808 'If someone wants to provide a patch we would review and accept it'. Komentar klaim informal memang muncul (Ko496-glitch di #23173, LeonxLJX di #24369, khdkkhdd mengambil alih dari finwe di #18808) tetapi tidak mencegah PR senyap orang lain menang, dan klaim LeonxLJX kedua justru diposting setelah issue tutup.",
+    "assign": "Assignee adalah routing internal core, bukan hadiah klaim newcomer, dan sering tidak stabil: #10486 acozzette diassign perezd lalu di-unassign fowles pada hari yang sama; #19683 acozzette diassign zhangskz lalu self-unassign 3 bulan kemudian; #18808 bshaffer diassign mkruskal-google lalu self-unassign setelah >1 tahun dan beberapa label inactive dari github-actions[bot]; #23509 mkruskal-google diassign jguamie sementara reporter igor-sirotin yang mengemudikan PR; #26391 jskeet diassign zhangskz dengan komentar 'I'll look at this when I can, but I don't know when that will be' sementara PR reporter yang mendarat. Tidak terlihat pola /assign oleh bot atau deadline unassign untuk newcomer dalam 20 thread ini.",
+    "pr": "Perlombaan PR-first. Pemenang umumnya PR senyap (yashanil98 pada lima issue, jschroedr, rootvector2, tyulpan, jonathan-albrecht-ibm) tanpa komentar klaim. Karena workflow Copybara, PR eksternal pemenang biasanya ditutup unmerged (merged=false) pada detik yang sama dengan penutupan issue oleh copybara-service[bot] — bukti eksplisit #18205: #28012 (yashanil98) ditutup unmerged bersamaan dengan PR copybara #28185 yang merged dengan 'Fixes #18205'. Jadi closed-unmerged bersamaan dengan close copybara = fix mendarat via sinkronisasi internal, sedangkan PR yang ditutup jauh sebelum issue tutup adalah yang kalah (#26270 04cb digantikan #26341 tyulpan di #26006; #15738/#15792 junekhan untuk #10486 tahun 2024). Kegagalan nyata lain: patrickdepinguin (#18205) mengaku tidak bisa membuat PR karena CLA repo, dan pada #31619 PR reporter sl8vz #31702 ditutup unmerged 2026-12-11 sementara PR pesaing farisbasha #31700 masih open dan reporter menutup issue sendiri 2026-12-14.",
+    "close": "Bentuk dominan adalah copybara-service[bot] menutup issue bersamaan (0-1 detik) dengan PR pemenang ditutup, menandakan sinkronisasi internal; core self-merge seperti PR copybara #26199 pada #26190 (diassign esrauchg) dikecualikan sebagai bukti newcomer. Tidak semua close berarti resolved: pada sweep 2026-06-22 esrauchg menutup manual #15441 ('almost definitely a user configuration issue'), #6043 ('UML generation is out of scope'), #7873 ('long since fixed'), dan #7817 (demand arm32 prebuilts rendah) tanpa PR pemenang. #31619 ditutup reporter sl8vz sendiri, bukan copybara."
+  },
+  "successful_claims": [
+    {
+      "author_login": "khdkkhdd",
+      "quote": "I'm interested in helping out with this issue. Since it's been a week, I was wondering if you've already started working on the PR?",
+      "issue_number": 18808,
+      "issue_url": "https://github.com/protocolbuffers/protobuf/issues/18808",
+      "pr_number": 25329,
+      "pr_url": "https://github.com/protocolbuffers/protobuf/pull/25329"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "finwe",
+      "quote": "Great, will create a PR when I have some spare time. Thank you.",
+      "issue_number": 18808,
+      "issue_url": "https://github.com/protocolbuffers/protobuf/issues/18808",
+      "outcome": "Tidak pernah mengirim PR sendiri; setelah seminggu mengaku tidak bisa menjalankan test suite karena error bazel/python tak terkait dan menyerahkan ke khdkkhdd ('if you want to give it a shot, go ahead'); PR khdkkhdd #25329 yang mendarat via copybara."
+    },
+    {
+      "author_login": "Ko496-glitch",
+      "quote": "Hi guys i feel that i can work on this issue and create a PR for this this week. Please let me know!",
+      "issue_number": 23173,
+      "issue_url": "https://github.com/protocolbuffers/protobuf/issues/23173",
+      "outcome": "Tidak ada PR dari Ko496-glitch di thread; issue akhirnya ditutup via PR senyap yashanil98 #28525 yang ditutup copybara bersamaan dengan close issue (2026-08-14), merged=false khas Copybara."
+    },
+    {
+      "author_login": "LeonxLJX",
+      "quote": "Claiming this. I'll take a look and submit a fix PR soon! :pray:",
+      "issue_number": 24369,
+      "issue_url": "https://github.com/protocolbuffers/protobuf/issues/24369",
+      "outcome": "Klaim tidak menghasilkan PR; komentar 'Claiming this' bertanggal 2026-11-12, setelah issue ditutup copybara 2026-11-07 bersamaan dengan PR jschroedr #26236. Klaim pasca-close tidak berpengaruh."
+    },
+    {
+      "author_login": "patrickdepinguin",
+      "quote": "Thanks for your guidance. I have a solution locally, will create a PR soon.",
+      "issue_number": 18205,
+      "issue_url": "https://github.com/protocolbuffers/protobuf/issues/18205",
+      "outcome": "Reporter; komentar berikutnya mengaku tidak bisa membuat PR karena CLA yang disyaratkan repo. Sebagai gantinya ia memposting solusi EnumGenerator::GenerateSymbolImports(); fix akhirnya mendarat via PR yashanil98 #28012 lalu PR copybara #28185."
+    },
+    {
+      "author_login": "kpavlov00",
+      "quote": "Hello @jguamie, continuing the conversation, here is our PR:",
+      "issue_number": 23288,
+      "issue_url": "https://github.com/protocolbuffers/protobuf/issues/23288",
+      "outcome": "Reporter-fix yang kalah lomba: PR-nya #26508 ditutup unmerged 2026-06-25, setelah PR pesaing jschroedr #26237 mendarat via copybara saat issue ditutup 2026-05-18; kpavlov00 kemudian menulis 'merged fix make things better, but still not very efficient' dan 'please reopen this issue!'."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign: setelah maintainer menulis akan menerima PR (pola dominan: 'We would accept a PR', 'Feel free to send us a PR'), langsung buat PR kecil yang menunjuk file/fungsi persis yang diarahkan maintainer bila ada — mis. esrauchg menunjuk GPBJsonWire.php L161 di #18808, tonyliaoss menunjuk EnumGenerator::GenerateSymbolImports() di #18205.",
+    "Beresi CLA Google lebih dulu sebelum tenggelam dalam kode: reporter #18205 gagal mengirim PR justru karena CLA repo, bukan karena teknis.",
+    "Klaim komentar hanya sopan-santun koordinasi, bukan kunci: bila ingin mengambil alih, tiru khdkkhdd di #18808 — tanya dulu pemilik niat awal setelah wajar, ambil alih hanya bila ia menyerahkan. PR senyap bisa menang kapan saja, jadi kirim PR secepat klaim.",
+    "Baca hasil PR dengan lensa Copybara: PR eksternal yang ditutup unmerged persis sedetik saat copybara-service[bot] menutup issue berarti fix terinkorporasi internal (bandingkan #28012 -> copybara #28185 di #18205), bukan ditolak; hanya PR yang ditutup terpisah jauh lebih awal (seperti #26270) yang benar-benar kalah/superseded.",
+    "Bila issue dibiarkan maintainer lama, rawat dari bot inactive: finwe mempertahankan #18808 melewati beberapa siklus label inactive github-actions[bot] 90-hari dengan komentar versi-terkini 'keep active' sampai maintainer merespons dan menunjuk baris patch-nya.",
+    "Samakan scope dengan keputusan maintainer sebelum coding besar: di #27170 esrauchg menjelaskan enforcement zip sengaja ditahan, sehingga yang diterima adalah PR warning opt-out bukan error; di #23509 maintainer meminta opsi plugin-wrapper didiskusikan dan disertai test coverage. PR yang scope-nya sudah disepakati jauh lebih mudah lolos copybara."
+  ],
+  "caveats": [
+    "Label timing: repo hanya memakai 'help wanted' dari daftar beginner yang dicari (84 label diperiksa); 'help wanted' kadang ditambahkan berdekatan/bersamaan triage awal, tetapi sampel closed by updated-desc miring ke issue lama (2019-2022) yang ditutup pada sweep 2026, bukan kohort beginner segar.",
+    "beginner-friendly: pencarian pertama kena secondary rate-limit 403 dan di-retry terjadwal kemudian hasilnya 0; label lain 0 tanpa retry terbuka.",
+    "Core vs eksternal disimpulkan dari author_association (MEMBER/CONTRIBUTOR/NONE) dan pola perilaku (assigner/merger/copybara), bukan endpoint collaborators; status beberapa CONTRIBUTOR lama (mis. jskeet, igor-sirotin) ambigu sehingga reporter-fix dan core-adjacent dicatat terpisah dan tidak dihitung sebagai successful_claims eksternal.",
+    "Moderasi Copybara: merged=false pada PR eksternal pemenang ditafsirkan mendarat via sinkronisasi internal berdasarkan penutupan bersamaan (0-1 detik) dengan close issue oleh copybara-service[bot] dan bukti eksplisit PR copybara #28185 untuk #18205; tafsir ini inferensi dari timestamp, bukan konfirmasi commit internal per-PR.",
+    "Cross-references ke repo lain (mis. cunarist/rinf, status-im, auroralabs-loci, envoyproxy) dikeluarkan sebagai bukti penyelesaian di repo ini; hanya PR di protocolbuffers/protobuf yang dihitung.",
+    "Pada #31619, PR pesaing farisbasha #31700 masih open saat fetch dan PR reporter #31702 ditutup unmerged tanpa close copybara, jadi nasib akhir fix ARMv7 itu belum terverifikasi dari thread.",
+    "Hanya halaman pertama (100) hasil 'help wanted' yang diambil dari total 150 sebelum diurutkan 20 teratas by updated_at; sampel bukan sensus seluruh 150 closed help-wanted."
+  ]
+}

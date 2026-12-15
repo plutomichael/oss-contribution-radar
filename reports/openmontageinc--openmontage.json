@@ -1,0 +1,59 @@
+{
+  "version": 4,
+  "repo": "OpenMontageInc/OpenMontage",
+  "sample_scope": "Search API per beginner label (closed, updated desc, paced 2.2s): 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0; union=0 (<8) so fallback to newest 20 closed issues overall (total closed=103 at fetch), updated 2026-11-14 to 2026-12-14. For each of the 20: read all comments, ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED timeline, assignees, and every cross-referenced PR (author/merged/merged_by/body). No fallback labels exist in this repo.",
+  "sampled_issue_numbers": [
+    1021,
+    964,
+    731,
+    306,
+    855,
+    1020,
+    996,
+    999,
+    955,
+    954,
+    953,
+    952,
+    951,
+    950,
+    949,
+    948,
+    947,
+    946,
+    945,
+    956
+  ],
+  "confidence": "medium-low",
+  "narrative": "Di sampel fallback 20 issue closed terbaru (semua label pemula bernilai 0), pola dominan bukan claim-assign melainkan PR-first tanpa ritual: ke-20 issue tidak pernah di-assign ke siapa pun dan 8 issue bug tidak memiliki satu pun komentar claim. Delapan issue bug ditutup setelah PR eksternal di-merge maintainer calesthio, sering dalam batch merge pada 2026-12-14 dengan penutupan issue pada detik yang sama. Di antaranya 4 adalah reporter-fix, yaitu pelapor issue sekaligus penulis PR yang di-merge (#731 oleh executorrr86 via #741, #306 oleh 0xDevNinja via #307, #996 oleh cvas22 via #997, #999 oleh Deeeeex via #1000), dan 4 adalah pemenang PR senyap tanpa komentar claim (#964 oleh Laihu08 via #979, #1021 oleh itzzdev09 via #1024, #855 oleh pei711 via #858, #1020 oleh felixpy via #1022). Karena tidak ada komentar 'saya ambil' yang dapat diverifikasi, successful_claims kosong secara jujur; PR senyap dan reporter-fix dicatat di narasi, bukan dihitung sebagai klaim eksternal. Balapan PR nyata terjadi di #855: PR #939 oleh gauravchahal20 yang isinya sama tetap terbuka dan kalah dari #858 yang di-merge. Dua belas issue lain (#945-#955 dan #956) adalah planning ticket satu penulis, acailic, yang ditutup sendiri setelah dipindahkan ke fork acailic/OpenMontage, bukan diselesaikan dengan PR di repo ini. Jadi gerbangnya adalah PR pertama yang dapat di-merge dan antrian review maintainer, bukan assignment.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang dipakai di sampel: tidak ada komentar klaim pada 8 issue bug, dan tidak ada label beginner yang aktif (kesembilan label dicari, semua 0). Kontributor langsung membuka PR yang merujuk issue, misalnya PR #1024 untuk #1021 dan PR #1022 untuk #1020, tanpa komentar pendahuluan di issue.",
+    "assign": "Tidak ada assignment sama sekali dalam sampel: assignees kosong dan tidak ada event ASSIGNED/UNASSIGNED pada ke-20 timeline. Tidak ditemukan bot assign, maintainer yang menolak assign, atau deadline pembatalan assignment; assignment memang bukan bagian alur repo ini yang teramati.",
+    "pr": "PR-first dan first-mergeable: pelapor sering membuka PR sendiri dalam hitungan menit (reporter-fix), atau kontributor eksternal membuka PR 'Closes/Fixes #N' tanpa claim. Contoh balapan: untuk #855, PR #858 oleh pei711 di-merge sedangkan PR duplikat #939 oleh gauravchahal20 tetap terbuka. PR yang di-merge dalam sampel berjudul dan berbadan mengikuti pola Summary/Changes/Testing dengan 'Related issue / Closes #N'.",
+    "close": "Issue bug ditutup oleh maintainer calesthio, hampir selalu bersamaan (detik yang sama) dengan merge PR penutupnya, termasuk batch merge besar 2026-12-14 untuk PR lama seperti #307 (issue Juli 2026). Dengan demikian 'closed' pada issue bug sampel berarti resolved via PR, tetapi PR bisa mengantre berbulan-bulan sebelum merge. Sebaliknya 12 planning ticket acailic ditutup sendiri karena dipindahkan ke fork, sehingga close di sana bukan resolusi."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "gauravchahal20",
+      "quote": "Fixes an issue where slow-motion video cuts (`playbackRate < 1` / `speed < 1`) in `CinematicRenderer` stop prematurely and leave the remaining seconds of the",
+      "issue_number": 855,
+      "issue_url": "https://github.com/OpenMontageInc/OpenMontage/issues/855",
+      "outcome": "Quote from PR #939 body (opened 2026-11-10 for #855). Duplicate PR lost the race: pei711's PR #858 for the same CinematicRenderer fix was merged by calesthio on 2026-12-11, while #939 remains open/unmerged; issue #855 closed by that merge, not by #939."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: di sampel tidak ada assignees dan tidak ada komentar claim. Langsung kerjakan dan buka PR dengan 'Closes #N'/'Fixes #N' di body, mengikuti format Summary/Changes/Testing pada PR #1024/#1022 yang di-merge.",
+    "Periksa PR terbuka yang merujuk issue yang sama sebelum mulai dan selama pengerjaan: #855 membuktikan dua PR identik bisa hidup bersamaan, yang pertama di-merge menang (#858) dan duplikatnya (#939) tertinggal terbuka.",
+    "Gunakan repro dan usulan fix yang sering sudah rinci di body issue (pelapor kerap menyertakan snippet/test gagal, misalnya #1020 dan #306) dan jalankan test spesifik itu, lalu sebutkan hasil test-nya di PR seperti PR #1022 dan #858.",
+    "Perkirakan antrian merge yang panjang: issue #306 dari Juli baru ditutup bersama merge batch calesthio pada 2026-12-14, jadi diam lama bukan penolakan; jangan membuka PR duplikat hanya karena belum di-merge.",
+    "Bedakan issue bug yang memang ditujukan untuk PR dari planning ticket: #945-#956 ditutup penulisnya sendiri setelah dipindahkan ke fork acailic/OpenMontage, jadi issue semacam itu bukan undangan kontribusi di repo ini."
+  ],
+  "caveats": [
+    "Fallback penuh: kesembilan label beginner bernilai 0, sehingga sampel adalah 20 closed terbaru secara umum (dari 103 closed), bukan kohort 'good first issue'; 12 dari 20 adalah planning ticket acailic yang dipindahkan ke fork, sehingga pola PR hanya terbaca dari 8 issue bug.",
+    "Tidak ada komentar claim sama sekali pada issue bug sampel, sehingga successful_claims sengaja kosong: pemenang PR senyap (#979, #1024, #858, #1022) dan reporter-fix (#741, #307, #997, #1000) dicatat di narasi sesuai aturan evidence-only, bukan dihitung sebagai klaim.",
+    "Merged_by calesthio pada semua PR yang di-merge dalam sampel; penulis PR berbeda dari merger, jadi tidak ada core self-merge di sampel, dan status core disimpulkan secara perilaku dari peran merger/penutup.",
+    "Sampel terurut updated desc dan miring ke batch merge/penutupan massal 2026-12-14 serta batch pembuatan-penutupan planning ticket 2026-11-14; bukan sampel acak dari seluruh riwayat repo.",
+    "Kutipan failed_claims diambil verbatim dari body PR #939 (bukan komentar di issue, karena issue #855 tidak memiliki komentar), dipotong sebagai prefix <=160 karakter dan diverifikasi sebagai substring dari body PR tersebut."
+  ]
+}

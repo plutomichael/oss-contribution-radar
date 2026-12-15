@@ -1,0 +1,81 @@
+{
+  "version": 4,
+  "repo": "TauricResearch/TradingAgents",
+  "sample_scope": "Search API per label tertutup (is:issue is:closed, updated desc, pace 2.2s, retry 403): 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0; union berlabel=0 (<8) sehingga fallback 20 issue closed terbaru dari total 505. Sampel (updated 2026-11-19 s.d. 2026-12-10, isi 2026-05 s.d. 2026-12): [1750,1743,1734,1733,1730,1725,1721,1708,1132,1487,838,1467,1551,1203,1492,1609,1485,1506,1517,1566]. Per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan 26 PR cross-referenced dalam repo (author, merged/merged_by, state, body).",
+  "sampled_issue_numbers": [
+    1750,
+    1743,
+    1734,
+    1733,
+    1730,
+    1725,
+    1721,
+    1708,
+    1132,
+    1487,
+    838,
+    1467,
+    1551,
+    1203,
+    1492,
+    1609,
+    1485,
+    1506,
+    1517,
+    1566
+  ],
+  "confidence": "medium-low",
+  "narrative": "Pola dominan di sampel fallback ini bukan klaim-ter-assign-ter-merge, melainkan PR-first tanpa assignment yang kemudian ditutup tak ter-merge oleh maintainer sambil perbaikan mendarat sebagai commit core. Dari 20 issue tidak ada satu pun event ASSIGNED/UNASSIGNED dan assignees selalu kosong; dari 26 PR dalam repo yang ter-cross-reference, nol yang merged (sebagian masih open: #1607, #1611, #1504, #1406, #1661; sisanya closed unmerged). Penutupan resolve tipikal berbunyi 'Fixed in 1.0.1/1.0.2/d46c052/21bc5d8/4429078' dari Yijia-Xiao (MEMBER) lalu issue ditutup olehnya atau Tauric-Research, sering dalam sapuan massal 2026-10-27 — ini mengindikasikan cherry-pick/reimplementasi core, bukan merge PR kontributor. Reporter-fixes juga muncul tanpa klaim: #1725 (2sandy-glitch membuka issue lalu PR #1726), #1734 (amirkhakshour, PR #1735), dan #1485 (sytfly, PR #1486), semuanya closed unmerged lalu 'Fixed in ...' oleh maintainer. Klaim eksplisit satu-satunya yang berulang adalah Jackzigen (#1492, #1506, #1566, #1203) dengan komentar rencana terperinci sebelum PR, namun keempatnya berakhir PR closed unmerged, sehingga successful_claims kosong secara jujur. Balapan PR tanpa koordinasi terlihat di #1506 (tiga PR untuk satu fix UTF-8), #1487 (PR #1491 ditutup, #1607 masih open saat reporter menutup issue sendiri), dan #1566 (dua PR). Proposal fitur besar tanpa penerimaan awal (#1750 meminta 'would you accept...' lalu ditutup tanpa PR; #1743 ditutup Tauric-Research) menunjukkan gerbangnya ada di penerimaan maintainer, bukan assignment. Bot tidak menetapkan atau menutup issue sampel ini; github-actions[bot] hanya muncul sebagai referenced commit dari fork.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim/assign yang berfungsi: nol event ASSIGNED dan assignees kosong di 20 issue. Yang ada adalah komentar niat sukarela sebelum/sesudah PR, contoh Jackzigen di #1203, #1506, #1566, dan #1492 ('I'm working on a PR: ...'); reporter lain langsung membuka PR tanpa komentar klaim sama sekali (mis. #1725, #1734). Komentar klaim tidak mengunci issue — PR pesaing tetap muncul (#1506, #1487, #1566).",
+    "assign": "Tidak ada assignment oleh manusia maupun bot di sampel ini: tidak ada event assigned/unassigned, tidak ada rotasi atau tenggat. Maintainer tidak pernah menetapkan siapa pun; status assignee selalu kosong dari pembuatan sampai penutupan. Jadi 'ambil issue' secara formal tidak berarti apa-apa di repo ini.",
+    "pr": "PR dibuka langsung (sering dari reporter atau pengklaim sukarela) dengan Fixes #N dan bukti repro/test, tetapi jalur mendaratnya bukan merge: seluruh 26 PR ter-cross-reference berstatus merged=false — closed unmerged atau masih open. Bukti thread menunjukkan maintainer menerapkan perbaikan sebagai commit sendiri ('Fixed in 1.0.1', 'Fixed in d46c052', 'Fixed in 21bc5d8', 'Fixed in 4429078') lalu menutup issue; PR kontributor ditutup tanpa merge pada menit yang sama. Beberapa PR tersangkut open (#1607, #1611, #1504, #1406, #1661).",
+    "close": "Issue closed terutama oleh maintainer Yijia-Xiao (MEMBER) atau Tauric-Research, biasanya tepat setelah komentar 'Fixed in <versi/commit>' sehingga close≈selesai secara substansi tetapi bukan berarti PR terkait di-merge. Sebagian ditutup reporter sendiri (#1721, #1708 not_planned; #1487 oleh reporter vaegev saat PR #1607 masih open) dan #838/#1551/#1743 ditutup Tauric-Research tanpa perbaikan. Tidak ada bot-stale sweep sebagai penutup di sampel ini."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "Jackzigen",
+      "quote": "I'm working on a PR: a `max_tool_context_chars` budget per analyst (cumulative tool-result chars; a single result is truncated to the same budget). When the",
+      "issue_number": 1492,
+      "issue_url": "https://github.com/TauricResearch/TradingAgents/issues/1492",
+      "outcome": "PR #1507 (Jackzigen) dan PR susulan #1582 (rudycelekli) sama-sama closed tanpa merge; maintainer Yijia-Xiao menutup issue sebagai completed sambil menyatakan tidak tereproduksi di checkout bersih dan meminta issue baru — klaim tidak menjadi PR yang di-merge."
+    },
+    {
+      "author_login": "Jackzigen",
+      "quote": "Happy to take this one — the analysis in the report is exactly right. Plan: keep `encoding=\"utf-8\"` + `errors=\"replace\"` on every `subprocess.run` the test",
+      "issue_number": 1506,
+      "issue_url": "https://github.com/TauricResearch/TradingAgents/issues/1506",
+      "outcome": "PR #1510 (Tivonsico), #1511 (reporter yuv009), dan #1562 (Jackzigen) semua closed tanpa merge; maintainer menutup issue dengan 'Fixed in d46c052' — perbaikan mendarat sebagai commit core, bukan merge PR pengklaim."
+    },
+    {
+      "author_login": "Jackzigen",
+      "quote": "I'll take this. Planning the reconcile path: before writing a new tree, remove previously generated section files under the report-structure directories that",
+      "issue_number": 1566,
+      "issue_url": "https://github.com/TauricResearch/TradingAgents/issues/1566",
+      "outcome": "PR #1568 (Shubham-Padkonde) dan #1572 (Jackzigen) closed tanpa merge pada sapuan penutupan 2026-10-27; maintainer menutup dengan 'Fixed in 21bc5d8' — commit core, bukan merge PR pengklaim."
+    },
+    {
+      "author_login": "Jackzigen",
+      "quote": "Taking a shot at this — plan: (1) `.pre-commit-config.yaml` with a pinned detect-secrets hook and a committed baseline, (2) a `secret-scan` lane in `ci.yml`",
+      "issue_number": 1203,
+      "issue_url": "https://github.com/TauricResearch/TradingAgents/issues/1203",
+      "outcome": "PR #1565 (Jackzigen) closed tanpa merge beberapa detik sebelum Tauric-Research menutup issue; tidak ada komentar 'Fixed in ...' — klaim berujung PR tertutup tak ter-merge di sampel ini."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment — tidak ada yang meng-assign. Tulis komentar rencana konkret di issue (pola Jackzigen di #1203/#1506/#1566: file yang akan diubah, pendekatan, mitigasi) lalu langsung buka PR kecil bertautan Fixes #N, karena komentar itu tidak mengunci issue dari PR pesaing.",
+    "Kirimi satu PR per issue dengan repro offline yang dapat dijalankan ulang dan test spesifik pada jalur kode yang dituju (mis. reaktivasi repro dari issue #1566, test subprocess UTF-8 untuk #1506, baseline detect-secrets untuk #1203; suite Python pytest/ruff di jalur lama atau bun test + npm run typecheck/lint/build di jalur TypeScript 1.0.x) — PR yang menang di thread ini membawa bukti repro sebelum/sesudah, bukan klaim kosong.",
+    "Sebelum membuka PR, periksa cross-reference yang sudah ada di issue: #1506 menumpuk tiga PR untuk fix yang sama, #1487 dua PR, #1566 dua PR — duplikasi seperti itu berakhir semua closed unmerged tanpa merge siapa pun.",
+    "Untuk fitur/proposal baru yang besar, minta penerimaan maintainer dulu di issue dan tunggu jawaban (contoh negatif: #1750 bertanya 'would you accept...' lalu ditutup tanpa balasan substansial; #1743 ditutup tanpa PR) — gerbang repo ini adalah persetujuan core, bukan assignment.",
+    "Anggap PR-mu kemungkinan besar ditutup unmerged dan perbaikan diterapkan ulang core sebagai commit 'Fixed in ...' (pola #1467, #1485, #1506, #1566, #1725): tulis PR agar mudah di-cherry-pick (satu tujuan, tanpa refactor/version bump liar seperti yang ditekankan PR #1735) dan pantau komentar penutup maintainer, bukan status merged PR."
+  ],
+  "caveats": [
+    "Fallback wajib: kesembilan label pemula menghasilkan 0 di Search API, jadi sampel adalah 20 closed terbaru secara umum (dari 505), bukan kohort beginner-labelled; confidence diturunkan ke medium-low.",
+    "Urutan updated desc menyeret issue lama yang ter-bump (#838 dari 2026-05, #1132 dari 2026-07) dan sapuan penutupan massal 2026-10-27 oleh Yijia-Xiao/Tauric-Research, sehingga pola cherry-pick-commit bisa ter-overrepresentasi dibanding masa lain.",
+    "Inferensi cherry-pick berasal dari komentar maintainer 'Fixed in <commit/versi>' dan merged=false pada semua 26 PR; diff commit core per PR tidak diverifikasi satu per satu dalam analisis ini.",
+    "Status core disimpulkan secara perilaku dari author_association MEMBER dan peran penutup/penanda 'Fixed in' (Yijia-Xiao, Tauric-Research); endpoint collaborators tidak dicek.",
+    "Cross-repo PR dikeluarkan sebagai bukti hasil: justinpreston/TradingAgents#11 (#1467), ShHaWkK/TradingAgents#1 (#1203), catchmoosa/TradingAgents#1 (#1517), serta referenced commit dari banyak fork (termasuk github-actions[bot]) dicatat sebagai noise, bukan resolusi.",
+    "Sampel melintasi dua era stack (Python 0.5–0.7 dan TypeScript 1.0.x pada Nov–Des 2026); workflow test yang berlaku mengikuti jalur kode issue-nya."
+  ]
+}

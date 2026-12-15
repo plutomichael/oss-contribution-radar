@@ -1,0 +1,76 @@
+{
+  "version": 4,
+  "repo": "blader/humanizer",
+  "sample_scope": "Search API per beginner label (closed, updated desc, 2.2s pacing, 403 retry): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0 (after 403 retries), first-timers-only=0, starter=0, help wanted=0; union labelled closed=0 (<8) sehingga fallback ke 20 closed overall terbaru (total closed=128). Repo memang memiliki label 'good first issue' dan 'help wanted', tetapi tidak ada yang lolos sebagai closed pada pencarian per-label ini. Sampel fallback dibaca penuh untuk 20 issue: semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan PR cross-referenced di repo ini. sampled_issue_numbers dalam urutan updated-desc hasil search. Rentang pembuatan sampel kira-kira 2026-03-17 s.d. 2026-12-12; penutupan terutama batch 2026-09-28, 2026-11-09, 2026-11-19, dan 2026-12-13.",
+  "sampled_issue_numbers": [
+    368,
+    348,
+    372,
+    373,
+    379,
+    361,
+    360,
+    324,
+    336,
+    341,
+    340,
+    313,
+    319,
+    322,
+    326,
+    306,
+    168,
+    183,
+    60,
+    277
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan dalam 20 issue tertutup terbaru ini adalah PR-first tanpa klaim dan tanpa assignment: tidak ada satu pun event assigned/unassigned di timeline sampel dan assignees selalu kosong, jadi gerbangnya bukan claim-assign melainkan apakah PR eksternal yang dibuka langsung oleh kontributor dinilai cocok oleh owner blader lalu di-merge dan issue ditutup olehnya. Tiga PR eksternal yang benar-benar merge (mathewgeejo #327 untuk #326, TanmayShah29 #342 untuk #340, mvanhorn #363 untuk #360) semuanya silent winner: penulis PR tidak menulis komentar klaim di issue, sehingga tidak dihitung sebagai successful_claims yang terverifikasi. Sebaliknya PR dari reporter sendiri KurodaKayn #325 untuk #324 ditutup tanpa merge karena blader menyatakan Humanizer hanya mendukung teks Inggris, sejalan dengan penolakan izin pre-PR pt-BR dari xofrd pada #361 dan tawaran kondisional shawnbure pada #322 yang tidak dibalas dan ikut tertutup not_planned. Dua penyelesaian oleh blader sendiri (#294 untuk #277 dan #380 untuk #368) adalah core self-merge dan dikeluarkan dari klaim eksternal. Penutupan sering berupa sweep batch oleh blader (2026-11-09, 2026-11-19, 2026-12-13) dengan banyak not_planned untuk usulan di luar cakupan, badge, surat promosi, dan issue kosong, plus thread pujian lama #60/#168/#183 yang di-lock pada 2026-09-28; dengan demikian 'closed' di repo ini jauh dari selalu berarti resolved.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang teramati. Penulis PR eksternal yang merge (mathewgeejo, TanmayShah29, mvanhorn) tidak meninggalkan komentar 'saya ambil' di issue; mereka membuka PR yang ter-cross-reference. Satu-satunya perilaku mendekati klaim adalah bertanya dulu sebelum PR: xofrd menanyakan 'Would you take this as a PR?' untuk rules pt-BR pada #361, dan shawnbure menawarkan 'reply here and I'll open a PR' pada #322 — keduanya tidak berujung PR yang merge di repo ini.",
+    "assign": "Assignment praktis tidak ada. Pada 20 issue sampel tidak ada event ASSIGNED/UNASSIGNED sama sekali dan daftar assignees selalu kosong dari awal sampai tutup. Owner blader tidak menugaskan siapa pun; tidak ditemukan bot assign, deadline, atau rotasi unassign dalam sampel.",
+    "pr": "Jalur yang bekerja adalah membuka PR langsung dengan cross-reference/Closes issue yang jelas, lalu owner memutuskan merge. PR eksternal yang merge di-merge oleh blader (#327, #342, #363), sering menyatu dengan penutupan issue dalam batch yang sama. Kegagalan utama bukan race antar-PR, melainkan cakupan: PR reporter #325 untuk aturan multilingual ditolak karena Humanizer English-only. PR self-merge blader (#294, #380) dikecualikan sebagai pekerjaan core.",
+    "close": "Issue ditutup oleh blader, biasanya 1-2 detik setelah PR merge atau dalam sweep batch not_planned (2026-11-09, 2026-11-19, 2026-12-13). Beberapa issue pujian lama di-lock dengan actor 'ghost' pada 2026-09-28. Karena banyak penutupan not_planned tanpa komentar balasan (#319, #322, #348, #372, #373, #379), closed tidak bisa dibaca sebagai resolved."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "KurodaKayn",
+      "quote": "A multilingual reply can repeat what the reader already knows by adding an English translation or acronym after a familiar term.",
+      "issue_number": 324,
+      "issue_url": "https://github.com/blader/humanizer/issues/324",
+      "outcome": "Reporter membuka PR #325 sendiri (kutipan dari body PR, bukan komentar klaim di issue); PR ditutup tanpa merge pada 2026-11-09 dan blader menolak dengan alasan Humanizer hanya mendukung teks Inggris. Tidak ada claim/assign sebelumnya."
+    },
+    {
+      "author_login": "xofrd",
+      "quote": "Would you take this as a PR?",
+      "issue_number": 361,
+      "issue_url": "https://github.com/blader/humanizer/issues/361",
+      "outcome": "Meminta izin pre-PR untuk Brazilian Portuguese rules references/pt-BR.md; blader menolak pada 2026-12-13 (fokus English-only, silakan di fork) dan issue ditutup not_planned. Tidak ada PR di repo ini."
+    },
+    {
+      "author_login": "shawnbure",
+      "quote": "If you're interested, reply here and I'll open a PR, or add the file yourself:",
+      "issue_number": 322,
+      "issue_url": "https://github.com/blader/humanizer/issues/322",
+      "outcome": "Tawaran kondisional satu workflow file sertifikat eksternal; tanpa balasan, issue ditutup not_planned oleh blader dalam sweep 2026-11-09. Tidak ada PR dan tidak ada assignment."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu claim atau assignment: di sampel tidak pernah ada, jadi kontributor yang berhasil membuka PR langsung dengan Fixes/Closes #N yang eksplisit (seperti #327, #342, #363) dan membiarkan cross-reference timeline yang berbicara.",
+    "Periksa cakupan English-only Humanizer sebelum mulai: usulan multilingual #324 dan pt-BR #361 ditolak, jadi batasi perubahan pada pola teks Inggris dan jangan mengusulkan file bahasa lain di repo ini.",
+    "Jaga layout root SKILL.md tetap di root: pemindahan ke skills/humanizer ditolak pada #336 karena merusak alur ZIP Claude; perubahan instalasi harus kompatibel dengan layout tersebut (lihat cara #380 menambahkan salinan folder tanpa memindahkan file root).",
+    "Jalankan dan sebutkan validasi repo ini di body PR: python3 scripts/validate-package.py, npx skills add . --list, dan claude plugin validate bila relevan, plus git diff --check; PR yang merge dalam sampel mencantumkan validasi semacam itu secara eksplisit.",
+    "Sinkronkan SKILL.md dengan README/CHANGELOG dan hormati batas kata serta penomoran pola yang unik, karena validator menolak duplikasi nomor pola (#340) dan PR yang merge menambahkan catatan Unreleased di CHANGELOG.",
+    "Harapkan keputusan batch oleh blader, bukan respons instan per komentar: beberapa PR menunggu berminggu-minggu lalu di-merge bersamaan dengan penutupan issue atau sweep Desember, dan usulan promosi/badge di luar cakupan ditutup not_planned tanpa balasan."
+  ],
+  "caveats": [
+    "Fallback sample: label beginner yang ada ('good first issue', 'help wanted') menghasilkan 0 closed per-label, sehingga 20 issue adalah closed overall terbaru, bukan kohort beginner berlabel; confidence diturunkan menjadi medium.",
+    "Search API sempat 403 pada label easy pickings dan pada pencarian fallback overall; keduanya berhasil setelah retry berjenjang (fallback total=128), bukan dicatat sebagai nol prematur.",
+    "Sampel updated-desc skew ke issue lama yang di-bump/di-lock batch (#60, #168, #183 di-lock actor ghost 2026-09-28) dan ke sweep not_planned; sampel bukan representasi issue pemula segar.",
+    "Tiga PR eksternal yang merge adalah silent winner tanpa komentar klaim, sehingga successful_claims sengaja kosong; menghitungnya sebagai klaim akan mengarang bukti yang tidak ada.",
+    "Status core disimpulkan secara perilaku dari authorAssociation OWNER untuk blader dan pola merged_by/closer; endpoint collaborators tidak dipakai.",
+    "Cross-reference lintas repo dikecualikan sebagai bukti penyelesaian (mis. issue gabrielbdornas/skills #5 pada #361); PR #380 yang ter-cross-reference ke #336 setelah issue itu tutup diperlakukan sebagai konteks core, bukan resolusi #336.",
+    "Judul/konten beberapa issue sampel sangat panjang atau tidak jelas kaitannya dengan kontribusi (#373 '1'), dan sebagian besar penutupan sweep tidak memiliki komentar penjelasan."
+  ]
+}

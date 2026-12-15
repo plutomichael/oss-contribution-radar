@@ -1,0 +1,72 @@
+{
+  "version": 4,
+  "repo": "odysseus-dev/odysseus",
+  "sample_scope": "Search API per label (closed, updated desc, pace 2.2s, retry 403): good first issue=1, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union=1 (hanya #2647) <8 sehingga fallback newest 20 closed overall (total_count 1386 saat fetch), updated 2026-11-24 s.d. 2026-12-15. Tiap issue dibaca penuh: semua comment, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference (author, merged/merged_by, body).",
+  "sampled_issue_numbers": [
+    6497,
+    7433,
+    7089,
+    7081,
+    7078,
+    7085,
+    7083,
+    7428,
+    7426,
+    7427,
+    3447,
+    7424,
+    7421,
+    7423,
+    7320,
+    7322,
+    7416,
+    7405,
+    6673,
+    5561
+  ],
+  "confidence": "medium-low",
+  "narrative": "Pola dominan di 20 issue tertutup terbaru ini adalah PR-first tanpa ritual claim atau assign: tidak ditemukan satu pun komentar klaim ('saya kerjakan/ambil') dari kontributor eksternal, dan 19 dari 20 issue tidak pernah punya assignee. Satu-satunya assigned adalah #7322 yang di-assign sendiri oleh o3LL (MEMBER) lalu dikerjakan sendiri. github-actions[bot] hanya memberi label ready for review/needs more info dan menegur deskripsi issue yang belum lengkap, bukan meng-assign. Alur yang benar-benar terjadi: penulis issue sering membuka PR sendiri beberapa menit setelah issue dengan body 'Fixes #N' atau 'Part of #N' menarget branch dev, lalu core (alteixeira20/o3LL) mem-merge dan menutup issue. Kasus merged yang bersih dari luar inti adalah silent PR winner di #6673: dxrpl membuka PR #6708 tanpa komentar klaim apa pun di issue (0 komentar), di-merge oleh o3LL, sementara PR duplikat yang datang belakangan dari x6XHACHIX9x (#7401) tertutup tanpa merge pada hari yang sama. Sisanya didominasi reporter-fix oleh core sendiri (#7426/#7427/#7428/#7423/#7421 via PR #7429 oleh o3LL di-merge alteixeira20; #7405 self-merge o3LL; #7320 self-merge alteixeira20) yang dikeluarkan dari successful_claims, serta deretan PR reporter yang kandas: lima issue Iltius (#7089, #7081, #7078, #7085, #7083) dibuka bersamaan dengan PR-nya pada 2026-11-06, ditutup-dibuka lagi untuk rework, lalu ditutup oleh penulisnya sendiri pada 2026-12-09 dengan semua PR closed unmerged; #3447 (mazen-salah, PR #3452 closed unmerged, issue ditutup o3LL) dan #5561 (whoxllm, PR #5494 closed unmerged, ditutup penulisnya) bernasib serupa. Karena tidak ada rantai claim-komentar -> PR sendiri -> merge oleh eksternal non-core di sampel ini, successful_claims dikosongkan secara jujur.",
+  "how_take": {
+    "claim": "Hampir tidak ada mekanisme claim di sampel: tidak ada komentar klaim dari pihak luar di 20 thread, dan tidak ada bot /assign yang terlihat. Orang mengambil pekerjaan dengan langsung membuka PR yang menautkan issue (dxrpl di #6673/PR #6708 tanpa satu komentar pun di issue; o3LL membuka PR #7429 beberapa menit setelah issue-nya sendiri; Iltius membuka issue+PR hampir bersamaan). Menunggu jawaban atas 'boleh saya kerjakan?' tidak punya preseden di data ini.",
+    "assign": "Assign praktis tidak dipakai: hanya #7322 yang pernah assigned, itu pun o3LL men-assign dirinya sendiri dan ia berstatus MEMBER. Tidak ada penugasan oleh maintainer kepada newcomer, tidak ada rotasi, dan tidak ada pelepasan assignee karena mangkrak di sampel. github-actions[bot] hanya memasang label ready for review atau needs more info.",
+    "pr": "PR-first ke branch dev (template PR menegaskan dev, bukan main yang release-curated), dengan 'Fixes #N'/'Part of #N' di body. Balapan PR nyata terjadi di #6673: PR #6708 dari dxrpl di-merge o3LL, PR susulan #7401 dari x6XHACHIX9x closed unmerged. Kegagalan tipikal berupa PR reporter yang ditutup tanpa merge dan issue-nya ditutup penulisnya (batch Iltius 2026-11-06 -> ditutup 2026-12-09; #5561/PR #5494; #3447/PR #3452 yang issue-nya ditutup o3LL). Template PR meminta bukti pengujian dan screenshot, dan bot CI memeriksa kelengkapan deskripsi PR.",
+    "close": "Penutup bervariasi mengikuti siapa yang menyelesaikan: core yang mem-merge (alteixeira20 menutup #7421/#7423/#7426/#7427/#7428 sesaat setelah merge; o3LL menutup #6673 dan #3447), penulis sendiri untuk withdrawn/self-close (Iltius, foolish-dev di #7424 'not pursuing a PR', rzilem di #7416 opened in error, whoxllm di #5561), dan core not-planned untuk di luar scope (#6497 oleh alteixeira20). Bot tidak menutup issue mana pun di sampel; 'closed' karena itu tidak selalu berarti resolved."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "Iltius",
+      "quote": "Closing this while the related change is reworked and re-offered as one validated contribution at a time.",
+      "issue_number": 7089,
+      "issue_url": "https://github.com/odysseus-dev/odysseus/issues/7089",
+      "outcome": "Reporter-PR kandas: PR #7090 lalu rework PR #7092 keduanya closed unmerged; issue ditutup-dibuka lagi pada 2026-11-06 lalu ditutup permanen oleh Iltius sendiri 2026-12-09, bukan resolved via merge."
+    },
+    {
+      "author_login": "Iltius",
+      "quote": "Evidence for the draft: branch `upstream/music` in the fork (three commits), and `pytest tests/test_music_service.py tests/test_music_routes.py",
+      "issue_number": 7083,
+      "issue_url": "https://github.com/odysseus-dev/odysseus/issues/7083",
+      "outcome": "Reporter-PR kandas: tiga PR terkait (#7084, #7098, #7099) semuanya closed unmerged; issue ditutup Iltius sendiri 2026-12-09 dalam batch yang sama dengan #7089/#7081/#7078/#7085."
+    },
+    {
+      "author_login": "foolish-dev",
+      "quote": "Closing — not pursuing a PR for this right now.",
+      "issue_url": "https://github.com/odysseus-dev/odysseus/issues/7424",
+      "issue_number": 7424,
+      "outcome": "Ditarik sendiri sebelum ada PR: issue dibuka 2026-11-28, penulis menutupnya keesokan hari menyatakan tidak akan membuka PR; tidak ada assignee, tidak ada PR cross-reference."
+    }
+  ],
+  "steps": [
+    "Langsung buka PR ke branch dev (bukan main) yang menautkan issue dengan Fixes #N atau Part of #N — di repo ini tidak ada antrean claim/assign yang perlu ditunggu, dan preseden yang berhasil pun begitu (PR #6708 untuk #6673).",
+    "Lengkapi template issue secara penuh sebelum berharap ditinjau: revision 12 karakter SHA dan dropdown 'Are you willing to submit a fix?/implement this?' yang kosong membuat github-actions[bot] memberi label needs more info dan komentar peringatan (#6497, #7433).",
+    "Ajukan satu kontribusi tervalidasi dalam PR kecil, bukan paket besar: batch lima issue+PR Iltius (#7078/#7081/#7083/#7085/#7089) berakhir dengan semua PR closed unmerged dan komentar rework 'one validated contribution at a time'.",
+    "Sertakan bukti di PR sesuai template — hasil test yang benar-benar dijalani (mis. pytest yang dikutip Iltius di #7083) dan screenshot untuk perubahan UI — karena bot memeriksa bagian Screenshots/How to Test pada deskripsi PR (#7405).",
+    "Cek dulu PR terbuka lain untuk issue yang sama sebelum membuka duplikat: di #6673 PR pertama (dxrpl #6708) yang di-merge, PR susulan x6XHACHIX9x #7401 closed unmerged pada hari issue ditutup."
+  ],
+  "caveats": [
+    "Fallback penuh: union berlabel pemula hanya 1 issue (#2647, good first issue) dan 8 label lain 0 setelah retry 403 dengan backoff; sampel 20 adalah closed overall terbaru (updated desc), bukan kohort issue pemula, sehingga confidence medium-low.",
+    "Skew tanggal: ordering updated desc menyeret batch lama Iltius (#7078/#7081/#7083/#7085/#7089, dibuat 2026-11-06) yang ter-bump oleh penutupan massal 2026-12-09, serta issue Juni #3447 yang baru ditutup 2026-11-29; pola ini adalah potret repo saat ini, bukan tingkat keberhasilan historis.",
+    "Status core disimpulkan secara perilaku dari author_association MEMBER (o3LL, alteixeira20) dan pola merged_by/closer di timeline; endpoint collaborators tidak dikueri. PR hanya dibaca dari metadata/body cross-reference, bukan komentar review PR satu per satu.",
+    "cross-reference ke issue lain (bukan PR) diabaikan sebagai bukti PR, misalnya rujukan #5629/#1479/#5897/#4041 pada #5561 dan rujukan #4071 pada #7421."
+  ]
+}

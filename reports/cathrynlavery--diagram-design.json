@@ -1,0 +1,84 @@
+{
+  "version": 4,
+  "repo": "cathrynlavery/diagram-design",
+  "sample_scope": "Fallback sample: per-label Search API (repo:cathrynlavery/diagram-design is:issue is:closed, updated desc) counts good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0 on paced retry after initial 403, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; label union=0 (<8), so newest 20 closed overall (total_count=159) sampled. Repo label list does contain 'good first issue' and 'help wanted' but no closed issues carry beginner labels in search. Updated range 2026-12-01T22:39:44Z..2026-12-13T23:02:23Z. Per issue read all comments, timeline ASSIGNED/CLOSED/CROSS_REFERENCED/labelled events, current assignees, and every cross-referenced PR in-repo (author, merged/merged_by, body).",
+  "sampled_issue_numbers": [
+    609,
+    640,
+    622,
+    623,
+    610,
+    588,
+    518,
+    575,
+    189,
+    497,
+    262,
+    561,
+    582,
+    574,
+    461,
+    556,
+    583,
+    585,
+    587,
+    553
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di 20 issue tertutup terbaru (159 total tertutup, union berlabel pemula 0) adalah tanpa assignment: tidak ada satu pun sampled issue yang punya assignee atau event ASSIGNED, dan jalur masuknya adalah PR langsung atau komitmen komentar setelah maintainer OWNER cathrynlavery memberi tinjauan terjadwal/greenlight. Untuk bug presisi (mis. #609, #622, #623, #610), maintainer mengkonfirmasi akar masalah dengan lokasi kode dan batasan perbaikan (warisan marker dari <g>, parsing quote-aware, backslashreplace bukan memaksa UTF-8), lalu kontributor eksternal membuka PR tanpa komentar klaim — pemenang diam — dan OWNER me-merge serta menutup issue dalam detik yang sama (PR #635, #647, #632, #633). Untuk proposal/fitur (#588, #262) gerbangnya adalah komentar 'Greenlit for a PR' dari OWNER yang membatasi ruang lingkup ADR; pengusul kemudian menyatakan implementasi (#588) atau langsung membuka PR (#590), keduanya di-merge OWNER. Klaim komentar eksplisit langka dan bersih pada #582 ('I can take this.' oleh Ethereal49, PR #584 di-merge OWNER). Fix oleh pelapor sendiri tercatat terpisah (#640 oleh cryptoadu PR #641, #585 oleh thirstyraven PR #586, #553 oleh Hank-tha-Cowdog PR #554) dan PR pesaing yang kalah ditutup tanpa merge (#536 oleh abdul-karim-mia pada #518 yang tersusul #528/#529, #557 oleh ChannyCloud pada #553). Core/collaborator mvanhorn menyelesaikan kasusnya sendiri (self-merge #190 pada #189, self-merge #595 pada #518) sehingga dikecualikan dari klaim eksternal. Issue tanpa solusi ditutup not_planned oleh OWNER (#461 di luar scope, #556 tanpa deskripsi, #583 duplikat) — tertutup bukan selalu resolved.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim formal/assignment yang terlihat; klaim informal berupa komentar komitmen ('I can take this.' pada #582, 'I will implement this as approved: ...' pada #588 setelah greenlight OWNER), atau kontributor langsung membuka PR tanpa klaim sama sekali (pemenang diam #635/#647/#632/#633). Contoh greenlight: OWNER pada #588 dan #262 menulis 'Greenlit for a PR:' dengan batasan ADR sebelum PR dibuka.",
+    "assign": "Tidak ada assigner bot/manusia dalam sampel: semua assignees kosong dan tidak ada event ASSIGNED/UNASSIGNED pada 20 timeline yang dibaca. Gate pengganti assignment adalah komentar tinjauan terjadwal OWNER yang mengkonfirmasi bug dan menetapkan arah perbaikan (#609/#622/#623/#610) atau greenlight bersyarat untuk proposal (#588/#262).",
+    "pr": "PR eksternal di-merge OWNER cathrynlavery (bukan self-merge) dan issue ditutup oleh OWNER pada detik yang sama. Kegagalan berupa PR pesaing ditutup unmerged: #536 (abdul-karim-mia, item 1+3 #518) kalah dari #528/#529 TanmayShah29, dan #557 (ChannyCloud, pendekatan docs-only) kalah dari PR pelapor #554 pada #553. PR core mvanhorn (#190, #537, #595) dikecualikan sebagai bukan klaim eksternal.",
+    "close": "Penutupan mengikuti merge: OWNER menutup issue 1-2 detik setelah merged_at PR-nya pada kasus resolved. Tertutup juga berarti not_planned/duplikat oleh OWNER (#461, #556, #583) atau self-close pelapor untuk issue uji yang dibuka tidak sengaja (#587 liqweed) — jadi state_reason dan isi thread harus dibaca, bukan diasumsikan resolved."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Ethereal49",
+      "quote": "I can take this.",
+      "issue_number": 582,
+      "issue_url": "https://github.com/cathrynlavery/diagram-design/issues/582",
+      "pr_number": 584,
+      "pr_url": "https://github.com/cathrynlavery/diagram-design/pull/584"
+    },
+    {
+      "author_login": "YalcinkayaE",
+      "quote": "I will implement this as approved: add Problem-investigation decomposition as a semantic pattern routed to the existing Dependency graph type",
+      "issue_number": 588,
+      "issue_url": "https://github.com/cathrynlavery/diagram-design/issues/588",
+      "pr_number": 605,
+      "pr_url": "https://github.com/cathrynlavery/diagram-design/pull/605"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "abdul-karim-mia",
+      "quote": "Addresses items 1 and 3 of #518:",
+      "issue_number": 518,
+      "issue_url": "https://github.com/cathrynlavery/diagram-design/issues/518",
+      "outcome": "Quote from PR #536 body (no claim comment on issue). PR closed unmerged; items 1 and 3 of owner-authored #518 were instead resolved by TanmayShah29 PRs #528/#529 (merged by OWNER). Superseded/competing PR, counted as failed PR race not a comment claim."
+    },
+    {
+      "author_login": "ChannyCloud",
+      "quote": "Adds a small clarification in ADR 0002 so requests for AFMAN-style procedure charts are handled through existing visual types and semantic patterns",
+      "issue_number": 553,
+      "issue_url": "https://github.com/cathrynlavery/diagram-design/issues/553",
+      "outcome": "Quote from PR #557 body (no claim comment on issue). Docs-only alternative PR closed unmerged; reporter Hank-tha-Cowdog PR #554 implementing the procedure chart was merged by OWNER instead. Competing PR closed without merge."
+    }
+  ],
+  "steps": [
+    "Baca komentar tinjauan terjadwal OWNER sampai selesai sebelum menulis kode: di repo ini komentar itu menetapkan batas perbaikan (mis. pada #609 pertahankan state marker warisan lewat <g>/<svg> termasuk override 'none'; pada #610 pakai backslashreplace, bukan memaksa UTF-8) dan daftar kasus regresi yang diminta — PR yang hanya memperbaiki reproducer persis dinilai belum lengkap.",
+    "Untuk proposal tipe/pola baru, tunggu greenlight eksplisit 'Greenlit for a PR' dari OWNER dan patuhi batasannya: ADR 0002 (rutekan ke tipe visual yang ada, jangan menambah tipe visual baru tanpa penerimaan formal) dan ADR 0009 (jangan sentuh field version di plugin.json), seperti syarat pada #588 dan #262.",
+    "Klaim secara informal di issue, bukan lewat assignment (tidak ada assignee/bot assign di sampel): pola yang berhasil di #582 adalah komentar singkat berisi rencana ('I can take this.' + file lockfile mana yang akan di-bump dan audit before/after), lalu PR langsung. Cek cross-reference yang sudah ada dulu — PR pesaing #536 dan #557 ditutup unmerged karena kalah/tergantikan.",
+    "Ikuti template badan PR repo ini secara harfiah: bagian 'What does this PR do?', 'Visual proof' (tulis Not applicable hanya untuk checker/test murni), dan checklist 'Validation gates' dengan hasil gate lokal yang dijalankan; untuk pola baru, wiring verifier + adversarial tests ke .github/workflows/ci.yml dan .maintainer-policy.json secara eksplisit diminta pada #588.",
+    "Sediakan reproducer minimal presisi sejak membuka issue/PR (baris kode, commit main, dan output salah) — issue kosong #556 dan usul di luar scope #461 ditutup not_planned OWNER, sedangkan laporan presisi #609/#622/#623 mendapat tinjauan teknis mendetail dan berujung merge."
+  ],
+  "caveats": [
+    "Fallback sample: union label pemula closed = 0 dari 9 label yang dicari (beginner sempat 403 lalu retry paced menghasilkan 0; help wanted sesi pertama 0, retry sempat 403 sehingga hitungan help wanted bertumpu pada query pertama), padahal daftar label repo memuat 'good first issue' dan 'help wanted' — tidak ada bukti label itu dipakai pada cohort tertutup yang disampel.",
+    "Updated-desc skew: sampel didominasi aktivitas/policy sweep OWNER 2026-12-07 dan bump lama (mis. #189, #262 tertutup jauh setelah PR-nya), bukan cohort pemula baru; confidence diturunkan ke medium karena itu.",
+    "Reporter-fix/silent winners tidak dihitung sebagai successful_claims: #641, #586, #554 adalah fix pelapor sendiri dan #635/#647/#632/#633 adalah PR pemenang tanpa komentar klaim — pola itu hanya dicatat di narrative/how_take.",
+    "Core status disimpulkan dari authorAssociation OWNER/COLLABORATOR dan perilaku self-merge (mvanhorn #190/#595), bukan dari daftar kolaborator terpisah.",
+    "Dua failed_claims mengutip badan PR (bukan komentar issue) karena kedua penulis tidak pernah berkomentar klaim di issue; outcome menjelaskannya secara eksplisit dan kutipan terverifikasi sebagai substring badan PR mereka.",
+    "Tidak ada bot claim/stale yang terlihat pada sampel ini; penutupan manual OWNER dan satu self-close pelapor (#587) yang teramati."
+  ]
+}

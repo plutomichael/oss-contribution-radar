@@ -1,0 +1,62 @@
+{
+  "version": 4,
+  "repo": "localsend/localsend",
+  "sample_scope": "Search API per-label (repo:localsend/localsend is:issue is:closed, updated desc, pace 2.2s + retry 403): 'good first issue'=4 [2391,1342,1424,166], 'help wanted'=12 [1200,307,66,675,115,649,1251,883,101,710,666,235], 'good-first-issue'=0, 'beginner-friendly'=0, 'easy'=0 (after paced 403 retries), 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'beginner' exhausted first pass then retry=0. Union=16 deduped; >=8 so no fallback to closed-overall. Sampled all 16 (newest/only labelled closed by updated_at). Issue created 2023-01-30 to 2025-04-06; updated range includes 2025-09/2026-09 necrobump closures. Per issue read: all comments, full timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED), current assignees, and every cross-referenced PR in this repo (author, merged, merged_by, body).",
+  "sampled_issue_numbers": [
+    1200,
+    307,
+    66,
+    2391,
+    675,
+    115,
+    649,
+    1251,
+    1342,
+    1424,
+    166,
+    883,
+    101,
+    710,
+    666,
+    235
+  ],
+  "confidence": "medium",
+  "narrative": "Dominan: repo ini PR-first tanpa sistem claim/assign. Pada 16 issue berlabel pemula/help-wanted yang ditutup, tidak ada satu pun event ASSIGNED/UNASSIGNED di timeline dan assignees kosong saat diambil; label dipasang maintainer (Tienisto), bukan mekanisme pengambilan. Kontributor eksternal yang PR-nya digabung tidak mengklaim lebih dulu: ivansapr membuka PR #2455 untuk #2391 dan CHUNG-HAO membuka PR #1444 untuk #1424 tanpa komentar sama sekali di issue, sedangkan NightFeather0615 baru berkomentar untuk #166 setelah PR #1222 digabung bahwa ia lupa menautkan issue. Ketiga PR eksternal itu digabung oleh Tienisto (MEMBER). Pola reporter-fix terlihat di #666: pelapor I-Want-ToBelieve menyatakan akan mengirim PR setelah menguji, lalu PR #669 digabung Tienisto di hari yang sama — ini fixer adalah pelapor sendiri, bukan klaim eksternal. Sebagian besar penyelesaian justru pekerjaan core: Tienisto menggabung PR buatannya sendiri (#950/#710, #1470/#115, #658/#649, #1477/#1342) dan PR ShlomoCode (#1797/#675) digabung Tienisto, sehingga tidak dihitung sebagai klaim newcomer. Upaya eksternal tanpa PR di repo gagal mendarat: kero990 berbulan-bulan bereksperimen soal ARM64 di #101 dan mengunggah build eksternal, tetapi tidak ada PR yang digabung dan binary ARM64 akhirnya datang dari pekerjaan CI core (v1.13.0). Penutupan juga tidak selalu berarti resolusi eksternal: #1200 ditutup not_planned oleh ShlomoCode pada 2026, #1251 ditutup pelapor sendiri karena kebutuhannya hilang, #883 ditutup tanpa PR, dan #675 baru ditutup 2025 meski PR-nya digabung 2024.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang dipakai di sampel. newcomers tidak berkomentar mengambil issue lalu menunggu assignment; mereka membuka PR langsung (ivansapr #2455 untuk #2391; CHUNG-HAO #1444 untuk #1424; keduanya tanpa komentar di issue), atau mengusulkan pendekatan implementasi lalu core yang menggabungnya sendiri (dancojocaru2000 di #115). Satu-satunya undangan eksplisit bersifat informal dari maintainer, bukan assignment: di #666 Tienisto menulis 'If you feel confident, you can make a PR' dan pelapornya lalu mengerjakan PR #669.",
+    "assign": "Tidak ada assignment sama sekali dalam sampel: 0 event assigned/unassigned di timeline ke-16 issue dan assignees kosong. Tidak ada bot assign, tidak ada '/assign', tidak ada deadline/unassign, tidak ada rotasi. Tienisto (MEMBER) memasang label 'good first issue'/'help wanted'; ShlomoCode (MEMBER) muncul sebagai pengomentar/penutup belakangan. Gate-nya bukan siapa ditugaskan, melainkan siapa membuka PR yang bisa digabung maintainer.",
+    "pr": "Jalur mendarat adalah PR sukarela yang digabung MEMBER (Tienisto hampir selalu merged_by). PR eksternal tanpa klaim sebelumnya digabung (#2455, #1444, #1222) selama perubahan kecil dan tertaut ke issue. Kegagalan khas: pekerjaan di luar PR repo (#101 kero990 mengunggah tarball ARM64 eksternal, tanpa PR, issue akhirnya ditutup core setelah binary CI v1.13.0), serta keterlambatan penautan (NightFeather0615 lupa menautkan #166 dari PR #1222 dan baru mengomentar setelah merge). PR core self-merge (#950, #1470, #658, #1477 oleh Tienisto; #1797 oleh ShlomoCode digabung Tienisto) dikecualikan sebagai bukan klaim newcomer.",
+    "close": "Issue ditutup MEMBER, sering jauh setelah PR digabung: #2391 PR digabung 2025-05-14 tetapi issue ditutup ShlomoCode 2025-09-29; #675 PR #1797 digabung 2024-09-22 tetapi issue ditutup Tienisto 2025-09-21. Penutup lain: pelapor sendiri (#1251 SpieringsAE, kebutuhan hilang), not_planned (#1200 oleh ShlomoCode), dan penutupan tanpa PR (#883). Jadi 'closed' bukan bukti ada newcomer yang mengambil issue; dan 'completed' mencakup fix core sendiri yang menutup lama setelah merge."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "kero990",
+      "quote": "I have uploaded an arm64 compilation file on Github for everyone to test if it can be used.",
+      "issue_number": 101,
+      "issue_url": "https://github.com/localsend/localsend/issues/101",
+      "outcome": "Failed/stuck attempt without a repo PR: berbulan-bulan eksperimen flutter-elinux/ARM64 dan build eksternal diunggah di issue, tidak ada PR-nya yang digabung; Tienisto (core) akhirnya menutup issue dengan menyatakan binary ARM64 tersedia di v1.13.0. Bukan klaim yang mendarat."
+    },
+    {
+      "author_login": "dancojocaru2000",
+      "quote": "This could possibly be implemented by adding a shortcut to the app in the SendTo folder, and reading the path to the file/folder from the command line arguments",
+      "issue_number": 115,
+      "issue_url": "https://github.com/localsend/localsend/issues/115",
+      "outcome": "Implementation proposal only, no PR from author: usulan SendTo shortcut/command-line tidak diterjemahkan menjadi PR oleh pengusul; fitur context menu akhirnya digabung sebagai PR core Tienisto #1470 (self-merge) yang menutup #115."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu claim/assignment: di sampel tidak ada assign (0 event). Langsung kerjakan dan buka PR yang tertaut jelas (mis. 'Fixing: #2391' seperti PR #2455 ivansapr), karena PR eksternal tanpa komentar klaim pun digabung Tienisto.",
+    "Tautkan issue sejak PR dibuka dan sebut nomornya di body/titel: NightFeather0615 (#166/PR #1222) harus berkomentar sesudah merge karena lupa menautkan issue-nya.",
+    "Untuk isu platform yang maintainer tidak bisa uji (Linux/Wayland/ARM/macOS/Windows lama), sertakan bukti pengujian sendiri di body PR — pola yang berhasil di reporter-fix #666/PR #669 adalah daftar lima situasi GTK_CSD yang diuji satu per satu; Tienisto berulang kali menyatakan tidak punya perangkatnya (#66, #101) dan mengundang PR hanya bila pengusul percaya diri.",
+    "Jangan berhenti pada build/prototype di luar repo: upaya ARM64 kero990 di #101 tidak pernah menjadi PR di repo ini dan kalah oleh pekerjaan CI core; hanya PR di localsend/localsend yang bisa digabung.",
+    "Setelah PR digabung, pantau issue-nya: issue bisa tetap terbuka berbulan-bulan (#675: PR 2024, tutup 2025; #2391: merge Mei 2025, tutup Sep 2025) sampai maintainer menutupnya, jadi sebutkan link PR di issue bila belum cross-referenced."
+  ],
+  "caveats": [
+    "Sampel kecil dan miring ke lama: union hanya 16 (good first issue 4 + help wanted 12; label pemula lain 0). Created 2023-01-30..2025-04-06; pengurutan updated-desc ikut terangkat penutupan 2026-09 (#1200, #307) — bukan kohort newcomer segar.",
+    "Label 'beginner' menghabiskan retry 403 pada putaran pertama (secondary rate limit token bersama), lalu retry terjadwal mengembalikan 0; label 'easy' juga hanya lolos setelah retry paced. Label lain 0 dari Search API.",
+    "successful_claims kosong secara sengaja: tidak ada rantai eksternal claim-dulu-baru-PR-digabung di sampel. PR eksternal yang digabung tanpa klaim sebelumnya (#2455/ivansapr, #1444/CHUNG-HAO, #1222/NightFeather0615) adalah silent PR winners dan dicatat di narrative, bukan klaim; #669/I-Want-ToBelieve adalah reporter-fix (pelapor=penulis PR) dan di-flag di narrative.",
+    "Status core disimpulkan dari author_association MEMBER (Tienisto, ShlomoCode) dan pola merged_by/closer yang berulang, bukan daftar kolaborator terpisah.",
+    "Cross-references lintas repo dikeluarkan sebagai bukti resolusi (mis. #115 dirujuk dari zpp0196/localsend-rs#2; #101 dari flutter/flutter#134287 dan flathub#34) — hanya PR ber-html_url di localsend/localsend yang dipakai. Timeline #883 menunjukkan penutup tak tersedia (actor None); diklasifikasikan sebagai tutup tanpa PR, bukan resolusi."
+  ]
+}

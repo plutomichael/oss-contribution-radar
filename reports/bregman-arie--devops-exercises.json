@@ -1,0 +1,67 @@
+{
+  "version": 4,
+  "repo": "bregman-arie/devops-exercises",
+  "sample_scope": "Per-label Search API closed updated desc (pace 2.2s, retry 403): 'good first issue'=4, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=3; union berlabel=4 issue (#3,#5,#65,#182), <8 sehingga fallback ke 20 closed terbaru overall via Search API is:issue is:closed updated desc, total fallback 72. Sampel akhir 20 (#10669,#10655,#10624,#10621,#10590,#10613,#10592,#10615,#10586,#10573,#10563,#10547,#10554,#10488,#10299,#10269,#10245,#10239,#65,#414); per issue dibaca semua comment, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-referenced/ter-link. Labelled #3,#5,#182 dibaca tambahan hanya sebagai konteks historis di luar sampled_issue_numbers.",
+  "sampled_issue_numbers": [
+    10669,
+    10655,
+    10624,
+    10621,
+    10590,
+    10613,
+    10592,
+    10615,
+    10586,
+    10573,
+    10563,
+    10547,
+    10554,
+    10488,
+    10299,
+    10269,
+    10245,
+    10239,
+    65,
+    414
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di sampel fallback 20 bukan alur klaim-assign-PR, melainkan issue kosong/spam/promosi yang ditutup pelapor sendiri atau disapu pemilik repo, tanpa satu pun assignee dan tanpa event ASSIGNED di timeline ke-20 issue. Sebagian besar penutupan adalah self-close oleh reporter segera setelah membuat issue (mis. #10669, #10621, #10554), permintaan maaf promosi oleh pelapor sendiri di #10615, atau sapuan pemilik bregman-arie pada 2025-12-27T14:23 untuk empat issue kosong/spam (#10590,#10613,#10592,#10573) dalam menit yang sama; tidak terlihat bot stale yang menutup. Satu-satunya PR merged di sampel adalah silent winner: PR #93 oleh thejoycekung untuk #65, merged_by surister (CONTRIBUTOR yang juga pelapor #65 pada 2020-07-19), tanpa komentar klaim dari penulis PR di issue, sehingga tidak dihitung sebagai successful claim. Pada #65 pemilik repo justru menulis 'Feel free to submit changes to the repository using pull requests', lalu komentar 'i would like to work on it' dari orang lain pada 2023 tidak mendapat assignment maupun PR dan issue baru ditutup surister pada 2023-10-23 dengan memisahkan sisa poin ke issue baru. Reporter-fix #10547 oleh ahmadpiran lewat PR #10548 ditutup unmerged pada 2025-02-12 dan issue ditutup sendiri sebelas hari kemudian, menunjukkan PR langsung tanpa assignment tidak menjamin review atau merge.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang bekerja di sampel: tidak ada komentar klaim yang diikuti assignment atau PR milik pengklaim, dan tidak ada event ASSIGNED pada 20 issue. Contoh historis #65: bregman-arie menjawab pertanyaan kontributor dengan 'Feel free to submit changes to the repository using pull requests', bukan assignment; komentar niat 'i would like to work on it' (Madhavmoudhgal, 2023-09-26) tidak berlanjut ke PR.",
+    "assign": "Tidak ada assigner (bot maupun manusia) yang teramati. Seluruh sampel memiliki assignees kosong dan timeline tanpa ASSIGNED/UNASSIGNED; assignment bukan gate, tetapi juga bukan sinyal reservasi—siapa pun dapat membuka PR tanpa memegang issue.",
+    "pr": "Jalur yang terbukti adalah PR langsung tanpa klaim: PR #93 ('Relates to #65', merged oleh surister) masuk tanpa komentar klaim penulisnya di #65. Kegagalannya terlihat pada reporter-fix PR #10548 untuk #10547 yang ditautkan langsung ke issue dari body PR, lalu closed unmerged tanpa merged_by; tidak ada bukti cherry-pick/direct-commit pengganti di thread #10547.",
+    "close": "Closed umumnya berarti self-close pelapor atau sapuan pemilik, bukan resolved. Mayoritas timeline sampel hanya berisi event closed oleh reporter sendiri; empat issue kosong ditutup bregman-arie hampir bersamaan pada 2025-12-27T14:23. Pengecualian #65 ditutup surister pada 2023-10-23, lebih dari tiga tahun setelah PR #93 merged, dengan komentar bahwa sisa tugas dibuka sebagai issue baru."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "Madhavmoudhgal",
+      "quote": "i would like to work on it",
+      "issue_number": 65,
+      "issue_url": "https://github.com/bregman-arie/devops-exercises/issues/65",
+      "outcome": "Niat bekerja dinyatakan 2023-09-26 tanpa assignment dan tanpa PR dari penulisnya di thread; issue ditutup surister 2023-10-23 karena PR #93 sudah menyelesaikan poin lama dan sisanya dipisah ke issue baru. Klaim menggantung, bukan rotasi/unassign."
+    },
+    {
+      "author_login": "ahmadpiran",
+      "quote": "This pull request addresses the issue",
+      "issue_number": 10547,
+      "issue_url": "https://github.com/bregman-arie/devops-exercises/issues/10547",
+      "outcome": "Kutipan dari body PR #10548 (reporter-fix: pelapor = penulis PR). PR closed unmerged 2025-02-12 tanpa merged_by, lalu pelapor menutup issue sendiri 2025-02-23; tidak ada merged PR balasan di thread."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu/klaim assignment: di #65 pemilik mengarahkan langsung ke pull request ('Feel free to submit changes to the repository using pull requests') dan sampel menunjukkan nol assignment, jadi kirim diff nyata sebagai PR pertama.",
+    "Tautkan PR secara eksplisit ke path exercise yang diperbaiki dan nomor issue dalam body PR seperti pola PR #10548 ke #10547 ('This pull request addresses the issue') atau 'Relates to #65' pada PR #93, karena tidak ada cross-reference otomatis dari klaim lisan.",
+    "Targetkan perubahan konten spesifik di topics/<topik>/exercises/... (mis. required_providers main.tf Terraform local pada #10547, pemindahan soal list-comprehension pada #65/#93); issue kosong generik di sampel tidak menghasilkan PR sama sekali.",
+    "Tindak lanjuti PR yang diam: #10548 closed unmerged tanpa review balasan di thread, jadi pantau status PR dan siap perbaiki/reopen daripada menganggap komentar niat seperti di #65 sudah mengamankan tugas.",
+    "Bedakan self-close dari selesai: issue yang ditutup pelapor sendiri atau disapu pemilik (empat issue pada 2025-12-27T14:23) bukan sinyal tugas beres—periksa merged_by PR terkait sebelum mengklaim pola sukses."
+  ],
+  "caveats": [
+    "Confidence low: union berlabel hanya 4 (<8) sehingga dipakai fallback 20 closed terbaru overall yang didominasi spam/issue kosong/promosi dan self-close, bukan kohort newcomer yang representatif; labelled #3,#5,#182 dibaca hanya sebagai konteks historis di luar sampled_issue_numbers.",
+    "Label 'good-first-issue' dan 'easy pickings' sempat 403 secondary rate-limit lalu berhasil 0 setelah retry berjenjang (pace 2.2s); hitungan label lain dari Search API per label terpisah.",
+    "Sampel updated-desc menjangkau 2020-2026 termasuk tanggal masa depan relatif terhadap pembuatan issue dan satu issue historis #65 dari 2020; penutupan lama/#65 mendistorsi kesegaran pola.",
+    "Status core disimpulkan secara behavioral dari author_association dan merged_by/closer (bregman-arie OWNER; surister CONTRIBUTOR dan pelapor+merger #65/#93), tanpa pemeriksaan collaborators endpoint terpisah.",
+    "Tidak ada bot stale/assign di sampel; closed tidak diperlakukan sebagai resolved kecuali ada PR merged yang terverifikasi (hanya #93, silent winner tanpa komentar klaim sehingga successful_claims kosong secara jujur).",
+    "Cross-reference asing dari body issue (#10245 merujuk repo lain, #10239 repo lain) dikecualikan sebagai bukti PR repo ini; fetch PR asing 404 tidak dipakai."
+  ]
+}

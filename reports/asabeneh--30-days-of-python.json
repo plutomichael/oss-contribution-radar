@@ -1,0 +1,69 @@
+{
+  "version": 4,
+  "repo": "Asabeneh/30-Days-Of-Python",
+  "sample_scope": "Search API per beginner label (closed, updated desc, 2.2s pacing): 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0; union=0 (<8) sehingga fallback ke 20 issue closed terbaru overall (updated desc). Repo memang memiliki label 'good first issue' dan 'help wanted' di daftar label repo, tetapi tidak ada yang terpasang pada closed issue hasil pencarian. Sampel 20: [533, 837, 958, 951, 934, 900, 895, 881, 856, 12, 849, 760, 693, 506, 530, 734, 716, 685, 671, 668]. Untuk tiap issue dibaca: seluruh komentar, timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED/dll.), assignees saat ini, dan detail PR cross-reference (902, 518, 810) serta PR yang disebut di komentar (896).",
+  "sampled_issue_numbers": [533, 837, 958, 951, 934, 900, 895, 881, 856, 12, 849, 760, 693, 506, 530, 734, 716, 685, 671, 668],
+  "confidence": "low",
+  "narrative": "Pola dominan di sampel fallback ini bukan claim-assign formal, melainkan PR-first tanpa assignment: tidak ada satu pun event ASSIGNED/UNASSIGNED dan tidak ada assignee pada 20 issue, dan label pemula tidak terpasang pada closed issue mana pun meski repo memiliki label 'good first issue'/'help wanted'. Sebagian besar sampel adalah issue kosong/spam yang ditutup sendiri oleh pelapor dalam hitungan menit (958, 951, 934, 881, 849, 734, 716, 685, 668, 671) atau hanya pertanyaan/proposal yang ditutup sendiri (856 proposal terjemahan Bengali tanpa komentar dan tanpa PR; 533 spam yang ditutup pelapor). Hanya sedikit rantai claim->PR yang nyata. Satu-satunya keberhasilan eksternal yang terverifikasi adalah nightcityblade pada #900: berkomentar ingin mengerjakan, membuka PR #902 enam menit kemudian, PR digabung oleh Asabeneh dan issue ditutup pada detik yang sama. Sebaliknya kegagalan lebih sering: KarinaNi meminta assignment pada #506 tetapi tidak pernah di-assign dan PR #518-nya ditutup tanpa merge, WaqassKhn (pelapor sekaligus pembuat PR pada #895) menutup issue-nya sendiri saat PR #896 belum merged dan PR itu kemudian ditutup unmerged, harshc01 membuka PR mega multi-issue #810 untuk #760 yang masih open sementara issue-nya sudah ditutup pelapor, dan Momokh99 mendapat izin pemilik untuk terjemahan Prancis pada #837 tetapi tidak menghasilkan PR yang ter-cross-reference sebelum menutup issue-nya sendiri. #693 ditutup pelapor setelah mengecek branch master dan menemukan masalahnya sudah tidak ada. Jadi gerbangnya bukan assignment, melainkan kecepatan dan kelengkapan PR yang ter-link ke issue, dengan merge langsung oleh pemilik.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim/assignment formal yang bekerja di sampel: nol event ASSIGNED pada 20 issue. Claim bersifat informal, berupa komentar niat seperti nightcityblade pada #900 ('Hi, I'd like to work on this. I'll submit a PR shortly.') atau KarinaNi pada #506 yang justru bertanya 'is it possible to assign it to me?' tanpa pernah di-assign. Untuk proposal besar, pelapor meminta izin terlebih dahulu, misalnya #837 (terjemahan Prancis) yang dibalas Asabeneh 'you can translate it', atau #693 yang ditanggapi kontributor rawbytedev dengan menyambut kontribusi sambil meminta lokasi masalah dispesifikkan.",
+    "assign": "Tidak ada assigner bot maupun maintainer yang meng-assign dalam sampel ini. Permintaan assign eksplisit KarinaNi pada #506 tidak diikuti event ASSIGNED sama sekali; ia tetap langsung membuka PR. Tidak ada deadline, rotasi, atau unassign yang teramati. Penugasan bukan syarat maupun gerbang untuk membuka PR di repo ini berdasarkan bukti sampel.",
+    "pr": "PR adalah gerbang sebenarnya dan bersifat PR-first/race ringan: nightcityblade membuka PR #902 (body 'Fixes #900') beberapa menit setelah komentar claim dan PR itu merged. Kegagalan PR lebih umum daripada keberhasilan: PR #518 milik KarinaNi untuk #506 ditutup unmerged pada 2026-01-10, PR #896 milik pelapor WaqassKhn untuk #895 ditutup unmerged pada 2026-07-04, dan PR #810 milik harshc01 yang menggabungkan banyak issue (termasuk #760) masih open. PR yang digabung oleh pemilik (Asabeneh) pada #900 menutup issue pada detik merge yang sama.",
+    "close": "Close tidak selalu berarti resolved oleh PR. Banyak issue kosong/spam ditutup sendiri oleh pelapor dalam hitungan detik/menit (958, 951, 934, 849, 668). #837 dan #856 (proposal terjemahan) ditutup sendiri oleh pelapor tanpa PR. #895 dan #693 juga ditutup sendiri oleh pelapor. Sebaliknya #900 ditutup Asabeneh bersamaan dengan merge PR #902, #506 dan #530 ditutup Asabeneh pada 2026-01-11 (dengan komentar 'Resolved' pada #506 sehari setelah PR #518 tutup unmerged), #12 pertanyaan ditutup Asabeneh setelah menjawab, dan #760 ditutup pelapor vrajpatelm pada 2026-04-21 padahal PR #810 masih open."
+  },
+  "successful_claims": [
+    {
+      "author_login": "nightcityblade",
+      "quote": "Hi, I'd like to work on this. I'll submit a PR shortly.",
+      "issue_number": 900,
+      "issue_url": "https://github.com/Asabeneh/30-Days-Of-Python/issues/900",
+      "pr_number": 902,
+      "pr_url": "https://github.com/Asabeneh/30-Days-Of-Python/pull/902"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "KarinaNi",
+      "quote": "hey @Asabeneh I would love to fix this issue, is it possible to assign it to me?",
+      "issue_number": 506,
+      "issue_url": "https://github.com/Asabeneh/30-Days-Of-Python/issues/506",
+      "outcome": "Tidak pernah di-assign (nol event ASSIGNED); PR #518 'solved issue #506' ditutup unmerged (merged=false) pada 2026-01-10, lalu Asabeneh menutup issue dengan komentar 'Resolved' pada 2026-01-11 tanpa PR eksternal KarinaNi yang merged."
+    },
+    {
+      "author_login": "WaqassKhn",
+      "quote": "I am interested in changing this",
+      "issue_number": 895,
+      "issue_url": "https://github.com/Asabeneh/30-Days-Of-Python/issues/895",
+      "outcome": "Reporter-fix: pelapor sendiri yang membuat PR #896 dan menutup issue pada 2026-07-03 dengan komentar 'waiting for approval'; PR #896 kemudian ditutup unmerged (merged=false) pada 2026-07-04 sehingga tidak ada merge eksternal."
+    },
+    {
+      "author_login": "Momokh99",
+      "quote": "there's no french translation ill try to finish in a month or so",
+      "issue_number": 837,
+      "issue_url": "https://github.com/Asabeneh/30-Days-Of-Python/issues/837",
+      "outcome": "Pemilik Asabeneh memberi izin terjemahan Prancis di komentar, tetapi tidak ada event ASSIGNED dan tidak ada PR cross-reference dalam timeline; issue ditutup sendiri oleh sang pelapor pada 2026-10-02."
+    },
+    {
+      "author_login": "harshc01",
+      "quote": "just put https instead of http",
+      "issue_number": 760,
+      "issue_url": "https://github.com/Asabeneh/30-Days-Of-Python/issues/760",
+      "outcome": "Mengusulkan perbaikan dan membuka PR mega multi-issue #810 yang pada saat pengambilan data masih open; issue #760 justru ditutup oleh pelapor vrajpatelm pada 2026-04-21 tanpa merge PR tersebut."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: tidak ada ASSIGNED yang teramati pada 20 issue sampel, termasuk permintaan eksplisit KarinaNi pada #506. Komentari niat secara singkat lalu langsung buka PR di hari yang sama, seperti nightcityblade pada #900 yang membuka #902 menit kemudian.",
+    "Tulis 'Fixes #<nomor issue>' di body PR dan tautkan file/hari yang tepat; #902 yang berhasil memakai pola itu untuk #900, sedangkan PR #896 milik WaqassKhn tidak pernah merged.",
+    "Sebutkan lokasi masalah secara spesifik (file Day ke-berapa dan contohnya) saat membuka/menanggapi issue; kontributor rawbytedev pada #693 secara eksplisit meminta itu agar orang lain bisa melanjutkan bila pelapor tidak mengerjakan fix-nya.",
+    "Cek branch master/current HEAD sebelum mengerjakan: pelapor #693 menutup issue-nya sendiri setelah menemukan label duplikat dan parameter lambda yang salah sudah tidak ada lagi di master.",
+    "Untuk pekerjaan besar seperti terjemahan baru (mis. proposal Prancis #837 dan Bengali #856), minta izin/arah pemilik dahulu di issue, tetapi pahami izin komentar bukan assignment dan tidak ada PR yang tercatat untuk kedua proposal itu: kirim PR per bagian sejak awal agar pekerjaan terlihat.",
+    "Hindari satu PR mega untuk banyak issue: PR #810 milik harshc01 menggabungkan perbaikan lintas Day 1/2/8/14/18/22 dan masih open, sementara issue #760-nya sudah ditutup pelapor tanpa merge."
+  ],
+  "caveats": [
+    "Fallback: label pemula per-label semuanya 0 pada closed issue sehingga sampel adalah 20 closed terbaru overall, bukan kohort beginner berlabel; confidence rendah. Daftar label repo memang memuat 'good first issue' dan 'help wanted', tetapi tidak terpasang pada closed issue hasil pencarian.",
+    "Sampel sangat miring ke sampah: sekurang-kurangnya 10 dari 20 issue kosong/spam yang ditutup sendiri oleh pelapor dalam hitungan detik sampai menit, satu issue spam berbahasa Tiongkok (#533) bahkan masih menerima komentar spam pada 2026-12-03, dan ordering 'updated desc' ikut mengangkat bump lama seperti #12 (2019) dan #533 (2024).",
+    "Core status disimpulkan secara perilaku dari author_association (OWNER Asabeneh) dan merged_by; tidak ada event ASSIGNED/UNASSIGNED sama sekali pada 20 timeline yang dibaca.",
+    "PR #896 diambil karena disebut di komentar issue #895 (tidak ada event cross-referenced pada #895); PR #902, #518, #810 diambil dari event cross-referenced dan diverifikasi berada di repo yang sama.",
+    "Komentar 'Resolved' Asabeneh pada #506 sehari setelah PR #518 tutup unmerged tidak dapat dibuktikan dari data timeline sebagai merge PR KarinaNi; kemungkinan fix masuk lewat jalur lain tidak diverifikasi lebih lanjut, sehingga #506 tidak dihitung sebagai successful claim."
+  ]
+}

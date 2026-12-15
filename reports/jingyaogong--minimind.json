@@ -1,0 +1,75 @@
+{
+  "version": 4,
+  "repo": "jingyaogong/minimind",
+  "sample_scope": "Search API per label (repo:jingyaogong/minimind is:issue is:closed, sort updated desc, pace 2.2s, 403 retries with backoff): 'good first issue'=1 (#60), 'help wanted'=2 (#370,#472), 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0; union labelled =3 (<8), so fallback to newest 20 closed overall (total_count=636). Sampled fallback issues [823,992,951,956,810,947,898,875,884,878,880,890,804,872,858,799,846,853,850,841], created 2026-06-20 to 2026-12-11, closed 2026-09-04 to 2026-12-13. Per issue read all comments, ASSIGNED/CLOSED/CROSS_REFERENCED timeline, assignees, and every cross-referenced PR (author, merged/merged_by, body). Labelled #60/#370/#472 were also read for context: #60 is maintainer-authored GPU-time discussion, #370/#472 are maintainer Q&A threads, none is a claimable beginner task.",
+  "sampled_issue_numbers": [
+    823,
+    992,
+    951,
+    956,
+    810,
+    947,
+    898,
+    875,
+    884,
+    878,
+    880,
+    890,
+    804,
+    872,
+    858,
+    799,
+    846,
+    853,
+    850,
+    841
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel fallback 20 issue tertutup terbaru ini adalah PR-first tanpa klaim dan tanpa assignment: tidak ada satu pun event ASSIGNED/UNASSIGNED dan semua assignees kosong, 19 dari 20 issue tidak memiliki komentar klaim sama sekali. Kontributor eksternal langsung membuka PR yang merujuk issue (misalnya PR #950 untuk #810, PR #883 untuk #878, PR #886 untuk #884) dan maintainer/owner jingyaogong menjadi satu-satunya merger dan penutup, sering menutup issue pada detik yang sama dengan merge PR, kadang berminggu-minggu setelah PR dibuka dalam batch merge 2026-10-27. Karena tidak ada komentar klaim sebelum PR yang menang, tidak ada successful_claims yang dapat dibuktikan; pemenang PR yang diam dicatat sebagai pola, bukan klaim. Kegagalan terlihat pada PR yang tidak digabung (#832 digantikan #950 pada #810; #811/#871 untuk fitur #804 tetap tidak digabung meski issue ditutup pelapor; #876/#873 untuk #875/#872 ditutup tanpa merge) dan pada tumpang-tindih di #947 di mana dua PR berbeda (#948 dan #949) keduanya digabung untuk perbaikan yang sama. Beberapa issue diselesaikan langsung oleh maintainer tanpa PR eksternal (#992 lewat commit, #850 lewat perbaikan maintainer), beberapa sekadar pertanyaan yang ditutup maintainer (#951,#956,#890,#799), dan #823 adalah log belajar pelapor sendiri yang ditutup pelapor. Reporter-fix terjadi pada #898/#899, #846/#847, dan #853/#854, tetapi itu bukan klaim eksternal. Label beginner nyaris tidak ada: gabungan berlabel hanya 3 dan ketiganya bukan tugas pemula yang dapat diklaim.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang dipraktikkan. Satu-satunya komentar klaim eksplisit di sampel adalah winnnnnnd pada #804 ('I'd like to take on this issue...'), dan PR-nya #811 tidak pernah digabung. Pemenang yang digabung seperti JasonOA888 (#950 pada #810), cyanseek (#883 pada #878), dan basil-k-aji-dev (#859 pada #858) membuka PR tanpa komentar klaim sebelumnya; mereka adalah silent PR winners, bukan claims.",
+    "assign": "Tidak ada assignment. Seluruh 20 issue sampel memiliki assignees kosong dan nol event ASSIGNED/UNASSIGNED di timeline; tidak ada bot assign, tidak ada /assign, dan tidak ada penolakan eksplisit dari maintainer. Siapa pun boleh langsung mengerjakan lewat PR.",
+    "pr": "PR adalah jalurnya. PR yang digabung mencantumkan Fixes/Closes #N atau (#N) di judul/body, menjelaskan akar masalah dengan file dan bukti sebelum/sesudah (#950, #948, #854, #899), dan digabung oleh jingyaogong. Balapan dan duplikasi nyata: #832 tidak digabung lalu #950 digabung untuk #810, sedangkan #948 dan #949 sama-sama digabung untuk #947; PR fitur besar #811/#871 untuk #804 tetap terbuka tidak digabung meski issue sudah ditutup pelapornya.",
+    "close": "Penutup hampir selalu jingyaogong, biasanya pada detik yang sama dengan merge PR penutup (#950/#810, #948/#947, #886/#884, #883/#878). Closed tidak selalu berarti resolved: #875 beralasan not_planned, #804 ditutup pelapor WangRongsheng tanpa PR digabung, #992/#850 ditutup maintainer setelah commit/perbaikannya sendiri, dan #823 ditutup pelapornya sendiri."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "winnnnnnd",
+      "quote": "I’d like to take on this issue. I plan to implement an OPD trainer and submit a PR once it’s ready.",
+      "issue_number": 804,
+      "issue_url": "https://github.com/jingyaogong/minimind/issues/804",
+      "outcome": "Komentar klaim eksplisit satu-satunya di sampel; PR #811 tidak digabung (masih terbuka/tidak merged saat fetch), PR pesaing #871 juga tidak digabung, dan issue ditutup pelapor WangRongsheng pada 2026-10-14 tanpa merge."
+    },
+    {
+      "author_login": "AmIrRX0",
+      "quote": "使用 MiniMind 自己的 tokenizer ID 构造 n-gram，使重复检测与具体语言无关",
+      "issue_number": 810,
+      "issue_url": "https://github.com/jingyaogong/minimind/issues/810",
+      "outcome": "Kutipan dari body PR #832 (bukan komentar klaim): PR ditutup tanpa digabung 2026-09-20, lalu PR #950 oleh JasonOA888 digabung jingyaogong dan menutup #810."
+    },
+    {
+      "author_login": "Momoyeyu",
+      "quote": "依赖版本整体偏旧，README 还钉在 Python 3.10",
+      "issue_number": 875,
+      "issue_url": "https://github.com/jingyaogong/minimind/issues/875",
+      "outcome": "Kutipan dari body PR #876 (reporter-fix, bukan klaim eksternal): PR ditutup tanpa digabung 2026-10-20, issue #875 ditutup not_planned; PR kembar #873 untuk issue duplikat #872 juga tidak digabung."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu klaim atau assignment — tidak ada keduanya di repo ini. Langsung buka PR dengan 'Fixes #<issue>' di body (atau '(#<issue>)' di judul seperti #950) dan anggap PR pertamamu sebagai klaimmu.",
+    "Periksa PR yang sudah mereferensikan issue itu sebelum mulai: #810 punya #832 yang mati lalu #950 yang menang, dan #947 menggabung dua PR berbeda (#948, #949) untuk perbaikan yang sama, jadi PR duplikat yang tuntas pun bisa tetap digabung atau digantikan.",
+    "Tulis bukti akar masalah ala PR yang menang di sampel ini: lokasi file:line, tabel sebelum/sesudah (#950 untuk rep_penalty), atau reproduksi/uji (#854, #859) — maintainer tidak memberi sinyal lain selain merge.",
+    "Jaga PR tetap kecil dan terfokus pada satu file/isu di trainer/, model/, atau scripts/; dua PR fitur besar untuk #804 (#811, #871) sama-sama tidak digabung berbulan-bulan sementara issue-nya sudah ditutup pelapor.",
+    "Bersabar pada antrean merge batch oleh jingyaogong: #898 menunggu 15 hari, #884/#878/#880 digabung berurutan pada 2026-10-27, dan issue ditutup pada detik yang sama dengan merge — jangan membuka PR kedua untuk issue yang sama hanya karena belum digabung."
+  ],
+  "caveats": [
+    "Sampel fallback: label beginner hanya menghasilkan union 3 issue tertutup ('good first issue'=1, 'help wanted'=2, label lain=0), di bawah ambang 8, sehingga sampel adalah 20 closed overall terbaru; label pemula tidak mewakili kohort yang dapat diklaim.",
+    "Labelled yang dibaca untuk konteks: #60 dibuat dan dilabeli maintainer sendiri sebagai diskusi waktu GPU, #370/#472 adalah thread Q&A maintainer, bukan tugas orang luar — label diterapkan maintainer, bukan skema triase pemula.",
+    "Urutan updated desc memiringkan sampel ke issue yang baru disentuh bot/manusia pada 2026-09 s.d. 2026-12; #872 dan #875 adalah duplikat isi yang sama oleh Momoyeyu dengan dua PR tidak digabung.",
+    "Dua label sempat 403 (secondary rate limit) dan berhasil pada retry ber-backoff; tidak ada label yang dicatat nol sebelum retry.",
+    "Tidak ada event assigned pada sampel dan jingyaogong adalah OWNER serta merger semua PR digabung di sampel; status core disimpulkan dari author_association OWNER/CONTRIBUTOR dan pola merger, bukan dari daftar kolaborator terpisah.",
+    "Kutipan AmIrRX0 dan Momoyeyu berasal dari body PR mereka (ditandai di outcome), bukan komentar issue; tidak ada klaim sukses karena pemenang PR tidak memiliki komentar klaim — silent PR winners tidak dihitung sebagai successful_claims.",
+    "Cross-reference lintas-repo tidak ditemukan di sampel; semua PR yang dikutip terverifikasi di bawah jingyaogong/minimind."
+  ]
+}

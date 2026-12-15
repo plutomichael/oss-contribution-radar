@@ -1,0 +1,69 @@
+{
+  "version": 4,
+  "repo": "datawhalechina/hello-agents",
+  "sample_scope": "Per-label Search API (repo:datawhalechina/hello-agents is:issue is:closed, sort updated desc, per_page 30, pace 2.2s, retry 403 dengan backoff): 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0 (sempat 403 secondary rate-limit, retry paced kemudian 0), 'first-timers-only'=0, 'starter'=0, 'help wanted'=0. Union berlabel=0 (<8), sehingga fallback ke 20 issue closed terbaru overall (total_count=254, updated desc): 634,1021,985,85,1011,903,813,464,853,871,814,821,581,799,609,637,642,644,652,695. Untuk tiap issue dibaca seluruh komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees saat ini, dan detail semua PR cross-referenced; PR yang hanya disebut di komentar/badan PR (#934, #639, #771) juga di-fetch terpisah.",
+  "sampled_issue_numbers": [
+    634,
+    1021,
+    985,
+    85,
+    1011,
+    903,
+    813,
+    464,
+    853,
+    871,
+    814,
+    821,
+    581,
+    799,
+    609,
+    637,
+    642,
+    644,
+    652,
+    695
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di sampel fallback 20 issue closed ini bukan claim-assign melainkan PR-first tanpa assignment: kesepuluh label pemula yang dicari berjumlah 0, seluruh 20 issue berassignees kosong dan tidak ada event ASSIGNED/UNASSIGNED sama sekali di timeline mana pun, dan hampir semua issue berlabel 'documentation' berupa laporan bab/kode tutorial, bukan antrean tugas pemula. Hanya dua teks klaim yang muncul, keduanya gagal: leimeixinwang-source menyatakan niat mengerjakan #903, tetapi PR yang ter-cross-reference justru dibuat osasukev57-venn (#904) dan masih open/unmerged ketika pelapor menutup issue; jianyx1 menarik kembali klaimnya di #1021 karena masalahnya duplikat #985 yang sudah diperbaiki PR lain. Di sisi lain ada PR eksternal yang benar-benar merged oleh kolaborator jjyaoao — #895 (fancyboi999, menutup #853+#464), #994 (luckiest-draw untuk #985) dan #934 (LemonLiquor untuk #985/#1021) — tetapi tidak satu pun didahului komentar klaim dari penulis PR yang sama di issue-nya, sehingga ketiganya adalah pemenang PR senyap, bukan successful claim terverifikasi. Kegagalan PR bahkan lebih menonjol daripada keberhasilan klaim: PR duplikat Apageoflove #815/#816 closed unmerged sebelum #895 masuk, PR jay666mnj #605 closed unmerged bersamaan dengan penutupan #581 yang ditunda ke rewrite Dev, dan PR xianzuyang9-blip #667 closed unmerged sebelum perbaikannya diambil alih batch PR core #800. Gerbang nyata repo ini adalah jjyaoao sebagai triager/merger/penutup de facto: ia menjawab Q&A lalu menutup dalam menit yang sama, meng-merge PR eksternal yang sinkron CN+EN dan bervalidasi, atau memperbaiki sendiri sebagai core self-merge (#810 untuk #799, #800 untuk #642/#652) yang harus dikeluarkan dari hitungan kontributor eksternal.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang bekerja di sampel ini: tidak ada /assign, tidak ada penugasan, dan hanya dua komentar bernada klaim. Contohnya leimeixinwang-source di #903 menulis niat mengerjakan dan menyiapkan fix, tetapi tidak pernah menjadi jalur menuju PR merged miliknya; jianyx1 di #1021 justru berkata '我撤回认领，保留这里作为重复问题的索引' setelah tahu duplikatnya sudah diperbaiki #934/#994. Kontributor yang PR-nya merged (#895, #994, #934) membuka PR langsung tanpa komentar klaim lebih dulu di issue.",
+    "assign": "Tidak ada assignment sama sekali. Seluruh 20 issue yang disampel memiliki assignees kosong dan timeline tidak menunjukkan satu pun event ASSIGNED/UNASSIGNED. Tidak ada bot assigner dan tidak ada maintainer yang menawarkan penugasan; peran penentu adalah jjyaoao (COLLABORATOR) yang menanggapi, meng-merge, atau menutup, tanpa pernah memasang assignee.",
+    "pr": "Jalur yang terbukti adalah PR-first langsung ke repo dengan Refs/Fixes #N di badan PR dan bukti validasi. PR eksternal yang merged oleh jjyaoao: #895 (fancyboi999, dibuat dan merged dalam satu jam, menutup dua issue #853 dan #464), #994 (luckiest-draw, badan PR menyebut validasi HTTP 200 untuk URL gambar yang diperbaiki), dan #934 (LemonLiquor, disebut di komentar #985/#1021). Pola kegagalan: PR duplikat yang sama dua kali (#815 lalu #816 oleh Apageoflove untuk #464) closed unmerged; #639 (disebut dalam badan #895) mendapat Changes Requested karena belum menyinkronkan dokumen Inggris lalu lama tak difollow-up; #605 closed unmerged ketika core menunda perbaikan library; #667 closed unmerged dan isinya kemudian diambil PR batch core #800.",
+    "close": "Penutupan didominasi jjyaoao, sering dalam detik/menit yang sama setelah komentar jawaban atau merge, misalnya #985 dan #1021 ditutup 2026-12-03 setelah #934/#994 selesai, serta #853/#464 bersamaan dengan merge #895. Reporter juga menutup issue-nya sendiri (#813 oleh AdAstra888, #903 oleh vanityteen) dan beberapa issue ditutup pelapor setelah self-resolved (#609, #1011). 'Closed' tidak selalu berarti resolved: #581 ditutup dengan alasan completed padahal core menyatakan perbaikan ditunda ke versi Dev, dan #644 ditutup completed padahal hanya dijanjikan dipertimbangkan lain kali. Issue #642 dan #652 bahkan sudah closed sebelum PR batch core #800 yang mencantumkan Closes untuk keduanya di-merged dua hari kemudian."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "leimeixinwang-source",
+      "quote": "Hi, I'd like to work on this issue. I've reproduced the problem locally and prepared a fix.",
+      "issue_number": 903,
+      "issue_url": "https://github.com/datawhalechina/hello-agents/issues/903",
+      "outcome": "Mengklaim akan segera submit PR dan mengaku sudah menyiapkan fix, tetapi tidak ada PR merged dari dirinya: PR yang ter-cross-reference adalah #904 oleh osasukev57-venn yang masih open/unmerged, dan issue ditutup pelapor vanityteen pada 2026-09-21 tanpa assignment apa pun."
+    },
+    {
+      "author_login": "jianyx1",
+      "quote": "我撤回认领，保留这里作为重复问题的索引",
+      "issue_number": 1021,
+      "issue_url": "https://github.com/datawhalechina/hello-agents/issues/1021",
+      "outcome": "Klaim ditarik sendiri (withdrawn) karena #1021 adalah duplikat #985 yang perbaikannya sudah ada di PR #934 (CN) dan #994 (EN); issue dipertahankan hanya sebagai indeks duplikat lalu ditutup jjyaoao."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu label pemula atau assignment: kesembilan label yang dicari (termasuk 'good first issue' dan 'help wanted') berjumlah 0 dan tidak ada issue sampel yang pernah di-assign. Langsung buka PR yang menyebut Fixes/Refs #N seperti pola #895/#994, dan pastikan PR itu benar-benar dari akunmu sendiri — klaim niat saja seperti di #903 tidak menghasilkan apa-apa.",
+    "Sinkronkan tiga permukaan sekaligus dalam satu PR: file kode bab, docs versi Cina dan versi Inggris serta file code/chapter terkait. Penyebab Changes Requested yang terdokumentasi pada PR pendahulu #639 untuk masalah #464/#853 adalah absennya sinkronisasi dokumen Inggris; #895 yang merged justru secara eksplisit melengkapi baris Inggris yang tertinggal itu.",
+    "Taruhankan bukti validasi di badan PR, bukan janji: contoh yang merged mencantumkan py_compile, git diff --check, hasil menjalankan script reproduksi, pengecekan HTTP 200 untuk URL gambar (#994), atau npm run build untuk bab 13 (#800/#667).",
+    "Periksa duplikat lintas bahasa dan PR yang sudah ada sebelum mengklaim: #1021 adalah duplikat #985 dengan fix CN #934 dan EN #994, dan klaim di sana berakhir ditarik. Cari juga issue kembar seperti pasangan #853/#464 yang bisa ditutup satu PR dengan Closes/Fixes keduanya.",
+    "Jaga scope sekecil satu bab/issue dan sebutkan lapisan yang diperbaiki (contoh tutorial vs library hello_agents): proposal raksasa #634 (16 bab + 5 extra chapter terjemahan Rusia) ditolak core sebagai terlalu besar untuk di-merge tanpa kesepakatan layout/ownership dan diarahkan membuat repo sendiri, sedangkan bug library pada #581 ditunda core ke rewrite Dev sehingga PR contoh-saja #605 ikut closed unmerged.",
+    "Harapkan jjyaoao yang me-review, me-merge, dan menutup — bukan assignee. PR yang dibiarkan menggantung berbulan-bulan dapat closed unmerged lalu perbaikannya diambil PR batch core (#667 digantikan #800 untuk #652; #815/#816 digantikan #895 untuk #464), jadi follow-up aktif dan kelengkapan CN+EN sejak awal adalah penentu utamanya."
+  ],
+  "caveats": [
+    "Sampel adalah fallback 20 closed overall (updated desc), BUKAN issue berlabel pemula: union kesembilan label beginner bernilai 0, total closed overall 254. Karena itu temuan berlaku untuk antrean issue documentation tutorial terbaru, bukan kohort 'good first issue'.",
+    "Search API sempat membalas 403 secondary rate-limit pada label 'easy pickings' dan pada query fallback; keduanya di-retry dengan backoff paced 2.2s+ dan berhasil, jadi angka 0 bukan hasil satu kali gagal.",
+    "Tidak ada satu pun successful_claim terverifikasi di sampel: PR eksternal yang merged (#895, #994, #934) tidak didahului komentar klaim oleh penulisnya di issue terkait, sehingga dicatat sebagai pemenang PR senyap di naratif, bukan sebagai claims. successful_claims sengaja kosong.",
+    "Core self-merges dikeluarkan dari hitungan eksternal: #810 (jjyaoao untuk #799, author==mergedBy) dan batch #800 (jjyaoao untuk #642/#652 dan issue bab 8/10 lain). Status core jjyaoao terkonfirmasi dari author_association COLLABORATOR pada komentar/PR.",
+    "Beberapa PR resolusi hanya disebut di komentar atau badan PR tanpa event timeline yang rapi (#934 disebut di komentar #985/#1021, #639 dan #771 disebut di badan PR/komentar lain); ketiganya di-fetch terpisah dan nomornya diverifikasi berada di repo ini.",
+    "Penutupan tidak selalu berarti resolved: #581 dan #644 ber-state_reason completed padahal core menunda/menolak perubahan untuk saat ini, dan #642/#652 sudah closed sebelum PR batch #800 yang men-merge perbaikannya tercatat di timeline.",
+    "Urutan updated desc mencondongkan sampel ke issue dokumentasi lama yang baru ditutup massal oleh core pada 2026-08-10 dan 2026-09-04 (sapuan triase), bukan issue baru; rate penyelesaian klaim pemula tidak dapat digeneralisasi dari sampel ini."
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "version": 4,
+  "repo": "Z4nzu/hackingtool",
+  "sample_scope": "Search API per label (repo:Z4nzu/hackingtool is:issue is:closed, updated desc, 2.2s pacing, 403 retry): good first issue=0, good-first-issue=0, beginner-friendly=0 (retried after 403s), beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=11. Union=11 (>=8, no fallback to closed-overall). Sampled all 11 newest: [103,102,100,99,98,89,81,77,70,67,61], updated 2020-07-22 to 2020-11-05. Per issue read: all comments, full timeline (ASSIGNED/CLOSED/CROSS_REFERENCED/labeled), current assignees, and cross-referenced PR details (only #99 had cross-refs, both 2026). Repo label list does contain 'good first issue' and 'help wanted', but closed Search returns 0 for 'good first issue'. has_issues=true.",
+  "sampled_issue_numbers": [
+    103,
+    102,
+    100,
+    99,
+    98,
+    89,
+    81,
+    77,
+    70,
+    67,
+    61
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan dalam 11 issue tertutup berlabel help wanted (2020) bukanlah alur claim-assign-PR sama sekali: tidak ada issue yang pernah di-assign (tidak ada event assigned/unassigned, assignees selalu kosong), tidak ada komentar claim dari kontributor eksternal, dan tidak ada PR eksternal yang menyelesaikan issue pada masa itu. Seluruh issue adalah pertanyaan dukungan pengguna ('How do we use it?', 'it doesnt work', 'how can i uninstall this ??', 'iPhone issue', 'nmap', 'Getting error in windows', dan sejenisnya). Pemilik repo Z4nzu menjawab sendiri di setiap issue, lalu memberi label help wanted beberapa detik sebelum menutup issue (#103, #102, #100, #99, #98, #81, #77, #67 semuanya dilabeli sesaat sebelum closed; #61 bahkan dilabeli 5 hari setelah ditutup, pada 2020-07-22), sehingga label tersebut adalah artefak penutupan oleh maintainer, bukan undangan task untuk pemula. Penutupan berarti 'sudah dijawab/diarahkan reinstall/README', bukan 'sudah diperbaiki lewat PR'. Satu pengecualian bantuan eksternal adalah TuncUzun di #89 yang memberi saran perbaikan path, lalu Z4nzu berterima kasih dan menutup issue — tetap tanpa claim, assignment, atau PR. Cross-reference pada #99 terjadi tahun 2026, enam tahun setelah issue ditutup, dan merujuk pada nomor menu/impor lain: PR #762 oleh rudycelekli ditutup tanpa merge lalu 'dilipat' ke PR mega core #786 oleh Z4nzu sendiri (author==merged_by), sehingga bukan keberhasilan claim eksternal untuk issue #99 dan dikeluarkan dari successful_claims.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim dalam sampel: tidak ada komentar 'saya ambil/assign saya', tidak ada /assign, dan tidak ada kontributor eksternal yang mengajukan diri. Issue dibuka sebagai pertanyaan dukungan dan langsung dijawab pemilik. Satu-satunya partisipasi eksternal substantif adalah saran non-PR dari TuncUzun di #89 dan komentar email-noise dari pengguna lain; keduanya bukan claim.",
+    "assign": "Tidak ada assignment sama sekali: 0 event ASSIGNED/UNASSIGNED di 11 timeline dan assignees kosong di semua issue sepanjang hidupnya. Tidak ada bot assigner, tidak ada penolakan eksplisit 'no assignment' — assignment memang tidak dipakai di repo ini pada era sampel.",
+    "pr": "Tidak ada PR yang menutup issue sampel pada era 2020. Cross-reference modern pada #99 (#762 oleh rudycelekli, closed unmerged; #786 oleh Z4nzu, merged oleh Z4nzu sendiri) terjadi 2026 dan PR #786 secara eksplisit melipat kumpulan fix komunitas sambil menutup PR-PR individual, lalu di-merge oleh maintainer sendiri (core self-merge, dikeluarkan). Artinya PR eksternal berisiko tidak di-merge langsung melainkan digabungkan ke PR rilis besar maintainer.",
+    "close": "Issue ditutup oleh Z4nzu (OWNER) sendiri pada hampir semua kasus, sering beberapa detik setelah komentar jawabannya dan tepat setelah label help wanted/question ditambahkan. 'Closed' berarti dijawab/dianggap selesai sebagai dukungan (reinstall bersih, ikuti README, jalankan manual, tidak didukung di iOS/Windows), bukan terverifikasi resolved oleh fix. Tidak ada bot stale yang terlihat di sampel; penutupan adalah tindakan manual maintainer."
+  },
+  "successful_claims": [],
+  "failed_claims": [],
+  "steps": [
+    "Jangan menunggu assignment atau menulis komentar claim: di 11 issue sampel tidak pernah ada assignment; perlakukan issue sebagai pertanyaan dukungan yang dijawab maintainer, bukan task yang dikunci untukmu.",
+    "Jika melapor error, sertakan screenshot/video dan hasil reinstall bersih — maintainer secara eksplisit meminta screenshot/video di #67 ('Kindly provide Screenshot or video so I'll fix it') dan menyalahkan perubahan script sendiri di #99/#102 bila traceback muncul setelah modifikasi.",
+    "Uji dulu di instalasi bersih tanpa mengubah script dan sebutkan OS/shell yang didukung (Linux); pertanyaan iOS/Windows/Replit (#81/#61/#98) ditutup sebagai tidak didukung, bukan diteruskan sebagai bug.",
+    "Untuk kontribusi kode, kirim PR yang lengkap dan siap-gabung: contoh 2026 menunjukkan PR eksternal (#762) dapat ditutup tanpa merge dan fix-nya dilipat maintainer ke PR rilis besar (#786), jadi jangan anggap PR tertutup-unmerged sebagai penolakan substansi — cek PR rilis maintainer berikutnya.",
+    "Jangan membaca label 'help wanted' di repo ini sebagai sinyal task pemula yang terbuka: label-loop-nya diterapkan Z4nzu detik sebelum menutup issue (#103-#67) bahkan setelah tutup (#61); verifikasi dari isi thread, bukan label."
+  ],
+  "caveats": [
+    "Sampel sangat tua dan sempit: hanya 11 issue help wanted tertutup, ter-update 2020-07-22 s.d. 2020-11-05; delapan label beginner lain mengembalikan 0 via Search (beginner-friendly butuh retry setelah 403 rate-limit), dan label repo 'good first issue' ada di daftar label tetapi 0 issue tertutup yang memilikinya — jadi tidak ada kohort beginner-task yang bisa dibaca, dan pola 2026 (PR batch/fold) hanya terlihat lewat cross-reference #99.",
+    "Label timing menyesatkan: help wanted tampak diterapkan retrospektif oleh Z4nzu sesaat sebelum penutupan (dan pada #61 lima hari sesudah penutupan), bukan sebelum ada claim; jangan perlakukan label sebagai bukti issue pernah terbuka untuk pemula.",
+    "Cross-reference #99 bersifat tabrakan nomor lintas-era: PR #762/#786 (2026) merujuk angka 99/menu, bukan penyelesaian issue #99 (closed 2020); #786 adalah core self-merge (author=Z4nzu, merged_by=Z4nzu) dan dikeluarkan sesuai aturan core self-merge, sehingga successful_claims kosong secara jujur, bukan karena pencarian gagal.",
+    "Core status disimpulkan dari author_association OWNER untuk Z4nzu dan perilaku (penjawab/penutup tunggal) pada komentar; endpoint collaborators tidak dipakai.",
+    "Karena tidak ada claim sama sekali dalam sampel, failed_claims juga kosong: tidak ada klaim gagal yang bisa dikutip — kekosongan ini adalah temuan, bukan data hilang."
+  ]
+}

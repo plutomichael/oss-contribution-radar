@@ -1,0 +1,51 @@
+{
+  "version": 4,
+  "repo": "microsoft/markitdown",
+  "sample_scope": "Search API per label is:issue is:closed updated desc (pace 2.2s, retry 403): good first issue=2, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=1; union=2 (<8) so fallback to newest 20 closed overall. Sampled 20 issues [3050,3040,2988,2991,2920,2893,2902,2903,2904,2906,2917,2864,2872,2873,2877,2784,2786,2791,2793,2798], created 2026-10-28 to 2026-12-13. Per issue read all comments, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, and cross-referenced PR details.",
+  "sampled_issue_numbers": [
+    3050,
+    3040,
+    2988,
+    2991,
+    2920,
+    2893,
+    2902,
+    2903,
+    2904,
+    2906,
+    2917,
+    2864,
+    2872,
+    2873,
+    2877,
+    2784,
+    2786,
+    2791,
+    2793,
+    2798
+  ],
+  "confidence": "low",
+  "narrative": "Di sampel fallback 20 issue closed terbaru, tidak ditemukan satu pun rantai eksternal claim lalu assign lalu PR sendiri yang merged. Empat belas issue ditutup oleh maintainer chienyuanchang (author_association MEMBER) dengan state_reason not_planned dalam sweep berulang pada 2026-11-10, 2026-11-17, dan 2026-11-24 karena hanya berisi lampiran, judul tanpa deskripsi, atau permintaan di luar MarkItDown. Enam issue lain ditutup sendiri oleh pelapornya (#3050, #3040, #2988, #2991, #2920, #2877), termasuk #2920 yang ditutup pelapor sebagai duplikat PR #2170 milik YellowFoxH4XOR yang masih open dan belum merged saat data diambil. Tidak ada event ASSIGNED atau UNASSIGNED dan daftar assignees kosong pada seluruh sampel, sehingga gate yang teramati bukan assignment melainkan kelayakan isi issue dan keberadaan PR yang sudah ada.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang teramati di 20 issue sampel: tidak ada komentar pengambilalihan dan tidak ada assignee. Satu-satunya pernyataan niat kontribusi adalah pada #2920, di mana pelapor pradeep-ramola justru menyatakan tidak akan membuka PR saingan karena masalahnya duplikat PR #2170 yang sudah ada.",
+    "assign": "Tidak ada assignment dalam sampel: tidak ada event ASSIGNED/UNASSIGNED pada timeline ke-20 issue dan assignees kosong untuk semuanya. Klaim bahwa repo ini memakai assign otomatis atau manual tidak dapat diverifikasi dari sampel fallback ini.",
+    "pr": "Hanya satu cross-reference PR di sampel, yaitu PR #2170 oleh YellowFoxH4XOR untuk defect yang sama dengan #2920; PR itu masih open dan merged=false saat diambil. Issue #2920 ditutup not_planned oleh pelapornya sebagai duplikat PR tersebut setelah ia menguji head PR di worktree terpisah, bukan karena PR saingannya sendiri merged. Sembilan belas issue lain tidak memiliki PR terkait.",
+    "close": "Penutupan terbagi dua: 14 issue ditutup maintainer chienyuanchang sebagai not_planned dalam sweep klarifikasi isi (mis. #2893, #2902, #2864) dan 6 issue ditutup sendiri oleh pelapor (#3050, #3040, #2988, #2991, #2920, #2877). Dengan demikian closed di sampel ini dominan berarti spam, tidak actionable, ditutup sendiri, atau duplikat, bukan berarti teratasi oleh PR yang merged."
+  },
+  "successful_claims": [],
+  "failed_claims": [],
+  "steps": [
+    "Tulis deskripsi konkret sebelum berharap issue ditangani: maintainer chienyuanchang menutup #2893, #2902, #2903, #2906, #2917, dan #2798 dengan alasan yang sama, yaitu tidak ada uraian apa yang dicoba, hasil yang diharapkan, dan apa yang terjadi; lampiran file saja pada #2893 dan #2917 dinyatakan tidak cukup.",
+    "Sertakan perintah/input reproduksi dan perilaku expected vs actual bila melaporkan masalah konversi, persis seperti yang diminta komentar penutup pada #2872 dan #2798; issue tanpa itu ditutup not_planned.",
+    "Cari issue dan PR terbuka yang duplikat sebelum membuka PR competing: pada #2920 pelapis melaporkan defect fence backtick yang sama, menemukan PR #2170 yang sudah ada, lalu menutup issue-nya sebagai duplikat alih-alih membuat PR saingan.",
+    "Jika PR eksternal yang relevan sudah terbuka, berkontribusi lewat validasi independen pada PR itu: pradeep-ramola pada #2920 menguji head 6971e65 di worktree terpisah (22 kasus regresi sel/fence dan 72 pemeriksaan CommonMark) dan memposting hasilnya pada PR #2170.",
+    "Jangan mengandalkan label beginner di repo ini untuk menemukan jalur ambil: hanya 2 issue closed berlabel good first issue dan 1 berlabel help wanted dari seluruh pencarian per label, sehingga union label pemula hanya 2 dan sampel terpaksa fallback ke closed terbaru."
+  ],
+  "caveats": [
+    "Confidence low: union label pemula hanya 2 (<8), sehingga dipakai fallback newest 20 closed overall sesuai prosedur; label searches for good first issue, beginner, dan starter sempat terkena HTTP 403 secondary rate limit dan berhasil setelah retry berjenjang.",
+    "Sampel fallback didominasi issue spam/test/lampiran saja (dibuat 2026-10-28 sampai 2026-12-13) sehingga tidak mewakili issue actionable yang sebenarnya bisa diambil pemula; tidak adanya claim/assign/PR merged di sampel ini adalah temuan terbatas-sampel, bukan bukti bahwa repo tidak pernah menerima klaim eksternal.",
+    "Close state_reason completed pada issue yang ditutup sendiri oleh pelapor (#3050, #3040, #2988, #2991, #2877) tidak berarti resolved oleh kode; isi timeline menunjukkan self-close tanpa PR.",
+    "PR #2170 berstatus open dan merged=false saat pengambilan data; statusnya dapat berubah setelahnya. Tidak ada core self-merge yang dihitung dalam sampel ini karena tidak ada PR merged sama sekali.",
+    "Status core chienyuanchang berasal dari author_association MEMBER pada komentar/timeline, bukan dari endpoint collaborators."
+  ]
+}

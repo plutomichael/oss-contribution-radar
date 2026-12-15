@@ -1,0 +1,92 @@
+{
+  "version": 4,
+  "repo": "rohitg00/ai-engineering-from-scratch",
+  "sample_scope": "Search API per-label (is:issue is:closed, updated desc, pace 2.2s, retry 403): 'good first issue'=1 (#243), 'help wanted'=2 (#243,#83), 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0 (returned 0 after 403 retries), 'easy pickings'=0, 'first-timers-only'=0 (returned 0 after 403 retries), 'starter'=0. Union labelled = 2 (<8), jadi fallback ke 20 issue closed terbaru overall (total closed=115), updated 2026-10-23T07:14:44Z s.d. 2026-12-05T23:45:08Z. Per issue dibaca: body, semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan setiap PR cross-referenced (author, merged/merged_by, state, body). Selain 20 sampel, dua issue berlabel (#243 good first issue, #83 help wanted) ikut dibaca penuh sebagai konteks dan disebut di narasi, tetapi tidak masuk sampled_issue_numbers.",
+  "sampled_issue_numbers": [
+    281,
+    708,
+    434,
+    813,
+    791,
+    713,
+    483,
+    515,
+    519,
+    712,
+    727,
+    715,
+    714,
+    756,
+    724,
+    717,
+    705,
+    704,
+    716,
+    687
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel adalah PR-first tanpa assignment: pada ke-22 thread yang dibaca (20 sampel fallback + #243/#83 berlabel) tidak ada satu pun event ASSIGNED dan assignees selalu kosong, sehingga klaim formal lewat assignment tidak ada di repo ini. Klaim yang berhasil justru berupa komentar niat yang sempit lalu PR kecil: eshitakundu menyatakan mengambil #724 hanya untuk Phase 10 lesson 06-07 dan PR #725-nya di-merge rohitg00, dan pada #716 ia mengumumkan perbaikan hitungan 523 ke 542 lalu PR #720 di-merge keesokan harinya. Di luar itu, pemenang eksternal mayoritas diam (silent PR winners): viwe-monai menutup #704 via #707, #717 via #726, dan #756 via #758 tanpa komentar klaim sama sekali, dan Bee92-exe menutup #813 via #824 dan #434 via #825 juga tanpa klaim, sehingga mereka tidak dicatat sebagai successful_claims. Kegagalan juga nyata dan beragam: pada #434 reporter vatsalyar sudah membuka PR #432 sebelum pchukwuemeka424 mengklaim dan membuka #435, keduanya akhirnya ditutup tanpa merge dan issue baru selesai berbulan-bulan kemudian lewat PR batch Bee92-exe #825; pada #281 PR javy0107 #307 ditutup tanpa merge dan PR mr-codastic #851 masih terbuka ketika owner mengambil alih lewat PR core #855 yang di-merge sendiri; komentar '/assign' dari reporter #813 tidak menghasilkan assignment apa pun. Core owner rohitg00 sangat aktif sebagai merger/penutup dan juga resolver: PR-nya sendiri menutup #687, #714/#715, #791, #708, dan #281, sementara issue kosong-template (#483, #515, #519) dan permintaan non-kode ditutup not_planned dalam sweep owner pada 2026-11-08. Satu-satunya issue 'good first issue' (#243, milik owner) memperlihatkan pola yang sama dalam bentuk paling terbuka: banyak komentar minat ('I'd like to participate' / 'I can pick this up'), owner menjawab silakan kerjakan di fork dengan screenshot/PR, tetapi tidak ada assignment dan tidak ada PR eksternal yang di-merge; dua PR owner (#261/#262) juga ditutup tanpa merge dan issue akhirnya ditutup owner pada 2026-10-09. Bots hanya muncul sebagai cross-referencer (coderabbitai[bot] memasang cross-reference PR seperti #707 pada #705 dan #719 pada #708), bukan sebagai assigner atau penutup, dan closure tidak selalu berarti PR eksternal yang bersangkutan ter-merge, misalnya #705 ditutup completed pada saat #707 di-merge padahal PR khusus #705 (#706) masih terbuka saat dibaca.",
+  "how_take": {
+    "claim": "Opsional dan informal: komentar niat dengan lingkup sempit sebelum membuka PR. Contoh berhasil: eshitakundu pada #724 ('I'd like to take this one, starting with the two lessons you reported') dan pada #716 mengumumkan perbaikan lalu membuka PR. Komentar minat saja tidak mengunci issue: pada #243 (satu-satunya 'good first issue') beberapa orang menyatakan minat tanpa reservasi, dan '/assign' reporter pada #813 tidak ditindaklanjuti siapa pun.",
+    "assign": "Tidak ada. Di 22 thread yang dibaca tidak ditemukan event ASSIGNED dan assignee selalu kosong; tidak ada bot assign yang bekerja. Owner pada #243 hanya mengundang ('feel free to take this on... work in a forked repo and share screenshots/images, a PR') tanpa memasang assignee. Newcomer tidak boleh menunggu assignment.",
+    "pr": "PR-first race: siapa yang membuka PR yang bisa di-merge duluan menang, owner rohitg00 yang meng-merge. Pola menangnya PR kecil terscope jelas dan ter-link ke issue (mis. #725 hanya lesson 06-07 pada #724; #720 hanya hitungan skills pada #716). Kegagalannya: PR duplikat/terlambat ditutup tanpa merge (#432 dan #435 pada #434; #307 pada #281; #728 pada #715), PR batch susulan dibiarkan terbuka berlama-lama (#753/#754/#755/#757/#761/#770/#808/#846/#847 untuk quiz #724; #706 untuk #705; #851 untuk #281), dan owner sering mengambil alih dengan PR core sendiri (#855 untuk #281, #762 untuk #714/#715, #848 untuk #708) yang menutup issue lebih dulu.",
+    "close": "Hampir selalu oleh owner rohitg00, sering pada detik yang sama saat PR resolusi di-merge. 'Closed/completed' tidak selalu berarti PR eksternal ter-merge: bisa PR core owner (#689, #762, #806, #848, #855), dan #705 ditutup completed 2026-11-05 padahal PR #706-nya masih terbuka. Issue template kosong dan permintaan tanpa tindak lanjut ditutup not_planned oleh owner dalam satu sweep 2026-11-08 (#483, #515, #519, #712, #727). Bot tidak terlihat menutup issue di sampel ini."
+  },
+  "successful_claims": [
+    {
+      "author_login": "eshitakundu",
+      "quote": "Hi! I’d like to take this one, starting with the two lessons you reported (Phase 10 lessons 06 and 07).",
+      "issue_number": 724,
+      "issue_url": "https://github.com/rohitg00/ai-engineering-from-scratch/issues/724",
+      "pr_number": 725,
+      "pr_url": "https://github.com/rohitg00/ai-engineering-from-scratch/pull/725"
+    },
+    {
+      "author_login": "eshitakundu",
+      "quote": "I’m working on a fix to update the lesson count from 523 to 542 across the three tutor skills and their `.claude/skills` mirrors. Will open a PR shortly.",
+      "issue_number": 716,
+      "issue_url": "https://github.com/rohitg00/ai-engineering-from-scratch/issues/716",
+      "pr_number": 720,
+      "pr_url": "https://github.com/rohitg00/ai-engineering-from-scratch/pull/720"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "pchukwuemeka424",
+      "quote": "I'd like to take this issue. I'll fix `build_metrics` so empty prediction sets (all-negative or all-positive) don't crash during threshold tuning",
+      "issue_number": 434,
+      "issue_url": "https://github.com/rohitg00/ai-engineering-from-scratch/issues/434",
+      "outcome": "PR #435 dibuka sesudah PR reporter #432; keduanya ditutup tanpa merge (2026-09-23). Issue baru selesai 2026-11-27 lewat PR #825 Bee92-exe yang diam tanpa klaim, di-merge owner."
+    },
+    {
+      "author_login": "javy0107",
+      "quote": "I've submitted a fix in #307",
+      "issue_number": 281,
+      "issue_url": "https://github.com/rohitg00/ai-engineering-from-scratch/issues/281",
+      "outcome": "PR #307 (scripts check/fix quiz bias) ditutup tanpa merge pada sweep 2026-11-08. Issue kemudian ditutup oleh PR core owner #855 (di-merge owner sendiri); PR pengganti eksternal #851 dari mr-codastic masih terbuka tak ter-merge saat dibaca."
+    },
+    {
+      "author_login": "AnitSarkar123",
+      "quote": "/assign",
+      "issue_number": 813,
+      "issue_url": "https://github.com/rohitg00/ai-engineering-from-scratch/issues/813",
+      "outcome": "Reporter (juga author issue) mengomentari '/assign' menit setelah membuka issue; tidak ada ASSIGNED/assignee dan ia tidak membuka PR. Issue diselesaikan PR #824 Bee92-exe (diam, tanpa klaim) yang di-merge owner."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment atau '/assign' (tidak ada di repo ini; '/assign' pada #813 diabaikan). Tulis komentar klaim satu-dua kalimat dengan lingkup persis — fase/lesson atau file yang akan diubah, seperti klaim eshitakundu pada #724 dan #716 — lalu langsung buka PR kecil.",
+    "Sebelum mulai, baca tab cross-reference dan PR terbuka issue itu untuk menghindari race: pada #434 PR reporter #432 sudah ada sebelum klaim lain, dan pada #724 banyak PR batch quiz susulan menumpuk. Sebutkan potongan fase/lesson yang kamu ambil agar kontributor lain tidak menulis ulang quiz yang sama (komentar eshitakundu 2026-11-05 pada #724).",
+    "Tulis 'Fixes #N'/'Closes #N' di body PR (pola PR #720/#725) dan batasi PR pada 1-2 lesson/file; untuk quiz.json jalankan scripts/check_quiz_bias.py yang dirujuk di thread #724/#281, untuk kode fase jalankan test lesson yang bersangkutan.",
+    "Untuk pekerjaan visual/site seperti #243, owner minta update di fork berupa screenshot/image plus PR — sertakan itu sejak PR pertama, bukan janji follow-up, karena issue 'good first issue' itu tidak pernah menghasilkan PR eksternal yang di-merge.",
+    "Jawab dan resolve setiap thread CodeRabbit/Devin sebelum minta merge — checklist template PR repo ('Every CodeRabbit and Devin thread answered or fixed, then resolved') tampak di PR #720/#725. PR yang dibiarkan menggantung (mis. batch #753-#847 pada #724) tidak menutup issue apa pun.",
+    "Kalau owner mengambil alih dengan PR core (pola #855 pada #281, #762 pada #714/#715), jangan terus memaksa PR duplikatmu; cek status merge PR-mu, karena PR eksternal yang tersalip biasanya ditutup tanpa merge atau tertinggal terbuka."
+  ],
+  "caveats": [
+    "Sampel utama adalah fallback: union berlabel beginner hanya 2 (#243 'good first issue', #83 'help wanted') dari total 115 closed, jauh di bawah ambang 8, sehingga 20 sampled_issue_numbers adalah closed terbaru overall per updated desc — bukan kohort beginner yang bersih. #243 dan #83 dibaca penuh sebagai konteks tambahan di luar daftar sampel.",
+    "Label 'easy' dan 'first-timers-only' sempat mengembalikan 403 (secondary rate limit) dan baru kembali 0 setelah retry berpace; daftar label repo memang hanya memuat 'good first issue' dan 'help wanted' di antara label yang dicari, jadi kelangkaan label begin adalah karakteristik repo, bukan kegagalan kueri.",
+    "Sampel fallback sangat muda dan terskew sweep: repo dibuat 2026-03-18, mayoritas thread sampel beraktivitas Oct-Dec 2026, dan lima issue not_planned ditutup owner serentak pada 2026-11-08 (ditambah PR tanpa merge #307/#728 yang ditutup pada sweep yang sama), sehingga pola 'closed' sampel lebih mencerminkan sapuan owner daripada penyelesaian organik.",
+    "Status inti (core) tidak ditebak: rohitg00 terasosiasi OWNER pada issue/komentar dan muncul sebagai merged_by/penutup; kontributor eksternal berasosiasi NONE/CONTRIBUTOR. PR core self-merge (#689, #762, #806, #842, #848, #855) dikeluarkan dari successful_claims sesuai aturan.",
+    "Closure bukan bukti merge: #705 berstatus closed/completed saat PR #706 khususnya masih terbuka, dan #713 ditutup owner tanpa PR/komentar resolusi. Cross-reference bot coderabbitai[bot] (mis. #719 pada #708) diperlakukan sebagai referensi, bukan resolusi. Semua PR yang dikutip diverifikasi html_url berada di repo target.",
+    "PR susulan untuk #724 selain #725 (eshitakundu #754/#755 dan viwe-monai #753/#757/#761/#770/#808/#846/#847) berstatus masih terbuka saat dibaca; issue-nya sudah ditutup oleh #725, jadi lingkup di luar lesson 06-07 Phase 10 tidak dihitung sebagai keberhasilan klaim."
+  ]
+}

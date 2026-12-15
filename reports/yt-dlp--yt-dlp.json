@@ -1,0 +1,61 @@
+{
+  "version": 4,
+  "repo": "yt-dlp/yt-dlp",
+  "sample_scope": "Search API per label (repo:yt-dlp/yt-dlp is:issue is:closed, sort updated desc, pace 2.2s, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union=0 (<8) sehingga fallback ke 20 closed overall terbaru (updated desc). Dibaca penuh per isu: semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan PR cross-reference/mention (termasuk PR#18247 dan PR#17898 yang disebut di komentar). Closed_at sampel 2026-11-10 s.d. 2026-12-14, created_at 2026-06-03 s.d. 2026-12-13.",
+  "sampled_issue_numbers": [
+    18241,
+    18215,
+    18216,
+    18262,
+    18219,
+    18250,
+    17352,
+    18252,
+    18260,
+    17910,
+    18141,
+    18220,
+    17847,
+    17223,
+    18255,
+    16862,
+    18244,
+    18234,
+    18029,
+    17822
+  ],
+  "confidence": "low",
+  "narrative": "Di yt-dlp tidak ada jalur beginner-labelled atau claim/assign untuk newcomer pada sampel ini: kesembilan label beginner yang dicari menghasilkan 0 isu closed, sehingga sampel fallback 20 closed terbaru didominasi penutupan triage oleh maintainer bashonly sebagai duplicate, incomplete, question, spam, atau invalid (mis. #18241, #18215, #18216, #18219, #18260), bukan penyelesaian lewat PR newcomer. Satu-satunya assignment adalah #17352, yang di-assign sendiri oleh InvalidUsernameException pada 2026-08-13 dan akhirnya diselesaikan PR#18261 miliknya sendiri yang di-merge bashonly; kontributor fork gustafhaglund hanya me-reference commit fork tanpa PR/komentar klaim. Beberapa PR eksternal memang merged oleh bashonly tanpa komentar klaim sebelumnya, yaitu lonble (PR#18203 untuk #18141 dan #17847) dan LillieH1000 (PR#18245 untuk #17223), sehingga keduanya adalah silent PR winner, bukan successful claim. Kasus tv4 (#18220) adalah reporter-fix: pelapor dobbelina mengajukan PR#18254 sendiri setelah masukan regex dari dirkf. Core juga menyelesaikan masalahnya sendiri: bashonly self-merge PR#18251 untuk #16862 dan PR#18247 untuk #18252, sedangkan doe1080 berstatus MEMBER untuk PR#18229 pada #17910. Upaya eksternal yang gagal/stuck terlihat pada 0xvd: patch '#17847' lewat PR#17898 masih open dan tidak merged, tersisih oleh PR#18203. Dengan demikian gerbang dominan di repo ini bukan assign, melainkan PR langsung yang lengkap template-nya lalu menunggu maintainer (biasanya bashonly) me-merge atau mengambil alih; tidak ditemukan rantai claim eksternal -> PR sendiri merged yang memenuhi syarat successful_claims.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang dipakai pada 20 isu sampel: tidak ada komentar 'saya akan kerjakan' dari eksternal yang berujung assignment/PR sendiri. Kontribusi datang sebagai PR langsung tanpa reservasi; lonble dan LillieH1000 merged tanpa claim comment, dan dobbelina adalah reporter (#18220) yang membuat PR#18254 sendiri setelah dirkf memberi pola regex di komentar.",
+    "assign": "Hampir tidak ada assignment. Satu-satunya ASSIGNED adalah #17352 oleh InvalidUsernameException kepada dirinya sendiri (2026-08-13); tidak ada bot /assign, rotasi, deadline, atau unassign pada sampel. Status core disimpulkan dari authorAssociation dan perilaku label/close/merge (bashonly dan InvalidUsernameException berulang kali menjadi closer/merger), bukan dari daftar collaborator.",
+    "pr": "PR adalah jalurnya: template wajib diisi (NO AI/LLM policy, bukan coursework, Unlicense, verbose output, enable edits by maintainers, hindari force-push dan diff besar), lalu maintainer yang merge. Bukti merge eksternal: PR#18203 lonble, PR#18245 LillieH1000, PR#18254 dobbelina (reporter-fix), semuanya merged_by bashonly. Kegagalan: PR#17898 0xvd untuk bilibili masih open/unmerged dan tersisih; PR core self-merge PR#18247/PR#18251 serta PR MEMBER PR#18229 bukan jalur newcomer.",
+    "close": "Close paling sering dilakukan bashonly berbunyi triage (duplicate/incomplete/question/spam/invalid),termasuk pada hari yang sama saat PR merged (timestamp close = merge). Jadi 'closed' pada repo ini sering berarti ditutup karena duplikat/tidak lengkap/policy, bukan resolved; resolved hanya bila ada PR merged yang Fixes/Closes isu tersebut."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "0xvd",
+      "quote": "I got error So I merged patch from PR # 17898.",
+      "issue_number": 17847,
+      "issue_url": "https://github.com/yt-dlp/yt-dlp/issues/17847",
+      "outcome": "PR #17898 masih open/tidak merged (dikonfirmasi via API saat analisis); isu #17847 dan #18141 akhirnya diselesaikan PR#18203 milik lonble yang di-merge bashonly, sehingga upaya 0xvd tersisih/stuck."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu label beginner atau /assign: repo tidak memakainya pada sampel (semua label beginner = 0); langsung buka PR kecil yang fokus pada satu extractor/bugfix.",
+    "Penuhi template PR secara harfiah, termasuk atestasi NO AI/LLM policy, bukan student project, lisensi Unlicense, complete verbose output, dan enable edits by maintainers; PR tanpa template disebut akan ditutup.",
+    "Bawa reproduksi dan diagnosis teknis yang bisa diverifikasi di isu (URL contoh, log -vU, pola CDN/header seperti pada diskusi bilibili #17847/#18141 atau regex tv4 #18220) sebelum berharap direspons; komentar diagnosis membuka jalan ke PR, bukan reservasi kepemilikan isu.",
+    "Cek timeline CROSS_REFERENCED dan PR yang disebut di komentar sebelum mengerjakan: maintainer/core sering sudah mengambil alih (contoh self-assign #17352/PR#18261, core PR#18247 untuk #18252, cross-repo PR asing harus diabaikan) sehingga PR duplikat/bersaing berisiko stuck seperti PR#17898.",
+    "Sertakan URL uji yang benar-benar bisa diakses dari lokasimu, termasuk memperhatikan geo-block (mis. URPlay #17223 hanya bisa diuji dengan IP/VPN Swedia); tanpa itu PR extractor mudah tertunda."
+  ],
+  "caveats": [
+    "Konfidensi low: tidak ada isu beginner-labelled (union 0), sehingga dipakai fallback 20 closed overall terbaru sesuai prosedur; sampel ini adalah kohort triage Dec 2026 yang berat ke penutupan bashonly, bukan kohort newcomer historis.",
+    "Endpoint label repo memang memuat 'help-wanted' (tanda hubung) yang berbeda dari query spesifikasi 'help wanted' (=0); isu closed berlabel help-wanted yang terlihat adalah isu meta lama (mis. #274, #859), bukan sampel terbaru.",
+    "Search sempat kena secondary rate-limit 403 dan diretry dengan backoff; hasil akhir per label tetap 0 dan diverifikasi ulang.",
+    "Core status disimpulkan secara perilaku dari authorAssociation (MEMBER/CONTRIBUTOR) serta siapa yang me-label/close/merge berulang; endpoint collaborators tidak dipakai, jadi InvalidUsernameException (CONTRIBUTOR) diperlakukan sebagai resolver de-facto core dan dikeluarkan dari successful claims.",
+    "Cross-reference lintas repo dikecualikan, mis. PR#598 franklioxygen/MyTube dan PR#38 Jntmkk/BiliSum pada #18141/#17847, serta beberapa issue/PR asing lain pada #17847.",
+    "Silent PR winner (lonble PR#18203, LillieH1000 PR#18245) dan reporter-fix (dobbelina PR#18254 pada #18220) sengaja tidak dimasukkan ke successful_claims karena tidak ada komentar klaim eksternal; keduanya dicatat di narrative.",
+    "Commit fork yang hanya di-reference tanpa komentar, mis. gustafhaglund pada #17352, tidak diperlakukan sebagai klaim gagal karena tidak ada quote/PR."
+  ]
+}

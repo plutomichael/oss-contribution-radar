@@ -1,0 +1,69 @@
+{
+  "version": 4,
+  "repo": "ocornut/imgui",
+  "sample_scope": "Search API per-label (closed, updated desc, 2.2s pacing, 403 retry/backoff): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0 (after 403 retries), first-timers-only=0, starter=0, help wanted=15. Union=15 (>=8, no fallback to overall). Sampled all 15 help-wanted closed issues newest by updated_at, updated range 2018-02-06 to 2026-03-28 (issue creation 2015-2025). Repo label list checked: only beginner-adjacent label present is 'help wanted' (no prefixed variants). Per issue read all comments, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, current assignees (all empty), and every in-repo cross-referenced PR (author/merged/merged_by/body) plus PR issue-comments/timelines for key PRs 5927, 8840, 8819, 8925, 3232, 1316, 2964 to distinguish cherry-pick landings from unmerged closures. Foreign cross-repo PRs excluded as evidence (noted in caveats).",
+  "sampled_issue_numbers": [
+    8755,
+    8801,
+    5548,
+    2346,
+    8778,
+    2848,
+    3245,
+    3361,
+    435,
+    1613,
+    5915,
+    5795,
+    150,
+    2833,
+    1565
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di ocornut/imgui bukan claim-assign-PR, melainkan maintainer ocornut sebagai satu-satunya penutup dan penulis ulang: dalam 15 issue sampel tidak ada satu pun event ASSIGNED/UNASSIGNED dan semua assignee kosong, padahal label-nya help wanted. Sebagian besar help wanted di sini adalah thread diskusi/pengujian milik maintainer sendiri (mis. #2346 font, #3245 texture lines, #3361 slider API, #435 automation, #2833 minta pengujian branch) yang ditutup bertahun-tahun kemudian sebagai obsolete/implemented, bukan tiket pemula yang bisa diambil. Kontribusi eksternal yang landing hampir selalu berupa PR yang ditutup unmerged (merged=false, merged_by=null) lalu maintainer cherry-pick/reapply sebagai commit sendiri dan menulis 'merged as <hash>' — contoh PR #8840 oleh Miolith untuk #8755/#8801, PR #8819/#8925 untuk #8778. Tidak ada contoh bersih dalam sampel berupa komentar claim eksternal diikuti PR sendiri yang berstatus GitHub-merged, sehingga successful_claims dikosongkan secara jujur. Yang ada adalah silent PR winner tanpa komentar claim (#8778), reporter-fix (#5915 Panquesito7, #8801 Miolith), serta claim yang macet lalu ditulis ulang maintainer (#5915, #3245 sergeyn, #435 emoon). Gate sebenarnya adalah kecepatan, kesesuaian gaya kode ImGui, repro yang bisa diregresi, dan kesediaan maintainer menerima/menulis ulang diff — bukan perebutan assignment.",
+  "how_take": {
+    "claim": "Tidak ada ritual claim yang mengikat. Satu-satunya pola 'May I work on this?' yang eksplisit adalah Panquesito7 di #5915, dijawab ocornut 'Absolutely it would be great :)' — tetapi itu persetujuan informal, bukan reservasi; 13 bulan kemudian PR-nya ia tawarkan untuk ditutup dan maintainer menulis ulang template sendiri. Di #3245 sergeyn menulis 'I am working on a fix...' tanpa assignment, dan PR-nya tetap bisa digantikan fix maintainer. Di #8778 scribam dan yaz0r tidak berkomentar claim sama sekali di issue, langsung mengirim PR.",
+    "assign": "Assignment tidak ditemukan: nol event ASSIGNED/UNASSIGNED dan nol assignee pada seluruh sampel, termasuk issue milik maintainer maupun issue eksternal. ocornut tidak men-assign pemula; bantuan diminta lewat label help wanted, mention/ajakan feedback di thread (#3245, #3361, #2833), atau kalimat di body seperti #8778 'Help greatly wanted if you want to make a PR for this (if you fork you can test CI changes on your fork)'.",
+    "pr": "PR eksternal tidak pernah landing sebagai GitHub merge dalam sampel: semua PR in-repo terkait berstatus closed dengan merged=false dan merged_by=null. Mekanismenya cherry-pick/reapply oleh ocornut — PR #8840 'merged your fix as 853a46e', PR #8819 'Merged those as c96e9c8, 7babc24', PR #8925 'I merged this as f77f68a' lalu amend lagi. Konsekuensinya PR yang tampak 'gagal' bisa jadi sudah landing, dan PR yang macet bertahun-tahun (#1316 2017-2020, #2964 2020-2026) akhirnya diganti implementasi maintainer di branch lain. Hambatan yang disebut maintainer: gaya kode tidak sesuai (sergeyn #3232 ditegur 'PR doesn't follow the coding style'), tidak ada repro minimal, dan ketergantungan pada pekerjaan branch lain.",
+    "close": "Hampir semua issue ditutup ocornut sendiri (satu oleh reporter emoon di #150) dengan komentar penutup yang menjelaskan akhir cerita: 'merged as <hash>', 'Closed as implemented/solved' (#3245 setelah 4 tahun), 'Closing as generally obsolete' (#2346), atau 'Moving to #5927' (#5915). Closure oleh karena itu sering berarti resolved-via-commit-maintainer, kadang berarti thread diskusi/usang ditutup — bukan sinyal merged PR. Tidak terlihat close massal oleh bot stale dalam sampel; cross-reference asing dari repo lain menumpuk setelah penutupan dan harus dibuang sebagai bukti."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "Panquesito7",
+      "quote": "May I work on this?",
+      "issue_number": 5915,
+      "issue_url": "https://github.com/ocornut/imgui/issues/5915",
+      "outcome": "Reporter-fix yang macet: PR #5927 tidak pernah di-merge (closed unmerged 2024-01-04); penulis menawarkan penutupan karena sibuk, lalu ocornut menyalin, menulis ulang template sebagai commit c528b68 sendiri dan menutup PR. Persetujuan claim bersifat informal dan tidak mengunci pekerjaan."
+    },
+    {
+      "author_login": "sergeyn",
+      "quote": "I am working on a fix for exactly this problem.  I plan to submit it a bit later this week.",
+      "issue_number": 3245,
+      "issue_url": "https://github.com/ocornut/imgui/issues/3245",
+      "outcome": "PR terkait #3232 ditutup unmerged 2020-06-06 setelah maintainer meminta repro dan menegur gaya kode; fix akhirnya di-commit ocornut sendiri (e22e3f3, 'I merged a fix for this specific issue because it is simpler') menyusul PR #3163. Claim tidak berujung PR sendiri yang landing."
+    },
+    {
+      "author_login": "emoon",
+      "quote": "I'm bit interested in helping out with this.",
+      "issue_number": 435,
+      "issue_url": "https://github.com/ocornut/imgui/issues/435",
+      "outcome": "Claim sukarela tanpa PR dalam sampel: emoon berulang kali menunda ('Sorry for the lack of updates...', 'Still haven't got around to do anything more about this'), maintainer mengerjakan framework secara internal, dan issue ditutup 2022 saat Test Engine dirilis di repo terpisah. Tidak ada unassign karena memang tidak pernah assign."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign: nol assignment dalam sampel. Cukup komentar singkat 'May I work on this?' seperti #5915 bila ingin izin informal, lalu kirim diff secepatnya — persetujuan ocornut bukan reservasi dan maintainer bebas menulis ulang (PR #5927).",
+    "Tulis diff untuk di-cherry-pick, bukan di-merge: ikuti gaya ImGui secara persis (kurung kurawal konsisten, tanpa C++11/unnecessary changes — teguran eksplisit di PR #3232 dan #2964), perubahan minimal satu masalah, dan cantumkan 'Solving issues #N' seperti PR #8840 agar maintainer bisa reapply sebagai commit sendiri.",
+    "Sediakan repro minimal yang bisa dijadikan regression test dan bukti visual/log: ocornut berulang meminta repro (#3232), screenshot perbandingan sebelum/sesudah saat pengujian branch (#2833), dan validation-layer/log untuk backend Vulkan (#8755/#8801). PR tanpa itu macet bertahun-tahun (#1316, #2964).",
+    "Untuk CI/backend, uji di fork sendiri dulu: body #8778 secara eksplisit mengundang 'if you fork you can test CI changes on your fork', dan PR #8819/#8925 landing hanya setelah workflow hijau di fork/PR. Harapkan PR berakhir closed-unmerged dengan komentar maintainer 'merged as <hash>' — itu landing, bukan penolakan.",
+    "Bedakan help wanted diskusi vs kode: banyak label help wanted di sini berarti 'beri feedback/uji branch ini di aplikasi besar Anda' (#2833, #3245, #3361). Kontribusi berupa laporan pengujian terperinci dengan screenshot diterima dan menggerakkan maintainer, tanpa perlu PR."
+  ],
+  "caveats": [
+    "Sampel hanya label 'help wanted' (15 closed); delapan label pemula lain nol, dan label 'easy pickings' sempat 403 berulang sebelum akhirnya 0 pada retry paced — label scheme pemula khusus memang tidak dipakai repo ini (label list repo hanya memuat help wanted sebagai label ajakan).",
+    "Skew waktu besar: updated range 2018-2026, issue dibuat 2015-2025; banyak thread adalah diskusi/frontend maintainer yang hidup bertahun-tahun (#435 sejak 2015, #2346 sejak 2019) lalu ditutup obsolete, sehingga bukan kohort pemula segar dan tidak bisa digeneralisasi sebagai 'tiket untuk pemula'.",
+    "Status core disimpulkan dari author_association (OWNER ocornut, COLLABORATOR ShironekoBen) dan perilaku menutup/menulis ulang; endpoint collaborators tidak dipakai.",
+    "Seluruh PR eksternal dalam sampel berstatus merged=false — landing diverifikasi lewat komentar maintainer 'merged as <hash>' dan referenced commit, bukan field merged; pembaca yang hanya melihat badge PR akan salah menilai kegagalan.",
+    "Cross-reference asing (PCSX2, imgui-rs, DearPyGui, JuliaImGui, dll.) dan cross-reference issue sesama repo setelah penutupan dikecualikan; beberapa PR terkait hanya disebut sebagai konteks historis (#1316, #2964, #3163) bukan penyelesaian langsung issue sampel.",
+    "Silent PR winner (#8778 scribam/yaz0r) dan reporter-fix yang landing via cherry-pick (#8801 Miolith/PR #8840, dikreditkan bersama Retro52) sengaja tidak dimasukkan ke successful_claims karena tidak ada komentar claim eksternal yang bisa dikutip — dicatat di narasi saja."
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "version": 4,
+  "repo": "3b1b/manim",
+  "sample_scope": "Search API per label (repo:3b1b/manim is:issue is:closed label:<label>, sort updated desc, paced 2.2s, 403 retry): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; labelled union=0 (<8) so fallback to newest 20 closed overall (total_count=777). Re-verified good first issue=0 and help wanted=0 after rate-limit retries. Sampled updated range driven by 2025-2026 closes plus necrobumped old issues. Per issue read: all comments, full timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED), assignees, and every cross-referenced PR with author/merged/merged_by/body.",
+  "sampled_issue_numbers": [2387, 933, 2544, 2413, 775, 2336, 2352, 2459, 2405, 2343, 2440, 1155, 2456, 2435, 2434, 2390, 2388, 2372, 2173, 737],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel ini adalah PR-first tanpa klaim dan tanpa assignment: dari 20 issue tertutup yang dibaca penuh, tidak ada satu pun event ASSIGNED/UNASSIGNED dan tidak ada assignee yang tercatat, sehingga tidak ditemukan rantai claim-komentar lalu PR-merge milik pengklaim yang sama; daftar successful_claims sengaja kosong. Perbaikan kode yang benar-benar mendarat dilakukan oleh kontributor eksternal yang langsung membuka PR dengan Fixes/Closes #N dan di-merge oleh 3b1b, sering tanpa komentar klaim sama sekali, misalnya QinXi-ai pada #2336 lewat PR #2501, serta 00PrabalK00 yang tiga PR-nya (#2500 untuk #2352, #2490 untuk #2343, #2491 untuk #2405) semuanya di-merge 3b1b pada Agustus 2026 tanpa komentar klaim di issue-nya, dan Helbronner pada #2440 lewat PR #2472. Dua PR merge lain adalah reporter-fix, yaitu mathsvisualization pada #2390 lewat PR #2391 dan m-awais-khan pada #2388 lewat PR #2389, keduanya penulis issue sekaligus penulis PR, jadi bukan klaim eksternal. Kegagalan terlihat pada PR yang ditutup tanpa merge: PR reporter #2460 dari Helbronner untuk #2459 dinyatakan sudah diperbaiki commit lain, dan PR harness/bot #2464 dari northline-lab untuk #2405 ditutup tanpa merge beberapa menit setelah dibuka sebelum PR #2491 yang lebih lengkap mengambil alih. Sebagian besar sisa sampel bukan jalur kontribusi melainkan pertanyaan dukungan atau noise yang ditutup sendiri oleh pelapor setelah workaround atau penarikan, misalnya #775, #933, #2173, #2372, #2434, dan #2456; satu-satunya pertanyaan 'saya ingin membantu' (#1155) diarahkan kolaborator ke repositori Manim Community yang terpisah. Label beginner memang ada di daftar label repo (good first issue, help wanted) tetapi nol issue tertutup memakainya, sehingga sampel ini fallback ke issue tertutup umum.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang teramati: nol event ASSIGNED di 20 thread dan tidak ada komentar 'saya ambil/minat mengerjakan' yang diikuti PR merge milik orang yang sama. Yang ada adalah diagnosis publik lalu PR langsung: siddhu-pikachu mereproduksi #2352 dan bertanya 'Would that be the preferred direction for a PR here...' tetapi PR yang merge justru milik 00PrabalK00 (#2500), bukan miliknya.",
+    "assign": "Tidak ada assignment sama sekali dalam sampel, baik oleh manusia maupun bot. Tidak ada assignee saat issue ditutup pada seluruh 20 issue, dan tidak ada penolakan assignment eksplisit karena assignment memang bukan bagian alur repo ini; kontributor tidak perlu meminta izin atau menunggu ditugaskan.",
+    "pr": "PR adalah gerbangnya: kontributor eksternal membuka PR yang menyebut Fixes/Closes #N dan 3b1b me-merge-nya, dengan close issue terjadi pada detik yang sama (PR #2501/#2336, #2500/#2352, #2491/#2405, #2490/#2343, #2472/#2440). PR tanpa merge tetap nyata: #2460 (Helbronner, #2459) ditutup tanpa merge karena perbaikan sudah masuk lewat commit lain, #2464 (northline-lab, #2405) bot/harness ditutup tanpa merge, dan #2403 (ZaildarAnmol) masih terbuka tetapi topiknya tentang artefak gradien, tidak cocok dengan issue versi-bump #2387 yang dirujuknya.",
+    "close": "Penutupan mengikuti penyebabnya: untuk perbaikan, 3b1b menutup issue pada detik merge PR; untuk pertanyaan dukungan, pelapor sendiri yang menutup setelah menemukan workaround (#775, #933, #2372, #2173, #737); untuk noise/penarikan, pelapor menutup sendiri (#2434, #2456, #2435, #2544, #2413). Karena itu state_reason=completed pada sampel ini tidak berarti ter-resolve oleh PR, dan tidak ditemukan penutupan massal oleh stale bot di sampel."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "siddhu-pikachu",
+      "quote": "Would that be the preferred direction for a PR here, or would you rather treat this as a transform-side bug?",
+      "issue_number": 2352,
+      "issue_url": "https://github.com/3b1b/manim/issues/2352",
+      "outcome": "Diagnosis publik tanpa PR dari dirinya; issue akhirnya diselesaikan PR #2500 milik 00PrabalK00 yang di-merge 3b1b lima bulan kemudian. Bukan klaim yang berujung PR sendiri."
+    },
+    {
+      "author_login": "Helbronner",
+      "quote": "Looks like this has already been fixed in commit 4cec571c0, so I'm closing this issue. Thanks!",
+      "issue_number": 2459,
+      "issue_url": "https://github.com/3b1b/manim/issues/2459",
+      "outcome": "Reporter-fix gagal/superseded: PR miliknya sendiri #2460 ditutup tanpa merge pada 2026-08-10 dan issue ditutup pelapor dengan alasan sudah diperbaiki commit lain."
+    },
+    {
+      "author_login": "northline-lab",
+      "quote": "Chose a smallest-useful, low-risk documentation fix aligned with open issue #2405",
+      "issue_number": 2405,
+      "issue_url": "https://github.com/3b1b/manim/issues/2405",
+      "outcome": "Kutipan dari body PR #2464 (bot/harness ContribArena): PR ditutup tanpa merge beberapa menit setelah dibuka (2026-05-13); issue baru tertutup lewat PR #2491 milik 00PrabalK00 yang di-merge 3b1b."
+    },
+    {
+      "author_login": "ZaildarAnmol",
+      "quote": "Tested on the minimal scene from issue #2387/#2382 and several concave/holed shapes; artifacts are gone.",
+      "issue_number": 2387,
+      "issue_url": "https://github.com/3b1b/manim/issues/2387",
+      "outcome": "Kutipan dari body PR #2403: PR masih terbuka tanpa merge dan topiknya (triangulasi gradien) tidak cocok dengan issue #2387 tentang workflow version bump; pelapor menutup issue sendiri dengan komentar 'Author not interested'."
+    }
+  ],
+  "steps": [
+    "Jangan minta assignment atau klaim di komentar: tidak ada alur assign di repo ini; langsung kerjakan dan buka PR dengan Fixes/Closes #N di body-nya, seperti pola PR #2501, #2490, dan #2491.",
+    "Sertakan repro manimlib yang dapat dijalankan persis dari issue (kelas Scene minimal) dan bukti bahwa repro itu berubah setelah patch; PR yang menang di sampel memuat kode repro issue dan hasil pengujian eksplisit, bukan sekadar klaim selesai.",
+    "Periksa dulu apakah perbaikan sudah masuk lewat commit lain atau PR pesaing sebelum membuka PR tandingan: PR #2460 dan #2464 sama-sama ditutup tanpa merge karena sudah tersalurkan lewat jalur lain.",
+    "Pastikan PR-mu benar-benar tentang issue yang dirujuk: PR #2403 yang mengklaim Fixes #2387 untuk topik triangulasi gradien dibiarkan terbuka tanpa merge sementara issue versi-bump itu ditutup pelapornya.",
+    "Untuk pertanyaan dukungan/pemakaian, jangan berharap jalur PR: sampel menunjukkan issue semacam itu dijawab di komentar (mis. #2372 dengan always_sort_to_camera, #2173 dengan saran venv/setuptools) lalu ditutup sendiri oleh pelapor setelah workaround ditemukan.",
+    "Jika niatmu berkontribusi umum ke ekosistem Manim, sadari email lama #1155: kolaborator mengarahkan calon kontributor ke ManimCommunity/manim, repositori edisi komunitas yang terpisah dari 3b1b/manim (ManimGL)."
+  ],
+  "caveats": [
+    "Fallback wajib: kesembilan label beginner/help-wanted menghasilkan 0 issue tertutup (union=0 <8), sehingga sampel adalah 20 issue tertutup terbaru secara umum (777 total), bukan sampel beginner; label 'good first issue' dan 'help wanted' memang ada di daftar label repo tetapi tidak tertempel pada issue tertutup mana pun, dan verifikasi ulang dua label itu setelah retry rate-limit tetap 0.",
+    "Skew updated-desc: sampel memuat issue sangat lama yang baru ditutup/di-necrobump pada 2025-2026 oleh pelapornya (#737 dari 2019, #775 dari 2019, #933 dari 2020, #2173 dari 2024), jadi proporsi pertanyaan dukungan lebih tinggi daripada kohort issue baru.",
+    "Search API sempat mengembalikan 403 secondary rate limit; diterapkan pacing 2.2s dan retry backoff hingga berhasil, dan dua label kunci diverifikasi ulang secara terpisah sesudahnya.",
+    "Status core disimpulkan secara perilaku dari merged_by=3b1b dan author_association pada PR/issue, bukan dari daftar kolaborator resmi.",
+    "Tidak ada kolom timestamp yang dimanipulasi: data GitHub mengembalikan tanggal 2026 untuk banyak aktivitas terbaru dan sampel dibaca apa adanya dari respons live.",
+    "PR #2403 pada #2387 adalah cross-reference yang topiknya tidak cocok dengan judul issue; diperlakukan sebagai bukti kegagalan PR, bukan resolusi."
+  ]
+}

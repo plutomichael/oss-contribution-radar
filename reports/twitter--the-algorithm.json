@@ -1,0 +1,72 @@
+{
+  "version": 4,
+  "repo": "twitter/the-algorithm",
+  "sample_scope": "Search API per label beginner (is:issue is:closed, sort updated desc, pace 2.2s + retry 403): good first issue 0 (retry awal exhausted 403, recheck paced terpisah kemudian juga 0), good-first-issue 0, beginner-friendly 0, beginner 0, easy 0, easy pickings 0, first-timers-only 0, starter 0, help wanted 0; union labelled = 0 (<8). Repo memang memiliki label 'good first issue' dan 'help wanted' pada daftar label repo, tetapi pencarian closed untuk keduanya 0, dan pencarian varian label repo yang sama juga 0. Fallback: newest 20 closed overall (total_count fallback 757), sampled_issue_numbers terurut updated desc; updated berkisar 2026-02-03 s.d. 2026-11-19 (banyak necrobump atas issue lama). Per issue dibaca semua komentar, timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED bila ada), assignees, dan detail PR cross-referenced.",
+  "sampled_issue_numbers": [
+    412,
+    16037,
+    15963,
+    1993,
+    1405,
+    16098,
+    6067,
+    16081,
+    15974,
+    874,
+    1940,
+    9093,
+    15181,
+    2015,
+    16075,
+    16066,
+    1826,
+    16059,
+    16019,
+    487
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di sampel fallback 20 closed overall ini bukan alur claim-assign-PR-close, melainkan ketiadaan alur take-issue: tidak ada satu pun dari 20 issue yang memiliki assignee saat fetch, dan timeline tidak menunjukkan event assigned/unassigned sama sekali. Label beginner praktis tidak berfungsi sebagai kohort closed: sembilan label yang dicari semuanya 0 untuk closed, termasuk 'good first issue' dan 'help wanted' yang tersedia di daftar label repo. Satu-satunya PR yang ter-cross-reference di seluruh sampel adalah PR #16007 pada #412, dan PR itu masih open/unmerged, sehingga tidak ada rantai eksternal claim lalu PR merged sendiri di sampel. Klaim yang muncul bersifat informal di komentar (#412: vinhais, InsertX2k, devashish2024, Vaisakhkm2625) dan tidak menghasilkan reservasi, assignment, atau merge. Penutupan datang dari dua sumber: jdm-twtr menutup issue tanpa fix (mis. #487 'This issue was closed due to lack of useful description.', #1405 dilabel 'unrelated bug or feature' lalu ditutup, dan sapuan 2024-03-21 yang menutup #1993, #1940, #2015 di hari yang sama) atau reporter menutup issue-nya sendiri, yang menutupi mayoritas sampel termasuk rangkaian issue personal berulang oleh immafrog. Sampel didominasi keluhan produk X bersifat personal, spam/joke, dan issue tanpa deskripsi teknis; 'closed' di sini umumnya berarti dibuang/ditutup sendiri, bukan resolved via PR.",
+  "how_take": {
+    "claim": "Claim hanya berupa deklarasi informal di komentar, tanpa efek reservasi. Contoh pada #412: vinhais menulis 'I'm working on a PR and will release it today. This issue will be fixed.', InsertX2k berjanji akan mempelajari dan mengerjakan fix, devashish2024 menulis 'Let me start working on this issue with agent mode.', dan Vaisakhkm2625 membuka PR #16007 sambil berkomentar di issue. Tak satu pun berujung assignment atau merge dalam sampel.",
+    "assign": "Tidak ditemukan mekanisme assignment di sampel: 0 event assigned/unassigned pada timeline 20 issue dan 0 assignee aktif saat fetch, tidak ada bot /assign atau penugasan maintainer yang teramati. Issue yang tampak dikerjakan orang luar pun tidak pernah di-assign secara formal.",
+    "pr": "PR bersifat PR-first tanpa gate assignment, tetapi merge tidak terjadi pada sampel: PR satu-satunya yang ter-cross-reference, #16007 oleh Vaisakhkm2625 pada #412, masih open/unmerged lama setelah dibuat (2025-11-15). Cross-reference lain di sampel adalah antar-issue (mis. #869/#871 pada #874, #2019 pada #2015), bukan PR resolving. Tidak ada PR merged eksternal yang menyelesaikan issue sampel, dan tidak ada core self-merge yang bisa dihitung sebagai keberhasilan newcomer.",
+    "close": "Close bukan berarti resolved. jdm-twtr (perilaku core yang teramati dari pola menutup/melabel) menutup issue tanpa fix: #487 karena 'lack of useful description', #1405 setelah dilabel 'unrelated bug or feature' oleh jdm-twtr, serta sapuan 2024-03-21 atas #1993/#1940/#2015. Jalur lain mayoritas sampel adalah reporter menutup issue sendiri (termasuk enam issue immafrog dan #15974 yang ditutup komentar 'I'm marking this as complete.'). #412 yang ditutup jdm-twtr pada 2023 masih dibanjiri komentar 'still not fixed' pada 2025-2026, menegaskan close tidak sama dengan resolved."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "vinhais",
+      "quote": "I'm working on a PR and will release it today. This issue will be fixed.",
+      "issue_number": 412,
+      "issue_url": "https://github.com/twitter/the-algorithm/issues/412",
+      "outcome": "Klaim 2023-03-31 tanpa PR yang pernah ter-cross-reference ke issue; issue ditutup jdm-twtr pada 2023-04-03 tanpa merge PR eksternal yang tercatat di timeline sampel."
+    },
+    {
+      "author_login": "Vaisakhkm2625",
+      "quote": "I already have given a merge request with fix a month ago, just merge the pull request",
+      "issue_number": 412,
+      "issue_url": "https://github.com/twitter/the-algorithm/issues/412",
+      "outcome": "PR #16007 (dibuat 2025-11-15) masih open dan belum merged saat fetch; issue sendiri sudah closed sejak 2023 oleh jdm-twtr, jadi klaim/PR tidak berujung merge maupun reopen."
+    },
+    {
+      "author_login": "InsertX2k",
+      "quote": "I will try to study the problem and work on a fix for it as soon as possible.",
+      "issue_number": 412,
+      "issue_url": "https://github.com/twitter/the-algorithm/issues/412",
+      "outcome": "Janji belajar/mengerjakan tanpa assign, tanpa PR cross-reference, dan tanpa tindak lanjut di thread; issue ditutup dua hari kemudian oleh jdm-twtr."
+    }
+  ],
+  "steps": [
+    "Jangan jadikan label 'good first issue'/'help wanted' sebagai sinyal kohort closed di repo ini: keduanya ada di daftar label tetapi pencarian closed menghasilkan 0; verifikasi issue open yang benar-benar berisi masalah kode di repo ini sebelum menginvestasikan waktu.",
+    "Klaim verbal saja tidak mengamankan apa pun di sini (vinhais pada #412 langsung hilang jejaknya): langsung buka PR yang terhubung ke issue dan tautkan secara eksplisit, karena tidak ada assignment yang akan menahan issue untukmu.",
+    "Perlakukan PR yang terbuka sebagai tidak terjadwal merge: satu-satunya PR sampel #16007 dibiarkan open/unmerged berbulan-bulan tanpa assign maintainer, jadi pantau thread dan siap PR-mu tidak pernah disentuh.",
+    "Hindari issue keluhan personal tentang pengalaman memakai X atau tanpa deskripsi teknis yang bisa direproduksi terhadap kode repo ini: pola penutupan jdm-twtr adalah 'lack of useful description' (#487) dan label 'unrelated bug or feature' lalu close (#1405), bukan antrean review."
+  ],
+  "caveats": [
+    "Sampel fallback newest 20 closed overall (total 757), bukan kohort beginner: union labelled closed = 0 dari sembilan label yang dicari; pencarian 'good first issue' pertama sempat exhausted retries akibat 403 lalu direcheck terpisah dan tetap 0.",
+    "Skew updated desc berat: banyak issue lama yang ter-necrobump pada 2026 (mis. #412 closed 2023 tetapi updated 2026-11-19 dengan 90 komentar; beberapa issue menunjukkan timestamp update massal 2026-06-21), dan enam dari 20 issue berasal dari pelapor yang sama (immafrog) sehingga sampel tidak mewakili antrean kontribusi kode.",
+    "Status core disimpulkan secara perilaku (jdm-twtr berulang kali melabel/menutup, termasuk komentar penutupan #487 dan pelabelan #1405); endpoint collaborators tidak diverifikasi terpisah.",
+    "Hanya satu PR ter-cross-reference di seluruh sampel (#16007, open/unmerged); cross-reference antar-issue dan PR yang hanya disebut di komentar tanpa cross-reference event tidak dihitung sebagai PR resolving.",
+    "Seluruh 20 issue sampel tidak memiliki assignee dan tidak memiliki event assigned/unassigned pada timeline yang terfetch; ketiadaan mekanisme assign dinyatakan untuk sampel ini, bukan bukti mutlak untuk seluruh riwayat repo."
+  ]
+}

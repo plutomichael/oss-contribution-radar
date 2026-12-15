@@ -1,0 +1,60 @@
+{
+  "version": 4,
+  "repo": "shadcn-ui/ui",
+  "sample_scope": "Search API per-label (repo:shadcn-ui/ui is:issue is:closed, sort updated desc, pace 2.2s, retry 403): 'good first issue' 0, 'good-first-issue' 0, 'beginner-friendly' 0, 'beginner' 0, 'easy' 0 (first attempt exhausted 403 retries, later paced retry reconfirmed total_count 0), 'easy pickings' 0, 'first-timers-only' 0, 'starter' 0, 'help wanted' 0; union 0 (<8) sehingga fallback ke 20 closed issue terbaru overall (updated desc). Dibaca per issue: semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua cross-referenced PR plus PR yang hanya disebut di body (#8957 -> PR #8956). Issue dibuat 2024-12-16 s.d. 2026-12-07, hampir semua ditutup pada sweep bot stale Desember 2026.",
+  "sampled_issue_numbers": [8968, 8916, 6089, 11315, 8957, 8946, 7409, 8941, 8939, 8936, 8935, 8932, 8920, 6526, 8923, 8921, 8918, 8813, 8542, 13053],
+  "confidence": "low",
+  "narrative": "Pola dominan di sampel fallback ini bukan claim lalu assign, melainkan jalur PR-langsung tanpa assignment: dari 20 timeline tidak ada satu pun event ASSIGNED/UNASSIGNED dan semua issue ber-assignee kosong. Label beginner memang ada sebagai objek label repo ('good first issue', 'help wanted'), tetapi pencarian closed maupun open untuk label tersebut menghasilkan 0 issue, jadi tidak ada jalur beginner-labelled yang bisa diikuti. Komentar klaim yang berdiri sendiri tidak menghasilkan assign maupun respons maintainer: vivekcpu di #8946 dan sanwalsulehri di #6526 tidak pernah menerima assign atau PR lanjutan. Kontributor eksternal yang beraksi langsung membuka PR yang di-cross-reference dari issue — igoyalsamarth (#8916 -> PR #8983), nathannewyen (#8920 -> PR #8999), lumatic2 (#8941 -> PR #11979), SwarajAnand (#11315 -> PR #11369), Priyank-Lal (#8923 -> PR #8927), nehaaprasad (#8813 -> PR #8822), SpacePlushy (#8542 -> PR #8624) — tetapi tidak satu pun dari PR eksternal itu yang merged: tiga masih open/stuck (#8983, #8999, #11979) dan empat closed tanpa merge (#11369, #8927, #8822, #8624), termasuk #8822 yang ditolak secara de facto karena reporter GravityTwoG mengetes ulang dan melaporkan bug masih ada. Satu-satunya PR merged di sampel adalah core self-merge #13057 oleh shadcn pada #13053 (author sama dengan merged_by, dikeluarkan dari successful_claims), plus satu reporter-fix: PR #8956 oleh iplanwebsites untuk issue-nya sendiri #8957 (Registry Directory) yang di-merge oleh shadcn; PR itu disebut di body issue, tidak ada komentar klaim, dan issue-nya tetap terbuka sampai ditutup bot stale — jadi bukan klaim eksternal. Penutupan didominasi bot: 18 dari 20 issue ditutup github-actions[bot] sebagai not_planned setelah label 'stale?' (semua issue Registry Directory #8957/#8946/#8939/#8936/#8935/#8918 termasuk di dalamnya), satu ditutup reporternya sendiri (#11315 oleh mhaadiabu setelah PR #11369 closed unmerged), dan satu oleh shadcn bersamaan dengan merge core-nya (#13053). Dengan demikian 'closed' di repo ini pada sampel ini hampir selalu berarti stale-sweep, bukan resolved.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang berfungsi di sampel: tidak ada event ASSIGNED sama sekali dan komentar klaim tidak dibalas dengan assign. Contoh gagal: vivekcpu menulis 'Hi! I would like to work on this issue. Can I take this up?' di #8946 dan sanwalsulehri menulis 'What if i can done this' di #6526, keduanya tanpa assign, tanpa PR, lalu issue ditutup bot stale. Klaim yang disertai rencana PR pun tidak mengubah apa-apa secara prosedural: igoyalsamarth mengumumkan fix di #8916 lalu membuka PR #8983, tetap tanpa assign.",
+    "assign": "Assignment praktis tidak ada di sampel ini: 0 event ASSIGNED/UNASSIGNED pada 20 timeline, assignees selalu kosong, dan tidak ada bot assign (mis. /assign) maupun penolakan assign eksplisit dari maintainer yang terlihat. Satu-satunya penyebutan owner adalah di body #8968 saat reporter Yonom menawarkan diri ('I can submit a PR for this. I need your input @shadcn') — tawaran reporter-fix itu tidak ditindaklanjuti assign maupun PR dan issue ditutup bot.",
+    "pr": "Jalur yang benar-benar dipakai adalah PR-first tanpa assign: kontributor membuka PR yang me-link issue, lalu PR itu menunggu keputusan core. Hasilnya di sampel buruk untuk eksternal: PR #8983, #8999, #11979 masih open tanpa merge berbulan-bulan, PR #11369/#8927/#8624 closed tanpa merge, dan PR #8822 closed tanpa merge setelah reporter #8813 mengetes ulang dan menyatakan handler second-tap tetap tidak terpanggil. Merge hanya terjadi lewat gate core: reporter-fix #8956 di-merge oleh shadcn (tanpa menutup issue #8957), dan fix #13053 di-author sekaligus di-merge oleh shadcn sendiri (PR #13057).",
+    "close": "Penutupan didominasi github-actions[bot]: 18 dari 20 issue ditutup bot dengan state_reason not_planned setelah penandaan 'stale?' akibat satu tahun inaktivitas (komentar bot: ditandai stale, ditutup 7 hari kemudian bila tanpa input), termasuk issue yang PR eksternalnya masih open (#8916 dengan PR #8983). Sisanya ditutup reporter sendiri (#11315 oleh mhaadiabu) atau oleh shadcn saat merge core (#13053). Jadi close di sini bukan bukti resolved."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "igoyalsamarth",
+      "quote": "I also have a potential fix to the issue, will be raising a fixing PR soon.",
+      "issue_number": 8916,
+      "issue_url": "https://github.com/shadcn-ui/ui/issues/8916",
+      "outcome": "Tanpa assign; PR #8983 yang dibuka masih open/stuck tanpa merge, dan issue #8916 ditutup github-actions[bot] sebagai stale not_planned pada 2026-12-14."
+    },
+    {
+      "author_login": "vivekcpu",
+      "quote": "Hi! I would like to work on this issue. Can I take this up?",
+      "issue_number": 8946,
+      "issue_url": "https://github.com/shadcn-ui/ui/issues/8946",
+      "outcome": "Klaim tidak dibalas assign/PR apa pun; issue Registry Directory #8946 ditutup github-actions[bot] sebagai stale not_planned pada 2026-12-11."
+    },
+    {
+      "author_login": "sanwalsulehri",
+      "quote": "What if i can done this",
+      "issue_number": 6526,
+      "issue_url": "https://github.com/shadcn-ui/ui/issues/6526",
+      "outcome": "Niat mengerjakan yang ambigu itu tidak diikuti PR maupun assign; diskusi berlanjut sebagai workaround overflow-hidden dari orang lain, lalu issue ditutup bot stale not_planned pada 2026-12-09."
+    },
+    {
+      "author_login": "nehaaprasad",
+      "quote": "fixed it, please let me know!",
+      "issue_number": 8813,
+      "issue_url": "https://github.com/shadcn-ui/ui/issues/8813",
+      "outcome": "PR #8822 closed tanpa merge: reporter GravityTwoG mengetes ulang dua kali dan menyatakan masalah tap kedua masih ada (handler tidak terpanggil), lalu issue ditutup bot stale not_planned."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu label beginner atau assign: di sampel tidak ada issue berlabel beginner yang closed/open dan tidak ada satu pun event ASSIGNED — langsung siapkan PR yang me-link issue target bila benar-benar ingin berkontribusi.",
+    "Pasangkan niat klaim dengan PR/diff yang sudah jadi dan bukti reproduksi di komentar yang sama; klaim teks saja (vivekcpu di #8946, sanwalsulehri di #6526) tidak pernah menghasilkan assign, PR, maupun respons.",
+    "Siapkan pengujian ulang oleh reporter: PR #8822 untuk #8813 mati setelah reporter menyatakan fix tidak bekerja pada tap kedua di perangkat nyata, jadi verifikasi skenario persis di issue sebelum meminta review/merge.",
+    "Untuk pengajuan Registry Directory, kirim PR oleh pemilik registry itu sendiri seperti pola iplanwebsites (#8957 -> PR #8956 yang di-merge shadcn), dan tetap pantau issue-nya karena merge PR tersebut tidak otomatis menutup issue — issue bisa tetap terbuka sampai stale-sweep bot.",
+    "Jaga issue tetap hidup dari stale-bot: bot menandai 'stale?' setelah satu tahun inaktivitas dan menutup sebagai not_planned 7 hari kemudian, bahkan ketika PR eksternal masih open (#8916/PR #8983), jadi beri update progres yang terlihat di thread sebelum tenggat itu."
+  ],
+  "caveats": [
+    "Fallback penuh: union label beginner 0 (<8) sehingga sampel adalah 20 closed terbaru overall, bukan kohort newcomer; confidence rendah.",
+    "Skew updated-desc ekstrem: 18 dari 20 issue ditutup oleh sweep stale bot pada Desember 2026 dengan label 'stale?', termasuk enam issue Registry Directory, sehingga 'closed' di sampel ini mayoritas bukan resolved.",
+    "Label 'easy' sempat menghabiskan retry 403 (secondary rate limit token bersama) pada run pertama; retry terpacing kemudian mengonfirmasi total_count 0, sama seperti sampel ulang open+closed untuk 'good first issue' dan 'help wanted' yang juga 0.",
+    "Status core disimpulkan secara perilaku dari login/merged_by (shadcn sebagai author sekaligus merger pada PR #13057) dan author_association NONE pada kontributor eksternal; endpoint collaborators tidak dipakai.",
+    "Cross-reference lintas-issue #4274 pada timeline #8813 dan issue terkait #12805 pada #8920 bukan PR resolusi dan tidak dihitung sebagai bukti klaim; PR #8956 hanya disebut di body #8957 (tanpa cross-reference event) dan dicatat sebagai reporter-fix, bukan successful claim.",
+    "Semua timeline di sampel di bawah satu halaman hasil (maksimum 21 event), jadi tidak ada truncasi pagination; tidak ada event ASSIGNED/UNASSIGNED pada sampel ini."
+  ]
+}

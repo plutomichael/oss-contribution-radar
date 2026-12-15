@@ -1,0 +1,67 @@
+{
+ "version": 4,
+ "repo": "nomic-ai/gpt4all",
+ "sample_scope": "Search API per label (repo:nomic-ai/gpt4all is:issue is:closed, updated desc, pace 2.2s, retry 403): 'good first issue'=10, 'help wanted'=3, 'good-first-issue'/'beginner-friendly'/'beginner'/'first-timers-only'/'starter'=0 masing-masing setelah retry; 'easy' dan 'easy pickings' menghabiskan retry 403 (rate limit) tetapi tidak ada di daftar 54 label repo, jadi dinilai 0 dari label list. Union labelled=13 issue (>=8, fallback TIDAK dipakai). Sampel = seluruh 13 itu, updated 2023-03-30..2025-02-12: [1243,2281,1966,1661,1545,592,941,646,15,22,56,20,18]. Per issue dibaca semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED/LABELED, assignees, dan detail 5 PR cross-ref (1008,1021,2108,2322,2683).",
+ "sampled_issue_numbers": [
+  1243,
+  2281,
+  1966,
+  1661,
+  1545,
+  592,
+  941,
+  646,
+  15,
+  22,
+  56,
+  20,
+  18
+ ],
+ "confidence": "medium",
+ "narrative": "Pola dominan di 13 issue closed berlabel pemula ini BUKAN claim lalu assign: tidak ada satu pun kontributor eksternal yang di-assign atau mengklaim secara formal lalu menyelesaikan issue-nya sendiri. Assignment yang muncul selalu self-assign core (manyoso pada #1966, cebtenzzre pada #2281 yang membuka PR #2322 dua menit setelah assign dan PR-nya di-merge manyoso — kasus core self-merge yang dikeluarkan dari hitungan pemula; bstadt assign lalu unassign dirinya dalam hitungan detik pada #18 dan #20 saat memasang label). Eksternal yang berhasil adalah pemenang PR senyap tanpa komentar claim sebelumnya: kryotek777 (PR #2108 merged manyoso untuk #1966), cosmic-snow (PR #1008 untuk #941 dan PR #1021 untuk #646, keduanya di-merge apage43), dan supersonictw yang hanya memberi komentar analisis teknis pada #1243 tanggal 2024-07-07 sebelum PR #2683-nya merged 2024-07-25. Komentar informal seperti 'i will check' (#1966) dan 'On it!' (#592) tidak melindungi siapa pun: pada #1966 PR kryotek777 yang merged enam hari kemudian, dan pada #592 fitur light mode sudah diimplementasikan lewat commit core fc1af4a sebelum claimant sempat membuat PR. Banyak issue juga selesai tanpa PR sama sekali — commit langsung core ('Fixed in source' pada #1661, commit dc2e7d6 pada #1545 setelah manyoso unassign dirinya dan label good first issue baru dipasang setelahnya) — atau ditutup tanpa resolusi kode (#15 ditutup hari yang sama menjadi feature request, #18 ditutup sebagai dupe #20). Jadi gerbang nyatanya adalah kecepatan membuka PR lengkap sesuai template, bukan klaim di issue.",
+ "how_take": {
+  "claim": "Tidak ada mekanisme claim di sampel ini. Orang luar berkomentar informal ('i will check' oleh srinadh1306 di #1966; 'Hey, I would like to try a shot on that...' lalu 'On it!' oleh noelg-cj di #592) tanpa efek apa pun — tidak ada assign balasan, dan keduanya tersalip. Pemenang PR eksternal tidak mengklaim sama sekali di issue: kryotek777 (#1966) dan cosmic-snow (#941, #646) langsung membuka PR; supersonictw (#1243) hanya menulis analisis teknis (menunjuk baris kode baseUrl) sepuluh hari sebelum PR-nya. Karena itu successful_claims kosong secara jujur: tidak ada rantai claim-komentar -> PR merged sendiri oleh non-core di sampel.",
+  "assign": "Yang pernah terlihat hanya self-assign dan assign antar-core: cebtenzzre assign manyoso di #1545 lalu manyoso unassign dirinya keesokan harinya; cebtenzzre self-assign di #2281; manyoso self-assign di #1966 bersamaan dengan pemasangan label good first issue; bstadt assign+unassign diri dalam detik di #18/#20. Tidak ditemukan bot assign, perintah /assign, atau assignment ke kontributor eksternal mana pun. Label good first issue pada #1545 bahkan dipasang manyoso SETELAH ia unassign — label bukan bukti issue pernah dibuka untuk pemula.",
+  "pr": "Jalur yang bekerja adalah PR langsung mengikuti template repo: body wajib mencantumkan 'Issue ticket number and link' (Closes #N) dan checklist dengan demo screenshot/video; PR #2108 (kryotek777, #1966), #1021 (cosmic-snow, #646) dan #2683 (supersonictw, #1243) semuanya merged oleh core (manyoso/apage43) dan issue tertutup pada detik yang sama dengan merge. Jalur lain yang menyaingi PR: commit langsung core tanpa PR ('Fixed in source' #1661 oleh manyoso; dc2e7d6 untuk #1545) dan implementasi di tengah jalan (#592, commit fc1af4a) yang membuat claim informal basi. Tidak ada PR stuck/unmerged dari eksternal di sampel; kegagalan berbentuk claim yang tidak pernah menjadi PR.",
+  "close": "Penutup selalu manusia core atau kontributor yang melaporkan status: manyoso menutup sebagian besar (sering sedetik setelah merge PR, atau sambil menulis 'Fixed in source'), cebtenzzre menutup #1243 tujuh bulan SETELAH PR #2683 merged, bstadt menutup #15 hari yang sama dengan komentar 'we plan on offering this soon' (issue diubah jadi feature request, diskusi berlanjut berbulan-bulan setelah close), dan lakkn (CONTRIBUTOR) menutup #592 dengan 'gonna close this' tiga hari setelah info implemented. Close tidak selalu berarti resolved oleh PR: #18 adalah dupe #20, #22/#56/#20 (Maret 2023) ditutup tanpa PR atau commit yang dirujuk. Tidak ada bot stale/sweep di sampel."
+ },
+ "successful_claims": [],
+ "failed_claims": [
+  {
+   "author_login": "noelg-cj",
+   "quote": "Hey, I would like to try a shot on that, is there a specific color scheme to follow?",
+   "issue_number": 592,
+   "issue_url": "https://github.com/nomic-ai/gpt4all/issues/592",
+   "outcome": "Menjawab 'On it!' setelah reporter menyarankan light solarized, tetapi fitur sudah diimplementasikan core lewat commit fc1af4a/chat GUI v2.4.14 sebelum PR apa pun darinya; issue ditutup lakkn tanpa PR dari noelg-cj. Claim informal tersalip implementasi core."
+  },
+  {
+   "author_login": "srinadh1306",
+   "quote": "i will check",
+   "issue_number": 1966,
+   "issue_url": "https://github.com/nomic-ai/gpt4all/issues/1966",
+   "outcome": "Tidak pernah di-assign dan tidak membuka PR; issue diselesaikan PR kryotek777 #2108 yang di-merge manyoso enam hari kemudian dan menutup issue pada detik yang sama. Niat 'check' tanpa PR kalah dari pemenang PR senyap."
+  },
+  {
+   "author_login": "ivanol55",
+   "quote": "if we understood those, I'd be up for a documentation PR 👀",
+   "issue_number": 15,
+   "issue_url": "https://github.com/nomic-ai/gpt4all/issues/15",
+   "outcome": "Bersyarat menunggu penjelasan istilah finetune; bstadt menutup issue pada hari yang sama (diubah jadi feature request, 'we plan on offering this soon') dan tidak ada PR dokumentasi darinya di thread, meski diskusi berlanjut setelah close."
+  }
+ ],
+ "steps": [
+  "Jangan menaruh harapan pada claim/assign: di 13 issue berlabel ini tidak ada eksternal yang di-assign — buka PR langsung dengan 'Closes #N' di body seperti PR #2108/#1021, karena komentar seperti 'i will check' (#1966) dan 'On it!' (#592) tidak mengunci issue sama sekali.",
+  "Ikuti template PR repo secara harfiah: isi 'Issue ticket number and link', lampirkan demo screenshot/video before-after, dan beri label proyek — template #2108/#2683 secara eksplisit memperingatkan 'a PR without labels may be dismissed', dan merge core (manyoso/apage43) biasanya menutup issue pada detik yang sama.",
+  "Sebelum mulai, baca komentar DAN commit terbaru di thread: #592 kalah karena light mode sudah implemented in meantime (fc1af4a) saat claimant masih menanyakan color scheme, dan #1545 diambil core via direct commit dc2e7d6 setelah assignee inti unassign dirinya.",
+  "Pilih lingkup kecil yang bisa didemo seperti pemenang senyap di sampel (context menu prompt/response #1966, header CORS #941, dokumentasi CLI #646) dan bergerak cepat — cosmic-snow dua kali merged tanpa claim apa pun; kelengkapan PR mengalahkan antrian niat.",
+  "Jangan anggap label good first issue sebagai undangan resmi: pada #1545 label dipasang manyoso setelah ia unassign, pada #1966 dipasang bersamaan self-assign core — dan jangan anggap closed=resolved (#15 ditutup jadi feature request, #18 dupe #20); verifikasi dari commit/PR yang dirujuk di thread."
+ ],
+ "caveats": [
+  "Sampel hanya 13 issue karena itulah seluruh union labelled-closed yang ada; mayoritas berasal dari era chat GUI 2023 (12 dari 13 updated <=2024-05), hanya #1243 yang updated 2025-02-12 — pola ini belum tentu berlaku untuk kontributor saat ini.",
+  "Label 'easy' dan 'easy pickings' menghabiskan retry 403 (secondary rate limit) sehingga tidak terverifikasi via Search; kesimpulan nol untuk keduanya bersandar pada daftar 54 label repo yang tidak memuat keduanya maupun label beginner* lain selain 'good first issue' dan 'help wanted'.",
+  "Status core (manyoso COLLABORATOR, cebtenzzre MEMBER, bstadt/AndriyMulyar/apage43 sebagai merger/closer) disimpulkan dari author_association dan perilaku di thread, bukan dari daftar collaborators yang diverifikasi terpisah.",
+  "Batas core vs kontributor reguler kabur untuk cosmic-snow (CONTRIBUTOR, berulang jadi fixer dan pelapor status implementasi, PR #1008/#1021 di-merge apage43) — PR-nya dicatat sebagai pemenang PR senyap di narasi, bukan successful claim, karena tidak ada komentar claim darinya di issue.",
+  "Cross-reference non-PR (#1825 pada #1243, #1809 pada #1966, #220 pada #15, #52 pada #18) bukan PR resolusi dan tidak dihitung; satu-satunya jalur #1545/#1661/#592 adalah direct commit yang hanya dirujuk lewat komentar/timeline referenced.",
+  "Label timing tidak dibaca sebagai kohort pemula: 'good first issue' di #1545 dipasang setelah unassign, di #1966 bersamaan self-assign core, dan issue-issue Maret 2023 (#18,#20,#22,#56) berlabel help wanted/good first issue lalu ditutup dalam sehari tanpa PR."
+ ]
+}

@@ -1,0 +1,76 @@
+{
+  "version": 4,
+  "repo": "yangshun/tech-interview-handbook",
+  "sample_scope": "Search API per label (closed, updated desc, pace 2.2s, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union labelled=0 (<8) sehingga fallback ke 20 closed issue terbaru overall (total_count fallback=95, rentang updated_at sampel 2025-11-15 s.d. 2026-11-20). Label beginner dan help wanted sempat 403 pada percobaan awal lalu terverifikasi 0 pada retry terpace. Per issue dibaca: semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan PR cross-referenced maupun PR yang hanya disebut di komentar (PR #604, #609, #632, #692).",
+  "sampled_issue_numbers": [
+    782,
+    781,
+    779,
+    774,
+    689,
+    602,
+    630,
+    762,
+    601,
+    670,
+    647,
+    298,
+    661,
+    696,
+    760,
+    255,
+    677,
+    728,
+    739,
+    684
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di 20 issue sampel adalah PR-first tanpa klaim formal dan tanpa assignment sama sekali: 20/20 tanpa assignee, tidak ada event assigned di timeline, dan semua penutupan dilakukan yangshun (OWNER). Jalur yang benar-benar terjadi adalah kontributor langsung membuka PR perbaikan konten kecil (typo, link rusak, difficulty soal, kompleksitas), atau yangshun sendiri memperbaikinya lewat commit langsung di main dan menutup issue berbulan-bulan/tahun kemudian dalam sweep batch, misalnya #774 (commit f6ddf00 oleh yangshun, dengan Co-Authored-By Claude Fable 5), #689 (commit 1b68150 oleh yangshun), serta penutupan massal 2026-07-29. Banyak pemenang PR adalah silent winner tanpa komentar klaim di issue — SwayZeee/PR #609 untuk #602, brendan-roger/PR #632 untuk #630, timmparsons/PR #611 untuk #298 dan #647 yang baru di-merge 2026-07-29 — sehingga tidak dihitung sebagai successful claim. Hanya satu rantai klaim eksternal bersih yang terverifikasi: atharva0711502 berkomentar 'Can i fix this.' di #684 lalu PR #692 miliknya di-merge yangshun. Reporter-fix tidak dihitung sebagai klaim eksternal: iamtburger (#601, PR #604 merged setelah diundang yangshun), eduardo-castro-quispe (#728, PR #732 merged), dan roemvaar (#677, PR #678 ditutup unmerged tetapi yangshun menyatakan sudah diperbaiki). Race PR nyata terjadi di #728 (PR #732 menang; #733 dan #741 ditutup unmerged) dan #298 (PR #559 dari developerdenesh ditutup unmerged pada 2022, lalu PR #611 yang merged). Proposal fitur kurasi baru ditolak (#670/PR #673: yangshun mempertahankan homepage tweets sebagai showcase terkurasi), dan issue promosi/saran produk ditutup dalam hitungan menit tanpa diskusi (#782 not_planned, #781, #760, #696).",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim formal dan tidak ada label beginner di sampel. Komentar niat bersifat informal dan tidak mengunci siapa pun: romeoscript bertanya '@eduardo-castro-quispe can i work on this ?' di #728 tetapi reporter menolaknya ('Can you leave the work to me?'), dan AbeTheAmatuer di #647 hanya bertanya lokasi file tanpa pernah membuka PR. Kebanyakan kontributor langsung membuka PR tanpa klaim sebelumnya, atau hanya mengumumkan PR sesudahnya seperti brendan-roger di #630.",
+    "assign": "Assignment tidak dipakai: 20/20 issue sampel tidak memiliki assignee dan tidak ada event ASSIGNED/UNASSIGNED di timeline. Jangan menunggu ditugaskan; tidak ada bot assign, tidak ada penugasan oleh maintainer, dan tidak ada label good first issue/beginner pada issue closed mana pun dalam pencarian per label.",
+    "pr": "PR langsung adalah jalurnya, dan maintainer yangshun adalah satu-satunya merger dalam sampel. PR kecil perbaikan konten yang di-merge termasuk PR #604, #609, #632, #692, dan #732; PR yang kalah race atau ditolak ditutup unmerged (#559, #673, #678, #733, #741). Perbaikan juga sering mendarat sebagai commit langsung yangshun di main atau PR lama yang baru di-merge bertahun-tahun kemudian (PR #611 dibuka 2024, di-merge 2026-07-29), dan issue-nya baru ditutup pada sweep batch sehingga tanggal close bukan tanggal fix.",
+    "close": "Semua 20 penutupan dalam sampel dilakukan yangshun. 'Closed' tidak selalu berarti fix baru saja mendarat: banyak issue lama ditutup serentak pada 2026-07-29 (mis. #601 yang PR-nya merged 2023, #602, #630, #762, #647, #298), issue promosi ditutup menit kemudian (#782 not_planned dalam ~2 menit), dan beberapa issue ditutup tanpa PR cross-reference sama sekali (#661, #696, #781). Baca komentar penutup/commit yang dirujuk yangshun untuk membedakan resolved, ditolak, dan sekadar dibersihkan."
+  },
+  "successful_claims": [
+    {
+      "author_login": "atharva0711502",
+      "quote": "Can i fix this.",
+      "issue_number": 684,
+      "issue_url": "https://github.com/yangshun/tech-interview-handbook/issues/684",
+      "pr_number": 692,
+      "pr_url": "https://github.com/yangshun/tech-interview-handbook/pull/692"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "romeoscript",
+      "quote": "@eduardo-castro-quispe can i work on this ?",
+      "issue_number": 728,
+      "issue_url": "https://github.com/yangshun/tech-interview-handbook/issues/728",
+      "outcome": "Ditolak reporter eduardo-castro-quispe ('Can you leave the work to me?'); romeoscript tidak membuka PR yang di-merge, PR reporter #732 yang merged dan PR duplikat #733/#741 ditutup unmerged."
+    },
+    {
+      "author_login": "AbeTheAmatuer",
+      "quote": "Can you tell me where the file with the error is, or if you don't know where it might be?",
+      "issue_number": 647,
+      "issue_url": "https://github.com/yangshun/tech-interview-handbook/issues/647",
+      "outcome": "Tidak berlanjut menjadi PR oleh AbeTheAmatuer; issue ditutup yangshun pada sweep 2026-07-29 setelah PR #611 milik timmparsons di-merge."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment atau label beginner: keduanya tidak ada di repo ini — langsung buka PR perbaikan konten yang kecil dan spesifik (link rusak, typo/angka, difficulty soal, kompleksitas) dengan 'Fixes #N' atau 'Closes #N' di body PR.",
+    "Sebelum mengerjakan, cek issue dan PR terbuka yang sudah mengklaim/mengerjakan hal yang sama: race di #728 dan #647/#298 menunjukkan PR duplikat kalah tanpa merge, dan klaim komentar tidak mengunci pekerjaan apa pun.",
+    "Jika ingin klaim lebih dulu, tulis komentar niat yang singkat di issue, tetapi sadari reporter atau PR lain dapat mendahului — yang menentukan adalah PR yang di-merge yangshun, bukan siapa yang berkomentar pertama.",
+    "Hindari mengusulkan perubahan kurasi besar atau fitur baru lewat PR (contoh #670/PR #673 ditolak karena section tweets dipertahankan sebagai showcase terkurasi) dan hindari issue promosi produk/menambah resource eksternal, yang dalam sampel ditutup dalam hitungan menit.",
+    "Bersiaplah menunggu lama dan jangan menafsirkan close sebagai tanggal penyelesaian: yangshun menutup issue dalam sweep batch (terutama 2026-07-29) dan kadang memperbaiki sendiri lewat commit langsung di main, jadi PR yang tertutup unmerged belum tentu berarti usulannya salah."
+  ],
+  "caveats": [
+    "Confidence low: tidak ada issue berlabel beginner sama sekali (union labelled=0), sehingga sampel adalah fallback 20 closed overall; label beginner dan help wanted sempat terkena 403 pada percobaan awal dan baru terverifikasi 0 pada retry terpace, sedangkan tujuh label lain langsung 0.",
+    "Skew sampel besar: ordering updated desc didominasi sweep penutupan yangshun pada 2026-07-29 untuk issue lama (2022-2025) dan issue promosi terbaru yang ditutup cepat, bukan kohort newcomer yang segar; tanggal close sering berjarak tahun dari tanggal merge PR yang sebenarnya.",
+    "Status core disimpulkan dari authorAssociation/OWNER (yangshun) dan perilaku merger/closer; tidak ada pemisahan maintainer lain yang relevan dalam sampel.",
+    "Reporter-fix (iamtburger/#601/PR #604, eduardo-castro-quispe/#728/PR #732, roemvaar/#677/PR #678) dan silent PR winner (SwayZeee/#602/PR #609, brendan-roger/#630/PR #632, timmparsons/#298/#647/PR #611) dicatat di naratif tetapi sengaja tidak dimasukkan ke successful_claims karena bukan rantai klaim-eksternal -> PR sendiri yang bersih.",
+    "PR #604, #609, #632, dan #692 tidak muncul sebagai cross-reference timeline pada issue terkait dan ditemukan dari penyebutan di komentar/commit, lalu diverifikasi langsung ke endpoint PR repo ini; commit #684 (906c48f) tercatat atas nama Atharva/Atharva759 sedangkan PR #692 terverifikasi ber-author atharva0711502.",
+    "Beberapa issue sampel bersifat promosi/saran produk dan ditutup not_planned atau tanpa diskusi (#782, #781, #760, #739, #696); issue-issue ini menggelembungkan sampel fallback closed overall dan bukan jalur take-issue yang dapat ditiru."
+  ]
+}

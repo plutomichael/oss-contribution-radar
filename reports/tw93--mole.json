@@ -1,0 +1,70 @@
+{
+  "version": 4,
+  "repo": "tw93/Mole",
+  "sample_scope": "Search API per label (repo:tw93/Mole is:issue is:closed, sort updated desc, pace 2.2s, retry 403 dengan backoff): good first issue=0, good-first-issue=0, beginner-friendly=0 (setelah retry 403), beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0 (setelah retry 403), help wanted=1. Union berlabel hanya 1 issue (#168), jadi fallback ke 20 closed terbaru overall (total closed 1324), updated desc. Sampel 20: [2219,2464,2459,2438,2450,2437,2423,2417,2408,2414,2402,2404,2399,2390,2375,2366,2364,2368,2351,2359], dibuat 2026-12-03 s.d. 2026-12-15. Per issue dibaca semua komentar, timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED), assignees, dan detail semua PR cross-referenced di repo ini. Repo memang punya label 'good first issue' dan 'help wanted' (dari daftar label repo), tetapi tidak ada closed issue berlabel good first issue.",
+  "sampled_issue_numbers": [
+    2219,
+    2464,
+    2459,
+    2438,
+    2450,
+    2437,
+    2423,
+    2417,
+    2408,
+    2414,
+    2402,
+    2404,
+    2399,
+    2390,
+    2375,
+    2366,
+    2364,
+    2368,
+    2351,
+    2359
+  ],
+  "confidence": "medium-low",
+  "narrative": "Pola dominan di 20 closed terbaru tw93/Mole adalah triage cepat oleh maintainer tunggal tw93 (OWNER), bukan alur claim-assign maintainer untuk pendatang baru: tidak ada satu pun event ASSIGNED/UNASSIGNED di sampel, dan hampir semua issue ditutup tw93 dalam hitungan jam dengan penjelasan, penolakan not-planned, atau perbaikan langsung. Dari 20 issue, hanya satu rantai claim eksternal yang lengkap: lumpen-mya berkomentar 'I'd like to take this' pada #2459 lalu PR #2460 miliknya digabung tw93 beberapa jam kemudian. Satu pemenang PR lain, Yuxin-Qiao pada #2450/PR #2454, tidak pernah mengklaim di issue (komentar verifikasi datang dari r266-tech), jadi itu PR senyap, bukan claim. Reporter viniciusdsandrade memperbaiki sendiri tiga issue Linux miliknya (#2366/#2364/#2368) lewat PR porting ke branch linux beberapa menit setelah membuka issue; ketiganya adalah reporter-fix oleh CONTRIBUTOR yang sudah aktif, bukan claim eksternal, dan sengaja tidak dihitung sebagai successful claim. Sisa sampel menunjukkan gerbang sebenarnya di repo ini: kesesuaian desain dan keamanan penghapusan ditentukan maintainer sebelum kode diterima — usul format output ditolak sebagai not-planned (#2219, #2464), usul flag/XDG tertentu ditolak (#2438, #2404), sementara perbaikan sempit yang protektif (menjaga file agar tidak terhapus) dan membawa kasus tes Bats diterima. Beberapa issue juga ditutup oleh pelapor sendiri setelah penjelasan (#2408, #2417, #2414), sehingga 'closed' di repo ini sering berarti dijelaskan/ditolak, bukan selesai lewat PR.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim formal: tidak ada perintah assign, bot assign, atau event ASSIGNED di sampel. Satu-satunya klaim eksplisit adalah komentar sukarela lumpen-mya pada #2459 ('I'd like to take this. I'll add the exact OCLP bundle ID...') yang ditulis praktis bersamaan dengan PR-nya (komentar 01:10:18Z, PR #2460 dibuat 01:10:36Z), jadi claim berfungsi sebagai pemberitahuan pendekatan, bukan reservasi issue. Pemenang PR #2454 (Yuxin-Qiao, issue #2450) bahkan tidak berkomentar sama sekali di issue.",
+    "assign": "Tidak ada assignment di sampel 20 issue: field assignees selalu kosong dan timeline tidak menunjukkan ASSIGNED/UNASSIGNED. Maintainer tw93 tidak menugaskan siapa pun; ia langsung menriage, menjelaskan, menolak, memperbaiki via commit langsung (mis. #2402, #2390), atau menggabung PR eksternal. Karena itu menunggu ditugaskan di repo ini berarti tidak pernah bergerak.",
+    "pr": "PR eksternal yang sempit dan mudah diverifikasi digabung langsung oleh tw93 (selalu merged_by=tw93 pada PR sampel): #2460 (lumpen-mya, fixes #2459), #2454 (Yuxin-Qiao, closes #2450), dan tiga PR reporter-fix viniciusdsandrade ke branch linux (#2367/#2365/#2369). Pola isi PR yang diterima: ringkasan Fixes/Closes #N, bagian Safety Review yang menegaskan perubahan hanya pada arah protektif/aman, dan kasus Bats atau Go test yang membuktikan perilaku sebelum-sesudah. Kegagalan tipikal bukan PR ditutup tanpa gabung, melainkan solusi ditolak di level desain sebelum PR (mis. perubahan tabulasi/sorting output pada #2219 tidak pernah menjadi PR).",
+    "close": "Penutupan didominasi tw93: ia menutup issue not-planned dengan komentar penjelas (#2464, #2438, #2404, #2375), menutup issue yang diperbaiki PR dalam detik yang sama dengan penggabungan (#2459, #2450, #2366, #2364, #2368), atau menutup setelah commit langsungnya sendiri (#2402, #2390). Sebagian kecil ditutup pelapor sendiri (#2408, #2417, #2414). Jadi closed tidak selalu berarti resolved-via-PR: banyak yang berarti dijelaskan, ditolak by-design, atau diperbaiki maintainer langsung."
+  },
+  "successful_claims": [
+    {
+      "author_login": "lumpen-mya",
+      "quote": "I'd like to take this. I'll add the exact OCLP bundle ID to `known_protect_patterns`",
+      "issue_number": 2459,
+      "issue_url": "https://github.com/tw93/Mole/issues/2459",
+      "pr_number": 2460,
+      "pr_url": "https://github.com/tw93/Mole/pull/2460"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "forthrin",
+      "quote": "I made some huge improvements, but need to know what you're open to changing and not.",
+      "issue_number": 2219,
+      "issue_url": "https://github.com/tw93/Mole/issues/2219",
+      "outcome": "Perbaikan mockup format output dibuat sebelum ada persetujuan desain; maintainer tw93 menjawab keeping mo clean as-is tanpa tabulation/sorting/trimming/coloring, issue tetap closed not-planned dan tidak ada PR yang digabung."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: tidak ada ASSIGNED di sampel. Langsung tulis komentar claim singkat berisi pendekatan teknis konkret (file/fungsi/target yang akan diubah), lalu buka PR di sesi yang sama seperti lumpen-mya pada #2459.",
+    "Bidik perbaikan sempit yang protektif untuk clean/uninstall: pola yang diterima adalah menambah entri known_protect_patterns atau penjaga serupa agar file tidak terhapus, bukan menambah flag CLI baru atau menghapus lebih agresif (#2438 menunjukkan flag khusus ditolak demi permukaan CLI kecil).",
+    "Sertakan bagian Safety Review dan Tests di badan PR seperti PR #2460/#2454: nyatakan apakah perubahan memengaruhi cleanup/uninstall/sudo/path-validation, dan bawa kasus Bats (tests/clean_*.bats) atau Go test yang gagal di main dan lulus dengan perubahan — klaim tanpa bukti tes tidak terlihat di sampel yang diterima.",
+    "Untuk perubahan desain/output/UI, selaraskan dulu dengan tw93 di issue atau Discussions sebelum menulis kode: #2219 ditutup not-planned (streaming output dipertahankan) dan mockup forthrin yang dibuat tanpa persetujuan itu tidak menjadi PR.",
+    "Untuk bug Linux, perhatikan branch linux terpisah dari main: tiga PR viniciusdsandrade (#2365/#2367/#2369) adalah porting commit main ke linux dengan menyebut commit asal di badan PR; PR ke branch yang salah kemungkinan tidak menyelesaikan issue Linux-nya.",
+    "Tutup loop setelah PR digabung: tw93 biasanya menutup issue dan berkomentar dalam hitungan detik setelah merge, jadi pantau PR-nya sendiri dan siapkan membalas bila diminta revisi, bukan mengira issue akan di-assign atau dirawat maintainer."
+  ],
+  "caveats": [
+    "Sampel fallback: union berlabel beginner hanya 1 issue (#168, help wanted, lama) sehingga tidak masuk 20 terbaru; label 'good first issue' ada di daftar label repo tetapi 0 closed berlabel itu. Dua label (beginner-friendly, starter) sempat 403 secondary rate limit dan baru menghasilkan 0 setelah retry backoff.",
+    "Skew waktu kuat: sampel adalah closed terbaru per 2026-12-15 dan sebagian besar dibuat/ditutup dalam hitungan jam pada Desember 2026 oleh triage harian tw93, bukan kohort beginner historis; repo hanya punya 2 open issue saat pengambilan data.",
+    "Core ditentukan secara perilaku dari author_association OWNER dan pola merged_by/closer = tw93; endpoint collaborators tidak dicek terpisah.",
+    "Reporter-fix tidak dihitung sebagai successful claim: viniciusdsandrade adalah pelapor sekaligus penulis PR pada #2366/#2364/#2368. Pemenang PR senyap Yuxin-Qiao (#2450/PR #2454) juga tidak dihitung karena tidak ada komentar claim.",
+    "Tidak ditemukan bot penutup/assign di sampel; tidak ada PR cross-repo asing yang masuk bukti (semua cross-referenced PR terverifikasi di bawah tw93/Mole).",
+    "Komentar r266-tech pada #2450 dan #2417 adalah verifikasi/investigasi dari CONTRIBUTOR lain, bukan claim; ia tidak membuka PR pada kedua issue itu."
+  ]
+}

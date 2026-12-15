@@ -1,0 +1,126 @@
+{
+  "version": 4,
+  "repo": "tt-a1i/archify",
+  "sample_scope": "Search API per label (closed, updated desc, 2.2s pacing, 403 retry): good first issue=6, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=8; union ter-dedupe=10, tanpa fallback closed-overall. Sepuluh issue terbaru per updated_at: 1685,1684,1674,1676,1677,1682,1675,1678,681,406 (8 issue 2026-12-11..15, 2 issue 2026-10). Per issue dibaca semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan setiap PR cross-referenced (author, merged/merged_by, body) dari repo yang sama.",
+  "sampled_issue_numbers": [1685, 1684, 1674, 1676, 1677, 1682, 1675, 1678, 681, 406],
+  "confidence": "medium",
+  "narrative": "Pola dominan di tt-a1i/archify bukan assignment, melainkan klaim-terbuka yang dikonfirmasi pemilik di komentar: pada kesepuluh issue sampel tidak ada event ASSIGNED sama sekali dan assignees selalu kosong, termasuk saat PR sudah merge. Issue diberi label accepted/help wanted/good first issue/ready-for-agent oleh tt-a1i (OWNER), lalu kontributor eksternal menulis klaim berencana rinci (file, scope, non-goal), pemilik membalas 'Confirmed — ... Go ahead!' dengan penajaman scope, kontributor membuka PR ke dev, tt-a1i me-merge PR itu sebagai bukan-penulis, dan tt-a1i menutup issue dengan 'Resolved on `dev` via #...'. Delapan issue Desember 2026 hampir semuanya dimenangkan dua kontributor berulang yang sama (humingyu234 enam kali, rdxrahul12 dua kali) dengan klaim terperinci, jadi sampel tidak membuktikan jalur newcomer pertama kali secara luas. Balapannya nyata: di #1676 PR OpenLucasKaka #1688 tutup tanpa merge dan kalah oleh PR rdxrahul12 #1690; di #1685 PR WTFitsmemyself #1804 tutup tanpa merge dan kalah oleh PR humingyu234 #1820 yang memang sudah mengklaim lebih dulu dengan urutan 'after #1674'. Kegagalan lain bersifat supersesi: outlier27-cell mengklaim #681 lalu menarik diri karena dev sudah berisi kontraknya lewat PR fisHarly0 #687, dan di #406 PR XZQ173 #502 tutup tanpa merge (basis lama, lalu di-cherry-pick pemilik sebagai #504) sebelum klaim dokumentasi outlier27-cell lewat PR #576 yang merge. PR self-merge tt-a1i (#1717, #1778) muncul sebagai cross-reference tetapi dikeluarkan sebagai kerja core, bukan keberhasilan newcomer.",
+  "how_take": {
+    "claim": "Klaim dilakukan dengan komentar publik berisi rencana implementasi, bukan perintah bot atau tombol assign: humingyu234 menulis 'I'd like to take this.' plus rincian file/scope/non-goal di #1674, #1684, #1677, #1682, #1678, dan rdxrahul12 menulis 'I will take this.' plus scope pengujian di #1676 dan #1675. Klaim tanpa rencana rinci tidak teramati sebagai pemenang; pemenang loser PR (#1676, #1685) tidak menulis klaim di issue sama sekali.",
+    "assign": "Assignment formal tidak ada di sampel: tidak ada event ASSIGNED/UNASSIGNED dan assignees selalu [] dari klaim sampai close. 'Persetujuan' berfungsi sebagai pengganti assign — tt-a1i (OWNER) membalas klaim dengan konfirmasi dan penajaman scope, misalnya 'Confirmed — ... Go ahead!' di #1684/#1674 dan 'Happy to review once #1674 is in' di #1685, yang juga menetapkan urutan pengerjaan. Pada #1675/#1676 pemilik tidak membalas sebelum PR, tetapi PR tetap di-merge, jadi konfirmasi eksplisit kuat dianjurkan bukan syarat mutlak.",
+    "pr": "PR eksternal harus menargetkan dev dan memakai template CONTRIBUTING (Problem and value, Fixes/Closes #N) yang terlihat di body PR pemenang; tt-a1i me-merge PR pemenang (author != merged_by di semua successful_claims kecuali #406 yang di-merge sunsunsun-java). Balapan ditentukan merge pertama yang diterima: PR kalah #1688 (#1676), #1804 (#1685), dan #502 (#406, basis lama lalu cherry-picked pemilik sebagai #504) ditutup tanpa merge. Beberapa PR pemenang juga mewajibkan rebuild archify.zip dan tes statis/kontrak sebagai bagian scope yang dikonfirmasi.",
+    "close": "Issue ditutup oleh tt-a1i (OWNER) dengan komentar 'Resolved on `dev` via #<PR>. Closing!' segera setelah PR eksternal merge ke dev, kadang ditahan terbuka sampai merge ke main/rilis stabil (#1677, #1682). Close di sini berarti selesai di dev, bukan selalu sudah rilis. Tidak ada penutupan bot/stale pada sampel; PR self-merge core tt-a1i dikecualikan dari bukti klaim eksternal."
+  },
+  "successful_claims": [
+    {
+      "author_login": "humingyu234",
+      "quote": "I'd like to take this after #1674.",
+      "issue_number": 1685,
+      "issue_url": "https://github.com/tt-a1i/archify/issues/1685",
+      "pr_number": 1820,
+      "pr_url": "https://github.com/tt-a1i/archify/pull/1820"
+    },
+    {
+      "author_login": "humingyu234",
+      "quote": "I'll define explicit `--pele-series-1` through `--pele-series-8` tokens for the four Explainer styles, clean, editorial, product, and swiss,",
+      "issue_number": 1684,
+      "issue_url": "https://github.com/tt-a1i/archify/issues/1684",
+      "pr_number": 1783,
+      "pr_url": "https://github.com/tt-a1i/archify/pull/1783"
+    },
+    {
+      "author_login": "humingyu234",
+      "quote": "I'd like to take this.",
+      "issue_number": 1674,
+      "issue_url": "https://github.com/tt-a1i/archify/issues/1674",
+      "pr_number": 1708,
+      "pr_url": "https://github.com/tt-a1i/archify/pull/1708"
+    },
+    {
+      "author_login": "rdxrahul12",
+      "quote": "I will take this. Scope: keep the test in `test/code-analysis-task-browser.test.mjs` and make it wait on the state it asserts instead of on timing signals.",
+      "issue_number": 1676,
+      "issue_url": "https://github.com/tt-a1i/archify/issues/1676",
+      "pr_number": 1690,
+      "pr_url": "https://github.com/tt-a1i/archify/pull/1690"
+    },
+    {
+      "author_login": "humingyu234",
+      "quote": "I'll keep `upload-pages-artifact` and `deploy-pages` in the same `deploy-pages` job, and give each workflow attempt its own Pages artifact name",
+      "issue_number": 1677,
+      "issue_url": "https://github.com/tt-a1i/archify/issues/1677",
+      "pr_number": 1698,
+      "pr_url": "https://github.com/tt-a1i/archify/pull/1698"
+    },
+    {
+      "author_login": "humingyu234",
+      "quote": "I'll base `archify/locales/ja.json` on the unenrolled example `archify/examples/locales/ja.json`.",
+      "issue_number": 1682,
+      "issue_url": "https://github.com/tt-a1i/archify/issues/1682",
+      "pr_number": 1699,
+      "pr_url": "https://github.com/tt-a1i/archify/pull/1699"
+    },
+    {
+      "author_login": "rdxrahul12",
+      "quote": "I will take this. Scope: reproduce the failure with repeated local runs of `test/story-choreography-browser.test.mjs`",
+      "issue_number": 1675,
+      "issue_url": "https://github.com/tt-a1i/archify/issues/1675",
+      "pr_number": 1691,
+      "pr_url": "https://github.com/tt-a1i/archify/pull/1691"
+    },
+    {
+      "author_login": "humingyu234",
+      "quote": "I'll keep the `viewer` owner, and additionally select `test/gallery.test.mjs`, `test/readme-showcase.test.mjs`, and `test/architecture-delta.test.mjs`",
+      "issue_number": 1678,
+      "issue_url": "https://github.com/tt-a1i/archify/issues/1678",
+      "pr_number": 1700,
+      "pr_url": "https://github.com/tt-a1i/archify/pull/1700"
+    },
+    {
+      "author_login": "outlier27-cell",
+      "quote": "I would like to take the documentation-only first step you outlined.",
+      "issue_number": 406,
+      "issue_url": "https://github.com/tt-a1i/archify/issues/406",
+      "pr_number": 576,
+      "pr_url": "https://github.com/tt-a1i/archify/pull/576"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "outlier27-cell",
+      "quote": "I will take this as a focused implementation: preserve the digest-pinned fetch URL, introduce a normalized public provenance link for display/share metadata",
+      "issue_number": 681,
+      "issue_url": "https://github.com/tt-a1i/archify/issues/681",
+      "outcome": "Klaim ditarik sendiri: komentar berikutnya menyatakan dev sudah berisi kontraknya dan 'I will not open a duplicate PR'; issue ditutup pemilik mengutip PR fisHarly0 #687 yang sudah merged, bukan PR outlier27-cell."
+    },
+    {
+      "author_login": "WTFitsmemyself",
+      "quote": "Implements the accepted #1685 scope: lightweight, accessible series emphasis for Explainer charts (`pie`, `xychart`, `radar`).",
+      "issue_number": 1685,
+      "issue_url": "https://github.com/tt-a1i/archify/issues/1685",
+      "outcome": "Quote dari body PR #1804 (penulis tidak menulis klaim di issue): PR ditutup tanpa merge, kalah oleh PR humingyu234 #1820 yang sudah mengklaim 'after #1674' dan dikonfirmasi pemilik; issue ditutup via #1820."
+    },
+    {
+      "author_login": "OpenLucasKaka",
+      "quote": "Fixes #1676 (labelled `accepted` and `ready-for-agent`).",
+      "issue_number": 1676,
+      "issue_url": "https://github.com/tt-a1i/archify/issues/1676",
+      "outcome": "Quote dari body PR #1688 (penulis tidak menulis klaim di issue): PR ditutup tanpa merge, kalah oleh PR rdxrahul12 #1690 yang mengklaim di issue dengan scope menunggu state, bukan timing; issue ditutup via #1690."
+    }
+  ],
+  "steps": [
+    "Tulis klaim sebagai rencana terperinci di issue (file yang diubah, scope, non-goal, tes yang dijalankan) — pola pemenang humingyu234/rdxrahul12 — lalu tunggu balasan tt-a1i 'Confirmed/Go ahead' sebelum membuka PR bila memungkinkan; jangan menunggu assignment GitHub karena tidak pernah terjadi di sampel.",
+    "Hormati urutan yang ditetapkan pemilik dan sekuens issue: #1685 baru boleh dikerjakan setelah #1674 landing ('after #1674'), dan scope yang dikonfirmasi pemilik (mis. jangan memodifikasi archify/explainer/vendor/pele, jangan menyentuh tipografi di #1684) adalah batas yang harus diikuti.",
+    "Targetkan PR ke branch dev dengan template Problem and value + Fixes/Closes #N, sertakan bukti tes yang dijanjikan di klaim (tes statis kontras, kontrak workflow/locale, repeated local runs untuk flake), dan rebuild archify.zip bila scope yang dikonfirmasi menyentuh aset terlampir.",
+    "Sebelum mengklaim, cek dev terkini: outlier27-cell menarik klaim #681 karena kontraknya sudah ada di dev lewat PR lain; PR duplikat berbasis main lama seperti #502 (#406) berakhir ditutup/cherry-picked pemilik, bukan merge langsung.",
+    "Perlakukan PR sebagai balapan merge-pertama: pemenang ditentukan PR yang diterima dan di-merge tt-a1i ke dev (#1676, #1685), sedangkan PR kompetitor ditutup tanpa merge — klaim cepat + scope terkonfirmasi lebih menentukan daripada sekadar membuka PR."
+  ],
+  "caveats": [
+    "Sampel kecil (10 issue berlabel) dan sangat terkonsentrasi: 8 issue Desember 2026 dan dua kontributor berulang (humingyu234 x6, rdxrahul12 x2) mendominasi, sehingga pola ini adalah jalur kontributor terkonfirmasi berulang, bukan bukti bahwa first-timer tanpa riwayat akan diperlakukan sama.",
+    "Urutan updated desc menumpuk pada batch proposal Desember 2026 yang dibuat tt-a1i sendiri (author OWNER pada 9 dari 10 issue); hanya #406 berawal dari reporter eksternal.",
+    "Status core disimpulkan dari author_association OWNER tt-a1i dan perilaku merged_by; sunsunsun-java (merger #576/#504) tidak terverifikasi via collaborators endpoint sehingga dianggap core secara perilaku.",
+    "Dua failed_claims (WTFitsmemyself, OpenLucasKaka) tidak memiliki komentar klaim di issue; quote mereka diambil verbatim dari body PR kalahnya dan dinyatakan demikian di outcome — keduanya adalah PR-only losers, bukan klaim issue yang gagal.",
+    "Cross-reference yang tidak menyelesaikan issue sampel (PR self-merge tt-a1i #1717/#1778, PR #1821/#1803 untuk issue lain) dikeluarkan dari successful_claims; hanya PR repo yang sama yang dihitung.",
+    "Tidak ada event ASSIGNED pada kesepuluh timeline; kesimpulan 'tidak ada assignment' terbatas pada sampel berlabel ini dan tidak mengklaim repo tidak pernah memakai assignee di issue lain."
+  ]
+}

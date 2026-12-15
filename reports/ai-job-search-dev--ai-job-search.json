@@ -1,0 +1,60 @@
+{
+  "version": 4,
+  "repo": "ai-job-search-dev/ai-job-search",
+  "sample_scope": "Search API per label (repo:ai-job-search-dev/ai-job-search is:issue is:closed, sort updated desc, pace 2.2s, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0 (first attempt HTTP 403, paced retry confirmed 0), easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union labelled=0. Repo label list does define 'good first issue' and 'help wanted' but no closed issue carries them. Fallback per protocol: newest 20 closed overall (total_count 153), closed 2026-09-16 to 2026-12-12. Per issue read all comments, ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED timeline, assignees, and cross-referenced PRs under this repo (foreign fork cross-refs excluded as evidence).",
+  "sampled_issue_numbers": [937, 907, 899, 897, 890, 906, 893, 891, 892, 770, 889, 865, 866, 822, 885, 798, 857, 451, 823, 831],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel 20 issue tertutup terbaru adalah PR-first tanpa klaim dan tanpa assign: kontributor langsung membuka PR yang menyebut Fixes/Closes issue, lalu maintainer/kolaborator MadsLorentzen yang me-merge dan menutup issue. Tidak ditemukan rantai eksternal klaim-komentar -> assign -> PR-sendiri yang ter-merge, sehingga successful_claims kosong secara evidensial. Pemenang yang ter-merge mayoritas silent PR winner tanpa komentar klaim di issue, misalnya ktwu1997 pada #890/PR #912, ahmed-husssain pada #889/PR #898, #866/PR #867 dan #798/PR #815, Souptik96 pada #451/PR #465, dan Yusuprozimemet pada #823/PR #828. Satu-satunya PR ter-merge oleh pelapor sendiri adalah houzaifkhan pada #897/PR #926 setelah MadsLorentzen menulis bahwa PR welcome dan memberi dua syarat cakupan; ini dicatat sebagai reporter-fix, bukan klaim eksternal. Gerbang sebenarnya adalah reproduksi oleh maintainer di master terkini: beberapa PR eksternal ditutup tidak ter-merge bersama issue yang ditutup not_planned karena hanya terjadi di fork/teoretis atau tidak tereproduksi di master, termasuk PR #915/#893, #913/#891, #911/#892, #916/#906, dan #832 serta #868 pada #822. Pada #865 PR eksternal Harini410/#874 juga kalah oleh PR core MadsLorentzen/#904 yang author=merged_by sehingga dikeluarkan sebagai core self-merge. Assign hampir tidak ada: satu-satunya ASSIGNED di sampel adalah MadsLorentzen menugaskan dirinya sendiri pada issue dukungan #899. Issue pertanyaan/informasional (#907, #831, #899) ditutup completed dengan jawaban maintainer, bukan dengan PR.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang terlihat di 20 thread: tidak ada komentar 'saya kerjakan/ambil ini' yang diikuti assign untuk kontributor eksternal. Pengecualian niat tanpa PR adalah atrearyanuf pada #770 yang menawarkan diri sambil memeriksa scope, dan irajatpandey/Harini410/mvanhorn yang mengumumkan PR mereka setelah PR dibuka. Praktik normalnya adalah diam-diam membuka PR langsung; maintainer pada #897 secara eksplisit mengundang 'a PR is welcome' alih-alih assign.",
+    "assign": "Assignment tidak dipakai sebagai gerbang newcomer. Dari seluruh timeline sampel hanya ada satu ASSIGNED: MadsLorentzen menugaskan dirinya sendiri pada #899 (issue dukungan integrasi) beberapa jam sebelum menjawab dan menutupnya. Tidak ada bot assign, permintaan assign, deadline, atau unassign kontributor eksternal di sampel.",
+    "pr": "PR adalah gerbangnya: buka PR bertaut Fixes/Closes #N dengan root-cause dan bukti tes. Balapan dan substitusi nyata terjadi: #798 PR #801 irajatpandey ditutup unmerged lalu #815 ahmed-husssain yang ter-merge; #865 PR #874 dan #881 ditutup unmerged lalu PR core #904 ter-merge; #822 PR #832 dan #868 keduanya ditutup unmerged. Maintainer mereproduksi di master dan menutup PR+issue bersama bila klaim tidak muncul di data nyata/master, menjadi not_planned, bukan merged.",
+    "close": "Penutupan didominasi MadsLorentzen (COLLABORATOR): ia me-merge PR eksternal lalu menutup issue terkait, atau menutup issue+PR bersama dengan close-note yang menjelaskan bukti reproduksi pada PR yang ditolak. Closed tidak selalu berarti resolved: #891, #892, #893, #906, #822 beralasan not_planned; #885/#857 ditutup pelapor sebagai salah repo; #937 ditutup pelapor 'Opened by mistake'; bot hanya muncul sebagai cross-reference fork di luar repo, bukan penutup resolusi di sampel."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "irajatpandey",
+      "quote": "Fixed in PR #801.",
+      "issue_number": 798,
+      "issue_url": "https://github.com/ai-job-search-dev/ai-job-search/issues/798",
+      "outcome": "PR #801 ditutup unmerged; fix sejenis oleh ahmed-husssain pada PR #815 yang ter-merge oleh MadsLorentzen dan issue ditutup completed."
+    },
+    {
+      "author_login": "Harini410",
+      "quote": "I've submitted a fix for this in PR #874. It updates all callers to handle the refused verdict, bumps framework_version to 1.3.8, and adds wiring tests.",
+      "issue_number": 865,
+      "issue_url": "https://github.com/ai-job-search-dev/ai-job-search/issues/865",
+      "outcome": "PR #874 ditutup unmerged; issue diselesaikan PR core #904 oleh MadsLorentzen (author=merged_by, core self-merge, dikeluarkan dari klaim eksternal)."
+    },
+    {
+      "author_login": "atrearyanuf",
+      "quote": "I'd like to work on this, but I want to check scope with you before writing anything, since CONTRIBUTING.md is clear that infrastructure has to be argued",
+      "issue_number": 770,
+      "issue_url": "https://github.com/ai-job-search-dev/ai-job-search/issues/770",
+      "outcome": "Tidak ada PR yang dibuka; issue ditutup MadsLorentzen karena sepi dan 'nobody is working on it', dengan undangan membuka PR bila ingin membangun dev shell/container sesuai kriteria maintainer."
+    },
+    {
+      "author_login": "mvanhorn",
+      "quote": "The header regex ran while the test class body was loading, and the code called group on the search result immediately.",
+      "issue_number": 906,
+      "issue_url": "https://github.com/ai-job-search-dev/ai-job-search/issues/906",
+      "outcome": "PR #916 ditutup unmerged dan issue ditutup not_planned bersama PR tersebut; maintainer menyatakan abort hanya terjadi di bawah pytest, bukan runner unittest repo."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign: langsung buka PR dengan Fixes #N, ringkasan what-changed/why, root cause, dan tes regresi yang menyebut skenario issue (pola PR #912, #898, #815 yang ter-merge tanpa komentar klaim).",
+    "Cantumkan reproduksi persis di master terkini (commit, perintah, input printf/file, output) seperti issue #798/#890; maintainer menutup not_planned bila tidak tereproduksi di master atau hanya pada workbook/fork buatan tangan (#822, #893, #906).",
+    "Sebelum mengimplementasi, periksa PR tertutup/terbuka sekitar file yang sama (mis. posting_guard #801/#815/#867/#874/#904, rank_state #897/#911) untuk menghindari PR duplikat yang kalah balapan atau digantikan PR core.",
+    "Untuk usulan infrastruktur seperti Docker/dev shell (#770), baca CONTRIBUTING.md dan penuhi kriteria maintainer: workflow tidak berubah, data tetap bind-mount folder lokal bukan named volume, dan mendukung podman/rootless Docker.",
+    "Untuk issue pertanyaan/dukungan/informasional (#899, #907, #831), jangan paksa PR: jawab dengan bukti/links di thread dan biarkan maintainer menutup completed; PR hanya untuk bug yang bisa direproduksi.",
+    "Tulis PR seolah akan direproduksi reviewer: sebutkan file/fungsi, perilaku sebelum-sesudah, dan kasus nyata dari data pengguna, karena close-note maintainer secara eksplisit menimbang data nyata versus skenario hipotetis."
+  ],
+  "caveats": [
+    "Fallback sample: seluruh label pemula yang dicari berjumlah 0 untuk closed issues (beginner terkonfirmasi 0 pada retry ter-pace setelah 403 awal), sehingga 20 sampel adalah closed-overall terbaru, bukan kohort beginner-labelled; confidence diturunkan menjadi medium.",
+    "Urutan updated desc memasukkan issue lama yang disentuh bot/cross-reference fork dan noise salah-repo (#937, #857, #885); cross-reference dari fork asing (mis. PR/issue fork pada #798/#866/#865) dikeluarkan sebagai bukti dan hanya PR di bawah repo target yang dinilai.",
+    "Status core disimpulkan secara perilaku dan author_association (MadsLorentzen COLLABORATOR sebagai merger/penutup dominan; jakob1379 COLLABORATOR); PR #904 dikeluarkan sebagai core self-merge karena author=merged_by.",
+    "Banyak pemenang merged adalah silent PR tanpa komentar klaim; sesuai aturan evidensial mereka dibahas di narasi tetapi tidak dimasukkan ke successful_claims, dan reporter-fix #897/PR #926 juga tidak dihitung sebagai klaim eksternal.",
+    "Timeline tidak menunjukkan rotasi assign/unassign kontributor; contoh terbatas 20 thread dengan komentar sedikit (0-3), sehingga absennya klaim adalah temuan sampel, bukan bukti mutlak untuk seluruh 153 closed issues."
+  ]
+}

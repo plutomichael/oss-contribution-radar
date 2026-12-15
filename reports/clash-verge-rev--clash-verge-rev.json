@@ -1,0 +1,53 @@
+{
+  "version": 4,
+  "repo": "clash-verge-rev/clash-verge-rev",
+  "sample_scope": "Search API per label (is:issue is:closed, updated desc, paced 2.2s, 403 retry): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0 (after 403 backoff retries), first-timers-only=0, starter=0, help wanted=0. Union=0 (<8), so fallback to newest 20 closed overall (updated desc). Created range 2026-05-26 (#7135) to 2026-12-15 (#8926); most sampled threads were closed in a 2026-12-13 sweep. Per issue read all comments, ASSIGNED/CLOSED/CROSS_REFERENCED timeline, current assignees, and cross-referenced PR details.",
+  "sampled_issue_numbers": [8926, 8046, 7135, 8879, 8921, 8914, 8915, 7826, 8677, 8904, 8881, 8901, 8883, 8653, 8729, 8766, 8691, 8871, 8682, 8865],
+  "confidence": "medium",
+  "narrative": "Tidak ada label beginner/help-wanted pada sampel fallback ini dan tidak terlihat mekanisme claim-assign untuk newcomer: dari 20 issue, satu-satunya komentar klaim eksternal yang eksplisit adalah skyzhao1223 di #7826, tetapi ia hanya mendorong commit di fork, PR penutup #8288 justru dibuat orang lain (ouchihao, tanpa komentar klaim) lalu ditutup tidak merged, dan issue ditutup not_planned oleh Dragon1573 (COLLABORATOR) yang menilai fitur itu '伪需求'. Pola dominan bukan claim->assign->PR, melainkan maintainer/collaborator (Dragon1573, Tunglies, Tychristine, dan MEMBER wonfen) yang men-triage, self-assign bila perlu (#8046 wonfen, #8729 Tunglies sesaat sebelum menutup dengan commit langsung), memperbaiki lewat direct commit yang tertaut pada event closed (#8881, #8653, #8729), atau menutup massal pada 2026-12-13 tanpa PR eksternal. PR eksternal yang merged pun bukan claim->PR: #8902 adalah reporter-fix (trantuan668 membuka issue lalu PR yang sama, merged oleh Dragon1573), sedangkan #8704 untuk #8677 adalah core self-merge (Slinetrac author=merged_by) sehingga dikeluarkan. Proposal besar tanpa persetujuan core juga ditolak langsung (#8904 gaojunran, penggantian UI Tauri->NSH, ditutup not_planned setelah Dragon1573 menyebut konsultasi core collaborators). Penutupan sering sekadar sweep triage (not_planned/invalid/duplicate) atau verifikasi reporter pada autobuild/dev (#7135/#8879 beinimaliesi, #8677 Teedr-hu), bukan bukti ada jalur newcomer yang terjaga.",
+  "how_take": {
+    "claim": "Tidak ada klaim terstruktur/bot; satu-satunya klaim eksternal eksplisit di sampel adalah komentar skyzhao1223 di #7826 ('I'd like to implement this feature... Will submit a PR to dev branch'), yang tidak menghasilkan PR merged miliknya. Mayoritas issue sampel tidak punya komentar klaim sama sekali dan langsung ditangani/ditutup collaborator.",
+    "assign": "Tidak ada assign untuk newcomer di sampel. Assign yang terlihat adalah self-assign core: wonfen (MEMBER) me-assign dirinya di #8046, dan Tunglies men-assign dirinya di #8729 sekitar 55 menit sebelum menutupnya dengan commit. Tidak ada deadline/unassign untuk kontributor eksternal karena tidak ada tahap assign eksternal.",
+    "pr": "PR eksternal yang merged di sampel bukan hasil klaim: #8902 oleh reporter trantuan668 sendiri untuk issue-nya #8901 (reporter-fix, merged_by Dragon1573), dan #8704 oleh Slinetrac untuk #8677 adalah self-merge core sehingga dikecualikan. PR silent ouchihao #8288 untuk #7826 ditutup tidak merged; banyak perbaikan core masuk sebagai direct commit pada event closed, bukan PR.",
+    "close": "Penutupan didominasi collaborator (Tunglies dan Dragon1573, plus Tychristine): merger yang sama detiknya, direct-commit yang tertaut, jawaban triage satu baris (#8914, #8915, #8871), verifikasi reporter pada autobuild (#8879 ditutup reporter beinimaliesi sendiri setelah pengujian), atau sweep 2026-12-13 (not_planned/invalid/duplicate, mis. #8766, #8691, #8682, #8865). Jadi 'closed' di repo ini sering berarti ditriage/ditolak, bukan resolved via PR newcomer."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "skyzhao1223",
+      "quote": "I'd like to implement this feature — adding an \"Open in folder\" item to the profile card's right-click context menu. Will submit a PR to dev branch.",
+      "issue_number": 7826,
+      "issue_url": "https://github.com/clash-verge-rev/clash-verge-rev/issues/7826",
+      "outcome": "Klaim komentar eksplisit, hanya ada commit di fork miliknya; PR #8288 dibuat ouchihao (tanpa klaim) dan ditutup tidak merged, lalu issue ditutup not_planned oleh Dragon1573 yang menilai kebutuhan itu pseudo-need."
+    },
+    {
+      "author_login": "ouchihao",
+      "quote": "Fixes #7826.",
+      "issue_number": 7826,
+      "issue_url": "https://github.com/clash-verge-rev/clash-verge-rev/issues/7826",
+      "outcome": "PR body saja (quote dari PR #8288, tanpa komentar klaim di issue): PR ditutup tidak merged dan issue kemudian ditutup not_planned oleh Dragon1573."
+    },
+    {
+      "author_login": "gaojunran",
+      "quote": "Replace the Tauri WebView + React/MUI layer in `src/` with a native UI",
+      "issue_number": 8904,
+      "issue_url": "https://github.com/clash-verge-rev/clash-verge-rev/issues/8904",
+      "outcome": "Quote dari body issue/reporter's fork commits (tanpa PR di repo ini): Dragon1573 menutup not_planned di hari yang sama setelah menyebut hasil konsultasi core collaborators menolak penggantian Tauri secara keseluruhan."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu label good-first-issue atau assign: di sampel tidak ada label beginner sama sekali dan tidak ada assign untuk eksternal — pantau issue, komentar niatmu secara eksplisit seperti skyzhao1223 di #7826, dan sebutkan akan mengirim PR ke branch dev.",
+    "Validasi kebutuhan ke collaborator SEBELUM implementasi besar: #7826 ditolak sebagai pseudo-need dan #8904 (ganti UI Tauri ke NSH) ditolak setelah konsultasi core — PR yang rapi pun kalah bila maintainer menilai gatenya tertutup.",
+    "Bug harus bisa diverifikasi pada build yang diminta maintainer: Dragon1573 berulang kali meminta uji di seri v2.6.0+autobuild atau local build dari branch dev (#7135, #8879) — kerjakan dan laporkan hasilnya sebelum berharap issue ditutup.",
+    "Tautkan PR dengan Fixes #N dan jangan mengandalkan silent PR: PR ouchihao #8288 yang hanya menulis 'Fixes #7826' di body tetap ditutup tidak merged; klaim di komentar issue adalah bukti yang bisa diaudit.",
+    "Sediakan data repro sesuai template issue (versi, OS, log) — penutupan triage satu baris oleh Tunglies/Dragon1573 (#8914, #8871) menunjukkan issue tanpa diagnosis jelas akan ditutup cepat.",
+    "Bila maintainer meminta verifikasi pada autobuild/rc, balas di thread itu (pola Teedr-hu di #8677 dan beinimaliesi di #8879): penutupan 'completed' di repo ini sering menunggu konfirmasi reporter, bukan sekadar PR merged."
+  ],
+  "caveats": [
+    "Fallback penuh: union 9 label beginner = 0 (easy pickings sempat 403 dan baru 0 setelah retry backoff), sehingga sampel adalah 20 closed terbaru secara umum — bukan kohort starter issue; confidence diturunkan ke medium.",
+    "Skew waktu: banyak issue ditutup dalam sweep 2026-12-13 oleh Tunglies/Dragon1573, dan 0-komentar bukan berarti tidak penting — pola penutupan batch menutupi jalur penyelesaian individual.",
+    "Cross-repo refs dikecualikan sebagai bukti PR repo ini: commit tauri-plugin-mihomo pada #8046, PR sysproxy-rs#12 pada #8729, dan referenced fork commits (#7826, #8881, #8904) tidak dihitung sebagai PR eksternal merged.",
+    "Status core disimpulkan dari authorAssociation (MEMBER wonfen; COLLABORATOR Dragon1573/Tunglies/Tychristine) bila tersedia; Slinetrac pada #8704 diklasifikasikan core karena author==merged_by, bukan dari association.",
+    "successful_claims kosong secara sadar: satu-satunya PR eksternal merged adalah reporter-fix #8902 (dicatat di narrative, bukan klaim eksternal) dan self-merge core #8704 dikecualikan."
+  ]
+}

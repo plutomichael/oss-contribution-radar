@@ -1,0 +1,63 @@
+{
+  "version": 4,
+  "repo": "cheaper-inference/OmniRoute",
+  "sample_scope": "Search API per beginner label (repo:cheaper-inference/OmniRoute is:issue is:closed, updated desc, paced 2.2s): 'good first issue'=34, 'help wanted'=31, 'beginner-friendly'/'beginner'/'easy'/'easy pickings'/'first-timers-only'/'starter'=0 each; 'good-first-issue' exhausted 403 retries (unverified, not counted as 0). Union=63, no fallback. Newest 20 by updated_at sampled (updated 2026-10-02..2026-11-25). Per issue read all comments, full timeline (max 27 events, no truncation), current assignees, and every same-repo cross-referenced PR (author/merged/merged_by/title/body).",
+  "sampled_issue_numbers": [20500, 20504, 20070, 18642, 18684, 18700, 18755, 15500, 13505, 15173, 15438, 15515, 15441, 15243, 15497, 15437, 15401, 15327, 15385, 15107],
+  "confidence": "medium",
+  "narrative": "Pola dominannya bukan klaim-assign, melainkan PR-first race tanpa assignment sama sekali: dalam 20 issue teratas ini tidak ada satu pun assignee dan tidak ada event ASSIGNED/UNASSIGNED di timeline mana pun. Gerbangnya adalah maintainer diegosouzapw (COLLABORATOR) yang menjadi triager, pelabel, reviewer, merger, sekaligus penutup issue; label 'good first issue'/'help wanted' sering baru dipasang setelah PR eksternal sudah masuk (mis. #15437, #15401, #15327), jadi label itu penanda backlog, bukan undangan klaim. Hanya ada dua komentar klaim yang sesungguhnya di seluruh sampel: MannXo di #18684, yang lalu PR-nya di-merge maintainer, dan pelapor yourspraveen di #18642 yang membangun sendiri usulannya setelah maintainer menjawab arah desainnya (reporter-fix). Mayoritas kemenangan eksternal adalah silent PR winner tanpa komentar klaim — HouMinXi (#15437/#15461), lorenzozanee (#15401/#15476), jonlwheat2-gif (#15385/#15520), yourspraveen (#15107/#15252), Sahas2711 (#15438/#15712), Junior-HJ (#15173/#15799), costajohnt (#18755/#18792), Yi-111-a (#15327/#15328) — semuanya di-merge diegosouzapw tanpa pernah di-assign. Reporter-fix juga umum (#20070 oleh Abelo9996, #15497 oleh branben, #15515 oleh arashashrafii yang PR-nya justru di-merge setelah issue ditutup not_planned). Jalur merge kedua adalah 'contributor train': maintainer menggabungkan head persis banyak PR kontributor dengan merge commit ke branch release (mis. train c #20785, train f #20904), sehingga PR asli korban-release tertandai merged dengan merged_by kosong. Balapan PR yang kalah nyata: dua PR rafacpti23 di #20070 ditutup unmerged dan kalah oleh PR pelapor, PR sergioprica #15199 di #15107 kalah oleh #15252, dan PR terbuka chirag127 #20754 di #20500/#20504 masih stuck setelah PR core maintainer menutup kedua issue. Penutupan 'completed' berarti fix mendarat di branch release yang belum terbit ('npm view omniroute version' adalah otoritasnya), bukan sudah rilis; penutupan not_planned oleh cleanup maintainer (#13505, #15441, #15243, #15515) menyimpan pekerjaan di backlog internal dan PR konkret tetap bisa mendarat kemudian dengan mereferensikan issue tersebut."
+  ,
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim. Dari 20 issue hanya MannXo yang berkomentar 'I'm interested in picking this up' (#18684) sebelum membuka PR; mayoritas kontributor eksternal langsung membuka PR tanpa komentar apa pun di issue, dan itu diterima serta di-merge. Mengomentari niat tidak mengunci apa pun — dua PR rafacpti23 di #20070 yang mengklaim 'We have resolved this' tetap ditutup unmerged.",
+    "assign": "Assignment tidak ada. Seluruh sampel (20/20) berakhir tanpa assignee dan tanpa event ASSIGNED/UNASSIGNED; maintainer tidak pernah me-assign siapa pun, dan tidak ada bot assign. Undangan maintainer berbentuk kalimat umum seperti 'A PR is welcome' (#15107) atau 'you're welcome to take a first pass at a PR' (#15515), bukan reservasi issue.",
+    "pr": "PR adalah satu-satunya gerbang. Target branch adalah branch release aktif tertinggi (release/v3.8.x, bukan main; fitur baru dari 3.8.55 ditahan dengan label v4-feature). PR di-merge langsung oleh diegosouzapw, atau digabung massal lewat 'contributor train' — merge commit atas head persis tiap PR ke branch release sehingga PR asli ikut tertandai merged. Kegagalan lazimnya adalah balapan: PR duplikat ditutup unmerged (#20114/#20303 di #20070, #15199 di #15107), atau PR eksternal tertinggal terbuka setelah core maintainer memperbaiki sendiri (#20754 di #20500/#20504).",
+    "close": "Issue ditutup oleh diegosouzapw segera setelah fix mendarat di branch release, dengan komentar 'sudah terbit' yang menekankan versi itu belum publish (cek npm view omniroute version). 'Closed completed' bukan berarti sudah rilis ke pengguna. Satu-satunya penutupan bot adalah #18700, di mana github-actions menutup issue core-nya sendiri saat workflow upstream-watch berhasil membaca lagi. Penutupan not_planned adalah cleanup inbox maintainer yang memindahkan scope ke backlog internal — bukan penolakan permanen, terbukti PR pelapor di #15515 di-merge setelah issue ditutup dengan cara itu."
+  },
+  "successful_claims": [
+    {
+      "author_login": "MannXo",
+      "quote": "I'm interested in picking this up. Happy to discuss approach if needed.",
+      "issue_number": 18684,
+      "issue_url": "https://github.com/cheaper-inference/OmniRoute/issues/18684",
+      "pr_number": 18784,
+      "pr_url": "https://github.com/cheaper-inference/OmniRoute/pull/18784"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "rafacpti23",
+      "quote": "We have resolved this in PR #20114",
+      "issue_number": 20070,
+      "issue_url": "https://github.com/cheaper-inference/OmniRoute/issues/20070",
+      "outcome": "Dua PR-nya (#20114 lalu #20303) ditutup unmerged; issue diselesaikan reporter-fix Abelo9996 #20071 lewat contributor train #20785. Kutipan dari komentarnya di issue."
+    },
+    {
+      "author_login": "sergioprica",
+      "quote": "guard better-sqlite3 imports in five tests/unit/db suites",
+      "issue_number": 15107,
+      "issue_url": "https://github.com/cheaper-inference/OmniRoute/issues/15107",
+      "outcome": "PR #15199 ditutup unmerged (balapan kalah); yourspraveen #15252 yang di-merge. Kutipan dari judul PR #15199 (tidak ada komentar klaim di issue)."
+    },
+    {
+      "author_login": "chirag127",
+      "quote": "Replace accidental non-English UI copy in 10 dashboard/API source files with clear English",
+      "issue_number": 20500,
+      "issue_url": "https://github.com/cheaper-inference/OmniRoute/issues/20500",
+      "outcome": "PR #20754 masih terbuka dan unmerged (stuck) setelah PR core diegosouzapw #20603 menutup #20500; PR yang sama juga kalah di #20504 oleh #20605. Kutipan dari body PR #20754 (tidak ada komentar klaim di issue)."
+    }
+  ],
+  "steps": [
+    "Jangan minta assignment atau klaim — tidak ada yang meng-assign di repo ini (0/20 issue sampel punya assignee). Langsung buka PR terhadap branch release aktif tertinggi (release/v3.8.x, bukan main); fitur baru sejak 3.8.55 ditahan dengan label v4-feature, jadi PR bug-fix yang paling mudah masuk.",
+    "Cek dulu PR terbuka bertanda Fixes/Closes issue yang sama: balapan PR adalah mode kegagalan utama (#20070 dua PR kalah, #15107 satu PR kalah). PR yang mengikuti pola repo — test RED-lalu-GREEN yang dinamai nomor issue, gate kategori sesuai change type di template PR — yang menang.",
+    "Siapkan PR masuk lewat salah satu dari dua jalur maintainer: merge langsung oleh diegosouzapw setelah review, atau contributor train (merge commit head persis PR-mu ke branch release). Jaga PR tetap berbasis tip release terkini agar head-mu layak digabung ke train.",
+    "Balas komentar arahan maintainer dengan PR konkret, bukan diskusi panjang: pola diterima di #18642 (tiga pertanyaan desain dijawab maintainer, lalu PR dibuka), #18684, dan #15438 ('a PR ... is very welcome').",
+    "Setelah issue ditutup 'completed', jangan anggap fix sudah bisa dipakai publik: fix berada di branch release yang belum terbit — verifikasi dengan npm view omniroute version atau build dari branch release, dan komentari lagi bila masih bermasalah setelah rilis."
+  ],
+  "caveats": [
+    "Label 'good-first-issue' tidak terverifikasi: Search API menghabiskan retry 403 (secondary rate limit token bersama) dan diperlakukan sebagai tidak diketahui, bukan nol; tujuh label lain terverifikasi 0. Union 63 berasal dari 'good first issue' (34) + 'help wanted' (31).",
+    "Urutan updated desc memiringkan sampel: seluruhnya update 2026-10-02..2026-11-25, didominasi gelombang cleanup/triage maintainer pada 2026-10-06..08 dan 2026-11-18..25; issue lama yang dibump bot bisa tak terwakili.",
+    "Status core disimpulkan dari authorAssociation COLLABORATOR dan perilaku (label/merge/close oleh diegosouzapw), bukan dari daftar kolaborator terverifikasi.",
+    "Beberapa PR kontributor tertandai merged dengan merged_by kosong karena masuk lewat contributor train mega-PR maintainer; atribusi merger diambil dari body train PR, bukan field merged_by.",
+    "Hanya satu successful_claim lolos definisi ketat (klaim di komentar + PR sendiri di-merge + bukan pelapor/core). Reporter-fix yang berhasil (#18642 yourspraveen, #20070 Abelo9996, #15497 branben, #15515 arashashrafii) dan silent PR winner sengaja tidak dihitung sebagai klaim eksternal; mereka dicatat di narrative.",
+    "Cross-reference lintas-repo di luar OmniRoute (mis. branben/school-core #139 di #15497) dikeluarkan dari bukti PR."
+  ]
+}

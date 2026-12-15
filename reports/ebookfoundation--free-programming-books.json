@@ -1,0 +1,97 @@
+{
+  "version": 4,
+  "repo": "EbookFoundation/free-programming-books",
+  "sample_scope": "Search API per label (repo:EbookFoundation/free-programming-books is:issue is:closed, sort updated desc, per-label dipanggil terpisah dengan pacing 2.2s dan retry 403): 'good first issue' total_count 22 (22 returned), 'good-first-issue' 0, 'beginner-friendly' 0, 'beginner' 0, 'easy' 0 (setelah retry 403), 'easy pickings' 0, 'first-timers-only' 0, 'starter' 0, 'help wanted' total_count 61 (30 returned, per_page=30 pertama). Union dedup 41 issue; karena labelled union >=8, tanpa fallback closed-overall. Diambil 20 terbaru berdasarkan updated_at (rentang updated 2026-11-07 sampai 2022-02-24). Untuk tiap issue dibaca seluruh komentar (paginate), timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED (paginate), assignees saat ini, dan detail semua PR cross-referenced di repo ini (author, merged/merged_by, state, title/body).",
+  "sampled_issue_numbers": [
+    6782,
+    7054,
+    11355,
+    6714,
+    9338,
+    8150,
+    8055,
+    8138,
+    9237,
+    5526,
+    6942,
+    5491,
+    6783,
+    7085,
+    7055,
+    5762,
+    5470,
+    6107,
+    6528,
+    5518
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel adalah PR-first tanpa assignment: maintainer berulang kali menolak assign dan menyuruh kontributor langsung membuka PR, misalnya eshellman di #6782 menulis 'we do not assign PRs - work on anything you like', shrn01 di #8150/#8138 menulis bahwa membuka issue tidak diperlukan dan PR silakan langsung dibuka, dan LuigiImVector (MEMBER) di #6942 menolak assign karena batas jumlah assignee. Assignment yang muncul di timeline umumnya ke reporter (#8150, #8055, #8138) atau ke core itu sendiri (#5526, #5762, #6107, #7055), bukan kanal newcomer; pengecualian eksternal seperti Harshita-Kohli di #6528 berakhir di-unassign lalu core davorpa yang menuntaskan dengan PR-nya sendiri. Sebagian besar PR yang merged adalah PR senyap tanpa komentar klaim di issue (ratusan xref pada umbrella #11355 dan #6942, serta pemenang senyap seperti Yi-111-a di #6782 dan ericko445/charlottetan di #9338/#5518), sehingga hanya satu rantai klaim eksternal yang terverifikasi penuh di sampel: manvith12 di #11355. Klaim gagal cukup menonjol: PR JenIsCoding di #9338 dan SahilChaudharii di #6782 ditutup unmerged, klaim Nikhil562 di #8150 tidak pernah mendapat assign, dan mohitsaxenaknoldus di #7055 di-assign bersama core lalu core yang ship PR-nya. Reporter-fix juga nyata: Prashant-Bhapkar (author #7085) menutup dengan PR-nya sendiri, dan AhmedElTabarani (author #6714) menyumbang PR terkait; keduanya dicatat sebagai konteks, bukan klaim eksternal. Penutupan issue tidak selalu berarti selesai: beberapa issue ditutup github-actions[bot] sebagai stale/not_planned tanpa fix, sementara umbrella yang selesai ditutup eshellman pada detik yang sama dengan merge PR penutupnya (#6782, #11355, #6714).",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang diakui. Komentar 'can you please assign this issue to me please?' (Amit89480, #6782) dan sejenisnya (termasuk dari SahilChaudharii, ankitkumar910, rupamsen07 di #6782) tidak menghasilkan assignment; eshellman menjawab 'we do not assign PRs - work on anything you like'. Satu-satunya klaim eksternal yang berlanjut ke PR merged sendiri adalah manvith12 di #11355 ('hey! , i was working on this.') yang kemudian membuka PR #11479. Untuk terjemahan zh di #6782, davorpa (MEMBER) menambahkan syarat 'Please, only native-spoken chinese'.",
+    "assign": "Assignment bukan gerbang newcomer. Contoh penolakan eksplisit: LuigiImVector di #6942 menolak assign starvader13 dengan alasan limit assignee dan menyuruh membuat PR; shrn01 di #8150/#8055/#8138 meng-assign reporter (carmencchow, mohan89en) sambil tetap menyuruh PR dibuka. Di #7085 core davorpa meng-assign dirinya lalu unassign dalam hitungan menit, dan #7085 selesai lewat PR reporter-nya. Pengecualian nyata #6528: Harshita-Kohli di-assign davorpa pada 2021-10-30, lalu di-unassign dan digantikan davorpa pada 2021-11-13; di #7055 mohitsaxenaknoldus di-assign berdampingan dengan davorpa, tetapi PR yang merged (#7056) adalah PR davorpa.",
+    "pr": "PR dibuka langsung tanpa menunggu assign, dan maintainer eshellman adalah merger hampir semua PR eksternal yang merged di sampel (termasuk umbrella #11355 dengan puluhan PR license-note kecil). Kegagalan lazim adalah PR ditutup unmerged (JenIsCoding #9403 di #9338, SahilChaudharii #9532 di #6782, Akshar-Premnath reporter-fix #5516 di #5518, carmencchow #8151/#8142 di #8150/#8138) atau PR bertumpuk pada satu umbrella tanpa ada yang menutup issue (#6782 memiliki banyak PR zh unmerged sebelum akhirnya PR senyap Yi-111-a #13588 merged). Core self-merge dikecualikan dari klaim sukses: PR-PR davorpa di #5526/#5762/#6107/#7055/#6528 yang di-merge eshellman adalah pekerjaan core, bukan kemenangan newcomer.",
+    "close": "Dua makna 'closed' yang berbeda. Issue yang benar-benar tuntas ditutup eshellman/davorpa tepat saat PR penutup merged (#6782 ditutup 2026-11-07 bersama merge #13588; #11355 ditutup bersama merge #11938; #6714 bersama merge #11877). Sebaliknya, #9338, #8150, #8055, #8138, #5526, dan #5491 ditutup github-actions[bot] setelah stale 60 hari + 30 hari (state_reason not_planned) tanpa fix — closed di sini bukan resolved. Reporter-fix ditandai terpisah: #7085 selesai lewat PR author issue sendiri (#7088), dan #5518 PR reporter-nya (#5516) justru unmerged sebelum PR senyap charlottetan (#6254) merged."
+  },
+  "successful_claims": [
+    {
+      "author_login": "manvith12",
+      "quote": "hey! , i was working on this.",
+      "issue_number": 11355,
+      "issue_url": "https://github.com/EbookFoundation/free-programming-books/issues/11355",
+      "pr_number": 11479,
+      "pr_url": "https://github.com/EbookFoundation/free-programming-books/pull/11479"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Harshita-Kohli",
+      "quote": "May I work on this issue?",
+      "issue_number": 6528,
+      "issue_url": "https://github.com/EbookFoundation/free-programming-books/issues/6528",
+      "outcome": "Di-assign davorpa 2021-10-30, PR-nya #6553 ditutup unmerged 2021-10-31; ia di-unassign 2021-11-13 dan core davorpa menuntaskan lewat PR #6604 yang di-merge eshellman."
+    },
+    {
+      "author_login": "mohitsaxenaknoldus",
+      "quote": "Hey, can I work on this?",
+      "issue_number": 7055,
+      "issue_url": "https://github.com/EbookFoundation/free-programming-books/issues/7055",
+      "outcome": "Di-assign pada hari yang sama bersama core davorpa; PR yang merged adalah PR davorpa #7056, claimant tidak membuka PR sendiri."
+    },
+    {
+      "author_login": "JenIsCoding",
+      "quote": "I will remove it from the list, then!",
+      "issue_number": 9338,
+      "issue_url": "https://github.com/EbookFoundation/free-programming-books/issues/9338",
+      "outcome": "PR-nya #9403 ditutup unmerged; issue kemudian ditutup bot stale sebagai not_planned pada 2023-09-15, dan listing akhirnya diperbaiki PR senyap ericko445 #9771."
+    },
+    {
+      "author_login": "SahilChaudharii",
+      "quote": "Please allow me to make a PR in october month (by assigning the same) to participate in Hacktoberfest 2023.",
+      "issue_number": 6782,
+      "issue_url": "https://github.com/EbookFoundation/free-programming-books/issues/6782",
+      "outcome": "Maintainer menolak assign ('we do not assign PRs'); PR-nya #9532 ditutup unmerged pada hari yang sama, issue tetap terbuka bertahun-tahun sampai PR senyap Yi-111-a #13588 merged pada 2026."
+    },
+    {
+      "author_login": "Nikhil562",
+      "quote": "I would love to do that , can you please assign to me",
+      "issue_number": 8150,
+      "issue_url": "https://github.com/EbookFoundation/free-programming-books/issues/8150",
+      "outcome": "Tidak pernah di-assign (reporter carmencchow-lah yang di-assign shrn01); PR reporter #8151 juga ditutup unmerged dan issue ditutup bot stale/not_planned."
+    }
+  ],
+  "steps": [
+    "Jangan minta assignment: maintainer secara eksplisit menolak ('we do not assign PRs' di #6782, penolakan LuigiImVector di #6942) — langsung buka PR kecil yang menaut ke issue; komentar klaim tanpa PR tidak menghasilkan apa-apa di thread-thread ini.",
+    "Untuk license notes (#11355): kirim satu PR per section, idealnya 1-5 item (body issue memperingatkan >5 item membuat reviewer enggan memeriksa), hanya notasi CC/GFDL, dan tulis di body PR kalimat sumber bukti lisensinya (mis. 'License Line found on Page 2 of the PDF') seperti pada PR-PR yang merged.",
+    "Sebelum membuka PR pada umbrella seperti #6782/#6942, cek PR terbuka terkait lebih dulu — thread #6782 menumpuk banyak PR zh yang semuanya berakhir unmerged; PR parsial yang rapi dan terfokuslah yang akhirnya dipilih maintainer.",
+    "Untuk topik terjemahan, syarat bahasa ditegakkan di thread: di #6782 davorpa menulis 'Please, only native-spoken chinese', dan eshellman mengarahkan kontributor non-lokal ke review PR terjemahan yang terbuka ketimbang assign issue.",
+    "Jangan biarkan PR diam: bot stale menandai issue setelah 60 hari tanpa aktivitas lalu menutupnya 30 hari kemudian (terjadi di #9338, #8150, #5526, #5491) — tambahkan komentar berisi penjelasan detail atau commit baru untuk meng-unstale, dan respons revisi reviewer (hampir semua merge di sampel dilakukan eshellman)."
+  ],
+  "caveats": [
+    "Sampel miring ke issue lama/umbrella: 20 terbaru menurut updated_at tetap didominasi issue 2021-2022 dan umbrella diskusi (#6782, #11355, #6942, #5762, #5470) yang menerima puluhan PR, bukan tugas tunggal; pola ini belum tentu sama dengan cohort issue baru.",
+    "Label 'help wanted' hanya terambil 30 pertama dari total_count 61 (per_page=30, updated desc); union 41 adalah potongan teratas, bukan populasi penuh label tersebut.",
+    "Hanya satu successful_claim yang terverifikasi (manvith12); PR-PR merged lain di sampel tidak didahului komentar klaim dari author-nya sehingga diperlakukan sebagai pemenang senyap sesuai aturan, bukan klaim — jumlah keberhasilan newcomer yang sesungguhnya bisa lebih besar dari yang tercatat di tabel ini.",
+    "Status core disimpulkan dari author_association (MEMBER/COLLABORATOR) dan pola perilaku merger/assigner di thread; endpoint collaborators tidak dicek terpisah.",
+    "Komentar torn4dom4n di #6783 menyebut PR #7636 di luar jendela timeline issue (issue sudah ditutup sebelum PR itu disebut), sehingga PR tersebut tidak masuk analisis cross-reference.",
+    "Beberapa timeline sangat panjang (mis. #6782: 161 event, 40 komentar; #6942: 74 event) — seluruh komentar dan event assign/close/xref relevan dibaca, tetapi body PR pada umbrella besar diringkas per PR."
+  ]
+}

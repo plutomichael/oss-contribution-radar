@@ -1,0 +1,99 @@
+{
+  "version": 4,
+  "repo": "msitarzewski/agency-agents",
+  "sample_scope": "Search API per label closed (updated desc): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0 (beberapa label sempat 403 lalu retry paced 2.2s berhasil 0, tidak ada label FAILED). Union berlabel=0 (<8) sehingga fallback: 20 closed issue terbaru overall (total closed menurut Search=151), updated 2026-10-19 s.d. 2026-11-29. Untuk tiap issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-referenced dalam repo yang sama.",
+  "sampled_issue_numbers": [
+    1334,
+    1184,
+    1183,
+    1182,
+    1144,
+    1179,
+    599,
+    632,
+    787,
+    719,
+    596,
+    959,
+    821,
+    153,
+    128,
+    11,
+    637,
+    907,
+    888,
+    795
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di sampel fallback ini adalah PR-first tanpa reservasi: tidak ada satu pun dari 20 issue yang pernah memiliki assignee atau event ASSIGNED/UNASSIGNED, dan pencarian label pemula menghasilkan union 0. Newcomer yang berhasil umumnya membuka PR secara langsung; satu-satunya rantai claim-komentar-lalu-PR-merged yang eksplisit adalah reporter-fix oleh kaluli123123 pada #1182, #1183, dan #1184, yang mengumumkan 'I am implementing...' di issue-nya sendiri, membuka PR satu-file terpisah untuk tiap issue, lalu PR-PR itu digabungkan pemilik msitarzewski melalui umbrella PR #1198 (batch 7) dan issue ditutup pemilik beberapa hari kemudian. Kasus sukses lain tanpa komentar klaim, yaitu PR #1177 oleh ayobamiseun untuk permintaan agent di #1144 setelah pemilik menulis 'a PR adding one is welcome' dan 'One agent per PR, please', adalah silent PR winner sehingga tidak dicatat sebagai successful claim. Sisi gagalnya terlihat pada #153: empat PR bersaing (PowerShell dan Python) dibuka untuk dukungan Windows, pemilik meminta para penulis mengerucutkan menjadi satu PR melalui Discussion #197, tetapi kelima PR terkait berakhir closed tanpa merged dan issue ditutup not_planned pada sweep pemilik 19 Oktober 2026. Sebagian besar sampel bukan penyelesaian sama sekali: pemilik menutup belasan issue dalam sweep yang sama (#599, #632, #787, #719, #596, #959, #821, #153, #128, #11, #637, #907, #888, #795) dengan alasan duplikat, di luar cakupan, sudah tercakup di repo/tempat lain, atau dijawab sebagai pertanyaan, sehingga 'closed' di repo ini sering berarti ditolak/dialihkan, bukan merged.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim/reservasi issue yang terbukti. Orang mengumumkan niat secara sukarela di komentar, misalnya kaluli123123 menulis bahwa ia sedang mengimplementasikan perbaikan sempit di issue-nya sendiri, atau penulis PR menulis 'I created a PR please have a look...' pada #153. Untuk permintaan agent baru, pemilik hanya menyambut PR ('a PR adding one is welcome') tanpa menahan issue untuk siapa pun.",
+    "assign": "Tidak ada assignment dalam sampel: nol event ASSIGNED/UNASSIGNED dan assignees kosong pada semua 20 issue; tidak ada bot assign atau maintainer yang menetapkan assignee. Assignment bukan gerbang di repo ini, dan tidak ada bukti rotasi/deadline penugasan.",
+    "pr": "PR dibuka langsung dan dinilai pemilik sebagai gatekeeper. Perbaikan konten satu-file dari kontributor eksternal dapat merged oleh pemilik, termasuk lewat umbrella batch PR #1198 yang mempertahankan commit tiap PR penulis (#1185-#1187 menjadi merged saat #1198 mendarat). Kegagalan tipikal adalah balapan PR yang tidak digabung: pada #153 empat pendekatan bersaing diminta pemilik konvergen menjadi satu PR dan semuanya berakhir closed unmerged; PR #1007 untuk #11 dan #870 terkait #821 masih open tanpa merge saat issue-nya ditutup.",
+    "close": "Issue hampir selalu ditutup pemilik msitarzewski, sering sedetik setelah komentar penjelasnya, terutama dalam sweep massal 19 Oktober 2026. Close tidak berarti resolved: alasan sampel mencakup completed, duplicate, dan not_planned, termasuk pertanyaan yang dijawab, permintaan di luar cakupan, duplikat tracker di repo app, dan arahan ke Discussion/forum komunitas. Pengecualian kecil adalah penutupan awal oleh reporter sendiri pada #1334 (isi hanya lampiran PDF, tanpa komentar) dan #599."
+  },
+  "successful_claims": [
+    {
+      "author_login": "kaluli123123",
+      "quote": "I am implementing a focused fix: treat digitless normalized phone values as missing evidence, preserve existing digit-containing normalization and evidence",
+      "issue_number": 1182,
+      "issue_url": "https://github.com/msitarzewski/agency-agents/issues/1182",
+      "pr_number": 1185,
+      "pr_url": "https://github.com/msitarzewski/agency-agents/pull/1185"
+    },
+    {
+      "author_login": "kaluli123123",
+      "quote": "I am implementing a narrow correction to the two savings formulas so they use the existing workflow model realization factor. I will preserve current",
+      "issue_number": 1183,
+      "issue_url": "https://github.com/msitarzewski/agency-agents/issues/1183",
+      "pr_number": 1186,
+      "pr_url": "https://github.com/msitarzewski/agency-agents/pull/1186"
+    },
+    {
+      "author_login": "kaluli123123",
+      "quote": "I am implementing a focused decimal-money correction inside payback_period only, retaining the existing float year return and None for unrecovered investments.",
+      "issue_number": 1184,
+      "issue_url": "https://github.com/msitarzewski/agency-agents/issues/1184",
+      "pr_number": 1187,
+      "pr_url": "https://github.com/msitarzewski/agency-agents/pull/1187"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "RoyCoding8",
+      "quote": "I created a PR please have a look...",
+      "issue_number": 153,
+      "issue_url": "https://github.com/msitarzewski/agency-agents/issues/153",
+      "outcome": "PR #171 (PowerShell+CMD) closed tanpa merged; kalah dalam balapan empat PR, pemilik meminta konvergensi ke Discussion #197, lalu issue ditutup not_planned pada sweep 2026-10-19."
+    },
+    {
+      "author_login": "knoff",
+      "quote": "I also created [PR #190](https://github.com/msitarzewski/agency-agents/pull/190) in Powershell, as it's more in line with the current implementation.",
+      "issue_number": 153,
+      "issue_url": "https://github.com/msitarzewski/agency-agents/issues/153",
+      "outcome": "PR #190 (PowerShell) closed tanpa merged; pendekatan tidak dipilih pemilik, issue ditutup not_planned pada sweep 2026-10-19."
+    },
+    {
+      "author_login": "KrystofS",
+      "quote": "#191 I've created a PR with Python scripts.",
+      "issue_number": 153,
+      "issue_url": "https://github.com/msitarzewski/agency-agents/issues/153",
+      "outcome": "PR #191 (Python scripts) closed tanpa merged; meski pemilik menyebut keunggulan maintainability Python, tidak ada PR pemenang yang merged dan issue ditutup not_planned pada sweep 2026-10-19."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign: tidak ada assignee/bot claim di repo ini, jadi buka PR langsung setelah membaca CONTRIBUTING.md; untuk agent baru kirim tepat satu agent per PR mengikuti template/frontmatter yang ditunjuk pemilik pada #1144 dan #128.",
+    "Untuk bug pada contoh kode dalam file agent, tiru jalur kaluli123123: tulis komentar niat yang sempit pada issue, buat satu PR independen per issue yang hanya mengubah file agent terkait, sertakan assertion regresi yang dapat dieksekusi di dalam contoh Markdown, dan tautkan PR itu kembali di issue.",
+    "Jangan membuka PR duplikat/bersaing untuk pendekatan yang sama tanpa konvergensi: pada #153 pemilik secara eksplisit meminta para penulis memilih satu pendekatan (PowerShell vs Python) dan mengerucutkan menjadi satu PR, dan semua PR yang gagal menyelaraskan diri ended closed unmerged.",
+    "Untuk terjemahan, bangun di repo komunitas sendiri lalu buka issue berisi tautannya (pola #719), dan untuk IDE/tool baru ikuti new-tool checklist di CONTRIBUTING.md seperti yang diminta pemilik pada #1179, bukan membuka issue tanya-jawab generik.",
+    "Perkirakan penutupan administratif oleh pemilik: pertanyaan pemakaian, permintaan di luar cakupan pustaka prompt, atau yang sudah ada di repo lain ditutup cepat (#907, #888, #795, #959), jadi tunjukkan deliverable berupa PR, bukan hanya proposal di issue."
+  ],
+  "caveats": [
+    "Fallback wajib: union label pemula 0 dari sembilan label yang dicari, sehingga sampel adalah 20 closed terbaru overall dan bukan kohort beginner; confidence low. Beberapa pencarian sempat kena 403 secondary rate limit lalu berhasil pada retry paced, dan hasilnya 0, bukan FAILED.",
+    "Skew waktu kuat: belasan issue ditutup pemilik dalam sweep 19 Oktober 2026 (sebagian besar dengan komentar dan penutupan berurutan dalam hitungan detik), sehingga 'closed' merefleksikan pembersihan backlog, bukan penyelesaian melalui PR.",
+    "Ketiga successful_claims adalah reporter-fix: kaluli123123 adalah penulis issue sekaligus penulis PR yang merged oleh pemilik melalui umbrella PR #1198, bukan klaim eksternal atas issue orang lain. Mereka dicatat karena ada komentar implementasi eksplisit yang mendahului PR-nya sendiri.",
+    "Silent PR winner tidak dihitung sebagai klaim: PR #1177 oleh ayobamiseun untuk #1144 merged tanpa komentar klaim dari penulisnya, dan PR #328 (untuk #128) serta #1007 (untuk #11) closed/open tanpa merged tanpa komentar klaim, sehingga hanya dibahas di narasi.",
+    "Cross-reference lintas-repo dikeluarkan sebagai bukti repo ini: PR di fork redtrades/agency-agents yang terhubung ke #1144 dan #821 tidak dipakai menilai merge di repo target.",
+    "Tidak ada event ASSIGNED/UNASSIGNED dan tidak ada assignee pada sampel, jadi absennya assignment disimpulkan dari timeline 20 issue ini, bukan dari dokumentasi repo; status core pemilik disimpulkan dari authorAssociation OWNER dan perilaku merger/penutup."
+  ]
+}

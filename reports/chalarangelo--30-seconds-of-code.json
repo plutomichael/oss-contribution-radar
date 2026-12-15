@@ -1,0 +1,62 @@
+{
+  "version": 4,
+  "repo": "Chalarangelo/30-seconds-of-code",
+  "sample_scope": "Search API per label (repo:Chalarangelo/30-seconds-of-code is:issue is:closed, sort updated desc, pace 2.2s, retry 403): 'good first issue'=35, 'help wanted'=36, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0 (after 403 retries), 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0. Union deduped=47, >=8 so no fallback to closed-overall. Newest 20 by updated_at sampled and fully read (all comments paginated, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, every cross-referenced PR in this repo plus PR links in comments): [1185,1092,829,159,525,15,41,62,81,94,100,108,121,139,156,188,206,228,217,216]. Date span of sample: created 2017-12-12 to 2020-08-18, closed 2017-12-13 to 2020-09-16. No label query returned a post-2020 issue.",
+  "sampled_issue_numbers": [1185, 1092, 829, 159, 525, 15, 41, 62, 81, 94, 100, 108, 121, 139, 156, 188, 206, 228, 217, 216],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel historis 2017-2020 ini bukan claim-assign formal, melainkan diskusi terbuka yang diselesaikan maintainer: issue berlabel good first issue/help wanted sering ditutup oleh Chalarangelo (OWNER) lewat commit langsung, keputusan diskusi, atau merge PR eksternal tanpa assignment sama sekali, misalnya #62, #94, #139, #188, dan #217. Klaim eksplisit yang berhasil hanya terlihat jelas di #62, ketika piyuesh-dev menyatakan ingin mengambil tugas lalu owner mengonfirmasi dan PR #70 di-merge owner; pola serupa yang lebih longgar terlihat di #525 ketika kingdavidmartins mengumumkan akan mendorong perbaikan dan PR #528 di-merge. assignment jarang dan tidak stabil: pada #829 skatcat31 di-assign owner untuk redesign arrayToHtmlList, diskusi implementasi berlangsung 2018-2020 tanpa PR di thread dan issue akhirnya ditutup owner tanpa penyelesaian tersebut, sedangkan pada #159 dan #525 assignment bersifat self-assign oleh kontributor yang sudah aktif. Banyak PR pemenang bersifat diam-diam tanpa klaim sebelumnya, seperti skatcat31 di #41, flxwu di #216, dan ezracelli di #1092 yang hanya mengusulkan implementasi di komentar lalu membuka PR setelah ditanya orang lain, sehingga PR-first atau proposal-di-komentar lebih menentukan daripada label assign. Gerbang sebenarnya adalah kecepatan mengirim PR yang cocok dengan format snippet individual dan persetujuan owner saat merge/close; klaim verbal tanpa PR, seperti SATAKSHI08 di #1185, ditutup karena inactivity. Issue backlog raksasa #100 berfungsi sebagai log pilihan snippet Lodash dengan ratusan cross-reference PR, bukan reservasi formal per item, dan cross-reference dari repo fork/lain harus dikeluarkan dari bukti.",
+  "how_take": {
+    "claim": "Klaim biasanya berupa komentar sukarela singkat, bukan perintah bot. Contoh paling jelas berhasil adalah piyuesh-dev di #62 yang menulis ingin mengambil tugas dan meminta klarifikasi prefix Array, lalu owner menjawab persis dan meminta perubahan pada file snippet individual. Di #525 kingdavidmartins mengumumkan pushing simple fix sebelum PR #528 cross-referenced. Sebaliknya banyak pemenang PR tidak mengklaim apa pun di komentar issue (#41, #216), dan proposal kode di komentar (#1092, #829) sering hanya membuka diskusi tanpa reservasi.",
+    "assign": "Assignment tidak menjadi gerbang normal dan tidak ada bukti assign-by-bot pada sampel. Timeline hanya menunjukkan assignment sporadis: owner Chalarangelo men-assign skatcat31 pada #829 pada 2018-12-12, owner men-assign dirinya sendiri lalu fejes713 self-assign pada #159, dan fejes713 self-assign pada #525 setelah PR eksternal sudah masuk. Sebagian besar issue sukses atau ditutup tanpa assignee sama sekali. Tidak ada deadline/unassign otomatis yang terbukti; kegagalan #829 lebih berupa stall diskusi panjang sampai owner menutupnya pada 2020.",
+    "pr": "PR eksternal yang merged umumnya di-merge langsung oleh Chalarangelo, sering pada detik yang sama dengan close issue, misalnya PR #70 untuk #62, PR #528 untuk #525, PR #101 untuk #41, PR #225 untuk #216, dan PR #1113 untuk #1092. Banyak issue juga selesai lewat commit langsung maintainer tanpa PR terkait (#62 ditutup owner dengan commit, #94, #156 sebelum PR pasca-close, #159, #206 oleh PR owner sendiri). Kontributor diarahkan mengubah file snippet individual, bukan README/index.html yang di-compile maintainer. PR diam tanpa klaim tetap bisa menang bila cocok.",
+    "close": "Close didominasi Chalarangelo (OWNER) dan sekali akun kolaborator 30secondsofcode pada #1185 dengan alasan Closing due to inactivity. Close tidak selalu berarti PR eksternal merged: sejumlah issue diskusi ditutup setelah keputusan katalog/naming (#139 dialihkan ke #206/#159, #188 snippet dihapus, #81 digabung ke #100) atau setelah maintainer commit langsung. lock[bot] kemudian mengunci thread lama pada 2019-12-18, itu bukan resolusi."
+  },
+  "successful_claims": [
+    {
+      "author_login": "piyuesh-dev",
+      "quote": "I've never made contribution here, so I'd like to take this up.",
+      "issue_number": 62,
+      "issue_url": "https://github.com/Chalarangelo/30-seconds-of-code/issues/62",
+      "pr_number": 70,
+      "pr_url": "https://github.com/Chalarangelo/30-seconds-of-code/pull/70"
+    },
+    {
+      "author_login": "kingdavidmartins",
+      "quote": "@fejes713 Nice Catch!! 💯  pushing simple fix.",
+      "issue_number": 525,
+      "issue_url": "https://github.com/Chalarangelo/30-seconds-of-code/issues/525",
+      "pr_number": 528,
+      "pr_url": "https://github.com/Chalarangelo/30-seconds-of-code/pull/528"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "SATAKSHI08",
+      "quote": "i'll work on it",
+      "issue_number": 1185,
+      "issue_url": "https://github.com/Chalarangelo/30-seconds-of-code/issues/1185",
+      "outcome": "Klaim verbal tanpa assignment dan tanpa PR di thread; issue ditutup 30secondsofcode dengan 'Closing due to inactivity.', bukan resolved oleh PR pengklaim."
+    },
+    {
+      "author_login": "skatcat31",
+      "quote": "@Chalarangelo I'm currenlty filling out a bunch of paper work for now. I would be able to rewrite it around the 19 or so",
+      "issue_number": 829,
+      "issue_url": "https://github.com/Chalarangelo/30-seconds-of-code/issues/829",
+      "outcome": "Di-assign owner pada 2018-12-12 untuk rewrite arrayToHtmlList dan berjanji membuka PR, tetapi thread hanya berisi usulan implementasi bolak-balik sampai 2020 tanpa PR penyelesaian; Chalarangelo menutup issue sambil menyatakan kemungkinan hanya menambah blog, bukan merge PR pengklaim."
+    }
+  ],
+  "steps": [
+    "Komentari klaim singkat yang spesifik seperti di #62, minta klarifikasi aturan kecil yang ambigu (mis. prefix Array., file snippet individual vs README), lalu tunggu konfirmasi owner sebelum mengerjakan; jangan mengandalkan assignment karena assignment jarang dan sering self-assign.",
+    "Ubah file snippet .md individual, bukan README atau index.html hasil build; pada #62 owner secara eksplisit berkata akan meng-compile README sendiri, dan pada #228 dilarang menyentuh index.html kecuali dari build process.",
+    "Untuk backlog snippet seperti #100, nyatakan di issue log metode mana yang hendak ditulis sebelum membuka PR agar tidak duplikat, tetapi ingat pernyataan itu bukan reservasi formal: PR pertama yang sesuai format yang di-merge owner yang menang.",
+    "Kirim PR yang menautkan issue (Resolves/Fixes #N atau Closed issue) dengan cepat setelah klaim; klaim verbal saja seperti #1185 dapat mati sebagai inactivity, dan redesign berbasis assignment seperti #829 dapat stall berbulan-bulan hanya berisi proposal di komentar.",
+    "Sertakan kasus uji/contoh yang dibahas di thread ke dalam PR (mis. daftar validasi pada PR #101 untuk #41 atau perbaikan 3-digit pada #216), karena maintainer menutup banyak issue pada saat merge PR tersebut."
+  ],
+  "caveats": [
+    "Sampel sangat historis dan miring ke era awal repo: 20 issue terbaru menurut updated_at tetap berasal dari 2017-2020 (paling baru diperbarui 2020-09-16), didominasi issue diskusi/katalog/naming dan penguncian massal lock[bot] pada 2019-12-18; jangan perlakukan sebagai praktik terkini tanpa verifikasi baru.",
+    "Label 'easy' dan 'help wanted' sempat terkena HTTP 403 secondary rate limit; keduanya di-retry sampai berhasil (easy=0, help wanted=36), jadi bukan nol karena kegagalan diam-diam, tetapi label lain bernilai 0 pada pencarian yang berhasil.",
+    "#100 adalah issue log/backlog dengan >100 cross-referenced PR termasuk PR dari repo fork/lain (mis. javascript-indonesias/30-seconds-of-code); nomor PR asing yang tidak ada di repo target dikeluarkan sebagai bukti dan sebagian tercatat NOTFOUND saat difetch di target.",
+    "Status core disimpulkan secara perilaku dari author_association OWNER/COLLABORATOR/CONTRIBUTOR dan pola merged_by/closer (terutama Chalarangelo dan akun 30secondsofcode); PR owner-direct seperti #221 untuk #206 serta commit langsung maintainer tidak dihitung sebagai klaim eksternal berhasil, dan reporter-fix fejes713 pada #206 tidak dihitung sebagai external claim.",
+    "Beberapa issue state_reason=completed padahal ditutup sebagai keputusan diskusi/penghapusan snippet atau pengalihan ke issue lain (#81, #139, #188, #217, #829), jadi 'closed' tidak disamakan dengan resolved oleh PR."
+  ]
+}

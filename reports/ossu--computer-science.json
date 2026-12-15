@@ -1,0 +1,39 @@
+{
+  "version": 4,
+  "repo": "ossu/computer-science",
+  "sample_scope": "Search API closed issues updated desc per label: good first issue=1 (#947, updated 2021-11-01), good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union=1 (<8) so fallback to newest 20 closed overall (664 closed total). Updated range of sample 2026-01-01 to 2026-12-05, but created dates include 2015-2020 necrobumped threads. For each issue read all comments (paginated, incl. #31 with 685 comments and #727 with 68), full timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED), assignees, and every cross-referenced PR in this repo.",
+  "sampled_issue_numbers": [1479, 1454, 1466, 1393, 1465, 1464, 727, 284, 31, 1394, 1423, 1396, 1395, 1391, 1328, 1385, 1382, 1381, 1378, 1379],
+  "confidence": "low",
+  "narrative": "Pola dominannya bukan claim lalu assign, melainkan PR-first tanpa klaim dan tanpa assignment sama sekali. Dalam 20 issue tertutup terbaru ini tidak ada satu pun event ASSIGNED/UNASSIGNED dan tidak ada assignee. Hampir semua issue ditutup oleh maintainer waciumawanjohi (MEMBER): pertanyaan atau usulan kurikulum ditutup dengan pengalihan ke Discord atau CONTRIBUTING.md (#1479, #1464, #1465, #1466), RFC umum ditolak halus dengan ajakan membuat RFC per-kursus (#1395), dan hanya tiga PR eksternal yang benar-benar merge, yaitu #1383 untuk #1382, #1390 untuk #1385, dan #1424 untuk #1394, semuanya di-merge oleh waciumawanjohi tanpa komentar klaim dari penulis PR di issue. #1424 adalah reporter-fix: pelapor #1394 kevintprivett diundang maintainer membuat PR setelah masa komentar tanpa keberatan, lalu PR-nya merge dan issue ditutup pada hari yang sama. #1385 dan #1382 adalah silent PR winners, bukan klaim yang bisa diverifikasi. Satu percobaan perbaikan gagal tanpa PR adalah lazizbekravshanov pada #1454 yang menyatakan tidak bisa mereproduksi masalah dan issue ditutup keesokan harinya. Untuk perubahan kecil non-PR, maintainer bisa commit langsung seperti perubahan About (#1423, Done!) dan commit d8eb6079 untuk #1379. Jadi gerbangnya selalu satu orang maintainer yang meninjau, mengundang, meng-merge, atau menutup, bukan bot assign, antrian assign, atau balapan klaim.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang terlihat dalam sampel: tidak ada komentar klaim, tidak ada /assign, dan tidak ada event ASSIGNED pada 20 issue. Kontributor bertindak dengan membuka PR langsung (#1390, #1383) atau menunggu undangan maintainer setelah RFC diterima (#1394: maintainer menandai pelapor dan bertanya apakah ia mau membuat PR-nya). Komentar kontribusi terbuka seperti pada #1393 hanya mengundang siapa pun menemukan alternatif solid untuk submit PR.",
+    "assign": "Assignment praktis tidak ada. Tidak ditemukan event ASSIGNED/UNASSIGNED maupun assignee pada sampel fallback ini, dan maintainer tidak pernah menugaskan siapa pun. Penugasan tidak stabil karena tidak pernah dimulai; pekerjaan dialihkan lewat undangan membuat PR pada kasus RFC yang diterima (#1394) atau commit langsung oleh maintainer (#1423, #1379).",
+    "pr": "PR adalah jalur satu-satunya. Tiga PR eksternal merge setelah ditinjau dan di-merge waciumawanjohi: #1424 (reporter-fix atas #1394, invitation-first), #1390 (fix link Programming Languages untuk #1385, tanpa klaim), dan #1383 (koreksi spreadsheet untuk #1382, tanpa klaim). PR lama #70 pada thread Students Profiles #31 ditutup tanpa merge, menunjukkan PR yang tidak relevan dengan isi kurikulum bisa mati. Perubahan kurikulum besar diharapkan melewati RFC per-kursus dengan bukti kualitas alternatif gratis terlebih dulu (#1395, #1394).",
+    "close": "Penutupan didominasi waciumawanjohi sebagai MEMBER yang juga merger ketiga PR di atas; close tidak selalu berarti resolved. Banyak close adalah pengalihan atau penolakan halus (ke Discord #1479, ke CONTRIBUTING.md #1464/#1465/#1466), penutupan diskusi pasca-selesai (#1328), atau penutupan setelah debunk premis issue (#1454). Pada #1379 issue ditutup bersamaan dengan commit langsung maintainer, dan pull[bot] hanya mereferensikan commit tersebut. Thread lama #727 dan #284 ditutup oleh penulisnya sendiri, #31 oleh pelapor awalnya."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "lazizbekravshanov",
+      "quote": "I went to fix this and could not reproduce any of it, so here is what I found.",
+      "issue_number": 1454,
+      "issue_url": "https://github.com/ossu/computer-science/issues/1454",
+      "outcome": "Tidak membuka PR; komentar investigasi mendebunk premis issue (_config.yml hanya satu include, tidak ada direktori docs), lalu maintainer waciumawanjohi menutup issue keesokan harinya tanpa merge."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign atau menulis komentar klaim: tidak ada mekanisme itu di sampel. Langsung buka PR kecil yang terikat jelas ke satu issue (mis. perbaikan link README untuk #1385), karena PR seperti itu yang merge oleh waciumawanjohi.",
+    "Untuk penggantian kursus/kurikulum, buat RFC terpisah per kursus dengan bukti alternatifnya gratis dan berkualitas seperti pola #1394 (RFC Game Theory Roughgarden), lalu tunggu masa komentar; maintainer yang akan mengundang pembuatan PR bila diterima.",
+    "Sertakan bukti konkret di issue/PR: tautan lama rusak dan tautan pengganti yang bisa diakses audit gratis, karena komentar #1393 dan #1395 menempatkan beban itu pada pengusul sebelum PR diterima.",
+    "Bila hanya bisa melaporkan temuan tanpa bisa membuat PR (seperti pelapor #1379), berikan link pengganti yang persis siap ditempel; maintainer dapat commit langsung, tetapi jangan berharap di-assign.",
+    "Harapkan satu gerbang manusia: waciumawanjohi menutup, mengundang, atau meng-merge hampir semua hal dalam sampel, jadi jaga PR tetap sempit dan mudah diverifikasi dalam sekali tinjau."
+  ],
+  "caveats": [
+    "Fallback dipakai: union berlabel pemula hanya 1 issue (#947, updated 2021-11-01) sehingga sampel adalah 20 closed overall terbaru berdasarkan updated desc, bukan kohort beginner issue segar; confidence rendah.",
+    "Skew necrobump: #31 (dibuat 2015), #284 (2016), dan #727 (2020) masuk sampel karena updated pada 2026, tetapi isinya diskusi komunitas lama, bukan pola take-issue saat ini.",
+    "Label easy dan starter sempat terkena 403 sekunder GitHub dan berhasil pada retry paced dengan hasil 0; hitungan per-label lain langsung 0/1.",
+    "Status core disimpulkan secara perilaku dan author_association (waciumawanjohi MEMBER; penulis PR CONTRIBUTOR), bukan dari daftar collaborator terverifikasi.",
+    "Pada thread lama #727 dan #31 banyak cross-reference berupa issue lain, bukan PR; hanya PR yang html_url-nya berada di ossu/computer-science yang dihitung sebagai bukti PR.",
+    "Tidak ada successful_claims karena ketiga PR merged dalam sampel tidak memiliki komentar klaim dari penulisnya (#1394 reporter-fix yang diundang maintainer; #1385 dan #1382 silent PR winners), sesuai aturan silent PR winner bukan klaim."
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "version": 4,
+  "repo": "zed-industries/zed",
+  "sample_scope": "Search API per label (closed, updated desc, pace 2.2s, retry 403): good first issue=3, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union=3 (<8) sehingga fallback ke 20 issue closed terbaru secara keseluruhan. Dibaca penuh per issue: semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan semua PR cross-referenced (author, merged, merged_by). Sampel updated 2026-08-14..2026-12-14 (isi issue 2025-02-19..2026-12-12).",
+  "sampled_issue_numbers": [
+    25181,
+    59292,
+    54157,
+    56204,
+    68177,
+    68231,
+    68207,
+    68140,
+    68211,
+    62545,
+    68213,
+    65017,
+    63361,
+    59410,
+    59640,
+    64532,
+    40277,
+    30446,
+    68174,
+    55435
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel fallback 20 issue closed terbaru ini adalah PR-first tanpa gate klaim: tidak satu pun penulis PR eksternal yang merged (#67909 Sheape untuk #59292, #68179 sohan-bhat untuk #59410, #45458 sourcefrog yang parsial untuk #25181) meninggalkan komentar klaim sebelum PR-nya; mereka muncul langsung sebagai PR dengan Closes #N dan di-merge lalu issue ditutup oleh maintainer pada menit yang sama. Assignment sangat jarang (hanya 3 dari 20 issue pernah mempunyai assignee) dan bukan syarat kontribusi. Hal yang benar-benar menyaring newcomer adalah kualitas reproduksi dan kesiapan PR (test regresi/video), bukan antrian klaim. Sebaliknya, issue tanpa PR yang hidup akan dibersihkan bot github-actions menjadi not_planned karena inactivity (#54157, #56204, #30446, #55435, #62545) atau ditutup maintainer sebagai not_planned/duplikat dengan penjelasan singkat (Veykril pada beberapa issue Desember 2026). Beberapa penutupan completed bukan oleh newcomer: #65017 diselesaikan reporternya sendiri megabyte6 lewat PR #65262 (reporter-fix), dan tiga issue installer Windows (#40277, #64532, #59640) ditutup sekaligus oleh satu PR besar core reflectronic (#68180) yang ia merge sendiri. Karena tidak ada rantai klaim eksternal -> PR sendiri yang terverifikasi di sampel, successful_claims sengaja dikosongkan; PR merged yang diam dicatat di narasi, bukan dipaksa menjadi klaim.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang berfungsi sebagai gate. Contoh: Sheape langsung membuka PR #67909 untuk #59292 dan sohan-bhat langsung membuka PR #68179 untuk #59410 tanpa komentar klaim sama sekali; tautan muncul hanya sebagai CROSS_REFERENCED dari PR. Satu-satunya ucapan maksud bereksperimen adalah tawaran bersyarat reporter #25181 mattfbacon yang tidak pernah menjadi PR olehnya, dan itu pun tidak menghasilkan assignment.",
+    "assign": "Assignment bukan jalur newcomer di sampel ini: hanya #40277 (maxbrunsfeld menugaskan reflectronic, lalu Veykril meng-unassign, lalu reflectronic menugaskan dirinya sendiri), #59640 (miguelraz menugaskan reflectronic), dan #59410 (yeskunall menugaskan dirinya sendiri) yang pernah mempunyai assignee; 17 issue lain tidak pernah ter-assign. Self-assign yeskunall di #59410 mandek: issue ditutup bot stale, dibuka lagi, lalu ia meng-unassign dirinya sendiri sebelum fixer diam sohan-bhat muncul berbulan-bulan kemudian.",
+    "pr": "PR adalah jalurnya: penulis eksternal membuka PR dengan Closes/Fixes #N, idealnya dengan test regresi spesifik (mis. test_toggle_block_comment_after_multibyte_char untuk #68179) atau bukti video manual terperinci (#67909), lalu maintainer seperti SomeoneToIgnore men-merge dan menutup issue dalam menit yang sama. Kegagalan nyata dicatat di failed_claims: PR #33623 imumesh18 untuk #25181 closed tanpa merge (disebut closed as stale di PR #62272 yang masih open), dan PR #63000 artisenalcode untuk #62545 closed tanpa merge sementara issue-nya kemudian ditutup bot stale. Fix juga bisa parsial lintas-layer (#45458 sourcefrog memperbaiki RealFs::metadata tetapi secara eksplisit menyatakan worktree scanner masih membuang entri symlink rusak), dan sebagian fix berada di repo terpisah (gpui untuk #68177, tree-sitter-svelte untuk #56204).",
+    "close": "Close dibedakan sumbernya. Issue yang selesai lewat PR merged ditutup maintainer pada detik/menit merge (SomeoneToIgnore untuk #59292, #59410, #25181; smitbarmase untuk #65017). Pola core self-merge terlihat pada PR installer #68180 milik reflectronic (author==merged_by==closer untuk tiga issue sekaligus) sehingga dikeluarkan dari hitungan klaim eksternal. Selebihnya penutupan adalah pembersihan: bot github-actions menutup karena inactivity sebagai not_planned setelah peringatan reproduksi-versi (lima issue), atau maintainer menutup sebagai not_planned/duplikat/intentional (Veykril, MrSubidubi), atau reporter menutup sendiri karena sudah fixed di preview (#68231 oleh joll3). Jadi completed belum tentu berarti newcomer berhasil, dan closed belum tentu berarti resolved."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "mattfbacon",
+      "quote": "I would be happy to implement this if someone could clarify the intended behaviour.",
+      "issue_number": 25181,
+      "issue_url": "https://github.com/zed-industries/zed/issues/25181",
+      "outcome": "Tawaran bersyarat tanpa assignment dan tanpa PR oleh mattfbacon; jawaban desain dari Richardn2002 tidak ditindaklanjuti sebagai klaim. Issue kemudian ditutup completed lewat PR parsial sourcefrog #45458, dan isu sisa masih dikejar PR open #62272."
+    },
+    {
+      "author_login": "imumesh18",
+      "quote": "Closes #25181",
+      "issue_number": 25181,
+      "issue_url": "https://github.com/zed-industries/zed/issues/25181",
+      "outcome": "Quote dari badan PR #33623. PR closed tanpa merge; PR #62272 menyebutnya closed as stale. Issue ditutup kemudian oleh fix parsial #45458, bukan oleh PR ini."
+    },
+    {
+      "author_login": "artisenalcode",
+      "quote": "Fixes #62545.",
+      "issue_number": 62545,
+      "issue_url": "https://github.com/zed-industries/zed/issues/62545",
+      "outcome": "Quote dari badan PR #63000. PR closed tanpa merge; issue #62545 kemudian ditutup bot github-actions karena inactivity (not_planned) dan masih dilaporkan reproducible sesudahnya."
+    },
+    {
+      "author_login": "yeskunall",
+      "quote": "Works just fine for me @mortalYoung. Let me see your `settings.json` and `keymap.json` as well.",
+      "issue_number": 59410,
+      "issue_url": "https://github.com/zed-industries/zed/issues/59410",
+      "outcome": "Self-assign pada 2026-06-16 mandek: issue ditutup bot stale pada Oktober, dibuka lagi oleh yeskunall lalu ia meng-unassign dirinya sendiri pada hari yang sama; fixer akhirnya sohan-bhat lewat PR #68179 tanpa komentar klaim."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign: di sampel ini tidak ada gate klaim, jadi langsung kerjakan dan buka PR yang menautkan Closes #N bila sudah punya fix dan reproduksi; menunggu assignment justru membuat issue mati dibersihkan bot.",
+    "Kirim bukti yang bisa direviewer dalam hitungan menit: test regresi di crate terkait (pola #68179 pada editor) atau video manual before/after yang sistematis (pola #67909), bukan hanya klaim sudah memperbaiki.",
+    "Sebelum membuka PR, periksa apakah akar masalah berada di repo lain: gpui terpisah untuk #68177 dan grammar tree-sitter-svelte upstream untuk #56204; PR di repo yang salah akan mandek oleh batas eksternal itu.",
+    "Jawab peringatan bot github-actions dengan komentar berisi versi Zed terbaru dan langkah reproduksi segar; tanpa itu issue reproducible pun ditutup not_planned karena inactivity, dan setelah tertutup kirim repro berversi baru untuk minta reopen.",
+    "Khusus installer Windows, sadari penanganannya terpusat pada maintainer reflectronic: tiga issue ditutup sekaligus oleh PR bundel #68180 yang ia merge sendiri, jadi PR kecil terpisah untuk area ini berisiko tersisih; komunikasikan root-cause dengan bukti subprocess/log seperti akar PowerShell -NoProfile pada #59640.",
+    "Cek duplikat dari zed-community-bot sebelum bekerja (mis. #56204 diarahkan ke #54157 sebagai duplikat Svelte yang sama) agar pekerjaan tidak dibuang ke thread yang akan ditutup sebagai duplicate."
+  ],
+  "caveats": [
+    "Sampel adalah fallback: label beginner hanya menghasilkan union 3 issue (good first issue=3, delapan label lain 0), di bawah ambang 8, sehingga diambil 20 closed terbaru keseluruhan yang didominasi laporan bug umum, bukan kohort newcomer terlabel.",
+    "Urutan updated desc menyaring issue yang baru disentuh bot stale dan penutupan massal Desember 2026 (seri Veykril/SomeoneToIgnore), sehingga sampel miring ke pembersihan tracker dan bukan pengalaman first-contributor dari awal sampai akhir.",
+    "Status core disimpulkan secara behavioral dari author_association dan pola merger/closer/assigner (mis. reflectronic MEMBER dan author==merged_by pada #68180); endpoint collaborators tidak dipakai.",
+    "PR merged oleh penulis tanpa komentar klaim (Sheape #67909, sohan-bhat #68179, sourcefrog #45458 parsial) sengaja tidak dimasukkan ke successful_claims karena tidak ada kutipan klaim yang dapat diverifikasi; megabyte6 #65262 adalah reporter-fix atas issue-nya sendiri #65017 dan juga tidak dihitung sebagai klaim eksternal.",
+    "Beberapa timeline memuat cross-reference asing/tidak relevan dari repo lain (mis. gpui#449 untuk #68177 dan issue spam queueboard pada #30446) yang dikeluarkan sebagai bukti penyelesaian di repo ini.",
+    "Dua label sempat terkena rate-limit sekunder 403 dan membaik setelah retry ber-backoff; hitungan per-label di atas adalah hasil retry, bukan kegagalan pertama."
+  ]
+}

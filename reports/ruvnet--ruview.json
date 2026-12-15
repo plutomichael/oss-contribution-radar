@@ -1,0 +1,47 @@
+{
+  "version": 4,
+  "repo": "ruvnet/RuView",
+  "sample_scope": "Search API per label (closed, updated desc, 2.2s pacing): 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0; union=0 (<8) sehingga fallback ke 20 issue closed terbaru keseluruhan (total closed=536, diambil 30 pertama lalu 20 teratas menurut updated_at). Sampel dibaca penuh: semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-referenced dalam repo. Updated range 2026-11-05 s.d. 2026-12-14; created range 2026-03-03 (#105 necrobumped) s.d. 2026-12-13.",
+  "sampled_issue_numbers": [2738, 2733, 2122, 2696, 2685, 2286, 2622, 2637, 2621, 2255, 2557, 2559, 2558, 2508, 105, 889, 2512, 2515, 2473, 2455],
+  "confidence": "low",
+  "narrative": "Pola dominan di sampel fallback ini bukan jalur newcomer bertanda beginner, melainkan sapuan penutupan oleh owner ruvnet: dari 20 issue, mayoritas ditutup tanpa assignee dan tanpa PR, dengan komentar penutup templat yang mengatasnamakan Claude Code karena isi kosong, tidak ada konten teknis, atau di luar topik ESP32 CSI/WiFi sensing (mis. #2738, #2733, #2696, #2685, #2637, #2512, #2455); sebagian beralasan state_reason=completed padahal tidak ada fix. Issue valid berlabel bug pun sering diselesaikan oleh PR core yang di-merge oleh ruvnet sendiri: #2557/#2558/#2559 ditutup serentak oleh PR #2574 karya ruvnet, dan #2286 ditutup berbulan-bulan kemudian oleh ruvnet dengan merujuk PR integrasi #2289/#2309 yang juga karyanya sendiri, sehingga tidak dihitung sebagai klaim eksternal. Tidak ada mekanisme assignment untuk kontributor eksternal: 19 dari 20 issue tidak pernah ter-assign, dan satu-satunya ASSIGNED adalah ruvnet meng-assign dirinya sendiri pada #105. Satu rantai eksternal yang bersih adalah #2622: om29dev berkomentar akan memeriksa masalah dari fungsi-fungsi spesifik, lalu PR #2642 miliknya (Fixes #2622) di-merge oleh ruvnet dan issue ditutup olehnya; ruvnet sendiri menyatakan akan menutup 'once that lands'. Jalur langsung tanpa klaim pun ada tetapi rapuh: pada #889, markt-heximal (sekaligus pelapor/reporter-fix) membuka PR #890/#891 yang hingga kini masih open, dan fix utamanya akhirnya di-port ulang secara terpisah oleh ruvnet lewat PR #2529 dengan hanya menyertakan bagian tick LVGL, bukan keseluruhan PR sang pelapor. PR-PR cross-referenced lain (mis. milik clonea1 pada #2286, milik proffesor-for-testing berasosiasi COLLABORATOR pada #2473/#105) masih open dan bukan rantai klaim eksternal yang terverifikasi.",
+  "how_take": {
+    "claim": "Tidak ada label beginner dan tidak ada format klaim wajib. Satu-satunya klaim eksternal yang terverifikasi adalah komentar informal om29dev pada #2622 yang menyebut fungsi spesifik dan rencana fix, tanpa label 'claim' atau permintaan assignment; komentar itu kemudian diikuti PR miliknya sendiri. Sebagian besar issue valid bahkan tidak mempunyai komentar klaim sama sekali sebelum ditangani core.",
+    "assign": "Tidak ada assignment untuk eksternal di sampel: 19/20 issue tidak punya assignee dan tidak ada event ASSIGNED kepada non-core. Satu-satunya pengecualian adalah #105, di mana ruvnet (OWNER) meng-assign dirinya sendiri. Klaim om29dev pada #2622 tidak menghasilkan assignment apa pun, namun PR-nya tetap di-merge core.",
+    "pr": "PR eksternal yang berhasil adalah PR #2642 (om29dev, 1 commit, 'Fixes #2622') yang di-merge oleh ruvnet, sebagian dalam konteks batch integrasi core seperti PR #2672 'December patch batch' yang mencantumkan #2642 di tabelnya. Sebaliknya, PR reporter-fix #890/#891 milik markt-heximal pada #889 tetap open selama berbulan-bulan; core mem-port ulang hanya bagian tick-nya lewat PR #2529 karya ruvnet. PR core self-merge (#2574 untuk #2557-#2559, #2289/#2309 untuk #2286) dikecualikan dari klaim sukses eksternal.",
+    "close": "Penutupan didominasi ruvnet sendiri, sering berbarengan dengan sapuan komentar templat bergaya Claude Code untuk issue kosong/off-topic/tidak actionable, dengan state_reason yang tidak selalu berarti resolved ('completed' untuk issue tanpa fix). Untuk fix nyata, ruvnet menutup setelah PR core/integrasinya merge (mis. #2622 setelah #2642/#2672, #2557-#2559 setelah #2574, #889 dibuka kembali lalu ditutup setelah #2529)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "om29dev",
+      "quote": "I'll take a look at this. In main.rs, calibration_promote_bootstrap and calibration_refine_bootstrap both require installation_id",
+      "issue_number": 2622,
+      "issue_url": "https://github.com/ruvnet/RuView/issues/2622",
+      "pr_number": 2642,
+      "pr_url": "https://github.com/ruvnet/RuView/pull/2642"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "markt-heximal",
+      "quote": "Docs PR for the root-cause `lv_conf.h`-is-ignored (`CONFIG_LV_CONF_SKIP=y`) / Kconfig trap behind this bug: #891. Code fix: #890.",
+      "issue_number": 889,
+      "issue_url": "https://github.com/ruvnet/RuView/issues/889",
+      "outcome": "Reporter-fix tanpa klaim/assignment: PR #890 dan #891 miliknya masih open (belum di-merge), issue sempat ditutup keliru sebagai off-topic oleh ruvnet lalu dibuka kembali, dan fix inti akhirnya di-port ulang hanya sebagian (tick LVGL) oleh ruvnet lewat PR #2529; PR aslinya stuck open."
+    }
+  ],
+  "steps": [
+    "Jangan mengandalkan label 'good first issue' (semua sembilan label beginner bernilai 0 di repo ini); pilih bug teknis valid seputar ESP32 CSI/firmware atau sensing-server dengan nama file dan fungsi konkret, karena issue kosong atau off-topic ditutup owner dalam sapuan templat tanpa tindak lanjut.",
+    "Klaim bersifat opsional dan tidak menghasilkan assignment: bila berkomentar, tirulah pola om29dev pada #2622 — sebut fungsi yang bermasalah dan pola kode yang akan diikuti (mis. first-boot persistence pada browser_session::init_secret) sebelum membuka PR.",
+    "Buka PR yang terfokus dan terkait eksplisit ('Fixes #<issue>' di body, seperti #2642: satu commit, perubahan kecil) — PR besar yang mencampur fitur tambahan seperti HAL panel baru pada #890 dibiarkan stuck open dan hanya sebagian yang di-port ulang core.",
+    "Sasar branch main langsung, bukan stack PR bertumpuk (PR-PR learner milik COLLABORATOR pada #2473/#105 berbase branch fitur dan masih open); merger di repo ini adalah ruvnet, termasuk lewat PR batch integrasi seperti #2672 dan #2289, jadi jangan mengharap self-merge.",
+    "Tindak lanjuti setelah PR dibuka: ruvnet-lah yang menutup issue setelah fix land ('Will close this once that lands' pada #2622); berpura-pura assignment akan menyusul atau menunggu bot assign tidak sesuai praktik repo."
+  ],
+  "caveats": [
+    "Fallback wajib: kesembilan label beginner bernilai 0, sehingga sampel adalah 20 closed terbaru keseluruhan (dari 536) yang ter skew berat oleh sapuan penutupan owner berbulan November-Desember 2026 — banyak yang bukan resolusi melainkan penutup issue kosong/off-topic; confidence rendah.",
+    "#105 adalah issue lama (dibuat 2026-03-03) yang muncul karena necrobump komentar owner, bukan kohor newcomer baru; assignee-nya ruvnet sendiri.",
+    "Status core disimpulkan dari authorAssociation (OWNER untuk ruvnet, COLLABORATOR untuk proffesor-for-testing) dan perilaku merger/closer; kontributor berasosiasi COLLABORATOR dikeluarkan dari klaim eksternal.",
+    "Cross-reference lintas-repo (mis. PR #88 di fork Justinwold88/RuView pada timeline #2622) dikeluarkan sebagai bukti; PR cross-referenced milik clonea1 pada #2286 masih open tanpa komentar klaim, jadi tidak dihitung sebagai sukses maupun failed claim.",
+    "Pada #2622, PR #2642 tercatat merged oleh ruvnet dan sekaligus terintegrasi dalam batch PR #2672 karya ruvnet pada tanggal yang sama; rantai sukses dihitung satu kali dari PR penulis aslinya."
+  ]
+}

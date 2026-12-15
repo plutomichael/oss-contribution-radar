@@ -1,0 +1,76 @@
+{
+  "version": 4,
+  "repo": "harry0703/MoneyPrinterTurbo",
+  "sample_scope": "Search API per label (repo:harry0703/MoneyPrinterTurbo is:issue is:closed, updated desc, pace 2.2s + retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0 (403 awal lalu retry=0), easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union labelled=0 <8 sehingga fallback ke 20 closed overall terbaru (total closed fallback=842). Repo memang mendefinisikan label 'good first issue' dan 'help wanted' tetapi pencarian open maupun closed untuk keduanya=0. Sampel dibaca penuh per issue: semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan PR cross-reference/ter-sebut di komentar beserta author/merged/merged_by/body. Rentang updated sampel: 2026-11-04 s.d. 2026-12-10 (closing didominasi sweep batch harry0703).",
+  "sampled_issue_numbers": [
+    1899,
+    1855,
+    1871,
+    1866,
+    1711,
+    1157,
+    1777,
+    1789,
+    1807,
+    1846,
+    1838,
+    1836,
+    1834,
+    1832,
+    1762,
+    1205,
+    1280,
+    1336,
+    1337,
+    1377
+  ],
+  "confidence": "low-medium",
+  "narrative": "Pola dominan di sampel fallback 20 issue closed ini adalah PR-first senyap tanpa klaim dan tanpa assignment: tidak ada satu pun event ASSIGNED/UNASSIGNED, tidak ada assignee, dan tidak ada komentar klaim dari kontributor eksternal di 20 thread yang dibaca (36 komentar, mayoritas dari pemilik repo harry0703). Keberhasilan eksternal terjadi lewat PR yang langsung dibuka dan di-merge harry0703, misalnya CodeWithEugene untuk #1855 lewat PR #1869 dan venkatsammm untuk #1762 lewat PR #1826; kedua kutipan di successful_claims berasal dari body PR masing-masing, bukan komentar klaim di issue. Enam kasus lain adalah reporter-fix yang tidak dihitung sebagai klaim eksternal: nurlanmnn membuka issue sekaligus PR-nya (#1871/#1872 dan #1866/#1867) dan nemo-crypto melakukan hal sama pada empat issue (#1838/#1839, #1836/#1837, #1834/#1835, #1832/#1833), semuanya di-merge harry0703. Sisi gagalnya adalah PR senyap yang tertinggal: PR #1210 MhAhmadAli untuk #1205 masih open/unmerged sementara issue ditutup harry0703 dengan merujuk PR #1698 DrEssam97 yang merged; PR terkait lain (mis. #1721 untuk #1711 dan #1349 untuk #1337) merged tetapi issue akhirnya ditutup not_planned pada sweep batch, sehingga 'closed' tidak selalu berarti resolved oleh PR tersebut. Penutupan didominasi harry0703, termasuk sweep massal 2026-11-04 dan 2026-12-02 untuk issue tanpa tindak lanjut pelapor; tidak ditemukan penutupan oleh bot stale di sampel ini.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang bekerja di sampel: tidak ada komentar 'saya kerjakan/assign saya', tidak ada bot assign, dan tidak ada assignee pada 20 issue. Kontributor langsung membuka PR (sering pada hari yang sama); bagi pelapor sendiri polanya menjadi reporter-fix (nurlanmnn, nemo-crypto). Komentar klaim verbal diperkirakan tidak mengunci issue apa pun di repo ini.",
+    "assign": "Tidak ada assignment sama sekali dalam sampel: nol event ASSIGNED/UNASSIGNED dan daftar assignees kosong di semua thread, termasuk issue yang berhasil lewat PR eksternal (#1855, #1762). Jangan menunggu assign dari maintainer; gate-nya adalah PR yang merged oleh harry0703.",
+    "pr": "PR-first race senyap: PR eksternal yang merged semuanya merged_by harry0703 dengan body merujuk nomor issue (mis. body PR #1826 'Fixes #1762.', PR #1869 'This is the change proposed in #1855.'). Bukti reproduksi/test di body PR tampak menonjol pada PR yang menang (repro Docker Edge TTS venkatsammm; test regresi nemo-crypto). Kegagalan berupa PR tertinggal open dan tersisih PR lain (#1210 vs #1698 untuk #1205), atau PR merged yang issue-nya tetap ditutup not_planned terpisah (#1721/#1711, #1349/#1337).",
+    "close": "Penutupan oleh harry0703 (pemilik) pada hampir semua sampel, sering berminggu-minggu setelah PR merged atau dalam sweep batch (2026-11-04, 2026-12-02, 2026-12-07) dengan alasan tidak ada tindak lanjut pelapor; state_reason campuran completed dan not_planned. Karena itu tanggal close tidak menandakan tanggal merge dan 'closed' tidak selalu berarti fix dari PR yang ter-cross-reference."
+  },
+  "successful_claims": [
+    {
+      "author_login": "CodeWithEugene",
+      "quote": "This is the change proposed in #1855.",
+      "issue_number": 1855,
+      "issue_url": "https://github.com/harry0703/MoneyPrinterTurbo/issues/1855",
+      "pr_number": 1869,
+      "pr_url": "https://github.com/harry0703/MoneyPrinterTurbo/pull/1869"
+    },
+    {
+      "author_login": "venkatsammm",
+      "quote": "Fixes #1762.",
+      "issue_number": 1762,
+      "issue_url": "https://github.com/harry0703/MoneyPrinterTurbo/issues/1762",
+      "pr_number": 1826,
+      "pr_url": "https://github.com/harry0703/MoneyPrinterTurbo/pull/1826"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "MhAhmadAli",
+      "quote": "Closes #1205.",
+      "issue_number": 1205,
+      "issue_url": "https://github.com/harry0703/MoneyPrinterTurbo/issues/1205",
+      "outcome": "Kutipan dari body PR #1210 (bukan komentar klaim; tidak ada assign). PR #1210 masih open/unmerged saat pengambilan data, sedangkan issue #1205 ditutup harry0703 pada 2026-11-04 dengan merujuk PR #1698 DrEssam97 yang merged oleh harry0703; upaya PR-first ini tersisih/superseded."
+    }
+  ],
+  "steps": [
+    "Jangan menaruh klaim verbal atau menunggu assignment: di sampel tidak ada assign sama sekali, jadi langsung kerjakan dan buka PR yang terhubung ke issue (tulis 'Fixes #<nomor>' atau rujukan eksplisit seperti PR #1869).",
+    "Sertakan reproduksi dan test regresi di body PR seperti pola pemenang: venkatsammm melaporkan repro Docker dengan durasi/gap terukur, nemo-crypto menyebut test yang gagal sebelum patch dan lolos sesudahnya; PR tanpa bukti berisiko tertinggal seperti #1210.",
+    "Harapkan harry0703 sebagai satu-satunya merger sekaligus penutup: merge PR tidak otomatis menutup issue saat itu juga, dan penutupan bisa datang berminggu-minggu kemudian dalam sweep batch, jadi pastikan body PR merujuk nomor issue dengan jelas.",
+    "Beri detail lingkungan (OS, versi Python, layanan TTS/model) di issue/PR: harry0703 berulang kali membalas tidak bisa mereproduksi dan meminta data itu sebelum menutup issue sebagai not_planned.",
+    "Jika membuka issue sendiri lalu memperbaikinya (jalur reporter-fix nurlanmnn/nemo-crypto), kaitkan PR-nya secara eksplisit ke issue tersebut; jalur ini terbukti merged berulang di sampel, berlawanan dengan PR senyap orang lain yang bisa tersisih PR pengganti."
+  ],
+  "caveats": [
+    "Sampel fallback: union labelled beginner=0 dari 9 label (label 'good first issue'/'help wanted' ada di repo tetapi 0 issue open/closed), sehingga 20 closed overall terbaru dipakai dan confidence diturunkan; temuan belum tentu berlaku untuk issue berlabel beginner di masa depan.",
+    "Sampel skew ke penutupan sweep batch harry0703 pada 2026-11-04 s.d. 2026-12-07 (termasuk issue lama yang ditutup sekaligus, mis. #1157, #1205, #1280), bukan kohort newcomer segar; rasio completed/not_planned tidak boleh dibaca sebagai tingkat keberhasilan.",
+    "Tidak ada komentar klaim eksternal yang dapat diverifikasi di 20 thread, sehingga successful_claims hanya berisi dua PR-first senyap dengan kutipan dari body PR (ditandai di narrative/outcome) dan enam reporter-fix (nurlanmnn, nemo-crypto) sengaja dikeluarkan dari daftar itu meski PR mereka merged.",
+    "Status core disimpulkan secara perilaku dari author_association (harry0703=OWNER) dan merged_by/closer; tidak ada self-merge eksternal yang dihitung, dan PR asing yang ter-cross-reference lintas issue (mis. #1880 pada #1855/#1871) tidak dipakai sebagai bukti penyelesaian issue tersebut.",
+    "Cross-reference PR #1880 yang muncul pada beberapa issue tidak terkait substansi issue sampel dan diabaikan; PR #1721 (untuk #1711) dan #1349 (untuk #1337) merged tetapi issue terkait ditutup not_planned terpisah, sehingga tidak diklasifikasikan sebagai keberhasilan penuh maupun kegagalan PR."
+  ]
+}

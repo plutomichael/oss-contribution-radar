@@ -1,0 +1,60 @@
+{
+  "version": 4,
+  "repo": "colbymchenry/codegraph",
+  "sample_scope": "Search API per label (closed, sort updated desc, per_page 30, pacing 2.2s + retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union labelled closed = 0 (<8), meskipun label 'good first issue' dan 'help wanted' ada di daftar label repo. Fallback: 20 closed issue terbaru overall (total closed 944 saat pencarian). Urutan sampel berdasarkan updated_at desc: [200, 3593, 3408, 3286, 3335, 3407, 3501, 3495, 3470, 3498, 3489, 3505, 3473, 3484, 3483, 3502, 3436, 3527, 3494, 3422]. Closed_at sampel 2026-06-02 sampai 2026-12-02 (mayoritas batch 2026-11-29/30). Per issue dibaca: semua komentar (paginate per_page=100), timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees kini, dan setiap PR cross-referenced di repo ini (author, merged, merged_by, title/body, state).",
+  "sampled_issue_numbers": [
+    200,
+    3593,
+    3408,
+    3286,
+    3335,
+    3407,
+    3501,
+    3495,
+    3470,
+    3498,
+    3489,
+    3505,
+    3473,
+    3484,
+    3483,
+    3502,
+    3436,
+    3527,
+    3494,
+    3422
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di 20 issue ini bukan claim lalu assign, melainkan jalur langsung tanpa reservasi: tidak ada satu pun peristiwa ASSIGNED/UNASSIGNED di timeline sampel dan semua assignees kosong saat dibaca, termasuk issue yang punya PR eksternal. Klaim verbal hampir tidak muncul; satu-satunya niat kerja yang eksplisit adalah sachinnadgouda di #3422 yang mengumumkan perbaikan lokal dan janji membuka PR, tetapi PR-nya #3427 tidak pernah di-merge dan perbaikan yang di-merge adalah PR milik owner colbymchenry #3524, yang kemudian menutup #3422 sambil berterima kasih kepadanya. Pola yang sama berulang secara diam-diam: PR eksternal tanpa komentar klaim — danusha2345 #3412 untuk #3408, flipcyde101 #3421 untuk #3335 serta #3441 bersama zhangkom #3457 untuk #3436, zhangkom #3480 untuk #3470 dan #3479 untuk #3473, maxmilian #3487 untuk #3483, saime428 #3510 untuk #3495 — semuanya berstatus tidak di-merge, sementara owner menerbitkan serangkaian PR miliknya sendiri (misalnya #3530-#3540 pada 2026-11-29) yang di-merge oleh dirinya sendiri lalu menutup issue-issue itu dalam hitungan menit pada malam yang sama. Dengan kata lain gerbang sebenarnya bukan siapa yang mengklaim lebih dulu, melainkan owner yang mengambil alih dan mengimplementasikan sendiri; PR eksternal yang sudah terbuka pun dapat tertinggal tanpa merge. Satu-satunya PR eksternal yang benar-benar di-merge di sampel adalah #3496 milik jonjomckay untuk #3494, tetapi jonjomckay adalah pelapor issue itu sendiri (reporter-fix), di-merge oleh owner, dan tanpa komentar klaim di issue — karena itu tidak dihitung sebagai successful claim eksternal. Sisanya ditutup owner setelah diagnosis panjang dengan pelapor (misalnya #3286 dan #3501, di mana pelapor hanya menguji ulang) atau dilipat ke tracker lain (#200 ke #648), dan #3593 bahkan ditutup oleh pelapornya sendiri tanpa komentar atau PR sama sekali. Hasilnya: successful_claims kosong secara jujur, bukan karena tidak ada kontribusi eksternal, melainkan karena tidak ada rantai claim-kontributor-eksternal menuju PR-nya sendiri yang di-merge di sampel ini.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang teramati di sampel: tidak ada komentar 'saya kerjakan' yang diikuti assign, dan tidak ada peristiwa ASSIGNED di 20 timeline. Satu-satunya pernyataan niat kerja adalah sachinnadgouda di #3422 ('I have a local fix... I’ll open a PR with regression coverage'), dan itu pun tidak menghasilkan assign maupun merge atas PR-nya. Kontributor eksternal lain (danusha2345, flipcyde101, zhangkom, maxmilian, saime428) membuka PR tanpa komentar klaim sama sekali — silent PR, bukan klaim.",
+    "assign": "Tidak ada assign di jalur sampel. Semua issue ber-assignees kosong dan timeline tidak menunjukkan event assigned/unassigned oleh bot maupun manusia, termasuk untuk issue dengan PR eksternal terbuka dan issue reporter-fix #3494. Jadi tidak ada assigner bot, tidak ada penolakan assign eksplisit, dan tidak ada deadline/unassign — tahap assign praktis tidak ada; siapa pun dapat membuka PR kapan saja tanpa reservasi.",
+    "pr": "PR adalah satu-satunya jalur, tetapi merge bukan first-PR-wins. Pada 2026-11-29 owner colbymchenry menutup belasan issue dalam batch menit-an dengan PR miliknya sendiri yang author==mergedBy (misalnya #3531 untuk #3436/#3502, #3533 untuk #3473, #3535 untuk #3489, #3536 untuk #3498, #3537 untuk #3470, #3538 untuk #3495, #3539 untuk #3483, #3540 untuk #3501) — core self-merge yang dikecualikan dari klaim sukses. PR eksternal yang mendahului batch itu (#3412, #3421, #3441, #3457, #3479, #3480, #3487, #3510, dan #3427 milik sachinnadgouda) semuanya tetap unmerged dan tersuperseded oleh versi owner, kadang dengan judul yang sangat mirip (maxmilian #3487 'fix(rust): a chain from an outside type's value...' menjadi owner #3539). Satu-satunya pengecualian adalah reporter-fix jonjomckay #3496 untuk #3494 yang di-merge owner.",
+    "close": "Penutup nyaris selalu owner colbymchenry, sering detik setelah PR miliknya di-merge atau commit referencenya tercatat (misalnya batch 2026-11-29 pukul 19:24-19:30 UTC menutup #3505, #3489, #3498, #3470, #3495, #3436, #3502, #3527, #3484, #3483). 'Closed' karena itu umumnya berarti diperbaiki owner atau dilipat, bukan selalu PR eksternal yang menang: #200 ditutup owner dengan diarahkan ke tracker #648, #3407 ditutup setelah serangkaian PR/docs owner dan pesan 'If I don't get a response in 2 days I am closing this issue as resolved', dan #3593 ditutup pelapornya sendiri (itzbbbbas) tanpa komentar/PR sehingga cara selesai tidak terverifikasi dari thread. Tidak ditemukan bot stale-sweep di sampel ini."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "sachinnadgouda",
+      "quote": "I have a local fix for all three cases: s.area() now links to Shape.area even when another type also has an area() method.",
+      "issue_number": 3422,
+      "issue_url": "https://github.com/colbymchenry/codegraph/issues/3422",
+      "outcome": "PR miliknya #3427 (fix(ts): resolve calls on locals initialized by instance methods) tidak di-merge; perbaikan di-merge owner sebagai #3524 (fix(resolution): four TypeScript and JavaScript receiver-typing fixes) dan owner menutup #3422 sambil berterima kasih kepada sachinnadgouda. Superseded oleh core, bukan merge PR-nya sendiri."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu klaim/assign: di repo ini tidak ada reservasi issue yang teramati — langsung kerjakan dan buka PR yang menautkan issue-nya (pola PR eksternal #3412, #3479, #3480, #3510 semuanya masuk tanpa komentar klaim), dengan sadar bahwa PR terbuka tidak mengunci issue.",
+    "Sertakan reproducer minimal yang dapat dijalankan ulang beserta versi/output yang relevan (pola pelapor yang ditanggapi owner secara substantif: shenyiheyi di #3286 dengan metrik worker/SQL per versi, jerryskyr di #3501 dengan file persis dan timer per tahap) — tetapi sadari owner sering mengimplementasikan sendiri dari reproducer itu, jadi kirim juga patch-nya, bukan hanya laporan.",
+    "Untuk dukungan bahasa baru, jangan menumpuk komentar di issue bahasa lama seperti #200 (Fortran): owner mengarahkan ke tracker konsolidasi #648 dan menyebut workflow '/add-lang' serta cookbook di #97 sebagai jalur PR bahasa — ikuti itu dan beri sinyal di #648.",
+    "Antisipasi mode batch owner: belasan fix milik owner di-merge dan issue-nya ditutup dalam satu sesi (2026-11-29 19:24-19:30Z, PR #3530-#3540). PR eksternal yang sudah terbuka beberapa hari tetap bisa tertinggal unmerged dan tersuperseded (zhangkom #3479/#3480, maxmilian #3487) — buat PR sempit, tautkan issue secara eksplisit di judul/body seperti '#3483', dan sebutkan kasus regresi spesifik yang belum dicakup fix owner.",
+    "Jangan mengandalkan label beginner: label 'good first issue' dan 'help wanted' ada di repo tetapi pencarian closed per label mengembalikan 0 untuk semua label yang diuji, jadi tidak ada antrian beginner-labelled yang terverifikasi pada issue tertutup terbaru — pilih dari issue terbuka dan perlakukan label sebagai petunjuk lemah."
+  ],
+  "caveats": [
+    "Fallback wajib: union closed beginner-labelled = 0 (<8) untuk 9 label yang dicari, meskipun label 'good first issue' dan 'help wanted' terdaftar di repo; sampel adalah 20 closed overall terbaru (dari 944), bukan kohort beginner — confidence medium.",
+    "Skew waktu kuat: mayoritas sampel adalah batch penutupan owner pada 2026-11-29/30 (PR self-merge #3529-#3549), dan #200 ditutup 2026-06-02 tetapi updated_at-nya Desember karena komentar dukungan bahasa setelah tutup — urutan updated desc bukan kohort segar.",
+    "Core self-merge (author==merged_by, keduanya colbymchenry/OWNER) dikecualikan dari successful_claims sesuai aturan; status core dibaca dari author_association OWNER dan perilaku merge/close berulang, bukan dari daftar collaborator terpisah.",
+    "Reporter-fix #3496 jonjomckay untuk #3494 (author PR == pelapor issue, di-merge owner, tanpa komentar klaim) dicatat di narasi tetapi tidak dihitung sebagai successful external claim; silent PR eksternal unmerged lain (danusha2345, flipcyde101, zhangkom, maxmilian, saime428) tidak dimasukkan sebagai failed_claims karena tidak ada quote klaim verbatim dari komentar mereka di issue — kegagalannya didokumentasikan di narasi/how_take.",
+    "Referensi lintas-repo/fork (misalnya PR UntaDotMy/codegraphV #104/#119/#128/#143/#169 yang muncul di timeline #3408/#3498/#3484/#3483/#3473) dikeluarkan dari bukti PR repo ini.",
+    "#3593 memiliki 0 komentar dan 0 PR cross-referenced serta ditutup oleh pelapornya sendiri; alasan penutupan tidak dapat diverifikasi dari thread yang dibaca. PR yang hanya disinggung di komentar tanpa cross-reference tetap diperiksa lewat daftar PR cross-referenced repo ini; tidak ditemukan PR eksternal ter-merge selain reporter-fix tersebut."
+  ]
+}

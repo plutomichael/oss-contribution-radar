@@ -1,0 +1,100 @@
+{
+  "version": 4,
+  "repo": "nvbn/thefuck",
+  "sample_scope": "Search API per-label (repo:nvbn/thefuck is:issue is:closed, sort updated desc, pace 2.2s, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=tidak terverifikasi andal (403 berulang saat pencarian awal dan retry paced; dicatat sebagai null, bukan 0 pasti), starter=0, help wanted=13. Union berlabel=13 (>=8, jadi tanpa fallback ke closed overall); sampel = seluruh 13 itu, diurut updated desc: 1036 (2025-10-25), 1259 (2023-02-20), 1261 (2022-05-29), 994 (2021-07-29), 1123 (2021-06-30), 1066 (2021-04-16), 1074 (2021-02-11), 1096 (2020-10-01), 965 (2020-06-16), 912 (2019-06-26), 832 (2018-10-09), 715 (2018-01-02), 346 (2017-03-13). Dibaca per issue: semua komentar (1-32 per issue), timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees saat ini, dan detail semua PR cross-referenced maupun yang hanya disebut di komentar (terverifikasi html_url di repo ini; PR asing seperti codyduong/hitokage#71 dan Comp-490-TR-Afternoon-Group-Four/thefuck#10 dikecualikan).",
+  "sampled_issue_numbers": [
+    1036,
+    1259,
+    1261,
+    994,
+    1123,
+    1066,
+    1074,
+    1096,
+    965,
+    912,
+    832,
+    715,
+    346
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominannya di nvbn/thefuck adalah PR-first tanpa assignment: dari 13 issue sampel, hanya satu yang pernah menugaskan kontributor eksternal (dvjn di #1096), sisanya tidak ada ASSIGNED sama sekali, bahkan ketika seseorang sudah berkomentar mengklaim. Klaim itu sendiri opsional dan tidak mengikat — berbentuk komentar sopan seperti \"I'm on it.\" lalu langsung PR, atau tidak ada klaim sama sekali. Bukti paling jelas: stuartleeks (PR #1165 ke #1036), KiaraGrouwstra (PR #922 ke #912), manikantanallagatla (PR #844 ke #832), dan shawnmcgraw (PR #976 disebut di #965) semuanya menang sebagai silent PR winner tanpa komentar klaim sebelumnya, sehingga tidak dihitung sebagai successful_claims. Sebaliknya klaim yang benar-benar ada bisa gagal total: Surya97 mengklaim #994 dan disambut scorphus, lalu 21 bulan kemudian scorphus sendiri yang mengerjakan dan menerbitkan PR #1214 yang ia merge sendiri; spotted-cat mengklaim #1261 dengan dorongan reporter ryleu, tetapi tidak ada PR dalam thread dan issue ditutup scorphus dengan commit langsung; cjoshmartin (\"I could fix this\") mendahului aditig secara komentar di #1066, namun PR #1111 milik aditig-lah yang di-merge nvbn; dan sobelek yang mengklaim #832 kalah balapan dari PR #844 sehingga PR #847 miliknya ditutup tidak di-merge pada menit yang sama. Balapan PR adalah gerbang nyata repo ini: di #965 PR cross-referenced kain88-de (#978) ditutup unmerged sehari setelah dibuat sementara PR lain (#976) yang hanya disebut scorphus di komentar yang di-merge nvbn. Tahap merge juga lambat dan digerakkan maintainer: dvjn membuka PR #1135 untuk #1123 pada 2020-10-01 tetapi baru di-merge scorphus sembilan bulan kemudian, dan PR #1100 untuk #1074 menunggu sekitar delapan bulan sebelum di-merge scorphus. Penutupan issue tidak konsisten: kadang detik yang sama dengan merge (PR #1165, #1100, #844), kadang berbulan-bulan sesudahnya secara manual (issue #1096 baru ditutup scorphus tiga bulan setelah PR #1097 di-merge, setelah dvjn sendiri mengingatkan), dan di #1259 reporter menutup issue dengan menyatakan selesai padahal kedua PR yang dikutip (#1266, #1293) berstatus closed tanpa merge. Dua issue lain murni kerja core: #715 ditutup josephfrazier menunjuk commit langsung nvbn, dan #994 berakhir sebagai core self-merge. Tidak ada bot assignment, bot stale, atau deadline unassign yang terlihat di sampel; satu-satunya gate yang terbukti adalah kecepatan membuka PR yang bisa di-merge dan kesediaan maintainer (terutama scorphus, kadang nvbn) untuk menekan tombol merge.",
+  "how_take": {
+    "claim": "Klaim bersifat sukarela, komentar satu baris, dan tidak mengunci issue. Pola yang berhasil: dvjn menulis \"@scorphus I'm on it!\" di #1123 lalu membuka PR keesokan harinya; gkodosis menulis \"I can try to make a unique rule handling env installations\" di #1074 lalu PR-nya di-merge. Klaim tanpa PR lanjutan tidak melindungi: Surya97 (\"Hey, can I look into this issue?\" di #994) dan spotted-cat (\"Can I help with this one? I am new to FOSS.\" di #1261, didorong reporter) sama-sama tidak menghasilkan PR dalam thread.",
+    "assign": "Hampir tidak ada assignment. Dari 13 issue, timeline hanya menunjukkan ASSIGNED kepada eksternal sekali: scorphus menugaskan dvjn di #1096 pada menit yang sama dengan komentar \"I'm on it.\" dari dvjn. Di #994 scorphus bahkan menugaskan dirinya sendiri (2020-05-09) enam bulan setelah Surya97 mengklaim. Tidak terlihat bot /assign, deadline, atau unassign karena tidak ada yang di-assign. Mengklaim tidak menghasilkan assignee.",
+    "pr": "PR adalah mekanisme sebenarnya dan ini balapan first-merged-wins. Pada #832 PR sobelek (#847) ditutup unmerged dua menit setelah PR saingannya (#844, manikantanallagatla yang diam) di-merge nvbn. Pada #965 PR kain88-de (#978) ditutup unmerged, sementara fix yang menang adalah PR #976 yang hanya disebut scorphus (\"Fix on its way in #976\"). PR yang menang pun bisa menunggu lama sebelum di-merge: #1135 menunggu ~9 bulan, #1100 ~8 bulan; merge dilakukan scorphus atau nvbn, bukan penjaga otomatis. Silent PR winner adalah hal biasa (#1165, #922, #844, #976).",
+    "close": "Penutupan oleh manusia, sering berbarengan dengan merge: PR #1165 di-merge scorphus dan #1036 ditutup detik yang sama; hal sama pada #1074/#1100, #1123/#1135, #832/#844. Tapi tidak selalu: #1066 baru ditutup scorphus sembilan bulan setelah PR #1111 di-merge (\"Casks installation are now part of `brew install`.\"), dan #1096 baru ditutup tiga bulan setelah merge oleh scorphus setelah dvjn bertanya. \"Closed\" bukan selalu berarti resolved di sampel ini: reporter menutup #1259 mengklaim PR #1266 dan #1293 menyelesaikan, padahal keduanya closed-unmerged; #715 ditutup josephfrazier (core) menunjuk commit langsung nvbn tanpa PR."
+  },
+  "successful_claims": [
+    {
+      "author_login": "dvjn",
+      "quote": "@scorphus I'm on it!",
+      "issue_number": 1123,
+      "issue_url": "https://github.com/nvbn/thefuck/issues/1123",
+      "pr_number": 1135,
+      "pr_url": "https://github.com/nvbn/thefuck/pull/1135"
+    },
+    {
+      "author_login": "gkodosis",
+      "quote": "I can try to make a unique rule handling env installations",
+      "issue_number": 1074,
+      "issue_url": "https://github.com/nvbn/thefuck/issues/1074",
+      "pr_number": 1100,
+      "pr_url": "https://github.com/nvbn/thefuck/pull/1100"
+    },
+    {
+      "author_login": "dvjn",
+      "quote": "I'm on it.",
+      "issue_number": 1096,
+      "issue_url": "https://github.com/nvbn/thefuck/issues/1096",
+      "pr_number": 1097,
+      "pr_url": "https://github.com/nvbn/thefuck/pull/1097"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "spotted-cat",
+      "quote": "Can I help with this one? I am new to FOSS.",
+      "issue_number": 1261,
+      "issue_url": "https://github.com/nvbn/thefuck/issues/1261",
+      "outcome": "Didorong reporter ryleu untuk berkontribusi, tetapi tidak ada PR dalam thread; issue akhirnya ditutup scorphus pada 2022-05-29 dengan commit langsung core, tanpa PR dari pengklaim."
+    },
+    {
+      "author_login": "Surya97",
+      "quote": "Hey, can I look into this issue?",
+      "issue_number": 994,
+      "issue_url": "https://github.com/nvbn/thefuck/issues/994",
+      "outcome": "Disambut baik scorphus (\"you are more than welcome!\"), tetapi tidak pernah di-assign dan tidak menghasilkan PR; scorphus menugaskan dirinya sendiri pada 2020-05-09 dan menyelesaikan lewat PR #1214 yang di-merge sendiri (core self-merge, dikecualikan dari sukses eksternal)."
+    },
+    {
+      "author_login": "cjoshmartin",
+      "quote": "I could fix this",
+      "issue_number": 1066,
+      "issue_url": "https://github.com/nvbn/thefuck/issues/1066",
+      "outcome": "Dipersilakan scorphus (\"please go ahead!\"), tetapi yang menang adalah aditig lewat PR #1111 yang di-merge nvbn; tidak ada PR dari cjoshmartin dalam thread. Issue baru ditutup scorphus sembilan bulan kemudian."
+    },
+    {
+      "author_login": "sobelek",
+      "quote": "If no one is doing so I will do run some tests and put PR later.",
+      "issue_number": 832,
+      "issue_url": "https://github.com/nvbn/thefuck/issues/832",
+      "outcome": "Kalah balapan PR: PR #847 miliknya ditutup tanpa merge pada 2018-10-09, menit yang sama ketika PR saingan #844 (manikantanallagatla, silent) di-merge nvbn dan menutup issue."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: di sampel ini assignment kepada eksternal hanya terjadi sekali (dvjn di #1096). Tulis komentar klaim singkat yang menyebut @scorphus, maintainer dominan di hampir semua thread sampel (penilai, penge-merge, dan penutup utama), lalu langsung buka PR di hari yang sama — klaim yang dibiarkan menggantung tanpa PR berulang kali diambil alih core (#1261 spotted-cat, #994 Surya97).",
+    "Perlakukan issue help wanted sebagai balapan PR first-merged-wins, bukan reservasi: di #832 dan #965 PR yang kalah ditutup unmerged pada hari yang sama dengan merge pemenang. Buka PR sesegera mungkin setelah mengklaim, dan jangan berdiam dengan janji \"put PR later\" seperti sobelek.",
+    "Tautkan PR secara eksplisit ke issue di judul/body (pola pemenang: \"Fix #1123\", \"#{issue} ...\", atau tautan issue di body seperti PR #1100 dan #922) supaya cross-reference timeline terbentuk dan maintainer mudah menemukan pasangan issue-PR saat merge.",
+    "Ikuti petunjuk teknis maintainer di dalam thread sebelum menulis rule: scorphus pada #1261 menunjuk file thefuck/rules/sudo.py serta pola \"has to be run with superuser\" sebagai titik awal, dan dvjn di #1096 merevisi PR-nya mengikuti arahan scorphus agar rule output-independent dan berprioritas rendah; PR yang mengikuti arahan thread inilah yang di-merge.",
+    "Mengantisipasi antrean merge yang panjang dan close yang tertunda: PR pemenang di sampel menunggu 8-9 bulan untuk di-merge (#1100, #1135), dan issue #1096/#1066 baru ditutup manual berbulan-bulan setelah PR di-merge. Setelah PR di-merge, tanyakan maintainer untuk menutup issue bila belum tertutup otomatis, seperti yang dilakukan dvjn di #1096."
+  ],
+  "caveats": [
+    "Sampel sempit dan tua: hanya label 'help wanted' yang menghasilkan union (13 issue); seluruh label pemula lain (good first issue, beginner-friendly, beginner, easy, easy pickings, starter) kembali 0, dan first-timers-only tidak terverifikasi andal karena 403 berulang/paced-retry saat Search (dicatat sebagai belum terverifikasi, bukan diklaim pasti 0; retry terakhir mengembalikan total_count kosong/0 dalam kondisi rate-limit yang sama).",
+    "Skew updated-desc: created_at sampel membentang 2015-08-24 sampai 2022-01-10 dan updated_at sampai 2025-10-25 karena komentar necrobump (#1036 masih dikomentari 2025), jadi sampel ini bukan kohort kontributor baru terkini; praktik repo saat ini dapat berbeda.",
+    "Status core (nvbn OWNER; scorphus dan josephfrazier COLLABORATOR) diambil dari author_association pada komentar/PR dan pola merger/closer yang terlihat; daftar collaborator resmi tidak diambil terpisah. PR #1214 (author=merged_by=scorphus di #994) dikecualikan sebagai core self-merge.",
+    "Silent PR winners (stuartleeks #1165, KiaraGrouwstra #922, manikantanallagatla #844, shawnmcgraw #976, aditig #1111) tidak dimasukkan ke successful_claims karena tidak ada komentar klaim dari mereka di issue; kegagalan mereka juga tidak ada. Mereka hanya dicatat di narasi.",
+    "Di #1259 reporter menyatakan selesai dengan mengutip PR #1266 dan #1293, tetapi keduanya berstatus closed merged=false menurut API — kemungkinan cherry-pick/manual tidak dapat dibuktikan dari data thread yang diambil, jadi tidak dihitung sebagai sukses eksternal.",
+    "Cross-reference asing dikecualikan: PR/issue dari repo lain (codyduong/hitokage#71 yang menaut ke #832, Comp-490-TR-Afternoon-Group-Four/thefuck#10 di #1066, PR #1393 yang masih open menaut ke #912 tiga tahun kemudian).",
+    "Tidak ditemukan bot assignment, bot stale-closer, atau unassign di timeline 13 issue ini; kesimpulan 'tidak ada assignment' terbatas pada sampel help-wanted ini dan tidak menggeneralisasi ke seluruh history repo."
+  ]
+}

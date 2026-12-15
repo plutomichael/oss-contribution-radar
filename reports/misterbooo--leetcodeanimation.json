@@ -1,0 +1,68 @@
+{
+  "version": 4,
+  "repo": "MisterBooo/LeetCodeAnimation",
+  "sample_scope": "Search API per-label (closed, updated desc, 2.2s pacing, 403 retry): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0 (rechecked after initial Search rate-limit exhausted retries), easy pickings=0, first-timers-only=0, starter=0, help wanted=0. Union labelled closed = 0 (<8), so fallback to newest 20 closed overall via issues endpoint (state=closed sort=updated desc, PRs excluded) after Search overall also rate-limited; sampled #151,#105,#124,#1,#120,#118,#119,#115,#116,#111,#103,#96,#68,#46,#42,#45,#44,#43,#41,#40 (created 2018-12-09 to 2025-06-22, closed to 2025-12-31). For each: issue body, all comments, full timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED), current assignees, and every cross-referenced PR fetched (none in this sample). Repo labels on GitHub are bug/duplicate/enhancement/good first issue/help wanted/invalid/question/wontfix, but no sampled closed issue carried any label.",
+  "sampled_issue_numbers": [
+    151,
+    105,
+    124,
+    1,
+    120,
+    118,
+    119,
+    115,
+    116,
+    111,
+    103,
+    96,
+    68,
+    46,
+    42,
+    45,
+    44,
+    43,
+    41,
+    40
+  ],
+  "confidence": "low",
+  "narrative": "Sampel 20 issue tertutup terbaru (fallback karena tidak ada issue tertutup berlabel pemula) tidak menunjukkan alur claim-assign-PR sama sekali: nol ASSIGNED/UNASSIGNED, nol assignee, dan nol PR cross-referenced di timeline mana pun. Isinya hampir semua pertanyaan berulang 'animasi dibuat pakai apa' (#1, #45, #46, #68, #103, #105), laporan situs mati (#115,#118), bug kecil yang dijawab satu baris oleh pemilik (#40 'tmp.next = tmp 这里写错了 tmp = tmp.next', #42 '并不会'), spam rekrutmen #43 yang langsung ditutup pemilik, dan #151 yang komentarnya berupa ucapan terima-kasih email yang terduplikasi pada 2025-12-31 lalu ditutup pelapornya sendiri. Penutupan datang dari pemilik MisterBooo (association OWNER) bersamaan dengan jawabannya, atau dari pelapor sendiri dalam menit yang sama (#124,#44,#103,#111) — artinya 'closed' di sini bukan bukti fix/PR merge. Satu-satunya undangan kontribusi adalah komentar informal pemilik di #1: '做完之后你可以pull request，或者加我微信我添加上去也行：）' (setelah selesai buat, kamu bisa pull request, atau tambah WeChat saya supaya saya tambahkan), tanpa penugasan, tanpa label, tanpa tenggat. Dua niat kontribusi di thread #1 yang sama (OctopusLian dan yo1995) tidak pernah menghasilkan PR di sampel. Issue #116 bahkan menyarankan 'saran menambahkan cara berkontribusi' dan ditutup pelapornya sendiri tanpa tindakan pemilik yang tercatat.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim dalam sampel. Tidak ada komentar '/assign', tidak ada klaim terstruktur, dan tidak ada ASSIGNED event di 20 issue. Satu-satunya sinyal niat adalah komentar fork informal di #1 dari OctopusLian ('已fork，我后面也尝试做几个试试。^_^') dan yo1995 ('Mark一下，有空帮忙添加几个动画 😄'), keduanya tanpa PR lanjutan. Pemilik menanggapi dengan undangan santai pull request/WeChat, bukan assign.",
+    "assign": "Tidak ada assignment sama sekali dalam sampel: semua 20 issue assignees kosong dan timeline tidak menunjukkan ASSIGNED/UNASSIGNED. Tidak ditemukan bot assigner maupun penolakan assign eksplisit; assignment memang bukan bagian dari alur repo ini menurut bukti yang ada.",
+    "pr": "Tidak ada PR cross-referenced pada issue mana pun dalam sampel, jadi gerbang merge tidak dapat diverifikasi dari jalur issue→PR. Bukti satu-satunya tentang PR adalah undangan pemilik di #1: '做完之后你可以pull request，或者加我微信我添加上去也行：）' — PR sukarela (atau jalur informal WeChat untuk ditambahkan pemilik), bukan PR dari assignee. Cross-reference yang ada di #1/#45/#46 semuanya issue→issue (pertanyaan duplikat), bukan PR.",
+    "close": "Penutupan oleh pemilik MisterBooo atau oleh pelapor sendiri. Pemilik kerap menutup pada detik yang sama dengan jawabannya (#68, #115, #118, #40, #42, #45) atau tanpa komentar (#96, #119, #43 spam rekrutmen Alibaba). Pelapor menutup sendiri dalam hitungan menit (#124 6 menit, #44 8 menit, #103 2 menit, #111, #120, #116, #151). Tidak ada bot stale/closure massal yang terlihat; 'closed' berarti dijawab/diabaikan/ditarik pelapor, bukan ter-resolve oleh PR."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "OctopusLian",
+      "quote": "已fork，我后面也尝试做几个试试。^_^",
+      "issue_number": 1,
+      "issue_url": "https://github.com/MisterBooo/LeetCodeAnimation/issues/1",
+      "outcome": "Niat kontribusi dinyatakan di #1 (sudah fork, akan mencoba membuat beberapa); pemilik mengundang PR/WeChat, tetapi tidak ada ASSIGNED event dan tidak ada PR cross-referenced dari OctopusLian di timeline sampel. Issue ditutup pemilik 2018-12-11 tanpa PR terkait."
+    },
+    {
+      "author_login": "yo1995",
+      "quote": "Mark一下，有空帮忙添加几个动画 😄",
+      "issue_number": 1,
+      "issue_url": "https://github.com/MisterBooo/LeetCodeAnimation/issues/1",
+      "outcome": "Niat membantu menambah animasi dinyatakan di #1; komentar editnya sendiri mengakui belum berkontribusi ('直到找到工作也没贡献'). Tidak ada assign, tidak ada PR cross-referenced di sampel; dicatat sebagai niat tanpa jalur claim→PR, bukan claim formal yang gagal."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu label beginner/assign: di sampel nol issue tertutup berlabel good first issue/help wanted dan nol ASSIGNED event — buka issue spesifik dan kerjakan tanpa claim formal.",
+    "Sebelum bertanya tentang alat animasi, baca #1 (dan rantai duplikatnya #45/#46/#68/#103/#105): pertanyaan yang sama dijawab berulang oleh pemilik ('使用PPT一帧一帧做的', '以前是 PPT，现在是 Keynote') dan dibanjiri duplikat karena tidak mencari dulu.",
+    "Untuk berkontribusi animasi, ikuti undangan informal pemilik di #1 ('做完之后你可以pull request，或者加我微信我添加上去也行：）'): fork, buat animasinya, lalu kirim pull request atau hubungi pemilik via WeChat untuk ditambahkan — tidak ada mekanisme lain yang terbukti di sampel.",
+    "Tulis laporan bug secara konkret dengan contoh kode seperti #124/#42/#40; pemilik hanya menjawab singkat (mis. '并不会', 'tmp.next = tmp 这里写错了 tmp = tmp.next') lalu menutup, jadi laporan samar tidak akan menghasilkan tindak lanjut atau assign.",
+    "Periksa sendiri status sesudahnya: banyak issue ditutup pelapor sendiri dalam menit yang sama (#124,#44,#103) atau pemilik tanpa PR, jadi jangan anggap 'closed' berarti sudah diperbaiki — verifikasi di repo/kontennya sebelum mengandalkan fix."
+  ],
+  "caveats": [
+    "Confidence low: union berlabel pemula tertutup = 0, sehingga sampel fallback 20 issue tertutup terbaru secara keseluruhan; sampel ini didominasi pertanyaan/spam lama, bukan kohort kontributor pemula.",
+    "Search API sempat kena secondary rate limit (403) saat label 'easy' dan query fallback overall; retry paced 2.2s dengan backoff dilakukan, lalu 'easy', 'help wanted', dan 'good first issue' (open dan closed) diverifikasi ulang = 0. Label lain yang 0 sebelum rate limit tidak diverifikasi ulang satu per satu, tetapi label repo yang ada hanya good first issue/help wanted di antara daftar yang dicari.",
+    "Urutan updated desc mencondongkan sampel lama: mayoritas issue dibuat 2018–2021 dengan bump komentar sporadis; repo tampak sangat tidak aktif, jadi pola ini bisa jadi tidak mencerminkan praktik maintainer saat ini (tidak ada aktivitas issue yang cukup baru selain #151).",
+    "Issue #151 anomali: komentar terima-kasih email yang sama muncul dua kali (2025-06-22 dan terduplikasi 2025-12-31 menjelang penutupan oleh pelapor), tanpa tanggapan pemilik — diperlakukan sebagai noise, bukan bukti alur kontribusi.",
+    "Status core disimpulkan secara perilaku dari author_association OWNER untuk MisterBooo pada komentar sampel; endpoint collaborators tidak dipakai.",
+    "Tidak ada PR cross-referenced dalam sampel, sehingga jalur PR→merge sepenuhnya tidak terverifikasi dari sisi issue; 'failed_claims' diisi niat informal di #1 yang tidak pernah menjadi PR, bukan klaim formal yang ditolak.",
+    "Label timing tidak dapat dianalisis karena tidak ada issue sampel berlabel sama sekali."
+  ]
+}

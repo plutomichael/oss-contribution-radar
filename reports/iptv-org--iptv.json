@@ -1,0 +1,30 @@
+{
+  "version": 4,
+  "repo": "iptv-org/iptv",
+  "sample_scope": "Search API per label is:issue is:closed sorted updated desc, paced 2.2s with 403 retries: good first issue=0, good-first-issue=0, beginner-friendly=0 (initially exhausted 403 retries, confirmed 0 on paced retry), beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union=0 (<8) so fallback to newest 20 closed overall. Sampled #62178,#62176,#62127,#62130,#62126,#62170,#62153,#62169,#62164,#62166,#62163,#62161,#62162,#62160,#62159,#62157,#62158,#62154,#62156,#62155 (created 2026-12-14 to 2026-12-15). Per issue read all comments, timeline (ASSIGNED/CLOSED/CROSS_REFERENCED/referenced), assignees, and cross-referenced PR details; no cross-referenced PRs existed in this sample.",
+  "sampled_issue_numbers": [62178, 62176, 62127, 62130, 62126, 62170, 62153, 62169, 62164, 62166, 62163, 62161, 62162, 62160, 62159, 62157, 62158, 62154, 62156, 62155],
+  "confidence": "medium",
+  "narrative": "Pola dominannya bukan claim melainkan pengajuan stream lewat issue form: tidak ada satu pun dari 20 issue sampel yang punya assignee, komentar klaim, atau PR yang me-resolve; semuanya adalah permintaan streams:add/streams:edit dengan Stream ID, Stream URL, status 24/7, geo-blocked, quality, user-agent/referrer. iptv-bot[bot] langsung memvalidasi dan memberi label check:passed atau check:failed, lalu core (Pecaquito pada pola label approved/rejected di sampel) menyetujui atau menolak, dan iptv-bot menutup batch yang approved sebagai completed (15 issue) sedangkan 5 issue ditutup not_planned oleh sanadeihu/Pecaquito/RoqueDJ. Pelapor luar hanya 5 dari 20: vallenuevo pada #62169 berhasil sampai completed tanpa PR dan tanpa klaim, sementara cihatbek2 (#62178), kariimiikariimii500-debug (#62176), gabrielsosadiciembre16-web (#62170), dan gc2400 (#62153) gagal di gerbang bot/core karena URL tidak valid atau duplikat; 15 sisanya dilaporkan COLLABORATOR RoqueDJ (13) dan sanadeihu (2), jadi sampel ini didominasi kerja core, bukan newcomer yang mengambil tugas kode. Event referenced sesudah penutupan adalah commit di fork timothybrush/iptv (commit yang sama untuk banyak issue), bukan PR di repo ini, sehingga tidak dihitung sebagai keberhasilan claim->PR.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim dalam sampel: tidak ditemukan komentar 'saya kerjakan' dari pihak luar. Kontribusi berbentuk issue form stream (Add/Edit) yang diisi pelapor; satu-satunya pelapor luar yang approved adalah vallenuevo pada #62169 (update URL resmi Valle Nuevo TV), dan itu adalah permintaan, bukan klaim untuk mengerjakan fix.",
+    "assign": "Tidak ada assignment sama sekali: assignees kosong dan tidak ada event ASSIGNED/UNASSIGNED pada 20 issue. Tidak ada bot assign, tidak ada penolakan assign eksplisit; issue dibiarkan tanpa assignee dari pembuatan sampai penutupan oleh bot/core.",
+    "pr": "Tidak ada PR cross-referenced di repo ini pada sampel; jalur penyelesaian yang terbukti adalah iptv-bot memberi check:passed/check:failed, core memberi approved/rejected:*, lalu bot menutup sebagai completed. Jangan membaca 'completed' sebagai PR merged: tidak ada PR yang bisa diverifikasi. Event referenced dari timothybrush adalah commit di fork lain sesudah close dan dikeluarkan sebagai bukti.",
+    "close": "Penutupan completed dilakukan iptv-bot[bot] secara batch (15 issue, mayoritas 2026-12-15T00:14Z) setelah label approved; penutupan not_planned dilakukan manusia core, yaitu sanadeihu, Pecaquito, dan RoqueDJ, untuk issue check:failed atau rejected:broken_link/rejected:invalid_stream_url/rejected:duplicate_link. Jadi close di sini paling sering berarti keputusan bot/core atas data stream, bukan merge PR oleh pengklaim."
+  },
+  "successful_claims": [],
+  "failed_claims": [],
+  "steps": [
+    "Gunakan issue form Add/Edit stream, bukan komentar klaim: isi Stream ID dalam format yang diminta form, Stream URL langsung yang bisa diputar, Live 24/7, Geo-blocked, Quality, serta HTTP User Agent/Referrer bila stream membutuhkannya.",
+    "Kirim hanya satu URL stream langsung per pengajuan; jangan menempel isi playlist utuh (#62176) atau URL halaman kategori iptv-org.github.io (#62178, #62170) karena iptv-bot akan memberi check:failed 'is invalid'.",
+    "Bersihkan duplikat dan masalah origin sebelum mengirim: URL yang sudah ada ditolak rejected:duplicate_link (#62153), link rusak/rusak-origin ditolak rejected:broken_link (#62126), dan komentar pada #62127/#62130 menunjukkan stream DRM adalah masalah yang dicatat dalam review.",
+    "Setelah iptv-bot memberi check:passed, tunggu keputusan core berupa label approved; hanya jalur approved yang ditutup iptv-bot sebagai completed seperti #62169, sedangkan check:failed/rejected ditutup not_planned oleh core.",
+    "Jangan membuka PR klaim untuk tugas stream ini dan jangan menunggu assignment: dalam sampel tidak ada assignee dan tidak ada PR resolver, jadi pekerjaan selesai lewat validasi bot dan persetujuan core, bukan lewat claim->assign->PR."
+  ],
+  "caveats": [
+    "Semua label beginner yang dicari berjumlah 0 untuk closed issue, sehingga sampel adalah fallback newest 20 closed overall dan bukan kohort 'good first issue'; generalisasi ke tugas kode pemula tidak didukung bukti ini.",
+    "Sampel sangat segar dan sempit: hanya dibuat 2026-12-14 sampai 2026-12-15, didominasi satu batch penutupan bot, dan 15 dari 20 pelapor adalah COLLABORATOR (RoqueDJ 13, sanadeihu 2) berdasarkan author_association.",
+    "Tidak ada claim, assignment, atau PR resolver di sampel, sehingga successful_claims dan failed_claims kosong secara jujur; kegagalan yang ada adalah request stream yang rejected/check:failed, bukan klaim yang gagal.",
+    "Event referenced timothybrush menunjuk commit ba2543b84b68d72e2d45375f1325b84d3154a543 di fork timothybrush/iptv setelah issue ditutup; nomor/commit lintas-repo itu dikeluarkan dari bukti PR.",
+    "Status core disimpulkan dari author_association COLLABORATOR dan perilaku melabeli/menutup (Pecaquito, RoqueDJ, sanadeihu, xykt-fix); endpoint collaborators tidak dipakai untuk memverifikasi keanggotaan secara terpisah."
+  ]
+}

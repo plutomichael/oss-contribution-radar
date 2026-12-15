@@ -1,0 +1,52 @@
+{
+  "version": 4,
+  "repo": "FortAwesome/Font-Awesome",
+  "sample_scope": "Search API per label (closed, updated desc, 2.2s pacing, 403 retry): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union=0 (confirmed against repo label list: none of these labels exists, no prefixed variants found). Fallback: newest 20 closed overall (19637 total). Sampled: [17823,17779,18915,21694,3111,4109,21688,15337,21516,21500,21657,21649,19705,21617,3691,20590,21553,21499,20585,20863], updated range 2026-07-07..2026-11-21 but created 2014..2026 (necrobump skew). Per issue read: all comments, ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED timeline, assignees, and cross-referenced PRs fetched individually.",
+  "sampled_issue_numbers": [17823, 17779, 18915, 21694, 3111, 4109, 21688, 15337, 21516, 21500, 21657, 21649, 19705, 21617, 3691, 20590, 21553, 21499, 20585, 20863],
+  "confidence": "low",
+  "narrative": "Pola dominan di 20 issue tertutup terakhir adalah maintainer-gated tanpa jalur claim eksternal: tidak ada satu pun rantai claim eksternal menuju PR sendiri yang digabung (merged) di sampel. Issue ikon/brand tidak bisa diambil lewat PR sama sekali — pada #15337 maintainer tagliala menegaskan 'at the moment it is not possible to submit PR including icons' ketika louisfacun bertanya cara berkontribusi SVG, dan sejak Desember 2025 permintaan brand ditutup massal oleh sensibleworld dengan label 'resubmit (discussions)' untuk dipindah ke GitHub Discussions (#18915, #15337). Assignment yang tercatat selalu antar-core: tagliala menugaskan sensibleworld, lalu sensibleworld melepas dan jabronus mengambil alih pada 1-4 Juni 2026 untuk beberapa issue (#21500, #21553, #21499, #20585), atau sensibleworld menugaskan dirinya sendiri (#4109, #3691). Dua klaim eksternal yang terbaca gagal: Rajojha-1 pada #21553 dijawab tagliala bahwa perbaikan harus di repo upstream dulu dan issue justru ditugaskan ke sensibleworld; debojyoti-dev pada #21688 membuka PR #21689 untuk LICENSE 4.x, tetapi tagliala menutup issue sebagai not_planned karena 4.x end-of-life dan PR-nya tetap terbuka tidak digabung. Penutupan umumnya oleh MEMBER di hari rilis (mis. jabronus menutup beberapa issue ikon dengan 'Revised in version 7.3' pada 7 Juli 2026, sensibleworld menutup #4109/#3691 saat ikon dirilis) atau penolakan/duplicate oleh maintainer, bukan oleh penggabungan PR kontributor luar.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang diakui. Komentar 'Can i work on it?' (Rajojha-1, #21553) dibalas maintainer dengan terima kasih lalu penolakan untuk jalur ini karena fix harus di upstream; klaim panjang debojyoti-dev (#21688) diikuti PR sendiri tetapi issue tetap ditutup not_planned. Untuk ikon, kontributor yang menawarkan SVG (#15337) diberi tahu PR berisi ikon tidak diterima saat ini.",
+    "assign": "Assign hanya oleh/untuk core (authorAssociation MEMBER). tagliala menugaskan sensibleworld (#21500, #21553, #21499, #20585, #20863) dan robmadole (#21649); sensibleworld menugaskan dirinya sendiri (#4109, #3691) dan sekali menugaskan jabronus (#20863, 2025-11-26). Terjadi rotasi core: sensibleworld tidak ditugaskan lagi pada 2026-06-01 dan jabronus ditugaskan 2026-06-04 pada beberapa issue. Pengklaim eksternal tidak pernah tercatat sebagai assignee.",
+    "pr": "Di sampel hanya satu PR dalam-repo dari non-core: PR #21689 (debojyoti-dev, #21688) berstatus open/merg=false setelah issue-nya ditutup not_planned — PR macet, bukan sukses. Referensi PR lain bersifat lintas-repo dan dikecualikan sebagai bukti (PR #21 di nagato1208.github.io pada #15337, PR #474 di sharu725/online-cv pada #15337, PR #748 di hugo-fixit/FixIt pada #21500; fetch PR #474 di repo ini adalah PR lama 2012 tak terkait). Issue ikon selesai lewat rilis internal core tanpa PR GitHub yang terlihat.",
+    "close": "Ditutup MEMBER: sensibleworld/jabronus pada rilis ('Revised in version 7.3', atau pengumuman ikon ditambahkan lalu closed berurutan detik), tagliala untuk duplicate/not_planned/produk tidak resmi (#19705, #21688), robmadole/alexpoiry untuk bug situs/tak terkait. Beberapa close adalah self-close reporter (#21694 oleh arcosangel206-crypto, #21617 oleh coliff, #17823 oleh pelapor sebagai duplicate) dan #3111 closed_at 2015 oleh actor kosong. Closed tidak selalu berarti resolved: #21688 not_planned, #18915/#15337 transisi ke Discussions, #20590 ditutup karena tidak terkait Font Awesome."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "debojyoti-dev",
+      "quote": "I’d like to take this issue up.",
+      "issue_number": 21688,
+      "issue_url": "https://github.com/FortAwesome/Font-Awesome/issues/21688",
+      "outcome": "Membuka PR #21689 sendiri, tetapi maintainer tagliala menutup issue sebagai not_planned (4.x end-of-life); PR tetap open dan tidak merged saat sampel dibaca."
+    },
+    {
+      "author_login": "Rajojha-1",
+      "quote": "Can i work on it?",
+      "issue_number": 21553,
+      "issue_url": "https://github.com/FortAwesome/Font-Awesome/issues/21553",
+      "outcome": "Ditolak untuk repo ini: tagliala menjawab fix harus ditangani di upstream repository sebelum masuk ke sini, lalu menugaskan sensibleworld (core), bukan pengklaim."
+    },
+    {
+      "author_login": "louisfacun",
+      "quote": "How do I contribute the svg?",
+      "issue_number": 15337,
+      "issue_url": "https://github.com/FortAwesome/Font-Awesome/issues/15337",
+      "outcome": "Kontribusi ikon lewat PR ditolak: tagliala menjawab saat ini tidak mungkin mengirim PR yang berisi ikon; issue brand kemudian ditutup massal ke Discussions."
+    }
+  ],
+  "steps": [
+    "Jangan ambil issue ikon/brand lewat PR: maintainer menyatakan PR berisi ikon tidak diterima (#15337), dan request brand kini dikelola di GitHub Discussions — buat diskusi/upvote di sana, bukan issue baru (pelajaran dari penutupan massal #18915/#15337 dengan label 'resubmit (discussions)').",
+    "Untuk bug ikon, tanyakan dulu jalur upstream-nya: klaim eksternal #21553 diarahkan ke upstream repo oleh tagliala, dan issue-nya tetap ditugaskan ke core — perbaikan ikon dikerjakan internal dan muncul lewat rilis (mis. 'Revised in version 7.3').",
+    "Komentar klaim saja tidak menghasilkan assignment untuk non-core: yang tercatat sebagai assignee selalu MEMBER (sensibleworld, jabronus, robmadole). Harapan realistis untuk kontributor luar adalah laporan bug yang lengkap, bukan pengerjaan kode di repo ini.",
+    "Hindari menyentuh lini end-of-life: PR untuk LICENSE 4.x (#21688/#21689) berakhir issue ditutup not_planned dan PR dibiarkan terbuka tak tergabung; targetkan hanya versi yang didukung seperti paket @fortawesome/* terbaru.",
+    "Patuhi template dan label 'waiting for feedback': issue tanpa template/test-case diminta dilengkapi dulu (#17823) dan issue situs tanpa repro yang bisa diikuti ditutup setelah maintainer tidak bisa mereplikasi (#21657)."
+  ],
+  "caveats": [
+    "Fallback penuh: kesembilan label pemula bernilai 0 dan tidak ada di daftar label repo (termasuk tidak ada varian berprefix seperti 'info: good first issue'), jadi sampel adalah 20 closed keseluruhan dan confidence rendah; dua label sempat 403 secondary-rate-limit dan menghasilkan 0 setelah retry berurutan.",
+    "Skew necrobump kuat: urutan updated desc didominasi issue 2014-2019 yang ter-update/tertutup 2026 (#3111, #4109, #3691, #15337, #18915), bukan kohort pemula segar; beberapa updated_at berasal dari komentar spam/self-link 2026 pada issue lama.",
+    "Cross-reference lintas-repo dikecualikan: PR #21 (nagato1208.github.io), PR #474 (sharu725/online-cv), PR #748 (hugo-fixit/FixIt) muncul di timeline tetapi bukan PR repo ini; PR #474 versi repo ini (2012) tidak terkait dengan #15337.",
+    "Status core disimpulkan dari authorAssociation MEMBER pada komentar/timeline; endpoint collaborators tidak dipakai. Rotasi assignee sensibleworld→jabronus pada Juni 2026 tampak seperti sapuan internal menuju rilis 7.3, bukan respons terhadap klaim eksternal.",
+    "Tidak ada bot-closure (stale/actions) yang terbaca di 20 issue ini; penutupan massal yang ada adalah transisi brand ke Discussions oleh sensibleworld (Desember 2025). PR #21689 masih open saat dibaca — statusnya bisa berubah setelah sampel."
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "version": 4,
+  "repo": "modelcontextprotocol/servers",
+  "sample_scope": "Per-label Search API (repo:modelcontextprotocol/servers is:issue is:closed, sort updated desc, pace 2.2s, retry 403): 'good first issue'=4 [2552,2197,2534,401], 'help wanted'=2 [2925,401], 'good-first-away'=0, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0 setelah retry 403 secondary rate-limit, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0. Union labelled=5 [401,2197,2534,2552,2925] (<8) sehingga fallback newest 20 closed overall (total_count=1711, updated 2026-12-13 s.d. 2026-12-14) diambil: [5933,5934,5936,5940,5931,5932,5930,5935,5830,5880,5876,5877,5723,5910,5905,5687,5837,5838,5913,5862]. Kelima issue labelled juga dibaca penuh sebagai suplemen agar jalur beginner yang historis tidak hilang; sampled_issue_numbers memuat 20 fallback + 5 labelled = 25 angka. Per issue dibaca semua komentar, timeline (assigned/unassigned/closed/cross-referenced/referenced/labeled), assignees terkini, dan detail setiap PR cross-referenced di repo ini.",
+  "sampled_issue_numbers": [
+    5933,
+    5934,
+    5936,
+    5940,
+    5931,
+    5932,
+    5930,
+    5935,
+    5830,
+    5880,
+    5876,
+    5877,
+    5723,
+    5910,
+    5905,
+    5687,
+    5837,
+    5838,
+    5913,
+    5862,
+    401,
+    2197,
+    2534,
+    2552,
+    2925
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel labelled historis adalah PR-first tanpa klaim/assign untuk kontributor eksternal: issue 'good first issue' 2197 dibiarkan tanpa assignee, maintainer domdomegg hanya menulis 'Happy to accept a PR on either approach', lalu zennur membuka PR 2580 tanpa komentar klaim dan PR itu di-merge domdomegg sebelum issue ditutup pada detik yang sama. Pola senyap yang sama terjadi pada 2552 (PR 2573 oleh AjayKumbham, di-merge cliffhall, tanpa klaim) dan 2925 (PR 3236 oleh nielskaspers, di-merge olaservo, tanpa klaim), serta 401 di mana PR 2002 oleh nandsha di-merge olaservo padahal assignee saat itu dsp-ant. Karena itu tidak ada rantai klaim eksternal -> PR sendiri yang terverifikasi di sampel, sehingga successful_claims sengaja kosong; para pemenang PR senyap itu dicatat di narasi, bukan dipaksakan menjadi klaim. Satu-satunya upaya klaim eksternal yang eksplisit, rahilvora pada 401 ('@dsp-ant Is help wanted on this one? Can I help with it?'), tidak menghasilkan assignment maupun PR dari rahilvora. Issue 2534 ditutup sebagai duplikat #297 oleh maintainer olaservo dan PR terkait 2566 adalah pekerjaan core yang di-merge sendiri (author=merged_by=olaservo), sehingga dieksklusi dari klaim eksternal. Sampel fallback terbaru (20 issue teratas closed overall, diperbarui 13-14 Desember 2026) menunjukkan rezim berbeda yang sangat terpusat pada core: cliffhall (MEMBER) membuat/memilih issue tracker 5930-5936/5940, menugaskan dirinya sendiri pada 13 Desember, membuka PR sendiri, me-merge sendiri, dan menutup issue pada hari yang sama — termasuk issue yang dilaporkan eksternal seperti 5830 (reservoir-cmyk), 5723 (erikdemarco, yang scope-nya ditulis ulang oleh maintainer), 5905/5837 (za69956), 5838 (yjhannis), 5913 (Nikolas-Stepan), dan 5862 (MicroMilo). Komentator eksternal seperti gogogo-a pada 5905 dan 5913 serta penechoadmin/vathuluri pada 5837 hanya mengusulkan analisis/perbaikan di komentar; yang mengimplementasikan dan me-merge adalah cliffhall (mis. PR 5958 untuk 5905, PR 5952 untuk 5913, PR 5955 untuk 5837). Cross-reference dari github-actions[bot] (PR Changesets 5953) pada 5905/5687 dan saran claude[bot] pada 2552 adalah noise bot, bukan resolver, dan tidak dihitung sebagai klaim atau resolusi eksternal.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim eksternal yang terbukti bekerja di sampel. Pada issue labelled, kontributor eksternal langsung membuka PR tanpa komentar klaim (zennur pada 2197, AjayKumbham pada 2552, nielskaspers pada 2925, nandsha pada 401). Satu-satunya permintaan eksplisit 'Can I help with it?' dari rahilvora pada 401 tidak diikuti assignment atau PR darinya. Pada sampel fallback Desember 2026, usulan perbaikan dari komentator eksternal (gogogo-a, penechoadmin) berhenti sebagai komentar; PR yang mendarat selalu milik cliffhall.",
+    "assign": "Tidak ada bot assign dan tidak ada assign eksternal yang teramati. Issue labelled 2197/2534/2552/2925 berakhir tanpa assignee; maintainer cukup menyatakan kesediaan menerima PR. Pengecualian 401: dsp-ant menugaskan dirinya sendiri (timeline assigned oleh dsp-ant), dan assignment itu tidak dialihkan kepada rahilvora yang meminta. Di rezim fallback terbaru, cliffhall menugaskan dirinya sendiri berulang kali dalam satu batch (13 Desember 2026) untuk issue tracker maupun laporan eksternal, lalu menutup pekerjaan yang sama pada hari itu — assignment adalah urutan kerja core, bukan gerbang untuk newcomer.",
+    "pr": "Jalur yang terbukti mendarat untuk eksternal adalah PR langsung yang di-merge MEMBER: PR 2580 (zennur, di-merge domdomegg), PR 2573 (AjayKumbham, di-merge cliffhall), PR 3236 (nielskaspers, di-merge olaservo), PR 2002 (nandsha, di-merge olaservo) — semuanya dengan 'Resolves/Fixes #N' di body dan tanpa tahap klaim. Kegagalan jalur komentar terlihat pada 5905/5913/5837: analisis eksternal yang bagus tetap diimplementasikan core (PR 5958, 5952, 5955 oleh cliffhall, self-merge), jadi komentar saja tidak cukup. PR core self-merge (olaservo 2566, cliffhall 5941-5967 berurutan) dieksklusi sebagai bukti jalur newcomer.",
+    "close": "Penutupan mengikuti merge, bukan aktivitas assignee: pada 2197/2552/2925/401 issue ditutup maintainer (domdomegg/cliffhall/olaservo) pada detik yang sama atau segera setelah PR eksternal di-merge. Pada 2534 close berarti duplikat (state_reason=duplicate, diganti #297), bukan selesai dikerjakan. Pada fallback Desember 2026 cliffhall menutup issue-issue tracker dan laporan eksternal yang baru saja di-assign ke dirinya, beberapa menit setelah PR-nya sendiri di-merge. Bot tidak menutup sampel ini sebagai stale/not_planned; bot hanya muncul sebagai noise (claude[bot] memberi saran pada 2552) atau cross-reference Changesets (PR 5953)."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "rahilvora",
+      "quote": "@dsp-ant Is help wanted on this one? Can I help with it?",
+      "issue_number": 401,
+      "issue_url": "https://github.com/modelcontextprotocol/servers/issues/401",
+      "outcome": "Permintaan klaim yang tidak dijawab: dsp-ant sudah self-assign sejak 2025-01-23 dan tidak ada assignment, PR, atau tanggapan lanjutan dari rahilvora; issue akhirnya diselesaikan PR senyap 2002 oleh nandsha (di-merge olaservo, 2025-07-07)."
+    },
+    {
+      "author_login": "gogogo-a",
+      "quote": "**Proposed fix.** Keep the in-place write, but never truncate first.",
+      "issue_number": 5905,
+      "issue_url": "https://github.com/modelcontextprotocol/servers/issues/5905",
+      "outcome": "Usulan perbaikan hanya berhenti sebagai komentar (2026-12-11); tidak ada PR dari gogogo-a. Cliffhall mengambil alih, self-assign 2026-12-13, lalu PR 5958 miliknya sendiri di-merge dan issue ditutup core pada hari yang sama."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment pada issue 'good first issue' di repo ini: 2197/2552/2925 berakhir tanpa assignee dan kontributor eksternal mendarat lewat PR langsung (2580, 2573, 3236) — buka PR yang menautkan 'Resolves #N' ke issue target daripada meminta izin mengerjakan kepada assignee (rahilvora pada 401 tidak pernah mendapatkannya).",
+    "Ikuti pendekatan/scope yang ditulis maintainer di thread sebagai syarat implisit: pada 2197 domdomegg menyetujui salah satu dari dua pendekatan dengan default yang masuk akal, dan pada 5723 komentar scope cliffhall secara eksplisit menggantikan body issue — PR yang keluar dari scope yang ditulis ulang itu berisiko tidak diambil.",
+    "Kirim kode, bukan hanya analisis di komentar: gogogo-a (5905, 5913) dan penechoadmin (5837) memberi diagnosis yang akurat tetapi cliffhall yang mengimplementasikan dan me-merge (PR 5958, 5952, 5955); pada rezim v2 saat ini cliffhall cepat self-assign batch issue pada 13 Desember 2026, jadi jendela PR eksternal tertutup dalam hitungan hari.",
+    "Sebutkan server target dan area perubahan secara eksplisit mengikuti pola PR yang mendarat (Server Details / Changes to: capabilities pada 2580 untuk server-time; roots pada filesystem untuk 401/2002; Vitest untuk server-everything pada 2925/3236) dan sertakan pengujian pada workspace server tersebut, karena merger eksternal yang terbukti adalah MEMBER yang memeriksa area itu (domdomegg, olaservo, cliffhall).",
+    "Periksa duplikat lama sebelum mengerjakan issue filesystem: 2534 ditutup sebagai duplikat #297 dan PR core 2566 secara terpisah memperbaiki README untuk #399, jadi issue 'good first issue' yang sudah tua di repo ini bisa sudah digantikan issue lain — konfirmasi cakupan di issue yang lebih lama itu dulu."
+  ],
+  "caveats": [
+    "Sampel bias berat oleh fallback: 20 issue closed overall terbaru yang diperbarui 13-14 Desember 2026 didominasi batch core cliffhall (tracker 5930-5940 dan PR self-merge 5941-5967 pada hari yang sama), bukan kohort beginner yang segar; jalur PR-first eksternal hanya terlihat pada 5 issue labelled historis (2024-2026). Karena itu confidence medium untuk pola di dalam sampel, bukan sensus jalur newcomer saat ini.",
+    "Label 'easy' sempat terkena HTTP 403 secondary rate-limit pada Search API dan baru kembali 0 setelah retry berurutan; label lain (good-first-issue, beginner-friendly, beginner, easy pickings, first-timers-only, starter) bernilai 0 pada pencarian masing-masing. Union labelled hanya 5 issue.",
+    "Status core disimpulkan dari author_association MEMBER/CONTRIBUTOR pada komentar/PR dan dari pola perilaku self-assign/self-merge berulang (cliffhall, olaservo, domdomegg, dsp-ant), bukan dari daftar member resmi GitHub.",
+    "Cross-reference yang bukan resolver dieksklusi: PR Changesets 5953 dari github-actions[bot] yang ter-cross-reference pada 5905/5687 (masih open, bukan fix), PR 5942/5943 yang menutup issue lain namun muncul lewat tracker 5932/5862, serta issue cross-repo 14689 pada 401. Saran claude[bot] pada 2552 diperlakukan sebagai konteks maintainer, bukan klaim manusia."
+  ]
+}

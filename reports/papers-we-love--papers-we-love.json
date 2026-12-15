@@ -1,0 +1,46 @@
+{
+  "version": 4,
+  "repo": "papers-we-love/papers-we-love",
+  "sample_scope": "Search API per-label (closed, updated desc, 2.2s pacing, 403 retry): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0 (pertama 403, retry terjadwal kemudian 0), easy pickings=0, first-timers-only=0, starter=0, help wanted=0. Union berlabel=0 (<8) sehingga fallback ke 20 issue closed terbaru keseluruhan (total closed=254). Sampel dibaca penuh per issue: semua komentar (maks 2/issue), timeline ASSIGNED/CLOSED/CROSS_REFERENCED (maks 7 event/issue, tanpa halaman 2), assignees saat ini, dan PR cross-referenced. Rentang updated sampel: 2024-09-16 s.d. 2026-12-06. Tidak ada PR cross-referenced di sampel mana pun.",
+  "sampled_issue_numbers": [901, 897, 891, 890, 867, 830, 829, 826, 822, 818, 816, 808, 806, 805, 804, 803, 776, 786, 789, 788],
+  "confidence": "low",
+  "narrative": "Pola dominan di sampel adalah tidak adanya alur take-issue sama sekali: repo ini tidak memakai label pemula, tidak ada klaim, dan tidak ada assignment. Kesembilan label yang dicari menghasilkan 0, dan pada 20 issue closed terbaru (fallback karena union berlabel kosong) tidak ada satu pun event ASSIGNED, tidak ada assignee, dan tidak ada PR yang ter-cross-reference. Sebagian besar sampel adalah sampah/spam yang ditutup maintainer: issue kosong atau satu kata seperti #901, #891, #890, #826, #816, #804, ditutup 'love'/iseng seperti #822 dan #806, serta teks AI panjang #829-#830 yang ditolak deltamualpha sebagai not_planned. Empat issue adalah bot Link Checker Report (#776, #786, #788, #789) yang semuanya ditutup DarrenN pada 2024-09-16. Hanya dua issue yang substantif soal kontribusi, yaitu #808 dan #818, dan keduanya menunjukkan gerbang yang sama: pengunjung meminta izin menambahkan paper, maintainer tidak memberi klaim atau assign, melainkan mengalihkan langsung ke pull request mengikuti CONTRIBUTING. Pada #808 deltamualpha menjawab 'Open an MR with the papers you'd like to add.' lalu menutup issue dua menit kemudian; pada #818 DarrenN meminta PR dengan paper dan README mengikuti .github/CONTRIBUTING.md, penulis menjawab akan mengirim PR akhir pekan itu, tetapi tidak ada PR cross-referenced di timeline dan penulis menutup issue-nya sendiri tiga hari kemudian. CONTRIBUTING sendiri menegaskan PR harus mendapat Two-Thumbs-Up minimum dari organizer/collaborator dan mengikuti konvensi direktori, lisensi, dan satu commit. Jadi 'closed' di repo ini hampir selalu berarti dibersihkan maintainer atau bot, bukan selesai lewat rantai claim-assign-PR orang luar.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim. Tidak ditemukan komentar klaim yang mengikat pekerjaan pada 20 issue sampel; dua permintaan izin menambahkan paper (#808 oleh MimoHasPurpose, #818 oleh ShubhamJagtap2000) dijawab maintainer dengan pengalihan ke PR, bukan dengan klaim. Meminta izin di issue tidak menghasilkan reservasi topik yang terlihat di thread.",
+    "assign": "Tidak ada assignment sama sekali di sampel: 0 event ASSIGNED pada seluruh timeline 20 issue, 0 assignee yang pernah tercatat, dan tidak ada bot assign maupun penolakan assign eksplisit. Issue ditutup tanpa pernah di-assign, sehingga tahap assign pada praktiknya tidak ada di repo ini.",
+    "pr": "Kontribusi bersifat PR-first menurut CONTRIBUTING.md dan jawaban maintainer di #808 dan #818: tambahkan paper ke folder subjek yang sesuai (nama folder lowercase bergaris bawah, file paper lowercase bertanda hubung), sertakan link sumber dan justifikasi singkat 'why we love this paper' beserta tahun pada README direktori (tandai :scroll: bila PDF ikut diunggah), hanya paper yang lisensinya mengizinkan distribusi digital, dan rebase cabang multi-commit menjadi satu commit. PR memerlukan Two-Thumbs-Up minimum dari organizer/collaborator PWL. Di sampel tidak ada satu pun PR cross-referenced yang dapat diverifikasi sebagai penyelesaian issue oleh orang luar.",
+    "close": "Close dilakukan maintainer/contributor, bukan otomatis oleh merge eksternal. Dari 19 event closed yang tercatat, deltamualpha menutup 9 dan DarrenN 9, sisanya 1 oleh penulis issue sendiri (#818); sebagai asosiasi mereka tercatat CONTRIBUTOR pada komentar. Penutupan mencakup spam tak berlabel (completed/not_planned), empat Link Checker Report bot yang ditutup serentak DarrenN pada 2024-09-16, dan issue izin #808 yang ditutup deltamualpha dua menit setelah membalas. Jadi closed di repo ini bukan bukti resolved."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "ShubhamJagtap2000",
+      "quote": "Sure, will be dropping a PR by this weekend!",
+      "issue_number": 818,
+      "issue_url": "https://github.com/papers-we-love/papers-we-love/issues/818",
+      "outcome": "Stalled/tanpa PR terverifikasi: DarrenN mengarahkan membuat PR berisi paper dan README mengikuti .github/CONTRIBUTING.md; penulis menyanggupi lewat komentar, tetapi timeline tidak memuat CROSS_REFERENCED PR mana pun, tidak ada PR yang terhubung ke #818, dan penulis menutup issue-nya sendiri pada 2025-07-22. Tidak dicatat sebagai sukses karena tidak ada rantai PR-merge milik penulis di thread."
+    },
+    {
+      "author_login": "MimoHasPurpose",
+      "quote": "Hey, i would like to add a few more papers, could u allow me?",
+      "issue_number": 808,
+      "issue_url": "https://github.com/papers-we-love/papers-we-love/issues/808",
+      "outcome": "Permission-seeking dialihkan tanpa klaim/PR: kutipan adalah isi issue (penulis tidak berkomentar). deltamualpha membalas 'Open an MR with the papers you'd like to add.' lalu menutup issue dua menit kemudian; tidak ada event ASSIGNED dan tidak ada PR cross-referenced pada #808."
+    }
+  ],
+  "steps": [
+    "Jangan buka issue untuk meminta izin atau mengklaim topik: pada #808 dan #818 maintainer langsung mengalihkan ke PR, dan issue izin tetap ditutup. Siapkan PR-nya terlebih dahulu sebelum meminta apa pun.",
+    "Pilih paper yang lisensinya mengizinkan distribusi digital; bila tidak boleh di-host, tambahkan hanya link sumber pada README folder subjek yang sesuai, sesuai aturan Respect content licenses di .github/CONTRIBUTING.md.",
+    "Ikuti konvensi penamaan: folder lowercase dipisah underscore (mis. artificial_intelligence), nama file paper lowercase dipisah tanda hubung (mis. out-of-the-tar-pit.pdf); bila PDF diunggah, beri tanda :scroll: pada entri README direktori.",
+    "Pada README direktori sertakan tahun terbit, judul, link sumber, dan justifikasi singkat mengapa paper ini dicintai (model PR #282 pada CONTRIBUTING); untuk PR baru usahakan struktur yang sama.",
+    "Rebase PR multi-commit menjadi satu commit saja, lalu minta review sampai mendapat Two-Thumbs-Up minimum dari organizer/collaborator PWL — tanpa itu PR tidak akan di-merge menurut CONTRIBUTING."
+  ],
+  "caveats": [
+    "Confidence low karena sampel fallback newest-20 closed keseluruhan didominasi spam/issue kosong dan empat Link Checker Report bot, bukan kohort issue pemula; temuan 'tidak ada claim/assign' kuat untuk 20 thread ini, tetapi alur PR yang sukses tidak terwakili di sampel.",
+    "Label 'easy' sempat 403 (secondary rate limit) pada percobaan pertama dan baru terkonfirmasi 0 pada retry terjadwal; delapan label lain langsung 0.",
+    "Status core disimpulkan secara perilaku dari aktor penutup (deltamualpha, DarrenN) dan author_association CONTRIBUTOR pada komentar mereka; endpoint collaborators tidak dipakai.",
+    "Issue #805 menyebut PR #775 di luar sampel (body dikutip dari komentar DarrenN di PR tersebut); PR itu tidak dihitung sebagai klaim sukses tanpa membaca thread PR-nya dan tidak ada CROSS_REFERENCED PR di dalam sampel mana pun.",
+    "Satu event closed tidak muncul pada timeline #806 yang terambil (hanya subscribed yang tercatat), meski issue berstatus closed; tidak ada timeline yang melebihi satu halaman sehingga truncasi bukan faktor.",
+    "Tanggal sampel terdistorsi ke lama oleh pembersihan serentak 2024-09-16 (tiga Link Checker Report + issue terkait) dan ke spam yang baru ditutup 2025-2026 oleh maintainer; tidak ada issue berlabel pemula yang dapat dijadikan kohort segar."
+  ]
+}

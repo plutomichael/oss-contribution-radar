@@ -1,0 +1,60 @@
+{
+  "version": 4,
+  "repo": "junegunn/fzf",
+  "sample_scope": "Search API per label secara individual (repo:junegunn/fzf is:issue is:closed, sort updated desc): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0 (setelah retry 403), easy=0, easy pickings=0, first-timers-only=0 (setelah retry 403), starter=0, help wanted=0; union berlabel=0 (<8) sehingga fallback ke 20 issue closed terbaru keseluruhan (total_count=2984). Daftar label repo diverifikasi: tidak ada label beginner sama sekali, label terdekat hanya 'help-needed' (bukan label yang dicari). Untuk tiap issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference. Rentang sampel didominasi update Nov-Des 2026, plus issue lama yang terangkat kembali (#3212 dibuat 2023, #2597 ditutup 2024).",
+  "sampled_issue_numbers": [4983, 3212, 4966, 4956, 4977, 4968, 4969, 4970, 4967, 4964, 4955, 4971, 4972, 4962, 4961, 4963, 4959, 4957, 4958, 2597],
+  "confidence": "low-medium",
+  "narrative": "Pola dominan di sampel bukan claim-assign-PR, melainkan patch-first lalu maintainer yang menentukan: tidak ditemukan label beginner, tidak ditemukan pemberian assign kepada kontributor luar, dan satu-satunya ASSIGNED di sampel adalah junegunn menugaskan dirinya sendiri di #4983. Klaim verbal langka dan tidak mengikat: cestercian menulis \"I'd like to take this one, will open a PR shortly.\" di #4962 dan patch-nya memang diterapkan junegunn (\"Applied your patch, thanks!\"), tetapi PR perpindahan yang terlihat adalah PR di fork cestercian/fzf nomor 2, bukan PR upstream, sehingga tidak dihitung sebagai successful_claims. Lebih sering kontributor luar menaruh patch di fork (tautan commit/compare/branch) dan junegunn atau collaborator bitraid me-cherry-pick atau mengimplementasikan ulang secara langsung, misalnya jipeng6036-del di #4972 (\"I tested it and cherry-picked it to the master branch\"), nhooyr di #4958 yang menyatakan tidak punya izin membuat PR lalu commit-nya di-cherry-pick junegunn, serta beberapa issue nhooyr (#4963, #4966, #4967-#4970) yang tubuh issue-nya sendiri berisi tautan commit fork. Dua PR upstream yang menutup issue sampel semuanya berasal dari core: #4979 oleh bitraid (COLLABORATOR, di-merge junegunn, menutup #4955/#4964/#4967/#4969 sekaligus lewat rewrite, bukan patch kandidat) dan #4981 oleh junegunn sendiri yang menutup #4956. Karena itu successful_claims kosong secara jujur: tidak ada rantai klaim eksternal menuju PR upstream-nya sendiri yang ter-merge di sampel. Gate sebenarnya adalah kesederhanaan dan selera desain maintainer: patch adharxhs di #4956 ditolak karena kompleksitas async, patch leana8959 di #4955 ditolak arahnya oleh bitraid, dan usulan fork 18515350435 di #4977 digantikan desain junegunn sendiri (--spinner=CHARS). Newcomer tidak mendapatkan kunci lewat assign; ia hanya bisa menawarkan patch yang cukup kecil untuk diambil alih.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang mengunci issue. Klaim verbal sesekali muncul (cestercian di #4962: \"I'd like to take this one, will open a PR shortly.\") tetapi tidak disertai assign, deadline, atau perlindungan dari kontributor lain, dan klaim christianschult di #3212 tidak berujung PR sama sekali. Praktik yang terbukti berhasil adalah langsung menaruh patch konkret (commit fork, compare link, atau branch) di komentar/issue, bukan sekadar menyatakan niat.",
+    "assign": "Assignment kepada kontributor luar tidak ditemukan di sampel. Satu-satunya peristiwa ASSIGNED adalah junegunn menugaskan dirinya sendiri pada #4983, lalu menutupnya sendiri. Tidak ada bot assign, perintah /assign, rotasi, atau unassign karena macet; assignees pada hampir semua issue sampel kosong sampai issue ditutup oleh junegunn.",
+    "pr": "PR upstream bukan jalur dominan sampel: hanya #4979 (bitraid, COLLABORATOR) dan #4981 (junegunn, self-merge) yang ter-merge. Jalur umum adalah patch di fork yang di-cherry-pick atau diterapkan langsung oleh maintainer (mis. #4972, #4958, #4962, #4957), issue yang tubuhnya berisi commit fork (serian nhooyr), diff yang ditulis maintainer/collaborator di komentar (#4966), atau implementasi ulang maintainer atas ide kandidat (#4977, #3212, #4956). Pembuatan PR juga disebut terbatas bagi sebagian akun: 18515350435 di #4977 menulis \"Since PR creation is restricted, the branch is available for a collaborator to review or pick up.\" dan nhooyr di #4958 menulis tidak punya izin membuat PR. Patch yang dianggap terlalu kompleks atau tidak sesuai selera (terutama kode fish hasil LLM menurut bitraid di #4964) digantikan rewrite core.",
+    "close": "Issue hampir selalu ditutup oleh junegunn (OWNER), sering pada detik yang sama dengan penerapan fix langsung/cherry-pick, dan status 'completed' berarti maintainer menerapkan sesuatu, bukan berarti PR kandidat ter-merge. Beberapa penutupan bukan resolusi kode: #4971 ditutup sendiri oleh reporter DANIII3L setelah workaround, #4961 ditutup reporter Heck-R setelah menemukan fitur put yang sudah ada, #4959 ditutup reporter tanpa komentar, dan #4983 ditutup junegunn setelah ia menugaskan dan mengerjakan sendiri urusannya. Tidak ditemukan penutupan massal bot stale di sampel ini."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "christianschult",
+      "quote": "Hello, I'd like to work on this issue.",
+      "issue_number": 3212,
+      "issue_url": "https://github.com/junegunn/fzf/issues/3212",
+      "outcome": "Klaim verbal tanpa assign dan tanpa PR; issue tidak bergerak oleh pengklaim, lalu junegunn memperbaikinya langsung lewat commit eae8dde4 lebih dari setahun kemudian (disertai tawaran bounty dan upaya AI berbayar di thread yang tidak menghasilkan PR kandidat)."
+    },
+    {
+      "author_login": "adharxhs",
+      "quote": "Reproduced this in tmux. After shrinking the pane, clicking `4` selected `9`.",
+      "issue_number": 4956,
+      "issue_url": "https://github.com/junegunn/fzf/issues/4956",
+      "outcome": "Patch fork (ditulis Codex menurut komentarnya) tidak diambil karena junegunn menilai kompleksitas async-nya terlalu tinggi; junegunn mengimplementasikan pendekatan lebih sederhana lewat PR #4981 miliknya sendiri (self-merge)."
+    },
+    {
+      "author_login": "leana8959",
+      "quote": "Ended up writing a patch locally and it works.",
+      "issue_number": 4955,
+      "issue_url": "https://github.com/junegunn/fzf/issues/4955",
+      "outcome": "Arah patch (mengutip variabel warna) ditolak bitraid yang menyatakan variabel seharusnya tidak dikutip; issue kemudian diselesaikan oleh rewrite collaborator bitraid di PR #4979, bukan oleh patch kandidat."
+    },
+    {
+      "author_login": "18515350435",
+      "quote": "I implemented `--no-spinner` in a [fork branch](https://github.com/junegunn/fzf/compare/master...18515350435:feat/optional-stream-spinner).",
+      "issue_number": 4977,
+      "issue_url": "https://github.com/junegunn/fzf/issues/4977",
+      "outcome": "Branch fork lengkap dengan test ditawarkan karena pembuatan PR dinyatakan terbatas, tetapi junegunn mengimplementasikan desainnya sendiri yang lebih dapat dikustomisasi (--spinner=CHARS / --no-spinner) dan menutup issue; branch kandidat tidak menjadi PR upstream."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu label beginner atau assign: repo ini tidak memakai label beginner (daftar label hanya punya 'help-needed' di luar kategori issue), dan klaim verbal tidak mengunci issue, jadi langsung bawa patch konkret.",
+    "Taruh patch dalam bentuk yang bisa diambil maintainer: tautan commit fork, compare link, branch fork, atau diff di komentar issue, lengkap dengan repro dan hasil test, karena pembuatan PR disebut terbatas bagi sebagian akun (#4977, #4958) dan maintainer terbukti me-cherry-pick dari tautan semacam itu (#4972, #4962).",
+    "Kecilkan diff dan hindari kompleksitas baru: junegunn menolak patch #4956 karena state async bersama antar-goroutine, dan perbaikan #3212 hanya diterima dalam bentuk tanpa biaya tambahan saat membaca input; patch rumit kalah dari implementasi ulang maintainer yang lebih sederhana.",
+    "Untuk kode shell fish, koordinasikan dengan collaborator bitraid sebelum menaruh kode: di #4964 ia menyatakan sudah berencana me-refactor history widget dan tidak menyukai kode fish hasil LLM, lalu seluruh rangkaian issue fish (#4955, #4964, #4967, #4969) disapu rewrite-nya di PR #4979.",
+    "Sertakan bukti pengujian lintas mode/platform seperti yang dilakukan kandidat yang patch-nya diterapkan: jipeng6036-del menguji di PTY Linux dengan tmux dan Ghostty (#4972), 18515350435 menjalankan test untuk semua mode --info (#4977); untuk permintaan fitur, junegunn juga meminta alasan pemakaian dan screenshot sebelum bertindak (#4977)."
+  ],
+  "caveats": [
+    "Fallback penuh: union berlabel beginner = 0 dari 9 label yang dicari (label 'beginner' dan 'first-timers-only' sempat terkena 403 secondary rate limit dan baru terkonfirmasi 0 setelah retry ber-backoff), sehingga sampel adalah 20 closed terbaru secara umum, bukan kohort beginner; confidence rendah-menengah.",
+    "Sampel 'newest by updated desc' sangat miring ke depan: klaster Nov-Des 2026 (termasuk serian issue-patch nhooyr dan rewrite fish bitraid), sementara #3212 (dibuat 2023) dan #2597 (ditutup 2024) masuk karena aktivitas komentar 2026; pola ini adalah snapshot perilaku maintainer saat ini, bukan riwayat panjang repo.",
+    "PR cross-reference lintas repo dikeluarkan dari bukti: PR #2 di cestercian/fzf pada #4962 dan cross-reference dari autobib/nucleo-picker #108 pada #3212 tidak dihitung sebagai PR upstream; konsekuensinya successful_claims kosong meskipun beberapa patch eksternal terbukti diterapkan lewat cherry-pick.",
+    "Status core disimpulkan secara perilaku dari author_association (OWNER untuk junegunn, COLLABORATOR untuk bitraid) dan pola merged_by, bukan dari daftar kolaborator terverifikasi.",
+    "Sebagian 'issue' di sampel sebenarnya adalah wadah pengiriman patch: penulis issue adalah pemilik commit fork (nhooyr pada #4963, #4966-#4970), sehingga jalur reporter-fix dan jalur kontributor pihak ketiga tercampur dan tidak dapat dipisahkan lebih jauh dari thread saja.",
+    "Tidak ditemukan bot penutup massal di sampel, tetapi sampel hanya 20 issue terbaru sehingga perilaku bot lama tidak terwakili."
+  ]
+}

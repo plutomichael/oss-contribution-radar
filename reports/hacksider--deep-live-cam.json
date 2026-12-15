@@ -1,0 +1,39 @@
+{
+  "version": 4,
+  "repo": "hacksider/Deep-Live-Cam",
+  "sample_scope": "Search API per label (closed, updated desc), masing-masing: 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0 (sempat 403 lalu retry terjadwal mengonfirmasi 0), 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0 (sempat 403 lalu retry terjadwal mengonfirmasi 0), 'help wanted'=0. Union berlabel=0 (<8), sehingga fallback ke 20 issue closed terbaru secara keseluruhan (total closed di repo saat pencarian: 1158). Dibaca penuh per issue: semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail setiap PR cross-reference dalam repo.",
+  "sampled_issue_numbers": [1986, 1984, 1960, 355, 1890, 1930, 1931, 1613, 1848, 1591, 1905, 1900, 1867, 1892, 1891, 1789, 1792, 1755, 1880, 1881],
+  "confidence": "low",
+  "narrative": "Pola dominan pada 20 issue closed terbaru ini bukan klaim/assign, melainkan PR-first tanpa tahap klaim sama sekali: tidak ada satu pun event ASSIGNED dan semua assignees kosong di seluruh sampel. Mayoritas issue adalah laporan dukungan pengguna (checkout situs, LIVE tidak bekerja, error instalasi ffmpeg/Tcl, pertanyaan OBS) yang ditutup langsung oleh owner hacksider dengan jawaban singkat, sapuan cleanup issue 2025 (#1591), atau reporter menutup sendiri setelah terbantu (#1905) — bukan resolusi kode. Enam issue berujung PR yang ter-merge, tetapi tidak satu pun berupa klaim eksternal yang terdokumentasi di komentar issue: #1960 diselesaikan PR #1973 oleh shreyanshj10 dan #1890 oleh PR #1929 dari FekyBaz, keduanya tanpa komentar klaim di issue (silent PR winner); sementara #1848/#1849 (iikuzmychov), #1789/#1790 dan #1792/#1793 (Nam0101), serta #1755/#1757 (kuishou68) adalah reporter-fix, yaitu penulis issue adalah penulis PR-nya sendiri, sering membuka issue berisi diagnosis file/baris lalu PR pada hari yang sama. PR yang ter-merge itu digabung oleh core lain (kier007 untuk #1973; noahximus untuk #1929, #1849, #1790, #1793, #1757), sering berbulan-bulan setelah PR dibuka, jadi gerbang sesungguhnya adalah antrean review/merge maintainer, bukan assign. Satu percobaan eksternal yang terdokumentasi, PR #1870 dari caiyilian untuk #1867, gagal: PR ditutup tanpa merge dan owner menolak arah fiturnya di komentar, lalu issue ditutup owner. Tidak ditemukan bot stale/assign di sampel; penutupan manual oleh owner/merger adalah normanya.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim di sampel: tidak ada komentar 'saya ambil issue ini', tidak ada /assign, dan tidak ada event ASSIGNED pada 20 issue. Kontributor yang berhasil langsung membuka PR (shreyanshj10 untuk #1960, FekyBaz untuk #1890) atau menulis issue diagnosis sendiri bersamaan dengan PR-nya (Nam0101 untuk #1789/#1792, kuishou68 untuk #1755, iikuzmychov untuk #1848 dengan kalimat 'PR to follow.').",
+    "assign": "Assignment praktis tidak ada. Seluruh sampel memiliki assignees kosong dari awal sampai tutup, tanpa rotasi, deadline, atau bot assigner; status core hanya tampak dari siapa yang me-merge/menutup (noahximus, kier007, hacksider).",
+    "pr": "PR-first: kontributor membuka PR yang merujuk issue (mis. 'Fixes #1890' pada PR #1929, 'Fixes #1848' pada PR #1849), lalu menunggu merge oleh maintainer — latensinya bisa berbulan-bulan (PR #1790/#1793 dan #1757 dari April ter-merge Juli oleh noahximus; PR #1973 dari November ter-merge Desember oleh kier007). Kegagalan nyata adalah penolakan arah oleh owner, seperti PR #1870 (caiyilian, untuk #1867) yang ditutup tanpa merge setelah hacksider mempertanyakan gunanya fitur itu.",
+    "close": "Issue ditutup manual, bukan otomatis: hacksider menutup banyak issue dukungan dalam hitungan detik setelah menjawab (#1984, #1900, #1881, #1891/#1892, cleanup #1591); noahximus menutup issue tepat saat PR terkait ter-merge (#1789, #1792, #1755, #1848); kier007 menutup #1960 bersamaan dengan merge PR #1973; reporter sendiri menutup #1931 dan #1905. Jadi 'closed' sering berarti dijawab/dibersihkan owner, bukan berarti diperbaiki lewat PR."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "caiyilian",
+      "quote": "I have submitted PR #1870 to address this issue.",
+      "issue_number": 1867,
+      "issue_url": "https://github.com/hacksider/Deep-Live-Cam/issues/1867",
+      "outcome": "PR #1870 ditutup tanpa merge; owner hacksider menolak arah fitur di komentar ('Why would you use a face enhancer without something to enhance?') lalu menutup issue #1867. Tidak ada assign, tidak ada merge."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign atau klaim — mekanisme itu tidak terlihat di repo ini; langsung buka PR yang terhubung ke issue (tulis 'Fixes #<nomor>'), seperti pola FekyBaz pada #1890/PR #1929.",
+    "Tiru pola reporter-fix yang terbukti ter-merge: buka issue berisi diagnosis presisi (file, baris/fungsi, penyebab, severity) lalu PR kecil yang menyertainya, misalnya Nam0101 pada modules/capturer.py (#1789) dan modules/cluster_analysis.py (#1792), atau kuishou68 dengan guard satu baris di modules/face_analyser.py (#1755).",
+    "Sertakan konteks platform yang relevan (macOS/Darwin, CUDA/CoreML, provider) dan traceback lengkap — issue #1848 terbantu karena detail setrlimit macOS-nya jelas; issue dukungan tanpa konteks justru ditutup owner dengan permintaan konteks (#1891).",
+    "Bersiap menunggu antrean merge berbulan-bulan oleh maintainer (noahximus/kier007 yang melakukan merge di sampel), bukan mengharap respons assign cepat; PR diam dari kontributor eksternal tetap bisa ter-merge kemudian (#1960, #1890).",
+    "Untuk usulan fitur, uji dulu keselarasan dengan visi owner sebelum menulis kode: PR #1870 yang sudah jadi pun ditolak hacksider untuk #1867 karena dianggap tidak berguna, sehingga arah fitur adalah gerbang sesungguhnya."
+  ],
+  "caveats": [
+    "Fallback sampel: union 9 label pemula = 0 untuk semua label (label 'beginner-friendly' dan 'starter' sempat kena 403 dan baru bisa dipastikan 0 setelah retry terjadwal), sehingga dipakai 20 closed terbaru keseluruhan (total 1158) dengan kepercayaan rendah; sampel didominasi issue dukungan, bukan tugas pemula.",
+    "Urutan 'updated desc' mencampur issue lama yang ter-bump dan sapuan cleanup: #355 berasal dari 2024 dan #1591 ditutup sebagai cleanup issue 2025 oleh hacksider, jadi sampel bukan kohort segar.",
+    "Status core (noahximus, kier007, hacksider sebagai merger/closer; vic4key sebagai CONTRIBUTOR) disimpulkan dari perilaku merge/close dan authorAssociation yang tersedia, bukan dari daftar collaborator resmi.",
+    "Silent PR winner (#1960/#1973 shreyanshj10, #1890/#1929 FekyBaz) dan reporter-fix (#1848, #1789, #1792, #1755) sengaja tidak dimasukkan ke successful_claims karena tidak ada komentar klaim eksternal; keduanya dicatat di narrative/how_take sebagai bukti.",
+    "Cross-repo reference pada #1890 dari osamagweaa (PR di repo AI-Content-Creator) dikeluarkan sebagai bukti karena bukan PR di repo ini; PR #237 yang disebut vic4key dalam komentar #355 juga bukan cross-reference timeline, dan fitur NSFW itu kemudian dinyatakan dinonaktifkan karena ketentuan GitHub.",
+    "Tidak ada event ASSIGNED pada satupun dari 20 timeline yang dibaca (termasuk yang >1 halaman, mis. #355 dengan 49 event timeline), sehingga absennya assign adalah temuan sampel ini, bukan bukti mutlak untuk seluruh riwayat repo."
+  ]
+}

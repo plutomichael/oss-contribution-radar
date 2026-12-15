@@ -1,0 +1,104 @@
+{
+  "version": 4,
+  "repo": "microsoft/playwright",
+  "sample_scope": "Per-label Search API (repo:microsoft/playwright is:issue is:closed label:<label>, updated desc, pace 2.2s, retry 403/429): 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0 (after 4 secondary-rate-limit retries), 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0 (after 4 retries). Union=0 (<8), so fallback to newest 20 closed overall (total_count 18743 at fetch). Sampled issues updated 2026-12-14 to 2026-12-15, created 2026-11-21 to 2026-12-14. Per issue read all comments, ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED timeline, assignees, and cross-referenced PR details (merged/merged_by/author) for 24 PRs; excluded cross-repo ref evanw/node-source-map-support#345 from 44574 as foreign evidence.",
+  "sampled_issue_numbers": [
+    44693,
+    44574,
+    44667,
+    44720,
+    44712,
+    44629,
+    44723,
+    44276,
+    44630,
+    44767,
+    44714,
+    44724,
+    44757,
+    44768,
+    44716,
+    44737,
+    44718,
+    44719,
+    44738,
+    44769
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan dalam sampel fallback 20 issue tertutup terbaru (Dep 2026) bukan claim-manusia lalu assignment, melainkan triage oleh bot microsoft-playwright-automation[bot]: bot mereproduksi issue, membuka proposal PR sendiri, lalu pavelfeldman atau yury-s men-merge PR bot itu dan menutup issue. Tidak ada satu pun dari 20 timeline yang menunjukkan assign/unassign kepada kontributor eksternal; assignees kosong. Klaim eksternal berulang kalah oleh jalur bot ini: Ultranmus, wangentong50-cmyk, dan gthjnk menyatakan ingin mengerjakan/minta assign tanpa pernah membuka PR sendiri sebelum PR bot merged (44629/PR 44639, 44719/PR 44743, 44738/PR 44754), halcyon-past bahkan membuka PR 44730 dan merevisinya sesuai arahan maintainer tetapi PR-nya ditutup tidak merged sementara PR bot 44756 yang merged (44720), dan PR eksternal senyap shawnrruss (44723/PR 44726), vikash1311994 (44724/PR 44727), sreecharan-desu (44693/PR 44736), dan mkhlz (44714/PR 44729) semuanya merged=false sementara versi bot/core yang merged. Satu-satunya PR eksternal merged di sampel adalah reporter-fix CloneOfAlex pada issue-nya sendiri 44767 (PR 44770, merged oleh pavelfeldman) tanpa komentar klaim, sehingga tidak dihitung sebagai successful_claims klaim eksternal; reporter-fix CloneOfAlex lain (44768/PR 44773) justru ditutup tidak merged. Permintaan assign eksplisit ajmal-dev pada 44737 ditolak maintainer dengan alasan coding agent yang harus menyelesaikan, lalu issue ditutup pavelfeldman. Karena itu successful_claims kosong secara jujur: tidak ada rantai claim-komentar-eksternal menuju PR sendiri yang merged di sampel ini.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim formal yang terlihat. Kontributor eksternal menulis 'I'd like to work on this...' (Ultranmus di 44629, wangentong50-cmyk di 44719, gthjnk di 44738) atau langsung membuka PR (halcyon-past di 44720), tetapi klaim itu tidak memberi perlindungan: bot tetap membuka PR proposal dan versi bot/core-lah yang merged.",
+    "assign": "Tidak ada assignment dalam 20 sampel. Tidak ada event ASSIGNED/UNASSIGNED ke manusia eksternal dan assignees kosong; permintaan eksplisit 'Please assign it to me' (ajmal-dev, 44737) dan 'Could you assign this to me' (gthjnk, 44738) tidak dijawab dengan assign. Pada 44737 maintainer justru menutup dengan 'The coding agent should sort it out'.",
+    "pr": "PR yang mendarat hampir selalu PR dari microsoft-playwright-automation[bot] (44676, 44741, 44639, 44745, 44756, 44744, 44766, 44743, 44754 merged) atau PR core (yury-s 44779, dgozman 44749/44371). PR eksternal yang bertepatan kalah: 44730, 44726, 44727, 44736, 44729, 44773 semuanya closed dengan merged=false. Pengecualian reporter-fix CloneOfAlex 44770 merged oleh pavelfeldman pada issue-nya sendiri 44767.",
+    "close": "Close dilakukan MEMBER/COLLABORATOR (pavelfeldman, yury-s, dgozman), sering detik yang sama atau sesaat setelah PR bot/core merged, sehingga 'closed' di era bot ini biasanya berarti fix bot/core merged. Tetapi close tidak selalu resolved: 44574 ditutup yury-s karena fix disebut milik upstream source-map-support, 44714 ditutup dgozman sebagai out of scope, 44737/44769/44718 ditutup tanpa fix, dan 44768 ditutup pavelfeldman sebelum PR reporter dibahas tuntas."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "halcyon-past",
+      "quote": "I have taken up this issue and opened a PR with a fix: https://github.com/microsoft/playwright/pull/44730\n\nSummary of the solution:\n- Moved `_outputFiles`",
+      "issue_number": 44720,
+      "issue_url": "https://github.com/microsoft/playwright/issues/44720",
+      "outcome": "PR 44730 dibuka dari klaim ini lalu direvisi sesuai arahan dgozman (subdirektori per klien), tetapi PR 44730 closed merged=false; PR bot 44756 merged oleh pavelfeldman dan issue ditutup pavelfeldman."
+    },
+    {
+      "author_login": "Ultranmus",
+      "quote": "I'd like to work on this if it's approved for a community fix.\n\nThe cycle comes from `teardownToSetupsDependents` in `runner/tasks.ts`. For each teardown it",
+      "issue_number": 44629,
+      "issue_url": "https://github.com/microsoft/playwright/issues/44629",
+      "outcome": "Tidak pernah membuka PR sendiri; PR bot 44639 dengan pendekatan sama merged oleh yury-s dan issue ditutup yury-s."
+    },
+    {
+      "author_login": "wangentong50-cmyk",
+      "quote": "I'd like to work on this if it's approved for community contribution.\n\nPlan: in `configIni.ts`, `iniEntriesToConfig` currently sends every key not in",
+      "issue_number": 44719,
+      "issue_url": "https://github.com/microsoft/playwright/issues/44719",
+      "outcome": "Tidak pernah membuka PR sendiri; PR bot 44743 merged oleh pavelfeldman dan issue ditutup pavelfeldman, meski reporter mengakui rencana kontributor ini selaras."
+    },
+    {
+      "author_login": "gthjnk",
+      "quote": "Hi, I’d like to work on this if it’s open to community contributions. I’d start by reproducing it on current main and adding a regression test that checks the",
+      "issue_number": 44738,
+      "issue_url": "https://github.com/microsoft/playwright/issues/44738",
+      "outcome": "Meminta assign tanpa pernah membuka PR sendiri; PR bot 44754 merged oleh pavelfeldman dan issue ditutup pavelfeldman."
+    },
+    {
+      "author_login": "ajmal-dev",
+      "quote": "I'd like to work on this documentation fix. Please assign it to me if it is open for a community contributor.",
+      "issue_number": 44737,
+      "issue_url": "https://github.com/microsoft/playwright/issues/44737",
+      "outcome": "Permintaan assign ditolak: pavelfeldman menutup issue dengan alasan coding agent yang harus menyelesaikan; tidak ada PR kontributor."
+    },
+    {
+      "author_login": "NoahLundSyrdal",
+      "quote": "Thanks for the detailed repro. I have a tested patch that keeps the 64 most recently used parsed source maps and reloads evicted maps on demand.\n\nOn 4,000",
+      "issue_number": 44574,
+      "issue_url": "https://github.com/microsoft/playwright/issues/44574",
+      "outcome": "Menawarkan patch teruji dan bertanya apakah community PR diterima; tidak ada PR merged darinya, PR bot 44758 merged=false, issue ditutup yury-s dan dialihkan ke upstream source-map-support."
+    },
+    {
+      "author_login": "CloneOfAlex",
+      "quote": "@pavelfeldman / PR #44773 addresses this: **it does not schedule the last attempt at the deadline. It shortens the last interval so that the attempt starts",
+      "issue_number": 44768,
+      "issue_url": "https://github.com/microsoft/playwright/issues/44768",
+      "outcome": "Reporter-fix (bukan klaim eksternal): PR 44773 closed merged=false setelah pavelfeldman menutup issue; diskusi soal pendekatan belum menghasilkan merge."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: di sampel ini tidak ada assign ke kontributor eksternal dan permintaan assign (44737, 44738) tidak menghasilkan assign, jadi langsung kerjakan dan buka PR yang terhubung ke issue.",
+    "Tulis klaim sebagai analisis akar masalah yang konkret plus rencana file/test seperti Ultranmus (44629) atau wangentong50-cmyk (44719), bukan sekadar 'I'd like to work on this', tetapi sadari bot microsoft-playwright-automation[bot] dapat mereproduksi dan membuka PR saingan yang merged lebih dulu.",
+    "Ikuti arahan desain maintainer secara harfiah dan cepat di PR-mu sendiri: halcyon-past mengubah 44730 ke subdirektori per-klien sesuai perintah dgozman di 44720, namun tetap kalah dari PR bot 44756, jadi kecepatan dan kesesuaian arah adalah satu-satunya pembeda yang tersisa.",
+    "Sertakan regression test issue-tagged yang meniru pola bot/core (mis. extends test yang ada seperti pada 44767 dan 44629) agar proposalmu terlihat siap merge oleh pavelfeldman/yury-s yang men-merge dan menutup.",
+    "Jika kamu pelapor issue-nya, jalur reporter-fix nyata ada: CloneOfAlex men-merge PR 44770 untuk issue-nya 44767, tetapi PR reporter lain 44773 (44768) ditutup tidak merged, jadi jangan asumsikan status pelapor memberi prioritas.",
+    "Hindari mengulang permintaan assign atau spam follow-up: di 44719 pavelfeldman menegur pelapor 'please don't spam us', dan di 44737 penolakan assign langsung diikuti penutupan issue."
+  ],
+  "caveats": [
+    "Fallback penuh: union label beginner = 0 dari 9 label yang dicari, sehingga sampel adalah 20 closed overall terbaru, bukan kohort beginner; confidence low.",
+    "Sampel sangat miring ke era triage bot Desember 2026 (label agent-triage/agent-triage-done, bot mereproduksi dalam hitungan jam/menit) dan diperbarui 2026-12-14/15, sehingga tidak menggeneralisasi ke perilaku Playwright historis sebelum bot tersebut dominan.",
+    "Label 'easy' dan 'help wanted' sempat terkena secondary rate limit (403) dan hanya dinyatakan 0 setelah retry ber-backoff; label lain langsung 0.",
+    "Status core disimpulkan dari author_association MEMBER/COLLABORATOR dan pola merged_by/closer (pavelfeldman, yury-s, dgozman), bukan dari collaborators endpoint.",
+    "PR senyap tanpa komentar klaim (shawnrruss 44726, vikash1311994 44727, sreecharan-desu 44736, mkhlz 44729) dicatat di narasi sebagai PR kalah, bukan failed_claims, karena tidak ada quote klaim yang dapat diverifikasi.",
+    "Satu-satunya PR eksternal merged (CloneOfAlex 44770) adalah reporter-fix tanpa komentar klaim di issue-nya, sehingga tidak dimasukkan ke successful_claims sesuai aturan silent/reporter winner.",
+    "Cross-reference lintas-repo pada 44574 ke evanw/node-source-map-support#345 dikeluarkan sebagai bukti hasil Playwright; nomor PR diverifikasi html_url-nya berada di microsoft/playwright."
+  ]
+}

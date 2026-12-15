@@ -1,0 +1,63 @@
+{
+  "version": 4,
+  "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+  "sample_scope": "Search API per label (repo:nextlevelbuilder/ui-ux-pro-max-skill is:issue is:closed, sort updated desc, pace 2.2s, retry 403): 'good first issue'=1 (#409), 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0 (403 on first pass, verified 0 on paced retry), 'easy'=0 (403 then verified 0), 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0 closed. Union labelled = 1 (<8), so FALLBACK to newest 20 closed overall. Per issue read: all comments, ASSIGNED/CLOSED/CROSS_REFERENCED timeline, assignees, and cross-referenced PR details (author/merged/merged_by/body).",
+  "sampled_issue_numbers": [664, 662, 647, 642, 638, 637, 613, 632, 615, 611, 589, 597, 596, 572, 568, 409, 75, 547, 542, 539],
+  "confidence": "medium",
+  "narrative": "Pola dominan di repo ini bukan claim lalu assign, melainkan PR-first tanpa assignment sama sekali: dalam 20 issue sampel tidak ada satu pun event ASSIGNED/UNASSIGNED dan semua assignees kosong. Jalur tercepat yang terbukti adalah reporter membuka issue dengan repro yang presisi lalu PR-nya sendiri dalam hitungan menit sampai beberapa jam, dan maintainer-operasional clark-cant (komentar triage banyak ditandatangani *Posted by github-maintain cron*) memverifikasi secara independen terhadap main, squash-merge PR itu, lalu menutup issue pada detik yang hampir sama. Contoh reporter-fix yang merged oleh clark-cant: #664 oleh nurlanmnn via PR #665, #647 oleh xmxxc via PR #648, #638 oleh young9682 via PR #639, #611 oleh anatolykoptev via PR #612, #615 oleh t4sh via PR #617, #596 oleh miaocell via PR #600, #547 oleh harshajv7981 via PR #548, dan #539 oleh alvinnevruzedu via PR #540 yang bahkan sudah menulis di badan issue 'I have a fix ready'. Reporter-fix ini dicatat sebagai pola utama, bukan dihitung sebagai klaim eksternal. Ada juga pemenang PR diam-diam non-reporter tanpa komentar klaim di issue — pcbeingused33 pada #642 via PR #644 setelah maintainer mengusulkan allowlist, thomsjack pada #613 via PR #633, fivvvvvv pada #597 via PR #604 setelah maintainer menulis 'leaving this open for a contributor PR', dan mvanhorn pada #542 via PR #543 — mereka disebut di sini, bukan di successful_claims, karena tidak ada klaim tertulis. Satu-satunya issue berlabel good first issue, #409, justru menunjukkan sisi gagalnya jalur informal ini: reporter darajoukar berjanji mengerjakan Phase 1 & 2, PR #416 oleh ghost macet berbulan-bulan karena schema boolean rtl_compatible menyimpang dari spesifikasi rtl_level tri-state lalu konflik merge, PR #513 oleh Aryaa1704 sebagai pengganti juga ditutup tanpa merge setelah changes requested, dan baru PR #553 oleh soufiane77-eng yang merged dan menutup #409. Di luar itu, 'closed' tidak selalu berarti resolved: #632 dan #589 ditutup deferred/not planned sebagai tawaran badge direktori eksternal, #637 audit tanpa permintaan perubahan ditutup tanpa fix, #572 test-permission-check ditutup sendiri oleh pembukanya, dan #75 ditutup oleh PR #209 yang author-nya sama dengan merged_by-nya, mrgoonie, sehingga dikeluarkan sebagai kerja core self-merge.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim formal dan mayoritas issue yang resolved tidak punya komentar klaim sama sekali. Klaim de facto adalah membuka PR: reporter menulis repro plus kadang patch lokal (#662 wirobi: 'A local patch adds a note on stderr'), lalu PR muncul menit/jam kemudian. Pada #409 reporter memang menyatakan niat ('I'll start with Phase 1 & 2 ... and open a draft PR soon'), tetapi PR yang akhirnya merged bukan miliknya.",
+    "assign": "Assignment tidak ada di repo ini. Seluruh 20 issue sampel memiliki assignees kosong dan nol event ASSIGNED/UNASSIGNED di timeline. Sebagai gantinya maintainer melakukan triage dengan label agent:github-maintain / maintain:triaged / maintain:accepted / maintain:blocked / decision:needs-design, menulis root cause dan scope di komentar (mis. #642 'A PR is welcome if you want to send one', #597 'leaving this open for a contributor PR'), tanpa pernah menugaskan siapa pun.",
+    "pr": "PR-first dan sering sangat cepat: beberapa cross-reference PR tercatat kurang dari satu jam setelah issue dibuka (#664 kurang lebih satu menit, #611 sebelas detik). Maintainer memverifikasi repro terhadap main sebelum merge, kadang meminta PR diselaraskan dengan scope/spesifikasi komentar triage (#409: rtl_level tri-state, tambahkan ke output_cols, sinkronkan mirror). Kegagalan khasnya adalah PR macet karena konflik merge dan changes requested yang tidak ditindaklanjuti (#416, #513), bukan karena kalah klaim. PR diam-diam dari non-reporter tetap bisa merged bila isinya cocok dengan scope maintainer (#644, #633, #604).",
+    "close": "Penutup dominan adalah clark-cant, biasanya tepat setelah PR resolved merged (sering selisih detik), kadang lewat komentar *Posted by github-maintain cron* yang ditandatangani akun yang sama. Close tidak identik resolved: issue badge/audit ditutup deferred/not planned atau tanpa perubahan (#632, #589, #637), issue kosong #568 ditutup no-actionable-content, dan #75 ditutup lewat PR core self-merge mrgoonie (#209) sehingga bukan bukti jalur newcomer."
+  },
+  "successful_claims": [
+    {
+      "author_login": "soufiane77-eng",
+      "quote": "Implementation for this issue is up for review in #553 (`feat(search): add RTL compatibility levels and --rtl filter`).",
+      "issue_number": 409,
+      "issue_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/issues/409",
+      "pr_number": 553,
+      "pr_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/pull/553"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "darajoukar",
+      "quote": "I'll start with **Phase 1 & 2** as you suggested (CSV columns + `--rtl` flag) and open a draft PR soon.",
+      "issue_number": 409,
+      "issue_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/issues/409",
+      "outcome": "Dinyatakan niat mengerjakan Phase 1 & 2, tetapi tidak ada PR merged atas namanya; implementasi berpindah ke PR #416 milik ghost, lalu #513 milik Aryaa1704, dan akhirnya merged lewat PR #553 milik soufiane77-eng."
+    },
+    {
+      "author_login": "ghost",
+      "quote": "Implemented as requested: switched to tri-state rtl_level (full|partial|caveats) with backward compatibility from existing rtl_compatible boolean.",
+      "issue_number": 409,
+      "issue_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/issues/409",
+      "outcome": "PR #416 ditutup tanpa merge setelah changes requested soal schema boolean vs rtl_level tri-state dan berbulan-bulan macet oleh merge conflict meski commit cca4313 sudah menyelaraskan schema; disupersede PR #553."
+    },
+    {
+      "author_login": "Aryaa1704",
+      "quote": "I'd like to pick this up. PR #416 appears stalled (no activity since Aug 8, merge conflicts unresolved).",
+      "issue_number": 409,
+      "issue_url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/issues/409",
+      "outcome": "PR #513 pengganti #416 ditutup tanpa merge setelah changes requested (rtl_level belum masuk output_cols sehingga --rtl mengembalikan 0 hasil, dan asset sync CI gagal); disupersede PR #553 dan disebut maintainer sebagai review yang berguna meski PR-nya tidak merged."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign atau klaim: tidak ada assignment di repo ini. Tulis repro yang bisa diverifikasi terhadap main, lalu langsung buka PR kecil dengan Closes #N; pola inilah yang berulang kali merged dalam hitungan jam (mis. #664, #647, #611).",
+    "Edit sumber kanonis di src/ui-ux-pro-max/, bukan salinan di .claude/ atau cli/assets/, lalu jalankan npm --prefix cli run sync:assets dan npm --prefix cli run check:assets agar ketiga mirror byte-identical; gate asset-sync adalah penghambat nyata (#409, #597).",
+    "Jika perubahan menyentuh data/*.csv atau scripts runtime, hitung ulang runtimeFingerprint di ketiga mirror scripts/tests/fixtures/relevance-thresholds.json (lewat evaluate:relevance) dan buktikan dengan npm --prefix cli run verify:data, karena fingerprint yang basi membuat gate offline gagal (#597, #615).",
+    "Ikuti scope komentar triage maintainer secara persis dan jangan memperluasnya: pada #642 diminta allowlist karakter font, pada #613 diminta app-shell untuk dashboard padat, pada #409 diminta rtl_level tri-state yang ditambahkan ke output_cols — penyimpangan schema adalah alasan PR #416 ditolak.",
+    "Sertakan regression test yang gagal sebelum fix dan lulus sesudahnya, plus root cause satu paragraf; komentar verifikasi maintainer secara eksplisit memeriksa keduanya sebelum merge (#615, #547, #539).",
+    "Jika mengambil alih PR yang macet, nyatakan secara eksplisit bahwa PR Anda supersedes PR lama dan rebase ke main terkini; #416 macet berbulan-bulan karena konflik yang tidak pernah diselesaikan, sedangkan #553 menutup #409 setelah dinyatakan supersede."
+  ],
+  "caveats": [
+    "Fallback sample: label beginner hanya menghasilkan 1 issue closed terbukti (good first issue #409), jauh di bawah ambang 8, sehingga sampel adalah 20 closed terbaru secara keseluruhan dan confidence diturunkan menjadi medium; label beginner dan easy sempat 403 pada putaran pertama lalu terverifikasi 0 pada retry terpace, sedangkan label help wanted memang ada di repo tetapi 0 closed ditemukan.",
+    "Sampel newest-by-updated tersaji dari sekitar Oct-Des 2026 dan memuat issue non-resolusi (badge/audit/test/kosong) sehingga 'closed' harus dibaca per thread, bukan dianggap resolved.",
+    "Status core disimpulkan secara behavioral dari merged_by/closer/actor timeline (clark-cant sebagai operator github-maintain dan mrgoonie sebagai owner self-merge pada #209), bukan dari collaborators endpoint.",
+    "Timeline #409 berisi 100 event pada halaman pertama dan halaman kedua kosong; seluruh 24 komentarnya tetap dibaca dan menjadi sumber ketiga failed_claims.",
+    "Cross-reference lintas repo pada #547 (PR #1 di fork harshajv7981/ui-ux-pro-max-skill) dikecualikan sebagai bukti; mengambil /pulls/1 di repo target mengembalikan PR lain yang tidak terkait.",
+    "Pemenang PR diam-diam tanpa klaim tertulis (#644 pcbeingused33, #633 thomsjack, #604 fivvvvvv, #543 mvanhorn) dan reporter-fix (reporter = author PR) sengaja tidak dihitung sebagai successful_claims eksternal; pola mereka didokumentasikan di narrative dan how_take."
+  ]
+}

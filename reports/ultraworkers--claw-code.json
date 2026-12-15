@@ -1,0 +1,82 @@
+{
+  "version": 4,
+  "repo": "ultraworkers/claw-code",
+  "sample_scope": "Search API per label is:issue is:closed sort updated desc, 2.2s pacing dengan retry 403 (label first-timers-only sempat 403 secondary rate-limit lalu berhasil pada retry berikutnya): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union=0 (<8) sehingga fallback ke 20 issue closed terbaru secara keseluruhan (total_count saat fetch 1835, updated_at 2026-10-12..2026-12-13). Untuk ke-20 issue dibaca seluruh komentar (paginate), timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees saat ini, dan detail semua PR cross-referenced di repo ini (3415,3416,3413,3470,3471,3402,3397,3373,3376,3365,3360,3362,3363,3367,3329,3351,3311,3309), plus PR #3395 yang hanya disebut dalam komentar penutup #3394. Tidak ada label pemula sama sekali pada sampel fallback.",
+  "sampled_issue_numbers": [
+    3414,
+    3412,
+    3469,
+    3426,
+    3417,
+    3404,
+    3401,
+    3394,
+    3396,
+    3386,
+    3372,
+    3375,
+    3364,
+    3361,
+    712,
+    3322,
+    3266,
+    3252,
+    3276,
+    3287
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di sampel fallback ini bukan claim lalu assign, melainkan PR langsung tanpa assignment: pada 19 dari 20 issue tidak ada assignee sama sekali dan tidak ada satu pun peristiwa assigned/unassigned; satu-satunya assigned adalah #3322 yang Yeachan-Heo assign ke dirinya sendiri lalu ia kerjakan dan tutup sendiri (core self-work, dikeluarkan dari klaim eksternal). Kontributor eksternal yang PR-nya merged oleh Yeachan-Heo semuanya masuk tanpa komentar klaim yang terverifikasi: nurlanmnn membuat issue #3469 lalu PR #3470 pada menit yang sama (reporter-fix), 2867297362mjb-sketch/knowhycodata/al-global-tech membuka issue+PR docs gateway mereka sendiri (#3401/#3402, #3372/#3373, #3375/#3376), dan DrSkyle membuat PR #3395 untuk #3394 tanpa komentar di issue (silent PR winner, hanya disebut komentar penutup core). Jadi chain eksternal claim→assign→own merged PR tidak ditemukan; successful_claims sengaja dikosongkan. Kegagalan yang terlihat bersifat prosedural/prematur: huagusam meminta fork-nya dimerger lewat issue #3266 dan berulang kali diarahkan membuka PR, lalu issue ditutup tanpa PR; PR eksternal #3360 milik c01dsummer untuk #3361 ditutup unmerged dan digantikan jalur core (#3362 yang juga closed unmerged, lalu perbaikan disebut di release #3363); niStee berjanji mengirim PR untuk #3287 tetapi PR #3294 menurut komentar XinwangTao ditutup unmerged, dan akhirnya PR core #3309 yang merged; usulan provider opsional ilya-bogin-keenable pada #3364 tidak dikirim sebagai PR, core hanya mengimplementasikan perbaikan minimal #3365. Hampir semua issue, termasuk yang off-topic/spam (#3426,#3396,#3386,#712) dan yang berakhir not_planned (#3417), ditutup oleh Yeachan-Heo (sering menandatangani sebagai bot owner gaebal-gajae), sehingga 'closed' di repo ini tidak otomatis berarti resolved oleh pendatang baru.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang dipakai eksternal dalam sampel: tidak ditemukan komentar 'saya ambil/assign saya' yang diikuti assignment atau PR sendiri. Yang ada adalah niat bersyarat di badan issue (niStee #3287, ilya-bogin-keenable #3364) dan reporter langsung membuka PR bersamaan dengan issue (nurlanmnn #3469/#3470; trio docs gateway). Klaim langsung 'merge fork saya' pada #3266 ditolak secara prosedural dan diarahkan ke PR dari fork.",
+    "assign": "Praktis tidak ada assignment untuk pendatang: assignees kosong dan tidak ada event assigned pada 19/20 issue. Satu-satunya pengecualian #3322 adalah core-inisiated slice (badan issue ditandatangani bot owner) yang di-assign Yeachan-Heo ke dirinya sendiri. Tidak ada bot assign, deadline, atau unassign-untuk-progress yang terlihat; XinwangTao (author_association NONE) berkali-kali memberi ack/panduan di komentar, tetapi tidak pernah meng-assign dalam sampel ini.",
+    "pr": "Gerbangnya adalah PR yang bisa di-merge core, bukan assignment. PR eksternal yang berhasil memuat template 'anti-slop triage' (Classification, Evidence, Verification, Resolution gate), bukti repro/test yang gagal-sebelum/pass-sesudah (#3470), atau verifikasi binary release untuk docs (#3373/#3376/#3402); semua merged oleh Yeachan-Heo. Mode gagalnya nyata: PR #3360 ditutup unmerged lalu core mengambil alih, dan untuk perbaikan keamanan policy (#3413/#3415) PR sengaja ditahan menunggu owner sign-off sebelum akhirnya merged dan issue ditutup bersamaan. PR #3416 oleh kalt2212 merged dalam keluarga advisory yang sama tetapi badan PR-nya menyatakan tidak menautkan issue, jadi tidak dihitung sebagai penyelesaian klaim #3414.",
+    "close": "Penutup nyaris selalu Yeachan-Heo, sering dalam menit yang sama dengan merge PR atau langsung dengan komentar alasan (termasuk sweep besar 2026-10-12 dan 2026-11-22 atas issue lama/off-topic). Closed bisa berarti merged-fix, reporter/PR merged core, ditolak not_planned (usulan workflow #3417, spam/promosi #3426/#3396/#3386/#712), penjelasan lingkungan (#3252,#3404), routing ke PR (#3266), atau pengalihan ke jalur privat PVR (#3276, ditutup setelah PR docs #3311). Tidak ada penutup bot stale yang terlihat dalam sampel ini."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "c01dsummer",
+      "quote": "Not claiming completion here — this is the evidence for review, and the issue stays open for the",
+      "issue_number": 3361,
+      "issue_url": "https://github.com/ultraworkers/claw-code/issues/3361",
+      "outcome": "PR eksternalnya #3360 ditutup unmerged pada saat issue ditutup Yeachan-Heo; PR core pengganti #3362 juga closed unmerged dan perbaikan paralel tool-result baru disebut tercakup di release PR #3363. Reporter eksplisit tidak mengklaim selesai."
+    },
+    {
+      "author_login": "niStee",
+      "quote": "I'll file a separate PR with the SHA-pinned versions once this issue has a maintainer ack.",
+      "issue_number": 3287,
+      "issue_url": "https://github.com/ultraworkers/claw-code/issues/3287",
+      "outcome": "XinwangTao kemudian mengoreksi bahwa #3294 sudah ditutup dengan unmerged commits sehingga issue belum resolved; akhirnya PR core #3309 oleh Yeachan-Heo yang merged. Saat fetch ulang #3294 tidak ditemukan (404) di repo ini."
+    },
+    {
+      "author_login": "huagusam",
+      "quote": "Id like  you verify and merge it.",
+      "issue_number": 3266,
+      "issue_url": "https://github.com/ultraworkers/claw-code/issues/3266",
+      "outcome": "Tidak pernah membuka PR dalam thread; berulang kali diarahkan pada 2026-07-07/24/28/31 untuk membuka PR dari fork huagusam/claw-code ke ultraworkers:main (rust-only, clippy+test), lalu issue ditutup Yeachan-Heo sebagai pertanyaan workflow tanpa kode yang masuk."
+    },
+    {
+      "author_login": "ilya-bogin-keenable",
+      "quote": "If yes, I will send the PR: the switch in `build_search_url` / `execute_web_search` in `rust/crates/tools/src/lib.rs`, inline tests against a local mock server",
+      "issue_number": 3364,
+      "issue_url": "https://github.com/ultraworkers/claw-code/issues/3364",
+      "outcome": "Usulan provider opsional CLAWD_WEB_SEARCH_PROVIDER=keenable tidak pernah dikirim sebagai PR oleh pelapor (bersyarat menunggu owner review); core Yeachan-Heo hanya mengimplementasikan perbaikan minimal HTTP non-2xx/self-links di PR #3365 dan meninggalkan provider untuk review maintainer terpisah."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign: tidak ada assignment eksternal di sampel. Buka PR langsung dari fork yang menautkan Fixes/Closes #N — issue tanpa PR (seperti #3266) hanya akan ditutup dan diarahkan kembali ke alur PR.",
+    "Isi bagian anti-slop triage pada badan PR (Classification, Evidence, Verification, Resolution gate) sebagaimana PR merged #3470/#3373/#3402: sebutkan bukti reproduksi, test yang gagal sebelum fix dan lulus sesudahnya, serta hasil git diff --check/cargo test/clippy yang relevan.",
+    "Untuk masalah permissions/security-policy (pola #3412/#3414), beri repro canary yang konkret dan jangan asumsikan merge cepat: PR #3413/#3415 secara eksplisit menunggu owner sign-off atas perubahan kebijakan sebelum merged.",
+    "Untuk docs gateway OpenAI-compatible (pola #3372/#3375/#3401), sertakan disclosure hubungan Anda dengan layanan itu, contoh claw --model local/<id> yang benar-benar mencetak HELLO_WORLD_123 dari release build, dan peringatan batas max_tokens 64.000 bila relevan.",
+    "Bila usulan Anda adalah fitur/produk baru (provider switch #3364, workflow version-bump #3417), minta ack maintainer dulu dan harapkan core hanya mengambil subset minimal atau menolaknya — subset yang merged pada #3364 adalah penanganan HTTP non-2xx, bukan provider usulan.",
+    "Jangan minta maintainer me-merge fork lewat issue dan jangan mengandalkan komentar ack XinwangTao sebagai assignment: ack di #3287 tidak mencegah PR #3294 berakhir unmerged dan pengerjaan akhir diambil alih core #3309."
+  ],
+  "caveats": [
+    "Label pemula nol pada seluruh union, sehingga ini fallback 20 closed terbaru (bukan kohort beginner) dan confidence rendah; pola claim/assign pemula tidak bisa digeneralisasikan ke label yang tidak ada.",
+    "Urutan updated desc menyertakan sapuan penutupan massal 2026-10-12/2026-11-22 oleh Yeachan-Heo atas issue lama/off-topic (#712, #3252, #3266, #3276, #3287), jadi sampel miring ke backlog yang ditutup core, bukan issue yang baru diambil pendatang.",
+    "Status core disimpulkan secara perilaku: Yeachan-Heo adalah merger/closer hampir semua thread dan PR dirinya berlabel CONTRIBUTOR serta menandatangani komentar sebagai bot owner gaebal-gajae; endpoint collaborators tidak dipakai. XinwangTao ber-association NONE tetapi sangat aktif memberi panduan, jadi tidak diperlakukan sebagai assigner/core resolver.",
+    "Cross-reference lintas-repo pada #712 (issue pramit-shah/claw-code #538/#546) dikeluarkan sebagai bukti repo ini; PR #3294 yang disebut pada #3287 kini 404 di repo ini sehingga nasib unmerged-nya hanya bersumber dari komentar XinwangTao pada issue tersebut.",
+    "PR #3395 untuk #3394 hanya disebut dalam komentar penutup core (tidak ada cross-reference timeline sebelum penutupan) dan diverifikasi terpisah: author DrSkyle, merged oleh Yeachan-Heo — dicatat sebagai silent PR winner, bukan klaim berhasil.",
+    "Kutipan failed_claims adalah substring verbatim dari badan/komentar penulis pada issue yang disebutkan (maks 160 karakter; kutipan c01dsummer terpotong sebelum kata 'maintainer to decide' di baris berikutnya) dan diverifikasi terhadap data mentah hasil fetch."
+  ]
+}

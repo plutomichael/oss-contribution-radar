@@ -1,0 +1,61 @@
+{
+  "version": 4,
+  "repo": "juliangarnier/anime",
+  "sample_scope": "Search API per label (closed, updated desc, 20/label, pacing 2.2s, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0 (setelah 4x retry 403), help wanted=7; union labelled=7 (<8) sehingga fallback ke 20 issue closed terbaru keseluruhan sesuai instruksi. Label repo diverifikasi lewat API labels (hanya 'help wanted' yang relevan). Sampel fallback: [1182,1178,1134,1136,1128,686,1109,1075,1112,1116,1129,361,847,1123,1122,1117,415,1103,1104,650]. Untuk tiap issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED/LABELED, assignees, dan PR cross-reference (hanya MicYou-Dev/MicYou#367, lintas-repo, dikeluarkan). Rentang updated/closed sampel 2019-2026, didominasi penutupan massal 2025-2026.",
+  "sampled_issue_numbers": [
+    1182,
+    1178,
+    1134,
+    1136,
+    1128,
+    686,
+    1109,
+    1075,
+    1112,
+    1116,
+    1129,
+    361,
+    847,
+    1123,
+    1122,
+    1117,
+    415,
+    1103,
+    1104,
+    650
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di 20 issue closed terbaru ini bukan claim oleh kontributor luar, melainkan maintainer-tunggal: juliangarnier (OWNER) menjawab, mendiagnosis, mengumumkan perbaikan lewat rilis ('Fixed in 4.3.5', 'just pushed a fix .../v4.2.2', 'Added tests in V4'), lalu menutup issue sendiri. Tidak ada satu pun PR dari repo ini yang ter-cross-reference ke issue sampel dan tidak ada komentar klaim pengambilan issue oleh non-core; satu-satunya cross-reference adalah PR MicYou-Dev/MicYou#367 pada #1112 yang lintas-repo dan tidak menyelesaikan issue ini. Assign hanya terjadi sebagai self-assign juliangarnier pada #1075, #1112, dan #847, bukan penugasan kepada pengklaim luar. Banyak penutupan terjadi dalam sapuan massal 23 Januari 2026 oleh juliangarnier atas issue lama yang isinya ditutup dengan penjelasan singkat (#686 unit tests, #361 FLIP yang dijawab 'Added in 4.3'), dan beberapa issue ditutup pelapornya sendiri setelah workaround diterima, misalnya #1182 dan #1178. Satu-satunya tawaran PR dari luar (#1075 oleh kazewong) tidak diambil: maintainer melanjutkan diskusi, self-assign, dan menutup issue berbulan-bulan kemudian tanpa PR eksternal. Jadi 'closed' di sini umumnya berarti maintainer menyatakan selesai/dijawab, bukan ada klaim->PR ter-merge oleh pendatang baru.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang teramati: tidak ada komentar 'saya ambil/assign saya' dari non-core di 20 thread. Contoh terdekat, kazewong di #1075 menawarkan membuat PR dokumentasi, tetapi tawaran itu tidak menjadi klaim/penugasan dan tidak berujung PR. Konfirmasi masalah/tebakan perbaikan dari pelapor (Miodec di #1112 dengan profiler dan observasi refresh rate) diperlakukan sebagai laporan bug, bukan claim pengerjaan kode.",
+    "assign": "Assign hampir tidak berfungsi sebagai gerbang pendatang: hanya juliangarnier yang ter-assign, oleh dirinya sendiri (#1075 pada 2025-10-03, #1112 pada 2025-11-08, #847 pada 2023-03-14). Tidak ada bot assign, tidak ada deadline/unassign, tidak ada rotasi. 17 dari 20 issue tidak pernah ter-assign ke siapa pun sampai ditutup.",
+    "pr": "Tidak ada rantai PR eksternal yang teramati: nol PR juliangarnier/anime ter-cross-reference dari sampel, dan perbaikan diumumkan maintainer sebagai rilis/commit langsung (mis. #1136 'Fixed in 4.3.5', #1104 fix v4.2.2, #1112 'I'll patch that in the next release'). Maintainer juga menyelesaikan issue feature lama dengan implementasi internal, mis. #361 'Added in 4.3' dan #847 yang ditutup dengan panduan v4. Jadi jalur yang terbukti bukan PR-first race maupun maintainer cherry-pick PR luar, melainkan maintainer mengimplementasikan sendiri setelah diskusi issue.",
+    "close": "Penutup utama adalah juliangarnier sendiri, sering pada komentar yang sama dengan pengumuman fix, atau dalam sapuan 23 Januari 2026 atas banyak issue lama (#686, #1109, #1075, #1112, #1116, #1129 ditutup berurutan pada hari itu). Sebagian kecil ditutup pelapor setelah puas dengan workaround/kode contoh maintainer (#1182, #1178, #1103). Tidak ada penutupan bot/stale di sampel. Close karena itu berarti 'dijawab/diperbaiki maintainer atau pelapor menerima workaround', bukan bukti PR pendatang ter-merge."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "kazewong",
+      "quote": "If you think it is a good idea but don't have time to update it, I am happy to create a PR for this.",
+      "issue_number": 1075,
+      "issue_url": "https://github.com/juliangarnier/anime/issues/1075",
+      "outcome": "Tawaran PR dokumentasi tidak diambil/dijadikan assign: juliangarnier melanjutkan diskusi teknis, self-assign pada 2025-10-03, dan menutup issue pada 2026-01-23 tanpa PR eksternal ter-cross-reference."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu claim/assign: di repo ini tidak ada gerbang itu. Kirim issue yang langsung bisa ditindaklanjuti maintainer tunggal — bug dengan CodePen minimal yang mereproduksi (maintainer berulang kali meminta CodePen, menolak zip di #1104, dan menyatakan 'I can't reproduce' di #1112 bila repro lemah).",
+    "Sertakan versi persis, browser/OS dan, untuk bug animasi, refresh rate monitor serta nilai engine.fps/frameRate yang dipakai — diagnosis #1112 baru maju setelah pelapor membandingkan 100Hz vs 144Hz dan membagikan profiler.",
+    "Untuk feature request, tunjukkan workaround JS yang sudah dicoba: maintainer cenderung menutup dengan snippet/kode contoh bila itu cukup (#1182 scope.revertibles, #1178 seek/engine), jadi proposal tanpa kasus pakai konkret rawan berakhir sebagai jawaban docs, bukan implementasi.",
+    "Jika menawarkan PR (terutama docs seperti #1075), jangan mulai dari tawaran 'saya bisa buat PR': tunggu persetujuan eksplisit juliangarnier dan persiapkan patch sangat kecil yang sesuai contoh maintainer, karena satu-satunya tawaran seperti itu di sampel tidak diambil.",
+    "Harapkan waktu tunggu panjang dan penutupan massal: issue lama (#361 dari 2018, #847 dari 2023, #686) baru ditutup saat diimplementasikan di rilis besar atau dalam sapuan maintainer (23 Jan 2026), bukan lewat SLA/bot.",
+    "Laporan typo/docs yang spesifik dan berlokasi jelas (contoh nilai salah pada halaman tertentu, seperti komentar di #1129) mendapat respons 'will be fixed in the next update' — ini jalur maintainer-fix, bukan jalur claim pendatang yang terbukti."
+  ],
+  "caveats": [
+    "Sampel adalah fallback closed-overall karena labelled beginner union hanya 7 ('help wanted'), di bawah ambang 8; jadi temuan ini menggambarkan alur penyelesaian umum, bukan kohort beginner yang terlabel — confidence rendah untuk pertanyaan 'take-issue pendatang'.",
+    "Label 'starter' tidak terverifikasi (403 setelah 4 retry berbackoff); label lain 0 konsisten dan daftar label repo dikonfirmasi via API (hanya 'help wanted' relevan).",
+    "Urutan updated desc sangat miring ke penutupan massal 2026-01-23 dan issue sangat lama (2018-2020) yang baru ditutup; sampel bukan kohort segar.",
+    "Satu cross-reference lintas-repo (MicYou-Dev/MicYou#367 pada #1112) dikeluarkan sebagai bukti; tidak ada PR repo ini yang ter-cross-reference di sampel.",
+    "Status core disimpulkan dari author_association OWNER untuk juliangarnier dan perilaku (fix/close/assign sendiri); tidak ada kontributor luar yang muncul sebagai pengambil issue.",
+    "Timeline/komentar lengkap dibaca untuk 20 issue (komentar 0-24 per issue); tidak ada truncation berarti."
+  ]
+}

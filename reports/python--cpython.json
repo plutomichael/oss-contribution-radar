@@ -1,0 +1,137 @@
+{
+  "version": 4,
+  "repo": "python/cpython",
+  "sample_scope": "Search API per-label (closed, updated desc, paced 2.2s, 403 retry): label 'easy' = 2615 closed (verified on paced retry after initial secondary-rate-limit 403s); 'good first issue' retry = 0; other requested labels (good-first-issue, beginner-friendly, beginner, easy pickings, first-timers-only, starter, help wanted) returned 0 in initial passes and none exists in the repo's 94-label list (only 'easy'/'docs' are beginner-adjacent), so union = easy only, >=8, no fallback. Newest 20 easy by updated_at (49288..63882, updated 2026-10-09..2026-12-08 but many created 2009-2019 as migrated bpo issues). Per issue read: all comments, full timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED/labels), current assignees, and cross-referenced/mentioned PR details (author, merged, merged_by).",
+  "sampled_issue_numbers": [
+    49288,
+    65058,
+    136757,
+    66074,
+    80642,
+    160050,
+    161270,
+    126031,
+    72542,
+    80334,
+    148268,
+    132467,
+    58247,
+    107689,
+    68241,
+    52008,
+    62944,
+    157892,
+    56596,
+    63882
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di python/cpython: label satu-satunya yang relevan untuk pemula adalah 'easy' (2615 closed), bukan 'good first issue'/'help wanted' yang tidak ada di daftar 94 label repo. Klaim verbal dan assignment GitHub jarang menjadi gerbang: dari 20 thread, assignment eksplisit hanya muncul di beberapa kasus (mis. sobolevn meng-assign AbduazizZiyodov di #132467 setelah ia meminta; csabella meng-assign lalu meng-unassign Mariatta di #80642), dan sebagian besar PR merged tanpa komentar klaim sama sekali — pemenang diam seperti emirplus (#160050, PR160443), techi101 (#126031), nahcmon (#62944), officialasishkumar (#148268), rishiraj38 (#157892), maurycy (#162382). Gerbang sebenarnya adalah PR pertama yang dapat di-merge oleh maintainer core: judul format gh-NNNNN, review oleh maintainer topikal yang disebut di thread, lalu backport otomatis oleh miss-islington ke branch 3.x setelah merge ke main. Kegagalan lazim bersifat sosial/optik: klaim yang dijawab 'go for it' tetapi PR-nya ditutup tidak ter-merge dan issue ditutup not_planned oleh pelapor (omkar-334, #136757, PR151838); klaim bertabrakan dengan PR yang sudah ada sehingga ditantang maintainer (Vara715, #157892); PR raksasa yang diminta dipecah lalu ditutup penulisnya sendiri (#63882, PR24152 karlcow); dan takeover core yang men-supersede PR eksternal yang macet (ZeroIntensity menggantikan Das-Chinmay di #52008 dengan self-merge PR159239; serhiy-storchaka men-supersede PR ringof #32245 di #56596). Beberapa penyelesaian bukan newcomer sama sekali: self-merge core (orsenthil #49288 PR153726 merged_by dirinya; NekoAsakura #161270; ned-deily #66074 2014), atau penutupan maintainer yang mengutip PR lama yang sudah merged bertahun-tahun sebelumnya (hugovk menutup #72542 dengan 'Fixed by PR27376' sementara PR MannXo #154804 ditutup tidak ter-merge). Bukti takeover yang bersih tercatat di badan PR, bukan komentar issue: lul-cas menulis PR162167 melanjutkan #119171 mas192 'who agreed to let me take it over'.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim formal/bot. Komentar singkat seperti 'can i try to work on this' (omkar-334, #136757) atau 'Can I work on this?' (kostyafarber, #107689) dijawab maintainer dengan 'Go for it'/'Go ahead!', tetapi jawaban itu tidak mengunci issue — emirplus, officialasishkumar, dan rishiraj38 mendaratkan PR tanpa komentar klaim sama sekali. Jika sudah ada PR terbuka, klaim kedua ditantang: pochmann bertanya kepada Vara715 (#157892) apa yang salah dengan PR yang ada dan apa yang akan ia lakukan berbeda. Mengambil alih PR orang lain yang macet memerlukan persetujuan penulis asal yang terlihat (lul-cas, PR162167: mas192 setuju menyerahkan #119171).",
+    "assign": "Assignment bersifat ad hoc oleh manusia, bukan bot, dan bukan syarat. Contoh positif: AbduazizZiyodov meminta '@sobolevn Can you assign me to this issue ? I will work on it' (#132467) lalu sobolevn meng-assign-nya pada menit yang sama. Contoh sebaliknya: csabella meng-assign Mariatta di #80642 lalu meng-unassign dalam waktu kurang dari dua bulan, dan issue kemudian berjalan tanpa assignee bertahun-tahun hingga PR miikka merged. Banyak issue 'easy' berumur belasan tahun tetap ber-assignee core historis (abalkin sejak 2015 di #68241, terryjreedy di #56596, theller di #52008) tanpa aktivitas — assignee ≠ sedang dikerjakan siapa pun.",
+    "pr": "PR adalah klaim yang sebenarnya. Format judul gh-NNNNN wajib untuk issue ber-nomor; backport [3.x] tidak dibuat manual oleh kontributor melainkan otomatis oleh bot miss-islington (cherry-pick) setelah PR main di-merge dan label backport terpasang. Jalur sukses tervalidasi: PR kecil terfokus yang di-review maintainer topikal (mis. PR133504 AbduazizZiyodov di-merge JelleZijlstra; PR107697 kostyafarber di-merge kumaraditya303; PR140283 miikka melanjutkan PR dorman #12954 di #80642 di-merge hugovk). Mode gagal: PR terlalu besar diminta dipecah (PR24152, #63882 — penulis menutup sendiri karena kehabisan waktu), PR dorman bertahun-tahun tanpa review hingga issue diambil alih orang lain (#80642: dua PR 2019 mati, PR baru miikka 2025 yang merged), dan PR yang supersede-d oleh PR core dengan pendekatan berbeda (#56596, #52008).",
+    "close": "Issue ditutup oleh merger pada detik merge untuk jalur normal, tetapi 'closed' dalam sampel ini tidak selalu berarti baru selesai: hugovk menutup #72542 (2026) mengutip PR27376 rhyn0 yang sudah merged jauh sebelumnya dan menutup PR154804 MannXo tanpa merge; #66074 sudah ditutup 2014 oleh ned-deily, lalu PR maurycy #162382 (2026) merged dengan mereferensikannya; #136757 ditutup not_planned oleh pelapornya setelah PR omkar-334 ditutup tanpa merge; #80334 ditutup hugovk setahun setelah PR eddymul merged dan sempat di-revert di 3.14 (PR134658). Bot yang berperan adalah bedevere-app (notifikasi/validasi) dan miss-islington (backport), bukan stale-bot penutup massal dalam sampel ini."
+  },
+  "successful_claims": [
+    {
+      "author_login": "AbduazizZiyodov",
+      "quote": "@sobolevn  Can you assign me to this issue ? I will work on it",
+      "issue_number": 132467,
+      "issue_url": "https://github.com/python/cpython/issues/132467",
+      "pr_number": 133504,
+      "pr_url": "https://github.com/python/cpython/pull/133504"
+    },
+    {
+      "author_login": "kostyafarber",
+      "quote": "Can I work on this?",
+      "issue_number": 107689,
+      "issue_url": "https://github.com/python/cpython/issues/107689",
+      "pr_number": 107697,
+      "pr_url": "https://github.com/python/cpython/pull/107697"
+    },
+    {
+      "author_login": "lul-cas",
+      "quote": "This continues #119171 by @mas192, who agreed to let me take it over, and supersedes the original PR",
+      "issue_number": 65058,
+      "issue_url": "https://github.com/python/cpython/issues/65058",
+      "pr_number": 162167,
+      "pr_url": "https://github.com/python/cpython/pull/162167"
+    },
+    {
+      "author_login": "miikka",
+      "quote": "I opened a new PR based on the old one and tried to get it up to date:",
+      "issue_number": 80642,
+      "issue_url": "https://github.com/python/cpython/issues/80642",
+      "pr_number": 140283,
+      "pr_url": "https://github.com/python/cpython/pull/140283"
+    },
+    {
+      "author_login": "SofieTorch",
+      "quote": "Hi, I created the PR #148671 related to this issue documenting the first point mentioned",
+      "issue_number": 58247,
+      "issue_url": "https://github.com/python/cpython/issues/58247",
+      "pr_number": 148671,
+      "pr_url": "https://github.com/python/cpython/pull/148671"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "omkar-334",
+      "quote": "hi guys, can i try to work on this",
+      "issue_number": 136757,
+      "issue_url": "https://github.com/python/cpython/issues/136757",
+      "outcome": "Dijawab 'Go for it' oleh ZeroIntensity tanpa assignment; PR151838 ditutup tidak ter-merge (2026-11-26) dan issue ditutup not_planned oleh pelapor albertedwardson pada hari yang sama."
+    },
+    {
+      "author_login": "CohenAriel",
+      "quote": "It looks like both the PRs have been inactive for four years, so is this still relevant? If so, can I open a new PR?",
+      "issue_number": 80642,
+      "issue_url": "https://github.com/python/cpython/issues/80642",
+      "outcome": "Mengaku belum membuka PR ('Haven't opened a PR yet'); issue akhirnya diselesaikan PR140283 miikka (2026) yang di-merge hugovk."
+    },
+    {
+      "author_login": "lazerg",
+      "quote": "Are you planning to send a PR for this? If not, I have a small patch that makes `l_mod()` use the same `_pylong` path as `l_divmod()` and can open it.",
+      "issue_number": 160050,
+      "issue_url": "https://github.com/python/cpython/issues/160050",
+      "outcome": "Pelapor cfbolz menyerahkan ('go for it'), tetapi PR yang merged adalah PR160443 emirplus (merged_by StanFromIreland); patch lazerg tidak pernah muncul sebagai PR atas namanya."
+    },
+    {
+      "author_login": "grantlouisherman",
+      "quote": "Sorry is this something that is available for pickup?",
+      "issue_number": 148268,
+      "issue_url": "https://github.com/python/cpython/issues/148268",
+      "outcome": "Tidak ada balasan/assignment di thread; PR148309 officialasishkumar di-merge StanFromIreland (2026-10-21) dan PR151820 timurmamedov1 ditutup tidak ter-merge."
+    },
+    {
+      "author_login": "Vara715",
+      "quote": "hey, can i work on this one?",
+      "issue_number": 157892,
+      "issue_url": "https://github.com/python/cpython/issues/157892",
+      "outcome": "Ditantang pochmann ('What's wrong with the already existing PR?'); PR157898 rishiraj38 yang sudah ada di-merge eendebakpt."
+    },
+    {
+      "author_login": "srinivasreddy",
+      "quote": "@terryjreedy I want to take this ticket to finishing line.",
+      "issue_number": 63882,
+      "issue_url": "https://github.com/python/cpython/issues/63882",
+      "outcome": "PR128948 buatannya (comment out empty tests) ditutup tidak ter-merge; issue diselesaikan PR156677 serhiy-storchaka (core, self-merge) pada 2026."
+    }
+  ],
+  "steps": [
+    "Cari label 'easy' saja — itu satu-satunya label pemula yang hidup di python/cpython (2615 closed; 'good first issue'/'help wanted' tidak ada di daftar label repo). Sebelum mulai, baca seluruh thread: banyak issue 'easy' adalah warisan bpo sejak 2009-2019 dengan PR dorman yang bisa di-takeover, bukan lahan kosong.",
+    "Klaim lewat komentar singkat boleh, tetapi itu tidak mengunci apa pun dan assignment jarang terjadi: yang mengunci adalah PR dengan judul 'gh-NNNNN: ...' yang dibuka lebih dulu dan dapat di-review. Bila maintainer topikal yang disebut di issue (mis. ZeroIntensity di #136757: 'tag me for a review') menawarkan review, tag dia di PR — bukan berharap pada assignee.",
+    "Bila sudah ada PR terbuka untuk issue yang sama, jangan sekadar 'can i work on this?': pochmann di #157892 menuntut jawaban apa yang salah dengan PR lama dan apa yang akan dilakukan berbeda. Untuk takeover PR dorman, dapatkan persetujuan penulis asal secara tertulis di PR baru (pola lul-cas terhadap #119171 mas192) agar maintainer mau menutup PR lama sebagai superseded.",
+    "Jaga PR tetap kecil dan terfokus pada satu perubahan: PR24152 di #63882 yang mencampur docstring, penghapusan test, dan revisi test diminta dipecah dan akhirnya ditutup penulisnya karena kehabisan waktu. Ikuti rencana pecah-PR yang disepakati maintainer (terryjreedy membagi #63882 menjadi sub-tugas bernomor sebelum coding).",
+    "Jangan buat PR backport [3.x] sendiri: setelah PR main di-merge maintainer, bot miss-islington otomatis membuat cherry-pick backport (terlihat di hampir semua issue sampel). Tugas kontributor selesai di merge ke main; issue ditutup merger atau maintainer yang mengutip PR tersebut.",
+    "Waspadai penutupan historis: 'easy' kadang ditambahkan bertahun-tahun setelah issue dibuka atau sesaat sebelum ditutup, dan maintainer dapat menutup issue lama dengan mengutip PR yang sudah merged lama (#72542 ditutup 2026 mengutip PR27376) atau menutup not_planned setelah ping tanpa hasil (#136757). Ping maintainer topikal untuk konfirmasi relevansi sebelum berinvestasi pada issue yang tak beraktivitas bertahun-tahun."
+  ],
+  "caveats": [
+    "Skew sampel berat: ordering updated-desc pada label 'easy' didominasi issue migrasi bpo sangat tua (dibuat 2009-2019, ditutup 2026) sehingga pola yang teramati adalah pola penyelesaian issue dorman, bukan kohor newcomer segar.",
+    "Timing label tidak andal: 'easy' di #136757 baru ditambahkan 2026-06-20 saat issue di-reopen, di #126031 ditambahkan 2026-10-23 empat hari sebelum PR merged, di #65058 ditambahkan 2023 untuk issue 2014 — label tidak membuktikan issue itu dimaksudkan untuk pemula sejak awal.",
+    "Pencarian awal per-label terkena secondary rate limit (HTTP 403) untuk beberapa label dan sempat mencatat 0 semu; label 'easy' diverifikasi ulang dengan retry terjadwal (total_count 2615) dan ketiadaan label beginner lain diverifikasi dari daftar 94 label repo itu sendiri serta retry 'good first issue' = 0.",
+    "Status core disimpulkan dari author_association MEMBER/CONTRIBUTOR/NONE pada komentar dan PR serta pola merged_by; endpoint collaborators tidak dipakai. Self-merge core (penulis PR = merged_by) dikeluarkan dari successful_claims sesuai aturan.",
+    "Timeline REST tidak selalu memuat cross-reference untuk PR yang menutup issue: PR14773 (arnolddumas) untuk #68241 ditemukan dari body issue/penyebutan, bukan event CROSS_REFERENCED; sebaliknya timeline #80642/#72542 memuat PR lintas-repo (typeshed, siliconcompiler) yang dikeluarkan sebagai bukti.",
+    "Dua successful_claims terakhir (miikka, SofieTorch) adalah pengumuman PR sendiri di issue, bukan klaim pra-PR; klaim eksplisit pra-pengerjaan yang terverifikasi penuh hanya AbduazizZiyodov (#132467, disertai assignment) dan kostyafarber (#107689), ditambah takeover tertulis lul-cas di badan PR162167."
+  ]
+}

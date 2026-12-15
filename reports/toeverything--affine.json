@@ -1,0 +1,113 @@
+{
+  "version": 4,
+  "repo": "toeverything/AFFiNE",
+  "sample_scope": "Search API closed issues per label (updated desc, 20/halaman): good first issue=47, help wanted=76, good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter=0 (retry 403 paced 2.2s untuk easy pickings pertama). Union 29 issue. >=8 sehingga tanpa fallback; sampel 20 terbaru by updated_at dari union. Dibaca per issue: semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan PR cross-reference (ditambah PR yang disebut di komentar: #3717). Rentang created 2023-04-10 s.d. 2025-11-05, updated sampel 2025-04-29 s.d. 2026-09-07 (banyak updated_at serentak 2026-09-07, indikasi mass-update/bot lama).",
+  "sampled_issue_numbers": [2172, 3714, 3636, 3715, 3559, 3037, 3422, 2933, 2464, 2266, 2205, 1906, 1861, 13869, 5864, 2592, 9577, 2490, 10185, 9648],
+  "confidence": "medium",
+  "narrative": "Pola dominan di AFFiNE bukan claim formal lalu assign ke pengklaim, melainkan PR-first tanpa assignment untuk kontributor luar: tidak ada satu pun dari 20 issue sampel di mana pengklaim eksternal terlihat di-assign, sementara assignee yang muncul di timeline hampir selalu core (pengx17, Brooooooklyn, hwangdev97, xell). Klaim lisan seperti 'working on it' atau 'can I attempt it?' hanya persuasif bila langsung diikuti PR sendiri yang di-merge maintainer (himself65 pada era 2023, pengx17/darkskygit kemudian): blacurrant di #3636 mendapat jawaban 'Yes' dari himself65 lalu PR #3967-nya di-merge, doufa di #9577 menulis 'working on it' lalu PR #12025 di-merge pengx17, dan ideakaran di #3715 mengumumkan PR #3717 dari komentar issue yang kemudian ditutup himself65 dengan 'Things fixed. Thanks to @ideakaran'. Sebaliknya banyak klaim tanpa PR berakhir menggantung: Vivek7038 di #2172, kanweiwei lalu dipshikha-adhikari di #3559, dan belasan pengklaim di #5864 tidak pernah di-assign maupun menghasilkan PR me-merge; di #5864 PR shivraj2805 (#13324) ditutup tanpa merge dan akhirnya pemenang senyap akshajrawat (#14281) yang tidak pernah mengklaim di komentar. Pemenang senyap lain yang tidak dihitung sebagai successful claim: daochouwangu #1861/#1892, Sarvesh521 #3714/#3960 (padahal AlfredRufus, shivam-taneja, Noothan-am lebih dulu bertanya), MichaelYuhe #2205/#2215, dan akshajrawat #13869/#14278 (mengalahkan klaim S-A-Adit, Bridgetamana, harshfi). Issue lain ditutup core, mass-close, atau tanpa resolusi eksternal (#1906, #2266, #3422, #2592, #3037, #2490, #9648, #10185), dan label help wanted/good first issue sering dipasang, dicabut, atau dipasang lagi oleh maintainer lama setelah issue berjalan, bukan gerbang claim.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim/assign untuk newcomer. Pola yang terbukti: komentar singkat menyatakan niat (blacurrant 'can attempt it?' di #3636 dijawab 'Yes' oleh himself65; doufa 'working on it' di #9577) lalu langsung membuka PR. Komentar klaim sendirian tanpa PR tidak menghasilkan apa-apa (Vivek7038 #2172, kanweiwei 'I'll do it.' #3559).",
+    "assign": "Assignment praktis khusus core. Timeline sampel menunjukkan himself65, darkskygit, forehalo, hwangdev97 men-assign pengx17, Brooooooklyn, hwangdev97, xell/JimmFly (#3636, #2592, #3037, #3422); pengklaim eksternal yang meminta assign (harshfi 'kindly assign this issue to me' #13869) tidak pernah di-assign. Tidak ditemukan bot /assign untuk newcomer; affine-issue-bot hanya memposting status triage.",
+    "pr": "PR-first race dengan maintainer sebagai merger (himself65 pada 2023, pengx17/darkskygit pada periode lanjut), umumnya dengan kata kunci penutup di body PR ('close #1861', 'fix #3714', 'Closes #13869'). PR yang kalah ditutup tanpa merge (#13324 shivraj2805 digantikan #14281). Sebagian perbaikan UI/editor mendarat di repo saudara toeverything/blocksuite dan hanya dirujuk dari komentar (#2205, #2464), sehingga cross-reference AFFiNE bisa kosong meski fix ada.",
+    "close": "Close tidak selalu berarti resolusi eksternal. Issue ditutup maintainer/core saat PR merger menutupnya, core menutup manual berbulan-bulan kemudian (#2172 oleh himself65, #2464/#3559, mass-close forehalo 2025-04-29 untuk #2490/#9648/#10185), atau issue core itu sendiri (#1906 oleh himself65). Banyak sampel tidak punya PR sama sekali."
+  },
+  "successful_claims": [
+    {
+      "author_login": "blacurrant",
+      "quote": "I was looking for a good issue as my first contribution and was wondering if I can attempt it?",
+      "issue_number": 3636,
+      "issue_url": "https://github.com/toeverything/AFFiNE/issues/3636",
+      "pr_number": 3967,
+      "pr_url": "https://github.com/toeverything/AFFiNE/pull/3967"
+    },
+    {
+      "author_login": "doufa",
+      "quote": "working on it",
+      "issue_number": 9577,
+      "issue_url": "https://github.com/toeverything/AFFiNE/issues/9577",
+      "pr_number": 12025,
+      "pr_url": "https://github.com/toeverything/AFFiNE/pull/12025"
+    },
+    {
+      "author_login": "ideakaran",
+      "quote": "I have created a PR here https://github.com/toeverything/AFFiNE/pull/3717",
+      "issue_number": 3715,
+      "issue_url": "https://github.com/toeverything/AFFiNE/issues/3715",
+      "pr_number": 3717,
+      "pr_url": "https://github.com/toeverything/AFFiNE/pull/3717"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "shivraj2805",
+      "quote": "I’ll implement a BatterySaverService using Electron’s powerMonitor to reduce animation and local indexing when on battery.",
+      "issue_number": 5864,
+      "issue_url": "https://github.com/toeverything/AFFiNE/issues/5864",
+      "outcome": "PR #13324 ditutup tanpa merge; issue akhirnya diselesaikan PR senyap akshajrawat #14281, bukan dirinya."
+    },
+    {
+      "author_login": "Vivek7038",
+      "quote": "Yes I'd like to help by submitting a PR!",
+      "issue_number": 2172,
+      "issue_url": "https://github.com/toeverything/AFFiNE/issues/2172",
+      "outcome": "Tidak ada PR darinya; maintainer menjawab help center belum ada, issue ditutup berbulan-bulan kemudian oleh himself65 tanpa PR eksternal."
+    },
+    {
+      "author_login": "kanweiwei",
+      "quote": "I'll do it.",
+      "issue_number": 3559,
+      "issue_url": "https://github.com/toeverything/AFFiNE/issues/3559",
+      "outcome": "Tanpa PR; berbulan-bulan kemudian pengklaim baru muncul dan pengx17 menutup issue sambil menyarankan buka issue baru bila mau PR."
+    },
+    {
+      "author_login": "dipshikha-adhikari",
+      "quote": "I'm gonna fix it.",
+      "issue_number": 3559,
+      "issue_url": "https://github.com/toeverything/AFFiNE/issues/3559",
+      "outcome": "Keesokan harinya issue ditutup pengx17 sebagai mungkin terkait modul yang sudah dihapus; tidak ada PR darinya dalam sampel."
+    },
+    {
+      "author_login": "AlfredRufus",
+      "quote": "Hey can I solve  this issue. Can you explain  this more clearer",
+      "issue_number": 3714,
+      "issue_url": "https://github.com/toeverything/AFFiNE/issues/3714",
+      "outcome": "Beberapa penanya lain (shivam-taneja, Noothan-am) juga muncul; pemenang adalah PR senyap Sarvesh521 #3960, bukan pengklaim awal."
+    },
+    {
+      "author_login": "harshfi",
+      "quote": "i want to solve the issue . kindly assign this issue to me.",
+      "issue_number": 13869,
+      "issue_url": "https://github.com/toeverything/AFFiNE/issues/13869",
+      "outcome": "Tidak pernah di-assign; PR senyap akshajrawat #14278 yang di-merge darkskygit, setelah klaim S-A-Adit dan Bridgetamana juga tidak berbuah assign."
+    },
+    {
+      "author_login": "SamantaTarun",
+      "quote": "I'd like to look into this. What is the issue. Could you please describe here? ",
+      "issue_number": 2933,
+      "issue_url": "https://github.com/toeverything/AFFiNE/issues/2933",
+      "outcome": "Maintainer mengarahkan ke Figma; pengklaim lokal lain A1zenSousuke tidak menghasilkan PR AFFiNE yang terverifikasi merge (cross-reference #3026 adalah sebuah issue, 404 sebagai PR), sehingga klaim tidak berujung sukses terverifikasi."
+    },
+    {
+      "author_login": "karthik-anand",
+      "quote": "I'd like to start working on this issue if it is still open.",
+      "issue_number": 5864,
+      "issue_url": "https://github.com/toeverything/AFFiNE/issues/5864",
+      "outcome": "Satu dari banyak pengklaim berurutan (#5864 juga meetsundrani, Anurag-Sarkar, bhanu567, Ishwarsing34, HesamDanaee, S-A-Adit) yang tidak di-assign; assignee tetap core pengx17/hwangdev97 sampai PR senyap akshajrawat menutup."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign: assignee di repo ini praktis core (pengx17/Brooooooklyn/hwangdev97). Tulis klaim satu baris yang menyebut maintainer era issue (himself65 untuk issue UI 2023, pengx17/darkskygit/hwangdev97 untuk issue Electron/newer), lalu segera buka PR sendiri.",
+    "Sertakan kata kunci penutup eksplisit di body PR (mis. 'fix #3714', 'Closes #13869'); PR pemenang di sampel konsisten memakai pola itu agar close otomatis saat di-merge maintainer.",
+    "Untuk issue UI, minta klarifikasi desain/Figma di komentar issue sebelum implementasi panjang — di #2933 maintainer dirinya yang mengarahkan ke Figma dan screenshot target, dan perubahan tanpa target desain berisiko ditolak sebagai tidak sesuai.",
+    "Periksa apakah perbaikan sebenarnya di toeverything/blocksuite: beberapa resolusi sampel (#2205, #2464) dirujuk dan di-merge di sana, jadi PR AFFiNE kosong bukan berarti issue belum dikerjakan orang lain — cari PR saudara itu dulu sebelum menduplikasi.",
+    "Claim berulang tanpa PR aktif (pola gagal di #3559 dan #5864) tidak mengamankan issue; bila sudah ada klaim lain, satu-satunya pembeda di sampel adalah PR yang benar-benar dibuka dan di-merge, bukan komentar niat yang lebih dulu."
+  ],
+  "caveats": [
+    "Sampel tergiring updated_at: banyak issue lama (2023) terangkat karena updated_at serentak 2026-09-07 (mass-update/bot), sehingga era himself65 mendominasi bukti claim; maintainer merger kemudian bergeser ke pengx17/darkskygit.",
+    "Union hanya dari halaman pertama 20 per label (per_page=20); total label jauh lebih besar (good first issue 47, help wanted 76), jadi 20 sampel bukan kohort lengkap.",
+    "Label help wanted/good first issue tidak stabil: di #2464 label good first issue dipasang lalu dicabut beberapa hari kemudian, di #2490/#3037 label dicabut-dipasang lagi oleh EYHN pada 2023-12, sehingga label tidak reliable sebagai tanda issue terbuka untuk newcomer.",
+    "Cross-reference #3026 di #2933 menunjuk issue (bukan PR AFFiNE yang bisa di-fetch), dan #3717 hanya disebut di komentar bukan cross-reference; PR blocksuite yang dirujuk (#2205, #2464) tidak dihitung sebagai PR AFFiNE pemenang.",
+    "Status core sebagian disimpulkan secara perilaku dari author_association dan pola assign/merge/close berulang (himself65 berasosiasi NONE namun berulang kali merger/assigner), bukan dari daftar collaborator terverifikasi.",
+    "Bukti hanya dari GitHub issues/PRs; saran kontribusi di docs/CONTRIBUTING di luar sampel thread tidak diaudit."
+  ]
+}

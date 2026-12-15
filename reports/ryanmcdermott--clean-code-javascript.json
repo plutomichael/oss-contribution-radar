@@ -1,0 +1,50 @@
+{
+  "version": 4,
+  "repo": "ryanmcdermott/clean-code-javascript",
+  "sample_scope": "Search API per label (closed, updated desc, pace 2.2s, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0 (setelah retry 403), starter=0, help wanted=0; union berlabel=0 (<8) sehingga fallback ke 20 issue closed terbaru secara keseluruhan (total_count fallback=168). Dibaca penuh per issue: semua komentar (termasuk paginasi), timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-ref bila ada. Rentang updated sampel: 2024-08-23 sampai 2026-12-14. Repo memiliki has_issues=true dan label repo hanya bug, duplicate, enhancement, help wanted, invalid, question, wontfix.",
+  "sampled_issue_numbers": [
+    396,
+    446,
+    723,
+    706,
+    644,
+    562,
+    557,
+    558,
+    559,
+    560,
+    561,
+    563,
+    564,
+    574,
+    575,
+    576,
+    577,
+    578,
+    579,
+    580
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan dalam sampel fallback ini bukan claim, assign, lalu PR, melainkan issue ditutup oleh pelapornya sendiri tanpa komentar penyelesaian, tanpa assignee, dan tanpa PR cross-referenced. Sembilan belas dari 20 issue tidak memiliki komentar sama sekali; sebagian besar adalah spam duplikat berjudul Autocad/Autodesk (#557-#564, #574-#580) dan crack-download (#644) yang ditutup beberapa detik sampai hitungan jam oleh akun yang sama yang membuat issue, serta issue uji/kosong #723 dan #706 yang juga self-closed. Satu-satunya issue berisi diskusi substantif adalah #396, permintaan terjemahan bahasa Slovenia yang ditutup sendiri oleh eXamqle pada 2026-12-14 tanpa komentar atau PR, dan #446 yang kosong isinya sehingga hanya memancing komentar meminta klarifikasi dari giovanyosorio, hrohilla2k4, jikrana-del, dan ayushverma03 sebelum akhirnya ditutup sendiri oleh pelapor lrangela. Tidak satu pun dari 20 thread menunjukkan komentar klaim mengambil pekerjaan, assignment kepada kontributor eksternal, PR yang dirujuk, atau merge; karena itu tidak ada successful_claims maupun failed_claims yang dapat dibuktikan secara verbatim dari sampel ini, dan 'closed' di sini tidak berarti resolved melainkan dibuang/ditutup pelapor atau spam.",
+  "how_take": {
+    "claim": "Tidak ditemukan mekanisme claim dalam sampel: tidak ada komentar kontributor eksternal yang menyatakan mengambil issue mana pun. Pada #446 komentar yang ada hanya meminta elaborasi (mis. giovanyosorio: 'Please provide more information'), bukan claim; 4 komentar lain serupa. Repo juga tidak memiliki label beginner apa pun yang terpakai untuk issue closed (semua label yang dicari = 0).",
+    "assign": "Tidak ditemukan assignment dalam sampel: semua issue berassignees kosong, tidak ada event ASSIGNED/UNASSIGNED pada timeline yang dibaca, dan tidak ada bot assign maupun penolakan assign dari maintainer. Tidak adanya assign di sini adalah ketiadaan bukti jalur take, bukan prosedur resmi yang teramati.",
+    "pr": "Tidak ada PR cross-referenced pada satu pun dari 20 issue sampel, sehingga tidak ada rantai claim→PR→merge yang terverifikasi. Konteks repo: root hanya berisi README.md, LICENSE, dan .gitattributes (tidak ada CONTRIBUTING), dan bagian Translation di README menautkan terjemahan-terjemahan sebagai repo eksternal terpisah, bukan sebagai PR di repo ini.",
+    "close": "Penutupan didominasi self-close oleh pelapor: timeline menunjukkan closed oleh eXamqle (#396), lrangela (#446), MEDABIBA (#723), Sandile114 (#706), Sammael0302 (#644), dan Leejiwoo011201 untuk deretan spam #557-#564/#574-#580, tanpa commit penutup. Jadi di sampel ini closed ≠ resolved dan ≠ merged PR."
+  },
+  "successful_claims": [],
+  "failed_claims": [],
+  "steps": [
+    "Jangan mengandalkan label beginner atau assignment di repo ini: pencarian closed per label good first issue/beginner/easy/help wanted semuanya 0 dan label repo hanya label default GitHub (bug, enhancement, help wanted, dll.), jadi tidak ada gerbang claim yang terverifikasi untuk ditunggu.",
+    "Hindari issue kosong/spam seperti #446, #723, #706, dan deretan #557-#580: dalam sampel semuanya berakhir self-closed tanpa PR, jadi issue tanpa isi konkret bukan jalur kontribusi yang hidup.",
+    "Untuk pekerjaan konten/terjemahan, sadari README mengarahkan terjemahan ke repo eksternal terpisah per bahasa (bagian Translation), bukan flow PR terjemahan di repo ini; permintaan terjemahan baru seperti #396 (Slovenia) pun berakhir self-closed tanpa tindak lanjut di repo ini.",
+    "Karena tidak ada CONTRIBUTING dan tidak ada contoh claim→assign→PR di sampel terbaru, perlakukan issue di sini sebagai tidak memiliki proses take resmi: siapkan kontribusi yang sudah jadi dan dapat ditinjau mandiri daripada mengharapkan assignee, label, atau pendampingan maintainer sebelum mulai."
+  ],
+  "caveats": [
+    "Sampel fallback (bukan berlabel beginner): union berlabel = 0 karena pemula tidak dipakai; 20 closed terbaru didominasi spam self-closed (#557-#564, #574-#580, #644) sehingga sampel sangat skew dan tidak mewakili issue substantif historis repo.",
+    "Confidence low: tidak ada satu pun PR cross-referenced, assignee, atau komentar claim dalam sampel, sehingga how_take di atas adalah laporan ketiadaan jalur take yang terverifikasi, bukan bukti bahwa tidak pernah ada jalur seperti itu di masa lalu.",
+    "first-timers-only sempat terkena HTTP 403 (secondary rate limit) dan baru menghasilkan 0 setelah retry paced; label lain diverifikasi 0 dan daftar label repo memang tidak memuat label beginner/first-timers-only sama sekali.",
+    "Penilaian core bersifat perilaku: semua author/closer dalam sampel ber-author_association NONE; tidak ditemukan maintainer/core yang mengassign, meng-merge, atau menutup issue dalam sampel ini.",
+    "Tanggal updated sampel membentang 2024-08-23 sampai 2026-12-14 (skew updated-desc, termasuk necrobump/self-close lama seperti #396 dari 2022), jadi sampel bukan kohort kontributor baru yang segar."
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "version": 4,
+  "repo": "Significant-Gravitas/AutoGPT",
+  "sample_scope": "Search API per label is:issue is:closed sort=updated desc (per_page=20, 2.2s pacing, 403 retry/backoff): good first issue total_count=135 fetched=20; help wanted total_count=45 fetched=20; good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter all 0 (beginner and easy pickings returned 403 on first attempts and 0 after paced retries). Union=40 issues. No fallback to closed-overall because labelled union >=8. Sample=newest 20 by updated_at, all from good first issue: 9193,9416,9252,9326,8952,9000,9860,8887,9879,9312,8793,7541,8946,11041,9325,9863,9175,10657,11139,11111 (updated 2026-02-10 to 2026-12-09; most created 2024-2025). Per issue read all comments, ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED timeline, assignees, and every cross-referenced in-repo PR (author/merged/merged_by/body).",
+  "sampled_issue_numbers": [
+    9193,
+    9416,
+    9252,
+    9326,
+    8952,
+    9000,
+    9860,
+    8887,
+    9879,
+    9312,
+    8793,
+    7541,
+    8946,
+    11041,
+    9325,
+    9863,
+    9175,
+    10657,
+    11139,
+    11111
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel adalah PR-first tanpa assignment resmi: maintainer berulang kali menolak assign dan menyuruh kontributor langsung membuka PR, misalnya itsababseh di #9416 menulis 'We don't assign tickets you can just pick things up as you wish', Pwuts di #11139/#11111 menjawab 'feel free to just submit a PR and link it to this issue', dan ntindle di #9252 menjelaskan 'we try not to assign since its loads of extra work on our side chasing everyone down'. Assignment sesekali memang terjadi di awal (#9252 untuk jlopezmarti20, #11041 untuk aryash45), tetapi tidak stabil: jlopezmarti20 di-unassign dan PR-nya #9486 closed unmerged, sedangkan aryash45 di-unassign Pwuts dengan alasan 'I don't see any progress'. Karena itu klaim komentar saja hampir tidak bernilai; yang menentukan adalah siapa yang paling dulu membuka PR yang bisa di-merge, dan sampel penuh balapan PR duplikat (#9860 delapan PR, #11041 tujuh PR, #8952/#9193 empat PR, #11139 empat PR). Banyak pemenang justru silent winner tanpa komentar klaim sama sekali, seperti turboslapper di #9312, chernistry di #9325, aviu16 di #11139, dan primorLee di #8952, sementara pengklaim generik berulang seperti Quantum0uasar yang meminta banyak issue pada Mei 2026 tidak menghasilkan PR yang di-merge. Penutupan issue juga sering terlambat atau tidak berarti selesai saat itu juga: #9252 baru ditutup Oktober 2026 padahal PR #10410 merged Juli 2025, #9416 dan #9863 ditutup sebagai completed setelah komentar menunjukkan fitur sudah ada di master/PR lain, #7541 ditandai not_planned, dan #8946 sempat ditutup otomatis oleh stale bot sebelum dibuka kembali.",
+  "how_take": {
+    "claim": "Klaim formal pada dasarnya tidak ada. Komentar 'please assign me' sangat sering (mis. AbhinavBhardawaj di #11111, aryash45 di #11041), tetapi maintainer menjawabnya dengan penolakan assign dan izin PR langsung. Bukti terkuat adalah rantai vickywane di #9252 yang setelah klaim membuka PR #10410 dan merged, serta anonymous-lad2 di #9326 yang berkomentar singkat lalu PR #13456 merged oleh ntindle. Sebaliknya banyak klaim generik berulang tanpa PR yang merged, dan banyak pemenang PR tidak pernah mengklaim di issue.",
+    "assign": "Tidak ada bot assign dan assignment bukan gerbang resmi. Maintainer sesekali memberi assignment secara manual di periode awal (#9252 oleh ntindle, #11041 oleh Pwuts), tetapi kemudian kebijakan yang diucapkan adalah tidak meng-assign (kutipan itsababseh di #9416 dan Pwuts di #11111/#11139). Jika terlanjur di-assign, statusnya rapuh: Pwuts meng-unassign aryash45 di #11041 karena tidak ada progres, dan jlopezmarti20 kehilangan assignment di #9252 sebelum vickywane mengambil alih tanpa assignment. ntindle bahkan menulis di #9252 bahwa setelah beberapa PR kontributor akan diberi izin assign sendiri.",
+    "pr": "PR adalah mekanisme pengambilan yang sesungguhnya dan sifatnya balapan first-mergeable: banyak PR duplikat per issue, PR lama closed unmerged atau superseded, dan pemenang sering silent winner. Merge dilakukan maintainer (terutama ntindle, Pwuts, majdyz) lewat merge queue, biasanya dengan body Fixes #N dan checklist/test plan. PR core self-merge disingkirkan dari bukti newcomer, misalnya kcze di #9193 (PR #17933 author=merged_by), Abhi1992002 di #9879 (PR #13680 self-merge), dan Pwuts di #10657 (PR #12453 self-merge); PR dari MEMBER Bentlybro di #11111 juga diperlakukan sebagai resolusi core, bukan klaim eksternal.",
+    "close": "Close tidak selalu berarti fix baru saja merged. Issue sering ditutup berbulan-bulan kemudian oleh maintainer dalam sweep verifikasi (#9252, #9326, #8952 ditutup ntindle pada Oktober 2026 dengan komentar 'Fixed by #...' yang menunjuk PR yang sudah merged jauh sebelumnya), atau ditutup sebagai completed karena ternyata sudah delivered di master/PR lain (#9416 via ReplicateModelBlock/PR #10337 menurut komentar ZYZ666-RGB; #9863 via PR #10071 menurut LUERUI). Ada juga close not_planned (#7541 oleh Torantulino) dan close otomatis stale oleh github-actions[bot] (#8946) yang kemudian dibuka lagi."
+  },
+  "successful_claims": [
+    {
+      "author_login": "vickywane",
+      "quote": "I would love to get this assigned to me, and I'll open a PR with a fix.",
+      "issue_number": 9252,
+      "issue_url": "https://github.com/Significant-Gravitas/AutoGPT/issues/9252",
+      "pr_number": 10410,
+      "pr_url": "https://github.com/Significant-Gravitas/AutoGPT/pull/10410"
+    },
+    {
+      "author_login": "anonymous-lad2",
+      "quote": "I'd love to work on this",
+      "issue_number": 9326,
+      "issue_url": "https://github.com/Significant-Gravitas/AutoGPT/issues/9326",
+      "pr_number": 13456,
+      "pr_url": "https://github.com/Significant-Gravitas/AutoGPT/pull/13456"
+    },
+    {
+      "author_login": "majiayu000",
+      "quote": "I've been looking into this and traced the root cause.",
+      "issue_number": 9175,
+      "issue_url": "https://github.com/Significant-Gravitas/AutoGPT/issues/9175",
+      "pr_number": 12504,
+      "pr_url": "https://github.com/Significant-Gravitas/AutoGPT/pull/12504"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "jlopezmarti20",
+      "quote": "I'm super new to open source contributions and I would like to see if I can be assigned and contribute to this issue if still open.",
+      "issue_number": 9252,
+      "issue_url": "https://github.com/Significant-Gravitas/AutoGPT/issues/9252",
+      "outcome": "Diberi assignment oleh ntindle lalu di-unassign; PR #9486 closed unmerged. Issue akhirnya diselesaikan PR vickywane #10410."
+    },
+    {
+      "author_login": "aryash45",
+      "quote": "i would like to work on this please assign this to me",
+      "issue_number": 11041,
+      "issue_url": "https://github.com/Significant-Gravitas/AutoGPT/issues/11041",
+      "outcome": "Di-assign Pwuts, lalu di-unassign karena 'I don't see any progress'; PR #11255 closed unmerged. Pemenang silent PR #12805 oleh joemunene-by."
+    },
+    {
+      "author_login": "AbhinavBhardawaj",
+      "quote": "can you assign this issue to me.",
+      "issue_number": 11111,
+      "issue_url": "https://github.com/Significant-Gravitas/AutoGPT/issues/11111",
+      "outcome": "Pwuts menolak assign ('feel free to just submit a PR'); Abhinav tidak membuka PR. Issue diselesaikan PR core Bentlybro #11857 merged oleh ntindle."
+    },
+    {
+      "author_login": "Ahmedali1010",
+      "quote": "I would like to work on this issue and submit a PR. Could you assign it to me?",
+      "issue_number": 8952,
+      "issue_url": "https://github.com/Significant-Gravitas/AutoGPT/issues/8952",
+      "outcome": "PR #13429 closed unmerged; issue kemudian diselesaikan silent winner primorLee PR #14135 merged oleh ntindle (komentar penutup menyebut #12146 hanya workaround lama yang superseded)."
+    },
+    {
+      "author_login": "Kidus5168",
+      "quote": "I'd like to work on this issue.",
+      "issue_number": 9879,
+      "issue_url": "https://github.com/Significant-Gravitas/AutoGPT/issues/9879",
+      "outcome": "PR #13639 closed unmerged setelah klaim/root-cause detail; issue ditutup oleh self-merge core Abhi1992002 PR #13680 (author=merged_by), jadi bukan kemenangan klaim eksternal."
+    },
+    {
+      "author_login": "gmivan",
+      "quote": "I'm interested to implement this. Please assign it to me if this is still actually.",
+      "issue_number": 9416,
+      "issue_url": "https://github.com/Significant-Gravitas/AutoGPT/issues/9416",
+      "outcome": "Dijawab itsababseh bahwa repo tidak meng-assign tiket; gmivan tidak membuka PR merged. Issue akhirnya ditutup sebagai sudah delivered (ReplicateModelBlock/PR #10337 menurut komentar penutup), bukan oleh PR pengklaim."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: maintainer (Pwuts, ntindle, itsababseh) secara eksplisit menolak meng-assign — berkomentar singkat berisi rencana/root cause lalu langsung buka PR yang terhubung ke issue, seperti pola vickywane (#9252) dan majiayu000 (#9175).",
+    "Sebelum mulai, periksa semua cross-referenced PR dan master/dev di thread: di #9416 dan #9863 fitur ternyata sudah ada, dan bukti commit/PR lama ('already fixed', PR #10071/#10337) lebih berguna untuk meminta close-completed daripada membuka PR duplikat.",
+    "Perlakukan ini sebagai balapan PR: sampel memperlihatkan 4-8 PR duplikat per issue (#9860, #11041, #8952). Buka satu PR fokus sedini mungkin dengan 'Fixes #N', root cause, dan checklist/test plan seperti PR merged #10410/#12504/#13456, lalu responsif terhadap review maintainer ntindle/Pwuts/majdyz.",
+    "Jika PR orang lain terlihat draft/stuck, tanya penulisnya secara eksplisit sebelum mengambil alih (pola joemunene-by di #9879 terhadap AKSHEXXXX dan PR draft #11347) — mengambil alih diam-diam berisiko tabrakan dengan PR yang masih dikejar pemiliknya.",
+    "Jika terlanjur diberi assignment manual oleh Pwuts/ntindle, tunjukkan progres berupa PR dalam hitungan hari: aryash45 di-unassign karena tidak ada progres dan jlopezmarti20 kehilangan assignment-nya, sementara klaim generik berulang tanpa PR (mis. Quantum0uasar di banyak issue) tidak pernah berujung merged di sampel ini."
+  ],
+  "caveats": [
+    "Sampel adalah 20 closed issue terbaru berdasarkan updated_at per 2026-12-15, tetapi sebagian besar dibuat 2024-2025 dan ditutup lewat sweep 2026; ordering updated-desc terdistorsi necrobump/spam komentar akhir (mis. spam promosi di #9000 tahun 2026 dan template 'Reliability note' berulang oleh IgorGanapolsky), jadi sampel bukan kohort newcomer segar.",
+    "Label beginner dan easy pickings mengembalikan 403 pada percobaan pertama lalu 0 setelah retry ber-backoff; label-label selain good first issue dan help wanted tercatat 0 dan tidak diversifikasi sampel.",
+    "Timeline #9416 dan #9326 tercemar cross-reference bot github-actions[bot] ke nomor PR 1-22 milik repo lain; nomor asing itu disaring dengan verifikasi html_url repo target dan tidak dipakai sebagai bukti.",
+    "Core self-merge dan resolusi core disingkirkan dari successful_claims (kcze #9193, Abhi1992002 #9879, Pwuts #10657 author=merged_by; Bentlybro MEMBER di #11111; ntindle di #8793), tetapi status core diinferensikan dari author_association MEMBER/CONTRIBUTOR dan pola merged_by karena endpoint collaborators tidak dipakai.",
+    "Banyak pemenang merged PR adalah silent winner tanpa komentar klaim (turboslapper #9312, chernistry #9325, aviu16 #11139, primorLee #8952, MK4070/tlysanhuo #8887); mereka dicatat dalam narrative/how_take sebagai pola race, bukan sebagai successful_claims.",
+    "Reporter-fix tidak ditemukan sebagai pola dominan di sampel ini; issue mayoritas direporter MEMBER (Torantulino/ntindle/Pwuts), sehingga jalur reporter=PR-author eksternal tidak terwakili."
+  ]
+}

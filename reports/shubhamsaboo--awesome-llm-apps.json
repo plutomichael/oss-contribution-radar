@@ -1,0 +1,101 @@
+{
+  "version": 4,
+  "repo": "Shubhamsaboo/awesome-llm-apps",
+  "sample_scope": "Search API per label (closed, sort updated desc, per_page 30, pace 2.2s, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0 (first attempt 403, paced retry returned 0), easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union=0 (<8), so fallback: newest 20 closed overall (updated 2026-09-08 to 2026-12-02). Per issue read all comments, full timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED), current assignees, and every cross-referenced/mentioned PR in this repo (author, merged, merged_by, title/body).",
+  "sampled_issue_numbers": [
+    1372,
+    1376,
+    1329,
+    1194,
+    1296,
+    1192,
+    1164,
+    1135,
+    1111,
+    1237,
+    1261,
+    1198,
+    1143,
+    869,
+    1245,
+    1215,
+    1200,
+    1155,
+    1138,
+    1152
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominannya bukan klaim-lalu-assignment, melainkan PR-first tanpa assignment sama sekali: dalam 20 issue tertutup terbaru ini tidak ada satu pun event ASSIGNED/UNASSIGNED dan semua assignees kosong saat dibaca, termasuk pada umbrella issue #1194 yang direspons banyak kontributor eksternal. Di #1194 beberapa orang menulis klaim spesifik per sub-bug (mis. megandas untuk Bug 4, Kshitij-ambuskar untuk Bug 7, yangjian7zhong untuk Bug 11, L4XB untuk Bug 13) tanpa menunggu jawaban maintainer, lalu membuka PR terpisah per sub-bug yang akhirnya di-merge oleh Shubhamsaboo; tetapi jalur yang sama juga berhasil tanpa klaim sama sekali, misalnya PR #1214, #1221 untuk #1215, dan #1220 untuk #1192 dari kontributor yang tidak pernah mengklaim di issue. Sebagian besar penyelesaian lain adalah reporter-fix diam-diam: leninworld membuka sendiri #1372/#1376/#1329 lalu PR-nya sendiri (#1373/#1377/#1330) di-merge, begitu juga akhilbharati244 pada #1245 dan midasstack pada #1152/#1155, sehingga ini dicatat sebagai konteks bukan klaim eksternal. Penutupan issue hampir selalu dilakukan Shubhamsaboo, sering dalam detik yang sama dengan merge PR (mis. #1372, #1245) atau berminggu-minggu kemudian secara batch (banyak PR #1194 di-merge 2026-10-18, issue ditutup 2026-11-28); 'closed' juga berarti ditolak sebagai proposal, duplikat, atau di luar scope (mis. #1164, #1135, #1111, #1138), bukan selalu resolved.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim resmi dan tidak ada label beginner yang hidup (semua sembilan label pemula menghasilkan 0). Pada satu-satunya umbrella thread dengan klaim eksplisit (#1194), kontributor menulis niat per sub-bug — megandas: 'I'd like to work on Bug #4', Kshitij-ambuskar: 'I'd like to take Bug 7', yangjian7zhong: 'I'd like to take Bug 11', L4XB: 'I'd like to take Bug 13 ... I have a fix with tests ready' — tanpa persetujuan eksplisit dari maintainer, dan PR mereka tetap di-merge. Klaim bersifat koordinasi sukarela untuk menghindari tumpang-tindih sub-bug, bukan izin; banyak PR sukses bahkan tanpa klaim sama sekali.",
+    "assign": "Assignment praktis tidak ada: nol event ASSIGNED/UNASSIGNED dalam timeline ke-20 issue dan assignees kosong di semuanya. Tidak ada bot assign, tidak ada penolakan assign (memang tidak ada yang meminta), dan tidak ada deadline/unassign. Seseorang bisa menjadi satu-satunya pengerja hanya karena PR-nyalah yang dibuka/di-merge, bukan karena ditugaskan.",
+    "pr": "PR-first dan sering menjadi balapan diam-diam: kontributor langsung membuka PR yang merujuk Fixes #N atau menyebut nomor sub-bug di judul/body, tanpa menunggu assign. PR eksternal yang kecil dan ter-scope (satu sub-bug #1194, regresi test) di-merge oleh Shubhamsaboo, kadang berminggu-minggu kemudian dalam batch (mis. #1233/#1234/#1235/#1236/#1240 pada Oktober 2026). Kegagalan khas bukan penolakan teknis melainkan PR proposals yang ditutup tanpa merge karena konflik, tautan promosi, tracking beacon, atau di luar scope (PR #1163, #1154, #1197, #1142). Reporter-fix (author issue = author PR) umum dan sah bila di-merge maintainer, tetapi tidak dihitung sebagai klaim eksternal.",
+    "close": "Issue ditutup oleh Shubhamsaboo (owner) dalam seluruh sampel: beberapa detik setelah PR terkait di-merge (issue dan PR closed_at hampir identik, mis. #1372/#1373, #1245/#1246), atau kemudian dalam batch pembersihan (mis. proposal #1164/#1135/#869/#1111 ditutup 2026-11-03 s.d. 2026-11-06 dengan komentar templated yang menjelaskan alasan). Jadi 'closed' tidak selalu berarti resolved: closed bisa berarti merged, duplikat yang dikonsolidasikan (#869 ke #1111, #1143 ke #1164), incomplete (#1296), atau ditolak scope. Satu-satunya self-merge core adalah PR #1204 oleh Shubhamsaboo sendiri untuk #1200, yang dikeluarkan dari klaim sukses."
+  },
+  "successful_claims": [
+    {
+      "author_login": "megandas",
+      "quote": "Hi! I'd like to work on Bug #4 (content: null causing a TypeError in ai_agent_governance).",
+      "issue_number": 1194,
+      "issue_url": "https://github.com/Shubhamsaboo/awesome-llm-apps/issues/1194",
+      "pr_number": 1240,
+      "pr_url": "https://github.com/Shubhamsaboo/awesome-llm-apps/pull/1240"
+    },
+    {
+      "author_login": "Kshitij-ambuskar",
+      "quote": "Hi! I'd like to take **Bug 7** (code-fence-only reply raising IndexError in",
+      "issue_number": 1194,
+      "issue_url": "https://github.com/Shubhamsaboo/awesome-llm-apps/issues/1194",
+      "pr_number": 1233,
+      "pr_url": "https://github.com/Shubhamsaboo/awesome-llm-apps/pull/1233"
+    },
+    {
+      "author_login": "L4XB",
+      "quote": "I'd like to take **Bug 13** (`ai-deep-research-agent`: the sub-agent's last message is indexed without a guard, and search failures are passed on as content).",
+      "issue_number": 1194,
+      "issue_url": "https://github.com/Shubhamsaboo/awesome-llm-apps/issues/1194",
+      "pr_number": 1257,
+      "pr_url": "https://github.com/Shubhamsaboo/awesome-llm-apps/pull/1257"
+    },
+    {
+      "author_login": "yangjian7zhong",
+      "quote": "Hi! I'd like to take **Bug 11** - empty tool arguments silently becoming a valid empty call, and tool arguments never being validated against the tool's",
+      "issue_number": 1194,
+      "issue_url": "https://github.com/Shubhamsaboo/awesome-llm-apps/issues/1194",
+      "pr_number": 1256,
+      "pr_url": "https://github.com/Shubhamsaboo/awesome-llm-apps/pull/1256"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "crazyshubham",
+      "quote": "I can fix this will you allow me to do that?",
+      "issue_number": 1155,
+      "issue_url": "https://github.com/Shubhamsaboo/awesome-llm-apps/issues/1155",
+      "outcome": "Terlambat/superseded: reporter midasstack sudah memperbaiki lewat PR #1156 yang di-merge 2026-09-14; komentar klaim 2026-09-12 dibalas reporter 'Issue was already fixed. Thanks!' dan owner menutup #1155 sebagai completed pada 2026-09-26. Tidak ada PR dari crazyshubham."
+    },
+    {
+      "author_login": "belentani7",
+      "quote": "Happy to submit a PR with the fix.",
+      "issue_number": 1215,
+      "issue_url": "https://github.com/Shubhamsaboo/awesome-llm-apps/issues/1215",
+      "outcome": "Tidak terealisasi oleh pengklaim: tidak ada PR dari belentani7; perbaikan CORS #1215 landing lewat PR #1221 oleh chaarvilakshmisai-oss (tanpa klaim di issue) yang di-merge Shubhamsaboo 2026-10-18. Klaim niat saja tidak mengunci pekerjaan."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment atau 'good first issue': repo ini tidak punya label pemula yang hidup dan tidak pernah meng-assign dalam sampel — langsung kerjakan dan buka PR terhubung (Fixes #N) bila bug-nya jelas.",
+    "Pada issue umbrella multi-bug seperti #1194, tulis klaim spesifik per sub-bug (nomor bug + file/fungsi target + rencana test) sebelum membuka PR; ini koordinasi sukarela untuk menghindari dua PR pada bug yang sama, bukan permintaan izin — jawaban maintainer tidak ditunggu dalam thread yang berhasil.",
+    "Jaga PR tetap sekecil sub-bug-nya: satu bug per PR, sertakan reproduksi dan regression test seperti PR #1233/#1240/#1256 yang di-merge; PR yang lebih besar untuk proposal app baru harus berupa folder runnable self-contained dengan README-nya sendiri.",
+    "Sebelum mengklaim/mengerjakan, baca dulu PR dan komentar terbaru: reporter-fix sangat umum (midasstack #1152/#1155, leninworld #1372/#1376/#1329) dan klaim yang terlambat menjadi mubazir, seperti crazyshubham pada #1155.",
+    "Untuk usulan app/tutorial baru, ikuti gate owner yang terlihat di penutupan #1164/#1135/#1111/#1138: tanpa tautan promosi/tracking beacon, tanpa konflik, folder pakai underscores dan ditambahkan ke root README, dan verifikasi dari fresh clone bahwa app benar-benar jalan — PR yang gagal syarat ini ditutup tanpa merge dan issue-nya ikut ditutup.",
+    "Harapkan merge batch yang lambat dari owner (Shubhamsaboo) dan issue yang baru ditutup setelah merge atau dalam batch pembersihan terpisah; 'closed' pada repo ini bisa berarti merged, duplikat, incomplete, atau ditolak scope, jadi cek komentar penutup owner sebelum menyimpulkan nasib PR Anda."
+  ],
+  "caveats": [
+    "Label beginner: kesembilan label dicari terpisah; delapan langsung 0, label 'beginner' kena 403 pada percobaan pertama lalu retry dengan pacing 2.2s/backoff mengembalikan 0 — bukan diasumsikan 0 tanpa retry. Union labelled = 0 (<8), sehingga fallback ke 20 closed overall terbaru (updated 2026-09-08 s.d. 2026-12-02) dengan confidence medium.",
+    "Sampel fallback didominasi proposal app baru dan listing eksternal yang ditutup owner/template, bukan kohort issue pemula; pola 'tanpa assignment' dinilai dari absennya event ASSIGNED di seluruh timeline 20 issue, tetapi tidak membuktikan assignment tidak pernah terjadi di issue lama di luar sampel.",
+    "Reporter-fix dikeluarkan dari successful_claims: leninworld (#1372/#1376/#1329), akhilbharati244 (#1245), midasstack (#1152/#1155), rosh93an tidak mengklaim untuk #1192, dan PR silent lain pada #1194 (#1214 Omarinho12345, #1281 sshnox, #1318 NTbankey1) dicatat di narasi saja, bukan klaim. PR self-merge core #1204 oleh Shubhamsaboo untuk #1200 juga dikeluarkan.",
+    "Status core disimpulkan secara behavioral (Shubhamsaboo adalah merger/closer di seluruh sampel; authorAssociation OWNER pada komentar penutupannya); endpoint collaborators tidak dipakai.",
+    "Satu cross-reference lintas repo pada #1194 (smusali/echoChain#105) bukan PR repo ini dan dikeluarkan sebagai bukti; semua PR yang dikutip diverifikasi html_url-nya di bawah Shubhamsaboo/awesome-llm-apps.",
+    "Kutipan Kshitij-ambuskar dan yangjian7zhong adalah prefix verbatim (dipotong di batas kata/≤160 char) dari komentar klaim aslinya pada #1194; keduanya terverifikasi sebagai substring komentar penulis tersebut pada data mentah."
+  ]
+}

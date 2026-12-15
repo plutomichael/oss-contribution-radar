@@ -1,0 +1,139 @@
+{
+  "version": 4,
+  "repo": "caddyserver/caddy",
+  "sample_scope": "Search API per-label (closed,updated desc,paced 2.2s,retry 403): label persis yang diminta (good first issue, good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted) semuanya 0 setelah retry paced untuk easy/first-timers-only yang sempat 403. Label repo sebenarnya beremoji-suffix: 'good first issue :baby_chick:' total_count=143 dan 'help wanted :sos:' total_count=149; union diurut updated desc dan diambil 20 terbaru (updated 2026-03-05 s.d. 2026-10-04, tetapi beberapa issue dibuat 2022-2025 dan baru ditutup belakangan). Per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED/dll, assignees, dan PR cross-referenced (diverifikasi URL-nya di repo ini; PR asing dicatat terpisah). Bukan fallback closed-overall: fallback sempat diambil saat label persis 0, lalu diganti sampel berlabel emoji yang sebenarnya.",
+  "sampled_issue_numbers": [
+    8127,
+    7122,
+    7845,
+    7994,
+    7525,
+    7938,
+    7985,
+    7959,
+    7893,
+    7891,
+    6293,
+    7815,
+    7079,
+    7612,
+    6267,
+    5471,
+    7391,
+    7562,
+    6347,
+    4907
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di 20 issue berlabel emoji ini bukan assignment, melainkan klaim komentar singkat lalu PR segera, tanpa penguncian: yang lebih dulu punya PR mergeable yang sesuai arahan maintainer menang, dan klaim orang lain kalah. Buktinya #7985: adityabagla7 menulis 'I'll take this.' dan membuka PR #7987, tetapi reporter SashaMIT membuka PR #7988 sendiri yang di-merge; #7815: oksusucha klaim, pemenangnya luccinmasirika PR #7817; #5471: v4rn bertanya 'Can I pick this?', pemenangnya mmm444 PR #5567. Sebaliknya klaim yang diikuti PR cepat dan mengikuti desain maintainer berhasil, misalnya IslamElsayed di #7122 menanyakan nama opsi global dulu lalu PR #8015 di-merge, dan 0jaspahwa di #7959 klaim lalu PR dokumentasi #7960 di-merge di hari yang sama. Reporter-fix berulang dan harus dibedakan dari klaim eksternal: klokv (#8127/PR #8131), renich (#7891/PR #7912), dan SashaMIT (#7985/PR #7988) adalah penulis issue sekaligus PR pemenang. Core juga sering mengambil alih atau mendahului: WeidiDeng (MEMBER) PR #7849 memenangkan #7845 atas PR eksternal yang tidak di-merge (#7998, #8053); steadytao (MEMBER) menyelesaikan sendiri #7612 dan #7562 lewat PR mergeable-nya sendiri, dan self-merge itu dikecualikan dari klaim sukses. Satu-satunya ASSIGNED yang terlihat adalah steadytao meng-assign dirinya sendiri di #7994 sambil menegaskan 'Only assigned myself for tracking' dan 'Anyone can take this if wanted', lalu PR eksternal faiyazrahmann #7995 tetap di-merge. Gerbang sebenarnya adalah kesesuaian desain dan kualitas review, bukan urutan klaim: maintainer memberi dump desain yang wajib diikuti (cek issuer internal di #7893, hanya set SERVER_ADDR untuk IP valid di #7891, isolasi directive order penuh plus tes -race di #7994) dan secara eksplisit mengancam menutup PR 'AI slop' di #7994 serta mewajibkan review atas kerja LLM di #7985. Stuck dan lintas-repo juga nyata: Auditbyte25 di #6267 tidak pernah di-assign dan tidak pernah membuka PR, issue diselesaikan seroperson hampir dua tahun kemudian; #7525 PR lokal m0canu1 #7682 tidak di-merge, perbaikan sebenarnya masuk lewat caddyserver/certmagic#380. Tidak ada bot assignment/updater di sampel ini; bot pull hanya muncul sebagai commit referensi sesudah merge.",
+  "how_take": {
+    "claim": "Klaim berbentuk komentar manusiawi singkat di issue: 'I'll take this', 'I'd like to take this one', atau proposal pendekatan/rencana sebelum coding. Contoh berhasil: IslamElsayed menyampaikan rencana konkret untuk #7122 dan menanyakan nama opsi (`tls_automate_names` vs `tls_certs`) sebelum menulis kode; gautamrizwani mengusulkan pendekatan untuk #7893 dan menunggu respons sebelum PR. Klaim tidak mengunci issue dan tidak memberi hak eksklusif.",
+    "assign": "Praktisnya tidak ada assignment untuk kontributor: pada 19 dari 20 issue tidak ada ASSIGNED eksternal sama sekali, dan Auditbyte25 yang meminta 'if I can be assigned' hanya dijawab mholt agar mengirim proposal/PR. Satu pengecualian #7994 adalah steadytao meng-assign dirinya sendiri untuk tracking sambil menyatakan siapa pun boleh mengambil; PR eksternal tetap menang. Jangan menunggu di-assign.",
+    "pr": "Buka PR cepat yang mengaitkan Fixes #N dan ikuti desain maintainer di thread seolah spesifikasi: sertakan regresi/adapt test yang diminta (mis. pass_thru+NUL di #8127, IPv4/IPv6/Unix/override di #7891, concurrent -race di #7994), dan ungkapkan bantuan AI sesuai template lalu verifikasi manual — maintainer berulang kali mengancam menutup PR 'AI slop' (#7994, #7985). Balapan PR terjadi nyata: beberapa PR untuk satu issue dibuka berurutan, hanya satu yang di-merge; PR yang tidak sesuai arah desain/core ditutup tanpa merge (#7987, #7998, #8053, #7944, #7682). Perbaikan juga kadang berada di repo saudara (certmagic untuk #7525, website untuk dok #7815).",
+    "close": "Issue umumnya ditutup maintainer (steadytao/francislavoie/mholt/mohammed90) tepat saat PR pemenang di-merge, kadang oleh merger yang sama; close yang di sampel ini berarti selesai oleh PR yang di-merge atau commit core, bukan staleness bot. Tetapi ini perlu dibaca per thread: #4907 ditutup WeidiDeng dengan menyatakan sudah terimplementasi lewat commit (`http.Protocols`) padahal PR lamanya #4920 tidak pernah di-merge, dan #6347 ditutup mholt dengan merujuk fix sesama core #6340 tanpa cross-reference PR di timeline. Komentar pasca-close bisa muncul (necrobump) dan mendorong updated_at tanpa mengubah resolusi."
+  },
+  "successful_claims": [
+    {
+      "author_login": "IslamElsayed",
+      "quote": "I'd like to implement this.",
+      "issue_number": 7122,
+      "issue_url": "https://github.com/caddyserver/caddy/issues/7122",
+      "pr_number": 8015,
+      "pr_url": "https://github.com/caddyserver/caddy/pull/8015"
+    },
+    {
+      "author_login": "0jaspahwa",
+      "quote": "I'd like to take this one.",
+      "issue_number": 7959,
+      "issue_url": "https://github.com/caddyserver/caddy/issues/7959",
+      "pr_number": 7960,
+      "pr_url": "https://github.com/caddyserver/caddy/pull/7960"
+    },
+    {
+      "author_login": "gautamrizwani",
+      "quote": "Happy to raise a PR for this if the approach sounds reasonable.",
+      "issue_number": 7893,
+      "issue_url": "https://github.com/caddyserver/caddy/issues/7893",
+      "pr_number": 7894,
+      "pr_url": "https://github.com/caddyserver/caddy/pull/7894"
+    },
+    {
+      "author_login": "mmm444",
+      "quote": "I was also interested in having this done so I decided to give it a try",
+      "issue_number": 5471,
+      "issue_url": "https://github.com/caddyserver/caddy/issues/5471",
+      "pr_number": 5567,
+      "pr_url": "https://github.com/caddyserver/caddy/pull/5567"
+    },
+    {
+      "author_login": "HarshPatel5940",
+      "quote": "I've implemented the `system` trust pool module which uses `x509.SystemCertPool()` and works as expected.",
+      "issue_number": 7391,
+      "issue_url": "https://github.com/caddyserver/caddy/issues/7391",
+      "pr_number": 7406,
+      "pr_url": "https://github.com/caddyserver/caddy/pull/7406"
+    },
+    {
+      "author_login": "Br1an67",
+      "quote": "I've submitted a fix for this issue.",
+      "issue_number": 7079,
+      "issue_url": "https://github.com/caddyserver/caddy/issues/7079",
+      "pr_number": 7553,
+      "pr_url": "https://github.com/caddyserver/caddy/pull/7553"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "adityabagla7",
+      "quote": "I'll take this.",
+      "issue_number": 7985,
+      "issue_url": "https://github.com/caddyserver/caddy/issues/7985",
+      "outcome": "PR #7987 ditutup tanpa merge; reporter SashaMIT mengirim PR #7988 sendiri yang di-merge steadytao. Klaim tidak mengunci issue."
+    },
+    {
+      "author_login": "oksusucha",
+      "quote": "I'll take this.",
+      "issue_number": 7815,
+      "issue_url": "https://github.com/caddyserver/caddy/issues/7815",
+      "outcome": "Tidak ada PR dari oksusucha di thread; PR #7817 oleh luccinmasirika yang di-merge. Klaim kalah balapan PR."
+    },
+    {
+      "author_login": "Auditbyte25",
+      "quote": "@mholt I will like to work on this if I can be assigned",
+      "issue_number": 6267,
+      "issue_url": "https://github.com/caddyserver/caddy/issues/6267",
+      "outcome": "mholt hanya menjawab 'feel free to reply with your proposal or submit a PR', tanpa assignment; tidak ada PR Auditbyte25. Issue baru selesai 2026 lewat PR #7569 seroperson."
+    },
+    {
+      "author_login": "v4rn",
+      "quote": "Can I pick this?",
+      "issue_number": 5471,
+      "issue_url": "https://github.com/caddyserver/caddy/issues/5471",
+      "outcome": "francislavoie mempersilakan mencoba dan membagikan branch, tanpa assignment; PR pemenang #5567 justru dari mmm444 yang di-merge mholt dan menutup issue."
+    },
+    {
+      "author_login": "FreyreCorona",
+      "quote": "i like to work on this issue , can you provide more information about ?",
+      "issue_number": 7391,
+      "issue_url": "https://github.com/caddyserver/caddy/issues/7391",
+      "outcome": "FreyreCorona mundur karena sibuk dan mendorong HarshPatel5940 membuat PR; PR #7406 HarshPatel5940 yang di-merge mohammed90."
+    }
+  ],
+  "steps": [
+    "Klaim di komentar dengan rencana konkret dan, untuk fitur/desain terbuka, tanyakan keputusan desainnya dulu (nama opsi di #7122, pendekatan issuer di #7893) — lalu langsung buka PR yang mengaitkan Fixes #N; jangan meminta assignment karena maintainer tidak meng-assign kontributor eksternal di sampel ini.",
+    "Sebelum menumpuk kerja, periksa apakah reporter atau PR core sudah berjalan: balapan dimenangkan reporter sendiri (#7985 SashaMIT, #8127 klokv, #7891 renich) dan PR core yang lebih dulu masuk (#7845 WeidiDeng). Jika sudah ada PR sejenis yang mergeable, jangan duplikasi.",
+    "Perlakukan arahan maintainer di thread sebagai kontrak tes: tambahkan regresi/adapt test persis yang diminta (ceklist pass_thru/NUL, IPv4/IPv6/Unix socket/override, concurrent -race, pemakaian ulang options map) — PR yang menyimpang dari arahan ini yang ditutup tanpa merge.",
+    "Untuk label `good first issue :baby_chick:`, hormati arahan yang muncul berulang 'leave to new contributors for at least 1 week' / 'only new contributors unless this exceeds a week or two' (#7959, #7815): jika bukan kontributor baru, ambil issue help-wanted lain yang lebih tua atau tunggu jendelanya.",
+    "Ungkapkan bantuan AI di PR dan buktikan verifikasi manual (jalankan test adapt/red-green sendiri, jelaskan alasannya): #7985 dan #7994 menunjukkan PR/issue LLM-y yang tidak direview manusia berisiko ditutup sebagai 'AI slop'.",
+    "Cek repo saudara sebelum memaksa perbaikan di caddy: #7525 selesai lewat caddyserver/certmagic#380 dan dokumentasi #7815 lewat caddyserver/website#545, jadi cross-reference PR lintas-repo dari thread issue itu bagian dari jalur resmi."
+  ],
+  "caveats": [
+    "Label persis tanpa emoji semuanya 0; sampel memakai label aktual repo 'good first issue :baby_chick:' (143) dan 'help wanted :sos:' (149). Query label persis yang diminta tugas melewatkan skema label ini, dicatat apa adanya di sample_scope.",
+    "easy dan first-timers-only sempat 403 (rate limit Search, remaining=0) dan baru terkonfirmasi 0 setelah retry paced; label lain langsung 0.",
+    "Urutan updated desc menyeret issue tua yang baru ditutup/necrobump (#4907 dibuat 2022, #5471/PR 2023, #6293 dari 2024, #6347 dari 2024) ke dalam sampel terbaru, jadi sampel bukan kohort pemula mutakhir yang murni.",
+    "Status core disimpulkan dari authorAssociation MEMBER/COLLABORATOR dan pola perilaku (merger/assigner), bukan dari daftar collaborator resmi yang diambil terpisah.",
+    "PR cross-referenced lintas-repo (certmagic#380, website#545, dan banyak URL asing di timeline #7525/#6293) diverifikasi dari html_url sumbernya dan tidak dihitung sebagai PR caddy; pemenang lintas-repo dicatat di narasi saja.",
+    "Silent PR winners tanpa komentar klaim (mis. SillyZir #6293/PR #7905, seroperson #6267/PR #7569) sengaja tidak dimasukkan ke successful_claims karena tidak ada kutipan klaim yang dapat diverifikasi.",
+    "Reporter-fix (penulis issue = penulis PR pemenang: #8127, #7891, #7985) tidak dihitung sebagai klaim eksternal sukses."
+  ]
+}

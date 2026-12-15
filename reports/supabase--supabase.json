@@ -1,0 +1,104 @@
+{
+  "version": 4,
+  "repo": "supabase/supabase",
+  "sample_scope": "Search API per label (repo:supabase/supabase is:issue is:closed, sort updated desc, per_page=30, pacing 2.2s + retry 403): 'good first issue' total_count=288 (30 returned), 'help wanted' total_count=233 (30 returned), 'good-first-issue'/'beginner'/'easy'/'easy pickings'/'first-timers-only'/'starter' = 0; 'beginner-friendly' initially exhausted 403 retries, paced retry afterwards returned total_count=0. Union dedup 46 issues, no fallback (union >=8). Sampled newest 20 by updated_at: 50532,30900,40985,34283,43529,42193,42192,27801,23618,40388,20301,27475,22338,27538,28767,6014,32652,26280,26720,35078. Per issue read: issue body, all comments (paginate), ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED timeline, current assignees, and details of 101 in-repo cross-referenced PRs (author/merged/merged_by/title/body). Cross-repo PR/issue refs (e.g. supabase/auth, forks) excluded as resolution evidence.",
+  "sampled_issue_numbers": [
+    50532,
+    30900,
+    40985,
+    34283,
+    43529,
+    42193,
+    42192,
+    27801,
+    23618,
+    40388,
+    20301,
+    27475,
+    22338,
+    27538,
+    28767,
+    6014,
+    32652,
+    26280,
+    26720,
+    35078
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel 20 issue tertutup berlabel pemula ini adalah hibrida PR-first tanpa reservasi: maintainer secara eksplisit menyatakan tidak ada assignment (charislam di #23618: 'We don't assign issues'), sehingga komentar klaim hanya pengumuman niat dan tidak mengunci issue. Akibatnya gate sesungguhnya adalah balapan PR yang bisa di-merge, bukan siapa yang berkomentar duluan. Dari 15 issue yang punya PR merged di repo ini, hanya satu rantai klaim-awal yang bersih: TJLSmith0831 (#35078) berkomentar sebelum membuka PR #36511 yang lalu di-merge charislam. Pemenang eksternal lain umumnya silent winner tanpa klaim sebelumnya di thread (kunalvirmani98 #27475/PR #40276, Abhinanda-Shetty #26280/PR #37012, abdulbaqui17 #34283/PR #43944, slegarraga #42192/PR #43034, gorillaworkout #42193/PR #43203, mandar1045 #50532/PR #50537), dan klaim-klaim tercatat justru sering berakhir PR closed unmerged (Aishwary2004Gupta #23618, Unique-Usman #27475, nickterhaar #27538, himanshi-0070 #40388 yang sempat di-assign lalu diselesaikan sendiri oleh ChrisChinchilla lewat self-merge #40528). Assignment sendiri tidak konsisten: selain penolakan eksplisit itu, ada self-assign lalu unassign dalam hitungan detik oleh KevinBrolly di #20301, self-assign core di #32652/#40985, dan `/assign` dari infovishal01 di #27475 yang tidak berujung assignment apa pun. Koreksi penting: sejumlah besar 'penyelesaian' adalah self-merge core yang dikeluarkan dari hitungan klaim eksternal (ChrisChinchilla #40388/#32652/#42193-PR #42269, mandarini #40985/PR #47001, aantti #30900/PR #50722, burmecia #6014/PR #8429), reporter-fix tanpa komentar sama sekali (AkashM398 #43529, author issue = author PR #43530, menutup issue-nya sendiri), atau penutupan inaktivitas oleh Hallidayo (#6014, #22338, #28767) yang tetap berstatus completed di API. Bot juga membentuk alur: coderabbitai[bot] memposting rencana di #42192/#42193 dan memicu banjir PR duplikat yang hampir semuanya closed unmerged, sementara di #50532 belasan PR duplikat dibuka bahkan setelah PR pemenang masuk timeline karena issue belum ditutup berminggu-minggu. Jadi newcomer yang hanya 'mengambil' issue lewat komentar tidak memperoleh perlindungan apa pun; yang menentukan adalah PR yang sampai ke maintainer dan di-merge sebelum halaman/kebutuhan berubah digantikan core.",
+  "how_take": {
+    "claim": "Klaim bersifat informal dan tidak mengikat. Pola paling sering adalah komentar 'can I work on this?' yang dijawab maintainer dengan izin membuka PR, bukan assignment: charislam di #23618 menulis \"We don't assign issues, so feel free to open a PR if no one else has gotten there first!\" dan Hallidayo di #27475 menjawab \"Absolutely! feel free to open a pull request\". Di #23618 klaim Aishwary2004Gupta yang disambut seperti itu tetap kalah balapan (PR #32575 closed unmerged). Satu-satunya klaim-awal yang berujung PR merged sendiri di sampel adalah TJLSmith0831 di #35078 (\"I'd like to give this a shot as well\", lalu PR #36511 di-merge charislam).",
+    "assign": "Tidak ada mekanisme assignment untuk kontributor eksternal secara konsisten. Bukti penolakan eksplisit ada di #23618 (charislam) dan diperkuat komunitas di thread yang sama. Pengecualian bersifat ad-hoc oleh manusia: ChrisChinchilla meng-assign himanshi-0070 di #40388 setelah diminta (\"Please assign this task to me\"), tetapi assignment itu tidak menjamin penyelesaian karena core akhirnya mengerjakan sendiri. Contoh lain justru self-assign core: KevinBrolly meng-assign lalu me-release dirinya dalam 7 detik di #20301, ChrisChinchilla/mandarini meng-assign diri sendiri di #40985/#32652, dan aantti baru di-assign tepat saat PR self-merge-nya (#50722) ditutup di #30900. Perintah `/assign` dari infovishal01 di #27475 tidak menghasilkan assignment.",
+    "pr": "PR adalah satu-satunya jalur reservasi, dan ini balapan: banyak PR duplikat untuk issue yang sama dibuka lalu closed unmerged (#23618 belasan PR, #50532 lebih dari belasan PR, #42192/#42193 banjir PR, #27475 rentang 2024-2025). Pemenang merged sering tidak punya komentar klaim sebelumnya (silent winner), jadi membaca thread saja tidak memprediksi siapa yang menang. Kegagalan lazimnya bukan penolakan keras melainkan PR tidak pernah sampai di-merge: ditutup tanpa merge, disupersesi rewrite core (#40388, #40985 di mana ChrisChinchilla menyatakan banyak submission komunitas terpaksa ditutup karena tidak menjawab issue), atau halaman target berubah sehingga PR usang (#23618 ditutup ChrisChinchilla karena halaman berubah dan tim memakai contoh SSR yang konsisten). zakstal di #27801 menang setelah PR #42069 di-ping dua kali ke monicakh/encima.",
+    "close": "Penutupan dilakukan merger/manusia, bukan otomatis saat PR merged, dan jedanya bisa berminggu-minggu: di #50532 PR pemenang #50537 masuk timeline 2026-09-17 tetapi issue baru closed 2026-10-19 bersamaan merge-nya, sehingga puluhan klaim/PR duplikat masuk di antaranya. Sebaliknya banyak issue closed tanpa resolusi: Hallidayo menutup #6014, #22338, #28767 dengan pesan inaktivitas (API tetap mencatat state_reason=completed), Hallidayo menutup #27538 karena fitur sudah ada di Studio, dan charislam menutup #20301 sebagai 'fixed' tanpa PR in-repo yang ter-cross-reference. Closure oleh reporter juga terjadi (#43529 ditutup AkashM398 sendiri setelah PR-nya di-merge joshenlim; #40985 ditutup reporter jdgamble555 setelah sempat reopen). Jadi 'closed' di repo ini tidak sama dengan 'resolved oleh PR eksternal'."
+  },
+  "successful_claims": [
+    {
+      "author_login": "TJLSmith0831",
+      "quote": "I'd like to give this a shot as well",
+      "issue_number": 35078,
+      "issue_url": "https://github.com/supabase/supabase/issues/35078",
+      "pr_number": 36511,
+      "pr_url": "https://github.com/supabase/supabase/pull/36511"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Aishwary2004Gupta",
+      "quote": "Hey, can I work on this issue?",
+      "issue_number": 23618,
+      "issue_url": "https://github.com/supabase/supabase/issues/23618",
+      "outcome": "Claim disambut charislam (komentar: tidak ada assignment, silakan buka PR), PR #32575 dibuka 2025-01-05 tetapi closed unmerged 2025-02-19; issue akhirnya ditutup ChrisChinchilla 2026-01-27 tanpa PR merged karena halaman berubah dan tim memilih contoh SSR yang konsisten."
+    },
+    {
+      "author_login": "Unique-Usman",
+      "quote": "Hello, I am interested in Supabase project and would like to make contributions. I think I can start with this. I already cloned the repo. Can I work on it ?",
+      "issue_number": 27475,
+      "issue_url": "https://github.com/supabase/supabase/issues/27475",
+      "outcome": "Diizinkan Hallidayo dan dibuka PR #27759, tetapi PR itu closed unmerged; issue terbuka lebih dari setahun dengan belasan klaim duplikat dan `/assign` yang diabaikan, akhirnya diselesaikan PR silent kunalvirmani98 #40276."
+    },
+    {
+      "author_login": "himanshi-0070",
+      "quote": "Please assign this task to me",
+      "issue_number": 40388,
+      "issue_url": "https://github.com/supabase/supabase/issues/40388",
+      "outcome": "Benar-benar di-assign ChrisChinchilla pada hari yang sama (dan Chris juga meng-assign dirinya), tetapi PR-PR eksternal dinilai tidak menyelesaikan issue; ChrisChinchilla menyelesaikan sendiri lewat PR self-merge #40528 sehingga klaim ter-assign itu tersupersesi core."
+    },
+    {
+      "author_login": "nickterhaar",
+      "quote": "Looks like something I can work on. Let me get familiar with the code and I'll come back to you before the weekend.",
+      "issue_number": 27538,
+      "issue_url": "https://github.com/supabase/supabase/issues/27538",
+      "outcome": "PR #27621 dan #27900 closed unmerged; beberapa PR eksternal lain juga tidak merged, issue ditutup Hallidayo 2025-09-23 dengan alasan fitur sudah ada di Studio, bukan karena PR pemenang eksternal."
+    },
+    {
+      "author_login": "neevmodh",
+      "quote": "Hi, I'd like to work on this — clear scope, will fix the conflicting private/public flag labels in the three SQL examples",
+      "issue_number": 50532,
+      "issue_url": "https://github.com/supabase/supabase/issues/50532",
+      "outcome": "Klaim setelah PR pemenang sudah masuk timeline, PR #50750 closed unmerged; issue baru ditutup bersamaan dengan merge PR silent mandar1045 #50537 pada 2026-10-19, menunjukkan klaim di thread ini tidak mengunci pekerjaan sama sekali."
+    },
+    {
+      "author_login": "slegarraga",
+      "quote": "Hi! I'd like to take this on. I'll update the Refine tutorial to replace the deprecated getSession with getClaims. PR coming shortly.",
+      "issue_number": 42193,
+      "issue_url": "https://github.com/supabase/supabase/issues/42193",
+      "outcome": "PR #43006 yang langsung dibuka setelah klaim closed unmerged; issue ditutup lewat PR silent gorillaworkout #43203 (sementara slegarraga justru menang di issue kembar #42192 lewat PR #43034 tanpa klaim di thread itu)."
+    }
+  ],
+  "steps": [
+    "Jangan mengandalkan klaim komentar atau meminta assign (`/assign` dan 'assign me' umumnya tidak menghasilkan reservasi; charislam di #23618 secara eksplisit menolak assignment). Sebelum mulai, periksa CROSS_REFERENCED di timeline: siapa yang sudah membuka PR, apakah sudah ada PR merged yang belum menutup issue (kasus #50532), dan apakah PR-PR sebelumnya closed unmerged.",
+    "Buka PR secepatnya dengan 'Fixes #N' dan lingkup sesempit halaman/contoh di issue (mayoritas sampel adalah docs/example: SvelteKit SSR #23618, Nuxt SSR #34283, Refine/SolidJS getClaims #42192/#42193); PR pemenang biasanya yang pertama bisa di-merge, bukan yang klaimnya pertama. Untuk issue getSession/getClaims, cek dulu panduan maintainer terbaru karena isi issue keliru pernah dikoreksi ChrisChinchilla di #42192/#42193.",
+    "Tanya format ke maintainer yang disebut di thread (charislam/Hallidayo/ChrisChinchilla) sebelum PR besar untuk issue docs yang sedang dirombak; #23618 ditutup karena halaman berubah, dan di #40985 ChrisChinchilla menutup banyak PR komunitas karena tidak menjawab issue versi overhaul-nya.",
+    "Setelah membuka PR, ping maintainer yang relevan secara eksplisit bila belum ada respons (pola yang berhasil: zakstal mem-ping monicakh/encima dua kali di #27801 sampai PR #42069 di-merge awaseem); PR yang dibiarkan tanpa ping berisiko mengendap lalu closed unmerged seperti #27759.",
+    "Bedakan label internal/planned: issue berlabel internal-issue atau yang sedang overhaul SSR oleh core (#40985) berpeluang besar diselesaikan self-merge core (ChrisChinchilla, mandarini, aantti) sehingga PR eksternal ditutup sebagai superseded; prioritaskan issue external-issue yang halamannya stabil."
+  ],
+  "caveats": [
+    "Label 'beginner-friendly' tidak terverifikasi pada percobaan pertama (403 secondary rate limit, retries habis), tetapi retry terjadwal sesudahnya menghasilkan total_count=0; label lain selain 'good first issue' (288) dan 'help wanted' (233) juga 0.",
+    "Union 46 berasal dari 30 hasil pertama per label yang berhasil; total_count jauh lebih besar (288/233), sehingga sampel adalah 20 closed terbaru menurut updated_at, bukan kohor pemula yang representatif. Skew kuat ke docs: mayoritas sampel adalah issue dokumentasi/contoh, hanya sebagian frontend bug.",
+    "Thread sampel berumur panjang (dibuka 2022-2024, ditutup 2025-2026) dan updated_at API menyertakan tanggal 2026; ini mencerminkan necrobump dan penutupan inaktivitas massal, bukan kecepatan take-issue saat ini.",
+    "Status core disimpulkan secara perilaku dari author_association (MEMBER/COLLABORATOR) dan pola merged_by/closer; beberapa aktor berasosiasi CONTRIBUTOR tetapi bertindak sebagai core docs (ChrisChinchilla, mandarini, aantti, charislam, awaseem). PR dengan author==merged_by diperlakukan sebagai self-merge core dan dikeluarkan dari successful_claims, termasuk burmecia #8429 di #6014.",
+    "Cross-reference ke repo lain (supabase/auth, supabase/realtime, fork pribadi, qodo/CodeRabbit bot) dikeluarkan dari bukti resolusi; angka PR hanya bermakna bila html_url berada di supabase/supabase. Beberapa PR merged=false diperiksa komentar penutupnya dan diklasifikasikan closed-unmerged/superseded, bukan merged implisit.",
+    "Empat issue ditutup tanpa PR merged in-repo yang relevan (#20301 closed as fixed tanpa PR, #22338/#28767/#6014 inaktivitas), sehingga 'closed' tidak dipakai sebagai bukti keberhasilan di mana pun dalam laporan ini."
+  ]
+}

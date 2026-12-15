@@ -1,0 +1,30 @@
+{
+  "version": 4,
+  "repo": "opendatalab/MinerU",
+  "sample_scope": "Search API closed issues per label, updated desc: 'good first issue'=1 (#1210), 'help wanted'=9 (#185,#307,#311,#229,#209,#190,#184,#183,#153), 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'first-timers-only'=0, 'starter'=0; 'easy pickings' exhausted 403 retries but absent from repo label list. Union=10 (>=8, no fallback to closed-overall). Sampled newest 10 by updated desc: [1210,185,307,311,229,209,184,153,190,183], created 2024-07-15..2024-12-06, closed 2024-07-22..2025-01-05. Per issue read all comments, ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED timeline, assignees; no cross-referenced PRs found in any thread.",
+  "sampled_issue_numbers": [1210, 185, 307, 311, 229, 209, 184, 153, 190, 183],
+  "confidence": "medium",
+  "narrative": "Pola dominannya bukan antrean kontribusi pemula, melainkan dukungan pengguna yang ditutup kolaborator. Dari 10 issue berlabel pemula/help wanted yang dibaca penuh, sembilan adalah pertanyaan instalasi/konfigurasi (magic-pdf.json, path Windows, model tidak ditemukan, error string indices), bukan tugas kode yang siap diklaim. Tidak ada satu pun peristiwa ASSIGNED, tidak ada komentar klaim dari kontributor eksternal, dan tidak ada PR cross-referenced pada timeline mana pun. Kolaborator myhloli (dan drunkpig pada #153) menjawab langsung di thread, lalu menutup issue; label 'help wanted' diterapkan myhloli sendiri, sering berdekatan dengan penutupan setelah jawaban diberikan, misalnya #311 dilabeli 14 detik sebelum ditutup dan #183 sekitar satu menit sebelum ditutup. Satu-satunya pengecualian nyata adalah #1210 tentang mengubah load_images_from_pdf menjadi iterator: myhloli mengundang penulisnya mengajukan PR ke branch dev ('非常好的提议，有兴趣提个pr到dev分支吗？'), tetapi thread tidak menunjukkan klaim, assignment, PR terkait, atau merge; issue ditutup myhloli sebulan kemudian tanpa cross-reference. Pada #184 perbaikan disebut sudah ada sebagai commit langsung di master, lalu issue ditutup setelah rilis, bukan lewat PR eksternal. Jadi 'terambil' di repo ini pada sampel ini berarti dijawab/ditutup core, bukan diklaim kontributor baru.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang teramati. Tidak ada komentar 'saya ambil/assign saya' dari eksternal pada 10 thread; #1210 adalah undangan maintainer agar reporter mengajukan PR ke dev, bukan klaim terbuka. Klaim verbal saja tidak terlihat menghasilkan assignment.",
+    "assign": "Tidak ada assignment pada sampel: semua issue assignees kosong dan timeline tanpa ASSIGNED/UNASSIGNED. Tidak ada bot assign, deadline, atau rotasi. Penugasan tidak menjadi gerbang karena issue ditangani langsung kolaborator di komentar.",
+    "pr": "Tidak ada PR eksternal yang menautkan/menutup sampel. #184 diselesaikan lewat commit langsung core yang dirujuk di komentar, kemudian ditutup pasca-rilis. Untuk #1210 maintainer mengarahkan PR ke branch dev, tetapi tidak ada PR terkait di thread; bulk PR 'Dev' hasil pencarian teks bukan bukti penyelesaian issue ini. Pola PR-first race juga tidak terbukti dari sampel ini.",
+    "close": "Penutupan didominasi kolaborator yang menjawab: myhloli menutup 8 dari 10, drunkpig menutup #153, reporter menutup #190 sendiri setelah menemukan masalah servernya. 'Closed' pada 9 dari 10 berarti pertanyaan terjawab/selesai dibantu atau sweep 2024-08-01 oleh myhloli, bukan merged PR; label help wanted sering dipasang tepat sebelum close."
+  },
+  "successful_claims": [],
+  "failed_claims": [],
+  "steps": [
+    "Jangan menunggu assignment: pada sampel tidak ada ASSIGNED sama sekali; pantau komentar maintainer (terutama myhloli) karena penyelesaian dan penutupan datang dari sana.",
+    "Untuk usulan peningkatan nyata seperti iterator pada #1210, siapkan diff yang jelas dan, bila diundang maintainer, ajukan PR ke branch dev — bukan mengandalkan label 'good first issue' sebagai klaim.",
+    "Sertakan versi, OS, dan isi/konfigurasi magic-pdf.json yang relevan (path Windows memakai '/', bukan backslash) agar issue tidak berhenti sebagai pertanyaan dukungan yang ditutup core.",
+    "Tautkan PR secara eksplisit ke issue dan sebutkan di thread; tanpa cross-reference seperti itu, sampel menunjukkan tidak ada jalur PR eksternal yang tercatat menuju merge."
+  ],
+  "caveats": [
+    "Sampel berlabel sangat miring ke dukungan pengguna 2024: 9 dari 10 adalah pertanyaan instalasi/konfigurasi, bukan kohort tugas pemula, jadi temuan 'tanpa klaim' terbatas pada populasi berlabel ini.",
+    "Label 'help wanted' diterapkan retroaktif oleh penutup menjelang close (#311 selisih 14 detik, #183 sekitar 1 menit), sehingga label tidak membuktikan issue pernah terbuka untuk pemula.",
+    "Label 'easy pickings' menghabiskan retry 403; daftar label repo yang diambil langsung tidak memuat label beginner/easy tersebut, jadi nol untuk label-label itu terverifikasi dari daftar label, bukan hanya Search.",
+    "Status core disimpulkan perilakunya (myhloli/drunkpig berasosiasi COLLABORATOR di komentar/timeline), bukan dari endpoint collaborators.",
+    "Tidak adanya PR cross-referenced dibaca dari timeline+comments penuh; implementasi diam-diam oleh core di luar thread (#184 commit langsung, kemungkinan #1210 di branch dev) tidak dapat dikaitkan sebagai klaim eksternal.",
+    "Urutan updated desc pada label lama ini miring ke issue lama 2024 dan penutupan massal 2024-08-01; bukan sampel issue pemula segar."
+  ]
+}

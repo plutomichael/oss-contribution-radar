@@ -1,0 +1,74 @@
+{
+  "version": 4,
+  "repo": "Graphify-Labs/graphify",
+  "sample_scope": "Search API per label (repo:Graphify-Labs/graphify is:issue is:closed, updated desc, pace 2.2s, retry 403): good first issue=21, good-first-issue=0, beginner-friendly=0, beginner=ERROR exhausted after paced 403 retries (unverified, bukan 0), easy=0, easy pickings=ERROR exhausted after paced 403 retries (unverified, bukan 0), first-timers-only=0, starter=0, help wanted=20. Union berlabel=22, jadi tidak fallback ke closed umum; diambil 20 terbaru by updated desc. updated_at sampel 2026-10-04 sampai 2026-10-31. Untuk tiap isu dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees saat ini, dan detail semua PR cross-referenced di repo ini.",
+  "sampled_issue_numbers": [
+    4061,
+    3859,
+    3941,
+    3712,
+    3638,
+    4081,
+    4078,
+    4070,
+    4073,
+    4079,
+    4071,
+    4075,
+    3690,
+    4077,
+    4072,
+    4041,
+    4080,
+    4076,
+    4074,
+    3238
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominannya bukan claim lalu assignment: pada 20 isu berlabel ini tidak ada satu pun peristiwa ASSIGNED/UNASSIGNED di timeline dan semua assignees kosong, semua ditutup oleh maintainer safishamsi. Klaim komentar yang eksplisit justru kalah semua dalam sampel: venkatpachala mengklaim #4061 dan membuka PR #4110 yang masih open, sedangkan isu diselesaikan lewat PR #4721 nothariharan yang dibuka tanpa klaim sebelumnya; codewarnab bertanya 'Can I take this?' di #3638 dan p-mandale '@safishamsi : Can I take this issue?' di #3238, keduanya tidak pernah mendapat assignment maupun PR, lalu dimenangkan smngvlkz (#4167) dan Omarinho12345 (#3969). Sebagian besar isu adalah tugas tes/docs kecil yang dibuat maintainer sendiri (12 dari 20 oleh safishamsi) dan langsung dibanjiri PR dalam jam-jam pertama, misalnya #4079 dengan tiga PR bersaing dari Mpasha17, Jarvis-J-Jacob, dan xiehuanyi, serta #3859 dengan PR dari Vansh0Sharma, reporter Davy45270 sendiri, ffffff55, lalu pemenang nothariharan #4716. Semua 28 PR yang ter-cross-reference berstatus merged=false (22 closed, 6 masih open), jadi 'menang' di repo ini berarti diff-nya diambil maintainer lewat commit langsung/cherry-pick: safishamsi menulis 'Fixed in ... via #PR' atau 'Resolved by #PR (thanks @...)', menutup isu, dan PR pemenang pun sering ditutup tanpa merge atau dibiarkan open seperti #3969 dan #3926. Balapan ke PR yang bisa di-merge/diadopsi itulah gerbangnya, bukan janji assignment.",
+  "how_take": {
+    "claim": "Komentar klaim tidak mengunci apa pun. Buktinya venkatpachala menulis 'I'd like to work on this...' di #4061 tetapi PR-nya #4110 masih open dan pemenangnya nothariharan lewat #4721; codewarnab (#3638) dan p-mandale (#3238) menanyakan izin mengambil isu tanpa pernah ditanggapi dengan assignment. Pemenang umumnya diam: mereka langsung membuka PR lalu berkomentar 'Opened #4721...' (nothariharan di #4061 dan #3859).",
+    "assign": "Tidak ada assignment sama sekali dalam sampel: nol event ASSIGNED/UNASSIGNED, nol assignees, untuk 20 isu termasuk yang diklaim eksplisit. Tidak ada bot assign atau maintainer yang menetapkan pemilik; seseorang tidak menjadi pemilik hanya karena berkomentar duluan.",
+    "pr": "Perlombaan PR pertama yang adopsi-able. Isu templated maintainer safishamsi (mis. #4070-#4081) menyebut file dan acceptance persis, lalu PR eksternal masuk dalam hitungan jam dan memilih salah satu; #4079 menerima #4087 (Mpasha17), #4103 (Jarvis-J-Jacob), dan pemenang #4112 (xiehuanyi). Kegagalan lazimnya adalah PR kalah yang ditutup tanpa merge atau dibiarkan open berbulan-bulan (#4110, #3926 reporter-fix Davy45270, #3936) sementara maintainer mendaratkan diff pilihan lewat commit sendiri.",
+    "close": "Hampir selalu safishamsi yang menutup, sering dalam batch, dengan komentar 'Fixed in <versi> via #PR' / 'Resolved by #PR (thanks @...)'. Closed berarti resolved secara substansi di sini (20/20 completed), tetapi bukan berarti PR-nya di-merge GitHub: semua PR sampel merged=false. Penutupan mengikuti commit langsung maintainer di timeline, bukan klik merge."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "venkatpachala",
+      "quote": "I’d like to work on this. I plan to clarify the documented skip conditions, make semantic agent dispatch conditional on the relevant extraction path, and",
+      "issue_number": 4061,
+      "issue_url": "https://github.com/Graphify-Labs/graphify/issues/4061",
+      "outcome": "Klaim eksplisit dengan rencana kerja, tetapi tidak pernah di-assign; PR #4110 buatannya masih open/unmerged, isu diselesaikan lewat PR #4721 nothariharan yang diadopsi safishamsi di v0.9.99."
+    },
+    {
+      "author_login": "codewarnab",
+      "quote": "Can I take this?",
+      "issue_number": 3638,
+      "issue_url": "https://github.com/Graphify-Labs/graphify/issues/3638",
+      "outcome": "Bertanya bolehkah mengambil #3638, tidak ada assignment/PR darinya; isu diselesaikan smngvlkz lewat PR #4167 (v0.9.78)."
+    },
+    {
+      "author_login": "p-mandale",
+      "quote": "@safishamsi : Can I take this issue?",
+      "issue_url": "https://github.com/Graphify-Labs/graphify/issues/3238",
+      "issue_number": 3238,
+      "outcome": "Meminta izin mengambil #3238 kepada safishamsi, tidak di-assign dan tidak membuka PR; isu diselesaikan Omarinho12345 lewat PR #3969 (v0.9.73) yang bahkan masih open."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu jawaban klaim atau assignment: tidak ada assignment di repo ini, jadi langsung kerjakan dan buka PR; komentar 'Can I take this?' di #3638/#3238 tidak pernah berbuah apa pun.",
+    "Sebelum membuka PR, periksa cross-reference terbaru isu itu dan tiru pemenang senyap seperti nothariharan: buka PR yang sempit pada file yang disebut isu (file test, README, atau fragmen skill persisnya), tulis 'Fixes #N', lalu komentar 'Opened #PR' berisi hasil validasi di isu.",
+    "Verifikasi ulang terhadap tree rilis terbaru yang disebut maintainer (pemenang #4061/#3859 berbasis upstream/v8 c588b72d / 0.9.94 dan menyatakan re-verified, bukan versi lama di laporan isu) dan jalankan test/check yang relevan sebelum membuka PR.",
+    "Harapkan diff diadopsi, bukan di-merge: maintainer safishamsi mendaratkan commit sendiri lalu menutup isu dengan 'Fixed via #PR'; PR yang kalah dibiarkan open (#4110, #3926, #3936) atau ditutup tanpa merge, jadi jangan mengandalkan status PR untuk tahu apakah isu selesai.",
+    "Pada isu templated maintainer (test per-bahasa seperti #4071-#4081), bergerak cepat di hari pertama: beberapa PR bersaing masuk dalam jam-jam awal (#4079 punya tiga) dan maintainer menutup batch tepat setelah memilih satu."
+  ],
+  "caveats": [
+    "Label beginner dan easy pickings tidak terverifikasi: Search API mengembalikan 403 berulang dan retry paced habis, jadi keduanya dicatat ERROR bukan 0; union 22 hanya dari tujuh label yang berhasil.",
+    "Sampel sangat skew ke satu batch: 12 dari 20 isu dibuat oleh maintainer safishamsi sendiri sebagai tugas tes kecil 2026-10-04 dan ditutup massal 2026-10-05 sekitar 19:25-19:30, jadi pola tugas templated ini lebih dominan daripada isu komunitas organik.",
+    "Semua 28 PR cross-referenced berstatus merged=false dengan merged_by=null, sehingga landing via cherry-pick/commit langsung maintainer disimpulkan dari komentar 'Fixed in ... via #PR', event closed ber-commit_url, dan tidak adanya merge; tidak ada bukti merge GitHub untuk pemenang mana pun.",
+    "Status core disimpulkan dari author_association (safishamsi = MEMBER di komentar/isunya); tidak ada pemanggilan endpoint collaborators.",
+    "Enam PR masih open saat fetch (termasuk pemenang yang sudah shipped seperti #3969 untuk #3238 dan PR kalah #4110/#3926/#3936), jadi status PR tidak sama dengan resolved/tidak.",
+    "successful_claims kosong secara jujur: tidak ada satu pun rantai klaim-komentar oleh penulis PR pemenang dalam sampel; pemenang senyap dicatat di narasi, bukan dipaksa menjadi klaim. Reporter-fix Davy45270 di #3859 (PR #3926) juga tidak dihitung klaim eksternal."
+  ]
+}

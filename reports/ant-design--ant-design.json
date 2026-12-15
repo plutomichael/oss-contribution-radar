@@ -1,0 +1,99 @@
+{
+  "version": 4,
+  "repo": "ant-design/ant-design",
+  "sample_scope": "Search API per-label closed issues (updated desc, 2.2s pacing, 403 backoff): 'good first issue' total_count=139 (30 fetched), 'help wanted' total_count=1659 (30 fetched); 'good-first-issue','beginner-friendly','beginner','easy','easy pickings','first-timers-only','starter' all 0 after paced retries (beginner/starter returned 200 with 0 only after 403 backoff). Union of fetched per-label items=60, no fallback (union >=8), newest 20 by updated_at taken. Sampled updated range 2026-08-17..2026-12-09 but creation dates 2017..2026 dominated by old help-wanted issues closed/necrobumped in 2026. Per issue read: GET issue, all comments, timeline (first 100 events), assignees, and cross-referenced in-repo PR details (27 PRs fetched).",
+  "sampled_issue_numbers": [
+    55854,
+    53612,
+    52093,
+    39183,
+    50491,
+    49508,
+    10938,
+    11600,
+    5753,
+    46258,
+    9387,
+    47241,
+    39433,
+    46470,
+    42391,
+    40337,
+    49668,
+    53707,
+    58988,
+    44666
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel ini bukan klaim-assign-resmi ala newcomer, melainkan PR-first tanpa reservasi yang aman. Bot github-actions di hampir semua issue hanya menyambut reporter dengan undangan mengirim Pull Request ke branch yang tepat (master untuk bugfix, feature untuk fitur baru) plus template/changelog/TypeScript/test, tanpa mekanisme /assign yang terlihat di thread modern; label help wanted/good first issue dipasang manual oleh maintainer seperti afc163/zombieJ. Satu-satunya issue good first issue yang benar-benar segar di sampel, #58988, memperlihatkan balapan PR: waterWang berkomentar akan menangani dan membuka #58990, thlovey bertanya apakah masih dikerjakan lalu membuka #59023 yang di-merge zombieJ, sedangkan #58990 ditutup unmerged dan issue ditutup pada detik merge yang menang itu. Assign formal hanya muncul historis atau insidental: ant-design-bot meng-assign chenshuai2144 (#10938, #11600) dan nikogu (#9387) pada 2018, afc163 meng-assign aojunhao123 pada #49668 yang kemudian dihapus github-actions[bot] karena tidak ada PR terkait dalam 14 hari; pada thread thread modern tidak ada ASSIGNED event untuk pemenang PR seperti thlovey, giaBaoJS (#49668 via komentar pembuka PR #59076), wanxiankai (#52093), xushanpei (#39183) atau EmilyyyLiu (#40337), sehingga mereka adalah silent/announcement PR winners, bukan penerima assign. Sebagian besar issue lama di sampel ini ditutup pada 2026 bukan karena PR antd baru oleh newcomer, melainkan maintainer/member menutup setelah recheck (nrps9909/EmilyyyLiu) membuktikan sudah fixed upstream di rc-select/rc-menu/@rc-component/tabs/react-slick atau versi antd berikutnya (#53612, #49508, #44666, #50491, #55854), oleh bot EOL untuk versi lama (#10938 3.x, #42391 4.x), atau penolakan desain core (#9387 afc163: message hanya di tengah/atas). Kegagalan nyata tercatat: PR bertumpuk yang kalah balapan (#52093 ug-one dan RykerFeng closed unmerged sebelum wanxiankai menang; #55854 zenggpzqbx dua PR closed unmerged), klaim IssueHunt tanpa PR (#11600 Rohanhacker mengaku akan mengirim PR lalu issue ditutup trace #22343 oleh afc163), dan pertanyaan bounty tanpa tindak lanjut (#10938 championpaddler/mighty-phoenix, akhirnya bot menutup sebagai 3.x EOL). PR #46462 sunsunmonkey di #46258 sempat di-merge lalu di-revert (#46472) dan issue dibuka lagi, menunjukkan merge saja tidak menjamin selesai. Core self-merge dan resolver core dikecualikan dari klaim sukses, misalnya PR afc163 sendiri #17284 pada #5753.",
+  "how_take": {
+    "claim": "Tidak ada klaim terformal di thread modern: newcomer cukup berkomentar singkat soal niat/root-cause lalu membuka PR. Contoh #58988 waterWang menulis akan menangani issue, thlovey bertanya apakah masih dikerjakan, lalu keduanya membuka PR dan hanya satu yang di-merge. Klaim IssueHunt historis (Rohanhacker pada #11600) tidak menjamin reservasi. Pada #49668 giaBaoJS cukup mengumumkan PR yang dibuka; tidak ada pre-claim/assign kepadanya.",
+    "assign": "Assign jarang dan tidak stabil. Historis ant-design-bot/afc163 meng-assign orang pada 2017-2019 (#5753 yesmeck, #9387 nikogu, #11600 chenshuai2144). Di era samples modern, satu assign eksplisit #49668 (afc163 ke aojunhao123, 2024-07-02) dihapus github-actions[bot] pada 2024-12-15 dengan pesan assignees removed karena tidak ada PR terkait dalam 14 hari. Maintainer QDyanbing pada #58988 mengancam akan memberikan ke kontributor lain bila waterWang tidak merespons, tetapi tidak ada ASSIGNED event untuk thlovey pemenang akhirnya.",
+    "pr": "PR adalah gerbang sesungguhnya dan sifatnya balapan first-merged-wins. Bot welcome meminta PR ke master (bugfix) atau feature branch dengan template, changelog/TypeScript/docs/test dan CI hijau. Bukti stack PR kalah: #58990 waterWang tertutup unmerged setelah #59023 thlovey di-merge; #54851 dan #58216 kalah dari #58762 wanxiankai pada #52093; dua PR zenggpzqbx kalah pada #55854. Banyak fix sebenarnya di repo upstream rc-*/@rc-component/* lalu antd hanya bump dependensi (#53707 zombieJ #59048) atau maintainer menutup issue setelah recheck upstream, jadi PR antd newcomer bukan satu-satunya jalur.",
+    "close": "Close biasanya oleh maintainer/member pada saat atau setelah merge PR pemenang (zombieJ menutup #58988 dan #40337/QDyanbing sesaat setelah merge, afc163 menutup #39183 saat #59547 di-merge), tetapi close tidak selalu berarti PR antd oleh reporter: banyak close 2026 adalah hasil recheck sudah-fixed-upstream (#49508, #53612, #44666), fixed in later version (#55854, #47241), bot EOL untuk branch lama (#10938 oleh github-actions[bot]), atau penolakan maintainer (#9387 ditutup afc163 dengan alasan desain). Bot stale/Inactive melabeli tetapi penutupan sampel didominasi manusia member."
+  },
+  "successful_claims": [
+    {
+      "author_login": "thlovey",
+      "quote": "麻烦问下还有在处理吗",
+      "issue_number": 58988,
+      "issue_url": "https://github.com/ant-design/ant-design/issues/58988",
+      "pr_number": 59023,
+      "pr_url": "https://github.com/ant-design/ant-design/pull/59023"
+    },
+    {
+      "author_login": "giaBaoJS",
+      "quote": "Opened #59076 for the `DirectoryTree` side of this.",
+      "issue_number": 49668,
+      "issue_url": "https://github.com/ant-design/ant-design/issues/49668",
+      "pr_number": 59076,
+      "pr_url": "https://github.com/ant-design/ant-design/pull/59076"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "waterWang",
+      "quote": "I'll take a look at this issue.",
+      "issue_number": 58988,
+      "issue_url": "https://github.com/ant-design/ant-design/issues/58988",
+      "outcome": "Membuka PR #58990 (Closes #58988) tetapi ditutup unmerged setelah PR balapan thlovey #59023 di-merge zombieJ dan issue ditutup; QDyanbing sempat menanyakan apakah masih dikerjakan atau akan dialihkan ke kontributor lain."
+    },
+    {
+      "author_login": "aojunhao123",
+      "quote": "Hi, I would like to take on this issue and work on a fix. Please assign it to me. Thanks!",
+      "issue_number": 49668,
+      "issue_url": "https://github.com/ant-design/ant-design/issues/49668",
+      "outcome": "Diberi assign oleh afc163 pada 2024-07-02, lalu github-actions[bot] menghapus assign pada 2024-12-15 karena tidak ada PR terkait dalam 14 hari; masalah akhirnya diselesaikan dua tahun kemudian oleh PR giaBaoJS #59076. Asosiasi MEMBER pada komentar sampel, jadi ini bukti gate assign/bot, bukan newcomer murni."
+    },
+    {
+      "author_login": "Rohanhacker",
+      "quote": "will send a pr this weekend",
+      "issue_number": 11600,
+      "issue_url": "https://github.com/ant-design/ant-design/issues/11600",
+      "outcome": "IssueHuntBot mengumumkan Rohanhacker has started working dan ia berjanji mengirim PR pada akhir pekan 2018, tetapi tidak ada PR dari dia di thread; afc163 menutup issue pada 2020-03-18 sebagai trace #22343. IssueHunt start tidak mengunci issue."
+    },
+    {
+      "author_login": "mighty-phoenix",
+      "quote": "Can I work on this?",
+      "issue_number": 10938,
+      "issue_url": "https://github.com/ant-design/ant-design/issues/10938",
+      "outcome": "Mendapat izin afc163/reporter untuk mengerjakan issue berbounty pada 2020-05-01 dan bertanya lokasi kode SubMenu, tetapi tidak ada PR darinya; issue (termasuk assign rotasi chenshuai2144->picodoth->kerm1it) akhirnya ditutup github-actions[bot] pada 2021-06-01 karena versi 3.x sudah melewati masa pemeliharaan/EOL."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign: setelah label help wanted/good first issue, langsung siapkan PR ke master untuk bugfix (feature branch untuk fitur) mengikuti template bot github-actions, sertakan reproduksi minimal versi berjalan dan test regresi; buka dengan Closes # bila memungkinkan seperti pola #58990/#59023 di #58988.",
+    "Tulis komentar intent singkat berisi root-cause yang terukur di issue, lalu pantau thread harian: pada #58988 maintainer QDyanbing menanyakan dalam 3 hari apakah masih dikerjakan dan menyatakan akan mengalihkan ke kontributor lain, dan PR balapan yang kalah ditutup unmerged tanpa negosiasi panjang.",
+    "Periksa upstream rc-select/rc-menu/rc-picker/@rc-component/tabs/react-slick sebelum coding di antd: banyak sampel (#49508, #53707, #47241, #50491, #53612) ternyata sudah fixed upstream atau tinggal bump dependensi, sehingga PR antd yang benar adalah bump/test, bukan duplikasi fix.",
+    "Penuhi syarat reproduksi atau issue cepat mati: label unconfirmed/Need Reproduce meminta CodeSandbox antd@5.x/6.x dalam 3 hari (#46470), dan branch lama 3.x/4.x ditolak bot EOL (#10938, #42391), jadi selalu repro di master/versi berjalan dan sebutkan hasil recheck-nya.",
+    "Bila kebetulan di-assign maintainer, tautkan PR dalam 14 hari: github-actions[bot] menghapus assign aojunhao123 di #49668 persis karena aturan itu, dan meminta reassignment manual ke maintainer bila ingin lanjut.",
+    "Jangan andalkan IssueHunt started-working sebagai reservasi (#11600 Rohanhacker hilang tanpa PR); yang dihitung maintainer adalah PR yang dibuka dan di-merge, bahkan PR test-only pasca-issue-tutup seperti #59503 tidak membuka kembali issue lama."
+  ],
+  "caveats": [
+    "Skew sampel besar: ordering updated desc didominasi issue help wanted lama (2017-2025) yang ditutup/necrobumped pada Aug-Dec 2026 serta label sweep 2026-10-08; hanya 1 dari 20 sampel berlabel good first issue (#58988), sisanya help wanted historis, sehingga confidence medium dan temuan tidak boleh digeneralisasi sebagai kohort beginner segar.",
+    "Per-label beginner/starter/easy dst. bernilai 0 setelah retry 403 dengan backoff (akhirnya HTTP 200), tetapi shared-token rate limit membuat verifikasi ulang label langka ini tidak independen; count good first issue 139 dan help wanted 1659 adalah total_count Search API saat sampling.",
+    "Timeline dibaca halaman pertama (per_page=100): issue sangat panjang seperti #5753 dan #10938 memiliki banyak event historis sehingga event sebelum/sesudahnya mungkin terpotong, meski semua komentar (<=31) terbaca.",
+    "Cross-repo refs dikeluarkan dari successful claims: PR upstream react-component/tabs #756/#1016, react-component/menu #888, react-slick #120 dan PR asing (mis. openl-tablets pada #11600) hanya dipakai sebagai konteks jalur fix upstream.",
+    "Status core disimpulkan perilaku+author_association: afc163/zombieJ/MadCcc/MEMBER jelas core; yoyo837 (asosiasi CONTRIBUTOR tetapi me-merge/revert/me-reopen #46258) dan meet-student/QDyanbing/aojunhao123 diperlakukan sebagai resolver core berdasarkan aksi merge/close/label, dan klaim aojunhao123 ditandai sebagai bukan newcomer murni.",
+    "Dua successful_claims di atas adalah takeover-inquiry thlovey (#58988, tanpa ASSIGNED event) dan pengumuman PR giaBaoJS (#49668); pemenang PR senyap lain seperti wanxiankai, xushanpei, EmilyyyLiu dan sunsunmonkey sengaja tidak dimasukkan karena tidak ada pre-claim, sesuai aturan silent PR winner bukan klaim."
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "version": 4,
+  "repo": "fighting41love/funNLP",
+  "sample_scope": "Search API per label (closed, updated desc, pace 2.2s, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0 (setelah retry 403), first-timers-only=0, starter=0, help wanted=0; union berlabel=0 (<8) sehingga fallback ke 20 issue closed terbaru secara keseluruhan (total closed=51). Sampel dibaca penuh: semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED/dan event terkait, assignees, serta PR cross-reference bila ada. Rentang updated/closed sampel 2022-02-07 s.d. 2026-12-07; issue dibuat 2021-01-21 s.d. 2026-12-07. Daftar label repo sebenarnya memuat 'good first issue' dan 'help wanted', tetapi tidak ada issue closed berlabel tersebut dalam pencarian.",
+  "sampled_issue_numbers": [573, 467, 394, 395, 90, 89, 87, 74, 85, 83, 79, 77, 54, 76, 66, 75, 72, 65, 73, 58],
+  "confidence": "medium",
+  "narrative": "Pola dominan dalam 20 issue closed terbaru (fallback, karena tidak ada issue closed berlabel pemula) bukanlah alur claim-assign-PR, melainkan laporan link rusak, pertanyaan lokasi data, permintaan penghapusan, dan spam/promosi pada repo kurasi daftar NLP. Tidak ditemukan satu pun komentar klaim dari kontributor eksternal, tidak ada event ASSIGNED, assignees selalu kosong, dan tidak ada PR yang di-cross-reference dari issue mana pun dalam sampel. Perbaikan dilakukan langsung oleh OWNER fighting41love: ia membalas dengan URL pengganti atau keterangan sudah diperbaiki lalu menutup issue pada detik yang sama (mis. #90 soal awalan https:// yang hilang, #76 link salah yang 'sudah diperbaiki', #83 koreksi arXiv 2004.14257), atau menyatakan tidak ada cadangan dan mengarahkan pelapor ke penulis asli dataset (#89). Issue spam dan permintaan hapus ditutup sendiri oleh pelapor (#573, #394, #395, #85), dan pada 2022-07-18 OWNER menutup sejumlah issue lama sekaligus (#65, #72, #73, #75, #58). Komentar 'balasan email otomatis' dari beberapa akun NONE berulang di banyak thread dan bukan klaim pengerjaan.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang teramati. Dalam 20 thread tidak ada kontributor eksternal yang menyatakan akan mengerjakan issue; komentar eksternal berisi pertanyaan, tautan issue lain (#74 menautkan #66), keluhan, atau balasan email otomatis. Jadi tidak ada klaim sukses maupun klaim gagal yang dapat dibuktikan dari sampel.",
+    "assign": "Tidak ada assignment. Seluruh issue sampel memiliki assignees kosong dan tidak ada event ASSIGNED/UNASSIGNED pada timeline; OWNER tidak menugaskan siapa pun, termasuk pada issue bantuan seperti link rusak #90 dan permintaan perbaikan README #65 yang akhirnya diperbaiki sendiri oleh OWNER.",
+    "pr": "Tidak ada PR yang di-cross-reference dari sampel, dan tidak ada rantai external-claim menuju PR merged. Perbaikan diumumkan OWNER langsung di issue (mis. #90 'sudah diperbaiki' setelah kehilangan awalan https://, #76, #83) tanpa PR eksternal yang tercatat; ini adalah perbaikan kurasi langsung oleh maintainer, bentuk di luar alur PR newcomer. Rute PR eksternal tidak terverifikasi dari sampel ini.",
+    "close": "Penutupan bukan bukti penyelesaian oleh kontributor. OWNER menutup banyak issue pada detik yang sama dengan komentar perbaikannya (#90, #89, #83, #79, #77); pelapor menutup sendiri issue spam/hapus (#573, #394, #395, #467, #85); dan ada sapuan penutupan massal oleh OWNER pada 2022-07-18 untuk issue lama (#58, #65, #72, #73, #75). 'Closed' di repo ini sering berarti sudah dijawab maintainer, ditutup pelapor, atau disapu — bukan merged PR."
+  },
+  "successful_claims": [],
+  "failed_claims": [],
+  "steps": [
+    "Jangan menunggu claim/assign: tidak ada pola tersebut di sampel — langsung siapkan laporan yang dapat dieksekusi maintainer, yaitu entri persis yang rusak (judul/link di README atau data/) beserta URL pengganti yang sudah kamu verifikasi aktif.",
+    "Untuk link yang salah alih, sebutkan penyebab spesifiknya bila tahu — preseden #90 adalah hilangnya awalan https:// sehingga terjadi kesalahan lompatan; preseden #83 adalah satu karakter hilang pada identifier arXiv (200414257 menjadi 2004.14257).",
+    "Bila dataset/link tidak punya cadangan, jangan janjikan perbaikan: #89 ditutup OWNER dengan arahan menghubungi penulis asli dataset (dicantumkan alamat emailnya), jadi sertakan kontak/sumber asli sejak laporan pertama.",
+    "Tulis laporan dalam konteks kurasi funNLP (link dataset/sumber daya NLP yang hilang atau mati), bukan promosi proyek sendiri — issue promosi/spam seperti #467, #394/#395 ditutup pelapor/OWNER tanpa tindak lanjut kurasi."
+  ],
+  "caveats": [
+    "Fallback: union berlabel pemula = 0 karena kesembilan label yang dikueri menghasilkan 0 issue closed (easy pickings sempat 403 dan baru 0 setelah retry ber-paced), padahal daftar label repo memuat 'good first issue' dan 'help wanted' — label itu tidak melekat pada issue closed sampel mana pun.",
+    "Skew sampel: ordering updated-desc didominasi issue lama (dibuat 2021-2023) dan sapuan tutup massal 2022-07-18 oleh OWNER; dua issue teratas adalah spam yang ditutup sendiri pelapor, sehingga sampel bukan kohort pemula yang baru.",
+    "Tidak ada PR cross-reference dan tidak ada event assignment dalam 20 thread, jadi tidak ada rantai claim→PR→merge yang dapat diverifikasi; successful_claims dan failed_claims sengaja kosong (bukti negatif), bukan terlewat dibaca.",
+    "Status core terverifikasi lewat author_association OWNER untuk fighting41love; akun NONE dibaca sebagai non-core secara perilaku. Komentar balasan-email-otomatis berulang (antara lain lvxiaojie111, LongwayCHOW) diperlakukan sebagai noise otomatis, bukan klaim — dibaca secara semantik, bukan regex.",
+    "Dua cross-reference timeline dalam sampel menunjuk issue lain (#74→#66, #77→#59), bukan PR, dan tidak dipakai sebagai bukti PR."
+  ]
+}

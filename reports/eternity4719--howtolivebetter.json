@@ -1,0 +1,51 @@
+{
+  "version": 4,
+  "repo": "eternity4719/HowToLiveBetter",
+  "sample_scope": "Per-label Search API closed (updated desc, 2.2s pacing, 403 retry): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0 (after 403 retries), first-timers-only=0, starter=0, help wanted=0; union=0 (<8) meski label 'good first issue' dan 'help wanted' ada di daftar label repo. Fallback: 20 issue closed terbaru dari total 98 (closed_at 2026-10-13 sampai 2026-11-25). Dibaca penuh per issue: body, semua komentar (total 3), timeline ASSIGNED/CLOSED/CROSS_REFERENCED/referenced, assignees, dan PR cross-reference (178 untuk #177, 172 untuk #171).",
+  "sampled_issue_numbers": [
+    181,
+    177,
+    171,
+    163,
+    153,
+    146,
+    143,
+    145,
+    154,
+    155,
+    159,
+    161,
+    158,
+    150,
+    148,
+    165,
+    147,
+    137,
+    135,
+    127
+  ],
+  "confidence": "medium-low",
+  "narrative": "Pola dominan di 20 issue closed terbaru ini bukan claim lalu assign, melainkan issue diajukan sebagai usulan koreksi, topik baru, atau pendaftaran proyek turunan, lalu maintainer menutupnya secara langsung. Tidak ada satu pun klaim 'saya kerjakan' dari kontributor eksternal dan tidak ada event ASSIGNED/UNASSIGNED di sampel; total hanya 3 komentar. Sebagian besar penutupan terjadi dalam batch pada 2026-11-04 oleh rymfader-star, beberapa detik setelah commit langsung oleh albert4719 yang mereferensikan issue tersebut, misalnya commit untuk #181 pada 2026-11-25 dan commit batch untuk #146/#153/#154/#145/#143. Dua pengecualian PR tetap bukan klaim eksternal yang bersih: #177 diselesaikan PR #178 oleh Henglie yang tidak pernah berkomentar/klaim di issue (silent PR winner, di-merge rymfader-star), sedangkan #171 adalah reporter-fix oleh pelapornya sendiri, lancy69, melalui PR #172. Artinya gerbang repo ini adalah penerimaan maintainer atas substansi usulan/PR, bukan reservasi issue; label beginner ada tetapi tidak dipakai pada issue closed mana pun di sampel.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang teramati. Di 20 issue tidak ditemukan komentar kontributor yang mengambil issue; satu-satunya komentar substantif adalah laporan lancy69 di #171 bahwa perbaikan sudah diserahkan ke #172, dan saran FrankGoofy di #153 yang bukan klaim pengerjaan. Kontributor yang berhasil pada #177 tidak klaim sama sekali di issue.",
+    "assign": "Tidak ada assignment. Timeline sampel hanya berisi referenced, closed, dan dua cross-referenced; tidak ada ASSIGNED/UNASSIGNED, dan assignees kosong. Label 'good first issue'/'help wanted' terdaftar di repo tetapi 0 issue closed berlabel itu, jadi label tidak menjadi jalur assign newcomer di sampel ini.",
+    "pr": "PR bersifat PR-first tanpa reservasi. Henglie membuka PR #178 untuk issue #177 milik rocker18 dan PR itu di-merge rymfader-star, lalu commit merge albert4719 menutup #177. Jalur umum lain adalah commit langsung maintainer: albert4719 menulis entri berdasarkan usulan issue lalu merujuknya, sehingga issue tertutup tanpa PR eksternal. Reporter-fix lancy69 (#171→PR #172, Fixes #171, 25 commit) adalah self-fix pelapor, bukan klaim eksternal.",
+    "close": "Penutupan didominasi maintainer, bukan bot dan bukan otomatis oleh PR eksternal. rymfader-star menutup batch besar pada 2026-11-04 06:35–06:37 UTC segera setelah referenced commit, dan juga menutup #181/#171/#177 beberapa detik setelah commit/merge. Beberapa issue lama ditutup albert4719 (#135,#127,#137). #147 ditutup sendiri oleh pelapor dhanuvagman006. 'Closed' di sini umumnya berarti sudah dikerjakan/dijawab maintainer, bukan stale sweep."
+  },
+  "successful_claims": [],
+  "failed_claims": [],
+  "steps": [
+    "Jangan menunggu claim/assign: kirim PR langsung yang merujuk issue (mis. pola PR #178 untuk #177), karena tidak ada reservasi atau penugasan yang teramati di sampel.",
+    "Untuk koreksi teks, sebutkan file, seksi/entry, baris, teks lama, usulan pengganti, dan sumber primernya; PR #178 lolos dengan bukti PMID/angka asal dan menjalankan tools/check-refs.mjs, check-plain.mjs, check-split.mjs, check-selfcheck.mjs, sync-stats.mjs, dan updates.mjs.",
+    "Untuk usulan topik baru, ikuti format template issue (tema, pertanyaan yang harus dijawab buku, sumber yang diketahui) dan bingkai '花掉什么、换回什么'; maintainer biasanya yang menulis entri itu sendiri lewat direct commit lalu menutup issue (#181, #146).",
+    "Untuk proyek turunan/terjemahan, ajukan sebagai submission untuk didaftar di 衍生项目.md / 其他语言.md; di sampel issue seperti #150/#158/#161/#127 ditutup maintainer secara batch tanpa claim/assign, jadi kelengkapan tautan dan deskripsi submit-lah yang penting.",
+    "Jika Anda pelapor koreksi besar, jalur self-fix PR memang pernah dipakai (#171→#172 oleh lancy69 dengan Fixes #171 dan satu commit per temuan), tetapi itu dicatat sebagai reporter-fix, bukan janji assignment untuk orang lain."
+  ],
+  "caveats": [
+    "Fallback: label beginner yang dicari menghasilkan 0 closed untuk semua label (easy pickings sempat 403 lalu berhasil 0 setelah retry), sehingga sampel adalah 20 closed terbaru tanpa label, bukan kohort beginner yang sebenarnya.",
+    "Skew batch: banyak issue ditutup rymfader-star dalam hitungan menit pada 2026-11-04 dan timeline didominasi event 'referenced' ke commit fork lain (mis. doggy8088, KINGKAZMAX, SanHsien, mikomiel) yang dikeluarkan sebagai bukti penyelesaian di repo ini.",
+    "Core status disimpulkan secara perilaku dari closed_by/merged_by dan author commit langsung (albert4719, rymfader-star), bukan dari endpoint collaborators.",
+    "Tidak ada successful_claims yang dapat diverifikasi: PR #178 adalah silent PR winner tanpa klaim di #177, dan PR #172 adalah reporter-fix oleh pelapor #171; tidak ada failed_claims karena tidak ada klaim yang pernah diajukan lalu gagal di sampel.",
+    "Hanya 3 komentar di seluruh sampel; ketiadaan claim/assign adalah temuan dari thread lengkap yang dibaca, tetapi sampel closed terbaru (Okt–Nov 2026) belum tentu mewakili pola repo lebih lama."
+  ]
+}

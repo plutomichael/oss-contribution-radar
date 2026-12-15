@@ -1,0 +1,129 @@
+{
+  "version": 4,
+  "repo": "ohmyzsh/ohmyzsh",
+  "sample_scope": "Search API per label (repo:ohmyzsh/ohmyzsh is:issue is:closed, sort updated desc, pace 2.2s, retry 403): good first issue=21, good-first-issue=0, beginner-friendly=0 (setelah 3x HTTP 403 rate-limit lalu berhasil), beginner=0, easy=0, easy pickings=0 (setelah 3x HTTP 403 lalu berhasil), first-timers-only=0, starter=0, help wanted=0. Union berlabel=21 (semua dari label Good first issue), tidak memakai fallback closed-overall. Diambil 20 issue teratas menurut updated_at (4703 yang ke-21 dibuang). Untuk tiap issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail 113 PR cross-referenced unik (author, merged, merged_by, state, title/body). Rentang updated_at sampel: 2019-05-06 sampai 2026-08-03; sampel lama dan miring ke era Hacktoberfest (terutama umbrella #7175 tahun 2018-2019).",
+  "sampled_issue_numbers": [
+    11816,
+    10907,
+    11482,
+    11841,
+    11151,
+    11613,
+    11700,
+    5732,
+    11388,
+    10469,
+    9034,
+    9023,
+    8016,
+    8096,
+    8468,
+    8187,
+    7175,
+    7579,
+    6385,
+    7802
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di ohmyzsh bukanlah claim lalu assign, melainkan izin verbal lalu balapan PR: dari 20 issue berlabel Good first issue yang ditutup, hanya ada dua event ASSIGNED sama sekali dan keduanya untuk core (carlosala mengambil #11388 sendiri pada 2022-12-19, dan mcornella menugaskan carlosala pada #10469) — tidak ada assign untuk kontributor luar dalam sampel. Cara newcomer 'mengambil' issue adalah berkomentar bertanya apakah masih tersedia, lalu MEMBER menjawab singkat seperti 'Sure, go ahead!' (akorkos, #11388), 'feel free to submit a PR, we'll be happy to review it!' (geckguy, #11700), atau 'We'd welcome a PR for this' (robbyrussell, #11613) — tanpa kunci reservasi apa pun. Buktinya, banyak orang bertanya pada issue yang sama berulang kali (#11816: mfaqiri 2023, yuvimittal dan aastikn 2024, MuskanSaxena6 menulis '.take', nileshsheth 2025) dan pemenangnya adalah siapa yang PR-nya pertama di-merge maintainer, bukan yang paling dulu berkomentar: hamonangann berkomentar 2023-12-08 lalu PR #12090-nya merged 2023-12-27, sedangkan pemenang #11700 (demonkillerr) dan #11613 (tkr3) sama sekali silent tanpa komentar klaim. Sebaliknya klaim yang tidak dieksekusi sunyi-sunyi gugur: akorkos tersalip UnnitMetaliya, geckguy tidak pernah membuka PR, donalshijan PR #11983-nya ditutup tanpa merge dan issue #11151 ditutup commit langsung mcornella, dan pada #11816 lima PR race (11979, 13633, 13729, 13760, 13839) tidak merged sebelum AkshatKardak yang silent menang pada 2026. Satu-satunya pengecualian nyata adalah umbrella README #7175, di mana mcornella secara eksplisit me-reservasi per-plugin ('Reserved', satu README per PR, plus reminder siapa saja yang masih pending) sehingga klaim per-plugin sungguh dihormati — tetapi bahkan di sana ada klaim-susulan dan race (joeratt mengambil pyenv yang pernah diklaim Byte7 setahun sebelumnya, otherpaco mengaku 'claiming afterwards', austinratcliff kehilangan dash). Maintainer (mcornella, carlosala, robbyrussell) bukan hanya yang meng-merge hampir semua PR eksternal, tetapi juga kerap menyelesaikan sendiri issue berlabel ini lewat commit langsung (#8468, #9034, #11151) atau PR self-merge (#9023 oleh mcornella, #10469 oleh carlosala untuk issue core-nya sendiri) — kasus-kasus core itu dikeluarkan dari hitungan klaim eksternal. Penutupan tidak selalu berarti resolved: #10907 dan #11841 ditutup not_planned/tidak-reproducible setelah komentar klaim, #8096 ditutup karena tidak bisa direproduksi, dan #8187 ditutup 'lack of interest' sebelum PR martini97 #8895 justru di-merge berbulan-bulan kemudian. Tidak ditemukan penutupan oleh bot dalam sampel; semua penutup adalah MEMBER manusia.",
+  "how_take": {
+    "claim": "Klaim berbentuk komentar pendek menanyakan ketersediaan ('is this still available?', 'can I work on it?', minta assign ke @mcornella/@robbyrussell), dan balasan MEMBER berupa izin verbal — bukan penugasan. Contoh izin: mcornella 'Sure, go ahead!' untuk akorkos di #11388 dan carlosala 'sure, feel free to submit a PR, we'll be happy to review it!' di #11700. Permintaan assign eksplisit (pedrosoc dan sudh33ra di #10907, alanJames00 di #11841, alienishi di #11700) tidak pernah menghasilkan ASSIGNED; yang dijawab maintainer paling jauh hanya menambah label Hacktoberfest. Pengecualian hanya #7175: di situ klaim harus menyebut plugin spesifik dan mcornella membalas 'Reserved'/'Done!' per plugin, satu README per PR.",
+    "assign": "Tidak ada sistem assign untuk kontributor luar: tidak ada bot /assign, tidak ada perintah .take (MuskanSaxena6 menulis '.take' di #11816 tanpa efek), dan tidak ada deadline/unassign. Dua-satunya ASSIGNED dalam sampel adalah internal core: carlosala menugaskan dirinya sendiri di #11388 (2022-12-19) dan mcornella menugaskan carlosala di #10469 (2022-03-22, lalu carlosala yang mengerjakan PR core-nya sendiri). Assignees saat ini pun hanya ['carlosala'] pada dua issue core tersebut; 18 issue lain tidak pernah punya assignee eksternal.",
+    "pr": "Perlombaan PR-first: siapa pun langsung membuka PR, idealnya satu perubahan/plugin per PR dengan checklist standar template ohmyzsh dan 'Fixes #N'; PR yang sama-sama cocok menumpuk sebagai race (lima PR unmerged pada #11816 sebelum #13831 merged; PR #7028 template D-sha ditolak halus di #7175 dan PR #11983 donalshijan ditutup unmerged). Maintainer sering memberi resep teknis lengkap di komentar sebelum PR dibuka (blog guard git >=2.30 di #11388, langkah ZSH_DOTENV_FILE di #7579) dan kontributor yang mengikuti arahan itu lalu mengumumkan link PR di komentar issue lebih mungkin di-merge. PR merged_by hampir selalu mcornella/carlosala/robbyrussell; jalur lain yang nyata adalah commit langsung core tanpa PR (#8468, #9034, #11151) — dalam kasus #11151 PR eksternal yang sudah dibuka (@donalshijan) justru ditutup tanpa merge pada hari issue ditutup commit core.",
+    "close": "Issue hampir selalu ditutup oleh MEMBER yang sama yang meng-merge PR-nya (mcornella/carlosala, sering detik yang sama dengan merged_at PR), kecuali umbrella #7175 yang ditutup mcornella berbulan-bulan setelah PR terakhir dengan komentar 'Last README merged'. 'Closed' tidak sinonim resolved: #10907 ditutup not_planned sebagai masalah konfigurasi user, #11841 ditutup karena tidak reproducible di Docker terbaru, #8096 ditutup tidak bisa direproduksi, #8187 ditutup lack of interest lalu PR-nya di-merge setelah issue tertutup. Tidak ada bot stale/closure dalam sampel; closure dengan commit_id menandakan fix commit langsung core, bukan merge PR."
+  },
+  "successful_claims": [
+    {
+      "author_login": "hamonangann",
+      "quote": "I can help it, is it still available?",
+      "issue_number": 11482,
+      "issue_url": "https://github.com/ohmyzsh/ohmyzsh/issues/11482",
+      "pr_number": 12090,
+      "pr_url": "https://github.com/ohmyzsh/ohmyzsh/pull/12090"
+    },
+    {
+      "author_login": "denysdovhan",
+      "quote": "I'd like to take `grunt`, `gulp`,  `node`, `nvm` and `web-search` plugins. Please, mark them as reserved.",
+      "issue_number": 7175,
+      "issue_url": "https://github.com/ohmyzsh/ohmyzsh/issues/7175",
+      "pr_number": 7198,
+      "pr_url": "https://github.com/ohmyzsh/ohmyzsh/pull/7198"
+    },
+    {
+      "author_login": "Byte7",
+      "quote": "I would like to do python and tmux plugins.",
+      "issue_number": 7175,
+      "issue_url": "https://github.com/ohmyzsh/ohmyzsh/issues/7175",
+      "pr_number": 7191,
+      "pr_url": "https://github.com/ohmyzsh/ohmyzsh/pull/7191"
+    },
+    {
+      "author_login": "BrianMitchL",
+      "quote": "I'll take the brew plugin",
+      "issue_number": 7175,
+      "issue_url": "https://github.com/ohmyzsh/ohmyzsh/issues/7175",
+      "pr_number": 7183,
+      "pr_url": "https://github.com/ohmyzsh/ohmyzsh/pull/7183"
+    },
+    {
+      "author_login": "arshadkazmi42",
+      "quote": "I would like to take this up, if its still available",
+      "issue_number": 7579,
+      "issue_url": "https://github.com/ohmyzsh/ohmyzsh/issues/7579",
+      "pr_number": 7861,
+      "pr_url": "https://github.com/ohmyzsh/ohmyzsh/pull/7861"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "donalshijan",
+      "quote": "If it is still available , I would like to take it.",
+      "issue_number": 11151,
+      "issue_url": "https://github.com/ohmyzsh/ohmyzsh/issues/11151",
+      "outcome": "PR #11983 miliknya ditutup tanpa merge (2023-10-19); issue justru ditutup mcornella dengan commit langsung 9f84ba0 di hari yang sama — klaim tidak berujung PR merged sendiri, core mengambil alih fix-nya."
+    },
+    {
+      "author_login": "akorkos",
+      "quote": "Hello, could I work on this issue?",
+      "issue_number": 11388,
+      "issue_url": "https://github.com/ohmyzsh/ohmyzsh/issues/11388",
+      "outcome": "mcornella menjawab 'Sure, go ahead!' tetapi akorkos tidak pernah membuka PR; seminggu kemudian UnnitMetaliya membuka PR #11481 yang di-merge carlosala sehingga klaim akorkos tersalip. Tidak ada unassign karena memang tidak pernah di-assign."
+    },
+    {
+      "author_login": "geckguy",
+      "quote": "@mcornella can i work on this? Might need a little guidance but ill get the work done",
+      "issue_number": 11700,
+      "issue_url": "https://github.com/ohmyzsh/ohmyzsh/issues/11700",
+      "outcome": "carlosala mempersilakan ('feel free to submit a PR') dan beberapa orang lain ikut bertanya, tetapi yang benar-benar membuka PR adalah demonkillerr (#11932, merged robbyrussell); klaim geckguy tidak menghasilkan PR apa pun."
+    },
+    {
+      "author_login": "sudh33ra",
+      "quote": "@mcornella @robbyrussell can i pick this up please?",
+      "issue_number": 10907,
+      "issue_url": "https://github.com/ohmyzsh/ohmyzsh/issues/10907",
+      "outcome": "Tidak pernah di-assign dan tidak ada PR; issue ditutup carlosala sebagai not_planned ('related to user configuration'). Pola sama terlihat pada pedrosoc di issue yang sama yang meminta 'Can you please assign this issue to me?' tanpa pernah di-assign."
+    },
+    {
+      "author_login": "yuvimittal",
+      "quote": "hello , is this issue still available !! Can I work on it ?",
+      "issue_number": 11816,
+      "issue_url": "https://github.com/ohmyzsh/ohmyzsh/issues/11816",
+      "outcome": "Tidak ada PR darinya dan tidak ada reservasi yang dihormati: issue ini menerima deretan pertanyaan 'still available?' (mfaqiri 2023, yuvimittal & aastikn 2024, MuskanSaxena6 menulis '.take' 2024) serta lima PR tidak merged (11979, 13633, 13729, 13760, 13839) sebelum PR silent AkshatKardak #13831 di-merge carlosala pada 2026-08-03."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu di-assign: komentar singkat ke issue menanyakan ketersediaan dan meminta izin maintainer (mcornella/carlosala/robbyrussell yang aktif di thread). Balasan 'go ahead'/'feel free to submit a PR' adalah izinnya — langsung kerjakan, karena tidak ada reservasi yang mengunci issue untukmu.",
+    "Periksa timeline CROSS_REFERENCED sebelum membuka PR: issue lama seperti #11816 sudah punya banyak PR race yang tidak merged; jangan duplikasi pendekatan yang sudah ditolak maintainer di komentar, dan pilih pendekatan yang maintainer sebutkan sendiri di thread (mis. version-guard untuk flag git baru, parameter-expansion untuk default variable plugin).",
+    "Buka satu PR per perubahan/plugin sesuai checklist template ohmyzsh dengan Fixes #N, lalu umumkan link PR di komentar issue — pola itulah yang terlihat pada hamonangann (#11482), arshadkazmi42 (#7579), dan para pengklaim README #7175 yang di-merge.",
+    "Khusus umbrella #7175 (atau umbrella README serupa): sebutkan nama plugin spesifiknya dan tunggu balasan 'Reserved' dari mcornella sebelum mengerjakan; satu README per PR, dan jika plugin yang kamu incar sudah diambil orang lain, maintainer akan menyuruh memilih yang lain.",
+    "Untuk issue bug, sertakan reproduksi lengkap (OS/distro, versi zsh, terminal) di PR/komentar: maintainer menutup issue yang tidak bisa direproduksi atau terindikasi konfigurasi user (#10907, #11841, #8096) tanpa PR fix apa pun."
+  ],
+  "caveats": [
+    "Sampel miring ke masa lalu: rentang updated_at 2019-05-06 s.d. 2026-08-03 didominasi issue era Hacktoberfest 2018-2023; hanya #11816 yang benar-benar baru (ditutup 2026-08-03), dan #7175 menyumbang puluhan PR sehingga bobot pola reservasi-README di laporan ini lebih besar daripada pola issue plugin biasa.",
+    "Label beginner-friendly dan easy pickings hanya terverifikasi 0 setelah tiga kali HTTP 403 (secondary rate-limit) lalu berhasil pada retry berikutnya; label lain (beginner, easy, first-timers-only, starter, help wanted, good-first-issue) mengembalikan 0 tanpa error. Semua union benar-benar berasal dari label Good first issue.",
+    "Detail PR cross-referenced diambil untuk 113 PR unik sebatas author/state/merged/merged_by/title/body; thread review komentar di dalam PR-PR README #7175 tidak dibaca satu per satu, jadi penilaian 'silent winner' untuk PR-PR kecil di #7175 bertumpu pada ketiadaan komentar klaim di issue, bukan review PR.",
+    "Status core (mcornella, carlosala, robbyrussell sebagai MEMBER) diambil dari author_association pada komentar/timeline, bukan dari endpoint collaborators; kasus core self-merge/core-resolver (#10469, #9023) dikeluarkan dari klaim eksternal berdasarkan pola perilaku itu.",
+    "Beberapa issue sampel ditutup oleh commit langsung core tanpa PR sama sekali (#8468, #9034, dan #11151 yang PR eksternalnya ditutup unmerged), sehingga untuk issue-issue itu tidak ada rantai claim->PR yang bisa diverifikasi untuk kontributor luar.",
+    "Tidak ditemukan penutupan bot/stale dalam sampel; kesimpulan 'tidak ada bot assign/close' hanya berlaku untuk 20 issue ini, bukan bukti bahwa repo tidak pernah memakai otomasi di luar sampel."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "version": 4,
+  "repo": "affaan-m/ECC",
+  "sample_scope": "Per-label Search API (repo:affaan-m/ECC is:issue is:closed, sort updated desc, pace 2.2s, retry 403): 'good first issue'=0 (label ada di repo, open juga 0), 'help wanted'=1 (#121), 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0; label-label terakhir tidak ada di daftar label repo. Union berlabel=1 (<8) sehingga fallback: 20 issue closed terbaru overall (total closed 896, updated 2026-11-17 sampai 2026-12-14) DIBACA PENUH (semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, detail PR cross-ref), ditambah satu-satunya issue berlabel #121 yang juga dibaca penuh; total 21 dibaca. Urutan sampled_issue_numbers: 20 fallback lalu 121.",
+  "sampled_issue_numbers": [
+    3668,
+    3678,
+    3742,
+    3745,
+    3756,
+    4275,
+    4262,
+    3020,
+    4111,
+    4044,
+    4017,
+    3949,
+    4027,
+    3967,
+    3985,
+    4029,
+    3936,
+    3958,
+    3260,
+    3081,
+    121
+  ],
+  "confidence": "low-medium",
+  "narrative": "Pola dominan di sampel fallback 20 closed terbaru (plus #121 berlabel) bukanlah claim lalu assignment, melainkan PR langsung tanpa assignment: di ke-21 timeline tidak ada satu pun event ASSIGNED/UNASSIGNED dan semua assignees kosong. Sebagian besar issue selesai lewat PR eksternal yang merged oleh haelyra (COLLABORATOR) dalam batch merge serentak, misalnya sembilan issue ditutup haelyra pada 2026-11-19T21:29:14-16Z, dan PR integrasi #3959 (2026-11-17) yang menggabungkan PR kontributor termasuk #3829 dan #3100. Banyak pemenang PR bersifat diam (tanpa komentar claim sama sekali), termasuk reporter-fix di mana author issue sama dengan author PR (#4044, #4017, #3967, #3985) dan pemenang eksternal diam (#4031 untuk #4027, #4037 untuk #4029, #3938 untuk #3936); karena tanpa claim, mereka tidak dicatat sebagai successful_claims. Hanya tiga rantai claim-komentar ke PR merged sendiri yang terverifikasi: mirzasnowy di #3260 ke PR #3829, wellkilo di #3081 ke PR #3100, dan shoyann di #3958 ke PR #3969 (issue #3958 dibuat core haelyra). Di sisi gagal, tidak ada claim berkomentar yang gagal; kegagalannya berupa PR diam yang ditutup unmerged, misalnya Dante-dan #3689 untuk #3678 lalu issue-nya ditutup bot stale, ibaciu6 #3676 untuk #3668, alakmar344 #3816 dan HhH666-ux #3861 untuk #3745/#3756, sementara issue terkaitnya tetap belum teratasi atau stale-closed. Enam issue fallback ditutup github-actions[bot] sebagai stale not_planned, tiga ditutup sendiri oleh reporter tanpa PR, dan satu-satunya issue berlabel help wanted #121 justru diselesaikan langsung oleh owner affaan-m lewat commit 29a6585 (core resolver, dikeluarkan). Label beginner praktis tidak berfungsi sebagai pintu masuk: 'good first issue' 0 open dan 0 closed, 'help wanted' hanya #121 yang core kerjakan sendiri.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim resmi dan tidak ada label beginner yang hidup (good first issue 0 closed/0 open). Claim bersifat opsional dan informal: mirzasnowy menulis 'Hi, I'd like to pick this up...' mengikuti bentuk yang diarahkan komentar maintainer di #3260, wellkilo menyatakan kesanggupan terstruktur dengan verifikasi kontrak resmi di #3081, dan shoyann mengumumkan reproduksi plus PR di #3958. Mayoritas penyelesaian tidak punya komentar claim sama sekali.",
+    "assign": "Tidak ada assignment sama sekali dalam sampel: 0 event ASSIGNED/UNASSIGNED di 21 timeline dan assignees selalu kosong, tidak oleh bot maupun manusia. Klaim tidak mengunci issue; siapa pun dapat membuka PR balap atas issue yang sama.",
+    "pr": "Jalur masuknya adalah PR langsung ke issue tanpa menunggu assignment, dengan Fixes/Refs #N dan bukti test yang rinci. Merge dilakukan core (haelyra) secara batch: banyak PR eksternal merged pada detik yang sama (2026-11-19T21:29:xx) atau lewat PR integrasi kolektif seperti #3959/#3654, bukan merge individu segera setelah PR dibuka. Duplikasi nyata terjadi: #3949 punya dua PR kontributor berbeda yang sama-sama merged (#3954 neohe-imer dan #4026 LKL-ZREO). PR diam juga sering ditutup unmerged tanpa komentar penolakan di issue, misalnya #3689, #3676, #3816, #3861.",
+    "close": "Close tidak selalu berarti resolved. Sembilan issue fallback ditutup haelyra seiring batch merge (completed). Enam issue ditutup github-actions[bot] setelah label stale (not_planned: #3668, #3678, #3742, #3745, #3756, #3020) meski sebagian punya PR merged terkait seperti #3752/#3591 untuk #3742, dan tiga ditutup sendiri oleh reporter tanpa PR (#4275, #4262, #4111). #121 ditutup owner affaan-m sendiri dengan commit langsung 29a6585."
+  },
+  "successful_claims": [
+    {
+      "author_login": "mirzasnowy",
+      "quote": "Hi, I'd like to pick this up. The bug: the v1 evaluator computes the learning signal fine but writes it to stderr",
+      "issue_number": 3260,
+      "issue_url": "https://github.com/affaan-m/ECC/issues/3260",
+      "pr_number": 3829,
+      "pr_url": "https://github.com/affaan-m/ECC/pull/3829"
+    },
+    {
+      "author_login": "wellkilo",
+      "quote": "I can take this as a focused Mistral Vibe project-target contribution.",
+      "issue_number": 3081,
+      "issue_url": "https://github.com/affaan-m/ECC/issues/3081",
+      "pr_number": 3100,
+      "pr_url": "https://github.com/affaan-m/ECC/pull/3100"
+    },
+    {
+      "author_login": "shoyann",
+      "quote": "I reproduced this with two `UserPromptSubmit` entries and opened #3969.",
+      "issue_number": 3958,
+      "issue_url": "https://github.com/affaan-m/ECC/issues/3958",
+      "pr_number": 3969,
+      "pr_url": "https://github.com/affaan-m/ECC/pull/3969"
+    }
+  ],
+  "failed_claims": [],
+  "steps": [
+    "Langsung buka PR tanpa menunggu assignment atau claim: dalam 21 issue yang dibaca tidak ada satu pun ASSIGNED, dan claim tidak mengunci issue dari PR balap orang lain.",
+    "Jika berkomentar claim, tiru pola mirzasnowy di #3260 dan wellkilo di #3081: sebut akar masalah terverifikasi, batas kompatibilitas yang eksplisit, dan rencana test per gate, mengikuti bentuk yang diarahkan komentar maintainer sebelum membuka PR.",
+    "Periksa dulu PR cross-reference yang sudah menempel di issue (misalnya race ganda #3954 dan #4026 untuk #3949, atau PR diam yang sudah ditutup unmerged seperti #3689 untuk #3678) agar tidak menduplikasi pekerjaan yang sudah ada atau sudah ditolak.",
+    "Sertakan Fixes #N di body PR dan bukti verifikasi spesifik yang mendalam (test regresi baru, uji install bersih, rujukan kontrak resmi) seperti pada PR merged #3100, #4031, dan #4037; PR merged di repo ini umumnya lewat review batch core haelyra, bukan merge cepat individu.",
+    "Responsiflah terhadap komentar maintainer yang mengarahkan bentuk fix (seperti arahan kontrak native Stop di #3260 sebelum mirzasnowy mengambilnya) dan jangan biarkan diam terlalu lama: label stale dari github-actions[bot] berujung close not_planned pada #3668, #3678, #3745, dan #3756.",
+    "Prioritaskan fix workaround/docs/install yang sempit dan self-contained (jalur merged terbanyak di sampel: dokumentasi Codex #3752, subagent OpenCode #4031, path install #4037), bukan fitur berlabel help wanted yang pada #121 justru dikerjakan owner sendiri lewat commit langsung."
+  ],
+  "caveats": [
+    "Sampel fallback, bukan kohor beginner: union berlabel hanya 1 (#121) dari 896 closed, sehingga 20 newest closed overall dipakai sesuai prosedur; sampel ini didominasi penutupan stale-bot (6), self-close reporter (3), dan batch merge core 2026-11-19/2026-11-17, bukan alur newcomer tipikal.",
+    "failed_claims kosong secara jujur: tidak ada komentar claim yang berujung gagal di sampel; kegagalan yang ada berupa PR diam yang ditutup unmerged (#3676, #3689, #3816, #3861, #4094) tanpa komentar claim, sehingga tidak memenuhi syarat kutipan successful/failed_claims dan hanya dicatat di narasi.",
+    "Pemenang PR diam dan reporter-fix (author issue = author PR pada #4044, #4017, #3967, #3985) sengaja tidak dihitung sebagai successful_claims karena tidak ada komentar claim; status core disimpulkan dari author_association COLLABORATOR/OWNER dan pola merged_by haelyra/affaan-m, endpoint collaborators tidak dicek terpisah.",
+    "Cross-reference PR dari fork minteeqahmed-png/ECC (misalnya pull/1, pull/2, pull/8, pull/18, pull/33, pull/43) adalah collision lintas-repo dan dikeluarkan dari bukti; hanya PR ber-html_url di affaan-m/ECC yang dihitung.",
+    "Issue #3958 dibuat oleh core haelyra sehingga rantai shoyann ke #3969 dicatat sebagai claim eksternal di atas issue core, bukan murni issue komunitas; #3654/#3959/#4052 adalah PR integrasi core yang author==merged_by sehingga dikeluarkan sebagai bukti claim individu.",
+    "Beberapa label beginner lain dihitung 0 setelah retry 403 dengan backoff; label-label itu juga tidak terdaftar di endpoint labels repo, jadi risiko label terlewat kecil, tetapi rate-limit Search sempat terjadi selama sampling."
+  ]
+}

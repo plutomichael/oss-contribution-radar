@@ -1,0 +1,54 @@
+{
+  "version": 4,
+  "repo": "ventoy/Ventoy",
+  "sample_scope": "Search API per label (repo:ventoy/Ventoy is:issue is:closed, updated desc, pace 2.2s, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0 (setelah retry 403), easy=0, easy pickings=0, first-timers-only=0, starter=0 (setelah retry 403), help wanted=1 (issue #2795, updated 2025-05-07). Union berlabel=1 (<8), sehingga fallback ke 20 issue closed terbaru overall (total closed saat pencarian=1994). Daftar label repo memang memuat 'good first issue' dan 'help wanted', tetapi hampir tidak ada issue closed berlabel itu. Per issue dibaca: semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan PR cross-referenced.",
+  "sampled_issue_numbers": [
+    3726,
+    3793,
+    3817,
+    3828,
+    3813,
+    3810,
+    3805,
+    3772,
+    3797,
+    3796,
+    1074,
+    3027,
+    2709,
+    3753,
+    3423,
+    1440,
+    635,
+    1596,
+    3798,
+    2856
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di 20 issue sampel bukanlah claim lalu assign, melainkan triage langsung oleh maintainer tunggal ventoy (OWNER). Tidak ada satu pun event ASSIGNED/UNASSIGNED dan tidak ada assignee di sampel, serta tidak ada komentar klaim dari kontributor eksternal yang berujung PR yang menutup issue tersebut, sehingga successful_claims dan failed_claims kosong secara jujur. Issue umumnya laporan boot gagal atau laporan sukses gambar mengikuti template (versi, mode BIOS, partisi, checksum, hardware); respons khas ventoy adalah meminta pengujian rilis terbaru atau CI release (mis. #3817, #3813, #3797: 'Please test with latest 1.1.19 release'), atau memberi tautan CI build untuk diuji reporter/pelapor lain (mis. #3772 dan #3753), lalu menutup issue dengan komentar 'Fixed in 1.1.19'/'It should be fixed in 1.1.18'. Ventoy menutup 10 dari 20 issue sampel, sering pada detik yang sama dengan komentar tutupnya; 10 sisanya ditutup sendiri oleh reporter setelah masalah terjelaskan atau tidak relevan (#3796, #2856 sebagai duplikat, #3423 not_planned oleh reporter sendiri). Satu-satunya PR eksternal yang terhubung kuat adalah PR #3727 oleh prajwal-raj (CONTRIBUTOR, merged oleh ventoy) yang memperbaiki issue lain di luar sampel (#3593) dan justru dipersoalkan di #3793 sebagai tidak perlu karena kesalahpahaman; ventoy kemudian menyatakan 'Fixed in 1.1.19' pada #3793. Itu menunjukkan PR eksternal dapat masuk tanpa klaim/assign, tetapi bukan bukti rantai claim-to-own-merged-PR untuk issue sampel mana pun. Label seperti 'Fixed' justru diterapkan massal pada 2026-12-09, beberapa hari setelah penutupan, dan label Tested Image Report diterapkan beberapa detik setelah ventoy menutup #3726/#2709 dengan 'Thanks!', sehingga label di repo ini bersifat pasca-penutupan, bukan gerbang masuk pemula.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang terlihat di sampel: tidak ada komentar 'saya ambil'/claim dari eksternal yang diikuti assign atau PR penutup pada 20 issue. Pelapor dan pengguna lain memberi informasi reproduksi dan hasil uji (mis. tamobln menguji CI build pada #3772, beberapa pengguna melaporkan 'same issue' pada #3753), bukan klaim pengerjaan. Jangan menunggu klaim diterima; buktinya adalah laporan terstruktur dan hasil uji nyata.",
+    "assign": "Tidak ada assignment sama sekali: 0 event ASSIGNED/UNASSIGNED di seluruh timeline sampel dan assignees selalu kosong. Maintainer ventoy (OWNER) langsung menriage, meminta tes rilis/CI, dan menutup; tidak ada bot assign, rotasi, atau deadline unassign yang teramati.",
+    "pr": "PR tampaknya jalan langsung tanpa assign: contoh satu-satunya PR eksternal terkait adalah PR #3727 oleh prajwal-raj dengan 'Fixes #3593' di body, merged oleh ventoy (bukan self-merge), lalu #3793 dibuka untuk menolak perubahan itu dan ventoy menyelesaikannya di rilis berikutnya. Tidak ada PR yang menutup issue sampel sebagai hasil klaim; cross-reference lain adalah issue lain (#3817, #1596, #3808) atau repo asing yang dikeluarkan (#595 milik ublue-os/docs.bazzite.gg pada #3753, #9 milik PBBTOO/blink pada #3423). Kegagalan tipikal bukan PR ditolak, melainkan masalah boot yang hilang setelah rilis CI/terbaru atau ditutup sebagai duplikat/tidak relevan.",
+    "close": "Penutupan adalah tindakan maintainer atau reporter, bukan bot massal (tidak ada stale bot yang teramati). Ventoy menutup 10 issue, sering bersamaan dengan komentar 'Fixed in x'/'Thanks!'; reporter menutup sisanya setelah terkonfirmasi bekerja, duplikat (#2856 ditutup darkrem66 sebagai duplicate dari #3796), atau not_planned oleh reporter sendiri (#3423). 'Closed' di sini sering berarti sudah diperbaiki di rilis yang disebut ventoy atau sudah dijelaskan, bukan selalu ada PR yang menautkan Fixes #N pada issue sampel."
+  },
+  "successful_claims": [],
+  "failed_claims": [],
+  "steps": [
+    "Isi template issue secara lengkap sebelum melapor: versi Ventoy, mode BIOS (Legacy/UEFI), gaya partisi, kapasitas/pabrikan disk, checksum ISO, tautan unduhan, dan mode boot alternatif yang sudah dicoba — kelengkapan inilah yang dipakai ventoy untuk menriage tanpa assign.",
+    "Jangan menunggu label beginner atau assignment (label closed berlabel hanya 1 dan tidak ada event assign di sampel); kirim laporan atau PR langsung yang dapat diverifikasi, dengan 'Fixes #N' di body PR bila mengusulkan perubahan kode.",
+    "Bila ventoy memberi tautan CI release seperti pada #3772/#3753, uji build itu persis seperti instruksinya (termasuk mematikan Secure Boot bila diminta) dan balas dengan hasil boot eksplisit — pola 'sudah bekerja di CI build' adalah jalur resolusi yang berulang.",
+    "Untuk laporan sukses gambar, gunakan format Tested Image Report (nama file, tipe dan nilai checksum, tautan unduhan, lingkungan uji); respons yang diharapkan adalah ventoy menutup dengan 'Thanks!' dan melabeli sesudahnya, bukan pengerjaan kode.",
+    "Sebutkan hasil uji di rilis yang disebut maintainer ('Fixed in 1.1.19', 'test with latest 1.1.19'): konfirmasi reporter seperti pada #3817 mempercepat penutupan, dan reporter juga dapat menutup sendiri setelah terjelaskan seperti #3796.",
+    "Cantumkan bukti uji manual yang konkret pada PR (contoh PR #3727: guard logic terverifikasi, node --check, dan click-through terhadap server Plugson lokal yang dibangun sendiri), karena maintainer-lah yang me-merge tanpa proses assign."
+  ],
+  "caveats": [
+    "Sampel fallback: union berlabel beginner hanya 1 issue (#2795, help wanted, updated 2025-05-07, tidak masuk sampel fallback), di bawah ambang 8, sehingga diambil 20 closed overall terbaru berdasarkan updated desc; confidence rendah dan pola ini menggambarkan triage umum repo, bukan kohort beginner berlabel.",
+    "Dua label (beginner, starter) sempat 403 secondary rate-limit dan baru terkonfirmasi 0 setelah retry dengan backoff; label lain langsung 0. Daftar label repo memang memuat 'good first issue' dan 'help wanted', jadi ketiadaan itu bukan karena label tidak ada.",
+    "Skew updated-desc: sampel memuat issue lama yang hidup kembali oleh komentar 2026 (mis. klaster ThinkPad X250 #635/#1440/#1074/#1596 dan #2709), sehingga campuran era 2020-12 sampai 2026-12; label 'Fixed' diterapkan massal 2026-12-09 setelah penutupan dan label Tested Image Report beberapa detik sesudah close, jadi label bersifat retrospektif.",
+    "Cross-reference lintas-repo dikeluarkan dari bukti: PR #595 dari ublue-os/docs.bazzite.gg pada #3753 dan PR #9 dari PBBTOO/blink pada #3423 (404 bila diambil sebagai PR Ventoy).",
+    "Status core disimpulkan secara perilaku dan author_association: ventoy adalah OWNER dan aktor triage/merge/close dominan; pengguna lain NONE/CONTRIBUTOR. Endpoint collaborators tidak diperiksa.",
+    "PR #3727 (prajwal-raj, merged ventoy) tidak dihitung sebagai successful claim: PR itu memperbaiki #3593 di luar sampel, tidak ada komentar klaim oleh penulisnya pada issue sampel, dan issue terkait justru menolaknya (#3793).",
+    "Tidak ada bot closure yang teramati; satu-satunya not_planned (#3423) ditutup oleh reporter sendiri."
+  ]
+}

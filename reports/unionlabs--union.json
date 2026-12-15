@@ -1,0 +1,106 @@
+{
+  "version": 4,
+  "repo": "unionlabs/union",
+  "sample_scope": "Search API per label terpisah (closed, sort updated desc, pace 2.2s, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=-1 pada percobaan pertama lalu 0 pada retry terpisah, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union label persis <8 sehingga daftar label repo diperiksa. Label beginner/easy aktual repo adalah E-easy (74 closed) dan E-help-wanted (4 closed, lebih lama, tidak masuk 20 terbaru); E-medium=58 tidak dipakai. Sampel akhir: 20 issue E-easy terbaru by updated_at, tanpa fallback closed-overall. Dibaca per issue: semua komentar, timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED/LABELED), assignees, dan detail PR cross-referenced/terpaut di komentar (5475,3639,4597,4614,4692,4147,4816,4568,2917,5221,4308,3880,2662,2999).",
+  "sampled_issue_numbers": [
+    3417,
+    2524,
+    3007,
+    1281,
+    2409,
+    2773,
+    2941,
+    3526,
+    4790,
+    4360,
+    3953,
+    1415,
+    4374,
+    2751,
+    3650,
+    2860,
+    2813,
+    3491,
+    3359,
+    3388
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di 20 issue E-easy terbaru ini bukan jalur newcomer yang rapi, melainkan issue yang dibuka dan dikerjakan maker sendiri: benluelo, cor, aeryz, dan o-az membuka mayoritas issue, memberi label E-easy sendiri, kadang self-assign (o-az di #2773 dan #2941, aeryz meng-assign benluelo di #2813), lalu issue ditutup core berbulan-bulan kemudian tanpa PR eksternal — misalnya #1281 berlabel S-shelved ditutup benluelo pada 2025-10-09 tanpa PR penutup, #2773 ditutup ehegnes sebagai not_planned, #2813 ditutup benluelo dengan komentar 'no longer relevant', dan #3650 diselesaikan PR benluelo sendiri #3880 yang di-merge oleh benluelo sendiri. Tidak ada bot assign atau perintah /assign dalam sampel; assignment bila ada adalah aksi manusia maintainer di timeline, seperti cor meng-assign Swepool ke #2409 dan #2524 pada menit yang hampir sama, cor meng-assign KaiserKarel dan benluelo ke #2751, atau aeryz meng-assign kaleababayneh ke #4790 setelah kaleababayneh berkomentar ingin mengerjakan. Claim eksternal yang benar-benar berujung PR sendiri yang di-merge hanya terlihat pada marvelshan (#4360 berkomentar 'take' → PR #4614 merged_by benluelo; #4374 berkomentar ingin mengambil → benluelo menjawab 'of course, all yours!' → PR #4597 merged_by benluelo), kaleababayneh (#4790 → PR #4816 merged_by aeryz), dan bit2swaz (#3417 bertanya dulu apakah issue masih terbuka dan mengonfirmasi desain → benluelo menjawab 'sgtm' → PR #5475 merged_by PoisonPhang). Di luar itu, PR eksternal tanpa komentar claim mudah macet: PR crStiv #4147 untuk #3953 ditutup tanpa merge dan benluelo membuat ulang isinya sebagai PR #4568 miliknya sendiri yang self-merge dengan catatan tidak bisa push ke #4147; PR cozfuttu #3639 untuk #3417 masih open bertahun-tahun dan justru menjadi draft acuan bagi bit2swaz; PR DeVikingMark #4692 untuk #3526 ditutup tanpa merge lalu issue-nya ditutup not_planned. Jadi gerbang nyatanya adalah persetujuan maintainer di thread (benluelo/aeryz) dan PR yang bisa di-merge core, bukan assignment formal.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim bot. Newcomer berkomentar bebas di issue — sesingkat 'take' (marvelshan di #4360), 'Hi, I’d like to work on this and open a PR for it' (kaleababayneh di #4790), atau bertanya dulu apakah issue masih terbuka dan mengonfirmasi desain (bit2swaz di #3417). Balasan maintainer seperti 'of course, all yours!' (benluelo di #4374) dan 'sgtm' (benluelo di #3417) adalah lampu hijau de facto, bukan assignment timeline.",
+    "assign": "Assignment tidak wajib dan tidak distabilkan bot. Maintainer meng-assign langsung lewat timeline bila mau: cor meng-assign Swepool (#2409, #2524, 2024-07-24) dan KaiserKarel+benluelo (#2751), aeryz meng-assign kaleababayneh (#4790) setelah ia berkomentar dan benluelo (#2813). Ada pula self-assign oleh pelapor (o-az di #2773/#2941; qlp di #1415 yang meng-unassign dirinya sendiri keesokan harinya). Assignment ke Swepool tidak menghasilkan PR sama sekali dan issue dibiarkan ber-assignee sampai ditutup lebih dari setahun kemudian.",
+    "pr": "PR eksternal harus menautkan closes/Fixes #N secara eksplisit (pola di semua PR berhasil: #4614, #4597, #4816, #5475) dan di-merge oleh core (benluelo, aeryz, atau PoisonPhang sebagai merger), bukan self-merge — self-merge author==merged_by adalah pekerjaan core dan dikeluarkan dari bukti newcomer. Kegagalan nyata: PR ditutup tanpa merge lalu core membuat ulang (#4147 crStiv → #4568 benluelo), PR dibiarkan open sebagai draft (#3639 cozfuttu), atau PR ditutup tanpa merge dan issue ditutup not_planned (#4692 → #3526).",
+    "close": "Issue hampir selalu ditutup manusia core (benluelo, ehegnes, aeryz, atau PoisonPhang tepat saat PR di-merge), bukan otomatis oleh PR. 'Closed' sering bukan berarti resolved: #2773 dan #3526 berakhir not_planned, #2813 ditutup sebagai 'no longer relevant', #1281 yang berlabel S-shelved ditutup tanpa PR penutup. Sebaliknya PR berhasil menutup issue pada detik yang sama dengan merge-nya (#4374, #4360, #3650)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "marvelshan",
+      "quote": "Hi @benluelo , I'm interested in contributing and would love to take on this issue.",
+      "issue_number": 4374,
+      "issue_url": "https://github.com/unionlabs/union/issues/4374",
+      "pr_number": 4597,
+      "pr_url": "https://github.com/unionlabs/union/pull/4597"
+    },
+    {
+      "author_login": "marvelshan",
+      "quote": "take",
+      "issue_number": 4360,
+      "issue_url": "https://github.com/unionlabs/union/issues/4360",
+      "pr_number": 4614,
+      "pr_url": "https://github.com/unionlabs/union/pull/4614"
+    },
+    {
+      "author_login": "kaleababayneh",
+      "quote": "Hi, I’d like to work on this and open a PR for it",
+      "issue_number": 4790,
+      "issue_url": "https://github.com/unionlabs/union/issues/4790",
+      "pr_number": 4816,
+      "pr_url": "https://github.com/unionlabs/union/pull/4816"
+    },
+    {
+      "author_login": "bit2swaz",
+      "quote": "hey, is this one still open? i saw #4308 covered part of it. happy to pick up the rest if no one's on it and the issue's still up :)",
+      "issue_number": 3417,
+      "issue_url": "https://github.com/unionlabs/union/issues/3417",
+      "pr_number": 5475,
+      "pr_url": "https://github.com/unionlabs/union/pull/5475"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Swepool",
+      "quote": "Looks like I don't have rights to view.",
+      "issue_number": 2524,
+      "issue_url": "https://github.com/unionlabs/union/issues/2524",
+      "outcome": "Di-assign maintainer cor pada 2024-07-24 (dan #2409 di batch yang sama), tanpa PR; berkomentar terblokir akses link design project internal ('Looks like I don't have rights to view.'), lalu issue tetap ber-assignee Swepool sampai ditutup benluelo 2025-11-22 tanpa penyelesaian."
+    },
+    {
+      "author_login": "cozfuttu",
+      "quote": "feat: move Slot type into it's own library",
+      "issue_number": 3417,
+      "issue_url": "https://github.com/unionlabs/union/issues/3417",
+      "outcome": "Quote adalah judul PR, bukan komentar claim di issue: PR #3639 milik cozfuttu masih open dan belum di-merge; benluelo menunjuk draft #3639 itu ke bit2swaz, yang lalu menyelesaikan sisa scope lewat PR #5475 sendiri (merged). Pola PR eksternal macet-terbuka, bukan claim tertulis."
+    },
+    {
+      "author_login": "DeVikingMark",
+      "quote": "refactor: merge cosmos-sdk and cosmos-sdk-union state modules into unified module",
+      "issue_number": 3526,
+      "issue_url": "https://github.com/unionlabs/union/issues/3526",
+      "outcome": "Quote adalah judul PR, bukan komentar claim: PR #4692 ditutup tanpa merge (2025-06-14), issue lalu ditutup benluelo sebagai not_planned 2025-07-21. PR eksternal tanpa claim tertulis tidak diselamatkan maintainer di kasus ini."
+    }
+  ],
+  "steps": [
+    "Cari issue berlabel E-easy (label aktual repo; label good first issue lama sudah tidak ada di daftar label repo saat ini), dan utamakan yang pelapornya bukan benluelo/cor/aeryz/o-az — sampel menunjukkan issue maker-owned umumnya dikerjakan/ditutup core sendiri tanpa membuka ruang eksternal.",
+    "Komentar claim singkat di issue dan tunggu lampu hijau maintainer (pola: 'take', atau tanya 'is this one still open?' bila issue lama/sebagian sudah dikerjakan core seperti #3417) sebelum mulai; balasan benluelo/aeryz di thread adalah sinyal assign de facto di repo ini.",
+    "Konfirmasi keputusan desain di thread sebelum coding bila scope ambigu — marvelshan (#4374) dan bit2swaz (#3417) keduanya mengonfirmasi pendekatan dulu dan dijawab maintainer; jangan bergantung pada link Figma/project internal unionlabs yang tidak bisa diakses outsider (Swepool di #2524 mentok di 'Looks like I don't have rights to view.').",
+    "Tulis closes #<issue> secara eksplisit di body PR dan pastikan gaya kode/clippy lulus lokal sebelum minta review — instruksi eksplisit benluelo ke bit2swaz di #3417: 'make sure you follow the code style of the binary and that clippy passes locally before you request a review'.",
+    "Antisipasi PR macet diambil alih atau ditinggalkan: bila push ke branch tidak mungkin, maintainer bisa membuat ulang PR-mu sebagai PR miliknya (#4147→#4568) atau membiarkan PR open lama (#3639) sementara orang lain menyelesaikan; jaga PR tetap kecil (scope E-easy) dan responsif di thread agar tidak digantikan."
+  ],
+  "caveats": [
+    "Substitusi label: semua label persis yang diminta bernilai 0 (beginner-friendly sempat -1 karena rate-limit 403 habis retry pada percobaan pertama, lalu 0 pada retry terpisah); sampel diambil dari varian aktual repo E-easy (74 closed). E-help-wanted hanya 4 closed dan lebih lama, tidak masuk 20 terbaru. Ordering by updated desc menarik issue lama 2024 yang baru ditutup pada sweep 2025-2026, jadi sampel bukan kohort newcomer segar melainkan campuran pekerjaan core lama.",
+    "Status core disimpulkan secara perilaku (membuka issue, melabeli, meng-assign, me-merge PR orang lain, menutup issue berulang: benluelo, cor, aeryz, o-az, ehegnes); author_association dari API untuk mereka adalah CONTRIBUTOR sehingga tidak dipakai sebagai bukti status. PoisonPhang muncul sebagai merged_by/closer tetapi tidak diverifikasi apakah bot atau manusia.",
+    "Timeline CROSS_REFERENCED juga memuat issue lain (bukan PR) dan PR yang menutup issue lain (#2662 menutup #2660, bukan #2860); hanya PR yang html_url-nya di unionlabs/union dan benar-benar terkait issue yang dipakai sebagai bukti, sisanya dicatat sebagai konteks.",
+    "Dua failed_claims (cozfuttu, DeVikingMark) tidak memiliki komentar claim di issue; quote mereka adalah judul PR dan ditandai sebagai itu di kolom outcome — keduanya adalah bukti PR macet, bukan claim tertulis.",
+    "Tidak semua PR yang disebut komentar closing diverifikasi satu per satu di luar daftar yang diambil (mis. #2917, #5221, #4308 diverifikasi sebagai self/core-merge); classification 'core self-merge' untuk PR tersebut berdasarkan author==merged_by dari API."
+  ]
+}

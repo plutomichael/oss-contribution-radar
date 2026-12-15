@@ -1,0 +1,75 @@
+{
+  "version": 4,
+  "repo": "n8n-io/n8n",
+  "sample_scope": "Search API per-label (repo:n8n-io/n8n is:issue is:closed, sorted updated desc, per_page=30, pacing 2.2s + 403 backoff): 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0 after paced 403 retries (initial 403 exhausted, retry returned 0), 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0 after paced 403 retries (initial 403 exhausted, retry returned 0). Labelled union=0 (<8), so FALLBACK used: newest 20 closed overall (fallback total_count=10660), updated 2026-12-11T08:00:14Z..2026-12-14T12:54:49Z. Per issue read: all comments, timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED), current assignees, and every same-repo cross-referenced PR (author, merged/merged_by, state, body).",
+  "sampled_issue_numbers": [
+    46923,
+    31525,
+    33539,
+    47457,
+    42351,
+    38266,
+    46504,
+    47430,
+    38232,
+    47403,
+    47397,
+    38685,
+    47378,
+    47348,
+    47309,
+    46535,
+    41322,
+    46966,
+    45391,
+    39899
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di sampel fallback ini bukan klaim-pemula, melainkan tanpa assignment sama sekali: pada 20 issue tidak ada satu pun event ASSIGNED/UNASSIGNED dan assignees selalu kosong, sedangkan bot n8n-assistant[bot] langsung membuat tiket Linear (mis. GHC-9927 pada #46923, GHC-9664 pada #42351) dan label status:in-linear/team-assigned menandai tim, bukan orang. Klaim komentar yang eksplisit justru gagal total: nikshrma (#42351) menawarkan diri lalu menunggu lampu hijau lebih dari sebulan, Caezarr yang bertanya apakah masih terbuka untuk kontributor dijawab maintainer bahwa tim sedang mengerjakan dukungan Bedrock native, dan sumitjhacodes (#38266, 'Can i Work on this issue??') tidak pernah dibalas atau diberi PR. Penyelesaian datang dari tiga jalur lain: (1) PR senyap tanpa klaim yang digabung pihak lain, misalnya ireneea #47245 pada #46504 yang merged oleh n8n-devhub[bot], dan reporter-fix Pushkal-Gupta #45392 pada #45391 yang merged oleh dou-mhmd; (2) PR core/bot self-merge yang tidak dihitung sebagai klaim eksternal, misalnya mike12345567 #47280 pada #46923, devinetoni #47215 pada #38266, mutdmour #45703 pada #42351, dan n8n-cat-bot[bot] #47172 pada #46966; (3) penutupan bot tanpa fix sama sekali. Akibatnya beberapa PR eksternal tertinggal: PR sinehypernova-0718 #47142 pada #46923 masih open setelah issue ditutup PR core, PR reporter dakjdakd #39900 (#39899) dan adrianschmidt #38233 (#38232) closed tanpa merged, dan reporter n3dhir (#47378) membuka PR #47381 yang masih open padahal issue-nya ditutup bot dalam hitungan detik. Tidak ada rantai klaim eksternal -> PR sendiri merged yang terverifikasi di sampel ini.",
+  "how_take": {
+    "claim": "Komentar klaim ada tetapi tidak berfungsi sebagai gerbang masuk. Contohnya nikshrma membuka #42351 dengan 'Hi! I'd love to contribute a fix for this issue.' dan sebulan kemudian masih menunggu green light; Caezarr menanyakan hal yang sama dan dijawab tim akan menangani sendiri; sumitjhacodes pada #38266 tidak mendapat respons. Sebaliknya PR yang benar-benar merged oleh non-reporter (ireneea #47245 pada #46504) datang tanpa komentar klaim apa pun, sehingga klaim verbal tidak diperlukan dan tidak melindungi slot kerja.",
+    "assign": "Tidak ada assignment yang teramati: 0 event ASSIGNED/UNASSIGNED dan assignees kosong pada semua 20 issue sampel. Kerja dialihkan ke Linear internal oleh n8n-assistant[bot] (referensi GHC-xxxx di komentar pertama) dengan label seperti status:in-linear dan status:team-assigned, tanpa menamai individu yang bertanggung jawab di GitHub.",
+    "pr": "Perlombaan PR-first tanpa proteksi assignment. PR senyap bisa merged (ireneea #47245 di-merged n8n-devhub[bot]; reporter Pushkal-Gupta #45392 di-merged dou-mhmd), tetapi PR eksternal juga bisa tertinggal open/closed-unmerged ketika PR core atau bot menutup issue lebih dulu: sinehypernova-0718 #47142 masih open pada #46923 sementara PR self-merge mike12345567 #47280 menutupnya; #39900 dan #38233 sama-sama closed tanpa merged; n8n-cat-bot[bot] bahkan membuka PR duplikat untuk fix yang sama (#46991 pada #45391 yang akhirnya kalah dari PR reporter, dan #47172 pada #46966 yang menjadi solusi utama).",
+    "close": "'Closed' tidak berarti resolved. n8n-assistant[bot] menutup request fitur/template tidak lengkap/support dalam hitungan detik dan mengarahkan pelapor ke forum (#47457, #47430, #47403, #47378, #47348, #47309), melakukan sapuan kedaluwarsa 3 bulan pada #38232 yang PR reporternya belum merged, dan menutup #38685/#39899 dengan teks 'has been resolved' tanpa PR merged yang ter-cross-reference pada issue tersebut. Di jalur merged, n8n-devhub[bot] menutup pada detik yang sama dengan merge (#46504, #46966), maintainer menutup sambil menunjuk PR-nya (#42351 oleh mutdmour, #46535 oleh despairblue menunjuk #45935 yang tidak ter-cross-reference di timeline), dan reporter menutup issue-nya sendiri (#31525, #33539 oleh luka-mimi; #47397 not_planned oleh DrFaust92)."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "nikshrma",
+      "quote": "Hi! I'd love to contribute a fix for this issue.",
+      "issue_number": 42351,
+      "issue_url": "https://github.com/n8n-io/n8n/issues/42351",
+      "outcome": "Tidak pernah di-assign dan tidak pernah membuka PR; komentar lanjutannya menyatakan masih menunggu green light. Issue diselesaikan PR mutdmour #45703 (author==mergedBy, core self-merge) dan ditutup mutdmour, dengan bagian Claude/Bedrock native dinyatakan dilacak terpisah oleh tim."
+    },
+    {
+      "author_login": "Caezarr",
+      "quote": "Is this still open for a community contribution?",
+      "issue_number": 42351,
+      "issue_url": "https://github.com/n8n-io/n8n/issues/42351",
+      "outcome": "Maintainer jakubka menjawab tim akan melihat dukungan Bedrock native minggu berikutnya sehingga tidak perlu diambil alih; Caezarr tidak pernah membuka PR dan issue ditutup setelah PR core mutdmour #45703."
+    },
+    {
+      "author_login": "sumitjhacodes",
+      "quote": "Can i Work on this issue??",
+      "issue_number": 38266,
+      "issue_url": "https://github.com/n8n-io/n8n/issues/38266",
+      "outcome": "Tidak ada balasan, assignment, atau PR darinya. Tiga bulan kemudian devinetoni membuka PR #47215 (author==mergedBy, core self-merge) dan menutup issue pada hari yang sama; klaimnya menguap tanpa jejak."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment atau label beginner: di sampel ini tidak ada label beginner sama sekali dan tidak ada satu pun ASSIGNED, jadi langsung kerjakan PR-nya dan tautkan ke issue — PR senyap seperti ireneea #47245 terbukti bisa merged tanpa klaim.",
+    "Bingkai issue sebagai bug yang bisa direproduksi lengkap dengan template dan debug info, karena n8n-assistant[bot] menutup dalam hitungan detik bila terdeteksi sebagai feature request, pertanyaan support, atau template tidak lengkap (#47457, #47309, #47348) dan hanya mengarahkan ke forum.",
+    "Sertakan akar masalah setepat laporan batinnya (path file/fungsi, mis. loadMcpToolOptions pada #38232, saveDescription pada #39899) plus perintah test spesifik di badan PR, karena PR yang merged di sampel menautkan bukti test lokal/playwright ke persis permukaan masalah itu.",
+    "Bila maintainer berkata tim sedang menangani sendiri di Linear/native (kasus jakubka pada #42351), jangan menggantung menunggu green light seperti nikshrma selama sebulan — kirim PR scoped yang sempit atau pindah issue, sebab tidak ada slot yang dilindungi untuk penunggu.",
+    "Periksa sebelum dan sesudah membuka PR apakah n8n-cat-bot[bot] atau maintainer sudah membuka PR untuk fix yang sama (#46991, #47207, #47280), karena PR eksternal yang kalah lomba bisa tertinggal open/closed-unmerged sementara issue-nya ditutup PR lain.",
+    "Setelah PR merged, jangan anggap issue otomatis selesai dengan benar: baca siapa yang menutupnya — bot bisa menutup sebagai resolved/kedaluwarsa tanpa PR merged (#38232, #39899), jadi respons tindak lanjut di thread mungkin diperlukan bila fix belum ter-cross-reference."
+  ],
+  "caveats": [
+    "Sampel adalah fallback karena union berlabel beginner = 0 pada kesembilan label (dua label sempat 403 lalu terkonfirmasi 0 pada retry terpace), sehingga 20 issue ini adalah closed terbaru secara umum (updated 2026-12-11..2026-12-14), bukan kohort issue pemula; confidence rendah untuk pola pemula spesifik.",
+    "Urutan updated desc menarik issue lama yang disentuh ulang (mis. #31525 dibuka Juni 2026, #33539 Juli 2026, #38232 September 2026) bersama penutupan massal 11-14 Desember 2026, sehingga sampel condong ke sapuan bot akhir tahun, bukan aktivitas kontributor baru yang segar.",
+    "Tidak ada klaim eksternal sukses yang terverifikasi (successful_claims kosong): kandidat terdekat adalah reporter-fix Pushkal-Gupta #45392 pada #45391 (reporter==author, di-merged dou-mhmd) dan PR senyap ireneea #47245 pada #46504, keduanya dicatat di narasi bukan sebagai klaim.",
+    "Core self-merge dikeluarkan dari hitungan klaim: mike12345567 #47280, devinetoni #47215, mutdmour #45703, dan PR bot n8n-cat-bot[bot] #47172; status core sebagian disimpulkan dari perilaku (author==mergedBy, label team:, penutupan) dan author_association, bukan daftar collaborator resmi.",
+    "Beberapa penyelesaian dirujuk hanya lewat prosa (despairblue menunjuk #45935 pada #46535; mutdmour menunjuk #45703 pada #42351) tanpa event cross-reference yang bersih, dan PR pada fork orang lain (swinshu1 pada #38266/#38232) dikeluarkan sebagai bukti karena bukan PR di repo target.",
+    "Mengejar label 'beginner'/'help wanted' yang sempat 403 berisiko salah nol; keduanya dikonfirmasi ulang dengan retry terpace dan kembali 0, tetapi rate-limit Search yang dibagi antar-agent tetap menjadi batasan proses."
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "version": 4,
+  "repo": "docling-project/docling",
+  "sample_scope": "Search API per label (repo:docling-project/docling is:issue is:closed, sort updated desc, pace 2.2s, retry 403): 'good first issue'=29, 'help wanted'=10, 'good-first-issue'/'beginner-friendly'/'beginner'/'easy'/'easy pickings'/'first-timers-only'/'starter'=0; union=39, no fallback (labelled >=8). Sampled newest 20 by updated_at: 327,4609,890,4611,4612,3583,3094,4214,2722,1120,343,2476,481,2487,3315,2119,3634,2465,3314,3335 (created 2024-11-13..2026-10-06). Per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED/labelled, assignees, dan PR cross-referenced di repo ini; PR docling-core yang relevan (892,552,585,766,540,596,574) diambil terpisah dan dicatat sebagai cross-repo.",
+  "sampled_issue_numbers": [
+    327,
+    4609,
+    890,
+    4611,
+    4612,
+    3583,
+    3094,
+    4214,
+    2722,
+    1120,
+    343,
+    2476,
+    481,
+    2487,
+    3315,
+    2119,
+    3634,
+    2465,
+    3314,
+    3335
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel docling-project/docling adalah klaim lewat komentar yang menyebut maintainer (paling sering ceberam), lalu assign manual oleh maintainer, lalu PR yang harus bersaing secara terbuka: klaim/assign saja tidak menjamin menang. Contoh berhasil yang terverifikasi: Anshieee mengambil #4612 dengan fix+test siap lalu PR #4614 merged oleh PeterStaar-IBM; riyo264 dua kali datang dengan bukti perbaikan jadi, minta assign, lalu PR #3394/#3556 merged oleh ceberam; pada umbrella checklist #3583 para kontributor menyebut sub-tugas spesifik (Hyperlinks oleh CreoEnMi-p -> #4029, Styling oleh Kylinny -> #4361, Inline formulas oleh taru-garg-2000 -> #3696, JATS list oleh aaarif796 -> #3619 setelah #3611 pertamanya ditutup unmerged), maintainer menjawab go ahead lalu meng-assign sub-pengambilnya, dan PR terpisah per sub-tugas yang merged menutup checklist secara bertahap. Di sisi lain banyak pemenang adalah PR silent tanpa klaim: nikhilcrypto0 #4615 mengalahkan PR pesaing TINGyu123644 #4649 untuk #4611, pablopupo #3722 untuk #481, wittjeff #4216 untuk #4214, aron-intframe #4101 untuk #343; pada #2487 tiga PR eksternal (M-Hassan-Raza #3098, Jefsky #3447, xdong99 #3719) semuanya ditutup unmerged karena PR milik MEMBER dolfim-ibm #2801 sudah merged lebih dulu. Gerbang nyata repo ini bukan bot assign melainkan kombinasi (a) persetujuan/assign maintainer atas klaim yang spesifik, (b) kecepatan dan kematangan PR (test/groundtruth, lolos review maintainer yang akhirnya merge), dan (c) pengalihan repo: banyak issue docling yang akar masalahnya di docling-core diarahkan maintainer untuk di-PR ke docling-core (mis. #2722, #3094, #4609, #3335), sehingga issue di repo ini ditutup setelah PR core merged. Kegagalan khas: pengklaim ter-assign yang PR-nya stuck/ditutup unmerged (wantbook-book #2465), assignee yang stalled berbulan-bulan lalu disalip PR silent di core (ritoban23 #2722), klaim yang dilepas karena ternyata sudah fixed upstream (Kylinny #4609, sanket801036 #2476), serta maintainer yang mengambil alih dan mendaratkan perbaikan lewat commit langsung (#2119 ditutup commit ceberam a572a12 setelah PR eksternal ceiceix #3448 dan haladamateusz #3510 ditutup unmerged). Penutupan juga mencakup sweep stale oleh cau-git untuk issue lama berlabel help wanted (mis. #890, #1120) dan komentar dosubot[bot] yang hanya menjawab, bukan mengklaim. Klaim oleh MEMBER (DanielNg0729 pada #327/#3634) dan self-merge/core-resolver dikeluarkan dari successful_claims; reporter-fix olijacklu pada #3094 (PR docling-core #552 merged) dicatat sebagai konteks, bukan klaim eksternal.",
+  "how_take": {
+    "claim": "Klaim dilakukan lewat komentar yang menyebut maintainer, idealnya dengan ruang lingkup spesifik atau bukti fix siap. Pada issue biasa bentuknya singkat ('taking this, have a fix + test ready, opening a PR shortly' — Anshieee, #4612; 'I have worked on the issue and fixed the bug can you please assign this to me' — riyo264, #3315) dan pada umbrella checklist #3583 pengklaim menyebut sub-tugas yang dipilih (Hyperlinks/Styling/Inline formulas/JATS list). Tidak ditemukan bot /assign yang menentukan; dosubot[bot] hanya memberi jawaban teknis awal dan tidak pernah mengklaim.",
+    "assign": "Assign dilakukan manual oleh maintainer MEMBER (paling sering ceberam; juga PeterStaar-IBM/dolfim-ibm sebagai merger) SETELAH klaim disetujui dengan jawaban seperti 'please go ahead!'. Pada #3583 maintainer meng-assign bertahap per sub-tugas (aaarif796 & taru-garg-2000 2026-06-17, CreoEnMi-p 2026-08-19, Kylinny 2026-09-24) dan issue tetap terbuka sampai semua checklist selesai. Tidak ada deadline/unassign otomatis yang terlihat; assignee bisa stalled lama (ritoban23 #2722 ter-assign 2025-12-05, issue baru tertutup 2026-09-02 lewat PR orang lain) tanpa unassign formal.",
+    "pr": "PR dibuka di repo tempat kode/codebase-nya berada. Maintainer sering mengarahkan secara eksplisit ke docling-core bila akar masalah di sana (#2722: 'The PR should indeed be submitted to docling-core'; #3094 bermigrasi ke docling-core setelah percobaan sisi-docling #3288 ditutup; #4609 sudah fixed di docling-core #810). Di repo ini PR yang merged umumnya berstatus Resolves/Fixes #N dengan test (dan untuk JATS, groundtruth e2e yang diregenerasi), lalu di-merge oleh maintainer (ceberam/PeterStaar-IBM/cau-git/dolfim-ibm), bukan self-merge oleh pendatang. Balapan PR adalah hal normal dan kejam: dua PR untuk #4611 dalam sehari, tiga PR unmerged untuk #2487, dua PR unmerged untuk #2119 sebelum maintainer mendaratkan commit langsung. PR pengklaim yang stuck (wantbook-book #2740 berbulan-bulan) berakhir ditutup unmerged dan digantikan PR orang lain.",
+    "close": "Issue ditutup oleh maintainer/merger pada saat PR resolving merged (sering detik yang sama: #4612, #3314, #3583 oleh ceberam dengan komentar 'Closing since all the tasks have been completed'), oleh reporter setelah verifikasi (#4609), atau oleh sweep stale cau-git bila tak ada aktivitas (#890 triage/close-stale, #1120 'went stale without further feedback'). Jadi 'closed' tidak selalu berarti PR pengklaim yang menang: sebagian tertutup karena sudah fixed upstream (#2476, #2487), diambil alih core (#2119), atau stale. Cross-reference PR docling-core yang merged juga dipakai maintainer sebagai dasar menutup issue di repo docling (#3094 ditutup PeterStaar-IBM menunjuk docling-core #552)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Anshieee",
+      "quote": "taking this, have a fix + test ready, opening a PR shortly",
+      "issue_number": 4612,
+      "issue_url": "https://github.com/docling-project/docling/issues/4612",
+      "pr_number": 4614,
+      "pr_url": "https://github.com/docling-project/docling/pull/4614"
+    },
+    {
+      "author_login": "riyo264",
+      "quote": "Hey @ceberam, I have worked on the issue and the images are successfully generated in the markdown file",
+      "issue_number": 3314,
+      "issue_url": "https://github.com/docling-project/docling/issues/3314",
+      "pr_number": 3394,
+      "pr_url": "https://github.com/docling-project/docling/pull/3394"
+    },
+    {
+      "author_login": "riyo264",
+      "quote": "Hey @ceberam, I have worked on the issue and fixed the bug can you please assign this to me",
+      "issue_number": 3315,
+      "issue_url": "https://github.com/docling-project/docling/issues/3315",
+      "pr_number": 3556,
+      "pr_url": "https://github.com/docling-project/docling/pull/3556"
+    },
+    {
+      "author_login": "CreoEnMi-p",
+      "quote": "Hi @ceberam, I'd like to work on the remaining **Hyperlinks** part of #3583.",
+      "issue_number": 3583,
+      "issue_url": "https://github.com/docling-project/docling/issues/3583",
+      "pr_number": 4029,
+      "pr_url": "https://github.com/docling-project/docling/pull/4029"
+    },
+    {
+      "author_login": "Kylinny",
+      "quote": "I'd like to take on the **Styling (bold, italic, superscript, ...)** item from the checklist.",
+      "issue_number": 3583,
+      "issue_url": "https://github.com/docling-project/docling/issues/3583",
+      "pr_number": 4361,
+      "pr_url": "https://github.com/docling-project/docling/pull/4361"
+    },
+    {
+      "author_login": "taru-garg-2000",
+      "quote": "If `Inline formulas` is still up for grabs I would like to help, or maybe styling since that would be required groundwork for formulas.",
+      "issue_number": 3583,
+      "issue_url": "https://github.com/docling-project/docling/issues/3583",
+      "pr_number": 3696,
+      "pr_url": "https://github.com/docling-project/docling/pull/3696"
+    },
+    {
+      "author_login": "aaarif796",
+      "quote": "I'd like to continue working on issue #3583, specifically the remaining JATS list handling aspects such as list item labels and list types.",
+      "issue_number": 3583,
+      "issue_url": "https://github.com/docling-project/docling/issues/3583",
+      "pr_number": 3619,
+      "pr_url": "https://github.com/docling-project/docling/pull/3619"
+    },
+    {
+      "author_login": "Vjc5h3nt",
+      "quote": "Hi @ceberam, I’d like to take this up. Could you please assign it to me?",
+      "issue_number": 3335,
+      "issue_url": "https://github.com/docling-project/docling/issues/3335",
+      "pr_number": 596,
+      "pr_url": "https://github.com/docling-project/docling-core/pull/596"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "wantbook-book",
+      "quote": "@ceberam Hi~ I’d like to work on this issue. Could you please assign it to me?",
+      "issue_number": 2465,
+      "issue_url": "https://github.com/docling-project/docling/issues/2465",
+      "outcome": "Assigned by ceberam, tetapi PR #2739 ditutup beberapa menit kemudian dan PR #2740 dibiarkan stuck lalu ditutup unmerged pada 2026-06-16; PR silent jackdsjk #3515 yang kemudian merged dan menutup issue."
+    },
+    {
+      "author_login": "ritoban23",
+      "quote": "@ceberam hey, I would like to try a fix for this issue...I should submit the PR in the `docling-core` repo right?",
+      "issue_number": 2722,
+      "issue_url": "https://github.com/docling-project/docling/issues/2722",
+      "outcome": "Di-assign ceberam pada 2025-12-05 tetapi tidak ada PR miliknya yang merged; PR junk Phangzs #2937 ditutup di hari yang sama, dan issue akhirnya ditutup setelah PR silent mikemikimike di docling-core #540 merged pada 2026-09-02 (assignee stalled/superseded)."
+    },
+    {
+      "author_login": "sanket801036",
+      "quote": "Hi @vagenas, I'd like to work on this issue.",
+      "issue_number": 2476,
+      "issue_url": "https://github.com/docling-project/docling/issues/2476",
+      "outcome": "Menyelidiki dan menyimpulkan traceback berasal dari kode pre-#2458 yang sudah diperbaiki; tidak ada PR merged miliknya, maintainer menutup issue sebagai already-fixed/as reported pada 2026-08-14."
+    },
+    {
+      "author_login": "Kylinny",
+      "quote": "I'd like to take this one and will follow up with a fix PR.",
+      "issue_number": 4609,
+      "issue_url": "https://github.com/docling-project/docling/issues/4609",
+      "outcome": "Klaim dilepas sendiri setelah menemukan bug sudah diperbaiki di docling-core #810 (v2.100.0); tidak ada PR dari pengklaim dan reporter menutup issue setelah verifikasi versi baru."
+    }
+  ],
+  "steps": [
+    "Klaim dengan menyebut maintainer yang aktif meng-assign di repo ini (ceberam pada mayoritas sampel; PeterStaar-IBM/dolfim-ibm juga meng-mentor/merger) dan sebutkan ruang lingkup persis yang akan dikerjakan — untuk issue checklist seperti #3583 pilih satu sub-tugas yang belum tercentang dan minta go-ahead untuk sub-tugas itu, bukan mengambil seluruh issue.",
+    "Datang dengan bukti, bukan sekadar minat: pola yang berhasil adalah fix+test yang sudah siap dibuka sebagai PR segera setelah assign (Anshieee #4612; riyo264 #3315/#3314 menunjukkan screenshot hasil pytest), karena PR silent dari orang lain bisa menyalip dalam hitungan hari seperti pada #4611 dan #2487.",
+    "Periksa dulu lokasi kodenya: bila simbol/komponennya tinggal di docling-core (DoclingDocument, serializer, chunker), maintainer akan mengarahkan PR ke docling-project/docling-core — buka PR di sana dan tautkan issue docling-nya, karena issue di repo ini baru ditutup setelah PR core merged (#2722, #3094, #3335).",
+    "Verifikasi di main/versi terbaru sebelum menulis fix: beberapa issue good-first-issue tertutup sebagai already-fixed upstream (#4609 oleh docling-core #810, #2476 oleh #2458), jadi reproduksi dulu dan laporkan bila sudah fixed daripada memaksakan PR duplikat.",
+    "Jaga PR tetap hidup sampai merged oleh maintainer: PR pengklaim yang stuck berbulan-bulan ditutup unmerged dan digantikan orang lain (wantbook-book #2465), jadi responsif terhadap review/Codecov dan requested changes; untuk perubahan backend JATS/docx sertakan test regresi dan regenerasi groundtruth yang terdampak seperti pola PR #4029/#4361.",
+    "Ekspektasikan assign manual dan tanpa deadline formal: assign oleh maintainer adalah sinyal lampu hijau untuk PR, bukan jaminan kemenangan — assignee yang stalled pada #2722 akhirnya disalip PR silent di docling-core, jadi jangan berhenti setelah ter-assign."
+  ],
+  "caveats": [
+    "Label 'beginner-friendly' dan 'first-timers-only' mengenai 403/secondary rate limit pada pencarian berulang (retry dengan backoff tetap kembali 0 item); daftar label repo yang diambil langsung hanya memuat 'good first issue' dan 'help wanted' sebagai label pemula, jadi nol untuk label lain konsisten dengan label list tersebut.",
+    "Sampel newest-by-updated memuat issue lama yang terdorong ke atas oleh sweep stale (2024: #327, #343, #481, #890, #1120) dan label 'help wanted' pada issue question/feature lama; 'closed' pada sampel ini tidak selalu berarti resolved-by-PR.",
+    "Waktu pelabelan bervariasi: 'good first issue' kadang ditambahkan berbulan-bulan setelah issue dibuat (#2476, #2487, #2119) tetapi dalam sampel selalu sebelum klaim/PR yang relevan, kecuali PR silent yang tidak bergantung pada label.",
+    "Beberapa resolusi berada di repo saudara docling-project/docling-core (PR #552, #540, #596, #766, #892 diverifikasi langsung); hanya #596 (Vjc5h3nt, pengklaim ter-assign) yang dicantumkan sebagai successful_claims dengan URL core, sisanya dicatat sebagai konteks cross-repo. Nomor PR foreign pada timeline yang bukan milik kedua repo (mis. trialmatrix/docling#2 pada #2487) dikeluarkan dari bukti.",
+    "Status core dibaca dari author_association MEMBER/CONTRIBUTOR/NONE pada komentar dan PR; DanielNg0729 berasosiasi MEMBER sehingga klaimnya pada #327/#3634 dikeluarkan sebagai core work, dan commit langsung ceberam pada #2119 dikeluarkan sebagai core takeover.",
+    "PR silent winners (nikhilcrypto0 #4615, pablopupo #3722, wittjeff #4216, aron-intframe #4101, jackdsjk #3515, mikemikimike docling-core#540) tidak dimasukkan ke successful_claims karena tidak ada komentar klaim dari mereka di issue (kandidat diverifikasi dari daftar komentar lengkap), sesuai aturan silent-winner."
+  ]
+}

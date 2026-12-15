@@ -1,0 +1,53 @@
+{
+  "version": 4,
+  "repo": "earendil-works/pi",
+  "sample_scope": "Search API per label (repo:earendil-works/pi is:issue is:closed, sort updated desc, per-label dipisah): 'good first issue' 0, 'good-first-issue' 0, 'beginner-friendly' 0, 'beginner' 0 (percobaan awal 403 habis retries, lalu terverifikasi 0 pada retry paced), 'easy' 0, 'easy pickings' 0, 'first-timers-only' 0, 'starter' 0, 'help wanted' 0. Union labelled = 0 (<8), sehingga fallback ke 20 closed issue terbaru overall (total_count saat fetch 8291). Untuk ke-20 issue dibaca semua komentar, timeline (assigned/unassigned/closed/cross-referenced), assignees saat ini, dan detail setiap PR cross-referenced/termention yang berada di repo ini. Rentang pembuatan sampel: 2026-07-17 sampai 2026-12-15.",
+  "sampled_issue_numbers": [13183, 13180, 13182, 13181, 13179, 13178, 13176, 13175, 13174, 6757, 13173, 13172, 13171, 13018, 13164, 13166, 13165, 13163, 13162, 7738],
+  "confidence": "low",
+  "narrative": "Pola dominan dalam sampel fallback ini bukan klaim lalu assign lalu PR, melainkan gerbang auto-close untuk kontributor baru: 19 dari 20 issue ditutup oleh github-actions[bot] dalam hitungan detik setelah dibuat (umumnya 8-12 detik) dengan penjelasan bahwa semua issue dari kontributor baru otomatis ditutup secara default, maintainer meninjau issue auto-close setiap hari dan membuka kembali yang dinilai layak, dan balasan maintainer `lgtmi` atau `lgtm` menentukan apakah issue/PR mendatang penulis tetap terbuka. Tidak ada satu pun event assigned/unassigned dan tidak ada assignee pada ke-20 issue. Satu-satunya PR di repo ini yang secara eksplisit memperbaiki issue sampel adalah PR #7751 oleh muyiyr untuk issue #7738, tetapi PR itu ditutup tanpa merge pada 2026-11-04 dan issue-nya sendiri ditutup oleh MEMBER vegarsti sehari setelah dibuat dengan penjelasan bahwa agent tidak mengharapkan multiple concurrent calls. Beberapa reporter tetap berkomentar setelah bot menutup issue mereka dan menawarkan patch/PR, misalnya chichengmessi, jhoffmcd, dan xiaquwan1001, tetapi tidak satu pun berlanjut menjadi PR yang di-merge di repo ini dalam sampel. Jadi bukti yang terbaca adalah gerbang reputasi kontributor baru di depan pintu masuk, bukan mekanisme klaim secara umum.",
+  "how_take": {
+    "claim": "Tidak ditemukan komentar klaim tipe 'saya ambil issue ini' yang berujung assign/PR dalam sampel. Yang ada adalah penawaran reporter setelah patch siap, misalnya pada #13018 dan #13164 sebatas 'bisa kirim PR kalau mau', dan keduanya langsung tertutup bot. Klaim dalam arti mengambil issue yang sudah terbuka tidak terbukti mekanismenya dari sampel newest-closed ini.",
+    "assign": "Tidak ada assignment sama sekali: nol event ASSIGNED/UNASSIGNED, nol assignee pada 20 issue, dan tidak ada bot assign maupun maintainer yang meng-assign. Satu-satunya penutup manusia adalah vegarsti (MEMBER) pada #7738 yang menutup issue tanpa meng-assign siapa pun.",
+    "pr": "Hanya satu PR di repo ini yang cross-reference langsung ke issue sampel: PR #7751 karya muyiyr untuk #7738 (Fixes #7738), tetapi state-nya closed dengan merged=false pada 2026-11-04, jadi bukan keberhasilan. Patch reporter lain berada di repo/fork luar (introspection-org/pi#4 yang dimention di badan #13163, HazAT/ultimate#769 untuk #13164, 8monkey-ai/.github#6 untuk #13175) dan tidak dihitung sebagai PR di repo ini. Tidak ada rantai klaim eksternal -> PR sendiri -> merged dalam sampel.",
+    "close": "Close di sampel ini mayoritas berarti auto-close bot, bukan resolved: 19/20 ditutup github-actions[bot] 8-12 detik setelah dibuat karena penulis adalah kontributor baru. Komentar bot menyatakan maintainer meninjau harian dan dapat reopen yang layak. Pengecualian #7738 ditutup MEMBER vegarsti dan komentar sesudahnya justru melaporkan bug masih reproducible sampai 1.10.0."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "chichengmessi",
+      "quote": "Happy to send the PR if you want it.",
+      "issue_number": 13018,
+      "issue_url": "https://github.com/earendil-works/pi/issues/13018",
+      "outcome": "Penawaran PR tidak berlanjut di repo ini: issue auto-closed oleh github-actions[bot] 12 detik setelah dibuat, tanpa assign dan tanpa PR di earendil-works/pi."
+    },
+    {
+      "author_login": "jhoffmcd",
+      "quote": "I'm happy to answer questions or open a PR if you want one.",
+      "issue_number": 13164,
+      "issue_url": "https://github.com/earendil-works/pi/issues/13164",
+      "outcome": "Patch yang ditawarkan berada di HazAT/ultimate#769 (repo luar, dikecualikan); issue di repo ini auto-closed oleh github-actions[bot] 12 detik setelah dibuat, tanpa assign dan tanpa PR di earendil-works/pi."
+    },
+    {
+      "author_login": "xiaquwan1001",
+      "quote": "This issue text and the patch/tests were prepared with an AI coding agent (pi). I reviewed the diff and can walk through each change.",
+      "issue_number": 13179,
+      "issue_url": "https://github.com/earendil-works/pi/issues/13179",
+      "outcome": "Patch/tests yang disiapkan tidak berlanjut sebagai PR di repo ini: issue auto-closed oleh github-actions[bot] 10 detik setelah dibuat, tanpa assign."
+    }
+  ],
+  "steps": [
+    "Lewati gerbang kontributor baru dulu: menurut komentar bot, balasan maintainer `lgtmi` membuat issue mendatang tetap terbuka dan `lgtm` membuat issue dan PR mendatang tetap terbuka; tanpa itu issue baru auto-close dalam hitungan detik.",
+    "Tulis issue selevel bar CONTRIBUTING.md sejak awal (repro minimal, versi, bukti), karena maintainer meninjau issue auto-close setiap hari dan hanya yang dinilai layak yang di-reopen; issue tipis tidak akan dibalas/di-reopen menurut teks bot.",
+    "Jangan mengandalkan klaim/assign di issue baru: dalam 20-sample tidak ada event assigned sama sekali, jadi satu-satunya jalur terbukti adalah issue di-reopen maintainer, bukan kamu mengklaim lalu di-assign.",
+    "Jangan hanya menautkan patch di fork/repo lain (pola introspection-org/pi#4 pada #13163 dan HazAT/ultimate#769 pada #13164 tidak terhitung): kirim PR di earendil-works/pi setelah gerbang kontributor terbuka.",
+    "Untuk pekerjaan di area sesi/kompaksi, perhatikan kegagalan PR #7751: PR intra-proses untuk #7738 ditutup unmerged dan reviewer meminta sinkronisasi inter-proses (proper-lockfile) untuk banyak instance Pi pada session yang sama."
+  ],
+  "caveats": [
+    "Confidence low: labelled union = 0 sehingga sampel adalah fallback 20 closed terbaru overall, bukan issue beginner-labelled yang resolved; sampel ini mengukur gerbang auto-close, bukan flow resolved historis.",
+    "Skew waktu kuat: fetch dilakukan 2026-12-15 dan 19/20 issue adalah issue sangat baru yang di-auto-close bot dalam 8-12 detik; issue lama yang di-reopen/resolved tidak terwakili.",
+    "Label 'beginner' sempat 403 exhaust retries pada putaran paralel; retry paced terpisah kemudian memverifikasi total_count 0, dicatat apa adanya.",
+    "Cross-repo cross-references dikecualikan: 8monkey-ai/.github#6 (#13175), HazAT/ultimate#769 (#13164), boadij/pi-herdsman#1351 (#13173), IsuruMaduranga/one-code#102 (#6757). PR #4 di repo target yang nomornya sama dengan introspection-org/pi/pull/4 yang dimention di #13163 adalah tabrakan nomor lintas repo dan tidak dipakai sebagai bukti.",
+    "Status core disimpulkan secara perilaku/atribut asosiasi (vegarsti MEMBER; github-actions[bot] sebagai aktor bot), bukan dari endpoint collaborators.",
+    "Ketiadaan successful_claims berarti tidak ditemukan rantai claim->own-merged-PR di sampel newest-20 ini, bukan bukti bahwa tidak pernah ada di repo."
+  ]
+}

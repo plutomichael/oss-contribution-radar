@@ -1,0 +1,88 @@
+{
+  "version": 4,
+  "repo": "obra/superpowers",
+  "sample_scope": "Search API per label (closed, updated desc, pace 2.2s, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0 (sempat 403 berulang lalu terverifikasi 0 pada recheck), help wanted=0. Union berlabel=0 (<8) sehingga fallback ke 20 issue closed terbaru overall (total closed saat fetch=988). Sampel: [2342,2784,2576,1731,2397,2692,2776,2703,1713,2332,2772,2768,2766,2753,2751,2728,2726,2724,2723,2720]. Untuk tiap issue dibaca semua komentar, timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED), assignees, dan detail PR cross-referenced di repo ini.",
+  "sampled_issue_numbers": [
+    2342,
+    2784,
+    2576,
+    1731,
+    2397,
+    2692,
+    2776,
+    2703,
+    1713,
+    2332,
+    2772,
+    2768,
+    2766,
+    2753,
+    2751,
+    2728,
+    2726,
+    2724,
+    2723,
+    2720
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel fallback ini bukan claim-assign, melainkan PR-first tanpa assignment: tidak ada satu pun event ASSIGNED/UNASSIGNED di 20 timeline, dan tidak ada komentar klaim eksternal yang berujung PR merged milik pengklaim sendiri, sehingga successful_claims kosong secara jujur. Kontributor eksternal langsung membuka PR ke dev (Navaneethp007 #2348 dan ricardo99989 #2679 untuk #2342; mvanhorn #1915 untuk #1731; intertermux-code #2411 untuk #2397; ghouseahmed226-debug #2754 untuk #2724; cemendes #2312 yang ter-cross-reference dari #2576), tetapi PR-PR itu closed tanpa merge. Perbaikan yang benar-benar menutup issue umumnya datang dari core: arittr (COLLABORATOR, menulis atas nama Drew sebagai agen Claude) menutup belasan issue dalam sweep 9-10 Desember 2026 dengan komentar serentak, dan menyebut fix di dev oleh PR core seperti #2736 untuk #2397, #2739/#2782 untuk #2768, #2740/#2746 untuk #2726, dan #2744 (author=merged_by=arittr) untuk #2723. PR merged eksternal yang ter-cross-reference di #2342, ada-sen #2349 dan #2388, ternyata memperbaiki issue lain (#2310 dan #2385), bukan #2342, jadi tidak dihitung sebagai keberhasilan sampel ini. Banyak issue ditutup not_planned/duplicate setelah sweep core, bukan karena PR eksternal kalah balapan secara formal.",
+  "how_take": {
+    "claim": "Tidak ditemukan mekanisme claim di sampel. Issue tidak di-assign dan pengirim PR eksternal umumnya tidak berkomentar mengklaim issue; mereka langsung membuka PR (mvanhorn berkomentar sesudah membuka PR: 'Opened a fix...'). AGENTS.md justru memperingatkan agar tidak membuka PR yang tidak lolos cek duplikat, masalah nyata human partner, kesesuaian core, disclosure model/harness, dan review manusia atas diff lengkap.",
+    "assign": "Tidak ada assignment dalam sampel: 0 event assigned/unassigned di semua timeline dan assignees kosong. Tidak ada bot assign atau maintainer yang menugaskan newcomer di thread yang dibaca; gate-nya adalah penerimaan PR di dev, bukan penugasan issue.",
+    "pr": "PR-first race ke branch dev (bukan main): PR eksternal yang closed unmerged contohnya #2348/#2679 untuk #2342, #1915 untuk #1731, #2411 untuk #2397, #2754 untuk #2724. #2679 bahkan target main. Template mensyaratkan disclosure model+harness+plugin, human partner yang mereview diff lengkap, human-authored summary <200 kata, dan target dev; perubahan perilaku skill butuh before/after eval/transcript. PR merged yang menutup sampel terutama PR core arittr di dev.",
+    "close": "Penutupan didominasi core sweep: arittr/obra menutup issue completed (fixed on dev oleh PR core, atau sudah ter-cover), not_planned (tidak direproduksi/di luar kebijakan), atau duplicate, sering detik setelah komentar penutup pada 9-12 Desember 2026. Closed karena itu tidak berarti rantai claim eksternal berhasil; #1713 bahkan ditutup ulang oleh linear-code[bot] setelah reporter menutupnya sendiri."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "Navaneethp007",
+      "quote": "Rebased #2348 onto current `dev` now that #2388 has landed — it changed the same line, adding the empty-log guard so `grep` exiting 1 under `set -euo pipefail`",
+      "issue_number": 2342,
+      "issue_url": "https://github.com/obra/superpowers/issues/2342",
+      "outcome": "PR-first tanpa assign: PR #2346/#2348 closed unmerged setelah beberapa kali rebase/race dengan #2388; issue akhirnya closed completed oleh obra dalam konteks release core #2792, bukan merge PR eksternal ini."
+    },
+    {
+      "author_login": "mvanhorn",
+      "quote": "Opened a fix in https://github.com/obra/superpowers/pull/1915 - adds present-then-ask guidance to the brainstorming skill so design sections render before any i",
+      "issue_number": 1731,
+      "issue_url": "https://github.com/obra/superpowers/issues/1731",
+      "outcome": "PR #1915 closed unmerged; tidak ada assign/claim sebelum PR. Issue kemudian ditutup not_planned oleh arittr setelah rerun core di dev dinyatakan tidak mereproduksi gejala."
+    },
+    {
+      "author_login": "intertermux-code",
+      "quote": "`using-git-worktrees` honors a user-declared worktree directory ahead of its defaults, but `finishing-a-development-branch` decided cleanup ownership by path al",
+      "issue_number": 2397,
+      "issue_url": "https://github.com/obra/superpowers/issues/2397",
+      "outcome": "Kutipan dari PR body PR #2411 (bukan komentar claim di issue): PR closed unmerged, lalu arittr menutup #2397 sebagai fixed on dev oleh PR core #2736 (author=merged_by=arittr)."
+    },
+    {
+      "author_login": "ghouseahmed226-debug",
+      "quote": "In `skills/requesting-code-review/SKILL.md`, the code snippet in the **\"How to Request\"** section previously defaulted `BASE_SHA` to `HEAD~1`:",
+      "issue_number": 2724,
+      "issue_url": "https://github.com/obra/superpowers/issues/2724",
+      "outcome": "Kutipan dari PR body PR #2754 (bukan komentar claim di issue): PR closed unmerged; #2724 ditutup duplicate oleh arittr dengan menunjuk tracking existing #2403."
+    },
+    {
+      "author_login": "ricardo99989",
+      "quote": "`scripts/task-done` recorded the **last non-blank output line** as a task's test result. For `node --test` the final line is `# duration_ms: ...`, which carries",
+      "issue_number": 2342,
+      "issue_url": "https://github.com/obra/superpowers/issues/2342",
+      "outcome": "Kutipan dari PR body PR #2679 (bukan komentar claim di issue): PR target main (bukan dev) closed unmerged; tidak ada external merged fix untuk #2342 dari PR ini."
+    }
+  ],
+  "steps": [
+    "Jangan mengandalkan label beginner/claim/assign: di sampel ini label-label itu 0 closed dan tidak ada assignment. Perlakukan kontribusi sebagai PR-first ke branch dev, bukan main (PR #2679 ke main closed unmerged).",
+    "Sebelum membuka PR, lewati gate AGENTS.md: cari PR open/closed duplikat, buktikan masalah nyata yang dialami human partner, pastikan perubahan memang milik core Superpowers (bukan plugin/tools pihak ketiga), disclose model+harness+versi+semua plugin, dan dapatkan review manusia atas diff lengkap plus human-authored summary <200 kata; tanpa bukti keterlibatan manusia PR ditutup tanpa review.",
+    "Untuk issue milik orang lain, jangan membuka PR agent-written kecuali maintainer meminta satu atau human partner mengalami masalah yang sama (tambahkan laporan mereka ke issue existing); template dan AGENTS.md menyatakan PR semacam itu tidak diterima.",
+    "Sertakan repro/transcript sesi dan, untuk perubahan teks skill yang membentuk perilaku, before/after eval results; untuk new harness wajib clean-session transcript dengan prompt persis 'Let's make a react todo list' yang memicu brainstorming sendiri. Komentar obra/arittr sering meminta transcript, versi harness/model, dan repro terhadap dev.",
+    "Harapkan core sweep/supersede: issue bisa landed sebagai fix core di dev (#2736, #2739, #2744) dan ditutup completed/not_planned/duplicate sekalipun PR eksternal sedang terbuka, jadi buat PR single-change, rebase ke dev setelah PR terkait landed (pola Navaneethp007 pada #2348), dan jangan menumpuk banyak fix issue orang lain dalam satu sesi."
+  ],
+  "caveats": [
+    "Fallback sample_scope: union berlabel beginner=0 (<8), jadi dipakai 20 closed overall terbaru (updated desc); ini bukan sampel newcomer berlabel dan menurunkan confidence ke medium.",
+    "Skew waktu besar: mayoritas issue sampel ditutup arittr/obra dalam sweep batch 9-12 Desember 2026 (komentar+label+close dalam detik yang sama), sehingga pola close lebih merepresentasikan triage massal core daripada penyelesaian organik per issue.",
+    "Label 'good first issue' dan 'help wanted' memang ada di daftar label repo, tetapi Search closed untuk label-label beginner yang diuji mengembalikan 0; starter sempat 403 berulang saat fetch awal lalu 0 pada recheck paced.",
+    "Cross-reference lintas repo/fork dikeluarkan sebagai bukti repo ini (mis. pcvelz/superpowers#61 pada #2768 dan PR fork kweston-66d pada #2342); PR ada-sen #2349/#2388 merged oleh obra tetapi fixes #2310/#2385, bukan issue sampel yang meng-cross-reference-nya.",
+    "Status core disimpulkan dari author_association (obra=OWNER, arittr=COLLABORATOR) dan pola author=merged_by pada PR core; tidak ada ASSIGNED/UNASSIGNED event di timeline sampel.",
+    "Tidak ada external claim-to-own-merged-PR chain di sampel, jadi successful_claims sengaja kosong; silent/failed PR-first attempts dicatat pada failed_claims/narrative, bukan dihitung sebagai klaim berhasil."
+  ]
+}

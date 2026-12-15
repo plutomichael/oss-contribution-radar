@@ -1,0 +1,65 @@
+{
+  "version": 4,
+  "repo": "headroomlabs-ai/headroom",
+  "sample_scope": "Search API per label (closed, updated desc): 'good first issue'=2, 'help wanted'=6, 'good-first-issue'/'beginner-friendly'/'beginner'/'easy pickings'/'first-timers-only'/'starter'=0; label 'easy' gagal setelah 5 retry 403 (secondary rate limit) tetapi daftar label repo tidak memuat label 'easy', jadi efektif 0/tidak ada. Union berlabel=8, tidak fallback ke closed-overall karena syarat fallback (<8) tidak terpenuhi; seluruh 8 issue berlabel dibaca (bukan ~20). Order updated desc, rentang updated 2026-03-23 s.d. 2026-11-24 (created 2026-02-05 s.d. 2026-10-18). Per issue dibaca deterministik: semua komentar, timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED/LABELED), assignees, dan detail 22 PR cross-reference; komentar PR penyebab klaim/stuck juga diveriksa untuk PR gelombang pertama dan PR terkait #31.",
+  "sampled_issue_numbers": [
+    4255,
+    4276,
+    4274,
+    4267,
+    4265,
+    4268,
+    31,
+    28
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di kedelapan issue berlabel ini adalah PR-first tanpa klaim dan tanpa assignment sama sekali: tidak ada satu pun event ASSIGNED/UNASSIGNED di timeline mana pun, assignees selalu kosong, dan tidak ada komentar klaim dari kontributor eksternal sebelum PR; satu-satunya komentar manusia di issue adalah ipapapa di #31 yang mengumumkan PR-nya sendiri sesudah PR dibuat, sedangkan enam issue dari oxura hanya mendapat komentar triage bot devin-ai-integration[bot]. Gelombang pertama untuk enam issue oxura tersebut adalah enam PR agorevski (#4346, #4347, #4348, #4349, #4350, #4354, 21 Oktober 2026) yang semuanya ditutup tanpa merge pada 22 Oktober oleh penulisnya; menurut komentar triage bot 6 November, PR-PR itu direview tanpa cacat kode dan hanya terblokir audit dependensi repo-wide (Pillow di pip-audit dan rustls-webpki/webpki-roots di cargo audit), lalu fork branch terhapus. Bot yang sama kemudian menandai keenamnya 'help wanted' secara retroaktif pada 6 November (`Marking as help wanted.`) dengan instruksi cherry-pick dari refs/pull/<n>/head ke branch baru dari main yang sudah naik versi dependensinya. Gelombang kedua yang benar-benar merged semuanya senyap tanpa klaim: rudycelekli (#4672 untuk #4268, #4673 untuk #4267, #4674 untuk #4265, di-merge JerrettDavis dalam hitungan jam pada 7 November) dan Mystery01092000 (#4821 untuk #4274, #4822 untuk #4255, #4823 untuk #4276, dibuka 12 November dan di-merge JerrettDavis saat issue ditutup 24 November). Untuk dua issue 'good first issue' asli yang dilabeli chopratejas saat pembuatan, polanya juga PR-first: #28 ditutup chopratejas 32 menit setelah PR senyap Lyt060814 #53 merged, dan #31 menjadi balapan tiga PR — haosenwang1018 #34 ditutup tak-merged, withsivram #50 dibiarkan menggantung sampai ditutup sebagai stale oleh JerrettDavis pada Juni, dan ipapapa #266 yang secara eksplisit menawarkan diri untuk kalah dari #50 (`Happy to defer to #50 or rebase on top of it`) justru yang di-merge chopratejas pada hari yang sama. Jadi gerbangnya bukan klaim/assign melainkan PR yang pertama bersih dari CI/governance dan conflict; label 'help wanted' pada enam issue oxura dipasang sesudah PR pertama muncul dan sesudah PR itu mati, sehingga tidak bisa dibaca sebagai undangan pemula pada awal issue. Tidak ada core self-merge di sampel; merger/penutup adalah JerrettDavis (COLLABORATOR) dan chopratejas, dan kontributor eksternal yang menang tidak pernah mengklaim di issue.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim di sampel: nol komentar klaim sebelum PR di kedelapan issue. Kontributor langsung membuka PR dengan `Closes #N`/`Fixes #N` di badan PR (pola rudycelekli dan Mystery01092000). Satu-satunya komentar manusia di issue, ipapapa di #31 (`Posted #266 as a complementary take on this — broader than #50`), dikirim 7 detik sesudah PR #266 dibuat dan isinya koordinasi anti-duplikasi, bukan klaim pra-PR; karena itu pemenang senyap tidak dicatat sebagai successful_claims. Enam issue oxura bahkan sudah memuat link commit perbaikan di badan issue, tetapi fixer gelombang keduanya adalah orang lain.",
+    "assign": "Tidak ada assignment sama sekali: tidak ada event ASSIGNED/UNASSIGNED pada timeline kedelapan issue dan assignees selalu kosong dari pembuatan sampai penutupan. Tidak ada bot assign, tidak ada maintainer yang menugaskan, dan tidak ada penolakan assignment eksplisit — assignment memang bukan bagian alur repo ini pada sampel.",
+    "pr": "PR-first race yang dimenangkan PR pertama yang bersih. Gelombang pertama agorevski (NONE, enam PR 21 Oktober 2026) mati bukan karena kode: komentar triage devin-ai-integration[bot] menyebut review tanpa cacat kode, hanya audit pip-audit (Pillow) dan cargo audit (rustls-webpki/webpki-roots) repo-wide, dan penulis menutup PR-PR-nya 22 Oktober. Pada #31, haosenwang1018 #34 ditutup tak-merged 27 Februari (`Closing per review/backlog policy.` di PR), withsivram #50 stale/conflicted lalu ditutup JerrettDavis 11 Juni dengan ajakan rebase+test, sedangkan ipapapa #266 merged hari yang sama dengan menawarkan defer ke #50. PR yang merged umumnya berformat template repo (Description, Changes Made, Testing, Real Behavior Proof) dan lolos komentar governance github-actions[bot]. Kegagalan khasnya: branch lama/conflicted, CI dependensi repo-wide, dan PR paralel yang menggantung berbulan-bulan.",
+    "close": "Issue ditutup oleh merger/maintainer, bukan oleh klaim yang selesai: JerrettDavis menutup #4255/#4276/#4274 tepat saat PR Mystery01092000 di-merge (24 November) dan #4267/#4265/#4268 saat PR rudycelekli di-merge (7–8 November) — timestamp closed issue dan merged_at PR berselisih hitungan detik. chopratejas menutup #28 saat #53 merged dan #31 saat #266 merged. 'Closed' pada sampel ini selalu berarti resolved oleh PR merged tersebut, bukan stale sweep (label stale tidak dipakai untuk menutup sampel ini); pengecualian catatan: PR gglucass #4775 untuk #4265 justru merged 11–12 November sesudah issue sudah ditutup gelombang rudycelekli, sebagai perbaikan susulan."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "agorevski",
+      "quote": "A closed SSE payload that starts with one UTF-8 BOM (`EF BB BF`) loses its first event. The closed-response parsers read the BOM as part of the first field",
+      "issue_number": 4255,
+      "issue_url": "https://github.com/headroomlabs-ai/headroom/issues/4255",
+      "outcome": "Bukan klaim komentar di issue (tidak ada komentar agorevski di #4255); kutipan dari badan PR #4349. PR ditutup tak-merged oleh penulisnya 2026-10-22 bersama lima PR saudaranya untuk #4274/#4267/#4276/#4265/#4268; komentar triage bot menyebut penyebabnya audit dependensi repo-wide (Pillow/rustls-webpki), bukan cacat kode. Issue akhirnya diselesaikan PR senyap Mystery01092000 #4822."
+    },
+    {
+      "author_login": "haosenwang1018",
+      "quote": "Add support for configuring Qdrant host/port and Neo4j connection settings via environment variables, making it easy to deploy Headroom in Docker/Kubernetes",
+      "issue_number": 31,
+      "issue_url": "https://github.com/headroomlabs-ai/headroom/issues/31",
+      "outcome": "Bukan klaim komentar di issue; kutipan dari badan PR #34. PR ditutup tak-merged 2026-02-27 (`Closing per review/backlog policy.`), disusul PR paralel withsivram #50 dan ipapapa #266; yang merged adalah #266 pada 2026-04-25. PR #2594 susulan (sangemaru) masih terbuka tetapi bukan klaim atas #31 yang sudah closed."
+    },
+    {
+      "author_login": "withsivram",
+      "quote": "Replaces hardcoded `localhost` / `6333` Qdrant defaults with environment variable reads across all Qdrant-aware config dataclasses and the public Memory API:",
+      "issue_number": 31,
+      "issue_url": "https://github.com/headroomlabs-ai/headroom/issues/31",
+      "outcome": "Bukan klaim komentar di issue; kutipan dari badan PR #50. PR menggantung hampir tiga bulan, ditandai stale, lalu ditutup tak-merged oleh JerrettDavis 2026-06-11 dengan alasan branch conflicted/tidak ada CI terkini dan ajakan rebase+test; issue sudah diselesaikan ipapapa #266 sejak April."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu klaim/assign: di repo ini tidak ada event assignment dan assignees selalu kosong; langsung ajukan PR `Closes #N`/`Fixes #N` dengan badan PR mengikuti template repo (Description, Changes Made, Testing, dan Real Behavior Proof seperti pola merged rudycelekli/Mystery01092000).",
+    "Penuhi gerbang governance otomatis github-actions[bot]: lengkapi semua section wajib template (mis. `Runtime Rollout Safety` yang ditagih bot pada PR #2594) dan jangan biarkan PR ready-review sebelum isinya lengkap; PR draft yang belum siap ditandai bot secara eksplisit.",
+    "Rebase ke main terbaru sebelum membuka PR dan rujuk ulang audit dependensi: gelombang agorevski mati oleh pip-audit Pillow dan cargo audit rustls-webpki repo-wide; pola pemulihan yang didokumentasikan bot adalah cherry-pick dari `refs/pull/<n>/head` ke branch baru dari main, menjaga authorship dan regression test, lalu rerun audit dari branch segar itu.",
+    "Sertakan regression test yang terbukti gagal di main dan lulus dengan patch (pola #4672/#4673/#4674 dan #4823), bukan hanya test plan kosong seperti PR #50 yang akhirnya ditutup stale; untuk klaim perilaku, cantumkan bukti perilaku nyata (perintah/skenario) di section Real Behavior Proof.",
+    "Jika sudah ada PR paralel untuk issue yang sama, koordinasikan secara eksplisit di issue seperti ipapapa pada #31 (menawarkan defer/rebase bila maintainer memilih PR lain); membiarkan PR kedua menggantung berbulan-bulan berujung penutupan stale oleh JerrettDavis seperti #50.",
+    "Jangan jadikan label `help wanted` sebagai sinyal timing: pada issue-issue oxura label itu dipasang devin-ai-integration[bot] pada 6 November, sesudah PR pertama dibuka (21 Oktober) dan ditutup (22 Oktober); dua label `good first issue` (#28/#31) barulah yang dipasang chopratejas di awal pembuatan issue."
+  ],
+  "caveats": [
+    "Sampel kecil (8 issue) karena union label pemula closed memang hanya 8 (2x good first issue + 6x help wanted); tidak dilakukan fallback closed-overall sesuai aturan <8, sehingga generalisasi ke issue tanpa label pemula tidak teruji.",
+    "Label 'easy' tidak terverifikasi via Search setelah 5 retry 403 secondary rate limit, tetapi daftar label repo yang diambil langsung tidak memuat 'easy' (label yang ada: 'good first issue' dan 'help wanted'), jadi ketiadaan label lain bersifat terverifikasi dari daftar label, bukan dari search yang gagal saja.",
+    "Label 'help wanted' pada #4255/#4265/#4267/#4268/#4274/#4276 bersifat retroaktif: dipasang devin-ai-integration[bot] 2026-11-06, sesudah PR agorevski dibuka 2026-10-21 dan ditutup 2026-10-22, hanya beberapa hari sebelum PR gelombang kedua rudycelekli/Mystery01092000 merged; jangan dibaca sebagai label pemula sejak issue dibuat. Sebaliknya #28/#31 dilabeli good first issue oleh chopratejas dekat waktu pembuatan.",
+    "Status core disimpulkan secara perilaku dan sebagian terverifikasi: JerrettDavis tampak sebagai COLLABORATOR pada komentar PR #50/#2594 dan menjadi merger/penutup berulang; chopratejas menjadi pembuat/pelabel/merger pada #28/#31 dan merger #266/#53 — keanggotaan resmi tidak diambil via endpoint collaborators, jadi klasifikasi core untuk chopratejas adalah inferensi perilaku.",
+    "Tidak ada successful_claims karena tidak ada satu pun komentar klaim pra-PR di sampel; pemenang PR yang senyap (Mystery01092000, rudycelekli, Lyt060814, ipapapa, gglucass susulan) dicatat di narrative/how_take, bukan sebagai klaim. Kutipan failed_claims berasal dari badan PR (ditandai eksplisit di outcome), bukan dari komentar issue, karena penulis-penulis itu tidak pernah berkomentar di issue.",
+    "Timeline #31 panjang dan bising (8 cross-reference, termasuk PR release bot #496 dan PR chopratejas #4610/#606/#4045 yang hanya menyebut #31 sekilas); hanya PR yang benar-benar menyelesaikan/menyaingi #31 (#34/#50/#266, plus #2594 susulan yang masih terbuka) yang dipakai sebagai bukti. Cross-reference non-PR ke issue #547 dari timeline #28 diabaikan sebagai bukti resolusi.",
+    "Review inline per PR (review comments) tidak dibaca penuh; alasan kegagalan PR gelombang pertama bersumber dari komentar triage devin-ai-integration[bot] di issue dan komentar penutup pada PR #34/#50, bukan dari review thread PR agorevski (komentar PR-nya hanya governance bot/codecov dan satu komentar progres agorevski).",
+    "Repo sangat muda (dibuat 2026-01-07) dan sampel condong ke batch bugfix terklaster Oktober–November 2026 dari satu pelapor (oxura, 6 dari 8 issue), sehingga sampel bukan kohort pemula yang beragam."
+  ]
+}

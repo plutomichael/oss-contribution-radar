@@ -1,0 +1,82 @@
+{
+  "version": 4,
+  "repo": "OpenCut-app/OpenCut",
+  "sample_scope": "Per-label Search API (repo:OpenCut-app/OpenCut is:issue is:closed, sort updated desc, per_page 20, pace 2.2s + retry 403): good first issue=0, good-first-issue=0 (retry pertama 403 habis, retry paced terpisah mengonfirmasi 0), beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0. Union label beginner = 0 (<8), sehingga fallback ke 20 closed issue terbaru secara keseluruhan. Dibaca penuh per issue: semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-referenced di repo yang sama. Rentang created sampel 2025-07-20 sampai 2026-08-31; updated terbaru 2026-10-29.",
+  "sampled_issue_numbers": [
+    754,
+    844,
+    900,
+    888,
+    883,
+    365,
+    852,
+    867,
+    843,
+    854,
+    841,
+    836,
+    580,
+    685,
+    718,
+    569,
+    716,
+    725,
+    595,
+    748
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di sampel fallback 20 closed terbaru bukanlah claim→assign→PR, melainkan tanpa assignment sama sekali: nol event ASSIGNED dan nol assignee pada seluruh 20 issue, dan tidak ada satu pun klaim eksternal yang dapat diverifikasi berantai sampai PR merged miliknya sendiri dalam sampel ini. Penutupan didominasi pelapor menutup issue-nya sendiri, termasuk issue uji/kosong (#854 'test', #836, #883) dan laporan bug yang ditutup sehari-hari tanpa perbaikan teraut (#580 ditutup pelapor pada 2025-09-03 lalu pengguna lain masih mengeluhkan stutter; #900 ditutup pelapor 20 menit setelah dibuat). Klaim tekstual ada tetapi tidak digubris sistem: pada #888 rutuja2005byte menawarkan diri, Munishwar001 menulis '/claim', dan seuthootDev menyatakan sudah membuat fix di fork, namun tidak ada assign, tidak ada PR di repo, dan pelapor akhirnya menutup sendiri pada 2026-09-02. PR merged eksternal yang benar-benar menyelesaikan issue sampel hanya muncul senyap: #725 ditutup mazeincoding setelah PR #753 oleh cyphercodes (merged oleh mazeincoding, tanpa komentar klaim di issue) yang menulis 'Fixes #725' di body PR. Pola race/stuck juga terlihat: PR #757 oleh chinhkrb113 pada #718 masih terbuka dan belum merged saat sampel diambil walau pelapor #718 menulis 'fixed in latest release' lalu menutup sendiri; pada #595 PR #555 oleh enkei64 ditutup tanpa merge dan pelapor sendiri yang akhirnya menutup dengan komentar 'fixed'. Seorang kontributor di #716 bahkan mencatat 'repo isn't currently accepting PRs' dan hanya menautkan fork PR eksternal. Penutupan oleh maintainer ada (#685 dan #725 oleh mazeincoding, kolaborator), tetapi itu penyelesaian inti, bukan bukti mekanisme take-issue untuk pendatang baru.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang bekerja dalam sampel. Komentar tawaran ('I can work on this if no PR has been opened yet' oleh rutuja2005byte di #888), '/claim' (Munishwar001 di #888), dan pengumuman fix fork (seuthootDev di #888) tidak menghasilkan event ASSIGNED, tidak ada balasan bot/maintainer yang mengkonfirmasi, dan tidak ada PR di repo dari ketiganya. Klaim niat juga muncul dari pelapor sendiri tanpa hasil, misalnya deifos 'Will take a look at it.' di #754 dan rencana lokalisasi pelapor di #365.",
+    "assign": "Tidak ada assign. Seluruh 20 issue sampel memiliki assignees kosong dan tidak ada event assigned/unassigned di timeline yang dibaca, termasuk pada #888 tempat '/claim' ditulis. Tidak ditemukan bot assigner maupun maintainer yang menetapkan assignee; status core mazeincoding tampak sebagai kolaborator yang menyelesaikan/menutup (#685, #725), bukan sebagai assigner pendatang baru.",
+    "pr": "Jalur yang terbukti berhasil adalah PR senyap yang menautkan issue secara eksplisit: cyphercodes membuka PR #753 yang body-nya menulis 'Fixes #725', lalu di-merge oleh mazeincoding dan issue ditutup pada timestamp yang sama. Sebaliknya PR yang tidak sinkron dengan penutupan issue rawan menggantung: PR #757 (chinhkrb113, #718) tetap terbuka/belum merged sementara pelapor menutup issue dengan klaim sudah fixed di release terbaru, dan PR #555 (enkei64, terkait #595) ditutup tanpa merge. Fork tanpa PR di repo (#888 oleh seuthootDev dan laporan awal iamameerhamza; fork PR di #716) tidak terhitung sebagai penyelesaian.",
+    "close": "Close tidak berarti resolved. Mayoritas sampel ditutup oleh pelapor sendiri: self-close issue uji/kosong (#854, #836, #883), self-close laporan bug (#580, #844, #852, #718, #748), self-close setelah menyatakan fixed tanpa PR merged yang teraut (#595 oleh BlackCatOfficialytb), dan self-close #888 oleh pelapor setelah tiga calon pengambil muncul tanpa assign/PR. Penutupan bermakna oleh core hanya terlihat pada #685 (mazeincoding menyatakan fixed di refactor terbaru, tanpa PR tertaut) dan #725 (mazeincoding menutup bersamaan dengan merge PR #753)."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "rutuja2005byte",
+      "quote": "Hi, I can work on this if no PR has been opened yet.",
+      "issue_number": 888,
+      "issue_url": "https://github.com/OpenCut-app/OpenCut/issues/888",
+      "outcome": "Tidak ada event ASSIGNED, tidak ada PR dari penulis di repo; pelapor iamameerhamza menutup issue sendiri pada 2026-09-02 tanpa PR merged yang teraut."
+    },
+    {
+      "author_login": "Munishwar001",
+      "quote": "/claim",
+      "issue_number": 888,
+      "issue_url": "https://github.com/OpenCut-app/OpenCut/issues/888",
+      "outcome": "Komentar '/claim' tidak diikuti assign oleh bot/maintainer, tidak ada PR di repo; issue ditutup sendiri oleh pelapor pada 2026-09-02."
+    },
+    {
+      "author_login": "seuthootDev",
+      "quote": "Hi, I've already implemented a fix for this on my fork: https://github.com/seuthootDev/OpenCut/tree/fix/web-devtools-and-deps",
+      "issue_number": 888,
+      "issue_url": "https://github.com/OpenCut-app/OpenCut/issues/888",
+      "outcome": "Fix hanya di fork dan PR belum dibuka ('Let me know if this is good to go and I'll open a PR'); tidak ada PR merged di repo dan pelapor menutup issue sendiri."
+    },
+    {
+      "author_login": "deifos",
+      "quote": "Will take a look at it.",
+      "issue_number": 754,
+      "issue_url": "https://github.com/OpenCut-app/OpenCut/issues/754",
+      "outcome": "Niat membantu tanpa assign dan tanpa PR; issue ditutup sendiri oleh pelapor saimaneim dengan state_reason not_planned."
+    }
+  ],
+  "steps": [
+    "Jangan mengandalkan '/claim' sebagai pengunci issue: di #888 komentar '/claim' tidak menghasilkan ASSIGNED maupun respons bot/maintainer, jadi perlakukan issue sebagai tidak terkunci dan siapkan patch yang benar-benar bisa dibuka sebagai PR.",
+    "Ikuti pola satu-satunya penyelesaian eksternal yang terverifikasi di sampel (#725→PR #753): buka PR yang body-nya secara eksplisit menulis 'Fixes #N' dan merangkum perubahan file, karena merger/closer yang terbukti adalah maintainer mazeincoding, bukan sistem assign.",
+    "Sertakan bukti verifikasi build pada PR seperti klaim fork di #888 (vite build produksi tanpa devtools di output) — namun buka PR-nya di repo ini; fix yang hanya berada di fork (#888, #716) tidak pernah terhitung selesai.",
+    "Bergerak cepat dan jangan menunggu penutupan pelapor: banyak issue sampel ditutup sendiri oleh pelapor tanpa PR (#888, #852, #718), dan pada #718 PR #757 yang terbuka tetap belum merged walau pelapor mengklaim sudah fixed di release terbaru.",
+    "Bedakan kelas issue sebelum mengambil: sampel fallback didominasi laporan bug pengguna, feature request, dan issue uji/self-close (#854, #836, #883, #900), bukan label beginner — tidak ada label beginner aktif di sampel ini."
+  ],
+  "caveats": [
+    "Fallback wajib: union kesembilan label beginner = 0 dari 20 closed terbaru, sehingga sampel adalah closed overall terbaru (updated desc), bukan kohort beginner-labelled; confidence rendah untuk pertanyaan khusus pendatang baru.",
+    "Label good-first-issue sempat menghabiskan retry karena 403 (secondary rate limit token bersama), lalu retry paced terpisah mengonfirmasi total_count=0; label lain berhasil pada panggilan pertama/pertama-ulang dengan status 200.",
+    "Skew sampel: ordering updated desc memasukkan issue lama yang ditutup pelapor berbulan-bulan setelah komentar terakhir (#754, #365, #580) dan tiga issue uji/kosong yang ditutup dalam hitungan menit (#854, #836, #883).",
+    "Tidak ada ASSIGNED event di timeline mana pun dalam sampel; kesimpulan 'tidak ada assign' terbatas pada 20 issue ini dan pada timeline REST yang terbaca (tidak ada timeline >100 event yang mengindikasikan halaman assign terpotong).",
+    "Cross-reference lintas-repo dikecualikan sebagai bukti PR: misalnya referensi #52 di repo ClearCut dari timeline #852 tidak dihitung; yang dihitung hanya PR ber-URL OpenCut-app/OpenCut (#437, #555, #753, #757). PR #437 memang merged tetapi body-nya menutup #425 (bukan issue sampel #595), sehingga tidak dihitung sebagai penyelesaian #595.",
+    "`closed` tidak disamakan dengan resolved: mayoritas sampel adalah self-close oleh pelapor, termasuk state_reason not_planned (#754) dan penutupan 'fixed' tanpa PR merged (#595, #718).",
+    "Status core disimpulkan secara perilaku dari author_association (mazeincoding = COLLABORATOR) dan peran merger/closer-nya; endpoint collaborators tidak dipakai untuk menghindari asumsi di luar data yang dibaca."
+  ]
+}

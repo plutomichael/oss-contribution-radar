@@ -1,0 +1,84 @@
+{
+  "version": 4,
+  "repo": "ytdl-org/youtube-dl",
+  "sample_scope": "Search API per label (repo:ytdl-org/youtube-dl is:issue is:closed, sort updated desc, pace 2.2s + retry 403): 'good first issue'=14, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0 (setelah retry 403), 'easy pickings'=0, 'first-timers-only'=0 (setelah retry 403), 'starter'=0, 'help wanted'=0. Union berlabel=14 (>=8, jadi tidak fallback ke closed umum); sampled seluruh 14 itu sebagai 'newest ~20' yang tersedia. Rentang updated_at: 2017-05-04 (#12789) s.d. 2026-11-30 (#21430). Per issue dibaca: semua komentar, timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED), assignees, dan detail semua PR cross-referenced di repo ini.",
+  "sampled_issue_numbers": [
+    21430,
+    31329,
+    31405,
+    31309,
+    31334,
+    14472,
+    13709,
+    14652,
+    15041,
+    11260,
+    14704,
+    13651,
+    13740,
+    12789
+  ],
+  "confidence": "medium",
+  "narrative": "Di youtube-dl pola dominannya bukan claim lalu assign lalu PR lalu merge. Dari 14 issue 'Good first issue' tertutup yang dibaca penuh, tidak ada satu pun event ASSIGNED/UNASSIGNED dan semua assignees kosong; komentar klaim tidak mengunci issue dan tidak memberi reservasi. Di #31329 zhuasy hanya bertanya 'Could I take this issue?' tanpa PR lanjutan, dan di #13709 glirios menawarkan diri tanpa PR, lalu keduanya ditutup oleh kerja core/orang lain. Di #14472 pjattke secara eksplisit ingin mengimplementasikan Vidlii, tetapi PR-nya #14779 dan PR pesaing #14512 sama-sama ditutup unmerged dan dstftw menutup issue lewat commit langsung. Sebaliknya, PR eksternal yang benar-benar merged sering datang tanpa klaim di issue: mmcru membuka PR #13773 untuk #13740 (merged oleh dstftw) dan hwang-cadent membuka PR #33234 untuk #31329 (merged oleh dirkf pada 2026, mensupersede PR #31981 yang stuck) tanpa komentar klaim di issue masing-masing. Satu-satunya rantai klaim-eksplisit di komentar issue menuju PR eksternal yang merged adalah snipem di #13651, yang mencoba proposal remitamine lalu membuka #14392 yang merged oleh remitamine. Banyak issue lain diselesaikan core (yan12125, remitamine, dstftw, dirkf) melalui patch yang ditempel di komentar atau commit langsung, dan beberapa hanya ditutup not_planned karena situs mati, redirect, atau DRM (#21430, #31309, #31405), atau PR eksternal dibiarkan lalu ditutup unmerged (#31334, #21430 PR #32589). Gerbang sebenarnya di repo ini adalah PR extractor yang sudah jadi dan siap merged oleh core, bukan assignment.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim formal. Orang boleh menulis tawaran di komentar (#31329 zhuasy 'Could I take this issue?', #13709 glirios, #14472 pjattke), tetapi itu tidak mengunci issue, tidak diikuti assignment, dan tidak mencegah PR lain yang bersaing (#14472 dua PR Vidlii, #31334 dua PR Bunkr).",
+    "assign": "Tidak ada assign sama sekali dalam sampel: nol event ASSIGNED/UNASSIGNED di 14 issue dan kolom assignees selalu kosong, termasuk saat kontributor eksternal menyatakan ingin mengerjakan (#14472) atau bertanya bolehkah mengambil (#31329). Tidak ada bot assign, tidak ada deadline, tidak ada rotasi.",
+    "pr": "PR-first dan tanpa reservasi. Template PR youtube-dl mewajibkan sudah membaca tutorial adding-extractor dan coding conventions, mencari PR serupa, memeriksa flake8, dan mencentang lisensi Unlicense/public domain; template era Bunkr juga menegaskan PR tanpa tests akan ditolak. Bukti di sampel: PR eksternal silent bisa merged (mmcru #13773 untuk #13740 oleh dstftw; hwang-cadent #33234 untuk #31329 oleh dirkf, dengan 'Supersedes, closes #31981'), PR yang stuck bisa ditutup unmerged bertahun-tahun kemudian (ishbahmed #31981, Danjamesd #31791, aaron-tan #32589, Wandang #15672), dan fix bisa masuk lewat commit core langsung tanpa merge PR eksternal (#14472 oleh dstftw, #12789 oleh yan12125, #14652 oleh remitamine).",
+    "close": "Issue ditutup oleh core/maintainer perilaku (dstftw, remitamine, yan12125, dirkf) — pada momen merge, pada commit perbaikan langsung, atau bertahun-tahun kemudian sebagai not_planned. 'Closed' bukan berarti resolved: #21430 ditutup not_planned karena situs redirect/DRM, #31405 not_planned karena link mati, #31309 not_planned karena sudah bisa diunduh versi terkini, dan #31334 berlabel completed-state tanpa extractor yang merged (Generic extractor dianggap cukup dan URL kini 404)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "snipem",
+      "quote": "I'll give @remitamine 's proposal a shot",
+      "issue_number": 13651,
+      "issue_url": "https://github.com/ytdl-org/youtube-dl/issues/13651",
+      "pr_number": 14392,
+      "pr_url": "https://github.com/ytdl-org/youtube-dl/pull/14392"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "pjattke",
+      "quote": "my friend and me are beginners in Open Source software development and as this looks like a great starter issue, we would like to implement it.",
+      "issue_number": 14472,
+      "issue_url": "https://github.com/ytdl-org/youtube-dl/issues/14472",
+      "outcome": "PR #14779 miliknya ditutup unmerged pada 2018-02-25 bersamaan dengan PR pesaing #14512 (johndong8); issue kemudian ditutup dstftw lewat commit langsung, bukan lewat PR pjattke."
+    },
+    {
+      "author_login": "mostafahanafi",
+      "quote": "I saw the issue as a good first issue so I thought I'd try working on it but now I've realized it's unnecessary really",
+      "issue_number": 31334,
+      "issue_url": "https://github.com/ytdl-org/youtube-dl/issues/31334",
+      "outcome": "PR #31833 ditutup unmerged; ia menarik diri setelah dirkf menjelaskan Generic extractor sudah cukup untuk halaman individual dan struktur situs berubah."
+    },
+    {
+      "author_login": "zhuasy",
+      "quote": "Could I take this issue?",
+      "issue_number": 31329,
+      "issue_url": "https://github.com/ytdl-org/youtube-dl/issues/31329",
+      "outcome": "Tidak ada PR lanjutan atau assignment dari zhuasy; PR lain #31981 (ishabahmed) ditutup unmerged dan issue baru selesai 2026 lewat PR #33234 milik hwang-cadent. Klaimnya macet/tidak berlanjut, bukan ditolak eksplisit."
+    },
+    {
+      "author_login": "glirios",
+      "quote": "If this issue is still available, I would like to try to take it on.",
+      "issue_number": 13709,
+      "issue_url": "https://github.com/ytdl-org/youtube-dl/issues/13709",
+      "outcome": "Tidak ada PR dari glirios; issue ditutup 2019 oleh remitamine lewat commit core, bukan PR-nya."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu di-assign: tidak ada assignment di repo ini. Langsung kerjakan dan buka PR extractor, tetapi sebelum membuka cek tracker untuk PR serupa per template PR — di sampel PR ganda yang bersaing (#14472, #31334) sama-sama berakhir ditutup unmerged.",
+    "Ikuti template PR youtube-dl secara hurufiah: centang sudah membaca 'adding new extractor tutorial' dan coding conventions, sudah mencari pull request serupa, sudah mengecek flake8, dan centang kesediaan Unlicense/public domain; bila mengambil potongan kode orang lain (kasus snipem di #13651), minta penulisnya menyatakan pelepasan public domain di PR.",
+    "Sertakan tests dan contoh URL yang masih hidup: template di #31334 menyatakan PR tanpa tests akan ditolak, dan maintainer seperti dirkf berulang kali berhenti bukan karena kode buruk melainkan karena URL sudah 404, redirect, atau DRM (#21430, #31405, #31334).",
+    "Tuliskan diagnosis teknis di issue/PR yang bisa dipakai orang lain (URL JSON non-JS, transformasi _VALID_URL, field metadata) — pola yang bekerja di sampel adalah remitamine/dirkf menempel patch/diagnosis lalu PR eksternal atau commit core yang mengeksekusinya.",
+    "Periksa dulu apakah Generic extractor sudah cukup: dirkf menutup kebutuhan #31334 dengan alasan itu dan menunda extractor terpisah; membuka PR extractor untuk situs yang sudah tertangani Generic berisiko ditutup unmerged.",
+    "Anggap PR yang tidak direspons core sebagai stuck, bukan sebagai klaim yang melindungi tempatmu: PR #31981 dan #32589 dibiarkan bertahun-tahun lalu ditutup unmerged, dan issue diselesaikan orang lain (#33234) atau ditutup not_planned."
+  ],
+  "caveats": [
+    "Sampel adalah seluruh union berlabel yang ada (14), bukan 20: label 'good first issue' hanya punya 14 issue tertutup di Search API; label lain 0. Label 'easy' dan 'first-timers-only' sempat terkena 403 rate-limit berulang selama pencarian berpace 2.2s dan baru mengembalikan 0 setelah retry, jadi angka 0 untuk dua label itu kurang pasti dibanding label lain.",
+    "Skew waktu berat: updated_at membentang 2017-2026, tetapi dorongan 2024/2026 terutama adalah penutupan/penyapuan lama oleh dirkf (mis. #21430, #31405, #31309, #31329), bukan kohort newcomer baru; repo ini nyaris dorman sehingga pola historis (commit langsung core, template PR lama) mungkin tidak menggambarkan kapasitas review saat ini.",
+    "Status core disimpulkan dari author_association (COLLABORATOR untuk yan12125/remitamine di banyak komentar; dstftw/dirkf tampil sebagai merger/closer berulang) dan perilaku menutup/merged, bukan dari daftar collaborators resmi, jadi klasifikasi core untuk dirkf/dstftw adalah inferensi perilaku.",
+    "Reference lintas-repo (#31309 ke yt-dlp/yt-dlp#2759) dan PR yang hanya disinggung di komentar (#15041 ke PR #15672 milik Wandang, yang juga closed unmerged dan fix-nya masuk lewat commit dstftw) tidak dihitung sebagai successful claim karena tidak ada klaim komentar sebelum PR atau PR-nya tidak merged.",
+    "PR silent winners (mmcru #13773, hwang-cadent #33234) sengaja tidak dimasukkan ke successful_claims karena tidak ada komentar klaim dari mereka di issue; mereka diceritakan di narrative sebagai bukti bahwa merge tanpa klaim adalah jalur nyata di repo ini."
+  ]
+}

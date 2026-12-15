@@ -1,0 +1,69 @@
+{
+  "version": 4,
+  "repo": "Eugeny/tabby",
+  "sample_scope": "Search API per label is:issue is:closed sort updated desc, pace 2.2s + retry 403: 'good first issue'=8 [9237,8981,11152,7563,8461,6467,6741,6653], 'help wanted'=7 [9939,8981,8576,8680,6518,292,123], label 'good-first-issue' dan 'easy' sempat 403 lalu 0 setelah retry; beginner-friendly/beginner/easy pickings/first-timers-only/starter=0. Union dedup 14 (overlap 8981), >=8 sehingga tidak fallback ke closed umum; seluruh 14 dibaca: issue+semua komentar+timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED+assignees+PR cross-ref (dan PR yang disebut di komentar). Issue dibuat 2017-07-12 s.d. 2026-04-13, ditutup 2018-02-12 s.d. 2026-11-23. Label aktual repo terkonfirmasi dari daftar label: 'Good first issue' dan 'help wanted'.",
+  "sampled_issue_numbers": [
+    9237,
+    8981,
+    11152,
+    7563,
+    8461,
+    6467,
+    6741,
+    6653,
+    9939,
+    8576,
+    8680,
+    6518,
+    292,
+    123
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di Eugeny/tabby bukan claim-assign melainkan PR-first tanpa assignment: pada 14 issue berlabel pemula yang dibaca penuh, tidak ada satu pun event ASSIGNED/UNASSIGNED dan tidak ada assignee di issue mana pun, sehingga klaim di komentar tidak pernah dikunci menjadi penugasan resmi. Sebagian besar penyelesaian adalah silent PR winner — penulis PR eksternal membuka PR yang merujuk issue lalu Eugeny (OWNER, merger di semua PR merged dalam sampel) me-merge-nya tanpa komentar klaim sebelumnya, misalnya Yahiro025 pada #9237 (PR #11757) dan #8981 (PR #11651), uadhran pada #11152 (PR #11288, nol komentar) dan #7563 (PR #11109), H-TTTTT pada #9939 (PR #11480), puneetdixit200 pada #8576 (PR #11327), dan Clem-Fern pada #8680 (PR #8709). Satu-satunya rantai klaim-eksplisit-menuju-PR-sendiri yang terverifikasi adalah Clem-Fern di #6518. Klaim yang tidak diikuti PR kalah: nattts mengklaim #7563 pada 2023 dan dijawab reporter 'yes I suppose', tetapi tidak pernah ada PR darinya dan issue akhirnya diselesaikan PR uadhran pada 2026; shivam-jainn meminta panduan untuk #6467, Eugeny mengarahkan ke HACKING.md/docs plugin, dan penyelesaiannya datang dari GeminiLn (PR #9773). Gerbang nyatanya adalah PR yang bisa langsung di-merge Eugeny dan kecepatan: di #8461 PR GeminiLn #9786 masih terbuka sejak 2024 (stuck, belum merged) sementara PR uadhran #11106 yang lebih baru di-merge pada 2026. Dua issue ditutup core tanpa PR sama sekali (#6741 tanpa komentar, #123 berlabel S: Incomplete), jadi 'closed' tidak selalu berarti resolved.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim resmi. Komentar niat sesekali muncul (nattts di #7563: \"i'd love to work on this, if still up for grabs?\"; Clem-Fern di #6518 mengumumkan akan membuka PR), tetapi tidak menghasilkan assignment dan tidak mencegah orang lain menyalip. Mayoritas pemenang tidak berkomentar sama sekali sebelum PR mereka (Yahiro025 di #9237/#8981, uadhran di #11152).",
+    "assign": "Tidak ada assignment. Timeline ke-14 issue tidak mengandung event assigned/unassigned sama sekali dan daftar assignees selalu kosong, termasuk pada issue yang reporter-nya Eugeny sendiri (#9939, #8680). Eugeny hanya memberi label 'Good first issue'/'help wanted' dan sesekali mengarahkan ke dokumentasi (pada #6467 ia menautkan HACKING.md dan TabContextMenuItemProvider), bukan menugaskan siapa pun.",
+    "pr": "Perlombaan PR-first: penyerang adalah PR merged oleh Eugeny, biasanya dengan body yang menyebut Fixes #N (puneetdixit200 #11327 untuk #8576, H-TTTTT #11480 untuk #9939, uadhran #11106 untuk #8461). PR yang stuck dapat disalip PR lain yang lebih baru (#9786 milik GeminiLn untuk #8461 masih open sejak 2024, sedangkan #11106 di-merge 2026). Tidak ada self-merge core dan tidak ada reporter-fix dalam sampel; semua PR merged di-merge oleh Eugeny.",
+    "close": "Eugeny menutup hampir semua issue, sering pada detik yang sama dengan merge PR penyelesai (mis. #9237, #8981, #7563, #8461). Tetapi close tidak selalu berarti resolved: #6741 ditutup Eugeny tanpa komentar/PR dan #123 ditutup sebagai S: Incomplete dengan diskusi berlanjut setelah penutupan. Tidak ditemukan bot closure dalam sampel; satu-satunya bot adalah Issues-translate-bot yang menerjemahkan komentar di #6518."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Clem-Fern",
+      "quote": "Hi, i'm currently working on this. I will open a PR in a few days to address this issue :)",
+      "issue_number": 6518,
+      "issue_url": "https://github.com/Eugeny/tabby/issues/6518",
+      "pr_number": 8589,
+      "pr_url": "https://github.com/Eugeny/tabby/pull/8589"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "nattts",
+      "quote": "i'd love to work on this, if still up for grabs?",
+      "issue_number": 7563,
+      "issue_url": "https://github.com/Eugeny/tabby/issues/7563",
+      "outcome": "Klaim disetujui reporter pada 2023-01-10 tetapi tidak pernah diikuti PR dari nattts dan tidak ada assignment; issue akhirnya diselesaikan PR silent winner uadhran #11109 (merged 2026-05-17), sekitar 3 tahun setelah klaim."
+    },
+    {
+      "author_login": "shivam-jainn",
+      "quote": "Hey , i want to contribute to this project but since this is my first time , can i please get guidance on this?",
+      "issue_number": 6467,
+      "issue_url": "https://github.com/Eugeny/tabby/issues/6467",
+      "outcome": "Meminta panduan kontribusi pertama kali; Eugeny mengarahkan ke HACKING.md dan docs TabContextMenuItemProvider, tanpa assignment. Tidak ada PR darinya; issue diselesaikan PR silent winner GeminiLn #9773 (merged 2024-07-10)."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign: tidak ada event assignment di repo ini. Langsung buat PR yang menyelesaikan issue berlabel 'Good first issue'/'help wanted' dan tulis 'Fixes #N' di body PR seperti pola merged PR #11327/#11480/#11106.",
+    "Jika berkomentar klaim, pasangkan dengan PR dalam hitungan hari (pola Clem-Fern di #6518 -> PR #8589); klaim telanjang seperti nattts di #7563 (2023) tidak mengunci apa pun dan mudah disalip PR orang lain bertahun-tahun kemudian.",
+    "Untuk ide plugin/SSH seperti #6467, baca dulu HACKING.md dan dokumentasi TabContextMenuItemProvider yang ditautkan Eugeny sebelum membuka PR, karena pengarahan maintainer di repo ini berbentuk tautan docs, bukan penugasan.",
+    "Buat PR yang siap merge oleh satu merger (Eugeny): body PR merged dalam sampel menjelaskan perubahan spesifik dan merujuk nomor issue; PR yang dibiarkan stuck bisa disalip PR lebih baru, seperti #9786 (masih open sejak 2024 di #8461) yang kalah dari #11106.",
+    "Periksa PR cross-reference yang sudah ada di timeline issue sebelum mulai, termasuk PR di fork penulis (mis. PR fork Yahiro025 yang muncul sebagai cross-reference di #9237/#8981) agar tidak menduplikasi pekerjaan yang sedang berjalan."
+  ],
+  "caveats": [
+    "Sampel adalah seluruh union berlabel yang ada (14, bukan 20) karena hanya 8 'good first issue' + 7 'help wanted' tertutup yang ditemukan; waktu pembuatan issue membentang 2017-2026 sehingga pola lama (mis. #123/#292 tahun 2018) belum tentu mencerminkan praktik maintainer saat ini.",
+    "Pencarian per label harus di-pace dan diretry: 'good-first-issue' dan 'easy' mengembalikan 403 beberapa kali sebelum akhirnya 0; hitungan 0 untuk label-label itu berasal dari retry yang berhasil, bukan percobaan pertama.",
+    "Waktu pelabelan tidak selalu mendahului pekerjaan: 'help wanted' pada #6518 baru ditambahkan 2023-06-14, setahun setelah issue dibuat dan tepat sebelum klaim/PR Clem-Fern; label 'Good first issue'/'help wanted' pada #8981 baru ditambahkan 2026-05-16, hampir 3 tahun setelah pembuatan. Label tidak membuktikan issue memang disiapkan untuk pemula sejak awal.",
+    "Cross-reference PR dari fork (mis. Yahiro025/tabby#1 dan #2 pada #8981/#9237) dikeluarkan sebagai bukti penyelesaian; hanya PR di Eugeny/tabby yang dihitung. PR #9786 yang masih open pada #8461 dinilai stuck dari state-nya saat fetch, dapat berubah sewaktu-waktu.",
+    "Status core (Eugeny sebagai OWNER/merger) diambil dari author_association dan merged_by pada data yang difetch; tidak ada verifikasi daftar collaborator terpisah. Silent PR winner tidak dapat dibuktikan tidak pernah mengklaim di luar GitHub, sehingga successful_claims hanya memuat rantai klaim-terlihat yang terverifikasi (1 entri), bukan semua PR merged."
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "version": 4,
+  "repo": "Genymobile/scrcpy",
+  "sample_scope": "Search API per label (is:issue is:closed, sort updated desc, pace 2.2s, retry 403 dengan backoff): 'good first issue'=6, 'help wanted'=10, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0 (setelah retry 403), 'easy'=0, 'easy pickings'=0 (setelah retry 403), 'first-timers-only'=0, 'starter'=0. Union terlabeli=16 issue, >=8 sehingga TIDAK fallback ke closed umum. Seluruh 16 dibaca penuh: semua komentar (termasuk #14: 289 komentar), timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-referenced di repo ini (22 PR unik; 1 cross-ref asing javascript-indonesias/scrcpy#2 di #316 dikeluarkan). Rentang updated_at sampel: 2018-03-31 sampai 2023-05-17.",
+  "sampled_issue_numbers": [
+    14,
+    2773,
+    509,
+    1753,
+    818,
+    1757,
+    2774,
+    202,
+    1497,
+    15,
+    380,
+    1048,
+    951,
+    316,
+    956,
+    18
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di 16 issue terlabeli ini BUKAN claim-assign-PR ala bot, melainkan PR-first informal yang digerbangi satu maintainer, rom1v. Tidak ada assignment kepada kontributor luar sama sekali: satu-satunya event ASSIGNED/UNASSIGNED adalah rom1v menugaskan lalu melepaskan dirinya di #14 (2018-2021), dan semua 16 issue ditutup oleh rom1v. Klaim eksplisit di issue hanya terbukti sekali: npes87184 menulis akan memeriksa dan membuka PR untuk #509, lalu rom1v menutup dengan 'Fixed by #542'. Kasus lain adalah pemenang PR yang senyap tanpa komentar klaim di issue (DerekJedral #18/PR27, Gerdal #316/PR479, jaafarbi #1048/PR1188, ghost #1757/PR1783) yang hanya disebut rom1v sebagai 'Fixed by #...', sehingga tidak dihitung sebagai successful_claims. Kegagalan nyata muncul sebagai PR yang ditutup tanpa merge dan digantikan rework rom1v: PR3703 yume-chan untuk #14 ditutup unmerged lalu rom1v mengintegrasikan ulang lewat PR3757 miliknya dengan kredit; PR848 lpkruger dan PR245 untuk #15 superseded oleh rendering rework rom1v (#1408); PR1838/PR2583 untuk #1753 dicampur rom1v ke PR2952 miliknya dengan Co-authored-by lalu PR luar ditutup; dan ada balapan duplikat di #1757 di mana PR1801 shanduur ditutup pada menit yang sama dengan PR1783 ghost, tetapi hanya #1783 yang disebut rom1v. Lima dari 16 issue bahkan ditulis rom1v sendiri sebagai todo (#2773, #1753, #2774, #951, #956) dan diselesaikan commit/PR-nya sendiri, jadi konteks core, bukan jalur newcomer. Tidak ditemukan bot stale/assign maupun reporter-fix (author issue = author PR luar) di sampel ini.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim formal (tidak ada bot /assign, tidak ada penugasan maintainer kepada kontributor luar). Yang ada hanyalah komentar niat sukarela, misalnya npes87184 di #509: 'I will check it and open a PR recently.' setelah rom1v berkata 'If someone want to try to fix and open a PR, please go ahead. Otherwise, I'll do it later.' Di issue todo-nya rom1v juga menulis langsung 'If you want to, please do :)' (#202) dan 'please submit a PR' (#2774). Sebagian besar kontributor luar tidak berkomentar klaim sama sekali dan langsung membuka PR (jaafarbi #1048, Gerdal #316).",
+    "assign": "Hampir tidak pernah terjadi. Audit timeline 16 issue hanya menemukan rom1v meng-assign dirinya di #14 pada 2018-03-20 dan meng-unassign dirinya 2021-04-10. Tidak ada assigner bot, tidak ada deadline, tidak ada rotasi/unassign karena macet. 'Help wanted'/'good first issue' di repo ini berarti label undangan, bukan reservasi issue.",
+    "pr": "PR luar jarang di-merge lewat tombol GitHub: PR27, PR479, PR542, PR848, PR1188, PR1801, PR2397, PR2583 semuanya closed dengan merged=false/merged_by=null, sering pada menit yang sama dengan komentar rom1v 'Fixed by #...' atau penutupan issue. Polanya rom1v meninjau, meminta pengujian di branch/dev build ('Could you test #479, please?', 'Please test #3031'), lalu mengintegrasikan/cherry-pick/rework sendiri ke dev/master dan menutup PR luar. Contoh paling eksplisit #1753: PR2952 rom1v menyatakan 'partially a mix of your PR #1838 and #2583' dengan Co-authored-by, dan PR3757 (#14) menyatakan yume-chan 'submitted a working PoC' lalu rom1v mengintegrasikan sendiri. PR yang besar atau sudah ia kerjakan di branch sendiri (mis. logical_size/portrange) tersupersede rework-nya.",
+    "close": "Semua 16 sampled issue ditutup oleh rom1v (event CLOSED actor=rom1v), umumnya bersamaan dengan penutupan PR atau komentar 'Fixed by #X'/'Fixed on dev'/'Implemented in [release]'. Tutup di sini umumnya berarti maintainer menyatakan selesai di dev/rilis, bukan PR luar ter-merge di GitHub. Tidak ada penutupan massal bot/stale di sampel; penutupan tanpa PR menonjol di issue todo rom1v sendiri (#956 'Fixed by 64bcac...', #951 'Merged in dev', #202 'Fixed since v1.13 by eb8f7a...') dan di #380 ('Fixed on dev') tanpa PR ter-cross-reference."
+  },
+  "successful_claims": [
+    {
+      "author_login": "npes87184",
+      "quote": "I will check it and open a PR recently.",
+      "issue_number": 509,
+      "issue_url": "https://github.com/Genymobile/scrcpy/issues/509",
+      "pr_number": 542,
+      "pr_url": "https://github.com/Genymobile/scrcpy/pull/542"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "shanduur",
+      "quote": "This was created to close the issue.",
+      "issue_number": 1757,
+      "issue_url": "https://github.com/Genymobile/scrcpy/issues/1757",
+      "outcome": "Quote dari body PR1801. Kalah balapan duplikat: PR1801 dibuka 2020-10-01 dan ditutup unmerged pada menit yang sama dengan PR1783 ghost (12:53), tetapi rom1v menulis 'Fixed by #1783', bukan #1801."
+    },
+    {
+      "author_login": "lpkruger",
+      "quote": "PR https://github.com/Genymobile/scrcpy/pull/848",
+      "issue_number": 15,
+      "issue_url": "https://github.com/Genymobile/scrcpy/issues/15",
+      "outcome": "PR848 bertahan ~7 bulan (2019-10-07 sampai 2020-05-23) dengan diskusi dan branch logical_size rom1v, lalu ditutup unmerged pada menit yang sama rom1v menutup #15 dengan 'Fixed by #1408' (rework render milik rom1v). Tersupersede core rework, bukan ditolak karena tidak dicoba."
+    },
+    {
+      "author_login": "yume-chan",
+      "quote": "by creating a fake `Context` I also got `AudioRecord` to work in Scrcpy.",
+      "issue_number": 14,
+      "issue_url": "https://github.com/Genymobile/scrcpy/issues/14",
+      "outcome": "PoC/PR3703 terbukti jalan dan dikredit rom1v, tetapi PR-nya ditutup unmerged 2023-02-27; rom1v mengintegrasikan ulang lewat PR3757 miliknya (merged oleh rom1v) dan menutup #14 sebagai implemented in v2.0. Bukan merge PR luar, melainkan core reimplementation dari PoC."
+    },
+    {
+      "author_login": "npes87184",
+      "quote": "If you are ok on mxe, I can create a PR about this.",
+      "issue_number": 1753,
+      "issue_url": "https://github.com/Genymobile/scrcpy/issues/1753",
+      "outcome": "Usulan/PR1838-nya (dan PR2583 nkh0472) ditutup unmerged; rom1v menyelesaikan #1753 lewat PR2952 miliknya yang disebut 'partially a mix of your PR #1838 and #2583' dengan Co-authored-by, merged oleh rom1v. Gagal sebagai PR sendiri, berhasil sebagian hanya sebagai kredit co-author di PR core."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign: tidak ada bot assign di sampel. Cukup beri komentar niat singkat seperti pola npes87184 di #509 ('I will check it and open a PR recently.') setelah rom1v membuka jalan, atau langsung buka PR untuk issue todo rom1v yang memang berbunyi 'please submit a PR' (#2774).",
+    "Tulis PR sekecil dan se-self-contained mungkin dengan 'Fix #N' eksplisit di body (pola PR542), karena rom1v umumnya menutup PR luar sebagai closed-unmerged sambil mengintegrasikan commitmu ke dev/master; PR kecil mudah di-cherry-pick, PR sprawling (mis. PR2397 cmake/vcpkg, PR848 render) lebih mudah tersupersede rework branch-nya sendiri.",
+    "Siapkan diri menjadi penguji perangkat/platform: gerbang berulang rom1v adalah 'Could you test #479/#3031/branch ini?' — bukti jalan di device/OS relevan (LG di #18, Windows di #509/#2773, macOS HiDPI di #15) yang menggerakkan penutupan, bukan sekadar patch yang terlihat benar.",
+    "Periksa dulu branch usul rom1v yang disebut di issue (portrange untuk #951, logical_size untuk #15, libusb-windows untuk #2773, audio untuk #14) dan komentar terbarunya sebelum mulai; beberapa issue sudah ia kerjakan di branch itu dan PR luar yang mengabaikannya berakhir superseded.",
+    "Balas nitpick style rom1v dengan cepat di PR (mis. 'style nitpicking: successCount++' di PR542) dan hindari membuka PR duplikat untuk fix satu baris yang sama — di #1757 dua PR saling menutup dalam 13 detik dan hanya satu yang dikredit sebagai 'Fixed by'."
+  ],
+  "caveats": [
+    "Label beginner sangat tipis dan historis: hanya 6 'good first issue' + 10 'help wanted' (union 16), tidak ada label lain yang menghasilkan hit; sampel terbarunya ber-updated_at 2023-05-17 (#14, komentar pasca-tutup) dan closed_at terbaru 2023-03-12, jadi temuan ini menggambarkan praktik 2018-2023, bukan cohort newcomer saat ini. Label 'beginner' dan 'easy pickings' sempat 403 dan baru terkonfirmasi 0 setelah retry berbackoff.",
+    "4 dari 6 label 'good first issue' dan banyak 'help wanted' adalah issue todo yang ditulis rom1v sendiri (#951, #956, #1753, #2773, #2774) — sampel terlabeli di repo ini bukan murni pool untuk pendatang baru.",
+    "merged=false bukan berarti gagal di repo ini: rom1v berulang kali menutup PR luar tanpa merge di menit yang sama dengan 'Fixed by #...' (PR542, PR479, PR1188), pola cherry-pick/rework yang eksplisit di PR2952 dan PR3757. Karena itu hanya klaim berkomentar eksplisit (#509) yang dihitung successful_claims; pemenang PR senyap (PR27 DerekJedral, PR479 Gerdal, PR1188 jaafarbi, PR1783 ghost) dicatat di narrative saja.",
+    "Status core disimpulkan secara perilaku dari author_association (rom1v COLLABORATOR di semua thread) dan dari pola merged_by/closer; endpoint collaborators mengembalikan 403 sehingga daftar collaborator resmi tidak terverifikasi.",
+    "Satu cross-reference asing dikeluarkan: PR javascript-indonesias/scrcpy#2 yang muncul di timeline #316. PR1783 (ghost, pemenang balapan #1757) tidak muncul sebagai CROSS_REFERENCED di timeline issue; keberadaannya diverifikasi langsung via GET /pulls/1783 dan komentar rom1v 'Fixed by #1783'."
+  ]
+}

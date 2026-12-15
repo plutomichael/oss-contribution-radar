@@ -1,0 +1,53 @@
+{
+  "version": 4,
+  "repo": "NousResearch/hermes-agent",
+  "sample_scope": "Search API per-label (closed, updated desc, paced 2.2s, 403 retry): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0 (after 4x403 retries), starter=0, help wanted=0; union=0 <8, so fallback to newest 20 closed overall (total_count 24098 at fetch). Updated range in sample 2026-12-14 (closed dates skew to a 2026-12-14 mass-close; issue creation spans Jun-Dec 2026). Per issue read: all comments, paginated timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED), current assignees, and every same-repo cross-referenced PR (author/merged/merged_by/body).",
+  "sampled_issue_numbers": [123103, 49673, 71349, 60868, 166841, 167580, 169579, 81381, 169813, 127446, 143222, 155525, 147377, 169623, 168365, 163973, 122151, 168954, 169387, 168769],
+  "confidence": "low",
+  "narrative": "Pola dominannya bukan claim→assign→PR, melainkan PR langsung tanpa klaim dan tanpa assignment, lalu core yang menutup. Dari 20 issue sampel fallback, label beginner tidak ada yang terpakai (semua label yang dicari = 0), dan hampir semua issue tidak punya assignee sama sekali; satu-satunya ASSIGNED yang terlihat adalah #127446, itupun unsupportedpastels men-assign dirinya sendiri, unassign beberapa menit kemudian, lalu assign lagi pada hari yang sama tanpa satu komentar pun. Tidak ditemukan komentar klaim klasik ('saya ambil issue ini') yang diikuti PR orang yang sama dan di-merge: dua PR eksternal yang benar-benar di-merge di sampel (#155526 oleh chelecuche untuk issue-nya sendiri #155525, dan #169645 oleh helix4u untuk #169623) sama-sama senyap, nol komentar di issue, sehingga tidak dihitung sebagai successful_claims. Sebaliknya banyak PR eksternal ditutup tanpa merge dan digantikan fix core: bug kanban max_in_progress yang sama muncul di #81381, #127446, dan #143222 dengan sedikitnya lima PR eksternal yang ditutup unmerged (mis. #81382, #127459, #127463, #127481, #143223), lalu teknium1 men-merge PR-nya sendiri #169819 dan menutup ketiganya; pola yang sama terjadi di #122151 (PR eksternal #122321 unmerged, core #169666 merged) dan #168365 (PR #168449 unmerged, core #169673 merged). Penutupan sering oleh core jauh setelah PR eksternal mati, atau oleh bot (hermes-sweeper menutup #49673 sebagai implemented_on_main; github-actions[bot] menutup tracker canary #163973 saat hijau), atau mass-close not_planned oleh austinpickett pada 2026-12-14 untuk dashboard yang deprecated (#71349, #60868) meskipun ada PR yang mengarahkannya. Jadi gerbang nyatanya adalah bukan siapa yang klaim duluan, melainkan apakah PR-mu bertahan dari review core dan tidak digantikan salvage/fix core sendiri.",
+  "how_take": {
+    "claim": "Tidak ada protokol klaim yang terlihat di sampel. Komentar pertama biasanya reproduksi/diagnosis, bukan pernyataan mengambil issue: kokhlo di #123103 menulis 'Digging into this one — I can reproduce the cycle standalone.' langsung disertai PR-nya sendiri, dan Finn763 di #122151 justru menahan diri ('so I am not pushing a competing fix') karena PR orang lain sudah ada. Beberapa issue bahkan nol komentar sampai ditutup (#127446, #155525, #169623, #169387).",
+    "assign": "Assignment praktis tidak ada. 19 dari 20 issue sampel berakhir tanpa assignee dan timeline-nya tidak menunjukkan ASSIGNED oleh maintainer. Pengecualian tunggal #127446: unsupportedpastels self-assign, unassign ~2 menit kemudian, lalu assign lagi di malam yang sama (2026-09-30), tetap tercatat sebagai assignee saat ditutup — tanpa komentar penjelasan. Tidak ada bot /assign, deadline, atau rotasi yang terlihat.",
+    "pr": "Orang langsung membuka PR yang me-link issue, sering bersamaan dengan orang lain, dan core yang memutuskan mana yang hidup. Pola berulang: PR eksternal ditutup unmerged lalu digantikan PR core yang di-merge sendiri oleh penulisnya (teknium1 #169819 untuk klaster kanban #81381/#127446/#143222; #169666 untuk #122151; #169673 untuk #168365), atau PR eksternal di-salvage orang lain (#123124 kokhlo yang unmerged menjadi '(salvage #123124)' #136469 oleh hellofrommorgan, yang di sampel masih open). Merge eksternal senyap itu langka: hanya #155526 (chelecuche, juga reporter issue-nya) dan #169645 (helix4u), keduanya merged_by teknium1 tanpa komentar klaim. Di tracker canary #163973, BearHuddleston (COLLABORATOR) men-merge puluhan PR-nya sendiri dan sesekali membawa commit draft ghgoodreau lewat cherry-pick/rebase.",
+    "close": "Mayoritas ditutup teknium1 (COLLABORATOR) dengan komentar 'Fixed on main by #...' atau 'Implemented on current main', bukan otomatis saat PR eksternal di-merge. 'Closed' bukan berarti PR eksternalmu menang: #123103 closed completed oleh teknium1 padahal PR-PR eksternalnya unmerged/open; #49673 closed not_planned oleh hermes-sweeper (teknium1) karena sudah terimplementasi di main. austinpickett menutup #71349 dan #60868 sebagai not_planned pada 2026-12-14 karena hermes dashboard deprecated, meski ada PR terkait. github-actions[bot] menutup #163973 saat canary hijau, dan reporter menutup sendiri #166841 dengan 'works now thanks'."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "kokhlo",
+      "quote": "Digging into this one — I can reproduce the cycle standalone.",
+      "issue_number": 123103,
+      "issue_url": "https://github.com/NousResearch/hermes-agent/issues/123103",
+      "outcome": "PR-nya #123124 ditutup unmerged; upaya salvage #136469 oleh hellofrommorgan masih open di sampel, bersama PR saingan #137432 dan #145693 yang juga open. Issue akhirnya closed completed oleh teknium1 tanpa satu pun dari PR eksternal itu yang di-merge."
+    },
+    {
+      "author_login": "jamesonBradfield",
+      "quote": "Yeah that's my pr...",
+      "issue_number": 143222,
+      "issue_url": "https://github.com/NousResearch/hermes-agent/issues/143222",
+      "outcome": "Reporter sekaligus penulis PR #143223; PR tersebut ditutup unmerged. Ia kemudian mengaku tidak punya waktu untuk melanjutkan, dan teknium1 menyelesaikan masalah yang sama lewat PR-nya sendiri #169819 (juga menutup #81381 dan #127446 yang gejalanya sama)."
+    },
+    {
+      "author_login": "Finn763",
+      "quote": "Independent repro confirms this issue and PR #122321 already covers it, so I am not pushing a competing fix.",
+      "issue_number": 122151,
+      "issue_url": "https://github.com/NousResearch/hermes-agent/issues/122151",
+      "outcome": "Sengaja tidak membuka PR saingan karena #122321 (lorenzozanee) sudah ada; #122321 itu sendiri ditutup unmerged dan digantikan PR core teknium1 #169666 yang di-merge."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign atau klaim: buka PR yang me-link Fixes #<issue> secara langsung — di sampel tidak ada mekanisme assign/claim yang bekerja, dan issue bernol komentar pun bisa selesai lewat PR senyap (helix4u #169645).",
+    "Sebelum membuka PR, cari PR terbuka dan issue duplikat untuk gejala yang sama; klaster kanban #81381/#127446/#143222 membuang sedikitnya lima PR eksternal yang saling mendahului. Kalau PR orang lain sudah mencakup akar masalah, repro independen + menahan diri seperti Finn763 di #122151 lebih dihargai daripada PR duplikat.",
+    "Tulis repro yang bisa dijalankan ulang di main terkini dengan angka persis (config YAML, jumlah worker, commit) di issue: repro berlapis dari banyak orang pada #81381/#143222 yang membuat teknium1 memeriksa main secara live dan menulis fix core-nya sendiri — bukti repro adalah mata uangnya, bukan klaim verbal.",
+    "Harapkan core mengambil alih atau me-salvage: pertahankan PR tetap kecil dan mudah di-cherry-pick (contoh salvage #123124 menjadi #136469, dan commit draft ghgoodreau yang dipertahankan BearHuddleston di #163973), dan balas review dengan repro lanjutan, bukan menghilang seperti penulis #143223.",
+    "Periksa dulu apakah permukaan masalah masih hidup: issue hermes dashboard #71349 dan #60868 ditutup not_planned massal pada 2026-12-14 karena deprecated — untuk gejala serupa di dashboard, buka issue baru di Webapp/Desktop, bukan menumpang thread lama.",
+    "Jangan anggap closed = PR-mu di-merge: hermes-sweeper dan teknium1 menutup issue sebagai implemented_on_main (mis. #49673) meski PR eksternalnya unmerged; cek apakah fix sudah ada di main dan sebutkan commit/PR core-nya di komentar penutupmu."
+  ],
+  "caveats": [
+    "Fallback penuh: kesembilan label beginner bernilai 0 pada Search API (first-timers-only setelah 4 kali 403 lalu 0), jadi sampel adalah 20 closed terbaru secara umum, bukan kohor issue pemula; confidence rendah.",
+    "Skew waktu berat: updated-desc pada 2026-12-14 menangkap mass-close dashboard oleh austinpickett, satu tracker canary bot #163973 dengan 61 PR cross-referenced, dan tiga issue klaster kanban yang akar masalahnya sama — sampel bukan 20 kasus independen yang bersih.",
+    "Status core disimpulkan dari author_association COLLABORATOR/CONTRIBUTOR dan perilaku self-merge (author == merged_by); endpoint collaborators tidak dicek terpisah.",
+    "Timeline cross-repo (mis. PR DataDog pada #123103) dikeluarkan dari bukti; hanya PR ber-html_url di repo ini yang diambil detailnya. PR yang hanya disebut di prosa komentar tanpa cross-reference event bisa luput, meski komentar #155525/#169623 memang nol.",
+    "Sebagian PR cross-referenced masih open saat dibaca (#136469, #137432, #145693 di #123103; #162680 di #147377); status 'failed' untuk jalur-jalur itu adalah keadaan pada saat fetch, bukan vonis permanen."
+  ]
+}

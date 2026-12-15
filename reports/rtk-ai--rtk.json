@@ -1,0 +1,83 @@
+{
+  "version": 4,
+  "repo": "rtk-ai/rtk",
+  "sample_scope": "Search API per label (is:issue is:closed, updated desc, pace 2.2s, retry 403): 'good first issue'=288, 'help wanted'=206, 'good-first-issue'=0, 'beginner-friendly'=0 (setelah retry 403), 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0; union 56 dari 30 hasil pertama per label, tanpa fallback. Sampel 20 closed labelled terbaru berdasarkan updated_at (2026-11-15 sampai 2026-12-05): 4268,5132,1158,4631,4431,1759,1551,5126,4893,4858,1233,1460,3445,2503,1015,4616,4728,3387,4427,2425. Untuk tiap issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference (ditambah PR yang disebut di komentar dengan verifikasi html_url di repo ini).",
+  "sampled_issue_numbers": [
+    4268,
+    5132,
+    1158,
+    4631,
+    4431,
+    1759,
+    1551,
+    5126,
+    4893,
+    4858,
+    1233,
+    1460,
+    3445,
+    2503,
+    1015,
+    4616,
+    4728,
+    3387,
+    4427,
+    2425
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel 20 issue ini bukan claim-assign formal, melainkan PR-first tanpa penugasan: hanya #4427 yang pernah ter-assign (TechWizard9999, oleh KuSh setelah diminta eksplisit), 19 lainnya tidak pernah memiliki assignee di timeline. Komentar triage otomatis wshm/rtk-wshm-sync-bot muncul hampir di setiap issue dalam hitungan menit, menambah label area/priority/effort, menamai file yang relevan, dan kadang menyatakan PR sudah berjalan atau menyarankan '/wshm fix', tetapi itu bot triage, bukan claim manusia dan bukan assignment. Klaim eksplisit manusia jarang: LeviReisJs mengemukakan rencana dua perubahan di #5132 lalu PR #5134 miliknya di-merge KuSh; TechWizard9999 meminta assign di #4427 lalu PR #4854 miliknya di-merge. Sebaliknya visy-ani di #5126 ditolak secara halus karena PR TechWizard9999 #5131 sudah ada, dan diarahkan untuk me-review/menguji PR itu atau mengambil issue lain. Mayoritas penyelesaian tidak mengikuti rantai claim->assign->PR sendiri: banyak PR eksternal yang di-merge diam-diam tanpa komentar claim (mis. ferr079 #4865 untuk #4858, TechWizard9999 #4904 untuk #4893, ragen1337 #4442 untuk #4431, viniciusdsandrade #4784 untuk #4728, milyin #5056 untuk #3387), sering sebagai pemenang satu-satunya dari lomba beberapa PR untuk issue yang sama (#1015, #1551, #4858, #4893, #3387, #3445 semuanya punya PR lain yang closed-unmerged). Penutupan sering terjadi berminggu-minggu setelah perbaikan mendarat lewat PR/release lain tanpa closing-keyword yang mengaitkannya (#4268 diperbaiki #5099, #3445 oleh #3836, #1551 oleh perubahan generik TOML-filter v0.44.0, #2425 oleh #3343), lalu KuSh/pszymkowiak menutupnya dalam sweep akhir November 2026 dengan pesan 'fixed since/shipped in vX'. Sebagian issue yang sama-sama berlabel beginner ditutup 'not planned' oleh maintainer (#1759 find->fd/sd karena melanggar prinsip Transparency, #1233, #1460), jadi kata closed di repo ini tidak selalu berarti PR pelapor/claimant yang di-merge.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim wajib. Klaim eksplisit berbentuk komentar biasa ('I'd like to take this one' + rencana teknis di #5132 oleh LeviReisJs) atau permintaan assign langsung ke maintainer ('Could you please assign it to me' di #4427). Tanpa komentar semacam itu pun PR tetap bisa menang: ferr079, ragen1337, viniciusdsandrade, milyin, dan gaurav0107 tidak meninggalkan komentar claim di isuinya, tetapi PR mereka yang di-merge. Jika PR saingan sudah ada, maintainer KuSh di #5126 mengarahkan claimant yang terlambat untuk me-review/menguji PR yang ada atau memilih issue lain, bukan membuka PR kedua.",
+    "assign": "Praktis tidak ada assignment. Di 20 issue sampel hanya satu event ASSIGNED (#4427: KuSh meng-assign TechWizard9999 pada 2026-10-05 setelah ia memintanya, dan assignee itu masih tercatat saat issue ditutup). Tidak ditemukan bot assign, janji deadline, rotasi, atau unassign karena macet di sampel. Maintainer tetap menjaga cakupan issue: pada #4427 usulan TechWizard9999 tentang decoupling OpenCode plugin ditegur KuSh sebagai 'not the subject of the issue' dan diarahkan ke PR #4269 yang sudah ada.",
+    "pr": "Jalur masuknya adalah membuka PR yang mengacu ke issue (sering 'Fixes #N'/'Closes #N'), dan perlombaan PR adalah gerbang sebenarnya: #4858 menerima #4865 (ferr079, di-merge), #4868 (alexrain, closed-unmerged), dan #4891 yang menyimpang ke issue sibling; #4893 menerima #4904 (di-merge) dan #5007 (closed-unmerged) hingga KuSh meninggalkan komentar pr-sweep yang meminta review/test atas PR yang sudah ada alih-alih PR baru; #1015 menerima tiga PR, semuanya closed-unmerged, dan isuinya baru ditutup berbulan-bulan kemudian setelah fitur schema-view dihapus PR lain. PR yang kalah umumnya closed tanpa komentar penolakan, dan PR pemenang di-merge oleh maintainer (KuSh, pszymkowiak, aeppling untuk release-bot). Fix yang mendarat lewat jalur lain (core/release) juga menutup issue secara retrospektif.",
+    "close": "Issue ditutup maintainer (KuSh paling sering, juga pszymkowiak dan TaKO8Ki) atau terkait merge PR rilis 'Next Release' dari rtk-release-bot[bot]. Banyak penutupan adalah sweep retrospektif akhir November 2026: maintainer menyatakan sudah diperbaiki sejak versi tertentu atau sudah terverifikasi di develop/last-release, meski PR yang menutup bukan PR claimant di thread itu (#4268, #3445, #1551, #2425, #1015). Closed juga dipakai untuk 'not planned' (#1759, #1233, #1460), jadi status closed bukan bukti klaim berhasil; yang menentukan adalah apakah PR eksternal Anda yang di-merge maintainer."
+  },
+  "successful_claims": [
+    {
+      "author_login": "LeviReisJs",
+      "quote": "I'd like to take this one.",
+      "issue_number": 5132,
+      "issue_url": "https://github.com/rtk-ai/rtk/issues/5132",
+      "pr_number": 5134,
+      "pr_url": "https://github.com/rtk-ai/rtk/pull/5134"
+    },
+    {
+      "author_login": "TechWizard9999",
+      "quote": "Could you please assign it to me",
+      "issue_number": 4427,
+      "issue_url": "https://github.com/rtk-ai/rtk/issues/4427",
+      "pr_number": 4854,
+      "pr_url": "https://github.com/rtk-ai/rtk/pull/4854"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "visy-ani",
+      "quote": "can i take this? will bump MIN_SUPPORTED_RTK_MINOR to 25 and fix the 0.23.0 mentions in the hook scripts and docs",
+      "issue_number": 5126,
+      "issue_url": "https://github.com/rtk-ai/rtk/issues/5126",
+      "outcome": "Ditolak secara halus oleh KuSh: PR @TechWizard9999 (#5131) sudah ada untuk issue ini; disarankan me-review/menguji PR itu atau mengambil issue lain. visy-ani menerima ('ah missed that, thanks') dan tidak membuka PR; #5131 kemudian di-merge oleh KuSh."
+    },
+    {
+      "author_login": "mvanhorn",
+      "quote": "Submitted a fix in https://github.com/rtk-ai/rtk/pull/2704.",
+      "issue_number": 2503,
+      "issue_url": "https://github.com/rtk-ai/rtk/issues/2503",
+      "outcome": "PR #2704 (docs native-Windows) closed-unmerged; issue baru ditutup KuSh pada 2026-11-23 dengan pernyataan dokumentasi itu sudah ada sejak v0.52.0/v1.0.0 lewat jalur lain, tanpa merge PR mvanhorn."
+    }
+  ],
+  "steps": [
+    "Sebelum mengambil issue, cek PR yang sudah cross-reference dan komentar pr-sweep (mis. #4893: KuSh menulis 'There are 2 open pull requests for this issue') — bila sudah ada PR yang masuk akal, bantu dengan review/test di PR itu alih-alih membuka PR duplikat seperti yang diarahkan maintainer di #5126.",
+    "Bila ingin dikenal sebagai pengambil, tulis komentar claim yang konkret seperti pola LeviReisJs di #5132: sebutkan rencana perubahan per file dan tawarkan memecahnya menjadi PR terpisah; bila perlu assign formal, minta langsung ke @KuSh (pola TechWizard9999 di #4427) tetapi tetap dalam cakupan issue — usul di luar topik ditegur di issue yang sama.",
+    "Tulis PR dengan 'Fixes #N'/'Closes #N' yang meniru pola yang sudah ada yang ditunjuk triage wshm (mis. perilaku pip_cmd.rs untuk #4858, registry.rs untuk #1551, TOML filter untuk #5132) dan tambahkan regression test untuk kasus batas yang dilaporkan; maintainer yang meng-merge, bukan automation.",
+    "Antisipasi lomba PR satu-pemenang: PR dengan pendekatan berlebih atau menyimpang ke issue sibling (#4891 untuk issue #4859 dibanding #4858) atau duplikat yang datang kemudian (#4868, #5007) berujung closed-unmerged tanpa komentar — jaga diff sekecil mungkin dan fokus pada issue yang Anda ambil.",
+    "Jangan mengandalkan closing-keyword otomatis: beberapa perbaikan mendarat tanpa 'Fixes' yang mengaitkan issue (#4268 diperbaiki #5099) dan issue ditutup maintainer berminggu-minggu kemudian lewat sweep; setelah PR di-merge, verifikasi pada rilis terbaru (mis. dengan `rtk hook check`) dan beri komentar agar issue ditutup."
+  ],
+  "caveats": [
+    "Sampel adalah 20 closed labelled terbaru berdasarkan updated_at, bukan kohort issue baru: label total 'good first issue' 288 dan 'help wanted' 206, tetapi hanya 30 hasil pertama per label yang diambil dari Search API sehingga union 56 sudah terpotong; label lain (beginner-friendly, easy, starter, dst.) tercatat 0 setelah retry 403, tidak diverifikasi lewat daftar label repo.",
+    "Status core (KuSh, pszymkowiak, aeppling, TaKO8Ki) disimpulkan secara perilaku dari authorAssociation COLLABORATOR/CONTRIBUTOR, pola merged_by/closer berulang, dan komentar maintainer; endpoint collaborators tidak dipakai, jadi klasifikasi core self-merge bersifat inferensi dan PR #4653 oleh KuSh (reporter sekaligus maintainer #4631) dikeluarkan dari klaim eksternal atas dasar itu.",
+    "Komentar triage wshm/rtk-wshm-sync-bot dan PR 'Next Release' rtk-release-bot[bot] mendominasi timeline banyak issue; keduanya diperlakukan sebagai bot konteks, bukan claim/assign manusia, sehingga tanggal updated_at sampel sangat miring ke sweep penutupan akhir November 2026.",
+    "Referensi lintas-repo muncul di timeline (mis. PR deepchat #1539 pada #1233, pi-rtk #2, Homebrew #326697 dan dotfiles #7000 pada #4427) dan dikeluarkan sebagai bukti; hanya PR dengan html_url di rtk-ai/rtk yang dipakai (#4269/#4309 pada #4427 tercatat open/terkait, bukan penyelesei).",
+    "Pemenang PR diam-diam tanpa komentar claim (ferr079, ragen1337, viniciusdsandrade, gaurav0107, milyin, MasihMoafi) sengaja tidak dimasukkan ke successful_claims sesuai aturan bukti klaim; mereka hanya dicatat di narasi. Hanya dua rantai klaim eksplisit->PR merged milik sendiri yang lolos verifikasi kutipan verbatim."
+  ]
+}

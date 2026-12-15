@@ -1,0 +1,85 @@
+{
+  "version": 4,
+  "repo": "usestrix/strix",
+  "sample_scope": "Search API per-label closed (updated desc, pace 2.2s, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union=0 (<8) sehingga fallback 20 closed overall terbaru (total closed=225). Daftar label repo memang memuat 'good first issue' dan 'help wanted', tetapi pemeriksaan REST issues label terpisah state=open/closed juga 0 pada halaman pertama. Dibaca penuh per issue: semua komentar (total 13), timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED/dll), assignees saat ini, dan 7 PR cross-referenced beserta author/merged/merged_by/body. Rentang sampel closed 2026-02-07 (#281, ter-update 2026-10-23) sampai 2026-11-17, mayoritas Oct-Nov 2026.",
+  "sampled_issue_numbers": [
+    1756,
+    1755,
+    1760,
+    1759,
+    1758,
+    1757,
+    1754,
+    1753,
+    1191,
+    1715,
+    1628,
+    1630,
+    1640,
+    1604,
+    1529,
+    281,
+    1447,
+    1558,
+    1494,
+    660
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di 20 issue tertutup terbaru ini bukan claim-assign, melainkan PR-first tanpa assignment: tidak ada satu pun event ASSIGNED/UNASSIGNED dan tidak ada assignee di sampel mana pun. Satu-satunya rantai eksternal yang bersih adalah #1191, ketika aniyow07 memeriksa klaim superezzdev yang dua bulan tak bergerak, membuka PR #1647, lalu 0xallam me-merge dan menutup issue pada detik yang sama. Klaim assign secara eksplisit justru gagal di issue yang sama: superezzdev meminta assignment kepada maintainer pada 28 Agu 2026, tidak pernah di-assign, dan pada 3 Nov mengaku tidak bekerja karena belum di-assign. Dua penyelesaian merged lain adalah reporter-fix tanpa komentar klaim: samirhvbr membuka PR #1634 untuk issue-nya sendiri #1630 dan SzymonNastaly PR #1495 untuk #1494, keduanya di-merge maintainer (0xallam/bearsyankees) beberapa hari kemudian. Kasus #281 adalah perbaikan core oleh 0xallam sendiri (komentar 'Fixed in #306'). Sisanya didominasi penutupan diam-diam tanpa PR: delapan issue keamanan beruntun #1753-#1760 dari vedantnaiduu ditutup bearsyankees keesokan harinya (satu dibantah tertulis di #1756, satu terbukti 'as not planned' dari email di #1755), template kosong #1604/#1640 ditutup yoni-at-strix tanpa komentar, dan #1628 ditutup yoni-at-strix tanpa PR terkait (PR #1621 yang ter-cross-reference adalah PR terbuka tak terkait untuk #1619). Dua PR eksternal macet menjadi bukti gate-nya: PR #1057 untuk #660 masih terbuka berbulan-bulan setelah PR reporter #661 ditutup tak ter-merge, dan PR besar #1446 untuk #1447 masih terbuka saat fetch meski reporter menutup issue dengan mengutip commit di dalamnya. Jadi gate nyatanya adalah kesediaan maintainer mem-merge PR yang sudah jadi, bukan assignment; closed tidak berarti resolved.",
+  "how_take": {
+    "claim": "Komentar klaim informal ada tetapi tidak mengikat: superezzdev menulis 'I'd like to work on this issue' dan meminta assignment di #1191, namun tidak ada tanggapan assign dari maintainer selama lebih dari dua bulan. Pola yang berhasil adalah check-in singkat ke pengklaim sebelumnya sebelum membuka PR (aniyow07 di #1191). Reporter juga bisa langsung menjadi fixer tanpa klaim sama sekali (#1630, #1494).",
+    "assign": "Tidak ditemukan mekanisme assignment di sampel: 0 event ASSIGNED/UNASSIGNED pada 20 timeline, 0 assignee aktif. Permintaan assign eksplisit di #1191 tidak pernah dipenuhi; superezzdev sendiri menyimpulkan 'i'm not assigned that's why i was not working on this'. Tidak ada bot assign atau label pengunci yang teramati.",
+    "pr": "PR-first dan balapan diam-diam: kontributor/reporter membuka PR dengan 'Fixes #N' di body (mis. #1647, #1495, #1057), lalu maintainer mem-merge (0xallam untuk #1647/#1634, bearsyankees untuk #1495) atau membiarkannya macet. PR reporter #661 untuk #660 ditutup tak ter-merge pada 4 Agu 2026 dan PR pengganti #1057 masih terbuka; PR #1446 terkait #1447 juga masih terbuka saat fetch. Cross-reference timeline menunjukkan PR mana yang terhubung, tetapi #1628 membuktikan cross-reference bisa tak terkait (#1621 untuk #1619).",
+    "close": "Dua makna 'closed': (1) resolved — merger menutup 2-3 detik setelah merge PR (0xallam di #1191/#1630, bearsyankees di #1494); (2) penutupan administratif tanpa commit/PR — bearsyankees menutup 10 event closed termasuk batch keamanan #1753-#1760, yoni-at-strix menutup #1628/#1640/#1604 diam-diam, reporter menutup sendiri #1715/#1529/#1447/#660. Penutup terbanyak adalah bearsyankees (10), 0xallam (3), yoni-at-strix (3)."
+  },
+  "successful_claims": [
+    {
+      "author_login": "aniyow07",
+      "quote": "Hi @superezzdev, are you still working on this? It’s been a couple of months since your comment and I don’t see a PR.",
+      "issue_number": 1191,
+      "issue_url": "https://github.com/usestrix/strix/issues/1191",
+      "pr_number": 1647,
+      "pr_url": "https://github.com/usestrix/strix/pull/1647"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "superezzdev",
+      "quote": "If no one is already working on it, could you please assign this issue to me? Thanks!",
+      "issue_number": 1191,
+      "issue_url": "https://github.com/usestrix/strix/issues/1191",
+      "outcome": "Tidak pernah di-assign (0 event ASSIGNED, assignees kosong); dua bulan kemudian ia mengaku belum bekerja karena belum di-assign, lalu aniyow07 mengambil alih dan PR #1647 di-merge."
+    },
+    {
+      "author_login": "Am0stafa",
+      "quote": "Fixed in #1446 (commit `b401801`).",
+      "issue_number": 1447,
+      "issue_url": "https://github.com/usestrix/strix/issues/1447",
+      "outcome": "Pengumuman fix via PR #1446 yang masih terbuka dan belum ter-merge saat fetch (PR besar CSPT, commit b401801 di dalamnya); reporter hdp01 menutup issue mengutip commit itu, jadi tidak ada merged PR penyelesaian di sampel."
+    },
+    {
+      "author_login": "roshanaryal1",
+      "quote": "Fixes #660.",
+      "issue_number": 660,
+      "issue_url": "https://github.com/usestrix/strix/issues/660",
+      "outcome": "Kutipan dari body PR #1057 (bukan komentar klaim di issue): PR masih terbuka/belum ter-merge saat fetch berbulan-bulan setelah PR reporter #661 ditutup tak ter-merge; issue ditutup diam-diam oleh reporter daniexit pada 8 Okt 2026."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: di sampel tidak ada ASSIGNED sama sekali dan permintaan assign di #1191 menggantung dua bulan. Sebutkan niatmu sekilas, lalu langsung kerjakan PR-nya.",
+    "Sebelum mengambil issue yang sudah pernah dikomentari/diklaim orang, komentar check-in ke pengklaim lama seperti aniyow07 di #1191 ('are you still working on this?' + 'I'd like to pick it up'); itu satu-satunya jalur claim-to-merge eksternal yang terbukti di sampel.",
+    "Tulis 'Fixes #<issue>' di body PR dan sertakan bukti uji nyata seperti #1647 (cold-cache go run terukur di Windows/Linux); PR tanpa kaitan Fixes berisiko tak ter-cross-reference dan tak terlihat sebagai penyelesaian.",
+    "Jangan membuka PR duplikat untuk issue lama tanpa mengecek PR terbuka: #660 punya PR #661 (ditutup tak ter-merge) lalu #1057 yang macet terbuka, dan #1447 terkait PR besar #1446 yang masih terbuka — periksa timeline CROSS_REFERENCED dulu.",
+    "Hindari kiriman batch audit keamanan sekaligus: delapan issue #1753-#1760 dari satu penulis ditutup tanpa PR keesokan harinya (satu dibantah, satu 'as not planned'). Ajukan satu temuan terverifikasi dengan repro per file:baris seperti pola issue #1630/#1447 yang berujung PR merged, dan isi template secara penuh karena template kosong (#1604/#1640) ditutup diam-diam."
+  ],
+  "caveats": [
+    "Sampel fallback, bukan kohort beginner: kesembilan label beginner menghasilkan 0 closed via Search (setelah retry 403 dengan backoff) dan 0 open/closed via REST label untuk 'good first issue'/'help wanted', padahal kedua label itu ada di daftar label repo — label tampaknya tidak digunakan/diterapkan pada issue sampel.",
+    "Skew waktu besar: 'updated desc' didominasi batch 16-17 Nov 2026 (#1753-#1760, satu penulis, ditutup massal bearsyankees) dan issue tua yang ter-necro-bump (#281 ditutup Feb 2026 tetapi ter-update Okt 2026 oleh komentar baru).",
+    "Status core disimpulkan secara perilaku dari author_association dan peran merger/closer (0xallam MEMBER pada #281, bearsyankees COLLABORATOR pada #1756, yoni-at-strix/theo-at-strix berulang sebagai penutup/penulis internal); endpoint collaborators tidak dipakai.",
+    "PR #1446 dan #1057 masih terbuka saat fetch dan dapat berubah status setelahnya; klasifikasi 'macet' adalah keadaan saat pengambilan data, bukan vonis permanen.",
+    "Beberapa penyelesaian hanya disebut di komentar tanpa cross-reference timeline: #281 'Fixed in #306' oleh 0xallam dan #1558 yang ditutup penulisnya untuk diajukan langsung sebagai Draft PR — keduanya diperlakukan sebagai konteks core/internal, bukan klaim eksternal.",
+    "Cross-reference asing/tak terkait disaring secara manual: PR #1621 pada #1628 adalah untuk issue #1619, bukan penyelesaian #1628; issue #1458 yang ter-cross-reference dari #1447 adalah issue lain, bukan PR.",
+    "Reporter-fix (#1630→PR #1634 oleh samirhvbr; #1494→PR #1495 oleh SzymonNastaly; #660→PR #661 oleh daniexit) ditandai sebagai pola terpisah dan tidak dihitung sebagai successful_claims eksternal karena tidak ada komentar klaim.",
+    "Confidence rendah karena union berlabel kosong dan sampel fallback didominasi penutupan administratif, bukan alur newcomer; temuan assignment=tidak ada bersifat negatif berdasarkan 20 timeline yang dibaca penuh."
+  ]
+}

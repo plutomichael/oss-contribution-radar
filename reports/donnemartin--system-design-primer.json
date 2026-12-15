@@ -1,0 +1,88 @@
+{
+ "version": 4,
+ "repo": "donnemartin/system-design-primer",
+ "sample_scope": "Search API per label (repo:donnemartin/system-design-primer is:issue is:closed, sort updated desc, pacing 2.2s, retry 403): 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0 (403 pada percobaan awal, retries habis, lalu 0 pada retry terpisah), 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0 (403 pada percobaan awal, retries habis, lalu 0 pada retry terpisah), 'help wanted'=12. Union=12 (>=8, tanpa fallback ke closed umum). Seluruh 12 issue union disampel menurut updated desc: 88,186,291,281,313,354,228,195,31,6,1,16 (closed 2017-03-09 sampai 2026-03-08, skew historis karena ordering updated desc). Untuk tiap issue dibaca semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-referenced dalam repo, plus PR yang hanya disebut di komentar (#439 untuk #313, #351 untuk #354, #36 untuk #31, #504/#577 untuk #186) yang diambil langsung. Referensi lintas-repo/fork dikeluarkan sebagai bukti penyelesaian (mis. ido777/system-design-primer-update#284 untuk #186, codeOwlAI/system-design-primer#2/#3 untuk #195, dan puluhan cross-reference bot di #186).",
+ "sampled_issue_numbers": [
+  88,
+  186,
+  291,
+  281,
+  313,
+  354,
+  228,
+  195,
+  31,
+  6,
+  1,
+  16
+ ],
+ "confidence": "medium",
+ "narrative": "Pola dominan di sampel adalah PR-first tanpa assignment sama sekali: tidak satu pun dari 12 issue memiliki event ASSIGNED/UNASSIGNED atau assignee, tidak ada bot assign, dan tidak ada komentar klaim formal 'minta assign' yang berujung penugasan. Maintainer/core donnemartin (OWNER) biasanya hanya melabeli issue (terutama 'help wanted'), kadang mengundang PR secara terbuka — misalnya pada #281 'feel free to submit a pull request' dan pada #313 menyarankan kalimat pengganti persis lalu mempersilakan siapa pun — lalu me-merge PR eksternal sendiri dan menutup issue, sering pada detik yang sama dengan merge. Banyak pemenang bahkan tidak pernah berkomentar klaim: baldassarreFe (#6/PR #23), narenchoudhary (#195/PR #199), dan danielalanbates (#291/PR #1197, silent winner 2026) langsung membuka PR yang merujuk issue dan di-merge donnemartin. Satu-satunya rantai dengan komentar pengambilalihan eksplisit dari eksternal adalah saurav-2104 pada #228, yang mengumumkan tiga PR sekaligus (hanya PR Inggris #233 yang di-merge; PR ja/zh #231/#232 ditutup tanpa merge) — itu pun pengumuman setelah PR dibuka, bukan klaim sebelum pengerjaan. Sisanya adalah reporter-fix (kevingo/#88 sebagai Maintainer(s) di body issue lalu PR #133 sendiri; morenoh149/#281 PR #441; njacharya/nacharya-msft/#313 PR #439), core self-fix yang mendahului reporter (#1: joehorsnell berniat membuka PR keesokan hari tetapi donnemartin sudah memperbaikinya; #31: PR reporter mad01 #34 ditutup tanpa merge lalu digantikan PR self-merge donnemartin #36), dan satu thread terjemahan Jerman #186 yang mandek bertahun-tahun dengan banyak sukarelawan, PR berganti-ganti (#504 ditutup, #577 hilang tak ter-merge, #831 dibuka ulang jannismilz tak ter-merge) hingga issue ditutup Allaman pada 2024 'closed in favor of #873'. Jadi gerbangnya bukan assignment, melainkan kecepatan dan kesesuaian PR dengan arahan maintainer; 'closed' hampir selalu berarti PR sudah di-merge dan issue ditutup oleh donnemartin, kecuali #186 dan #16 yang ditutup tanpa merge penyelesaian di repo ini.",
+ "how_take": {
+  "claim": "Tidak ada mekanisme klaim/assign formal di repo ini pada sampel: kontributor langsung membuka PR yang merujuk issue, atau berkomentar singkat setelah membuka PR. Contoh: saurav-2104 di #228 berkomentar 'Raised three PRs, one for each language.' bukan sebelum pengerjaan; klaim murni pra-PR dari eksternal tidak ditemukan pada rantai sukses. Niat yang hanya dinyatakan di komentar tanpa PR cepat kalah dari core (#1 joehorsnell).",
+  "assign": "Tidak ada assignment: nol event ASSIGNED/UNASSIGNED dan assignees kosong di seluruh 12 timeline sampel. Maintainer tidak me-assign siapa pun dan tidak ada bot assign; label 'help wanted' dari donnemartin menggantikan undangan terbuka, bukan penugasan ke orang tertentu.",
+  "pr": "PR-first race yang digerbangi maintainer: PR eksternal yang merujuk issue ('Fix #6', 'Resolve #195', 'Fixes #291') di-merge langsung oleh donnemartin (PR #23, #199, #441, #439, #1197), dan merge yang cepat mengikuti saran teks persis maintainer (#313) paling aman. Kegagalan khasnya: PR terlalu lambat sehingga core fix sendiri (#1, #31), PR bahasa pendamping ditutup tanpa merge (#231/#232 pada #228), dan PR terjemahan besar mandek/terganti (#504, #577, #831 pada #186).",
+  "close": "Issue hampir selalu ditutup oleh donnemartin setelah (sering detik yang sama) PR-nya di-merge, jadi 'closed' di repo ini umumnya berarti resolved di sampel ini. Pengecualian: #186 ditutup Allaman pada 2024 karena dialihkan ke issue #873, #16 ditutup sendiri oleh reporter bradclawsie tanpa PR, dan #31/#354 ditutup donnemartin dengan komentar menunjuk PR yang di-merge (masing-masing #36 self-merge core dan #351 oleh ygdanchoi, silent winner yang diumumkan pihak ketiga suryart)."
+ },
+ "successful_claims": [
+  {
+   "author_login": "saurav-2104",
+   "quote": "Raised three PRs, one for each language.",
+   "issue_number": 228,
+   "issue_url": "https://github.com/donnemartin/system-design-primer/issues/228",
+   "pr_number": 233,
+   "pr_url": "https://github.com/donnemartin/system-design-primer/pull/233"
+  }
+ ],
+ "failed_claims": [
+  {
+   "author_login": "joehorsnell",
+   "quote": "You're too quick! Yes, I was planning to open a PR the following day",
+   "issue_number": 1,
+   "issue_url": "https://github.com/donnemartin/system-design-primer/issues/1",
+   "outcome": "Niat PR kalah cepat: donnemartin sudah memperbaiki diagram dan menutup issue pada hari yang sama sebelum joehorsnell sempat membuka PR; core took over, tidak ada PR dari reporter."
+  },
+  {
+   "author_login": "mad01",
+   "quote": "Update to used consul/etcd as examples of service discovery",
+   "issue_number": 31,
+   "issue_url": "https://github.com/donnemartin/system-design-primer/issues/31",
+   "outcome": "PR reporter #34 (kutipan dari body PR-nya) ditutup tanpa merge pada 2017-03-26; digantikan PR self-merge donnemartin #36 dan issue ditutup maintainer dengan komentar 'Merged with #36'. Reporter-fix gagal/core takeover."
+  },
+  {
+   "author_login": "clijsters",
+   "quote": "@donnemartin I'll submit a PR for getting the current maintainer. @Allaman If that's okay I just start translating and you can jump on if you have more time?",
+   "issue_number": 186,
+   "issue_url": "https://github.com/donnemartin/system-design-primer/issues/186",
+   "outcome": "Tidak ada PR ter-merge dari clijsters; koordinasi beralih ke fork/branch Allaman dan seksi-seksi terjemahan, dominikbraun menutup PR-nya sendiri untuk bergabung, dan thread Jerman berlarut tanpa merge hingga issue ditutup pada 2024 demi #873."
+  },
+  {
+   "author_login": "LopeKinz",
+   "quote": "i can start to translate.",
+   "issue_number": 186,
+   "issue_url": "https://github.com/donnemartin/system-design-primer/issues/186",
+   "outcome": "Diarahkan Allaman ke PR #577 yang sudah terbuka; sesudahnya #577 hilang tak ter-merge, jannismilz membukanya ulang sebagai #831 (juga tak ter-merge), dan #186 ditutup in favor of #873. Klaim mandek/superseded, bukan resolusi."
+  },
+  {
+   "author_login": "jannismilz",
+   "quote": "Since #577 surprisingly got deleted I reopened it #831 and already made some improvements",
+   "issue_number": 186,
+   "issue_url": "https://github.com/donnemartin/system-design-primer/issues/186",
+   "outcome": "PR #831 tidak pernah di-merge; issue #186 ditutup Allaman pada 2024 in favor of issue baru #873 (dibuka jannismilz, masih open pada saat fetch). Stuck PR/reissue, bukan merged."
+  }
+ ],
+ "steps": [
+  "Jangan menunggu assignment (tidak ada sistem assign di repo ini): untuk bug/link kecil langsung buka PR yang judul/body-nya merujuk issue ('Fixes #N'), karena pemenang sampel (#6, #195, #291) semuanya silent PR-first yang di-merge donnemartin tanpa komentar klaim.",
+  "Segera tautkan PR di komentar issue seperti pola saurav-2104 pada #228, tetapi pisahkan PR per bahasa/versi — hanya PR Inggris #233 yang di-merge, PR ja/zh #231/#232 ditutup tanpa merge.",
+  "Jika donnemartin sudah memberi teks/link pengganti persis di komentar (pola #313 dan undangan terbuka #281), pakai persis itu dan buka PR dalam hitungan hari; menunda berhari-hari membuat core memperbaiki sendiri lebih dulu seperti pada #1 dan #31.",
+  "Untuk terjemahan, koordinasikan dulu dengan language maintainer yang tertulis di body issue (pola 'Maintainer(s): @...' pada #88/#186) dan periksa PR terjemahan yang masih terbuka (#577/#831) sebelum mulai dari nol — memulai duplikat adalah penyebab mandeknya thread #186 selama 2018-2024.",
+  "Setelah PR dibuka, pantau merge oleh donnemartin dan issue akan ditutup maintainer (biasanya sedetik setelah merge); jangan berasumsi issue yang sudah 'Fixed with #...' mandiri — rujuk PR yang benar dalam body PR agar penutupan tertelusur seperti #354/PR #351."
+ ],
+ "caveats": [
+  "Sampel kecil (12) dan hanya berlabel 'help wanted': tidak ada issue berlabel beginner/good-first-issue dst. di repo ini (semua 0 pada retry), jadi temuan adalah tentang issue 'help wanted' historis, bukan pipeline beginner resmi.",
+  "Skew waktu: sample_scope sorted updated desc mencakup issue 2017-2018 yang ter-necrobump (mis. #88 berkomentar lagi 2026, #291 baru ditutup via PR 2026) — pola PR-first ini konsisten lintas tahun tetapi bukan kohort newcomer terkini.",
+  "Core status diinferensi dari author_association OWNER untuk donnemartin dan perilaku merge/close/label; endpoint collaborators tidak dipakai.",
+  "Cross-reference lintas-repo/fork dan bot (trending-watcher, pythonradio) di timeline, terutama #186 dan #195, dikeluarkan sebagai bukti; PR yang hanya disebut di komentar (#439, #351, #36, #504, #577) diverifikasi langsung di repo ini.",
+  "Label 'beginner-friendly' dan 'starter' sempat 403 berulang (retries habis pada percobaan awal) sebelum retry terpisah mengembalikan 0; bila rate-limit menyembunyikan hasil, union hanya bisa bertambah, tetapi kedua label itu tidak muncul pada retry paced."
+ ]
+}

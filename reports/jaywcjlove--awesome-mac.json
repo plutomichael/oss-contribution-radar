@@ -1,0 +1,48 @@
+{
+  "version": 4,
+  "repo": "jaywcjlove/awesome-mac",
+  "sample_scope": "Search API per-label (closed, updated desc, paced 2.2s, 403 retry): good first issue=0, good-first-issue=0, beginner-friendly=0 (after 3x403 retries), beginner=0 (after 3x403 retries), easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=7; union=7 (<8), so FALLBACK to newest 20 closed issues overall (updated desc). Per issue read fully: all comments, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, and every cross-referenced PR (author/merged/merged_by/body). Sample created 2023-07-27..2026-11-23, closed mostly 2026-07..2026-11 (updated-desc skew).",
+  "sampled_issue_numbers": [1288, 3882, 4925, 4897, 4452, 4298, 4438, 4277, 3378, 2801, 3918, 3896, 3767, 3678, 3273, 1698, 1929, 2967, 2047, 2292],
+  "confidence": "medium",
+  "narrative": "Pola dominan di jaywcjlove/awesome-mac bukan claim\u2192assign, melainkan PR-first untuk repo-list: dari 20 issue yang dibaca penuh tidak ada satu pun event ASSIGNED/UNASSIGNED dan semua assignees kosong, serta tidak ada komentar klaim pemula. Issue 🎉 Add X hampir selalu dari pembuat aplikasi yang sama yang menit kemudian membuka PR sendiri (mis. #4897\u2192PR #4898 sarogreco, #4277\u2192#4278 akeslo, #2801\u2192#2802 barryanders, #3678\u2192#3679 huyanxius), lalu owner jaywcjlove me-merge dan menutup issue dalam hitungan detik. PR merged yang ter-cross-reference ada 7, enam di antaranya reporter-fix (penulis PR = penulis issue), dan satu eksternal tanpa klaim sama sekali (#4925 dibuka nesrex, diperbaiki PR #4979 oleh alvaroalonsoparrondo-a11y tanpa komentar klaim) sehingga tidak dihitung sebagai successful claim. Dua rantai lain adalah undangan maintainer kepada pelapor (#3882: owner menulis 'PRs are welcome.' lalu PR #5137 EthanYoQ merged; #4452: owner menyambut README-pt.md lalu PR #4534 ciro-maciel merged) dan satu PR yang hanya disebut di komentar (#4298\u2192#4449 ciro-maciel, merged oleh owner), tetap dibaca sebagai reporter-fix, bukan klaim eksternal. Sisanya adalah penutupan tanpa PR ter-cross-reference (#1288, #3378, #3273, #1698, #2047 ditutup pelapor/owner setelah event referenced oleh owner/github-actions[bot], kemungkinan commit langsung maintainer\u2014tidak diverifikasi sebagai PR), issue kosong/bot yang ditutup owner (#4438 andonos[bot], #3918, #3896), dan label help wanted yang ditolak sebagai di luar cakupan (#3767 diarahkan maintainer ke aplikasi Neat Download Manager itu sendiri; #2967 kosong, ditutup owner). Karena itu successful_claims kosong secara jujur: tidak ditemukan rantai eksternal claim\u2192PR-merged-sendiri di sampel ini.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim. Di 20 sampel tidak ada komentar 'siapa yang mau mengerjakan/claim' dan tidak ada assignee. Yang ada hanyalah (a) penulis issue pengusulan aplikasi langsung membuka PR sendiri dalam hitungan menit, atau (b) undangan pasif maintainer di issue pelapor, misalnya pada #3882 owner menulis 'PRs are welcome.' dan pada #4452 owner menjawab 'You're welcome to submit it!' untuk README-pt.md. Membuka PR tanpa menunggu assignment adalah norma, bukan pengecualian.",
+    "assign": "Assignment tidak dipakai sama sekali: nol event ASSIGNED/UNASSIGNED di timeline 20 issue dan daftar assignees selalu kosong. Tidak ada bot /assign, tidak ada deadline, tidak ada rotasi unassign. Seseorang tidak menjadi 'pemilik' issue dengan di-assign; kepemilikan de facto adalah siapa yang PR-nya dibuka/merged lebih dulu oleh owner.",
+    "pr": "PR adalah gerbang sebenarnya dan dibuat untuk repo-list: entri ditambahkan sekaligus ke empat README bahasa (EN/ZH/JA/KO, plus file bahasa terkait) dengan posisi seksi/alfabetis, badge ikon yang sama, dan 'Closes #N'/'Fixes #N' di body PR. Semua PR merged yang ter-cross-reference di sampel di-merge oleh owner jaywcjlove (bukan self-merge penulis). Kegagalan yang terlihat bukan PR ditolak, melainkan PR macet-open setelah issue ditutup oleh penulisnya sendiri demi PR itu (#1929\u2192#3053 dan #2292\u2192#2745 masih open/unmerged saat dibaca).",
+    "close": "Penutupan mengikuti merge: timeline menunjukkan owner menutup issue pada detik yang sama dengan merged_at PR (mis. #3882/PR #5137, #4925/PR #4979, #4897/PR #4898). Closed karena itu biasanya berarti resolved untuk rantai PR tersebut, tetapi tidak selalu: beberapa issue ditutup pelapor/owner tanpa PR ter-cross-reference (#1288, #3378, #1698, #2047), ditutup sebagai di luar cakupan (#3767), atau ditutup penulisnya sendiri demi PR yang masih open (#1929, #2292). Bot jarang terlihat sebagai penutup utama; github-actions[bot] hanya muncul pada event referenced, dan satu-satunya penulis bot, andonos[bot] pada #4438, issuenya ditutup owner."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "andyarntsen-alt",
+      "quote": "Closing in favour of the pull request #3053, which adds Kviskr to Voice-to-Text in all four READMEs.",
+      "issue_number": 1929,
+      "issue_url": "https://github.com/jaywcjlove/awesome-mac/issues/1929",
+      "outcome": "Stuck-open PR: penulis menutup issue-nya sendiri demi PR #3053, tetapi PR itu masih open dan belum merged saat dibaca (bukan ditolak eksplisit)."
+    },
+    {
+      "author_login": "MR-TABATA",
+      "quote": "Closing this in favour of #2745, which adds the entry to all four language files as a pull request.",
+      "issue_number": 2292,
+      "issue_url": "https://github.com/jaywcjlove/awesome-mac/issues/2292",
+      "outcome": "Stuck-open PR / closure not_planned: penulis mengakui salah membuka issue (seharusnya PR), menutup issue demi PR #2745, tetapi PR itu masih open dan belum merged saat dibaca."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: tidak ada assign di repo ini. Langsung buat PR untuk perubahan list (tambah/perbaiki entri), buka issue proposal hanya bila perlu, dan tulis 'Closes #N'/'Fixes #N' di body PR.",
+    "Selaraskan perubahan di semua README bahasa yang berlaku (README.md, README-zh.md, README-ja.md, README-ko.md; tambah README-pt.md bila menyentuh bahasa itu) dengan seksi, urutan alfabetis, dan badge OSS/Freeware yang sama seperti entri tetangga; jalankan git diff --check.",
+    "Ungkapkan konflik kepentingan di PR bila aplikasi milikmu (pola berulang: 'I am the author/maker'), sebutkan lisensi, status notarization/platform, dan tautkan issue terkait\u2014PR merged di sampel semuanya transparan soal ini.",
+    "Untuk perbaikan atas nama orang lain (ganti nama/link aplikasi yang bukan milikmu), minta/terima restu maintainer di issue dulu\u2014contoh #3882\u2014karena tidak ada klaim/assign yang melindungi pekerjaanmu; satu-satunya PR eksternal tanpa klaim di sampel (#4925\u2192#4979) berhasil semata karena PR-nya merged sebelum ada balapan.",
+    "Jangan topik di luar repo-list: fitur aplikasi eksternal akan ditutup dan diarahkan ke proyek aplikasinya sendiri (seperti #3767 untuk Neat Download Manager), dan issue kosong langsung ditutup owner.",
+    "Bila terlanjur membuka issue padahal seharusnya PR, tutup dengan komentar eksplisit 'Closing in favour of #PR' (pola #1929/#2292), tetapi sadari PR yang dibiarkan open tidak dianggap selesai\u2014tetap perlu dimerge owner, bukan self-merge."
+  ],
+  "caveats": [
+    "Label pemula hampir tidak ada: union hanya 7, semuanya 'help wanted' (3767, 2967, 1917, 1705, 1668, 447, 1380), sehingga fallback ke 20 closed terbaru dipakai sesuai prosedur; dua di antaranya (#3767, #2967) kebetulan masuk sampel, lima lainnya tidak dibaca penuh.",
+    "label beginner-friendly dan beginner sempat 403 tiga kali berturut-turut sebelum akhirnya 0 pada retry ter-pace; hasil 0 dicatat setelah retry, bukan asumsi pertama.",
+    "Updated-desc skew: sampel didominasi issue hasil necrobump/closure massal 2026 (mis. #1288 dibuat 2023 ditutup 2026-11-27, #1698 dibuat 2025 ditutup 2026-10-08), bukan kohort pemula segar.",
+    "Penutupan tanpa PR ter-cross-reference (#1288, #3273, #2047, #1698, #3378) hanya menunjukkan event referenced oleh owner/github-actions[bot]; commit langsung oleh maintainer tidak diverifikasi per-commit, jadi tidak diklaim sebagai PR eksternal.",
+    "PR #4449 untuk #4298 hanya disebut di komentar penulis ('Added in #4449'), bukan cross-reference timeline; diverifikasi terpisah sebagai merged oleh owner dengan penulis yang sama (reporter-fix).",
+    "Status core disimpulkan secara perilaku dari login owner jaywcjlove (authorAssociation OWNER pada komentarnya dan merged_by pada semua PR merged); tidak ada panggilan endpoint collaborators.",
+    "Dua PR yang masih open (#3053, #2745) diklasifikasikan stuck-open per saat fetching; keduanya bisa saja merged setelahnya tanpa mengubah pola PR-first di sampel tertutup ini."
+  ]
+}

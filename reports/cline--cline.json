@@ -1,0 +1,105 @@
+{
+  "version": 4,
+  "repo": "cline/cline",
+  "sample_scope": "Search API per label (repo:cline/cline is:issue is:closed, updated desc, per_page 30): 'good first issue'=63, 'help wanted'=124, 'beginner-friendly'/'beginner'/'easy'/'easy pickings'/'starter'=0 returned; 'good-first-issue' and 'first-timers-only' exhausted 403 secondary-rate-limit retries (recorded 0, unreliable, lihat caveats). Union tertangkap 51 issue; diambil 20 terbaru by updated_at (2026-06-02 sampai 2026-12-08). Tanpa fallback closed-overall karena union >=8. Per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan semua PR cross-referenced di repo ini (author/merged/merged_by/title/body).",
+  "sampled_issue_numbers": [
+    4932,
+    7793,
+    4006,
+    9340,
+    9668,
+    5747,
+    939,
+    9065,
+    4868,
+    6761,
+    8336,
+    8797,
+    7876,
+    8609,
+    7744,
+    7265,
+    7635,
+    6142,
+    7351,
+    8860
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel ini bukan claim->assign->PR->merge yang rapi, melainkan claim yang sering diabaikan lalu PR ditumpuk banyak orang dan akhirnya ditutup tanpa merge. Komentar 'I'd like to work on this' berulang muncul tanpa ASSIGNED sama sekali (mis. #9668, #8797, #8860, #7351, #6142), perintah '/assign' di #7876 juga tidak menghasilkan assignment di timeline, dan satu isu bisa menarik belasan PR duplikat untuk perbaikan yang sama (#4932 ada 11 PR ter-cross-reference, #9668 ada 11, #7635 ada 7) yang hampir semuanya closed unmerged, sebagian besar ditutup massal sekitar Juli 2026. Assignment memang ada tetapi tidak konsisten dan tidak menjamin apa-apa: ClineXDiego meng-assign mehrdadbn9 di #9340 setelah ia meminta 'assign it to me? @cline', namun PR-nya #9455 ditutup unmerged dan isu ditutup not_planned oleh linear-code[bot]; Siva-Sai22 di #7793 justru di-assign setelah PR #7858 dibuka, bot menyebut PR 'ready for maintainer review', tetapi PR itu tetap closed unmerged dan isu ditutup not_planned. canvrno di #5747 bahkan meng-assign dirinya sendiri dan menyatakan akan melihat perubahan yang diperlukan, lalu berhenti tanpa PR darinya; perbaikan akhirnya datang dari PR self-merge maintainer mkondratek #14398, yang dikeluarkan dari hitungan klaim eksternal. Penutupan isu juga sering bukan resolusi: banyak isu sampel berstatus not_planned dan ditutup linear-code[bot] (termasuk #4932 pada Desember 2026 padahal beberapa PR masih open), sebagian ditutup bot stale github-actions (#9065), dan hanya sedikit yang benar-benar selesai lewat merge PR eksternal. Contoh merge eksternal yang terdokumentasi adalah #4006: char8x memposting riset akar masalah sebelum membuka PR #4164, yang kemudian di-merge oleh 0xToshii dan isu ditutup completed pada detik yang sama — tanpa assignment eksplisit di timeline. Di #9668 pemenangnya justru silent winner coby-mckinney (#12878 merged oleh maxpaulus43) setelah belasan PR lain dan beberapa klaim tanpa assignment gagal; pola serupa ada di #939 di mana PR octohedron #1464 merged tetapi isu ditutup sebagai konsolidasi ke #4362, bukan sebagai klaim yang di-assign.",
+  "how_take": {
+    "claim": "Claim informal lewat komentar 'I'd like to work on this issue' / 'I'd like to pick this up' adalah pola yang paling sering terlihat, tetapi di sampel ini mayoritas tidak dibalas dan tidak memicu assignment: hamdaazeemm dan rishabhsharmaa di #9668, neelamber-mishra di #8797, Br1an67 di #8860/#7351/#6142, AniketR10 memakai '/assign' di #7876. Tidak ada bukti bot assign yang bekerja; yang terbukti mengklaim secara efektif adalah komentar riset spesifik (char8x di #4006 memetakan fungsi penyebab sebelum PR). Reporter-fix juga nyata: svajiraya (#7635) menawarkan diri dan membuka PR #7779 atas isunya sendiri, tetapi PR itu closed unmerged.",
+    "assign": "Assignment bersifat manual, sporadis, dan tidak stabil sebagai gerbang. Contoh positifnya ClineXDiego meng-assign mehrdadbn9 di #9340 (dan menyarankan draft PR), dan juanpflores meng-assign Siva-Sai22 di #7793 — tetapi yang kedua terjadi SETELAH PR dibuka. canvrno meng-assign dirinya sendiri di #5747 lalu stall. Tidak ada deadline/unassign yang terlihat di timeline sampel; assignee bisa tetap tercatat (#9340, #7793) sementara PR dan isu sama-sama mati. Jadi assign di repo ini bukan janji review/merge.",
+    "pr": "PR bersifat race terbuka tanpa reservasi isu: banyak PR duplikat untuk satu isu (#4932, #9668, #7635, #5747 oleh YuriNachos tiga kali) dan hampir semua closed unmerged, dengan gelombang penutupan massal sekitar 22-31 Juli 2026. PR yang terlalu sempit dibanding permintaan ditinggalkan (mehrdadbn9 #9455 hanya GLM dibanding permintaan vision umum di #9340), PR dengan perubahan tak terkait gagal ikut (YuriNachos berulang kali menyatakan PR sebelumnya memasukkan perubahan tak terkait yang menyebabkan kegagalan test JetBrains). Merge eksternal yang bersih dalam sampel langka: char8x #4164 untuk #4006; pemenang merge lain adalah silent winner (coby-mckinney #12878) atau self-merge core yang dikeluarkan dari analisis (dominiccooney #12546 untuk #7635, mkondratek #14398 untuk #5747, saoudrizwan #8527/#8837 di sekitar #939).",
+    "close": "Close sering berarti ditutup administratif, bukan selesai. Penutup terbanyak adalah linear-code[bot] dengan state_reason not_planned (mis. #4932, #8797, #9340, #7351, #6142, #6761) — beberapa ditutup saat PR terkait masih open. github-actions[bot] menutup #9065 lewat alur stale 60+14 hari. Sebaliknya close yang berarti resolved biasanya terjadi bersamaan dengan merge: PR #4164 merged oleh 0xToshii dan #4006 closed(completed) pada detik yang sama; PR #12878 merged oleh maxpaulus43 dan #9668 closed(completed). Isu #939 ditutup completed oleh celestial-vault sebagai konsolidasi ke #4362, bukan karena PR klaimnya sendiri."
+  },
+  "successful_claims": [
+    {
+      "author_login": "char8x",
+      "quote": "I've done some research on the code, and the problem seems to be here.",
+      "issue_number": 4006,
+      "issue_url": "https://github.com/cline/cline/issues/4006",
+      "pr_number": 4164,
+      "pr_url": "https://github.com/cline/cline/pull/4164"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "mehrdadbn9",
+      "quote": "Hi, I'd like to work on this issue. Could you please assign it to me? @cline",
+      "issue_number": 9340,
+      "issue_url": "https://github.com/cline/cline/issues/9340",
+      "outcome": "Di-assign oleh ClineXDiego dan membuka PR #9455, tetapi PR hanya mendukung GLM (lebih sempit dari permintaan vision umum), closed unmerged; isu ditutup not_planned oleh linear-code[bot]. Assignment tidak menyelamatkan PR."
+    },
+    {
+      "author_login": "Siva-Sai22",
+      "quote": "I’ve resolved the issue, tested it, and opened a PR.",
+      "issue_number": 7793,
+      "issue_url": "https://github.com/cline/cline/issues/7793",
+      "outcome": "PR #7858 dibuka tanpa klaim/assignment sebelumnya, lalu di-assign juanpflores; bot menyebut ready for review, tetapi PR closed unmerged (mass-close Juli 2026) dan isu ditutup not_planned oleh linear-code[bot]."
+    },
+    {
+      "author_login": "Br1an67",
+      "quote": "I'd like to work on this.",
+      "issue_number": 8860,
+      "issue_url": "https://github.com/cline/cline/issues/8860",
+      "outcome": "Tanpa assignment; PR #9617 closed unmerged dan isu ditutup not_planned oleh linear-code[bot]. Pola klaim+PR yang sama dari Br1an67 juga gagal di #7351 (PR #9615) dan #6142 (PR #9610)."
+    },
+    {
+      "author_login": "hamdaazeemm",
+      "quote": "Hi! I'd like to work on this issue. Is it still available?",
+      "issue_number": 9668,
+      "issue_url": "https://github.com/cline/cline/issues/9668",
+      "outcome": "Bertanya apakah isu masih tersedia; tidak ada assignment dan tidak ada PR darinya. Isu diselesaikan silent winner coby-mckinney lewat PR #12878 (merged maxpaulus43) setelah ~11 PR lain closed unmerged."
+    },
+    {
+      "author_login": "minh2416294",
+      "quote": "i'd like to pick this up.",
+      "issue_number": 4932,
+      "issue_url": "https://github.com/cline/cline/issues/4932",
+      "outcome": "Mengambil isu dengan rencana radiogroup spesifik dan membuka PR #12221; PR tetap open/unmerged dan isu ditutup not_planned oleh linear-code[bot] pada 2026-12-08 di tengah belasan PR duplikat yang juga tidak merged."
+    },
+    {
+      "author_login": "svajiraya",
+      "quote": "I'm happy to take this on and raise a PR for the same.",
+      "issue_number": 7635,
+      "issue_url": "https://github.com/cline/cline/issues/7635",
+      "outcome": "Reporter-fix: reporter menawarkan diri dan membuka PR #7779 atas isunya sendiri; PR closed unmerged. Perbaikan akhirnya masuk lewat PR self-merge dominiccooney #12546 (author=merged_by, dikeluarkan sebagai core self-merge)."
+    }
+  ],
+  "steps": [
+    "Jangan berhenti di komentar 'I'd like to work on this': di sampel komentar semacam itu paling sering tidak menghasilkan assignment maupun PR yang merged. Sertakan riset akar masalah yang spesifik (file/fungsi penyebab, seperti char8x di #4006) sebelum atau saat membuka PR.",
+    "Sebelum membuka PR, periksa timeline dan PR yang sudah ter-cross-reference: #4932, #9668, dan #7635 masing-masing menarik 7-11 PR duplikat yang hampir semuanya mati. Lebih baik berkomentar di PR/isu yang ada atau sebutkan dengan jelas apa beda pendekatanmu daripada menumpuk PR baru yang sama.",
+    "Jika butuh assignment, minta secara eksplisit ke maintainer yang aktif di isu itu (pola yang berhasil di #9340: mehrdadbn9 menyapa @cline lalu di-assign ClineXDiego) — tetapi perlakukan assignment sebagai bukan jaminan: ia tetap bisa stall seperti #9340 dan #7793, jadi kirimkan draft PR yang bisa di-review sedini mungkin.",
+    "Jaga PR tetap fokus pada satu isu dengan 'Fixes #N' dan tanpa perubahan tak terkait: beberapa kegagalan berulang (YuriNachos di #5747/#7635) secara eksplisit disebabkan perubahan di luar isu yang memicu kegagalan test plugin lain.",
+    "Ping reviewer secara aktif setelah PR dibuka (Siva-Sai22 memeriksa status di #7793 dan bot menandainya ready, tetapi tetap tidak berubah nasibnya) dan antisipasi penutupan massal: PR yang dibiarkan tanpa review berbulan-bulan di sampel ini ditutup unmerged serentak sekitar Juli 2026, dan isu bisa ditutup not_planned oleh linear-code[bot] meski PR masih open.",
+    "Bedakan label dari janji: label 'Good First Issue'/'Help Wanted' di banyak isu sampel dipasang retroaktif oleh github-actions[bot] pada 21-22 Desember 2025 (sering berminggu-minggu setelah isu/PR dibuat) dan label 'Bot Responded' menandai analisis bot, bukan penerimaan maintainer. Cek siapa yang menempelkan label di timeline dan komentar manusia terakhir sebelum mengerjakan."
+  ],
+  "caveats": [
+    "Label 'good-first-issue' dan 'first-timers-only' menghabiskan retry 403 (secondary rate limit token bersama) sehingga count 0 untuk dua label itu tidak terverifikasi; label lain yang kembali 0 adalah 'beginner-friendly','beginner','easy','easy pickings','starter'. Sampel tetap >=8 dari 'good first issue' (63) dan 'help wanted' (124), jadi tidak ada fallback.",
+    "Skew waktu: ordering updated desc (2026-06..2026-12, termasuk bump bot dan komentar susulan bertahun-tahun kemudian, mis. #4006 dan #939) membuat sampel bukan kohort newcomer segar; gelombang mass-close PR Juli 2026 dan mass-labeling 21-22 Des 2025 mendistorsi hubungan label->klaim.",
+    "Banyak isu 'closed' di sampel beralasan not_planned/completed administratif via linear-code[bot] atau stale bot, bukan resolved; klasifikasi keberhasilan hanya memakai PR merged oleh bukan-author dengan klaim/riset pendahulu yang terbaca di thread.",
+    "Core self-merges dikeluarkan: dominiccooney #12546 (merged_by=author), mkondratek #14398 (merged_by=author), saoudrizwan #8527/#8837 pada #939; status core selain itu disimpulkan perilaku (merger/pelabel/assigner berulang + author_association), bukan dari collaborators endpoint.",
+    "Cross-repo PR number collisions dari timeline (mis. PR #3 dan #15 di thread #5747/#9065 yang bukan PR cline/cline) dikeluarkan sebagai bukti; hanya PR dengan html_url di cline/cline yang dinilai.",
+    "Satu-satunya successful_claim yang dicatat (char8x/#4006) tidak memiliki komentar 'assign me' eksplisit maupun timeline ASSIGNED — ia masuk karena komentar risetnya mendahului PR #4164 yang merged oleh pihak lain; silent winners tanpa komentar pendahulu (coby-mckinney #12878, octohedron #1464) dicatat di naratif, bukan sebagai klaim sukses."
+  ]
+}

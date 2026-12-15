@@ -1,0 +1,81 @@
+{
+  "version": 4,
+  "repo": "openbq-org/OpenBB",
+  "sample_scope": "Per-label Search API (repo:openbq-org/OpenBB is:issue is:closed, updated desc, pace 2.2s, retry 403 dengan backoff): 'good first issue'=20, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=6; union=26, tanpa fallback, diambil 20 newest by updated_at. Isi sampel #7042, #5466, #3708, #2299, #4457, #3865, #3510, #3707, #3387, #3391, #3418, #3415, #3235, #3084, #3085, #3169, #3181, #3123, #3168, #3086 (dibuat 2022-10-26 s.d. 2025-02-25, ditutup 2022-10-28 s.d. 2025-03-14). Per issue dibaca semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail semua PR cross-referenced.",
+  "sampled_issue_numbers": [
+    7042,
+    5466,
+    3708,
+    2299,
+    4457,
+    3865,
+    3510,
+    3707,
+    3387,
+    3391,
+    3418,
+    3415,
+    3235,
+    3084,
+    3085,
+    3169,
+    3181,
+    3123,
+    3168,
+    3086
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan dalam sampel berlabel ini bukan klaim-assign-PR yang bersih, melainkan assignment manual yang tidak stabil dan kemenangan diam-diam tanpa klaim. Klaim verbal eksplisit dari pendatang baru yang berasosiasi NONE justru gagal: PedroMirao meminta assign pada #3510 lalu dicabut setelah sekitar dua minggu dan diambil alih jmaslek; deepgohil meminta mengambil #3707 dan di-assign deeleeramone, tetapi PR yang merged justru milik skhan877 tanpa klaim; obydog002 pada #3235 di-assign setelah komentar singkat, PR-nya merged tetapi hanya memperbaiki separuh equity, issue dibuka kembali, ia di-unassign, dan colin99d menyelesaikan forex dengan PR self-merge. Di sisi lain, banyak PR merged berasal dari kontributor berlabel CONTRIBUTOR yang self-assign di timeline tanpa komentar klaim sama sekali (misalnya colin99d tiga issue lewat PR #3423, andrewkenreich lewat PR #3220, simmonsj330 sebagai reporter-fix), atau dari silent PR winner seperti Bonganibendi (#3865), skhan877 (#3707), dan Ph0tonic (#3086). Core self-merge juga berulang: jmaslek pada #4457/#3510, hjoaquim pada #3084/#3085, dan colin99d pada penyelesaian #3235, sehingga rantai itu dikeluarkan dari klaim sukses eksternal. Sampel terbaru, #7042 (2025), tidak memiliki assignment sama sekali: deeleeramone berasosiasi COLLABORATOR mendiagnosis bersama reporter, baru menambahkan label 'help wanted' pada 2025-03-07, lalu PR #7058 miliknya di-merge piiq. Empat issue 'help wanted' teratas (#5466, #3708, #2299, dan sebagian pola penutupannya) ditutup jmaslek pada menit yang sama 2024-05-30 tanpa PR penyelesaian, sehingga 'closed' pada sampel lama tidak selalu berarti resolved oleh pendatang baru.",
+  "how_take": {
+    "claim": "Klaim verbal terjadi sebagai komentar pendek yang men-tag maintainer, bukan perintah bot yang terbukti dalam sampel: PedroMirao menulis 'pls assign it to me! :)' pada #3510 dan deepgohil meminta mengambil #3707 sambil meminta panduan deeleeramone. Namun klaim verbal bukan gerbang yang menentukan, karena beberapa PR merged datang dari orang yang tidak pernah berkomentar klaim di issue (Bonganibendi pada #3865, skhan877 pada #3707, Ph0tonic pada #3086, colin99d/andrewkenreich yang self-assign lewat timeline).",
+    "assign": "Assignment dilakukan manual oleh manusia atau self-assign melalui timeline; tidak ada bukti pola '/assign' bot dalam sampel. deeleeramone meng-assign deepgohil (#3707) sehari setelah ia meminta, hjoaquim meng-assign PedroMirao (#3510), deeleeramone meng-assign obydog002 (#3235), sedangkan colin99d, andrewkenreich, simmonsj330, dan IgorWounds tercatat assigned oleh diri sendiri. Assignment tidak stabil: PedroMirao di-unassign jmaslek pada 2022-12-06 lalu jmaslek mengambil alih, dan obydog002 di-unassign colin99d setelah PR parsialnya membuka kembali #3235. Pada #7042 tidak ada assignment sama sekali meski berlabel 'help wanted'.",
+    "pr": "PR yang benar-benar merged adalah gerbang utama, sering diajukan tanpa klaim dan sering membundel banyak issue dalam satu PR dengan baris 'Fixes #...' (colin99d PR #3423 untuk #3387/#3391/#3418, andrewkenreich PR #3220 untuk antara lain #3169/#3181, simmonsj330 PR #3228 untuk #3168). Kegagalan tipikalnya adalah PR parsial (obydog002 PR #3303 pada #3235 hanya equity, forex tersisa) dan pengambilalihan core; PR self-merge core seperti jmaslek #4524/#3723, hjoaquim #3144, dan colin99d #3351 dikeluarkan sebagai bukti klaim eksternal. Reporter-fix juga nyata: simmonsj330 melaporkan sekaligus memperbaiki #3415 dan #3168, hjoaquim melaporkan sekaligus memperbaiki #3084/#3085.",
+    "close": "Issue umumnya ditutup oleh maintainer yang me-merge atau mengambil alih, sering pada detik yang sama dengan merge (misalnya jmaslek menutup #3865/#4457 dan banyak issue bundel 2022-11-22), bukan oleh pengklaim. Penutupan tidak selalu berarti penyelesaian pendatang baru: #3510 ditutup jmaslek setelah PR self-merge miliknya, #3235 ditutup colin99d setelah PR self-merge miliknya, dan #5466/#3708/#2299 ditutup jmaslek pada 2024-05-30 tanpa PR cross-reference penyelesaian. Pada #7042, piiq me-merge PR deeleeramone dan issue tertutup pada saat yang sama."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "PedroMirao",
+      "quote": "pls assign it to me! :)",
+      "issue_number": 3510,
+      "issue_url": "https://github.com/openbq-org/OpenBB/issues/3510",
+      "outcome": "Di-assign hjoaquim pada 2022-11-22, lalu di-unassign jmaslek pada 2022-12-06; jmaslek mengambil alih dan menyelesaikan lewat PR #3723 miliknya sendiri yang di-merge sendiri (core self-merge, dikeluarkan dari sukses eksternal)."
+    },
+    {
+      "author_login": "deepgohil",
+      "quote": "@deeleeramone I would like to take this up. As this will be my first contribution to this repo. if you can guide me it will be very helpful",
+      "issue_number": 3707,
+      "issue_url": "https://github.com/openbq-org/OpenBB/issues/3707",
+      "outcome": "Di-assign deeleeramone pada 2022-12-06, tetapi PR yang merged adalah PR #3753 milik skhan877 (silent PR winner tanpa klaim di issue); deepgohil tidak menjadi penulis PR penyelesaian."
+    },
+    {
+      "author_login": "obydog002",
+      "quote": "Ill look into this!",
+      "issue_number": 3235,
+      "issue_url": "https://github.com/openbq-org/OpenBB/issues/3235",
+      "outcome": "Di-assign deeleeramone dan PR #3303 miliknya merged oleh colin99d, tetapi hanya menyelesaikan laporan equity; issue dibuka kembali karena error forex tersisa, obydog002 di-unassign, dan colin99d menyelesaikan sisanya lewat PR #3351 self-merge."
+    },
+    {
+      "author_login": "qmarsun",
+      "quote": "Is that one to change \"Last Price\" to \"Previous Close\"",
+      "issue_number": 3865,
+      "issue_url": "https://github.com/openbq-org/OpenBB/issues/3865",
+      "outcome": "Bertanya apakah itulah baris yang diubah lalu mengeluh tidak melihat perubahan lokal dan meminta langkah pengujian; tidak ada PR dari qmarsun, dan PR #3949 milik Bonganibendi yang merged oleh jmaslek menyelesaikan issue."
+    }
+  ],
+  "steps": [
+    "Tulis klaim singkat yang jelas di thread issue dengan men-tag maintainer yang memberi label (pola deepgohil men-tag deeleeramone pada #3707), tetapi jangan menganggap komentar atau assignment sebagai jaminan: dalam sampel, assignee yang lambat digantikan silent PR winner dan pengklaim yang lambat di-unassign.",
+    "Kirim PR yang terhubung eksplisit dengan 'Fixes #<nomor>' secepat mungkin setelah klaim; beberapa penyelesaian nyata dalam sampel masuk tanpa klaim verbal sama sekali (Ph0tonic #3086, Bonganibendi #3865, skhan877 #3707), jadi PR yang merged, bukan assignment, adalah bukti yang menentukan.",
+    "Periksa apakah satu issue memuat dua sub-error yang terpisah sebelum menutup fokus pada separuh pertama; pada #3235 PR equity milik obydog002 merged tetapi issue dibuka kembali karena error forex yang masih tersisa, dan ia akhirnya di-unassign.",
+    "Jangan menindaklanjuti label 'help wanted'/'good first issue' historis tanpa revalidasi maintainer: #5466, #3708, dan #2299 ditutup tanpa PR pada 2024-05-30 oleh jmaslek, dan pada #7042 label 'help wanted' baru ditambahkan deeleeramone setelah investigasi berjalan, sesaat sebelum ia sendiri membuka PR penyelesaian.",
+    "Harapkan maintainer me-merge dan menutup pada saat yang sama (sering detik yang sama), dan jangan mengandalkan self-assign sebagai perlindungan; colin99d, andrewkenreich, dan simmonsj330 berulang kali self-assign lalu membundel beberapa issue 'good first issue' dalam satu PR."
+  ],
+  "caveats": [
+    "Sampel sangat miring ke era OpenBBTerminal 2022-2023 karena hanya ada 20 issue closed berlabel 'good first issue' di seluruh repo; hanya #7042 yang berasal dari 2025, sehingga confidence rendah dan pola assignment saat ini tidak terwakili dengan baik.",
+    "Urutan updated desc juga menarik empat issue 'help wanted' lama (#5466, #3708, #2299, #7042) yang ditutup dalam gelombang yang sama pada 2024-05-30 oleh jmaslek tanpa PR penyelesaian; ketiganya bukan bukti jalur pendatang baru yang berhasil.",
+    "Label timing pada #7042 menunjukkan 'help wanted' ditambahkan deeleeramone pada 2025-03-07, jauh setelah issue dibuat dan investigasi dimulai, beberapa hari sebelum PR core-nya merged; label pada sampel lama diperlakukan sebagai konteks, bukan bukti kohort pemula yang aktif.",
+    "Beberapa label lain sempat terkena secondary rate limit 403 selama pencarian dan hanya menjadi 0 setelah retry dengan backoff; jumlah nol untuk label varian selain 'good first issue' dan 'help wanted' sesuai daftar label repo, tetapi tetap dicatat sebagai pencarian yang sempat ter-rate-limit.",
+    "Status core disimpulkan dari author_association komentar/PR (deeleeramone COLLABORATOR) dan pola perilaku berulang (jmaslek, hjoaquim, colin99d sebagai assigner/merger/self-merger), bukan dari daftar kolaborator terpisah; banyak pemenang silent berasosiasi CONTRIBUTOR, bukan pendatang baru berasosiasi NONE.",
+    "Tidak ada successful_claims eksternal yang dapat diverifikasi dengan kutipan klaim verbatim, PR milik pengklaim sendiri yang merged penuh, dan bukan core self-merge dalam sampel ini; daftar kosong adalah hasil evidensial, bukan galat pengisian, dan silent PR winner dicatat di narasi serta how_take."
+  ]
+}

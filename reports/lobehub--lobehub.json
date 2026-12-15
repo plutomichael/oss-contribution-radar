@@ -1,0 +1,54 @@
+{
+  "version": 4,
+  "repo": "lobehub/lobehub",
+  "sample_scope": "Search API per label is:issue is:closed repo:lobehub/lobehub sort updated desc, pace 2.2s retry 403: 'good first issue'=0, 'good-first-issue'=8, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0 (after 5x 403 retries), 'starter'=0, 'help wanted'=0. Union dedup=8 (>=8, no fallback to closed-overall). Sampled all 8 newest by updated_at, updated 2026-03-14 to 2026-08-10: 16486,16482,16443,14917,9933,11964,14363,10580. Per issue read all comments, ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED timeline, assignees, and every cross-referenced in-repo PR (author, merged/merged_by, state, body).",
+  "sampled_issue_numbers": [
+    16486,
+    16482,
+    16443,
+    14917,
+    9933,
+    11964,
+    14363,
+    10580
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel 8 issue berlabel good-first-issue adalah PR-first tanpa klaim terikat-assign: tidak ada satu pun klaim eksternal di komentar yang diikuti ASSIGNED kepada pengklaim, lalu PR miliknya sendiri yang ter-merge. Komentar klaim yang eksplisit justru menggantung: Nainsi-6 di #11964 mengusulkan rencana MCP prompts/list dan prompts/get, maintainer arvinxx hanya menjawab '@Nainsi-6 PR welcome' tanpa assignment dan tanpa PR berikutnya, lalu issue ditutup not_planned dengan label Inactive; repairman29 di #9933 menulis ketertarikan via Echeo pada Januari 2026, tidak pernah di-assign (yang di-assign arvinxx pada 5 Maret 2026 adalah AmAzing129, tanpa PR atau komentar darinya), dan issue ditutup not_planned pada sweep Inactive 19 Mei 2026. Sebaliknya, PR eksternal yang ter-merge bersifat silent, tanpa komentar klaim di issue: algojogacor menutup PR pertamanya #14981 tanpa merge lalu PR keduanya #15008 ter-merge oleh Innei untuk #14917, dan ahfoysal hanya menyumbang PR parsial #16772 untuk #16482 yang ter-merge oleh AmAzing129 sebelum AmAzing129 sendiri men-merge PR #17206 miliknya dan menutup issue (core self-merge, dikeluarkan dari klaim sukses). #16443 diselesaikan core Innei lewat self-merge #16448 pada hari yang sama. Banyak PR eksternal macet dan ditutup tanpa merge: Max-Reisinger dua kali pada #16486 (lalu tjx666 menutup issue not_planned karena listener melekat pada objek short-lived yang bisa di-GC), James-4u sebagai reporter sekaligus penulis enam PR Hindi #9934-#9939 pada #9933, LuisSambrano dua PR Discord pada #10580 yang diakui sendiri premisnya keliru setelah tjx666 memeriksa link itu masih berlaku, LuisSambrano #12633 pada #9933, dan vulkanCommand #14380 pada #14363. Jadi gerbangnya bukan assignment, melainkan kelayakan PR pertama yang bersih dan premis yang benar menurut pemeriksaan maintainer terhadap branch canary/URL aktual, ditambah risiko sweep Inactive not_planned dan penguncian bot github-actions 7 hari setelah tutup.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang mengikat di sampel. Orang berkomentar minat (#11964 Nainsi-6, #9933 repairman29), tetapi balasan maintainer berupa undangan PR ('@Nainsi-6 PR welcome', '@LuisSambrano PR Welcome too' oleh arvinxx), bukan reservasi. Sebagian besar kontributor langsung membuka PR tanpa komentar klaim sama sekali (algojogacor, ahfoysal, Max-Reisinger), sehingga klaim verbal tidak terlihat menentukan siapa yang menang.",
+    "assign": "Assignment nyaris tidak dipakai untuk pendatang baru. Di 8 issue hanya ada satu ASSIGNED di timeline: arvinxx meng-assign AmAzing129 pada #9933, yang tidak menghasilkan PR/komentar dan issue akhirnya ditutup not_planned. Tidak ada bot /assign, tenggat, atau unassign-to-claimant dalam sampel; assignee akhir hampir semua kosong kecuali #9933.",
+    "pr": "PR-first dan first-mergeable yang lolos review maintainer. Pola sukses silent: algojogacor #14981 ditutup tanpa merge, lalu #15008 dengan penjelasan root-cause rinci di-merge Innei; ahfoysal #16772 'Part of #16482' di-merge AmAzing129. Kegagalan umum adalah PR ditutup tanpa merge berulang (Max-Reisinger #16572/#16573, enam PR James-4u pada #9933, dua PR LuisSambrano pada #10580, vulkanCommand #14380), atau premis issue gugur saat diverifikasi maintainer. Reporter-fix dicatat: James-4u reporter #9933 juga penulis PR-nya dan semuanya gagal merge.",
+    "close": "Penutupan bermacam-macam dan tidak selalu berarti resolved. Merge oleh maintainer/core menutup seketika (#14917 oleh Innei, #16443 oleh Innei, #16482 oleh AmAzing129). Sisanya not_planned: penjelasan maintainer tjx666 pada #16486, sweep klaster 19 Mei 2026 untuk issue berlabel Inactive (#9933, #11964, #14363), dan #10580 completed oleh arvinxx meski tanpa PR merge karena link terbukti tidak kedaluwarsa. github-actions[bot] kemudian mengunci issue 7 hari setelah tutup di hampir semua sampel."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "Nainsi-6",
+      "quote": "I’d like to work on this feature. I’m planning to start by wiring up the MCP prompt retrieval and execution layer (`prompts/list` and `prompts/get`",
+      "issue_number": 11964,
+      "issue_url": "https://github.com/lobehub/lobehub/issues/11964",
+      "outcome": "Claim comment Jan 2026; arvinxx membalas PR welcome tanpa assignment, tidak ada PR dari Nainsi-6, issue ditutup not_planned (Inactive) 2026-05-19 dan dikunci bot."
+    },
+    {
+      "author_login": "repairman29",
+      "quote": "Hi! I'm interested in contributing to this. Let me know if you'd like to discuss the implementation approach.",
+      "issue_number": 9933,
+      "issue_url": "https://github.com/lobehub/lobehub/issues/9933",
+      "outcome": "Claim via Echeo Jan 2026; tidak di-assign (arvinxx meng-assign AmAzing129 pada Mar 2026 yang tidak menghasilkan PR), tidak ada PR dari repairman29, issue ditutup not_planned (Inactive) 2026-05-19."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: tulis rencana singkat di issue bila perlu, lalu langsung buka PR dengan template repo dan 'Fixes #<issue>' (pola algojogacor #15008 dan AmAzing129 #17206); balasan maintainer yang lazim adalah 'PR welcome', bukan assign.",
+    "Verifikasi premis terhadap branch canary dan perilaku aktual sebelum membuka PR: tjx666 menutup #16486 sebagai not_planned karena listener berada pada objek short-lived yang ter-GC, dan memeriksa link Discord pada #10580 yang menyebabkan dua PR LuisSambrano ditutup pemiliknya sendiri.",
+    "Kirim satu PR fokus yang lengkap (root cause, file terkait, hasil bun run check/type-check atau pengujian yang disebut di #14981/#17206); bila PR pertama ditutup tanpa merge, resubmit bersih seperti algojogacor (#14981 ke #15008) alih-alih mengirim ulang PR identik seperti Max-Reisinger (#16572/#16573).",
+    "Untuk pekerjaan besar seperti lokalisasi, jangan pecah menjadi enam PR sekaligus tanpa kesepakatan ruang lingkup di issue: enam PR Hindi James-4u (#9934-#9939) dan PR susulan LuisSambrano #12633 pada #9933 semuanya ditutup tanpa merge.",
+    "Bertindak cepat setelah klaim: issue good-first-issue berlabel Inactive ditutup massal not_planned (klaster 19 Mei 2026 pada #9933/#11964/#14363) dan bot mengunci issue 7 hari pasca-tutup, jadi keterlambatan berisiko kehilangan issue walau sudah berkomentar minat."
+  ],
+  "caveats": [
+    "Sampel kecil (8) dan sempit secara label: seluruh union berasal dari 'good-first-issue' (8); label 'first-timers-only' sempat 403 lima kali sebelum kembali 0, label lain 0, jadi tidak ada jalur beginner lain yang terwakili.",
+    "Ordering updated desc terdistorsi kunci bot github-actions 7 hari pasca-tutup dan sweep Inactive; tanggal updated bukan tanggal penyelesaian bermakna, dan tiga issue adalah issue lama berlabel Inactive dari 2025-2026.",
+    "Tidak ada successful_claims eksternal yang memenuhi rantai klaim-komentar ke PR-merge sendiri: merger eksternal yang ada bersifat silent PR (algojogacor, ahfoysal) sehingga dicatat di narrative, bukan sebagai klaim; #16482 juga mengandung core self-merge AmAzing129 (author==merged_by pada #17206) yang dikeluarkan, dengan status core AmAzing129 disimpulkan dari perilakunya me-merge PR orang lain.",
+    "Aktor event CLOSED untuk klaster Inactive 19 Mei 2026 (#9933, #11964, #14363) tidak muncul di timeline yang terambil; klasifikasi sweep didasarkan pada waktu tutup yang berdekatan, label Inactive, dan state_reason not_planned.",
+    "Cross-reference ke issue #14918 pada timeline #14917 (duplikat dari penutup reporter) bukan PR dan tidak dihitung sebagai bukti klaim."
+  ]
+}

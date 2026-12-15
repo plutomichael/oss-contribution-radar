@@ -1,0 +1,62 @@
+{
+  "version": 4,
+  "repo": "Egonex-AI/Understand-Anything",
+  "sample_scope": "Search API per label (is:issue is:closed, updated desc, paced 2.2s, 403 retry): good first issue 0, good-first-issue 0, beginner-friendly 0, beginner 0 (after retry), easy 0, easy pickings 0, first-timers-only 0, starter 0, help wanted 1 (#14). Labelled union = 1 (<8), so fallback to newest 20 closed overall (152 closed total at sampling). Sampled by updated_at desc: [562,644,803,815,812,813,602,806,755,727,700,646,647,680,622,611,590,667,663,591]; closed 2026-08-11..2026-12-12. Per issue read all comments, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, and every cross-referenced PR in this repo (author, merged, merged_by, body).",
+  "confidence": "low",
+  "sampled_issue_numbers": [562, 644, 803, 815, 812, 813, 602, 806, 755, 727, 700, 646, 647, 680, 622, 611, 590, 667, 663, 591],
+  "narrative": "Pola dominan di sampel fallback ini adalah PR-first tanpa klaim dan tanpa assignment: dari 20 issue tertutup, hanya satu komentar klaim eksternal yang diikuti PR sendiri yang digabung (adarshpatil-07 pada #755, PR #756), itu pun tanpa assignment. Mayoritas issue tidak memiliki komentar sama sekali; kontributor eksternal langsung membuka PR yang ter-cross-reference (mis. mathias82 #843 untuk #562, AyhamJo7 #817 untuk #815 dan #807 untuk #806, ZHCHJ888 #689 untuk #646, drakeo338 #728 untuk #727), dan PR tersebut digabung oleh Lum1104 (COLLABORATOR/core) yang juga menutup issue pada detik yang sama. Assignment hanya muncul untuk pekerjaan core: Lum1104 menugaskan dirinya sendiri (dan Copilot pada #812) lalu mem-gabung PR-nya sendiri (#814, #683, #682 untuk #590/#611/#622), yang dikeluarkan dari klaim eksternal. Jalur tanpa klaim ini bukan jaminan: PR xiehuanyi #713 untuk #644 dan #714 untuk #602 ditutup tanpa merge dan (untuk #644) digantikan PR mathias82 #838; PR lanjutan viktorianer #699 terkait #646 masih open setelah issue-nya ditutup oleh #689. Beberapa issue ditutup oleh reporter sendiri tanpa PR di timeline (#803, #813, #602, #663 not_planned), sehingga 'closed' tidak selalu berarti terselesaikan oleh PR eksternal. Satu-satunya undangan maintainer bersifat informal dan tidak berujung assignment: Lum1104 menulis '@gruming Hi, do you want to handle this issue?' pada #644 tanpa respons teramati, dan 'Feel free to open a PR~' kepada reporter #591, yang PR-nya kemudian dibuat orang lain (Lixxx1 #637).",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim formal yang teramati: tidak ada bot /assign, label claim, atau assignment untuk kontributor eksternal. Satu-satunya klaim eksternal adalah komentar sukarela adarshpatil-07 pada #755 ('Hi! I'd like to work on this issue...'), dibalas reporter 'would be nice', bukan maintainer. Kontributor lain (mathias82, AyhamJo7, ZHCHJ888, drakeo338) membuka PR tanpa komentar klaim sama sekali, jadi mereka dicatat sebagai silent PR winner, bukan successful claim.",
+    "assign": "Assignment praktis hanya untuk core: Lum1104 menugaskan dirinya sendiri pada #680/#611/#590/#812 (pada #812 juga Copilot) dan mengerjakan PR-nya sendiri. Untuk eksternal tidak ada assignment, deadline, atau unassign yang teramati. Undangan maintainer bersifat informal ('@gruming Hi, do you want to handle this issue?' pada #644; 'Feel free to open a PR~' pada #591) tanpa assignment lanjutan.",
+    "pr": "PR adalah gerbang sesungguhnya dan sifatnya race pertamam yang digabung: PR eksternal yang ter-cross-reference langsung dinilai dan digabung Lum1104 (mis. #843, #817, #807, #756, #689), kecuali #728 yang digabung COLLABORATOR lain (ZebangCheng) yang PR duplikatnya sendiri #736 ditutup tanpa merge. Kegagalan nyata berupa PR ditutup tanpa merge dan digantikan PR lain: xiehuanyi #713 digantikan mathias82 #838 pada #644, xiehuanyi #714 tidak digabung pada #602, dan viktorianer #699 (lanjutan #646) masih open. PR core self-merge (Lum1104 #683/#682/#814/#702) dikeluarkan dari bukti klaim eksternal.",
+    "close": "Penutupan umumnya dilakukan Lum1104 pada detik yang sama dengan merge PR eksternal (#843/#562, #817/#815, #807/#806, #756/#755, #689/#646), sehingga close = resolved hanya bila ada PR merged yang ter-cross-reference. Pengecualian: reporter menutup sendiri tanpa PR merged di timeline (#803 oleh joca-bt, #813 oleh blacktoast, #602 oleh SunnyWenwen, #663 oleh reporter sebagai not_planned), dan closer PR728 adalah ZebangCheng. Tidak ada bot stale yang teramati di sampel ini."
+  },
+  "successful_claims": [
+    {
+      "author_login": "adarshpatil-07",
+      "quote": "Hi! I'd like to work on this issue. I can update the README with the corrected VS Code + GitHub Copilot installation instructions",
+      "issue_number": 755,
+      "issue_url": "https://github.com/Egonex-AI/Understand-Anything/issues/755",
+      "pr_number": 756,
+      "pr_url": "https://github.com/Egonex-AI/Understand-Anything/pull/756"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "xiehuanyi",
+      "quote": "Discover screens, component sets, and components nested inside page-level Figma GROUPs by traversing them with the existing SECTION handling.",
+      "issue_number": 644,
+      "issue_url": "https://github.com/Egonex-AI/Understand-Anything/issues/644",
+      "outcome": "Bukan klaim komentar di issue (kutipan dari body PR #713): PR #713 ditutup tanpa merge (stuck/superseded) dan issue diselesaikan kemudian oleh PR mathias82 #838 yang digabung Lum1104. Undangan Lum1104 '@gruming Hi, do you want to handle this issue?' tidak menghasilkan PR dari gruming."
+    },
+    {
+      "author_login": "xiehuanyi",
+      "quote": "Load JPA entity relationship rules for EclipseLink, Hibernate, and standalone Jakarta/Java Persistence projects without requiring Spring.",
+      "issue_number": 602,
+      "issue_url": "https://github.com/Egonex-AI/Understand-Anything/issues/602",
+      "outcome": "Bukan klaim komentar di issue (kutipan dari body PR #714): PR #714 ditutup tanpa merge dan tidak ada PR merged ter-cross-reference di timeline; issue kemudian ditutup oleh reporter SunnyWenwen sendiri."
+    },
+    {
+      "author_login": "viktorianer",
+      "quote": "Since #689 the `tested_by` linker classifies Ruby test files, but `production_candidates()` has no Ruby branch.",
+      "issue_number": 646,
+      "issue_url": "https://github.com/Egonex-AI/Understand-Anything/issues/646",
+      "outcome": "Bukan klaim komentar di issue (kutipan dari body PR #699): PR lanjutan #699 masih open/terhenti setelah issue #646 ditutup oleh PR ZHCHJ888 #689 yang digabung Lum1104."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: tidak ada claim/assign untuk eksternal di sampel; langsung kerjakan dan buka PR ter-cross-reference ke issue (tulis Fixes #N seperti mathias82 #838 dan adarshpatil-07 #756) agar PR terlihat di timeline issue.",
+    "Bila ingin menyatakan niat, tulis komentar klaim singkat seperti adarshpatil-07 pada #755, tetapi jangan anggap itu mengunci issue — tidak ada assignment/deadline, dan PR pertama yang digabung yang menang.",
+    "Hindari nasib PR #713/#714 yang ditutup tanpa merge: sertakan regression test dan verifikasi yang disebut PR yang berhasil (mis. #838: test FRAME di dalam GROUP, tsc bersih; #843: 60 regression check kontras WCAG AA) dan tautkan file/fungsi yang disebut issue secara eksplisit.",
+    "Harapkan Lum1104 sebagai merger/closer core pada kasus eksternal yang berhasil; bila maintainer mengundang lewat komentar (mis. pada #591 'Feel free to open a PR~') itu undangan informal, bukan assignment, jadi tetap harus membuka PR sendiri.",
+    "Periksa dulu apakah sudah ada PR open/ter-cross-reference untuk issue yang sama (mis. #646 sudah punya #689 lalu #699; #727 punya #728 dan #736) — duplikat yang datang belakangan berisiko ditutup tanpa merge."
+  ],
+  "caveats": [
+    "Fallback: label beginner hanya menghasilkan union 1 issue (#14, help wanted), jadi sampel adalah 20 closed overall terbaru dari 152, bukan kohort beginner; confidence rendah.",
+    "Updated-desc skew: sampel didominasi issue lama yang baru diperbarui/ditutup (termasuk sweep incremental #590/#611/#622 yang ditutup bersama oleh PR core #682 pada 2026-09-04).",
+    "Core status Lum1104 dan ZebangCheng disimpulkan dari authorAssociation COLLABORATOR dan pola self-assign/self-merge/merge orang lain; PR core self-merge dikeluarkan dari successful_claims.",
+    "Silent PR winners (mathias82, AyhamJo7, ZHCHJ888, drakeo338, Lixxx1) tidak dihitung sebagai klaim karena tidak ada komentar klaim; hanya adarshpatil-07 pada #755 yang memenuhi claim->own-PR-merged.",
+    "Entri failed_claims adalah PR yang stuck/ditutup tanpa merge, bukan klaim komentar; kutipannya diverbatim dari body PR masing-masing dan dinyatakan sebagai itu di outcome.",
+    "Search API sempat 403 secondary rate limit; label 'beginner' awalnya exhausted retries lalu berhasil pada retry terpaced (0 hasil), label lain 0 pada percobaan pertama yang tuntas."
+  ]
+}

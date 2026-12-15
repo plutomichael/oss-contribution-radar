@@ -1,0 +1,53 @@
+{
+  "version": 4,
+  "repo": "Comfy-Org/ComfyUI",
+  "sample_scope": "Search API per label (repo:Comfy-Org/ComfyUI is:issue is:closed, updated desc, per-label dipisah, sleep 2.2s, retry 403): 'good first issue'=1, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0 (sempat 403 dua kali lalu paced-retry mengembalikan 0), 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0. Union labelled=1 (#3743, closed 2025-10-30, label Feature+good first issue+Frontend) sehingga <8 dan dipakai fallback: 20 closed issue terbaru secara updated desc. Dibaca penuh untuk tiap issue: semua komentar, timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED), assignees, dan detail semua PR cross-referenced di repo ini. closed_at sampel berkisar 2023-04-01 (necrobump #135) sampai 2026-12-15, mayoritas Desember 2026.",
+  "sampled_issue_numbers": [
+    18403,
+    14780,
+    18438,
+    18238,
+    18028,
+    18421,
+    16925,
+    18396,
+    18391,
+    135,
+    17499,
+    17505,
+    18370,
+    18362,
+    17187,
+    18318,
+    15966,
+    16840,
+    18271,
+    17444
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di 20 issue closed terbaru ini bukan claim lalu assign, melainkan tanpa assignment sama sekali: nol event ASSIGNED/UNASSIGNED di seluruh timeline sampel dan tidak ada assignee di issue mana pun, serta tidak ditemukan satu pun komentar klaim dari kontributor eksternal yang berujung pada PR-nya sendiri, sehingga tidak ada rantai claim-to-merged-PR eksternal yang bisa diverifikasi. Penutupan didominasi dua jalur non-PR: reporter menutup sendiri setelah menemukan workaround atau menyadari bukan bug inti (antara lain #18391 ditutup xueqing0622 setelah menemukan menghapus --use-ck-attention membantu, #18238 ditutup DannyNghtmr setelah pengguna lain menunjukkan setting Desktop yang sudah ada, #18403 ditutup TWgaidihu4c09 karena dipindahkan ke thread duplikat #18445/#18470, #18028 ditutup sldsmkd lalu dikoreksi sendiri sebagai bug ROCm di bawah ComfyUI), dan github-actions[bot] menutup 5 issue sebagai stale/not_planned setelah peringatan 30 hari tanpa aktivitas (#14780, #16925, #17499, #17505, #17444). Jalur PR yang benar-benar menyelesaikan issue hampir selalu diambil core: comfyanonymous (MEMBER) menulis, me-merge sendiri, dan menutup pada hari yang sama untuk #18421 lewat PR #18428 dan #18362 lewat PR #18368, jadi keduanya core self-merge dan dikeluarkan dari hitungan klaim eksternal. Satu-satunya PR eksternal yang merged adalah PR #17297 oleh rattus128 (CONTRIBUTOR) untuk #17187 yang di-merge comfyanonymous, tetapi rattus128 tidak pernah mengklaim issue itu di komentar, jadi ini silent PR winner, bukan successful claim. Kasus historis #135 serupa: GaidamakUA menyebut PR-nya sendiri diterima di komentar dan comfyanonymous menutup issue, tanpa klaim assignment sebelumnya. Gerbang nyata repo ini adalah kecepatan dan kelengkapan reproduksi (matriks isolasi commit/flag/workflow), bukan antrean assignment; siapa pun yang membawa PR langsung yang terhubung ke issue dapat di-merge maintainer, tetapi untuk regresi yang jelas core biasanya mengambil alih dan me-merge sendiri sebelum kontributor eksternal sempat turun tangan.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang terlihat di sampel: tidak ada komentar 'saya ambil/assign saya' dari kontributor eksternal di 20 thread, dan tidak ada assignee pada issue mana pun. Kontributor turun tangan lewat PR langsung (rattus128 pada #17187) atau sekadar memberi diagnosis/workaround di komentar (mis. cloudgpuapp pada #18421, hiroki-abe-58 pada #17187), bukan lewat klaim.",
+    "assign": "Assignment tidak dipraktikkan: nol event ASSIGNED/UNASSIGNED tercatat di timeline ke-20 issue dan daftar assignees selalu kosong, termasuk pada tiga issue yang diselesaikan lewat PR (#18421, #18362, #17187). Tidak ada bot assign, perintah /assign, atau penolakan eksplisit maintainer dalam sampel; assign memang bukan tahap dalam alur ini.",
+    "pr": "PR yang menyelesaikan issue dibuat langsung tanpa klaim/assign sebelumnya dan di-merge maintainer comfyanonymous; body PR menautkan issue (mis. PR #17297 oleh rattus128 untuk #17187+#16900, di-merge comfyanonymous). Untuk regresi kecil yang lokasinya jelas, core mengeksekusi sendiri dengan self-merge pada hari yang sama (PR #18428 untuk #18421, PR #18368 untuk #18362, keduanya author=merged_by=comfyanonymous), sehingga kontributor eksternal kalah cepat kecuali PR-nya sudah jadi lebih dulu.",
+    "close": "Penutupan bukan penanda merged: reporter menutup sendiri setelah workaround/duplikat/tidak lagi repro (10 issue termasuk #18403, #18238, #18028, #18391, #18370, #18318, #15966), github-actions[bot] menutup 5 issue sebagai stale/not_planned setelah warning 30 hari (#14780, #16925, #17499, #17505, #17444), dan hanya 3 issue ditutup comfyanonymous seketika setelah me-merge PR penyelesaian (#18421, #18362, dan historis #135). 'Closed' di repo ini mayoritas berarti selesai-di-triage atau kedaluwarsa bot, bukan teratasi lewat PR."
+  },
+  "successful_claims": [],
+  "failed_claims": [],
+  "steps": [
+    "Jangan menunggu assignment: di 20/20 issue sampel tidak ada assignee dan tidak ada event ASSIGNED, jadi langsung kerjakan dan buka PR yang menautkan issue (pola PR #17297 rattus128 untuk #17187 yang di-merge comfyanonymous tanpa klaim sebelumnya).",
+    "Menangkan kecepatan dari core self-fix: untuk regresi yang jelas comfyanonymous menulis+me-merge PR sendiri pada hari yang sama (#18421/PR #18428, #18362/PR #18368); PR eksternal harus sudah siap, terhubung ke issue, dan mudah di-review saat maintainer melihat issue.",
+    "Bawa matriks reproduksi yang mengisolasi variabel, bukan laporan mentah: yang bergerak di sampel adalah reporter yang mem-bisect commit/flag/batch (#18403, #18028) atau menunjuk file+baris penyebab (#18362 ke comfy/text_encoders/llama.py); tanpa itu issue cenderung berakhir stale.",
+    "Jawab peringatan stale github-actions[bot] dalam jendela 7 hari setelah 30 hari tanpa aktivitas, atau issue ditutup not_planned seperti 5 issue sampel (#14780, #16925, #17499, #17505, #17444); satu komentar reproduksi terbaru menjaga issue tetap terbuka.",
+    "Jika menemukan workaround atau setting yang sudah ada, verifikasi lalu tutup sendiri dengan penjelasan seperti xueqing0622 pada #18391 (menghapus --use-ck-attention) dan DannyNghtmr pada #18238; di repo ini reporter-close setelah workaround adalah jalur penutupan normal, bukan kegagalan."
+  ],
+  "caveats": [
+    "Confidence low: union berlabel beginner hanya 1 issue historis (#3743, closed 2025-10-30, di luar sampel fallback), sehingga sampel 20 closed terbaru adalah fallback sesuai prosedur dan bukan kohort newcomer terlabel.",
+    "Label 'beginner' sempat 403 dua kali; retry ter-paced kemudian mengembalikan total 0, tetapi label yang exhausted-retry awal itu tetap dicatat sebagai kurang pasti dibanding label lain yang langsung 200.",
+    "Urutan updated desc menecrobump issue lama: #135 (dibuat 2023-03, closed 2023-04) masuk karena komentar 2026-12, dan #14780 closed 2026-08 tetapi updated 2026-12-14, sehingga sampel tidak murni issue segar.",
+    "Cross-reference lintas repo dikeluarkan dari bukti PR: #56 di patientx-cfz/comfyui-rocm dan #55 di cleitongoy-debug/AURION-ONE yang muncul di timeline #135/#17499 bukan PR di Comfy-Org/ComfyUI.",
+    "PR #244 yang disebut GaidamakUA di komentar #135 bukan cross-referenced PR di timeline sampel, jadi detail merge-nya tidak terverifikasi dari fetch ini; #135 hanya dipakai sebagai konteks historis, bukan successful claim.",
+    "Status core disimpulkan dari author_association API (MEMBER untuk comfyanonymous, CONTRIBUTOR untuk rattus128) dan pola pemberi assign/merge/close, bukan dari daftar collaborator yang diambil terpisah.",
+    "Tidak ada failed_claims karena tidak ditemukan upaya klaim eksternal yang gagal di sampel; kekosongan ini adalah temuan (tidak ada tahap klaim), bukan bukti bahwa klaim selalu berhasil."
+  ]
+}

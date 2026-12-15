@@ -1,0 +1,82 @@
+{
+  "version": 4,
+  "repo": "cloudflare/security-audit-skill",
+  "sample_scope": "Search API per beginner label (repo:cloudflare/security-audit-skill is:issue is:closed, updated desc, pace 2.2s, 403 retry): 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0 (first attempt 403 rate-limited, paced retry returned 200 total=0), 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0. Labelled union=0 (<8), so fallback: newest 20 closed overall (59 closed total at fetch) by updated_at, created 2026-07-02 to 2026-12-12, all closed 2026-12-14. Per issue read: full issue body, all comments, full timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED included), current assignees, and every same-repo cross-referenced/comment-mentioned PR (28 PRs fetched: author, merged, merged_by, state, body).",
+  "sampled_issue_numbers": [
+    177,
+    196,
+    175,
+    5,
+    77,
+    154,
+    107,
+    135,
+    126,
+    51,
+    165,
+    81,
+    171,
+    152,
+    195,
+    199,
+    187,
+    71,
+    159,
+    24
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominannya bukan klaim formal, melainkan PR-first tanpa assignment: dalam 20 issue tertutup terbaru ini tidak ada satu pun event ASSIGNED/UNASSIGNED dan semua assignees kosong, sementara literally-dan (COLLABORATOR) adalah merger/penutup tunggal di hampir semua thread. Kontributor eksternal yang landing langsung membuka PR yang me-referensikan issue (sering menit-menit setelah issue dibuat, terutama reporter-fix seperti #196/PR197, #199/PR200, #126/PR127), bukan menunggu izin. Kompetisi PR duplikat adalah temuan berulang: #81 menarik PR70/82/87/91/106, #135 menarik PR138/139/143, dan #195 mempertemukan PR198 yang kalah dengan PR201 milik reporter. Pada 2026-12-14 maintainer melakukan triase massal: PR225 menggabungkan 12 PR kontributor dengan merge --no-ff (authorship dipertahankan, PR kontributor ditandai merged, plus commit fix-up terpisah), issue-issue terkait ditutup dalam detik yang sama (19:24:24-26Z), dan issue tanpa fix ditutup dengan komentar penjelasan atau label spam. Sejumlah keberhasilan adalah silent PR winner tanpa komentar klaim sama sekali (mis. Dante-dan PR82 untuk #81, Himanshu-Sharma12 PR92 untuk #51, kuishou68 PR205 untuk #187), sehingga tidak dihitung sebagai successful_claims yang terverifikasi; lima di antaranya juga reporter-fix. Satu-satunya klaim eksplisit 'Claiming this one' (lab1207 di #81) justru kalah balapan, dan reporter yang menunggu assignment (#107) tidak pernah di-assign. Jadi gate sebenarnya adalah PR yang siap digabung/di-cherry-pick dalam batch maintainer, bukan alokasi issue.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim formal (tidak ada bot /assign, tidak ada label klaim, tidak ada assignment di sampel). Klaim hanya berupa komentar informal sukarela: lab1207 menulis 'Claiming this one — PR up shortly.' di #81 dan tetap kalah oleh PR82 Dante-dan; sebaliknya Inkesk-Dozing di #107 menunggu lampu hijau+assignment sebelum membuka PR dan tidak pernah mendapatkannya. Praktik dominan: langsung buka PR yang cross-reference issue (timeline CROSS_REFERENCED dari PR), sering oleh reporter sendiri beberapa menit setelah issue dibuat.",
+    "assign": "Hampir tidak pernah terjadi. 0 event ASSIGNED/UNASSIGNED di 20 timeline, assignees kosong di semua issue sampel (final). Menunggu assignment, seperti dinyatakan Inkesk-Dozing ('waiting for a maintainer to give the green light and assign me'), adalah jalan buntu di repo ini pada periode sampel. Satu-satunya 'penugasan' de facto adalah pilihan maintainer atas PR yang sudah ada saat batch-merge 2026-12-14.",
+    "pr": "PR-first race dengan seleksi maintainer: beberapa PR duplikat untuk satu issue bersaing (mis. #81: PR70,82,87,91,106; hanya PR82 yang merged), dan merger tunggal adalah literally-dan. Landing bisa berbentuk merge langsung (PR197 #196, PR200 #199, PR201 #195, PR205 #187), bundle merge --no-ff PR225 yang menggabungkan 12 PR kontributor sekaligus dengan commit 'Fix up #N' terpisah, atau cherry-pick isi PR ke PR core (PR111 milik MohitRawat017 ditutup unmerged di GitHub tetapi kodenya di-cherry-pick ke PR225 dengan author dipertahankan). CONTRIBUTING.md (hasil PR223 core, 2026-12-14) merumuskan aturan merge: fix akar masalah, test yang gagal di main, sesuai layout, satu perubahan per PR; jika tidak, maintainer memperbaiki sendiri dan menutup PR. Reporter-fix menonjol: penulis issue sendiri yang membuka PR pemenang di #126, #165, #195, #196, #199.",
+    "close": "Penutup hampir selalu literally-dan. Untuk issue terhubung PR pemenang, issue ditutup oleh maintainer pada detik/menit yang sama dengan merge (PR225 merged 19:24:21Z, issue #81/#51/#126/#165/#135/#107 ditutup 19:24:24-26Z; PR227 core menutup #177 sambil menyerap PR178 eksternal). Untuk issue tanpa fix, penutupan 2026-12-14 disertai komentar penjelasan satu-dua kalimat (#175, #77, #171) atau pelabelan spam+lock (#71, #159, #152). Closed tidak selalu berarti PR penulis merged: #5 ditutup 'completed' dengan penjelasan maintainer sementara PR7 tidak merged; #154 ditutup completed oleh PR223 core dengan teks baru padahal PR155 reporter tetap unmerged."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "lab1207",
+      "quote": "Claiming this one — PR up shortly.",
+      "issue_number": 81,
+      "issue_url": "https://github.com/cloudflare/security-audit-skill/issues/81",
+      "outcome": "Klaim eksplisit kalah balapan: PR87 lab1207 ditutup unmerged; pemenangnya PR82 Dante-dan (silent, tanpa komentar klaim) yang merged via bundle PR225. PR duplikat lain (70, 91, 106) juga unmerged."
+    },
+    {
+      "author_login": "Inkesk-Dozing",
+      "quote": "I am waiting for a maintainer to give the green light and assign me to it before I open my own PR.",
+      "issue_number": 107,
+      "issue_url": "https://github.com/cloudflare/security-audit-skill/issues/107",
+      "outcome": "Menunggu assignment yang tidak pernah datang (0 ASSIGNED events di sampel). MohitRawat017 membuka PR111 mengimplementasikan diff usulan Inkesk-Dozing; Inkesk sendiri tidak pernah membuka PR. Issue akhirnya ditutup completed via PR225 core."
+    },
+    {
+      "author_login": "MohitRawat017",
+      "quote": "Opened #111 implementing the resolution proposed here",
+      "issue_number": 107,
+      "issue_url": "https://github.com/cloudflare/security-audit-skill/issues/107",
+      "outcome": "PR111 ditutup unmerged sebagai PR mandiri (merged=false di GitHub), tetapi isi kode di-cherry-pick dengan author dipertahankan ke dalam PR225 core menurut body PR225 — bukan merge PR miliknya sendiri."
+    },
+    {
+      "author_login": "zachshallbetter",
+      "quote": "I opened #155 with these changes as a single commit.",
+      "issue_number": 154,
+      "issue_url": "https://github.com/cloudflare/security-audit-skill/issues/154",
+      "outcome": "Reporter-fix kalah dari core take-over: PR155 ditutup unmerged, maintainer menulis teks baru sebagai PR223 (self-merge core) yang menutup #154. Body PR223 eksplisit: '#155 had the idea; this text is new'."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu klaim/assignment — tidak ada assignment di sampel. Langsung buka PR yang me-referensikan issue (Fixes/Refs #N), kecuali untuk konten attack-class/companion baru: CONTRIBUTING.md mewajibkan open issue dulu yang menjelaskan kelas dan kode yang berlaku, baru kirim PR.",
+    "Tulis PR sekecil mungkin, satu perubahan, fix di akar masalah, dan sertakan test yang gagal di main lalu lulus dengan perubahanmu; cantumkan perintah yang dijalankan (node .github/check-chars.cjs setelah git add, node --test skills/security-audit/*.test.cjs dan suite terkait) di body PR — itulah kriteria merge tertulis repo.",
+    "Sebelum menulis fix validator, cek PR terbuka lain untuk file yang sama: #81 punya lima PR bersaing, #135 tiga PR — duplikasi adalah mode kegagalan utama. Jika issue sudah memuat diff usulan presisi (seperti #107), mengimplementasikannya secara setia membuat PR-mu yang di-cherry-pick maintainer.",
+    "Patuhi kontrak format skill: baris Path signals:/Signals: di setiap companion/attack-class, patuhi byte caps COMPANION_LIMITS, teks prompt bersama hanya hidup sekali di prompt-parts.md dan dipakai via placeholder {{NAME}}, dan jangan masukkan karakter bidi/invisible mentah (tulis sebagai escape \\u202e di test).",
+    "Ekspektasikan maintainer sebagai satu-satunya merger dan kemungkinan PR ditutup unmerged: isinya dapat digabung lewat bundle --no-ff ala PR225, di-cherry-pick dengan fix-up commits, atau digantikan fix maintainer sendiri (aturan CONTRIBUTING). Buat PR mudah dipungut: satu commit bersih, test regresi mandiri, dan body yang menautkan issue dengan jelas.",
+    "Jangan laporkan kerentanan sebagai issue publik — SECURITY.md mengarah ke kebijakan disclosure Cloudflare/GitHub private vulnerability reporting; issue publik seperti proposal umum tetap diterima, tetapi laporan keamanan tidak."
+  ],
+  "caveats": [
+    "Fallback penuh: union label pemula = 0 dari 9 label (easy terverifikasi 0 setelah retry 403), sehingga sampel adalah 20 closed terbaru secara umum dengan confidence low — pola yang teramati adalah pola repo kecil/baru (dibuat 2026-06-18), bukan jalur newcomer terkurasi.",
+    "Skew waktu berat: sorting updated-desc didominasi triase massal 2026-12-14 — hampir semua issue sampel ditutup hari itu oleh maintainer yang sama (termasuk spam sweep dan bundle PR225), bukan penyelesaian organik bertahap. Perilaku sebelum rebuild Nov 2026 (dormansi yang dikeluhkan #171: merge terakhir 2026-09-10) dan sesudahnya dapat berbeda; CONTRIBUTING.md baru lahir dari PR223 pada hari penutupan sampel.",
+    "Core status diinferensi dari author_association COLLABORATOR dan perilaku (merger/closer/assigner tunggal literally-dan); endpoint collaborators tidak diverifikasi terpisah. PR self-merge core (12, 223, 225, 227) dikeluarkan dari kandidat keberhasilan eksternal dan hanya dipakai sebagai bukti mekanisme.",
+    "Cross-reference lintas-repo dikeluarkan sebagai bukti repo ini: mis. #107 direferensikan issue di M17z2025/ai-command-center dan #187 direferensikan mochafreddo/chrome-ai-translator; PR150 atas #135 bersifat tangensial (pesan error verdict) dan landing-nya via PR225.",
+    "successful_claims kosong secara sengaja: semua PR eksternal yang merged di sampel adalah silent winner (tanpa komentar klaim) dan/atau reporter-fix, sehingga tidak memenuhi syarat rantai klaim-eksplisit -> PR merged sendiri; mereka didokumentasikan di narrative/how_take, bukan diklaim sebagai bukti klaim.",
+    "Jumlah komentar per issue kecil (0-6), timeline dan comments diambil lengkap terpaginasi; tidak ada bot assignment/stale yang muncul — penutupan spam dilakukan manusia (literally-dan melabeli, cloudflare mengunci)."
+  ]
+}

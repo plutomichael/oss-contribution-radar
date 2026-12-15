@@ -1,0 +1,74 @@
+{
+  "version": 4,
+  "repo": "Leonxlnx/taste-skill",
+  "sample_scope": "Search API per-label (closed, updated desc, pace 2.2s, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0 (setelah retry 403), beginner=0, easy=0, easy pickings=0, first-timers-only=0 (setelah retry 403), starter=0, help wanted=0; union berlabel=0 (<8) sehingga fallback ke 20 issue closed terbaru overall (total_count=81). Sampel 20 issue dibaca penuh: semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan PR cross-reference dalam repo. Rentang updated_at sampel 2026-10-24T23:42:22Z sampai 2026-12-12T08:54:18Z; tidak satu pun issue sampel berlabel beginner/help wanted.",
+  "sampled_issue_numbers": [
+    261,
+    233,
+    205,
+    206,
+    209,
+    212,
+    241,
+    193,
+    195,
+    197,
+    190,
+    198,
+    189,
+    179,
+    174,
+    177,
+    173,
+    175,
+    164,
+    163
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di 20 issue closed terbaru ini adalah PR-first tanpa claim dan tanpa assignment: tidak ada satu pun event ASSIGNED/UNASSIGNED di timeline sampel, semua assignees kosong, dan tidak ada komentar klaim dari solver eksternal; satu-satunya komentar non-owner adalah investigasi shuhuNB515 di #233, bukan klaim. Kontributor eksternal yang berhasil langsung membuka PR yang terkait issue: hummbl-dev dengan PR #182 dan bougieL dengan PR #181, keduanya di-merge oleh owner Leonxlnx dan issue-nya ditutup sembari menyebut PR tersebut (#179, #174), serta t4sh dengan PR #191 untuk #190 yang merupakan reporter-fix karena t4sh adalah penulis issue sekaligus penulis PR. Karena tidak ada rantai claim-komentar eksternal menuju PR merged milik sendiri, successful_claims dikosongkan secara jujur; para pemenang PR itu adalah silent PR winners yang dicatat di narasi ini, bukan klaim. Gerbang nyatanya adalah PR langsung itu sendiri dan keputusan owner: di #179 PR pertama sirsudave-hub (#180) ditutup tanpa merge lalu digantikan PR #182 dari hummbl-dev, dan di #175 PR ICR-1 (#185) ditutup tanpa merge karena versi 2.5 mengganti inspect.mjs/probe.mjs beserta eyebrow rule-nya. Sebagian besar sampel bukan resolusi melainkan penutupan owner atas laporan tanpa deskripsi (#205, #206, #209, #212, #241) dan sapu penutupan massal 2026-12-03, 2026-11-05, dan 2026-11-07, termasuk issue yang ditutup karena file/jalur sudah hilang di 2.5.0 (#233, #193, #197) dan PR rollup milik owner sendiri #199 yang ditutup tanpa merge untuk #195 dan #198. Koreksi core dikecualikan: PR #172 milik Leonxlnx yang di-merge sendiri menyelesaikan #163.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang terlihat di repo ini. Dalam 20 thread sampel tidak ditemukan komentar klaim dari solver eksternal dan tidak ada event assignment; kontributor langsung membuka PR (pola #182, #181, #191). Satu-satunya komentar eksternal, shuhuNB515 di #233, adalah laporan investigasi soal penghapusan library/sites.json di 2.5.0, bukan klaim pengerjaan.",
+    "assign": "Tidak ada assigner, bot assign, maupun deadline/unassign dalam bukti sampel: nol event ASSIGNED/UNASSIGNED dan assignees kosong di seluruh 20 issue. Assignment bukan tahap yang ada di repo ini; issue tidak menjadi milik siapa pun sebelum PR dibuka.",
+    "pr": "PR-first dan digabung satu per satu oleh owner: PR #182 (hummbl-dev, #179), #181 (bougieL, #174), dan #191 (t4sh, #190) berstatus merged dengan merged_by Leonxlnx. Mode gagalnya nyata: PR #180 milik sirsudave-hub untuk #179 ditutup tanpa merge dan digantikan #182; PR #185 milik ICR-1 untuk #175 ditutup tanpa merge setelah 2.5 mengganti script dan rule terkait; PR #230 milik shuhuNB515 yang menumpang beberapa issue tanpa deskripsi masih berstatus open. PR rollup owner #199 untuk #195/#198 ditutup tanpa merge dan dikecualikan sebagai pekerjaan core.",
+    "close": "Penutupan didominasi owner Leonxlnx, sering satu detik setelah komentar penutupnya, dan close tidak selalu berarti resolved: issue tanpa deskripsi #205/#206/#209/#212/#241 ditutup massal dengan pesan meminta laporan baru berisi perintah dan hasil; #189 dan #261 ditutup oleh pelapornya sendiri. Tidak ditemukan penutupan oleh stale bot dalam sampel ini."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "sirsudave-hub",
+      "quote": "`inspect.mjs dist/index.html`, run from a project root, served the **repository root** instead of `dist/`. Root-relative assets (`/_astro/page.css`,",
+      "issue_number": 179,
+      "issue_url": "https://github.com/Leonxlnx/taste-skill/issues/179",
+      "outcome": "Kutipan dari body PR #180 (bukan komentar claim; tidak ada claim/assign di thread). PR #180 ditutup tanpa merge; fix yang setara dari hummbl-dev, PR #182, yang di-merge Leonxlnx dan issue ditutup dengan kredit ke #182."
+    },
+    {
+      "author_login": "ICR-1",
+      "quote": "Fixes #175.\n\nThe `eyebrow` check treated any short text within ~72-140px above a heading as a kicker, so the last visible item of a scrolling list and a short",
+      "issue_number": 175,
+      "issue_url": "https://github.com/Leonxlnx/taste-skill/issues/175",
+      "outcome": "Kutipan dari body PR #185 (bukan komentar claim). PR #185 ditutup tanpa merge; owner menutup issue sambil menyatakan 2.5 mengganti inspect.mjs/probe.mjs dan eyebrow rule hilang, seraya berterima kasih ke #185."
+    },
+    {
+      "author_login": "shuhuNB515",
+      "quote": "Four of the sixteen currently open issues are one-line reports with no version, no command and no output (#205, #206, #209, #212) and cannot be reproduced. The",
+      "issue_number": 205,
+      "issue_url": "https://github.com/Leonxlnx/taste-skill/issues/205",
+      "outcome": "Kutipan dari body PR #230 (bukan komentar claim), PR masih open pada saat fetch. Issue #205 (dan #206/#209/#212 sejenis) ditutup owner sebagai laporan tanpa deskripsi, bukan diselesaikan oleh PR #230."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign atau menulis komentar claim: di sampel tidak ada assignment sama sekali, jadi langsung buka PR kecil yang terikat jelas ke satu issue bila bukti thread menunjukkan pola itu.",
+    "Sertakan repro konkret (perintah, path file, dan hasil yang salah) di body PR seperti pola PR #182/#181/#191; laporan tanpa versi/perintah/output ditutup owner dengan permintaan membuka issue baru.",
+    "Periksa keadaan main dan cabang 2.5/2.5.2 sebelum mengerjakan kode lama: beberapa PR menggantung atau ditutup tanpa merge karena 2.5 menghapus/mengganti file dan script terkait (#185 untuk #175; #180 digantikan #182 untuk #179).",
+    "Harapkan owner yang menggabung dan menutup: PR komunitas yang merged di sampel berstatus merged_by Leonxlnx, sedangkan PR rollup milik owner sendiri #199 ditutup tanpa merge, jadi jangan menumpang pada rollup tersebut.",
+    "Bila issue hanya satu baris tanpa deskripsi, perbaiki laporannya dulu (versi tasteskill, agent, perintah, output) sesuai pesan penutupan owner di #206/#209/#212/#241; tanpa itu issue hampir pasti ditutup."
+  ],
+  "caveats": [
+    "Semua label beginner yang dicari berjumlah 0, sehingga sampel adalah fallback 20 closed terbaru overall, bukan kohor beginner; confidence rendah.",
+    "Sampel tergelincir ke kejadian penutupan: sapuan massal owner pada 2026-12-03 (issue tanpa deskripsi), 2026-11-05, dan 2026-11-07 mendominasi updated desc, bukan issue baru yang sehat.",
+    "Status core disimpulkan secara perilaku dari author_association OWNER dan merged_by Leonxlnx; endpoint kolaborator tidak dipakai.",
+    "PR #186 (ALANDVO) ter-cross-reference dari #173 dan merged oleh owner, tetapi komentar penutup owner mengkredit rebuild 2.5, bukan PR tersebut, sehingga tidak dihitung sebagai resolusi issue oleh PR itu.",
+    "Cross-reference lintas repo pada #198 (PR #1 di valalfuzzi/taste-skill) dikecualikan dari bukti dan hanya dicatat di sini.",
+    "Reporter-fix #190 (t4sh adalah pelapor sekaligus penulis PR #191) dicatat dalam narasi dan dikecualikan dari klaim eksternal yang berhasil; tidak ada bot penutup yang teramati dalam sampel."
+  ]
+}

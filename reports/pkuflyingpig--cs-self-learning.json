@@ -1,0 +1,57 @@
+{
+  "version": 4,
+  "repo": "PKUFlyingPig/cs-self-learning",
+  "sample_scope": "Search API per label (repo:PKUFlyingPig/cs-self-learning is:issue is:closed, updated desc, pacing 2.2s, retry 403): 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=tidak terverifikasi via Search (retry 403 secondary rate-limit habis), 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=17. Union berlabel=17 issue, >=8 sehingga TIDAK fallback ke closed overall dan seluruh 17 disampel. Daftar label repo (11 label) mengonfirmasi hanya 'good first issue' dan 'help wanted' dari daftar beginner yang benar-benar ada di repo ini; label lain termasuk 'easy' tidak ada di daftar repo. Rentang created 2021-12-13 s.d. 2025-06-21. Per issue dibaca: issue penuh, semua komentar, timeline (ASSIGNED/CLOSED/CROSS_REFERENCED/labeled), assignees, dan PR cross-referenced beserta author/merged/merged_by/title/body.",
+  "sampled_issue_numbers": [
+    764,
+    678,
+    663,
+    604,
+    466,
+    563,
+    496,
+    205,
+    206,
+    393,
+    335,
+    331,
+    62,
+    129,
+    27,
+    20,
+    11
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan dalam sampel berlabel 'help wanted' ini bukan antrean tugas beginner yang di-claim lalu di-assign, melainkan forum diskusi komunitas: 16 dari 17 issue adalah pertanyaan belajar, rekomendasi kursus, atau ajakan mencari teman belajar/grup (mis. #764, #663, #563, #496, #466, #205, #206, #27, #20), tanpa satu pun event ASSIGNED/UNASSIGNED di timeline mana pun dan tanpa assignee. Label 'help wanted' pada ke-17 issue dipasang oleh pemilik repo PKUFlyingPig, sering tak lama setelah issue dibuat atau bersamaan dengan jawaban pemilik, sehingga label itu lebih menandai issue komunitas yang terbuka untuk dibantu/dijawab daripada tugas kode untuk newcomer; label 'good first issue' memang ada di repo tetapi hasil closed-nya 0. Issue-issue sosial ini umumnya ditutup sendiri oleh pelapor setelah mendapat jawaban/kontak, atau oleh pemilik setelah pertanyaan terjawab, bukan karena PR merged. Satu-satunya pengecualian nyata adalah #678, permintaan fitur situs agar tautan eksternal terbuka di tab baru. Di sana pelapor InsideEmpire menawarkan diri mengubah tautan, pemilik PKUFlyingPig meminta solusi global alih-alih menyunting semua Markdown, lalu pemilik mengundang siapa pun yang punya waktu untuk men-debug lokal dan mengirim PR. PR yang akhirnya merged adalah #682 oleh xiaotianxt (bukan pelapor, tanpa komentar klaim apa pun di issue; hanya cross-reference dari PR itu sendiri, body 'Fix #678'), di-merge oleh PKUFlyingPig pada detik yang sama saat issue ditutup. Karena tidak ada komentar klaim oleh penulis PR, #682 dicatat sebagai pemenang PR diam (silent PR winner), bukan successful claim, dan successful_claims sengaja dikosongkan. Tidak ditemukan bot claim/assign, bot stale, atau PR yang macet/gagal di sampel berlabel ini; kegagalan yang terlihat hanyalah tawaran pelapor #678 yang tidak berujung pada PR olehnya.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang terlihat di sampel: tidak ada komentar 'saya kerjakan'/assign-me, tidak ada bot /assign, dan nol event ASSIGNED pada 17 issue. Pada #678 pelapor sempat menawarkan diri dengan kalimat '把markdown格式下的超链接修改为HTML格式可行吗（由我来修改），如果不可行的话直接关闭本issue吧', tetapi tawaran itu tidak menjadi PR darinya dan tidak diikuti assignment.",
+    "assign": "Tidak ada assignment sama sekali dalam sampel. Tidak ada assign oleh bot, maintainer, maupun permintaan assign dari kontributor; assignees selalu kosong. 'help wanted' dipasang PKUFlyingPig pada ke-17 issue (sering berdekatan dengan pembuatan issue atau dengan komentar/jawaban pemilik), bukan sebagai gerbang penugasan.",
+    "pr": "PR masuk tanpa claim/assign. Satu-satunya PR lintas-referensi di sampel, #682 oleh xiaotianxt untuk #678, dikirim diam-diam tanpa komentar klaim di issue, berbunyi 'Fix #678' di body, langsung di-merge PKUFlyingPig. Sebelumnya pemilik mengarahkan agar tidak menyunting seluruh Markdown melainkan mencari solusi global (mis. plugin MkDocs external-links) dan mengundang PR setelah debugging lokal di #678.",
+    "close": "Close bukan sinonim resolved-by-PR. Mayoritas issue sosial ditutup pelapor sendiri setelah urusannya selesai (mis. #206 oleh wangcham pada 2023-11-08, #496 oleh nathanchen1126, #62 oleh BeautyyuYanli) atau oleh PKUFlyingPig setelah menjawab (#663, #563, #335). Pada #678 issue ditutup PKUFlyingPig pada waktu yang sama dengan merge PR #682. #331 mengalami close/reopen/close berurutan dengan actor timeline None dan penutup not_planned, tanpa PR."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "InsideEmpire",
+      "quote": "把markdown格式下的超链接修改为HTML格式可行吗（由我来修改），如果不可行的话直接关闭本issue吧",
+      "issue_number": 678,
+      "issue_url": "https://github.com/PKUFlyingPig/cs-self-learning/issues/678",
+      "outcome": "Tawaran pelapor untuk mengubah sendiri tidak berlanjut menjadi PR miliknya: pemilik meminta solusi global, pelapor meminta issue dibiarkan dulu untuk dipertimbangkan, lalu PR #682 oleh xiaotianxt (tanpa klaim) di-merge PKUFlyingPig dan issue ditutup. Tidak pernah ada assignment."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu claim/assign: di repo ini label 'help wanted' dipakai untuk postingan diskusi/komunitas (tanya-jawab dan cari teman belajar), dan tidak ada satu pun assignment pada sampel berlabel closed; perlakukan issue berlabel sebagai undangan menjawab/berdiskusi, bukan tiket yang harus di-assign.",
+    "Untuk perubahan kode/situs yang nyata, diskusikan dulu kelayakannya di issue dan ikuti arah pemilik: pada #678 pemilik menolak penyuntingan massal semua Markdown dan meminta solusi global (mis. konfigurasi/plugin MkDocs external-links) sebelum PR dibuat.",
+    "Jika pemilik mengundang PR (pola #678), uji lokal persis seperti diarahkan pemilik: clone repo, 'pip3 install -r requirements.txt', lalu 'mkdocs serve' di root proyek untuk memastikan solusi bekerja sebelum mengirim PR.",
+    "Kirim PR yang merujuk issue secara eksplisit dengan pola body 'Fix #678' seperti PR merged #682 (xiaotianxt, di-merge PKUFlyingPig); PR diam tanpa klaim di issue terbukti bisa land di sini, tetapi tawaran lisan di komentar tidak menjamin kepemilikan pengerjaan.",
+    "Untuk pertanyaan/cari teman belajar, cantumkan cara kontak yang jelas di issue/komentar lalu tutup sendiri setelah terjawab: pola dominan sampel adalah pelapor menutup issue-nya sendiri setelah dapat jawaban/grup, atau pemilik menutup setelah menjawab."
+  ],
+  "caveats": [
+    "Label 'easy' tidak terverifikasi melalui Search API karena retry 403 secondary rate-limit habis; keabsenannya disimpulkan dari daftar label repo (11 label) yang tidak memuat 'easy' maupun label beginner lain selain 'good first issue' dan 'help wanted'.",
+    "Sampel berlabel sangat miring ke non-tugas: seluruh 17 issue berasal dari label 'help wanted' (closed 'good first issue'=0), dipasang PKUFlyingPig pada semua issue, sering berdekatan dengan pembuatan/jawaban, sehingga label tidak membuktikan adanya kohort tugas beginner.",
+    "Sampel lama dan tidak merata: 16 dari 17 issue dibuat 2021-2024 dan hanya #764 dari 2025; urutan updated-desc tetap didominasi issue lama.",
+    "Hanya satu cross-reference PR di seluruh sampel (#682 untuk #678); PR 'diam' xiaotianxt bukan klaim sehingga successful_claims kosong, dan tidak ada bukti dari sampel ini tentang jalur PR untuk issue non-berlabel.",
+    "Status core disimpulkan dari author_association di data issue (PKUFlyingPig=OWNER; pelapor lain mayoritas NONE) dan perilaku merge/close/label, bukan dari daftar kolaborator terpisah.",
+    "Anomali timeline #331: event closed/reopened/closed dengan actor None termasuk penutup not_planned, tanpa komentar penyelesaian; ditafsirkan sebagai close tanpa PR, bukan resolusi."
+  ]
+}

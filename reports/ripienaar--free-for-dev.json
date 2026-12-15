@@ -1,0 +1,66 @@
+{
+  "version": 4,
+  "repo": "ripienaar/free-for-dev",
+  "sample_scope": "Search API per label (closed, updated desc, pacing 2.2s, retry 403 dengan backoff; percobaan pertama kena secondary rate limit lalu retry terpaced berhasil): 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0; union berlabel=0. Fallback closed overall juga 0 karena repo menonaktifkan Issues (repo API: has_issues=false; Search repo:... is:issue total=0 untuk open maupun closed). Karena tidak ada issue sama sekali, sampel proxy yang dibaca penuh (PR body, semua komentar, reviews, timeline, merged_by/merged_at) adalah 20 PR closed terbaru via Search is:pr is:closed (total 5.056), updated desc 2026-12-10 s.d. 2026-12-15 kecuali #1573 (PR 2020 yang necrobumped masuk). sampled_issue_numbers di bawah berisi nomor PR sampel proxy tersebut, BUKAN nomor issue. Dari 20: 8 merged, 12 closed tanpa merge.",
+  "sampled_issue_numbers": [5376, 5369, 5375, 5373, 5370, 5367, 5368, 5366, 5364, 5363, 5362, 5361, 5354, 5359, 5356, 5357, 5355, 1573, 5352, 5351],
+  "confidence": "low",
+  "narrative": "Pola dominan di ripienaar/free-for-dev bukan claim-issue sama sekali: Issues repo ini dimatikan (has_issues=false), Search API untuk kesembilan label pemula dan untuk closed overall sama-sama mengembalikan 0, dan tidak ada satu pun dari 20 PR closed terbaru yang memiliki assignee, label, komentar klaim, atau cross-reference ke issue. Mengambil pekerjaan berarti membuka PR pengajuan secara langsung, dan gerbangnya kurasi satu orang: owner ripienaar (authorAssociation OWNER di komentar-komentarnya) adalah satu-satunya merger dan penutup di sampel — kedelapan PR yang merged semuanya merged_by ripienaar, dan PR yang tidak diterima ia tutup tanpa merge. Dari 20 sampel, 8 merged (biasanya dalam hitungan jam, disertai komentar singkat 'Thanks' dari ripienaar) dan 12 ditutup tanpa merge dengan alasan kurasi yang dibaca dari utasnya: kategori sudah jenuh (form backend dan situs monitoring website), toolbox site, free DNS, dan pengajuan yang dinilai AI-authored; dua PR duplikat untuk layanan yang sama (#5355 dan #5356, Hibira) sama-sama ditutup tanpa komentar, dan satu PR ditutup sendiri oleh penulisnya (#5357). Artinya 'close' di sini tidak berarti selesai: mayoritas sampel closed justru berarti ditolak. Tidak ada rantai claim->assign->PR->merge yang bisa dikutip — penulis PR yang merged tidak pernah mengklaim apa pun, mereka langsung mengirim entri README lewat template pengajuan, sehingga successful_claims kosong secara jujur dan kegagalan dicatat sebagai PR submission yang ditutup tanpa merge.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim. Issues dimatikan (has_issues=false; Search is:issue total=0), dan di ke-20 utas yang dibaca tidak ada komentar pengambilan dari siapa pun. 'Mengambil' sama dengan membuka PR baru berisi pengajuan entri README; contoh pola ini semua PR sampel, misalnya #5364 yang langsung menambahkan 'Mapricot' ke section pemetaan tanpa diskusi pendahuluan.",
+    "assign": "Tidak ada assignment sama sekali: assignees kosong di semua 20 PR sampel, tidak ada bot assign, tidak ada label pemula, dan tidak ada maintainer yang menawarkan issue. Keputusan sepenuhnya di ripienaar sebagai owner — ia me-merge, meminta perubahan lewat review (mis. #5367 sempat closed lalu reopened dan beberapa kali direview sebelum merged), atau menutup tanpa merge.",
+    "pr": "PR-first dan PADAT template: PR body wajib memakai template 'Free SaaS Offering Submission' dan mencentang semua Requirements (SaaS bukan self-hosted; free tier bukan sekadar trial; pricing terlihat tanpa signup/telepon; menyebutkan apa yang gratis; belum terdaftar; ada kontak dan privacy policy; bukan produk browser-only), plus satu entri di section README yang tepat. Template menegaskan PR tanpa template atau yang ditulis AI akan ditutup tanpa review/diskusi. Isi PR yang lolos adalah penambahan satu layanan gratis (atau update entri yang ada, mis. perubahan limit free tier #5354 dan penghapusan layanan yang tidak lagi gratis #5362, keduanya merged oleh ripienaar).",
+    "close": "Hampir semua penutupan oleh ripienaar. Pada PR merged, timeline menunjukkan merged lalu closed oleh ripienaar pada detik yang sama — di sini close memang berarti resolved. Pada PR yang ditolak, ripienaar menutup tanpa merge, kadang dengan komentar alasan singkat ('We have enough form backends now sorry.' pada #5369; 'Ai authored submission' pada #5375), kadang tanpa komentar sama sekali (#5376, #5368, #5361, kedua Hibira). Satu PR ditutup penulisnya sendiri (#5357). Jadi closed != merged: 12 dari 20 close di sampel adalah penolakan."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "jeyk333",
+      "quote": "Formpit is a hosted form backend and form builder that allows developers to collect website form submissions without building their own backend.",
+      "issue_number": 5369,
+      "issue_url": "https://github.com/ripienaar/free-for-dev/pull/5369",
+      "outcome": "Kutipan dari PR body (bukan komentar klaim; klaim tidak ada di repo ini). PR ditutup ripienaar tanpa merge; komentar maintainer menyatakan form backend sudah cukup banyak. issue_number/issue_url menunjuk PR proxy karena Issues dimatikan."
+    },
+    {
+      "author_login": "ipflyworld",
+      "quote": "It works with both IPv4 and IPv6, and there's a free forever for testing and small projects, educational purposes, studying.",
+      "issue_number": 5375,
+      "issue_url": "https://github.com/ripienaar/free-for-dev/pull/5375",
+      "outcome": "Kutipan dari PR body. PR ditutup ripienaar tanpa merge dengan komentar maintainer 'Ai authored submission' — template repo memang menolak submission tertulis-AI. issue_number/issue_url menunjuk PR proxy karena Issues dimatikan."
+    },
+    {
+      "author_login": "digitalprophets11",
+      "quote": "6 tools all free no sign up",
+      "issue_number": 5366,
+      "issue_url": "https://github.com/ripienaar/free-for-dev/pull/5366",
+      "outcome": "Kutipan dari PR body. PR ditutup ripienaar tanpa merge; komentar maintainer menolak toolbox sites ('We don't accept these toolbox sites anymore thanks'). issue_number/issue_url menunjuk PR proxy karena Issues dimatikan."
+    },
+    {
+      "author_login": "deflinhec",
+      "quote": "Hibira is a hosted WebSocket service that works with the Pusher protocol, so you only need to change the host and keys.",
+      "issue_number": 5356,
+      "issue_url": "https://github.com/ripienaar/free-for-dev/pull/5356",
+      "outcome": "Kutipan dari PR body PR #5356. Penulis mengirim dua PR untuk layanan yang sama (#5355 'Add Hibira' dan #5356); keduanya ditutup ripienaar tanpa merge dan tanpa komentar — submission duplikat tidak diselamatkan. issue_number/issue_url menunjuk PR proxy karena Issues dimatikan."
+    },
+    {
+      "author_login": "MiljenkoR",
+      "quote": "Added StatusDrift to the monitoring services list with details on its features and free tier.",
+      "issue_number": 5352,
+      "issue_url": "https://github.com/ripienaar/free-for-dev/pull/5352",
+      "outcome": "Kutipan dari PR body (penulis mendisclose afiliasi dan menautkan pricing). PR ditutup ripienaar tanpa merge dengan alasan kurasi: kategori monitoring website sudah terlalu banyak dan masuknya layanan serupa tidak menambah nilai. issue_number/issue_url menunjuk PR proxy karena Issues dimatikan."
+    }
+  ],
+  "steps": [
+    "Jangan cari issue atau label pemula — Issues repo ini dimatikan dan Search mengembalikan 0 untuk semua label itu. Satu-satunya jalan masuk adalah PR baru yang menambah satu entri ke README di section yang tepat (atau mengupdate/menghapus entri yang sudah ada bila limit free tier berubah atau layanan berhenti gratis).",
+    "Isi template 'Free SaaS Offering Submission' persis seperti tertulis dan centang semua Requirements dengan jujur: SaaS bukan self-hosted, free tier (bukan trial), pricing terlihat tanpa signup atau telepon, jelaskan apa yang gratis, layanan belum terdaftar, ada kontak pengelola dan privacy policy, bukan produk browser-only. Template menyatakan PR tanpa template atau yang ditulis AI ditutup tanpa review.",
+    "Hindari kategori yang ditolak template dan komentar maintainer di sampel: free DNS, toolbox/multi-tool sites, email generator palsu/sementara, hosting ala cPanel+PHP/MySQL, situs purely client-side, copy-paste layanan lain tanpa nilai tambah, serta kategori jenuh seperti form backend dan monitoring website generik (HTTP/ping/sertifikat) yang berulang kali ditolak di sampel terakhir.",
+    "Kirim satu PR per layanan dan sebutkan afiliasi bila ada (pengajuan yang lolos mendisclose keterkaitan penulis dengan layanan); penulis #5355/#5356 mendapat kedua PR 'Hibira'-nya ditutup tanpa merge, jadi duplikat tidak dibaca sebagai dua kesempatan.",
+    "Terima kurasi ripienaar sebagai keputusan final: ia satu-satunya yang me-merge (kedelapan PR merged di sampel olehnya, umumnya dengan komentar 'Thanks'), dan PR yang ditolak ia tutup tanpa merge — kadang tanpa komentar. Template memperingatkan penulis yang argumentatif/abuse akan diblokir, jadi jangan membantah penolakan di utas atau membuka ulang submission yang sama."
+  ],
+  "caveats": [
+    "Deviasi sampel yang dipaksakan struktur repo: tidak ada issue yang bisa disampel (has_issues=false, Search is:issue total=0), sehingga 20 PR closed terbaru dibaca sebagai proxy satu-satunya artefak kontribusi. sampled_issue_numbers dan failed_claims.issue_number berisi nomor PR; failed_claims.issue_url menunjuk URL /pull/ yang bersangkutan, bukan /issues/.",
+    "Percobaan Search pertama menabrak secondary rate limit (403 berulang dari token bersama); setelah pacing 2.2s dan backoff lebih panjang semua query label dan fallback berhasil dan konsisten mengembalikan 0, dikonfirmasi juga lewat repo API (has_issues=false) dan Search is:pr (total 5.056 closed PR).",
+    "Skew sampel updated-desc: #1573 adalah PR tahun 2020 (merged 2020-07-10 oleh ripienaar) yang masuk 20 terbaru karena bump aktivitas; 19 sisanya dibuat 2026-12-10 s.d. 2026-12-15, jadi sampel sangat segar sekaligus sangat bergantung pada selera kurasi saat ini.",
+    "successful_claims sengaja kosong: kedelapan penulis PR merged tidak pernah membuat komentar klaim (memang tidak ada mekanisme klaim) — mereka silent PR winners dalam terminologi analisis ini, dicatat di narrative bukan sebagai claim. Tidak ada core self-merge di sampel (semua merged_by=ripienaar, berbeda dari penulis), dan status core terverifikasi via authorAssociation OWNER/CONTRIBUTOR/NONE pada komentar, bukan inferensi semata.",
+    "Tidak ditemukan cross-reference issue/PR di timeline ke-20 sampel, tidak ada bot di utas (tidak ada stale-bot sweep; semua close oleh ripienaar atau satu oleh penulis), dan review bodies pada #5367 kosong sehingga iterasi maintainer di PR itu hanya terlihat dari urutan event closed/reopened/review states."
+  ]
+}

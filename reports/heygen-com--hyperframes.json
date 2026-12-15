@@ -1,0 +1,253 @@
+{
+  "version": 4,
+  "repo": "heygen-com/hyperframes",
+  "sample_scope": "Search API per label (repo:heygen-com/hyperframes is:issue is:closed, sort updated desc, per-label dipanggil terpisah, pace 2.2s, retry 403 dengan backoff): 'good first issue' total_count 16, 'help wanted' 37 (30 pertama diambil), 'good-first-issue' 0, 'beginner-friendly' 0, 'easy' 0, 'easy pickings' 0, 'first-timers-only' 0; 'beginner' dan 'starter' TIDAK terverifikasi — retry 403/rate-limit habis (4x backoff) lalu tercatat 0 oleh skrip, jadi nol untuk dua label ini adalah unverified, bukan bukti kosong. Union berlabel = 32 issue unik (>=8, tanpa fallback closed-overall). Sampel = 20 closed berlabel terbaru menurut updated_at (2026-11-05 sampai 2026-12-11): 5582, 5589, 7279, 4058, 9213, 9214, 5583, 7272, 5580, 7671, 7668, 7669, 7672, 5555, 7276, 5587, 5585, 7275, 5590, 5586. Per issue dibaca: issue body/labels/assignees, semua komentar (0-3 per issue), timeline penuh (event ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED/dll.), dan setiap PR cross-referenced beserta author/state/merged/merged_by/body. Repo dibuat 2026-03-10, has_issues=true.",
+  "sampled_issue_numbers": [
+    5582,
+    5589,
+    7279,
+    4058,
+    9213,
+    9214,
+    5583,
+    7272,
+    5580,
+    7671,
+    7668,
+    7669,
+    7672,
+    5555,
+    7276,
+    5587,
+    5585,
+    7275,
+    5590,
+    5586
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominannya di heygen-com/hyperframes adalah klaim informal tanpa kunci sama sekali: dalam 20 issue sampel tidak ada satu pun event ASSIGNED/UNASSIGNED dan assignees selalu kosong, termasuk pada #5590 di mana Dante-dan secara eksplisit menulis 'Please assign this to me.' namun tidak pernah di-assign dan PR-nya tetap di-merge. Siapa pun boleh berkomentar 'I'd like to take this one' (sering untuk tugas kelas CS146S) lalu langsung membuka PR; yang menentukan bukan siapa yang mengaku pertama, melainkan PR siapa yang pertama di-merge maintainer. Akibatnya race PR sering dan kejam: #7276 menerima tiga PR untuk perubahan satu baris pada hari yang sama (hanya ump45nose yang di-merge), #9214 menerima empat PR tanpa satu pun komentar klaim (pemenang diam-diam bunnyloop7, PR #9217), dan pada #5589, #5582, serta #7668 pemenang akhirnya justru orang yang tidak pernah mengaku di issue tersebut (masing-masing erywim #8988, wasabihu #8436, shurtado24 #7716), mengalahkan pengaku yang PR-nya ditutup tanpa merge. Gerbang nyatanya adalah review dan merge oleh dua orang inti yang muncul sebagai author issue, pemberi label triage/ready, reviewer yang disebut di body issue, sekaligus merger: miguel-heygen dan jrusso1020. Merge biasanya diikuti close oleh orang yang sama dalam detik yang sama, sering dalam sesi batch (misalnya beberapa issue ditutup 2026-11-07T00:34:59Z). Risiko terbesar bukan penolakan, melainkan diam: PR #7430 milik aditigaur27 ditutup stale bot setelah 21 hari tanpa review lalu dihidupkan lagi sebagai PR #9446 yang akhirnya di-merge, dan pola stale yang sama menimpa PR #5698 milik chiarorosa pada #4058 sebelum diambil alih mertkayacs. Satu-satunya pengecualian penting adalah #7272, di mana jrusso1020 meng-carry PR diam-diam sx4im (#7286) sebagai PR #9036 dengan author==merged_by karena main mewajibkan signed commit — itu pekerjaan core, bukan klaim eksternal yang berhasil, dan dua PR pengaku wanjinhao1 kalah di sana. Reporter-fix juga ada tetapi tidak menang: CasbaL melaporkan sekaligus mengerjakan #4058 lewat PR #4059 yang ditutup tanpa merge karena review meminta bukti errno dari hardware Windows nyata.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim resmi, tidak ada bot assign, dan tidak ada larangan mengaku. Klaim berbentuk komentar bebas di issue — pendek ('I'll take this issue!' — jvarah di #7669) atau disertai rencana file/tabel pengujian spesifik (bardrop di #7672, PaprikaChen di #5555 yang mengusulkan pengukuran dulu). Komentar semacam itu tidak mengunci apa pun: beberapa pengaku di issue yang sama hidup berdampingan (#5582 IceCoooola lalu DanielMcSheehy; #7276 ump45nose lalu rezamuliawijaya dalam hitungan menit), dan orang yang tidak pernah berkomentar pun bisa menang lewat PR diam-diam (erywim di #5589, bunnyloop7 di #9214, wasabihu di #5582). Mengaku berfungsi sebagai sinyal niat dan koordinasi sopan (Muzzy5150 secara eksplisit menawarkan mundur kepada pengaku sebelumnya yabhinav1 di #5585; mertkayacs menawarkan hal yang sama kepada chiarorosa di #4058), bukan sebagai reservasi.",
+    "assign": "Assignment tidak pernah terjadi di sampel: nol event ASSIGNED/UNASSIGNED di timeline ke-20 issue, assignees selalu []. Permintaan assign eksplisit pun tidak dipenuhi — Dante-dan menulis 'Please assign this to me.' di #5590 dan tetap tidak di-assign, namun PR #5594-nya di-merge. Jadi jangan menunggu atau meminta assignment; sejak label triage/ready dan reviewer (biasanya @miguel-heygen) sudah tercantum di body issue, issue itu terbuka untuk siapa saja yang membuka PR yang bisa di-merge.",
+    "pr": "PR adalah satu-satunya jalur, dan ini race first-to-merge untuk scope yang persis seperti tertulis di issue (issue-issue ini sangat terstruktur: file, scope, dan 'Done when' disebut eksplisit). PR yang menang biasanya memakai 'Fixes #N' dan menutup scope dalam satu PR yang bersih; yang kalah ditutup tanpa merge, sering serentak pada menit yang sama ketika pemenang di-merge (batch 2026-11-07 pada #7276 dan #7671). Kegagalan khas: (1) kalah race oleh PR diam-diam atau PR pengaku lain, (2) ditutup stale bot setelah tidak ada review — PR #7430 aditigaur27 (dinyatakan sendiri di body PR penggantinya #9446: 'the stale bot closed after 21 days without a review'), PR #5698 chiarorosa, PR #6347 ezhil56x — obatnya menghidupkan kembali sebagai PR baru hasil rebase (#9446, dan takeover mertkayacs #9384 dari #5698), (3) unsigned commit ditolak secara tidak langsung karena main mewajibkan signed commit sehingga core me-carry perubahan apa adanya (#7272, PR #9036 jrusso1020 membawa #7286 milik sx4im), dan (4) review meminta bukti empiris sebelum merge (pada #4058, komentar miguel-heygen menjelaskan PR pertama #4059 tidak akan membantu karena EBUSY dilempar sinkron dari spawn()). Maintainer juga mengarahkan diskusi kembali ke PR ('Discussion ... is best kept on that PR' di #4058).",
+    "close": "Close mengikuti merge secara mekanis: merged_at PR pemenang dan closed_at issue berjarak sekitar satu detik, dilakukan oleh merger (miguel-heygen atau jrusso1020), dengan state_reason=completed — terlihat jelas pada #5586 (PR #5680 di-merge 04:19:59Z, issue ditutup jrusso1020 04:20:02Z) dan pola yang sama di hampir semua sampel. Jadi di repo ini 'closed' pada sampel berlabel ini memang berarti resolved lewat PR yang di-merge, bukan sapuan bot; bot (stale) justru menutup PR yang tidak bergerak, bukan issue-nya. Pengecualian yang harus dibaca hati-hati: #7272 ditutup oleh PR carry-over core jrusso1020 (author==merged_by), dan beberapa PR cross-referenced di timeline bersifat insidental/follow-up bukan penutup issue (#6215 milik miguel-heygen di #5586, #7910/#9057 milik Deanbarrow10 di #7669/#7672) — ketiganya dikecualikan dari hitungan klaim berhasil."
+  },
+  "successful_claims": [
+    {
+      "author_login": "aditigaur27",
+      "quote": "Claiming this for my CS146S class! I'll install each manifest's `files[].target` entries into the temp project before linting and add a fixture test for",
+      "issue_number": 7279,
+      "issue_url": "https://github.com/heygen-com/hyperframes/issues/7279",
+      "pr_number": 9446,
+      "pr_url": "https://github.com/heygen-com/hyperframes/pull/9446"
+    },
+    {
+      "author_login": "mertkayacs",
+      "quote": "#5698 was closed as stale yesterday. @chiarorosa, if you're not picking it back up, I'd like to carry it over the line: retry only synchronous",
+      "issue_number": 4058,
+      "issue_url": "https://github.com/heygen-com/hyperframes/issues/4058",
+      "pr_number": 9384,
+      "pr_url": "https://github.com/heygen-com/hyperframes/pull/9384"
+    },
+    {
+      "author_login": "ManasDasri",
+      "quote": "Hi, I'd like to pick this up.\n\nPlan is the pre-filter from the issue: once per audit call, bucket the rects of every element in the document into a 64px",
+      "issue_number": 9213,
+      "issue_url": "https://github.com/heygen-com/hyperframes/issues/9213",
+      "pr_number": 9285,
+      "pr_url": "https://github.com/heygen-com/hyperframes/pull/9285"
+    },
+    {
+      "author_login": "ksong151",
+      "quote": "Hi! I'd like to take this one if it's still available. (currently stale)\n\nMy plan:\n\n1. **`Tooltip`**: add an optional `shortcut` prop. It renders the",
+      "issue_number": 5583,
+      "issue_url": "https://github.com/heygen-com/hyperframes/issues/5583",
+      "pr_number": 9184,
+      "pr_url": "https://github.com/heygen-com/hyperframes/pull/9184"
+    },
+    {
+      "author_login": "ksong151",
+      "quote": "Hi, i'd like to work on this issue. I see #6042 has been a draft without commits since 10/22. If its author is still working on it I'm happy to step back",
+      "issue_number": 5580,
+      "issue_url": "https://github.com/heygen-com/hyperframes/issues/5580",
+      "pr_number": 7478,
+      "pr_url": "https://github.com/heygen-com/hyperframes/pull/7478"
+    },
+    {
+      "author_login": "shurtado24",
+      "quote": "claimed this issue in our Stanford CS146S class chat, and I’m commenting here as well.\n\nI plan to update the two commands to use the existing timeout",
+      "issue_number": 7671,
+      "issue_url": "https://github.com/heygen-com/hyperframes/issues/7671",
+      "pr_number": 7715,
+      "pr_url": "https://github.com/heygen-com/hyperframes/pull/7715"
+    },
+    {
+      "author_login": "bardrop",
+      "quote": "I'd like to take this one. Plan: `positiveInteger` / `nonNegativeNumber` in `check.ts` take the flag name, return the default only when the flag is",
+      "issue_number": 7672,
+      "issue_url": "https://github.com/heygen-com/hyperframes/issues/7672",
+      "pr_number": 7673,
+      "pr_url": "https://github.com/heygen-com/hyperframes/pull/7673"
+    },
+    {
+      "author_login": "PaprikaChen",
+      "quote": "take this issue. I’ll start by checking the existing discussion and open PRs, then compare 4:2:0 and 4:4:4 on a small set of representative clips using",
+      "issue_number": 5555,
+      "issue_url": "https://github.com/heygen-com/hyperframes/issues/5555",
+      "pr_number": 5820,
+      "pr_url": "https://github.com/heygen-com/hyperframes/pull/5820"
+    },
+    {
+      "author_login": "ump45nose",
+      "quote": "I'll take this — planning to add `crypto.randomUUID` to the `non_deterministic_code` pattern list in `packages/lint/src/rules/core.ts` and cover it with a",
+      "issue_number": 7276,
+      "issue_url": "https://github.com/heygen-com/hyperframes/issues/7276",
+      "pr_number": 7322,
+      "pr_url": "https://github.com/heygen-com/hyperframes/pull/7322"
+    },
+    {
+      "author_login": "mrmenon23",
+      "quote": "I'd like to take this for my CS146S OSS contribution. Plan: make the zoom readout in `PreviewZoomOverlay.tsx` an editable input (Enter applies, Esc/blur",
+      "issue_number": 5587,
+      "issue_url": "https://github.com/heygen-com/hyperframes/issues/5587",
+      "pr_number": 5708,
+      "pr_url": "https://github.com/heygen-com/hyperframes/pull/5708"
+    },
+    {
+      "author_login": "Muzzy5150",
+      "quote": "planning to implement the accepted scope: Studio-focus Escape cancellation that restores the pre-pick selection, plus a compact `tag#id` / `tag.class` /",
+      "issue_number": 5585,
+      "issue_url": "https://github.com/heygen-com/hyperframes/issues/5585",
+      "pr_number": 6900,
+      "pr_url": "https://github.com/heygen-com/hyperframes/pull/6900"
+    },
+    {
+      "author_login": "SophiaHuangCc",
+      "quote": "take this issue for my second CS146S OSS contribution. I’ll add JSON output to hyperframes telemetry status using the existing CLI pattern, cover the five",
+      "issue_number": 7275,
+      "issue_url": "https://github.com/heygen-com/hyperframes/issues/7275",
+      "pr_number": 7289,
+      "pr_url": "https://github.com/heygen-com/hyperframes/pull/7289"
+    },
+    {
+      "author_login": "Dante-dan",
+      "quote": "Please assign this to me.",
+      "issue_number": 5590,
+      "issue_url": "https://github.com/heygen-com/hyperframes/issues/5590",
+      "pr_number": 5594,
+      "pr_url": "https://github.com/heygen-com/hyperframes/pull/5594"
+    },
+    {
+      "author_login": "vincent65",
+      "quote": "I'd like to take this one (CS 146S OSS contribution).\n\nPlan: replace the boolean `additive` flag that both marquee paths thread today with a small",
+      "issue_number": 5586,
+      "issue_url": "https://github.com/heygen-com/hyperframes/issues/5586",
+      "pr_number": 5680,
+      "pr_url": "https://github.com/heygen-com/hyperframes/pull/5680"
+    },
+    {
+      "author_login": "jvarah",
+      "quote": "I'll take this issue!",
+      "issue_number": 7669,
+      "issue_url": "https://github.com/heygen-com/hyperframes/issues/7669",
+      "pr_number": 7678,
+      "pr_url": "https://github.com/heygen-com/hyperframes/pull/7678"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "DanielMcSheehy",
+      "quote": "I'll take this. The clip name is measured against its box, and only a name that is actually cut off gets the shared Tooltip with the full label. A name",
+      "issue_number": 5582,
+      "issue_url": "https://github.com/heygen-com/hyperframes/issues/5582",
+      "outcome": "PR #5835 miliknya ditutup tanpa merge (2026-11-21); pemenang diam-diam wasabihu lewat PR #8436 yang di-merge jrusso1020, tanpa komentar klaim dari wasabihu di issue."
+    },
+    {
+      "author_login": "IceCoooola",
+      "quote": "taking this for my Stanford CS146S class's OSS contribution.",
+      "issue_number": 5582,
+      "issue_url": "https://github.com/heygen-com/hyperframes/issues/5582",
+      "outcome": "Tidak ada PR darinya di thread; klaim tidak mengunci issue dan disalip DanielMcSheehy lalu wasabihu (pemenang diam-diam, PR #8436)."
+    },
+    {
+      "author_login": "SidtheCSKid",
+      "quote": "Claiming this for my OSS contribution!",
+      "issue_number": 5589,
+      "issue_url": "https://github.com/heygen-com/hyperframes/issues/5589",
+      "outcome": "PR #5862 miliknya ditutup tanpa merge; iampcipherdev (PR #5600, juga tanpa klaim) dan akhirnya erywim (PR #8988, tanpa komentar klaim) — erywim yang di-merge miguel-heygen."
+    },
+    {
+      "author_login": "chiarorosa",
+      "quote": "I'd like to take this one. The review on the closed #4059 asked for the real errno from Windows hardware, so I measured that first. It changes the shape",
+      "issue_number": 4058,
+      "issue_url": "https://github.com/heygen-com/hyperframes/issues/4058",
+      "outcome": "PR #5698 ditutup sebagai stale pada 2026-12-02 setelah review meminta pengukuran Windows nyata; mertkayacs mengambil alih dan PR #9384-nya yang di-merge."
+    },
+    {
+      "author_login": "wanjinhao1",
+      "quote": "I'd like to work on this one — I'll report `invalid-duration` (and `invalid-track-index`) as lint errors in `composition.ts` with tests for `\"2s\"`,",
+      "issue_number": 7272,
+      "issue_url": "https://github.com/heygen-com/hyperframes/issues/7272",
+      "outcome": "Dua PR-nya (#7319, #7323) ditutup tanpa merge pada batch yang sama; perubahan akhirnya dibawa core jrusso1020 sebagai PR #9036 (author==merged_by, carry-over tanpa perubahan dari PR diam-diam #7286 milik sx4im) sehingga bukan successful claim eksternal."
+    },
+    {
+      "author_login": "B-Payal",
+      "quote": "I'd like to work on this issue. I'll first inspect the existing shortcuts panel and keyboard event handling, then add the shortcut and regression tests.",
+      "issue_number": 5580,
+      "issue_url": "https://github.com/heygen-com/hyperframes/issues/5580",
+      "outcome": "Tidak ada PR darinya; PR diam-diam xiajiahang #6042 masih open/draft dan ksong151 yang akhirnya di-merge lewat PR #7478."
+    },
+    {
+      "author_login": "bardrop",
+      "quote": "I'd like to take this one. Plan: switch `capture` and `grade-compare` to `parseTimeoutMs` with their current defaults (120000 / 5000), update the two",
+      "issue_number": 7671,
+      "issue_url": "https://github.com/heygen-com/hyperframes/issues/7671",
+      "outcome": "Mengaku lebih dulu dan membuka PR #7677, tetapi PR itu ditutup tanpa merge beberapa menit setelah PR #7715 milik shurtado24 di-merge jrusso1020 — kalah race, bukan kalah kualitas klaim."
+    },
+    {
+      "author_login": "ksong151",
+      "quote": "Hi! I’d like to take this one if it’s still available.",
+      "issue_number": 7668,
+      "issue_url": "https://github.com/heygen-com/hyperframes/issues/7668",
+      "outcome": "Rencana detailnya tidak berbuah PR atas namanya; shurtado24 (yang mengaku di issue lain #7671, bukan di sini) membuka PR #7716 dan itu yang di-merge miguel-heygen."
+    },
+    {
+      "author_login": "yabhinav1",
+      "quote": "I'd like to take this one.\n\nPlan: the runtime already handles Esc inside the preview and posts `pick-mode-cancelled`, so the gap is Esc while focus is in",
+      "issue_number": 5585,
+      "issue_url": "https://github.com/heygen-com/hyperframes/issues/5585",
+      "outcome": "Tidak ada PR darinya; Muzzy5150 mengaku secara eksplisit menanyakan koordinasi padanya lalu PR #6900-nya di-merge."
+    },
+    {
+      "author_login": "rezamuliawijaya",
+      "quote": "Picking this up — will add `crypto.randomUUID` to the `non_deterministic_code` pattern list in `packages/lint/src/rules/core.ts` with a test in",
+      "issue_number": 7276,
+      "issue_url": "https://github.com/heygen-com/hyperframes/issues/7276",
+      "outcome": "PR #7325 ditutup tanpa merge pada batch yang sama dengan tiga PR lain; yang di-merge adalah PR #7322 milik ump45nose, sementara PR diam-diam pertama sx4im (#7285) juga kalah."
+    },
+    {
+      "author_login": "IceCoooola",
+      "quote": "taking this for my Stanford CS146S class's OSS contribution.",
+      "issue_number": 5583,
+      "issue_url": "https://github.com/heygen-com/hyperframes/issues/5583",
+      "outcome": "Tidak ada PR darinya; ezhil56x membuka PR #6347 yang ditutup tanpa merge, lalu ksong151 mengaku dengan syarat “if it’s still available” dan PR #9184-nya di-merge."
+    }
+  ],
+  "steps": [
+    "Jangan minta assignment — tidak pernah diberikan (bahkan 'Please assign this to me.' di #5590 diabaikan tanpa akibat). Begitu melihat label triage/ready + reviewer bernama di body, langsung kerjakan dan buka PR.",
+    "Tulis komentar klaim singkat berisi rencana konkret per file (pola yang berhasil: bardrop #7672, PaprikaChen #5555 yang mengukur dulu sebelum implementasi) — bukan untuk mengunci, melainkan agar takeover sopan dan duplikasi terlihat; sebelum mengaku, cek komentar dan PR cross-referenced, karena pengaku lain dan PR diam-diam bisa sudah berjalan (#5583, #5585).",
+    "Anggap ini race first-to-merge: kirim PR 'Fixes #N' yang menyelesaikan scope persis seperti tertulis (file dan 'Done when' sudah dirinci issue) secepat yang wajar; pada issue sepele satu baris (#7276) tiga PR muncul dalam sehari dan yang kalah ditutup tanpa merge bersamaan dengan merge pemenang.",
+    "Tandatangani commit (signed) sejak awal — main mewajibkannya; PR #7286 milik sx4im yang tidak signed akhirnya harus di-carry maintainer sebagai PR terpisah #9036 (#7272), dan jalur carry-over seperti itu adalah wewenang core, bukan hak kontributor.",
+    "Jangan biarkan PR diam tanpa review: stale bot menutup PR setelah 21 hari tanpa review (#7430). Jika PR-mu ditutup stale atau diambil alih, hidupkan kembali sebagai PR baru hasil rebase yang menautkan PR lama (#9446 menggantikan #7430), atau secara eksplisit tawarkan takeover kepada pemilik PR lama seperti mertkayacs pada #4058.",
+    "Untuk bug yang butuh bukti (mis. Windows spawn pada #4058), sertakan pengukuran nyata di PR/komentar sebelum diminta — review di repo ini menolak asumsi; anggota inti miguel-heygen dan jrusso1020 adalah reviewer sekaligus merger, dan diskusi teknis sebaiknya dipusatkan di PR, bukan di issue."
+  ],
+  "caveats": [
+    "Label 'beginner' dan 'starter' tidak terverifikasi: Search API mengembalikan 403 rate-limit berulang (4 attempt dengan backoff) sehingga angka 0 untuk keduanya dalam skrip adalah sisa kegagalan, bukan hasil pencarian yang sah; label lain yang dilaporkan 0 ('good-first-issue', 'beginner-friendly', 'easy', 'easy pickings', 'first-timers-only') kembali tanpa error. Terminologi repo ternyata 'difficulty/easy' (terlihat di label sampel) yang bukan termasuk daftar label yang diminta, jadi cakupan label beginner di luar 'good first issue'/'help wanted' mungkin under-sampled.",
+    "Sampel adalah 20 closed berlabel terbaru berdasarkan updated_at; karena repo baru dibuat 2026-03-10 dan issue sampel lahir Oktober-Desember 2026, ini kohort yang sangat segar dan didominasi kontributor kelas CS146S — pola ini belum tentu stabil untuk kontributor sukarela jangka panjang. Urutan updated-desc juga mencampur issue yang baru ditutup lama setelah dibuat (#4058 dibuat September, ditutup Desember).",
+    "Status 'core' disimpulkan secara perilaku, bukan dari endpoint collaborators: miguel-heygen (authorAssociation COLLABORATOR pada komentar #4058) dan jrusso1020 adalah author mayoritas issue, pemberi label triage/ready, reviewer yang disebut di body, dan merger hampir semua PR pemenang. PR dengan author==merged_by (termasuk #9036 dan PR insidental #6215) dikecualikan dari successful_claims sesuai aturan.",
+    "Sejumlah pemenang adalah silent PR winners tanpa komentar klaim (erywim #5589/PR #8988, wasabihu #5582/PR #8436, bunnyloop7 #9214/PR #9217, shurtado24 #7668/PR #7716, iwanturequity sebagian dari #9213/PR #9256) — mereka sengaja tidak dimasukkan ke successful_claims karena tidak ada kutipan klaim yang bisa diverifikasi, dan status newcomer mereka tidak dapat dipastikan dari thread. Kekalahan PR tanpa komentar klaim (mis. sx4im #7285, s1reyash/Divodude/ayam04 di #9214) hanya dicatat di narasi, bukan di failed_claims, karena tidak ada quote.",
+    "Cross-reference asing/insidental disingkirkan setelah verifikasi html_url repo: event cross-referenced PR #9212 (issue lain milik miguel-heygen yang muncul di timeline #9213) dan PR #13 bot 'Bounty digest' di #9214 bukan PR penutup issue sampel; PR follow-up Deanbarrow10 (#7910, #9057) dan PR #6215 miguel-heygen yang tertaut di #7669/#7672/#5586 juga bukan penutup issue-issue tersebut.",
+    "Reporter-fix #4058 (CasbaL, pelapor sekaligus author PR #4059) dicatat sebagai konteks: PR-nya ditutup tanpa merge setelah review meminta pengukuran hardware, jadi ia tidak masuk successful_claims maupun failed_claims sebagai klaim eksternal.",
+    "Komentar per issue dalam sampel sangat sedikit (0-3), sehingga absennya event assignment yang teramati bergantung pada kepercayaan timeline API; tidak ada timeline yang melebihi satu halaman (maksimum 66 event pada #5555, sebagian besar event 'referenced' berulang oleh author PR yang sama)."
+  ]
+}

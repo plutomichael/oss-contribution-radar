@@ -1,0 +1,47 @@
+{
+  "version": 4,
+  "repo": "hugohe3/ppt-master",
+  "sample_scope": "Search API per label (closed, updated desc, pace 2.2s, 403 retry): 'good first issue'=0 (confirmed on paced retry + REST closed-label list = []), 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0; union labelled closed = 0 (<8) so fallback to newest 20 closed overall (total closed 168). Repo labels list contains 'good first issue' and 'help wanted' but no closed issue carries them. Sampled #382,#381,#372,#366,#368,#369,#364,#360,#361,#357,#351,#111,#350,#348,#347,#346,#343,#342,#331,#329 (created 2026-05-17..2026-12-14, mostly 2026-10-12). Per issue read: all comments, ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED timeline, current assignees, and cross-referenced PRs (373,362,349,383,363) plus comment/body-mentioned PR #341 fetched separately.",
+  "sampled_issue_numbers": [382, 381, 372, 366, 368, 369, 364, 360, 361, 357, 351, 111, 350, 348, 347, 346, 343, 342, 331, 329],
+  "confidence": "medium-low",
+  "narrative": "Pola dominannya bukan klaim–assign–PR ala newcomer, melainkan maintainer tunggal (hugohe3, OWNER) yang membaca issue yang sangat rinci lalu memperbaiki sendiri langsung di main dan menutup issue pada menit yang sama: itu terjadi pada #361 (commit 5860bbe2), #351 (b243a950), #369 (1e951c4d), #347 (3c6ffd0e), #331, #329, #364, #360, dan sebagian #372. Di seluruh 20 issue sampel tidak ada satu pun event ASSIGNED/UNASSIGNED dan tidak ada assignee aktif, jadi tidak ada mekanisme assign, bot assign, maupun deadline/unassign. Klaim verbal eksplisit hanya muncul sekali dan langsung berhasil: pranav-sirnapalli pada #348 bertanya apakah PR diinginkan, membuka PR #349 sendiri, dan di-merge hugohe3; maintainer lalu menegaskan bug dengan repro jelas tidak perlu diskusi issue dulu. Di luar itu PR eksternal yang merged bersifat diam-diam tanpa komentar klaim — NANA-YMS pada #373 hanya mengerjakan bagian ke-2 dari #372 (bagian ke-1 diperbaiki core langsung) — atau reporter-fix setelah maintainer memberi lingkup: kevindesuyo (pelapor #382) membuka PR #383 setelah hugohe3 menetapkan file/baris yang in-scope dan yang out-of-scope. Cross-reference juga tidak selalu berarti menyelesaikan: PR #362 (gao-jian-bin) dan #363 (liuye0209) sama-sama merged SETELAH issue #361/#350 ditutup core, pada topik lain. Kegagalan yang terdokumentasi adalah PR-first untuk perubahan prompt: Serendipity-Zzz mengirim PR #341 tentang aturan tanda baca, ditolak karena perubahan prompt wajib didiskusikan dan disepakati di issue dulu, lalu #341 ditutup unmerged bersama #343. Issue lain ditutup maintainer sebagai tidak akan dikerjakan (#368), tidak ada respons (#366), atau hasil diskusi yang ditolak (#111); beberapa ditutup sendiri oleh pelapor (#381 salah kirim, #346, #342 duplikat). Tidak ada penutupan massal oleh bot stale pada sampel ini.",
+  "how_take": {
+    "claim": "Tidak ada klaim formal. Satu-satunya komentar klaim dalam sampel adalah pranav-sirnapalli di #348: 'Hi, I'd like to work on this issue...' yang justru bertanya apakah PR diterima, lalu langsung membuka PR #349 — maintainer membalas bahwa bug dengan repro jelas boleh langsung PR tanpa diskusi. Pelapor #382 tidak berkomentar klaim sama sekali; ia mengirim PR #383 setelah maintainer mengundang PR satu-file dengan batas baris L18/L47/L57-58/L101. PR lain yang merged (#373) tidak didahului klaim apa pun, jadi klaim bukan gerbang dan bukan syarat.",
+    "assign": "Assign tidak ada di repo ini pada sampel: 0 event ASSIGNED/UNASSIGNED dan 0 assignee pada 20 issue. Tidak ada bot /assign, tidak ada penolakan assign dari maintainer karena assign memang tidak dipakai; 'pengambilan' terjadi secara de-facto siapa yang lebih dulu mengirim PR yang bisa diverifikasi, atau maintainer mengambil alih dan memperbaiki langsung di main (pola dominan, mis. #361/#351/#369 dalam hitungan jam).",
+    "pr": "Dua jalur: (1) jalur dominan — maintainer memperbaiki sendiri dengan direct commit ke main yang direferensikan di komentar penutup, tanpa PR eksternal; (2) jalur eksternal — PR fokus terhubung Fixes #N yang dibuka sendiri dan di-merge maintainer (hugohe3) dalam waktu kurang dari sehari bila repro terverifikasi (#349 untuk #348; #383 untuk #382). PR parsial juga bisa di-merge (#373 hanya bagian ke-2 #372, sisanya core). Gerbang kerasnya khusus perubahan prompt/spec: harus diskusi dan kesepakatan di issue dulu — PR #341 yang melanggar ditolak dan ditutup unmerged (#343), sedangkan perubahan spec #382 yang didiskusikan dulu dengan lingkup tertulis diterima.",
+    "close": "Penutupan hampir selalu oleh hugohe3, sering pada detik yang sama dengan merge/commit perbaikan (#349 merged 08:07:24Z, #348 closed 08:07:26Z; #383 merged 10:27:21Z, #382 closed 10:27:22Z), atau sesaat setelah komentar 'fixed on main in <sha>'. Jadi closed umumnya berarti resolved di main. Pengecualian: ditutup maintainer sebagai ditolak/tidak direncanakan (#368, #343+#341, #111) atau tidak ada respons (#366); dan ditutup sendiri oleh pelapor (#381 '发错了，抱歉打扰', #346, #342 duplikat #343). Tidak ada bot stale/closure massal pada sampel."
+  },
+  "successful_claims": [
+    {
+      "author_login": "pranav-sirnapalli",
+      "quote": "Hi, I'd like to work on this issue. I'm using Windows, so I can reproduce the failing test and verify the fix locally.",
+      "issue_number": 348,
+      "issue_url": "https://github.com/hugohe3/ppt-master/issues/348",
+      "pr_number": 349,
+      "pr_url": "https://github.com/hugohe3/ppt-master/pull/349"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Serendipity-Zzz",
+      "quote": "我已提交 PR #341，但随后注意到贡献指南要求提示词修改先在 issue 中讨论，因此补充此 issue，请维护者确认是否接受这个方向。",
+      "issue_number": 343,
+      "issue_url": "https://github.com/hugohe3/ppt-master/issues/343",
+      "outcome": "PR-first ditolak: maintainer menyatakan perubahan prompt harus didiskusikan dan disepakati di issue sebelum PR; #343 ditutup dan PR #341 ditutup unmerged pada 2026-11-01 (kutipan dari body issue #343, bukan komentar)."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign — tidak ada mekanisme assign di repo ini (#348 dibalas 'feel free to open a PR directly'). Untuk bug kode dengan repro jelas, langsung buka PR fokus dengan 'Fixes #N' dan bukti reproduksi sebelum/sesudah di lingkunganmu sendiri (model #349: Windows 11, Python 3.14.3, test gagal sebelum fix dan lulus sesudahnya).",
+    "Untuk perubahan prompt/spec/template/style, kebalikannya: diskusi di issue dan dapatkan persetujuan maintainer TERLEBIH DAHULU dengan lingkup tertulis (file, nomor baris, in-scope/out-of-scope) seperti pada #382 sebelum membuka PR — PR-first #341 untuk aturan prompt ditolak dan ditutup unmerged pada #343.",
+    "Sebelum PR spec/prompt, jalankan gate repo: prompt_audit.py (diminta eksplisit di #382) dan attribution_guard.py; jaga perubahan tetap satu-file/ringkas dan jangan menaikkan token budget tanpa alasan (budget #341 sempat dilampaui). Baca CONTRIBUTING.md bagian AI-assisted PRs yang dirujuk template PR #373.",
+    "Sertakan root cause + lokasi kode persis seperti issue yang cepat diperbaiki maintainer (#372 image_gen.py, #348 web_to_md.py:769) — tetapi sadari laporan issue saja biasanya membuat maintainer memperbaikinya sendiri di main; bila ingin PR-mu yang di-merge, kirimkan PR-nya, bukan hanya laporan.",
+    "Setelah maintainer memperbaiki langsung di main, verifikasi di commit terbaru dan komentar hasilnya di issue (pelapor #331 dan #329 diminta re-export/re-run dan mengonfirmasi di PowerPoint) — konfirmasi itulah yang menutup siklus; bila masih gagal, minta reopen dengan bukti baru."
+  ],
+  "caveats": [
+    "Fallback, bukan kohor beginner: 0 closed issue berlabel good first issue/help wanted walau label itu ada di daftar label repo, jadi sampel adalah 20 closed terbaru secara umum — pola 'tanpa assign' teramati konsisten, tetapi tidak membuktikan jalur newcomer beginner-labelled.",
+    "Core adalah satu orang (hugohe3, OWNER, penutup/pemerger di hampir semua thread); klasifikasi core bersifat perilaku/authorAssociation, bukan daftar collaborators terverifikasi terpisah.",
+    "Dua merged PR tidak dihitung sebagai successful_claims: #373 (NANA-YMS, silent PR winner tanpa komentar klaim, hanya bagian ke-2 #372) dan #383 (kevindesuyo, reporter-fix #382 setelah undangan maintainer — pelapor = penulis PR, tanpa kutipan klaim). PR #362 dan #363 cross-referenced SETELAH issue #361/#350 sudah closed dan tidak menyelesaikan issue tersebut, jadi dikeluarkan dari bukti rantai klaim.",
+    "Sampel sangat baru (Okt–Des 2026) kecuali #111 (Mei 2026, thread diskusi panjang yang terus dikomentari sampai Nov 2026 walau sudah closed) — repo dibuat 2025-12-10 sehingga riwayatnya pendek; pola maintainer-direct-fix mungkin berubah seiring skala.",
+    "Quote failed_claims diambil verbatim dari body issue #343 (bukan komentar, karena Serendipity-Zzz tidak berkomentar di #343) dan diverifikasi sebagai substring; outcome PR #341 diverifikasi lewat REST (merged=false, closed 2026-11-01T15:32:05Z)."
+  ]
+}

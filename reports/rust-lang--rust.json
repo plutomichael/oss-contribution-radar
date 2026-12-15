@@ -1,0 +1,78 @@
+{
+  "version": 4,
+  "repo": "rust-lang/rust",
+  "sample_scope": "Search API per-label (closed, updated desc, per_page=30, pacing 2.2s, 403 retry): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0 (first attempt 403 secondary limit, paced retry succeeded with 0), easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union labelled=0 (<8) sehingga fallback ke 20 issue closed terbaru overall (total_count=53856). Dibaca penuh per issue: semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees, dan detail PR cross-reference dalam repo. Rentang updated sampel terutama 2026-12-12..2026-12-15 (closed_at), plus dua issue lama yang ter-bump (#126009 dari 2024, #164019/#164571 dari 2026-10).",
+  "sampled_issue_numbers": [
+    167589,
+    167509,
+    167544,
+    167540,
+    167500,
+    167511,
+    164019,
+    126009,
+    166293,
+    167049,
+    167154,
+    164571,
+    167527,
+    167001,
+    167437,
+    166818,
+    167456,
+    166470,
+    166203,
+    166990
+  ],
+  "confidence": "low",
+  "narrative": "Di rust-lang/rust tidak ada jalur beginner-labelled pada sampel terbaru: sembilan label pemula yang dicoba menghasilkan 0 issue closed, sehingga pola yang terbaca berasal dari 20 issue closed terbaru secara umum dan mayoritas adalah bug compiler/rustdoc yang ditangani MEMBER. Klaim eksternal yang terverifikasi hanya dua: zakrad menulis '@rustbot claim' di #166990 lalu PR-nya #167098 di-merge, dan jdonszelmann menulis 'looking into it' di #167154, menugaskan dirinya sendiri, lalu PR #167204 di-merge. Sebaliknya LusterSourav mengklaim #166293 dengan '@rustbot claim', PR #166357-nya ditutup tanpa merge, ia di-unassign berulang kali lalu '@rustbot unclaim', dan issue akhirnya diperbaiki PR senyap estebank #167458 tanpa komentar klaim. Sebagian besar resolusi adalah core self-assign/self-fix: maxdexh, RalfJung, saethlin, ShoyuVanilla, JonathanBrouwer, dan bit-aloo (semua MEMBER kecuali noted) menugaskan diri sendiri atau langsung membuka PR, sering pada cluster issue terkait yang sama (mis. #167509/#167511/#167540/#167544 ditutup oleh PR #167553/#167561). Penutupan dominan terjadi detik yang sama ketika rust-bors[bot] me-merge PR ke bors queue, bukan oleh reporter. Klaim yang macet juga terlihat pada inti: PR #164789 dan #166358 milik JonathanBrouwer masih open setelah PR #166351 yang lebih sempit di-merge untuk #164571, dan PR #166197 tidak terpakai ketika #166203 diselesaikan PR lain.",
+  "how_take": {
+    "claim": "Mekanisme klaim yang terlihat adalah komentar '@rustbot claim' (triagebot) pada issue yang belum ter-assign: zakrad di #166990 dan LusterSourav di #166293 sama-sama memakainya. Jalur lain yang terbukti adalah komentar lunak 'looking into it' yang diikuti self-assign (jdonszelmann, #167154). Tidak terlihat klaim lewat label beginner, karena semua label tersebut 0 pada pencarian closed terbaru.",
+    "assign": "Assign dilakukan triagebot/rustbot setelah '@rustbot claim' (zakrad #166990, bit-aloo #164019/#167456 sebagai MEMBER), oleh maintainer, atau oleh penulis sendiri (self-assign yang sangat dominan pada MEMBER: maxdexh #167511/#167540/#167544, jdonszelmann #167154). Klaim tidak stabil: LusterSourav di #166293 di-assign rustbot 2026-11-22, di-unassign jieyouxu keesokan hari, di-assign lagi oleh theemathas, lalu di-unassign rustbot 2026-11-26 sebelum ia '@rustbot unclaim'.",
+    "pr": "PR yang menyelesaikan issue memakai 'Fixes/closes #<issue>' dan di-merge lewat rust-bors (merged_by=rust-bors[bot]), sering sebagai bagian rollup sehingga satu PR menutup beberapa issue terkait (#167553 menutup #167511+#167540; #167561 menutup #167544+#167509). Kegagalan nyata: PR #166357 ditutup unmerged dan diperbaiki ulang oleh orang lain (#167458, estebank, tanpa klaim); PR inti yang terlalu luas dipecah karena regresi crater (#164789 tetap open, diganti #166351 yang sempit untuk #164571).",
+    "close": "Issue hampir selalu ditutup rust-bors[bot] pada detik merge PR penutup (commit yang sama), sesekali ditutup manual beberapa hari kemudian oleh MEMBER/reporter (saethlin menutup #167049 setelah #167361 merge; clabby menutup #167154 sendiri). 'Closed' tidak selalu berarti fixed: #166818 ditutup sebagai duplikat, #167437 ditutup 'bukan bug' oleh GuillaumeGomez, #167589 ditutup sebagai tracking release-notes yang tidak butuh notes, dan #167527 ditutup manual setelah reporter menolak kebijakan LLM."
+  },
+  "successful_claims": [
+    {
+      "author_login": "zakrad",
+      "quote": "@rustbot claim",
+      "issue_number": 166990,
+      "issue_url": "https://github.com/rust-lang/rust/issues/166990",
+      "pr_number": 167098,
+      "pr_url": "https://github.com/rust-lang/rust/pull/167098"
+    },
+    {
+      "author_login": "jdonszelmann",
+      "quote": "looking into it",
+      "issue_number": 167154,
+      "issue_url": "https://github.com/rust-lang/rust/issues/167154",
+      "pr_number": 167204,
+      "pr_url": "https://github.com/rust-lang/rust/pull/167204"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "LusterSourav",
+      "quote": "@rustbot claim",
+      "issue_number": 166293,
+      "issue_url": "https://github.com/rust-lang/rust/issues/166293",
+      "outcome": "PR #166357 ditutup tanpa merge (2026-11-25); di-unassign oleh jieyouxu lalu rustbot, kemudian '@rustbot unclaim' sendiri. Issue akhirnya diselesaikan PR senyap estebank #167458 yang di-merge, bukan PR miliknya."
+    }
+  ],
+  "steps": [
+    "Jangan berburu label beginner (sembilan label dicoba = 0): pilih issue closed/open terbaru yang belum ter-assign dan belum punya PR cross-reference, lalu komentar persis '@rustbot claim' agar triagebot menugaskanmu (bukti zakrad #166990).",
+    "Kerjakan cepat setelah ter-assign: pada #166293 klaim LusterSourav di-unassign dalam 1-4 hari dan PR-nya #166357 ditutup unmerged; diam setelah claim adalah jalur tercepat kehilangan issue.",
+    "Tulis PR dengan 'Fixes #<nomor>' dan reproducer minimal/biseksi di issue—maintainer seperti RalfJung (#167500) dan maxdexh (#167049) langsung cc penulis PR regresi; issue minim reproducer mudah ditutup/digeser.",
+    "Periksa cluster issue terkait sebelum membuka PR: satu PR bors dapat menutup beberapa issue (#167553, #167561) dan PR yang terlalu luas dapat macet—JonathanBrouwer memecah #164789 menjadi #166351 yang sempit untuk #164571 setelah regresi crater.",
+    "Ikuti kebijakan LLM forge secara eksplisit: #167049 ditegur soal issue LLM-authored dan #167527 ditutup setelah reporter menolak kebijakan; ungkapkan pemakaian LLM sesuai panduan, jangan memposting teks hasil LLM mentah-mentah.",
+    "Harapkan review/merge via bors: cantumkan r? <reviewer tim terkait> bila tahu timnya (label T-*), dan jangan menganggap PR merged manual—issue tertutup otomatis oleh rust-bors[bot] saat merge rollup."
+  ],
+  "caveats": [
+    "Fallback penuh: union label beginner = 0 (label 'beginner' sempat 403 secondary rate limit, retry ter-pace berhasil dan tetap 0), jadi sampel adalah 20 closed terbaru overall, bukan kohort newcomer—confidence low untuk pertanyaan beginner.",
+    "updated desc skew: sampel didominasi cluster 2026-12-12..15 (rollup rustdoc #167509/#167511/#167540/#167544 dan ICE harian), bukan distribusi issue sepanjang tahun; dua issue lama (#126009, #164571) ikut karena baru tertutup.",
+    "Status core disimpulkan dari author_association MEMBER/COLLABORATOR pada komentar/PR (merged_by selalu rust-bors[bot], jadi uji author==merged_by tidak berlaku) dan dari pola self-assign; daftar collaborator resmi tidak ditarik terpisah.",
+    "Cross-reference lintas-repo (hashbrown#768, abundance#841, diffsol#489, hydro#3410) dikeluarkan sebagai bukti PR; hanya PR rust-lang/rust yang dinilai.",
+    "Pemenang senyap dicatat di narasi, bukan successful_claims: estebank (#167458 untuk #166293) dan zakrad untuk #126009 tidak punya komentar klaim di issue, sehingga tidak diklaim sebagai claim berhasil.",
+    "Tidak ada reporter-fix eksternal yang bersih dalam sampel: reporter yang juga fixer (maxdexh pada #167511/#167544) adalah MEMBER sehingga dikeluarkan sebagai core resolver."
+  ]
+}

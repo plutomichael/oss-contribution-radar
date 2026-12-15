@@ -1,0 +1,152 @@
+{
+  "version": 4,
+  "repo": "Stirling-Tools/Stirling-PDF",
+  "sample_scope": "Search API per label (repo:Stirling-Tools/Stirling-PDF is:issue is:closed, sort updated desc, pace 2.2s, retry 403 dengan backoff): 'good first issue' 37, 'good-first-issue' 0, 'beginner-friendly' 0, 'beginner' 0 (setelah retry 403), 'easy' 0, 'easy pickings' 0, 'first-timers-only' 0, 'starter' 0 (setelah retry 403), 'help wanted' 0. Union berlabel = 37 (semua dari 'good first issue'); karena >=8 tidak ada fallback ke closed umum. Sampel = 20 terbaru dari union berdasarkan updated_at; per issue dibaca semua komentar, timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED), assignees, dan detail semua PR cross-referenced di repo ini. Rentang updated sampel 2024-11-05 s.d. 2026-10-23.",
+  "sampled_issue_numbers": [
+    826,
+    3219,
+    483,
+    1249,
+    2385,
+    2419,
+    2299,
+    2212,
+    1102,
+    2265,
+    2259,
+    2264,
+    217,
+    2172,
+    2194,
+    2003,
+    1290,
+    820,
+    1802,
+    1819
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel adalah alur manual oleh maintainer: kontributor luar berkomentar meminta/menyatakan mau mengerjakan issue, Frooodle (MEMBER, sekaligus merger hampir semua PR penyelesaian) men-assign orang itu, kontributor membuka PR sendiri yang menutup issue, lalu Frooodle me-merge PR dan menutup issue pada momen yang praktis bersamaan. Contoh utuh: omar-ahmed42 meminta di #2264 lalu di-assign Frooodle dan PR #2277-nya di-merge Frooodle; rafael-encinas memenangkan balapan klaim simultan di #2172 setelah thisisrenan mengalah secara sukarela, lalu PR #2248 di-merge; bxjyj (#1802, PR #1985) dan rafael-encinas lagi (#2003, PR #2193) mengikuti rantai klaim-assign-PR yang sama. assignment bukan syarat mutlak — Karlkorv (#2419, PR #3114), MaratheHarshad (#2265, PR #2440), dan ShawnJohnston (#1290, PR #1515) langsung membuka PR yang di-merge Frooodle tanpa event assignment — tetapi klaim di atas issue yang sudah di-assign orang lain ditegur keras (linhexu di #2194). Kegagalan nyata ada dan beragam: WR-Smiley yang mulai mengerjakan #1249 pada November 2024 tersalip PR diam-diam balazs-szucs (#4494) sepuluh bulan kemudian; Chirag-S-Kotian (#2385) dan Geaboi (#1819) di-assign tetapi PR-nya closed unmerged; anhnd012 (#2299) mundur karena sibuk dan di-unassign, lalu ConnorYoh (MEMBER) mengambil alih sendiri; tiga pengklaim #483 tidak pernah di-assign dan issue ditutup sebagai masalah V1 viewer. Di luar pola luar itu ada jalur core: EthanHealy01 men-assign dan me-merge sendiri PR #8487/#8492 untuk #3219/#826 dalam gelombang pelabelan ulang Hacktoberfest Oktober 2026, dan Frooodle menutup sendiri #820 lewat PR #2082 (author = merged_by); keduanya dikeluarkan dari successful_claims sebagai core self-merge. Beberapa issue sampel justru ditutup Frooodle tanpa PR penyelesaian sama sekali (#2259, #2212), menunjukkan 'closed' tidak selalu berarti 'resolved oleh kontributor luar'. Tidak ada bot assignment yang ditemukan di thread sampel.",
+  "how_take": {
+    "claim": "Klaim dilakukan dengan berkomentar terbuka pada issue, biasanya meminta assignment secara eksplisit: 'I can work on this!' (rafael-encinas, #2172), 'Can I contribute in solving this bug?' (omar-ahmed42, #2264), 'I would like to be assigned this issue' (bxjyj, #1802). Klaim juga bisa berupa pernyataan mulai bekerja tanpa meminta assign (MaratheHarshad di #2265; Karlkorv di #2419 langsung membuka PR sehari kemudian). Mengklaim issue yang sudah ada assignee/PR berjalan dianggap spam oleh maintainer (#2194).",
+    "assign": "Assignment dilakukan manusia, dominan oleh Frooodle (MEMBER) — bukan bot. Ia men-assign pengklaim pertama yang masuk akal, kadang setelah diskusi klarifikasi (omar-ahmed42 #2264; rafael-encinas #2003 yang sempat bertanya soal timeoutMinutes). Reporter juga pernah men-assign (reecebrowne meng-assign anhnd012 di #2299), dan MEMBER lain bisa men-assign dirinya sendiri lalu mengambil alih (#2299 ConnorYoh; #3219 EthanHealy01). Assignment tidak stabil: assignee yang dilaporkan sibuk/tidak progres di-unassign oleh Frooodle (#2299). Tidak ada deadline tertulis yang ditemukan di thread, tetapi keheningan berujung unassign.",
+    "pr": "Kontributor luar membuka PR sendiri dengan 'Closes #N' dan PR di-merge oleh Frooodle (bukan oleh author) pada rantai sukses: #2277, #2248, #2193, #1985, #2440, #3114. Mode gagal utama: PR ditutup tanpa merge (Chirag-S-Kotian #2960 untuk #2385; Geaboi #1983 untuk #1819; karthikeyansundaram2 #6205 untuk #483), PR diam-diam dari non-pengklaim yang menang (#4494 balazs-szucs untuk #1249 yang sebelumnya diklaim WR-Smiley), dan PR yang di-merge tetapi oleh Frooodle dinyatakan tidak menyelesaikan issue (SuryaKV101 #1996 untuk #483: 'your PR changes layers within the UI not the generated PDF'). Jalur core terpisah berupa self-merge (Frooodle #2082; EthanHealy01 #8487/#8492) tidak dihitung sebagai klaim luar.",
+    "close": "Issue hampir selalu ditutup oleh Frooodle, kerap pada detik yang sama dengan merge PR penyelesaian (mis. #2264, #2172, #2003, #2419). Penutupan juga bisa berarti core menutup tanpa PR penyelesaian: issue terkait V1 viewer ditutup dengan komentar 'Closed due to this ticket being related to V1 viewer' (#483), issue ditutup karena dinilai sudah fixed (#1819), beserta penutupan polos oleh Frooodle tanpa komentar penyelesaian (#2259, #2212). EthanHealy01 menutup #3219/#826 sendiri setelah self-merge PR-nya. Jadi 'closed' di repo ini dominan berarti resolved, tetapi tidak selalu."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Karlkorv",
+      "quote": "Hi! I'd like to work on this issue.",
+      "issue_number": 2419,
+      "issue_url": "https://github.com/Stirling-Tools/Stirling-PDF/issues/2419",
+      "pr_number": 3114,
+      "pr_url": "https://github.com/Stirling-Tools/Stirling-PDF/pull/3114"
+    },
+    {
+      "author_login": "omar-ahmed42",
+      "quote": "Can I contribute in solving this bug?",
+      "issue_number": 2264,
+      "issue_url": "https://github.com/Stirling-Tools/Stirling-PDF/issues/2264",
+      "pr_number": 2277,
+      "pr_url": "https://github.com/Stirling-Tools/Stirling-PDF/pull/2277"
+    },
+    {
+      "author_login": "rafael-encinas",
+      "quote": "I can work on this!",
+      "issue_number": 2172,
+      "issue_url": "https://github.com/Stirling-Tools/Stirling-PDF/issues/2172",
+      "pr_number": 2248,
+      "pr_url": "https://github.com/Stirling-Tools/Stirling-PDF/pull/2248"
+    },
+    {
+      "author_login": "rafael-encinas",
+      "quote": "Hello, I would like to work on this request, could you please assign it to me? Thanks!",
+      "issue_number": 2003,
+      "issue_url": "https://github.com/Stirling-Tools/Stirling-PDF/issues/2003",
+      "pr_number": 2193,
+      "pr_url": "https://github.com/Stirling-Tools/Stirling-PDF/pull/2193"
+    },
+    {
+      "author_login": "bxjyj",
+      "quote": "I would like to be assigned this issue",
+      "issue_number": 1802,
+      "issue_url": "https://github.com/Stirling-Tools/Stirling-PDF/issues/1802",
+      "pr_number": 1985,
+      "pr_url": "https://github.com/Stirling-Tools/Stirling-PDF/pull/1985"
+    },
+    {
+      "author_login": "MaratheHarshad",
+      "quote": "I've started working on resolving it and will share updates or a pull request soon.",
+      "issue_number": 2265,
+      "issue_url": "https://github.com/Stirling-Tools/Stirling-PDF/issues/2265",
+      "pr_number": 2440,
+      "pr_url": "https://github.com/Stirling-Tools/Stirling-PDF/pull/2440"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "WR-Smiley",
+      "quote": "Okay, I will start working on implementing color space conversion into the Adjust Colors/Contrast functionality.",
+      "issue_number": 1249,
+      "issue_url": "https://github.com/Stirling-Tools/Stirling-PDF/issues/1249",
+      "outcome": "Klaim November 2024 disetujui arahnya oleh Frooodle (opsi #3), tetapi tidak ada PR darinya di thread; issue akhirnya diselesaikan September 2025 oleh PR #4494 dari balazs-szucs (tanpa komentar klaim, merged oleh Frooodle) — klaim pertama tersalip/silent winner."
+    },
+    {
+      "author_login": "Chirag-S-Kotian",
+      "quote": "Can I try this?",
+      "issue_number": 2385,
+      "issue_url": "https://github.com/Stirling-Tools/Stirling-PDF/issues/2385",
+      "outcome": "Frooodle menjawab 'Sure!', tetapi PR #2960 miliknya closed tanpa merged (2025-03-20); sehari sebelumnya ConnorYoh men-assign dirinya sendiri dan Frooodle menutup issue — klaim luar kalah oleh core takeover."
+    },
+    {
+      "author_login": "anhnd012",
+      "quote": "Can you assign to me?",
+      "issue_number": 2299,
+      "issue_url": "https://github.com/Stirling-Tools/Stirling-PDF/issues/2299",
+      "outcome": "Di-assign oleh reporter reecebrowne, kemudian di-unassign oleh Frooodle pada Februari 2025 setelah anhnd012 mengaku sibuk dan tidak mengerjakan apa pun; tidak ada PR dari anhnd012."
+    },
+    {
+      "author_login": "mudassir552",
+      "quote": "can you assign this issue to me , I want to work on this ?",
+      "issue_number": 2299,
+      "issue_url": "https://github.com/Stirling-Tools/Stirling-PDF/issues/2299",
+      "outcome": "Meminta assignment sesaat setelah anhnd012 mundur, tetapi ConnorYoh (MEMBER) men-assign dirinya sendiri dan mengambil alih; issue ditutup Frooodle tanpa PR mudassir552."
+    },
+    {
+      "author_login": "Geaboi",
+      "quote": "Hi I would like to be assigned this issue.",
+      "issue_number": 1819,
+      "issue_url": "https://github.com/Stirling-Tools/Stirling-PDF/issues/1819",
+      "outcome": "Di-assign oleh Frooodle, tetapi PR #1983 miliknya closed unmerged; Frooodle menutup issue sambil menyatakan masalah 'Seems issued is fixed' — PR dari assignee tidak landing."
+    },
+    {
+      "author_login": "puneetdixit200",
+      "quote": "Please assign it to me if available.",
+      "issue_number": 483,
+      "issue_url": "https://github.com/Stirling-Tools/Stirling-PDF/issues/483",
+      "outcome": "Tidak pernah di-assign (klaim-klaim Mei/Juli 2026 dari puneetdixit200, vivekmaddy16, saviolopes018 semuanya tanpa assignment/PR merged); PR #6205 closed unmerged dan Frooodle akhirnya menutup issue sebagai terkait V1 viewer pada Oktober 2026."
+    },
+    {
+      "author_login": "linhexu",
+      "quote": "I want to try this",
+      "issue_number": 2194,
+      "issue_url": "https://github.com/Stirling-Tools/Stirling-PDF/issues/2194",
+      "outcome": "Berkomentar setelah thisisrenan sudah di-assign; Frooodle menegur 'Please stop spamming across all tickets especially ones you see PRs already open for or People working on' dan PR #2229 linhexu closed unmerged setelah issue sudah ditutup."
+    }
+  ],
+  "steps": [
+    "Klaim lewat komentar yang meminta assignment secara eksplisit dan sebutkan pendekatan awalmu (pola sukses: omar-ahmed42 #2264 membuka dengan klarifikasi perilaku search lalu langsung di-assign Frooodle); tunggu assignment sebelum membuka PR bila issue itu sudah ramai pengklaim.",
+    "Jangan menumpuk klaim pada issue yang sudah ber-assignee atau ber-PR berjalan — di #2194 Frooodle secara eksplisit menegur pengklaim telat yang mass-claim: stop spamming tickets with people already working on them; PR telat seperti #2229 ditutup unmerged.",
+    "Bila dua orang klaim pada menit yang sama, selesaikan di thread dengan cepat: di #2172 thisisrenan mundur sukarela ('You can assign this to @rafael-encinas') dan maintainer langsung men-assign yang tersisa — jangan biarkan assignment menggantung.",
+    "Jaga progres tetap terlihat dan tanyakan keputusan desain lebih dulu (rafael-encinas #2003 bertanya soal timeoutMinutes sebelum PR; omar-ahmed42 #2264 mengklarifikasi scope empty-menu). Assignee yang mengaku sibuk tanpa progres di-unassign (#2299 anhnd012) dan issue diambil alih MEMBER.",
+    "Buka PR sendiri berisi 'Closes #N' dan serahkan merge ke maintainer: pada rantai sukses merge dilakukan Frooodle, bukan author (#2277, #2248, #1985). PR yang hanya mengubah UI padahal bug ada di output PDF ditolak (#483) — reproduksi dulu akar masalahnya sebelum PR.",
+    "Untuk issue lama berlabel good first issue, verifikasi dulu masalahnya masih terjadi di versi sekarang: Frooodle menutup #483 sebagai terkait V1 viewer dan meminta reproduksi ulang di #483/#2212 sebelum menerima klaim baru; klaim tanpa bukti reproduksi tidak pernah di-assign."
+  ],
+  "caveats": [
+    "Hanya label 'good first issue' yang menghasilkan hit (37); label beginner/starter sempat 403 (secondary rate limit) dan menjadi 0 setelah retry ber-backoff — label lain yang 0 tanpa 403 diasumsikan memang kosong, tetapi tidak dapat dibuktikan negatif mutlak.",
+    "Urutan updated desc menyertakan gelombang pelabelan ulang Hacktoberfest Oktober 2026 (#826 dan #3219 baru diberi label good first issue 2026-10-06/13 oleh kontributor yang kemudian self-merge PR-nya) dan issue lama hasil necrobump; sampel bukan kohort pemula yang bersih.",
+    "Status core disimpulkan secara perilaku dari authorAssociation (MEMBER/CONTRIBUTOR) dan pola merged_by/assigner; endpoint collaborators tidak dipakai.",
+    "Cross-reference lintas repo dikeluarkan dari bukti: digest DebugGuard di #826/#3219, PR fork HeatherCasto di #483, dan PR repo Stirling-Tools.github.io di #1102 tidak dihitung sebagai penyelesaian.",
+    "#2194 memiliki event 'referenced' berupa commit langsung (thisisrenan dan Frooodle) tanpa PR yang ter-cross-reference sebelum issue ditutup, sehingga jalur penyelesaian persisnya tidak dapat direkonstruksi penuh dari PR.",
+    "Tidak ada bot assignment yang terlihat di 20 thread sampel; klaim tentang tidak adanya mekanisme /assign di luar sampel tidak dibuat."
+  ]
+}

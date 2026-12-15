@@ -1,0 +1,29 @@
+{
+  "version": 4,
+  "repo": "521xueweihan/HelloGitHub",
+  "sample_scope": "Per-label closed Search API (updated desc, each label separately, paced 2.2s with 403 retries): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union=0 (<8), so FALLBACK to newest 20 closed issues overall. Sampled 20 issues created 2026-09-07 to 2026-12-14, closed 2026-11-26 to 2026-12-14. Per issue read all comments, full timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED), assignees, and every cross-referenced PR (0 found). Repo label list verified separately: no beginner/help-wanted labels exist; labels are language/category/publication-state labels.",
+  "sampled_issue_numbers": [4968, 4478, 4807, 4139, 4140, 4901, 3874, 3755, 4486, 4003, 4084, 4691, 4643, 4567, 4634, 4636, 4467, 3654, 3655, 4481],
+  "confidence": "high",
+  "narrative": "这个仓库没有可供新人认领的代码 issue 流程：9 个 beginner 类标签逐个搜索的结果均为 0，仓库现存标签也只有语言、类别和发布状态（如“已收录（未发布）”“已发布”），没有 good first issue 或 help wanted。回退抽取的最新 20 条已关闭 issue 全部是“[开源推荐]”自荐投稿，作者用提交模板推荐自己或他人的外部项目，而不是报告本仓库的 bug 或待办任务。20 条中没有一条出现外部贡献者评论认领、随后提交本仓库 PR 并被合并的链条，跨引用 PR 总数为 0；8 条在创建同时就被指派给仓库所有者 521xueweihan，剩余 12 条无指派。关闭方式只有两类：所有者 521xueweihan 静默关闭 6 条（无评论、无 PR、无说明），或投稿者本人关闭自己的重复投稿，例如 #4968 的 ztxtech 写明“重复提交：同内容已在 #4969，关闭此条以免占位。”后自关，其余如 #4691、#4901、#4481 亦同。新人若按通用 claim→assign→PR 流程在此找任务，会发现没有任务可认领；本仓库唯一的参与方式是按模板投稿一篇开源推荐并等待所有者筛选，重复投稿会被作者自关或所有者直接关闭。",
+  "how_take": {
+    "claim": "不存在认领机制：20 条样本中无任何评论认领（无“我来做/assign me”类语义线程）。issue 是投稿者按“[开源推荐]”模板提交的外部项目自荐，本人即作者；例如 #4968 作者 ztxtech 投稿后发现重复，自己评论“重复提交：同内容已在 #4969，关闭此条以免占位。”并自关。没有向任何人喊话认领任务的环节，对本仓库 issue 评论 claim 不会触发指派。",
+    "assign": "没有面向贡献者的指派：8/20 条在创建时刻即由投稿者（timeline actor 为作者本人）指派给所有者 521xueweihan，12/20 无指派；无 UNASSIGNED 事件、无轮转、无认领后指派、无 bot 的 /assign 流程。指派对象始终是所有者本人，语义上是“进入所有者筛选队列”，不是把任务交给认领人。",
+    "pr": "没有 PR 解决流程：20 条样本的跨引用 PR 为 0，评论中也没有被本仓库 PR 修复的记录；不存在 claim→PR→合并链条，也没有失败 PR、卡住 PR 或重复 PR 竞赛可观察。所有关闭均不伴随本仓库 PR 合并，因此不能把任何静默 PR 合并者记为成功认领人，successful_claims 为空是诚实结果。",
+    "close": "关闭不等于已解决：所有者 521xueweihan 关闭 6 条且全部无评论、无 PR（静默筛选关闭，如 #3755、#4486、#4643、#4567、#4634、#4636）；其余 14 条由投稿者本人关闭，多为重复自荐撤回，如 #4691 作者 taeefnajib 写“Duplicate of #4690, sorry for the noise.”、#4481 作者 gnawbit 写“已将推荐内容与最新版本信息合并更新至 #4487，关闭此重复条目以免占用维护者筛选队列。”少数投稿者无评论自关（#4478、#4139、#4140、#3874、#4467）。无 bot 批量关闭证据，无 core 自我合并剥离项，因为根本没有 PR。"
+  },
+  "successful_claims": [],
+  "failed_claims": [],
+  "steps": [
+    "不要在此仓库寻找可认领任务：先在仓库标签列表确认无 beginner/help-wanted 标签（只有语言、类别、“已收录（未发布）/已发布”等状态标签），对 issue 评论“认领”不会有指派或 PR 通道。",
+    "本仓库唯一入口是投稿：若要参与，用“[开源推荐]”模板提交你自己的开源项目（项目地址、类别、标题、描述、亮点、截图），等待所有者 521xueweihan 筛选；部分新投稿会在创建时自动指派给所有者进入其队列。",
+    "投稿前先查重：样本中大量关闭是重复自荐（保留另一条编号并自关本条），重复条目只会占筛选队列；若误发重复，立即留一句指向保留编号的评论并自行关闭，如 #4968、#4691、#4901 的做法。",
+    "不要指望关闭即收录：所有者可无评论静默关闭，投稿者自关也不代表被拒或通过；如需确认状态，只能看标签是否变为“已收录（未发布）/已发布”，不要围绕本仓库 issue 开 fork 或 PR 来“修复”它。"
+  ],
+  "caveats": [
+    "样本 skew：全部 9 个 beginner/help-wanted 标签搜索均为 0（easy 与 help wanted 曾触发 403，已按规程退避重试至返回 0），故按规则回退最新 20 条已关闭 issue，置信度仍标 high 是因为回退样本完整读完且 repo 标签列表佐证无此类标签，但这 20 条是投稿队列而非任务队列。",
+    "updated-desc 排序偏向近期自荐与重复投稿洪流（创建于 2026-09-07 至 2026-12-14），样本不能代表仓库历史上是否曾有其他形态 issue；但其年龄段内无一例 claim→PR 链条。",
+    "指派事件 actor 为投稿者本人且与创建同刻、同指派给所有者 521xueweihan，推断为模板/自动指派进入所有者队列；GitHub 未提供该细节的说明文本，此为行为推断。",
+    "跨引用 PR 总数为 0，故无核心自我合并、reporter-fix 或 bot 关闭需要剥离；唯一 cross-referenced 事件是 issue 间互引（#4003→#3999），非 PR。",
+    "所有者身份以行为推断（repo owner、被指派对象、静默关闭者 521xueweihan），未调用 collaborators 接口单独核验成员名单。"
+  ]
+}

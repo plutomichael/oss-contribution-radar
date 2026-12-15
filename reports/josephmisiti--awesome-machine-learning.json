@@ -1,0 +1,47 @@
+{
+  "version": 4,
+  "repo": "josephmisiti/awesome-machine-learning",
+  "sample_scope": "Per-label Search API (repo:josephmisiti/awesome-machine-learning is:issue is:closed, sort updated desc, pace 2.2s, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0 (403 retries, then paced re-check=0), easy pickings=0, first-timers-only=0, starter=0, help wanted=0 (403 retries, then paced re-check=0). Labelled union=0 (<8), so fallback to newest 20 closed overall. Repo label list verified: bug, duplicate, enhancement, hacktoberfest-accepted, help wanted, invalid, question, spam, wontfix (no beginner variant). Per issue read: all comments, timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED), assignees, and cross-referenced PR details incl. PR comments/reviews for #1425/#1265. Sample created 2025-10-06 to 2026-11-25, closed 2025-11-11 to 2026-11-30.",
+  "sampled_issue_numbers": [1476, 1456, 1406, 1325, 1324, 1277, 1151, 1302, 1249, 1210, 1140, 1139, 1209, 1241, 1128, 1126, 1114, 1072, 1078, 1079],
+  "confidence": "low",
+  "narrative": "Pola dominan di repo ini bukan claim lalu assign lalu PR: label beginner yang tertutup berjumlah nol, dan dari 20 issue tertutup terbaru tidak ada satu pun yang pernah memiliki assignee atau event ASSIGNED. Sampel didominasi pitch penambahan resource yang tidak diminta dan spam; 14 dari 20 issue ditutup tanpa komentar sama sekali, dan 10 di antaranya ditutup massal oleh owner josephmisiti sebagai not_planned pada 2026-04-21/2026-04-26 tanpa balasan. Ketika owner membalas, bentuknya adalah mengarahkan pelapor untuk membuat PR sendiri lalu menutup issue pada detik yang sama, misalnya issue #1476 dan #1128 dengan 'create a pr please' yang diikuti close seketika tanpa assign dan tanpa PR lanjutan dalam sampel. Jalur yang benar-benar selesai sampai merge hanya satu, yaitu PR #1425 dari speedyk-005 untuk issue #1406, tetapi itu adalah PR reporter atas proyeknya sendiri, bukan klaim pihak ketiga: owner menutup dan membuka kembali issue sambil mengarahkan ke README, pelapor mengirim email bukti manusia sesuai aturan repo sejak April 2026, lalu owner meminta lagi 'prove you're a human please.' di PR sebelum akhirnya me-merge sendiri. Sebaliknya PR #1265 dari FileShot untuk issue #1126, yang dibuka setelah owner meminta PR, ditutup tanpa merge dan tanpa komentar atau review yang menjelaskan alasan. Dengan demikian gerbang nyatanya adalah PR langsung satu baris untuk README plus email pembuktian manusia kepada maintainer, bukan assignment, dan close di repo ini paling sering berarti ditolak diam-diam atau dialihkan ke PR, bukan selesai dikerjakan assignee.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim. Dalam 20 thread tidak ditemukan komentar pihak ketiga yang mengambil issue, tidak ada /assign, dan tidak ada assignee. Niat paling eksplisit adalah offer oleh reporter sendiri, misalnya speedyk-005 di #1406: 'I can but I wanted to know if you are interested first.' Itupun bukan reservasi issue, melainkan menunggu persetujuan maintainer sebelum membuka PR.",
+    "assign": "Assignment tidak terjadi sama sekali. Semua 20 issue sampel berakhir dengan assignees kosong dan timeline tanpa event ASSIGNED/UNASSIGNED; maintainer tidak menugaskan siapa pun, termasuk pada #1476 dan #1128 ketika ia meminta pelapor membuat PR, ia langsung menutup issue tanpa meng-assign pelapor.",
+    "pr": "PR adalah jalurnya, tetapi bukan PR hasil assignment. Bukti sampel hanya dua cross-reference: PR #1425 speedyk-005 (1 addition ke README, merged oleh josephmisiti setelah ia berkomentar 'prove you're a human please.') dan PR #1265 FileShot (1 addition, closed unmerged tanpa komentar/review penjelas). Sejak April 2026 README mewajibkan kontributor meng-email joseph dot misiti @ hey dot com dengan link PR sebagai bukti manusia karena banjir PR hasil LLM; tanpa gerbang email off-GitHub ini PR mudah tertahan.",
+    "close": "Close tidak sama dengan resolved. Pola terbanyak adalah owner menutup massal sebagai not_planned tanpa komentar (mis. #1325, #1324, #1277, #1249 pada sapuan 2026-04-21/26). Pola kedua: owner menulis 'create a pr please' lalu menutup issue seketika (#1476, #1128, #1126) sehingga issue tertutup sebelum PR-nya ada. Resolusi nyata hanya terjadi bila owner sendiri me-merge PR terkait, seperti #1425 yang me-merge sepuluh hari setelah issue #1406 sudah ditutup."
+  },
+  "successful_claims": [
+    {
+      "author_login": "speedyk-005",
+      "quote": "I can but I wanted to know if you are interested first.",
+      "issue_number": 1406,
+      "issue_url": "https://github.com/josephmisiti/awesome-machine-learning/issues/1406",
+      "pr_number": 1425,
+      "pr_url": "https://github.com/josephmisiti/awesome-machine-learning/pull/1425"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "FileShot",
+      "quote": "Adds [FileShot](https://fileshot.io) to the **Tools > Misc** section.",
+      "issue_number": 1126,
+      "issue_url": "https://github.com/josephmisiti/awesome-machine-learning/issues/1126",
+      "outcome": "Reporter-fix yang gagal: owner meminta 'create a pr please.' sambil menutup issue #1126; FileShot membuka PR #1265 (quote dari PR body) pada 2026-04-05, tetapi PR ditutup unmerged pada 2026-04-11 tanpa merged_by dan tanpa komentar/review penjelas yang terfetch. Tidak pernah ada assign."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu label beginner atau assignment: repo tidak memakainya (union tertutup nol) dan tidak ada assignee dalam sampel; kirimkan perubahan langsung sebagai PR satu baris ke README pada section bahasa/kategori yang tepat (contoh berhasil: Python NLP di #1425, Tools > Misc di #1265).",
+    "Email joseph dot misiti @ hey dot com (alamat persis di README, gerbang sejak April 2026) dengan link PR Anda sebagai bukti manusia; di #1425 maintainer tetap bertanya 'prove you're a human please.' sampai pelapor menunjuk email-nya di #1406.",
+    "Tulis 'Related to #<issue>' atau 'Closes #<issue>' di body PR seperti #1425/#1265, dan jangan mengandalkan issue promosi saja: owner menutup pitch tanpa PR secara massal sebagai not_planned, atau membalas 'create a pr please' lalu langsung menutup issue-nya.",
+    "Sertakan link repo dan deskripsi singkat yang bisa diverifikasi di entry satu baris tersebut; PR yang lolos sampel (#1425) adalah penambahan satu library pada section yang sudah ada, di-merge langsung oleh owner setelah bukti email."
+  ],
+  "caveats": [
+    "Confidence low: cohort berlabel beginner kosong (semua 9 label = 0, termasuk easy dan help wanted yang sempat 403 lalu terverifikasi 0 pada re-check berpace), sehingga fallback 20 closed overall didominasi pitch resource tak diminta/spam, bukan tugas pemula.",
+    "Satu-satunya successful_claim adalah reporter-fix yang ditandai eksplisit: speedyk-005 adalah pelapor #1406 sekaligus author PR #1425 (proyeknya sendiri), merged oleh owner josephmisiti; bukan klaim pihak ketiga atas issue maintainer dan tidak pernah di-assign.",
+    "Status core disimpulkan dari authorAssociation OWNER josephmisiti (satu-satunya closer/merger yang tampak), bukan dari daftar collaborator terpisah; tidak ada core self-merge sebagai bukti newcomer dalam sampel.",
+    "PR #1265 closed unmerged tanpa komentar/review yang terfetch, jadi alasannya tidak dinyatakan; jangan dibaca sebagai penolakan konten yang terbukti.",
+    "Timeline #1114 menunjukkan event closed dengan actor None, dan dua issue #1078/#1079 adalah laporan akun-ter-hack oleh reporter yang menutup sendiri; keduanya tidak dipakai sebagai bukti take-issue.",
+    "Hanya 2 dari 20 issue memiliki cross-referenced PR; sisanya 0 komentar/PR, sehingga tidak ada bukti balapan PR, unassignment, atau bot assignment di repo ini."
+  ]
+}

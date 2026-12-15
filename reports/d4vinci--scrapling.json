@@ -1,0 +1,80 @@
+{
+  "version": 4,
+  "repo": "D4Vinci/Scrapling",
+  "sample_scope": "Search API per label (repo:D4Vinci/Scrapling is:issue is:closed, sort updated desc, pace 2.2s, retry 403): 'good first issue'=2 (#61,#20), 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0 (confirmed on paced retry after initial 403), 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=1 (#44). Labelled union=3 (<8), so fallback to newest 20 closed overall (198 closed total per Search). Sampled issues created 2026-10-20..2026-12-11, updated/closed to 2026-12-13. Per issue read: issue body/author/assignees/labels, all comments, full timeline (ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED/referenced/labeled), and every cross-referenced or comment-mentioned PR in this repo (author, merged/merged_by, base/head, state, body). The 3 labelled issues (#20,#44,#61) were also read as context only; they are not in sampled_issue_numbers.",
+  "sampled_issue_numbers": [
+    617,
+    620,
+    577,
+    611,
+    557,
+    524,
+    590,
+    616,
+    574,
+    563,
+    600,
+    605,
+    604,
+    603,
+    602,
+    601,
+    606,
+    558,
+    587,
+    576
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di sampel adalah PR-first tanpa klaim dan tanpa penugasan eksternal, lalu maintainer (D4Vinci, OWNER di semua thread) menyelesaikan sendiri di branch dev: tidak ada satu pun ASSIGNED/UNASSIGNED kepada orang luar dalam 20 issue; satu-satunya penugasan adalah D4Vinci menugaskan dirinya sendiri di #620. Komentar klaim diabaikan sebagai mekanisme: Priyeshshrivastav meminta ditugaskan di #563 tanpa pernah ditugaskan atau dijawab, Octopus-98 menyatakan ingin mengerjakan #524 lalu maintainer menutupnya sebagai invalid/AI-Slop, dan iruzen-dono menyatakan ingin mengerjakan #574 lalu issue ditutup wontfix/Design-choice. PR eksternal memang bisa masuk untuk direview, tetapi dalam sampel hampir semuanya ditutup tanpa merge beberapa menit setelah commit perbaikan maintainer sendiri di dev — misalnya PR #608 (kolinabir, #600) ditutup tak lama setelah commit core dan komentar penutup, PR #559 (Mola-maker, #558) ditutup setelah maintainer menyatakan follow() ditulis ulang di dev dan secara eksplisit akan menutup PR itu karena sudah tidak relevan, dan PR #578 (kbkb628, #577) berurutan dengan commit core yang sama. Kegagalan lain bersifat desain, bukan antrean: dua PR duplikat untuk #524 (#526 pei711 dan #529 SarwadnyaMahajan) sama-sama ditutup tak ter-merge saat maintainer menolak premisnya, dan dua PR untuk #574 (#575 dari reporter shouvikkkk dan #588 iruzen-dono) ditutup karena maintainer mempertahankan default 40%. Ayushshuklai dua kali (#616, #617) melaporkan fix siap di fork tetapi tidak bisa membuka PR ke dev karena pembuatan PR dibatasi collaborator, dan maintainer kemudian menerapkan versinya sendiri. Satu-satunya PR eksternal yang ter-merge dalam sampel adalah #591 milik Zacharon untuk issue #590 yang ia laporkan sendiri (reporter-fix, tanpa komentar klaim), yang digabungkan oleh D4Vinci — jadi tidak ada successful_claims eksternal dengan rantai klaim→PR sendiri yang terverifikasi. Enam issue dari pelapor yang sama (#601–#606) ditutup D4Vinci secara beruntun dalam hitungan detik tanpa komentar atau PR, menunjukkan close oleh maintainer tidak selalu berarti ada PR yang ter-merge untuk issue itu. Tidak ditemukan bot assign/stale atau self-merge eksternal; close hampir selalu oleh D4Vinci, sering bersamaan dengan komentar 'fixed on dev'.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang diakui. Komentar 'I'd like to take this' muncul di #524 (Octopus-98) dan #574 (iruzen-dono), dan permintaan penugasan terbuka di #563 ('Would you be open to assigning this issue to me?'), tetapi tidak satu pun berujung assignment atau jawaban yang mengikat; ketiganya berakhir gagal/ditolak desain. Klaim bukan gerbang masuk di repo ini.",
+    "assign": "Hampir tidak ada assignment. Dalam 20 issue sampel tidak ada event ASSIGNED kepada kontributor luar; satu-satunya ASSIGNED adalah D4Vinci menugaskan dirinya sendiri di #620. Tidak ada bot assign, rotasi, atau deadline/unassign untuk newcomer yang terlihat di timeline.",
+    "pr": "Jalur yang nyata adalah PR-first ke branch dev (sebagian besar PR eksternal sampel ber-base dev; PR rilis maintainer sendiri adalah dev→main, mis. #610, #618, #621). Namun PR eksternal mayoritas ditutup unmerged setelah maintainer menulis perbaikan setara langsung di dev: #559→rewrite follow() untuk #558, #608 untuk #600, #564 untuk #563, #578 untuk #577. Dua PR duplikat untuk #524 dan dua PR berturut untuk #574 juga ditutup unmerged karena premis/desain ditolak maintainer. Satu pengecualian ter-merge adalah reporter-fix #591 (Zacharon, #590). Ayushshuklai melaporkan pada #616/#617 bahwa pembuatan PR ke dev dibatasi collaborator, sehingga fix fork-nya hanya bisa ditawarkan lewat tautan branch di komentar issue.",
+    "close": "Penutupan hampir selalu oleh D4Vinci, biasanya bersamaan dengan komentar bahwa fix ada di dev atau sudah ada di rilis berikutnya, lalu issue dirujuk oleh PR rilis dev→main. Artinya close umumnya berarti 'sudah diselesaikan maintainer di dev', bukan 'PR klaim ter-merge'. Ada pula close tanpa jejak fix: #557 ditutup tanpa komentar, #601–#606 ditutup beruntun tanpa komentar/PR (kecuali #603 yang belakangan dirujuk PR rilis #621), dan #524/#574 ditutup sebagai invalid/AI-Slop/wontfix. Tidak terlihat bot stale yang menutup sampel ini."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "Priyeshshrivastav",
+      "quote": "Would you be open to assigning this issue to me? I'd love to contribute!",
+      "issue_number": 563,
+      "issue_url": "https://github.com/D4Vinci/Scrapling/issues/563",
+      "outcome": "Tidak pernah ditugaskan dan tidak dijawab; maintainer menjawab reporter, PR eksternal lain (#564 dacheng-lu) ditutup unmerged, lalu D4Vinci memperbaiki sendiri di dev dan menutup issue."
+    },
+    {
+      "author_login": "Octopus-98",
+      "quote": "I'd like to take this — add an explicit `timeout=5000` to the post-click `_wait_for_networkidle` calls",
+      "issue_number": 524,
+      "issue_url": "https://github.com/D4Vinci/Scrapling/issues/524",
+      "outcome": "Tidak ditugaskan; dua PR duplikat orang lain (#526, #529) ditutup unmerged dan maintainer menutup issue sebagai invalid/AI-Slop dengan menolak premis timeout yang hilang."
+    },
+    {
+      "author_login": "iruzen-dono",
+      "quote": "I'd like to take this one.",
+      "issue_number": 574,
+      "issue_url": "https://github.com/D4Vinci/Scrapling/issues/574",
+      "outcome": "PR buatannya #588 ditutup unmerged; maintainer menutup issue sebagai wontfix/Design-choice dan mempertahankan default percentage=40, menyerahkan pilihan lebih ketat kepada pemanggil."
+    },
+    {
+      "author_login": "Ayushshuklai",
+      "quote": "I tried to open the PR against `dev` but this repository limits PR creation to collaborators, so I can't.",
+      "issue_number": 616,
+      "issue_url": "https://github.com/D4Vinci/Scrapling/issues/616",
+      "outcome": "Fix siap di fork tetapi PR ke dev tidak dapat dibuka non-collaborator; maintainer membuat perbaikan dev sendiri dan menutup issue. Pola sama terulang di #617 (fix fork untuk find_all, issue ditutup sebagai Design-choice)."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign: tidak ada assignment untuk orang luar di sampel, jadi langsung siapkan PR-first (base dev) atau, bila pembuatan PR ke dev dibatasi collaborator seperti dilaporkan di #616/#617, posting tautan branch fork + hasil tes di issue dan minta maintainer membukakan PR dari branch itu.",
+    "Selaraskan desain dulu dengan maintainer untuk perubahan perilaku: penolakan di #524 (invalid) dan #574 (wontfix/Design-choice) menunjukkan maintainer mempertahankan default-nya (mis. percentage=40%); PR yang mengusulkan perubahan default tanpa persetujuan desain berisiko ditutup unmerged.",
+    "Kirim repro minimal yang bisa dijalankan + tes regresi fail-before/pass-after dalam PR (pola PR #559/#578/#564 sudah rapi seperti ini), tetapi tetap antisipasi bahwa maintainer bisa menulis ulang fix-nya di dev dan menutup PR-mu unmerged dalam menit yang sama (#558, #600, #577).",
+    "Bedakan dua jalur yang benar-benar terlihat bekerja: (a) issue yang kamu laporkan sendiri lalu PR-kan sendiri — satu-satunya merge eksternal sampel, #591 untuk #590; (b) issue orang lain yang maintainer kerjakan sendiri di dev — PR eksternal di jalur ini paling sering jadi referensi, bukan yang di-merge.",
+    "Targetkan branch dev untuk PR perubahan (PR rilis maintainer adalah dev→main: #610, #618, #621) dan tautkan 'fixes #N' secara eksplisit; jangan berharap komentar klaim, label, atau assignee akan mengunci issue untukmu."
+  ],
+  "caveats": [
+    "Labelled union hanya 3 (good first issue: #20,#61; help wanted: #44) sehingga dipakai fallback newest 20 closed overall; label 'beginner' sempat 403 lalu terkonfirmasi 0 pada retry terpace. Karena itu inferensi khusus 'pemula' terbatas — ketiga issue berlabel itu pun dibaca sebagai konteks dan semuanya diselesaikan core sendiri, bukan klaim eksternal.",
+    "Sampel fallback sangat baru dan miring ke batch maintainer: #601–#606 dari satu pelapor (amirkhakshour) ditutup D4Vinci dalam hitungan detik pada 2026-11-27 tanpa komentar/PR, dan PR rilis v0.5.2/v0.5.3/v0.5.4 merujuk banyak issue sekaligus. Close di sampel ini tidak selalu tertaut PR penyelesaian yang unik.",
+    "Status core disimpulkan dari author_association OWNER untuk D4Vinci di semua thread yang dibaca; tidak ada daftar collaborator terverifikasi independen yang diambil, dan klaim 'PR creation to dev dibatasi collaborator' adalah laporan kontributor (#616) yang tidak diverifikasi lewat metadata repo.",
+    "Referensi lintas-issue yang bukan PR di repo ini dikeluarkan sebagai bukti PR (mis. #525 pada timeline #524, #587 pada timeline #558); event 'referenced' oleh kontributor luar (mis. di #617) dicatat tetapi bukan merge.",
+    "successful_claims kosong disengaja: satu-satunya PR eksternal ter-merge dalam sampel (#591/@Zacharon pada #590) adalah reporter-fix tanpa komentar klaim, sehingga tidak memenuhi syarat rantai klaim→PR sendiri dan dilaporkan di narrative sebagai pengecualian, bukan klaim sukses."
+  ]
+}

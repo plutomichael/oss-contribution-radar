@@ -1,0 +1,60 @@
+{
+  "version": 4,
+  "repo": "airbnb/javascript",
+  "sample_scope": "Search API per label (repo:airbnb/javascript is:issue is:closed, sort updated desc, pace 2.2s, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; label beginner dan easy diverifikasi ulang terpisah dengan hasil tetap 0. Union berlabel=0 (<8) sehingga fallback ke 20 issue closed terbaru overall (total closed di search fallback=1320); sampled_number diurut updated_at desc, updated 2026-03-31 s.d. 2026-12-14. Per issue dibaca semua komentar, timeline (assigned/unassigned/closed/cross-referenced), assignees, dan detail PR cross-referenced di repo ini.",
+  "sampled_issue_numbers": [
+    3335,
+    3333,
+    3329,
+    3331,
+    3318,
+    3296,
+    3301,
+    2036,
+    2478,
+    3303,
+    42,
+    3279,
+    3138,
+    3269,
+    3265,
+    1402,
+    2428,
+    3260,
+    3258,
+    3252
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan di sampel fallback ini bukan claim-assign, melainkan PR-first tanpa reservasi: tidak ada satu pun event assigned/unassigned dan semua assignee kosong pada 20 issue, tidak ada label beginner sama sekali, dan gerbang utamanya adalah maintainer ljharb yang memberi label, menutup, dan me-merge. Sebanyak 12 dari 20 issue adalah spam berlabel invalid yang ditutup ljharb dalam hitungan detik (state_reason not_planned) tanpa komentar, claim, atau PR. Issue yang benar-benar selesai lewat PR eksternal pun berjalan tanpa komentar claim di issue: prateekbisht23 mengirim PR #3153 untuk #1402 (issue 2017 yang baru ditutup 2026) dan Fleisar mengirim PR #3200 untuk #2428, keduanya di-merge ljharb; peneliti tidak menemukan rantai claim eksternal di komentar issue lalu PR miliknya sendiri yang ter-merge, sehingga successful_claims kosong secara jujur. Satu-satunya komentar klaim yang jelas adalah ayushi-naphade di #2428 yang menulis bahwa ia mengirim PR, tetapi PR aslinya stale dan digantikan rebase oleh Fleisar. Issue tracking versi ESLint (#2036, #2478) dibuat dan diselesaikan oleh core sendiri setelah dependensi upstream rilis, dengan PR self-merge ljharb yang dikeluarkan dari hitungan, dan #3138 ditutup sebagai duplikat dengan pernyataan eksplisit bahwa tidak ada yang bisa membantu. Penutupan issue juga tidak selalu berarti merge: #3303 ditutup ljharb dengan alasan PR sudah mencakupnya, padahal PR #3304 dari mohit-nayak masih terbuka dan belum ter-merge saat data diambil.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang teramati: tidak ada komentar 'saya ambil' sebelum PR pada sampel, dan tidak ada assign. Satu-satunya sinyal niat adalah komentar ayushi-naphade di #2428 sesudah mengirim PR ('Rephrased the message and sent PR') dan tawaran di body issue #1402 oleh reporternya yang tidak berujung PR dari orang yang sama di thread tersebut. Praktiknya orang langsung membuka PR.",
+    "assign": "Tidak ada yang meng-assign siapa pun: nol event ASSIGNED/UNASSIGNED di timeline ke-20 issue dan daftar assignees selalu kosong, termasuk pada issue berlabel 'pull request wanted' (#1402, #2428). Jadi tidak ada bot assign, antrean, atau deadline pengerjaan di repo ini dari bukti sampel.",
+    "pr": "PR-first dan sering diam-diam: PR eksternal yang ter-merge di sampel adalah #3153 oleh prateekbisht23 untuk #1402 dan #3200 oleh Fleisar untuk #2428 (rebase dari PR stale #2595 milik ayushi-naphade, dengan kredit original author di body PR), keduanya di-merge oleh ljharb dan issue ditutup olehnya pada detik yang hampir sama. PR #3304 oleh mohit-nayak untuk #3303 masih open/belum merged saat diambil meski issue-nya sudah ditutup. PR self-merge core pada #2478 (#2495, #2498 oleh ljharb, author sama dengan merged_by) dikeluarkan sebagai bukan kontribusi newcomer. Cross-reference dari repo lain (mis. PR upstream di #2036 dan #2478) bukan PR repo ini dan tidak dihitung.",
+    "close": "Penutup dominan adalah ljharb: ia menutup spam dengan label invalid dalam hitungan detik (12 issue not_planned), menutup #3138 sebagai duplikat, dan menutup issue selesai bersamaan dengan merge PR-nya (#1402, #2428) atau setelah pengumuman rilis (#2036, #2478). Ada juga penutupan oleh reporter sendiri (#42 setelah menemukan jawabannya, #3301). Karena itu 'closed/completed' tidak selalu berarti ter-merge: spam, duplikat, dan #3303 yang PR-nya masih terbuka ikut tertutup."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "ayushi-naphade",
+      "quote": "Rephrased the message and sent PR",
+      "issue_number": 2428,
+      "issue_url": "https://github.com/airbnb/javascript/issues/2428",
+      "outcome": "PR aslinya (#2595) stale; digantikan PR #3200 oleh Fleisar berupa rebase yang kemudian di-merge ljharb atas nama per-rebase, jadi klaimnya tidak sampai merge dengan PR miliknya sendiri."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign atau antrean claim: di sampel tidak pernah ada assignment; buka PR langsung dengan Fixes/Related #N di body PR (pola #3153 dan #3200), dan sadari PR dari orang lain bisa menyalip tanpa reservasi.",
+    "Pakai sinyal lokal repo, bukan label beginner: label yang benar-benar muncul adalah 'pull request wanted' dan 'editorial' (#1402, #2428); label-label beginner pada daftar pencarian semuanya nol di repo ini, jadi periksa issue closed terbaru dan thread-nya untuk melihat apakah pekerjaan masih relevan sebelum mengambil yang lama.",
+    "Untuk tracking dukungan versi ESLint, jangan buka issue/PR tambahan: body #2478 secara eksplisit melarang PR yang mencoba menambah dukungan dan mengarahkan pengguna tetap di versi sebelumnya sampai maintainer mengumumkan rilis; #3138 ditutup sebagai duplikat dengan pernyataan tidak ada bantuan yang bisa dilakukan.",
+    "Kalau PR dibiarkan stale, pihak lain dapat me-rebase dan me-merge lebih dulu seperti #2595 milik ayushi-naphade yang digantikan rebase Fleisar pada #3200; jaga PR tetap mutakhir atau terima bahwa penyelesaian bisa datang lewat rebase orang lain dengan kredit penulis asli di body PR.",
+    "Jangan anggap issue closed sebagai bukti merge: periksa state PR-nya sendiri, karena #3303 sudah ditutup maintainer dengan alasan PR mencakupnya sementara PR #3304 masih terbuka/belum merged."
+  ],
+  "caveats": [
+    "Confidence low: union berlabel beginner nol untuk semua label yang dicari (beginner dan easy diverifikasi ulang setelah 403 awal, tetap 0), sehingga sampel adalah fallback 20 closed terbaru overall, bukan kohor newcomer berlabel.",
+    "Sampel sangat skew oleh spam: 12 dari 20 issue adalah spam not_planned berlabel invalid yang ditutup ljharb; hanya sedikit issue substantif untuk menyimpulkan alur take-issue.",
+    "Urutan updated desc menarik issue lama yang terdorong aktivitas 2026 (mis. #42 dari 2013, #1402 dari 2017, #2036 dari 2019), jadi tanggal closed tidak mencerminkan kohor issue baru.",
+    "Cross-referenced dari repo lain dikecualikan sebagai bukti PR lokal (2036: 11 referensi asing/commons, 2478: 21 referensi asing), termasuk PR upstream yang disebut di komentar.",
+    "Status core disimpulkan dari author_association dan perilaku (ljharb COLLABORATOR sebagai pemberi label/penutup/penge-merge; self-merge #2495/#2498 dikecualikan), bukan dari daftar kolaborator formal.",
+    "PR #3304 untuk #3303 berstatus open dan merged=false saat data diambil; outcome-nya bisa berubah setelah snapshot ini."
+  ]
+}

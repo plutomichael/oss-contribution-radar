@@ -1,0 +1,184 @@
+{
+  "version": 4,
+  "repo": "iluwatar/java-design-patterns",
+  "sample_scope": "Search API per-label (is:issue is:closed, sort updated desc, pace 2.2s, retry 403 dengan backoff): 'good first issue'=0, 'good-first-issue'=0 (setelah retry 403), 'beginner-friendly'=0, 'beginner'=0, 'easy'=0 (setelah retry 403), 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0; union label eksak =0 (<8) sehingga fallback ke 20 closed overall terbaru (total closed 871) sesuai instruksi. Catatan: repo memakai nama label berprefiks seperti 'info: good first issue' (terlihat pada #1012) dan 'info: help wanted', yang tidak tertangkap query label eksak di atas. Sampel fallback: 3228,3229,3369,3366,3531,3576,3227,3575,2681,3287,300,1219,3368,2846,3534,3231,3372,3301,1697,1012. Untuk tiap issue dibaca semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignee saat ini dan riwayat assign, serta detail semua PR cross-referenced di repo ini (author, merged/merged_by, title/body).",
+  "sampled_issue_numbers": [
+    3228,
+    3229,
+    3369,
+    3366,
+    3531,
+    3576,
+    3227,
+    3575,
+    2681,
+    3287,
+    300,
+    1219,
+    3368,
+    2846,
+    3534,
+    3231,
+    3372,
+    3301,
+    1697,
+    1012
+  ],
+  "confidence": "low-medium: bacaan semantik 20/20 issue kuat untuk pola claim/assign/PR/close di sampel ini, tetapi rendah sebagai panduan khusus pemula karena tidak ada issue berlabel beginner eksak dalam sampel (fallback closed overall), dan sampel miring ke issue pattern lama yang ditutup massal pada Agustus-September 2026.",
+  "narrative": "Pola dominannya adalah klaim manual satu orang kepada owner iluwatar di komentar, lalu iluwatar sendiri yang me-assign secara manual — bukan bot assign dan bukan self-assign. Pada sebagian besar issue pattern, iluwatar menutup siklusnya dengan menghapus label 'info: help wanted' ketika meng-assign, dan assignment dipakai sebagai kunci satu pemegang: klaim kedua ditunda atau ditolak selama assignee aktif, misalnya pada #3531 RohithBN yang menawarkan diri setelah Mukul-Howale dijawab iluwatar bahwa Mukul yang sedang mengerjakan, dan pada #1219 guapi777 diarahkan menunggu mohanaraosv. Gerbang sebenarnya bukan klaim pertamamu, melainkan kelangsungan hidup assignee: bot stale github-actions/stale memberi label setelah 60 hari tanpa aktivitas dan iluwatar berulang kali menanyai progres lalu me-unassign yang tidak berkembang, sehingga issue yang sama berputar lintas tahun — #2681 pandiandk lalu c99SRS lalu akshay-siddhpura lalu Mukul-Howale, #2846 sharathkumar55 lalu hrishikesav lalu AhmedAbdelRaheem1 lalu dxqlovestudy lalu priyanshuvishwakarma273403, #3227 revanth0197 lalu VishantOwO lalu SandhyaDevadiga, dan #1219 mohanaraosv lalu u7076185 sebelum akhirnya selesai. PR sering dibuka sebelum atau bersamaan dengan assign formal (devikae membuka #3582 pada hari yang sama dengan klaimnya di #3576 tetapi baru di-assign lima hari kemudian; ylcn91 membuka #3597/#3599 sebelum di-assign), jadi assign formal bukan syarat mutlak untuk membuka PR, tetapi pemenang akhir selalu PR eksternal yang di-merge iluwatar sebagai maintainer dan issue ditutup iluwatar pada detik yang sama atau hampir sama dengan merge. Sebaliknya, klaim yang tidak pernah di-assign, PR yang ditutup tanpa merge, dan issue spam/stale berakhir ditutup iluwatar tanpa resolusi (antara lain #3369, #3372, #3534), dan ada silent PR winner tanpa komentar klaim sama sekali seperti MohamedMBG pada #1219 (PR #3548) dan arnabnandy7 pada #3368 (PR #3539) yang sengaja tidak dihitung sebagai successful claim.",
+  "how_take": {
+    "claim": "Klaim dilakukan dengan komentar langsung yang men-tag @iluwatar (owner) dan meminta assign atau menyatakan ingin mengerjakan, sering menyebut rencana implementasi singkat. Contoh yang berhasil: devikae di #3576, Mukul-Howale di #3531 ('@iluwatar I would like to work on this!'), dan SandhyaDevadiga di #3227. Untuk issue non-pattern, reporter kadang tidak bisa meng-assign sendiri dan menyerahkan ke maintainer — pada #3534 reporter menjawab giabaow bahwa ia tidak punya izin assign dan berharap maintainer yang meng-assign, tetapi issue itu akhirnya ditutup iluwatar tanpa PR merged.",
+    "assign": "Assign adalah manual oleh iluwatar (OWNER) lewat event ASSIGNED di timeline, biasanya disertai pencabutan label 'info: help wanted'; tidak ditemukan bot assign. Assign bersifat eksklusif satu orang dalam satu waktu: klaim saingan ditolak/ditunda selama assignee aktif (#1219 untuk guapi777, #3531 untuk RohithBN). Jika assignee tidak aktif, github-actions/stale memberi label stale sesudah 60 hari dan iluwatar me-unassign lalu meng-assign orang berikutnya (#2681, #2846, #3227, #300 semuanya berputar). Kadang assign formal terjadi setelah PR dibuka (devikae #3576, ylcn91 #3228/#3229, SandhyaDevadiga #3227) sehingga pekerjaan bisa dimulai sebelum nama tampil sebagai assignee.",
+    "pr": "PR yang menang adalah modul pattern baru yang lengkap — kode, App demo, test, README dan bila relevan class diagram — dengan Fixes/Closes #issue, lalu di-merge iluwatar; penutupan issue oleh iluwatar terjadi pada timestamp yang sama dengan merged_at pada banyak kasus Agustus-September 2026. PR yang ditinggalkan atau tidak memenuhi gate tidak di-merge dan ditutup begitu saja: PR #3326 (beingadish, #3228), PR #2712 (pandiandk, #2681), PR #3150/#3151 (AhmedAbdelRaheem1, #2846), PR #3335 (Kartik-kodes, #3287), dan PR #2191 (u7076185, #1219). Pada #3231, PR Sri-Kameswari yang disebut di komentar (#3266) macet di build/spotless dan assignee akhirnya diganti HattoriHenzo yang menyelesaikan PR #3532. Ada juga pemenang senyap tanpa klaim komentar (MohamedMBG #3548 untuk #1219, arnabnandy7 #3539 untuk #3368) dan umbrella #1012 yang diselesaikan bertahap oleh banyak PR Sonar dari banyak orang, bukan satu klaim tunggal.",
+    "close": "Penutupan hampir selalu dilakukan iluwatar. Bila PR merged, close terjadi bersamaan dengan merge (mis. #3531 PR #3589 merged 2026-08-30T11:02:32Z dan issue closed 11:02:33Z; pola sama pada #3576, #300, #1219, #2846). Namun 'closed' tidak selalu berarti resolved: beberapa issue ditutup iluwatar tanpa merged PR (klaim tak terjawab pada #3369/#3372/#3301 yang PR-nya #3523 closed unmerged, dan #3534 SECURITY.md), dan kelompok besar issue ditutup dalam sapuan batch 16 Agustus 2026. Satu pengecualian jelas adalah duplikat #3575 yang ditutup reporternya sendiri (priyanshuvishwakarma273403) setelah iluwatar menunjukkan PR #3538 untuk #2846 sudah merged. Bot stale hanya memberi label dan menekan aktivitas; penutupan akhir tetap oleh manusia."
+  },
+  "successful_claims": [
+    {
+      "author_login": "ylcn91",
+      "quote": "Hi @iluwatar, I picked this one up. Implementation with thread-pool isolation, fail-fast rejection, tests, README and class diagram is in #3597.",
+      "issue_number": 3228,
+      "issue_url": "https://github.com/iluwatar/java-design-patterns/issues/3228",
+      "pr_number": 3597,
+      "pr_url": "https://github.com/iluwatar/java-design-patterns/pull/3597"
+    },
+    {
+      "author_login": "ylcn91",
+      "quote": "Hi @iluwatar, I picked this one up since there was no PR yet.",
+      "issue_number": 3229,
+      "issue_url": "https://github.com/iluwatar/java-design-patterns/issues/3229",
+      "pr_number": 3599,
+      "pr_url": "https://github.com/iluwatar/java-design-patterns/pull/3599"
+    },
+    {
+      "author_login": "Mukul-Howale",
+      "quote": "@iluwatar I would like to work on this!",
+      "issue_number": 3531,
+      "issue_url": "https://github.com/iluwatar/java-design-patterns/issues/3531",
+      "pr_number": 3589,
+      "pr_url": "https://github.com/iluwatar/java-design-patterns/pull/3589"
+    },
+    {
+      "author_login": "devikae",
+      "quote": "Hi @iluwatar, I'd like to implement the Write-Ahead Log (WAL) pattern. Could you please assign this issue to me?",
+      "issue_number": 3576,
+      "issue_url": "https://github.com/iluwatar/java-design-patterns/issues/3576",
+      "pr_number": 3582,
+      "pr_url": "https://github.com/iluwatar/java-design-patterns/pull/3582"
+    },
+    {
+      "author_login": "SandhyaDevadiga",
+      "quote": "Hi, I'd like to work on this issue.",
+      "issue_number": 3227,
+      "issue_url": "https://github.com/iluwatar/java-design-patterns/issues/3227",
+      "pr_number": 3550,
+      "pr_url": "https://github.com/iluwatar/java-design-patterns/pull/3550"
+    },
+    {
+      "author_login": "Mukul-Howale",
+      "quote": "I would like to work on this! @iluwatar",
+      "issue_number": 2681,
+      "issue_url": "https://github.com/iluwatar/java-design-patterns/issues/2681",
+      "pr_number": 3564,
+      "pr_url": "https://github.com/iluwatar/java-design-patterns/pull/3564"
+    },
+    {
+      "author_login": "AnveshSrivastava",
+      "quote": "Hey @iluwatar !! I would love to contribute regarding the issue",
+      "issue_number": 300,
+      "issue_url": "https://github.com/iluwatar/java-design-patterns/issues/300",
+      "pr_number": 3543,
+      "pr_url": "https://github.com/iluwatar/java-design-patterns/pull/3543"
+    },
+    {
+      "author_login": "priyanshuvishwakarma273403",
+      "quote": "I would like to work on this issue. Could you please assign it to me?",
+      "issue_number": 2846,
+      "issue_url": "https://github.com/iluwatar/java-design-patterns/issues/2846",
+      "pr_number": 3538,
+      "pr_url": "https://github.com/iluwatar/java-design-patterns/pull/3538"
+    },
+    {
+      "author_login": "HattoriHenzo",
+      "quote": "@iluwatar please reopen and affect this task to me. I will refactor (if needed) and finish the PR.",
+      "issue_number": 3231,
+      "issue_url": "https://github.com/iluwatar/java-design-patterns/issues/3231",
+      "pr_number": 3532,
+      "pr_url": "https://github.com/iluwatar/java-design-patterns/pull/3532"
+    },
+    {
+      "author_login": "ImLynxie",
+      "quote": "I would like to take this issue.",
+      "issue_number": 1012,
+      "issue_url": "https://github.com/iluwatar/java-design-patterns/issues/1012",
+      "pr_number": 1492,
+      "pr_url": "https://github.com/iluwatar/java-design-patterns/pull/1492"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "beingadish",
+      "quote": "Hi @iluwatar , I am starting to work on it. Kindly assign this to me",
+      "issue_number": 3228,
+      "issue_url": "https://github.com/iluwatar/java-design-patterns/issues/3228",
+      "outcome": "Di-assign iluwatar 2026-06-01 dan membuka PR #3326, tetapi PR ditutup tanpa merge, kemudian di-unassign 2026-08-16 dan digantikan ylcn91 (PR #3597 merged)."
+    },
+    {
+      "author_login": "naman-sriv",
+      "quote": "Hello @iluwatar , i would like to attempt this issue, it will be a good opportunity to learn as well.",
+      "issue_number": 3229,
+      "issue_url": "https://github.com/iluwatar/java-design-patterns/issues/3229",
+      "outcome": "Di-assign 2025-04-07, tidak ada PR cross-reference darinya, di-unassign 2026-09-07 dan digantikan ylcn91 (PR #3599 merged)."
+    },
+    {
+      "author_login": "revanth0197",
+      "quote": "I will try to achieve this",
+      "issue_number": 3227,
+      "issue_url": "https://github.com/iluwatar/java-design-patterns/issues/3227",
+      "outcome": "Di-assign 2025-04-10, tidak menghasilkan merged PR, di-unassign 2026-06-01; alur berlanjut ke VishantOwO lalu SandhyaDevadiga (PR #3550 merged)."
+    },
+    {
+      "author_login": "pandiandk",
+      "quote": "@iluwatar Could you please assign this to me ? already raised the PR :)",
+      "issue_number": 2681,
+      "issue_url": "https://github.com/iluwatar/java-design-patterns/issues/2681",
+      "outcome": "PR #2712 ditutup tanpa merge; di-assign 2023-10-22 lalu di-unassign 2024-03-24. Issue berputar c99SRS dan akshay-siddhpura sebelum akhirnya Mukul-Howale (PR #3564 merged)."
+    },
+    {
+      "author_login": "sharathkumar55",
+      "quote": "Hi @iluwatar  could you please assign this task to me so that I can start work on this .Thank you!!",
+      "issue_number": 2846,
+      "issue_url": "https://github.com/iluwatar/java-design-patterns/issues/2846",
+      "outcome": "Di-assign 2024-04-08 lalu di-unassign 2024-08-01 tanpa merged PR; issue kemudian berputar ke hrishikesav, AhmedAbdelRaheem1, dxqlovestudy, dan priyanshuvishwakarma273403 yang PR-nya merged."
+    },
+    {
+      "author_login": "Kartik-kodes",
+      "quote": "I can take care of this. I'll refine the language in the README as suggested. Please assign this to me for Hacktoberfest.",
+      "issue_number": 3287,
+      "issue_url": "https://github.com/iluwatar/java-design-patterns/issues/3287",
+      "outcome": "Tidak pernah di-assign; PR #3335 ditutup tanpa merge dan issue ditutup iluwatar 2026-08-16 tanpa PR merged yang ter-cross-reference."
+    },
+    {
+      "author_login": "u7076185",
+      "quote": "We are interested to pick this up. Would you mind assigning this to me?",
+      "issue_number": 1219,
+      "issue_url": "https://github.com/iluwatar/java-design-patterns/issues/1219",
+      "outcome": "PR #2191 ditutup tanpa merge; di-unassign 2023-01-21. Issue lama tidak selesai olehnya dan ditutup 2026 setelah PR silent MohamedMBG #3548 merged."
+    }
+  ],
+  "steps": [
+    "Klaim dengan satu komentar yang men-tag @iluwatar dan menyebut modul/rencana konkret (nama pattern, contoh demo, test, README) — klaim generik berulang kalah dari klaim spesifik, dan hanya satu assignee aktif dalam satu waktu; jika sudah ada assignee, jangan membuka PR saingan, tawarkan takeover seperti HattoriHenzo pada #3231 atau tunggu di-unassign.",
+    "Jangan menunggu assign formal untuk mulai bila issue 'info: help wanted' dan belum ada PR: devikae (#3576) dan ylcn91 (#3228/#3229) membuka PR pada hari yang sama dengan klaimnya dan assign menyusul; sebaliknya bila sudah di-assign orang lain, iluwatar akan menolak klaimmu (#3531, #1219).",
+    "Buat sebagai modul pattern utuh mengikuti pola repo: modul Maven baru terdaftar di parent pom, App demo, unit test, README dan class diagram; jalankan 'mvn spotless:apply' dan verifikasi 'mvn spotless:check' lokal — kegagalan build spotless membuat PR Sri-Kameswari pada #3231 macet dan akhirnya assignee diganti.",
+    "Tulis Fixes/Closes #<issue> di body PR dan setelah CI hijau, ping ringkas ke issue bahwa PR siap direview (pola AnveshSrivastava pada #300 menyebut nomor PR, CI passing, dan feedback reviewer sudah ditangani) — merge dan close dilakukan iluwatar, sering pada sesi batch yang sama.",
+    "Jaga aktivitas di bawah ambang stale 60 hari dan jawab sapaan progres iluwatar dengan update/PR; assignee yang diam berbulan-bulan di-unassign dan tempatnya diberikan ke orang berikutnya (#2681, #2846, #3227), sedangkan pengulangan PR yang sama (mis. #3420/#3421 sebelum #3564 pada #2681) tidak menyelamatkan PR yang tidak di-merge.",
+    "Untuk umbrella besar seperti #1012 (SonarCloud, label 'info: good first issue'), ambil satu blocker/critical code smell spesifik yang bisa ditunjuk ke satu file/halaman Sonar dan kirim PR kecil untuk itu — issue ini diselesaikan bertahap oleh banyak kontributor, bukan oleh satu assignee."
+  ],
+  "caveats": [
+    "Sampel adalah fallback: kesembilan label beginner eksak yang diminta bernilai 0 pada Search API (dua label sempat 403 secondary rate-limit lalu berhasil 0 setelah retry), sehingga 20 issue ini adalah closed overall terbaru, bukan issue beginner-labelled. Repo sebenarnya memakai label berprefiks 'info: good first issue' dan 'info: help wanted' (terlihat pada #1012, #1219, #3231) yang tidak tertangkap query label eksak tersebut.",
+    "Urutan 'newest' adalah updated desc, sehingga sampel miring ke issue pattern/code-quality lama yang baru disentuh bot atau ditutup massal iluwatar pada 16 Agustus dan 13 September 2026 (mis. #300 dari 2015, #1219 dari 2020, #1012 dari 2019); pola ini belum tentu sama untuk issue yang baru dibuka hari ini.",
+    "Status core disimpulkan secara perilaku dari timeline/komentar: iluwatar (OWNER) adalah satu-satunya assigner/merger/closer dominan di sampel, ohbus muncul sebagai reviewer/merger sesekali (#1012). PR oleh iluwatar sendiri (mis. cross-reference #2684 pada #300 dan #70 pada #3227) dikeluarkan sebagai core self-work dan tidak dihitung sebagai klaim eksternal.",
+    "PR #3266 (Sri-Kameswari, #3231) hanya disebut di komentar dan tidak muncul sebagai cross-reference timeline, sehingga detail merged/closed-nya tidak diambil sebagai PR cross-ref; kegagalannya disimpulkan dari komentar build spotless dan event unassign/assign berikutnya.",
+    "Sebagian issue closed tanpa merged PR tetap berstate_reason completed di API (mis. #3287, #3369, #3372, #3534), sehingga status closed di GitHub tidak dipakai sebagai bukti resolusi; klasifikasi didasarkan pada ada/tidaknya PR merged yang ter-cross-reference.",
+    "Silent PR winner (MohamedMBG #3548 pada #1219, arnabnandy7 #3539 pada #3368, prashantpiyush1111 #3523 yang closed unmerged pada #3301) sengaja tidak dimasukkan ke successful_claims karena tidak ada komentar klaim darinya di issue."
+  ]
+}

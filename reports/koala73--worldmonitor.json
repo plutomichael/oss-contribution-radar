@@ -1,0 +1,87 @@
+{
+  "version": 4,
+  "repo": "koala73/worldmonitor",
+  "sample_scope": "Search API per label (masing-masing terpisah, pace 2.2s, retry 403 dengan backoff) untuk repo:koala73/worldmonitor is:issue is:closed sort updated desc: 'good first issue'=3, 'help wanted'=18, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0. Union=21 issue, jadi tidak ada fallback ke closed overall. Sampel = 20 terbaru dari union berdasarkan updated desc. Per issue dibaca semua komentar, timeline (assigned/unassigned/closed/cross-referenced/referenced), assignees saat ini, dan detail setiap PR cross-referenced dalam repo yang sama (author, merged, merged_by, author_association, title/body). Issue tertutup 2026-03-01 s.d. 2026-08-30.",
+  "sampled_issue_numbers": [1994, 5814, 5820, 1995, 3840, 1010, 1967, 1002, 1285, 1307, 1200, 1151, 979, 990, 1017, 830, 656, 797, 354, 426],
+  "confidence": "medium",
+  "narrative": "Pola dominannya bukan klaim lalu assignment, melainkan PR langsung yang menang: dari 20 issue, hanya satu event assigned yang pernah muncul (#1285, dan itu pun koala73 mengassign Rau1CS pada 2026-03-10 setelah PR #1355 dibuka, bukan sebagai gerbang). Klaim eksternal yang berujung PR sendiri yang merged oleh koala73 hanya terbukti pada tiga issue: Rau1CS di #1285, usman1102 di #3840, dan toanbui-tech di #656 (ia meminta assignment, tidak pernah diassign, tetapi PR #738 tetap merged di hari yang sama). Sebagian besar penutupan lain diselesaikan pemenang diam yang tidak pernah berkomentar klaim di issue — misalnya Meet-1010 #5820/PR #5882 tanpa komentar sama sekali, Aswinesag #1995/PR #4309 setelah dua PR pendahulu (tsubasakong #2098 yang sempat dinyatakan approved oleh SebastienMelki tetapi akhirnya closed unmerged, dan fuleinist #2894 closed unmerged) macet, serta fuleinist #1967/PR #2370 dan #2371 setelah PR tsubasakong #2073 closed unmerged. Jalur core juga besar dan dikeluarkan dari hitungan klaim eksternal: lspassos1 (COLLABORATOR) pada #1994/PR #7396 dan #1151, FayezBast (COLLABORATOR) pada #1017 dan #830, NewCoder3294 (COLLABORATOR) pada #1307 dan #979, serta koala73 sendiri (misalnya PR tindak lanjut #7418 untuk #1994). Klaim eksternal yang kalah nyata-nyata ada: R0h1tAnand di #1994 dan nKOxxx di #1010 tidak pernah mendapat assignment maupun PR sendiri, lalu diambil alih implementasi core; dougkamp di #5814 tersalip setelah dua hari tanpa update oleh PR rizqizulfian #5967/#5968 yang tidak diawali klaim formal. Penutupan hampir selalu dilakukan koala73, sering pada detik yang sama dengan merge PR yang menyelesaikan (antara lain #1285, #3840, #656, #1995), tetapi kadang tertunda berminggu-minggu sampai ada yang mem-ping (#5814 merged 10/17 Agustus, baru ditutup 25 Agustus setelah komentar javeria222). Tidak ditemukan mekanisme bot untuk claim/assign di sampel ini; satu-satunya bot yang muncul adalah pull[bot] yang mereferensikan commit setelah penutupan #3840. Repo ini berakar pada proyek satu orang — koala73 sendiri menulis di #990 bahwa ini bukan organisasi melainkan satu orang — sehingga gerbang sesungguhnya adalah mengirim PR yang bisa di-merge dengan cepat sebelum orang lain atau core mengerjakannya, bukan mengamankan assignment.",
+  "how_take": {
+    "claim": "Klaim berbentuk komentar sukarela singkat, tanpa format khusus dan tanpa reservasi yang dilindungi. Contoh yang berhasil menyertakan rencana konkret: usman1102 di #3840 menulis akan mulai dari pilot nuclear sites dan menyebut file geo.ts, MapPopup.ts, dan GlobeMap.ts sebelum PR-nya dibuka di hari yang sama. Sebaliknya klaim generik tanpa PR cepat kalah: dougkamp di #5814 hanya menulis kesediaannya lalu tersalip dua hari kemudian, dan R0h1tAnand di #1994 ('Can I work on this enhancement if we are adding this feature ??') tidak pernah diberi tugas karena implementasi core sudah dalam review.",
+    "assign": "Assignment praktis tidak ada sebagai gerbang. Dalam 20 issue hanya ada satu event assigned: koala73 mengassign Rau1CS ke #1285 pada 2026-03-10T02:13Z, yaitu setelah Rau1CS mengklaim (9 Maret) dan setelah PR #1355 dibuka (10 Maret 00:36Z). toanbui-tech secara eksplisit meminta 'Could you assign it to me?' di #656 tetapi tidak pernah diassign, dan PR-nya tetap merged. Tidak ada bot assign, perintah /assign, rotasi, atau deadline unassign yang teramati.",
+    "pr": "PR yang menautkan/menyelesaikan issue adalah jalur utama, dan balapan PR adalah risiko nyata. #1995 menerima tiga PR: tsubasakong #2098 (dinyatakan approved oleh SebastienMelki pada 30 Maret) dan fuleinist #2894 keduanya closed unmerged, baru Aswinesag #4309 yang merged dan menutup issue dalam detik yang sama. #1967 serupa: PR tsubasakong #2073 closed unmerged, lalu dua PR fuleinist merged. Beberapa penyelesaian justru datang dari kontributor diam tanpa komentar klaim di issue (#5820, #990, #797). PR core (lspassos1, FayezBast, NewCoder3294) sering menjadi pesaing yang mendahului klaim eksternal, misalnya #7396 untuk #1994 dan #1352 untuk #1010.",
+    "close": "Hampir selalu koala73 (OWNER) yang menutup, sering dalam detik yang sama dengan merge PR penyelesaian (#1285, #656, #3840, #1995, #1967). 'Closed' tidak selalu berarti merged tepat waktu: #5814 baru ditutup 25 Agustus, delapan hari setelah PR terakhirnya merged dan tiga hari setelah javeria222 memintanya ditutup. Closed juga bisa berarti won't-fix oleh maintainer (#1002 ditutup koala73 dengan komentar 'Closing as won't fix' untuk permintaan geopolitik yang tidak bisa dipenuhi, meskipun state_reason API terbaca completed) atau selesai lewat commit referensi maintainer (#426 ditutup koala73 tanpa PR cross-referenced eksternal). Tidak ditemukan penutupan massal oleh stale bot di sampel ini."
+  },
+  "successful_claims": [
+    {
+      "author_login": "Rau1CS",
+      "quote": "hey! I'm taking this one if that's ok (I'll push the PR in a bit)",
+      "issue_number": 1285,
+      "issue_url": "https://github.com/koala73/worldmonitor/issues/1285",
+      "pr_number": 1355,
+      "pr_url": "https://github.com/koala73/worldmonitor/pull/1355"
+    },
+    {
+      "author_login": "usman1102",
+      "quote": "Hi, I'd like to take this on as my first contribution.",
+      "issue_number": 3840,
+      "issue_url": "https://github.com/koala73/worldmonitor/issues/3840",
+      "pr_number": 4361,
+      "pr_url": "https://github.com/koala73/worldmonitor/pull/4361"
+    },
+    {
+      "author_login": "toanbui-tech",
+      "quote": "Hi, I would like to help investigate and fix this issue. Could you assign it to me?",
+      "issue_number": 656,
+      "issue_url": "https://github.com/koala73/worldmonitor/issues/656",
+      "pr_number": 738,
+      "pr_url": "https://github.com/koala73/worldmonitor/pull/738"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "R0h1tAnand",
+      "quote": "Can I work on this enhancement if we are adding this feature ??",
+      "issue_number": 1994,
+      "issue_url": "https://github.com/koala73/worldmonitor/issues/1994",
+      "outcome": "Tidak pernah diassign dan tidak membuka PR. SebastienMelki (COLLABORATOR) menyampaikan implementasi core lspassos1/PR #2262 sudah dalam review; PR core lspassos1 #2262 closed unmerged lalu penggantinya #7396 merged 2026-08-30 dan koala73 menutup issue hari yang sama."
+    },
+    {
+      "author_login": "nKOxxx",
+      "quote": "I'd like to work on this feature. I've drafted a detailed proposal here:",
+      "issue_number": 1010,
+      "issue_url": "https://github.com/koala73/worldmonitor/issues/1010",
+      "outcome": "Hanya proposal, tidak ada PR dari nKOxxx pada issue ini dan tidak ada assignment. PR core lspassos1 #1352 closed unmerged pada 2026-08-30; koala73 menyatakan Earnings Calendar sudah shipped dan menutup issue pada 2026-06-11."
+    },
+    {
+      "author_login": "dougkamp",
+      "quote": "Would like to give this a go if thats ok?",
+      "issue_number": 5814,
+      "issue_url": "https://github.com/koala73/worldmonitor/issues/5814",
+      "outcome": "Tidak diassign dan tanpa PR dari dougkamp. Setelah sekitar dua hari, rizqizulfian membuka PR #5967 dan #5968 tanpa klaim pendahulu (komentarnya bersifat penjelasan setelah PR dibuka); kedua PR merged oleh koala73 pada 10 dan 17 Agustus dan issue ditutup 25 Agustus."
+    },
+    {
+      "author_login": "211052110",
+      "quote": "Is this issue available to work on? I'd be happy to take it.",
+      "issue_number": 3840,
+      "issue_url": "https://github.com/koala73/worldmonitor/issues/3840",
+      "outcome": "Klaim datang sebagai reporter pada 22 Juni, sehari setelah usman1102 mengklaim (21 Juni) dan setelah PR #4361 usman1102 dibuka (21 Juni 16:37Z). Tidak ada assignment; PR usman1102 merged 23 Juni dan koala73 menutup issue."
+    }
+  ],
+  "steps": [
+    "Klaim dengan rencana konkret yang menyebut file/fungsi/target yang akan diubah (pola usman1102 di #3840: pilot nuclear sites, geo.ts, MapPopup.ts, GlobeMap.ts), bukan sekadar 'boleh saya kerjakan' — klaim generik dougkamp di #5814 tersalip dalam dua hari.",
+    "Jangan menunggu assignment: hanya satu assignment dalam sampel dan itu terjadi setelah PR dibuka (#1285); buka PR yang menautkan issue (Closes #N) segera setelah klaim, seperti toanbui-tech di #656 yang PR-nya merged tanpa pernah diassign.",
+    "Periksa timeline cross-referenced sebelum mulai agar tidak membuat PR paralel yang sia-sia: koala73 memperingatkan 'do not start a parallel watchlist' di #1994, dan di #1995 dua PR pendahulu sudah closed unmerged sebelum PR ketiga merged.",
+    "Kerjakan scope sesempit acceptance criteria/file pointer yang ditulis maintainer (misalnya pilot satu area pada #3840, atau dua fix one-line terpisah #5967/#5968 pada #5814) dan hindari ekspansi fitur yang tidak diminta.",
+    "Awasi balapan PR secara aktif dan perbarui PR sampai bisa di-merge: pemenang diam tanpa klaim pun ada (#5820, #990), jadi klaim saja tidak melindungi slot; bila PR lain yang sejenis sudah merged, jangan lanjutkan duplikat seperti nasib #2073 dan #2098.",
+    "Setelah PR merged, bila issue belum tertutup dalam beberapa hari, ping koala73 secara sopan dengan menyebut nomor PR yang merged — #5814 baru ditutup tiga hari setelah komentar javeria222 meminta penutupan."
+  ],
+  "caveats": [
+    "Sampel didominasi label 'help wanted' (18 dari 21 union); hanya 3 issue berlabel 'good first issue' dan label beginner/easy/starter/first-timers-only semuanya 0, jadi pola ini terutama pola help-wanted repo ini, bukan pola label pemula lain.",
+    "Urutan updated desc memunculkan issue yang tertutup Maret-Agustus 2026, sebagian besar dari gelombang awal Maret 2026 ketika proyek masih dikerjakan sangat cepat oleh satu orang; ini bukan kohort newcomer terbaru dan issue lama bisa muncul lagi karena cross-reference baru (misalnya #3840 ter-cross-reference lagi pada November 2026).",
+    "Status core disimpulkan dari author_association yang tersedia (OWNER/COLLABORATOR untuk koala73, lspassos1, FayezBast, NewCoder3294, SebastienMelki) dan pola perilaku merged_by/closer; endpoint collaborators tidak dipakai.",
+    "Pemenang diam tanpa komentar klaim (misalnya #5820, #1995 oleh Aswinesag, #1967 oleh fuleinist, #990, #797) dan klaim yang hanya muncul sebagai isi PR tanpa komentar di issue sengaja tidak dimasukkan ke successful_claims/failed_claims karena tidak ada kutipan klaim yang bisa diverifikasi; pola mereka dicatat di narrative.",
+    "Pada #1002, state_reason dari API terbaca 'completed' tetapi komentar penutup koala73 secara eksplisit menyatakan won't fix; klasifikasi mengikuti isi thread.",
+    "Cross-reference timeline berupa issue lain (bukan PR) disaring keluar; nomor PR hanya diterima bila html_url berada di repo koala73/worldmonitor.",
+    "Semua kutipan diverifikasi sebagai substring verbatim dari komentar penulisnya pada issue yang disebutkan, dan tidak melebihi 160 karakter."
+  ]
+}

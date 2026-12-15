@@ -1,0 +1,67 @@
+{
+  "version": 4,
+  "repo": "hakimel/reveal.js",
+  "sample_scope": "Per-label Search API (repo:hakimel/reveal.js is:issue is:closed, updated desc, per-label dipisah, pace 2.2s, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=403 setelah 4 retry (label ini memang tidak ada di daftar 13 label repo), first-timers-only=0, starter=0, help wanted=5 (1788,3487,3490,3518,3447). Union berlabel=5 (<8), daftar label repo hanya memuat help wanted dari daftar yang diminta, jadi fallback eksplisit ke 20 closed terbaru secara overall updated desc (total_count=1713). Sampel fallback: 3931,1980,1587,3315,3911,2178,3888,2299,3887,3883,3879,2155,2784,1303,3645,2925,3152,3656,3867,3866. Untuk tiap issue dibaca semua komentar, timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED/referenced, assignees saat ini, dan PR lintas-referensi dalam repo; 4 PR berbeda (3316,3696,3907,3934) diambil detailnya beserta komentar/reviews PR. Tidak ada event assigned/unassigned di sampel.",
+  "sampled_issue_numbers": [3931, 1980, 1587, 3315, 3911, 2178, 3888, 2299, 3887, 3883, 3879, 2155, 2784, 1303, 3645, 2925, 3152, 3656, 3867, 3866],
+  "confidence": "low-medium",
+  "narrative": "Pola dominan di sampel fallback 20 issue closed terbaru ini bukan klaim/assign melainkan PR-first tanpa penugasan, lalu maintainer hakimel (OWNER) yang menyelesaikan langsung lewat commit di master dan menutup issue. Tidak ditemukan satu pun event ASSIGNED/UNASSIGNED dan tidak ada komentar klaim eksternal yang berujung PR merged milik pengklaim: keempat PR lintas-referensi dalam repo (3316, 3696, 3907, 3934) berstatus closed dengan merged=false. Di #3696 untuk issue #3645, hakimel justru menulis alternatif dengan flag initialized yang sudah ada lalu menutup PR EarlMilktea tanpa merge; di #3316 untuk #3315, collaborator Martinomagnifico menyebut PR reporter waldenn memberi petunjuk lalu fix benarnya diteruskan dengan commit lain; di #3934 untuk #3931, hakimel menutup jalur PR reporter nicojs dengan commit langsung sambil mencatat risiko breaking-change sintaks yang ada. PR non-reporter #3907 untuk #1980 ditolak sebagai tidak lagi diperlukan karena hakimel menyatakan sudah diperbaiki pada 2019 lewat clamping, dan berisiko NaN pada deck satu slide. Di luar jalur PR, banyak issue adalah pertanyaan dukungan/integrasi React (#2155, #2784, #2925, #3152, #3645, #3656) yang akhirnya ditutup massal pada Maret 2026 dengan pengumuman resmi @revealjs/react di reveal.js 6.0, serta laporan yang memicu commit langsung maintainer (#1587 inert untuk slide non-present setelah diagnosis detail jooyoungseo; #3867, #3883, #3887, #3888). Artinya closed di repo ini sering berarti dijawab/di-fix langsung maintainer atau disupersede pengumuman rilis, bukan berarti PR kontributor eksternal di-merge.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim yang terlihat di 20 thread sampel: tidak ada komentar 'saya ambil' yang diikuti penugasan, dan tidak ada event ASSIGNED. Bukti niat kontribusi yang paling dekat adalah pinkboid di #3152 yang bilang senang berkontribusi setelah integrasinya jalan, tetapi ia tidak pernah membuka PR pada issue itu dan issue ditutup bertahun kemudian lewat pengumuman wrapper React resmi. Praktiknya pendatang langsung membuka PR (seperti #3907, #3934, #3316, #3696) tanpa menunggu klaim; yang memutuskan bukan siapa yang paling dulu berkomentar, melainkan apakah maintainer menerima pendekatan PR tersebut.",
+    "assign": "Tidak ada assign dalam sampel. Seluruh 20 issue berakhir dengan assignees kosong dan timeline tanpa ASSIGNED/UNASSIGNED; tidak ada bot assign, tidak ada deadline, dan tidak ada rotasi. Penugasan bukan gerbang di repo ini — menyebut maintainer dalam komentar/PR adalah jalur yang benar-benar dipakai (misalnya pinkboid meminta debug auto-animate kepada hakimel di #3152), bukan self-assign lewat label atau perintah.",
+    "pr": "PR adalah jalur satu-satunya, tetapi merged=false bukan akhir cerita dan juga bukan jaminan: #3696 dan #3316 ditutup tanpa merge karena maintainer/collaborator mengimplementasikan ulang idenya dengan commit sendiri (#3645, #3315), #3934 ditutup tanpa merge setelah hakimel commit langsung dengan catatan breaking-change (#3931), dan #3907 dinyatakan obsolete karena masalahnya sudah diperbaiki pada 2019 (#1980). PR yang sukses secara substansi pun bisa tidak pernah menyandang status merged; yang dihitung maintainer adalah commit di master, bukan siapa yang membuka PR.",
+    "close": "Mayoritas issue ditutup hakimel sendiri, sering detik yang sama dengan komentar/commit penjelasannya di master (misalnya #3867, #3883, #3887, #3888, #1587), atau lewat sapuan massal 12 Maret 2026 yang mengumumkan @revealjs/react untuk klaster issue React lama. Sebagian ditutup reporter sendiri (#2178 oleh theabhinavdas, #2299 oleh doosik71, #3911 oleh jmuheim setelah jawaban maintainer, #3866 oleh Vext-Labs yang menarik laporannya), dan #3315 ditutup collaborator Martinomagnifico bersama commit perbaikannya. Closed karena itu tidak selalu berarti resolved oleh PR: bisa berarti dijawab, di-fix direct-commit, disupersede rilis, atau ditarik reporter."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "pinkboid",
+      "quote": "I would be happy to contribute once I get it running without any major issues, like the Auto-Animate and syntax highlighting failing that I show in #3473.",
+      "issue_number": 3152,
+      "issue_url": "https://github.com/hakimel/reveal.js/issues/3152",
+      "outcome": "Niat berkontribusi tanpa PR pada issue ini; hakimel menawarkan debug lanjutan, lalu issue ditutup tanpa PR eksternal lewat pengumuman @revealjs/react resmi pada sapuan 12 Maret 2026."
+    },
+    {
+      "author_login": "EarlMilktea",
+      "quote": "This PR prevents `.initialize` from running multiple times.",
+      "issue_number": 3645,
+      "issue_url": "https://github.com/hakimel/reveal.js/issues/3645",
+      "outcome": "Kutipan dari body PR #3696 (bukan komentar issue). PR ditutup hakimel tanpa merge/merged=false; hakimel mengimplementasikan alternatif memakai flag initialized yang sudah ada (commit 16ac4b0) dan EarlMilktea menyetujui usulan itu di PR."
+    },
+    {
+      "author_login": "Jefsky",
+      "quote": "When fragments are used on the last slide, the fragment progress was added to `pastCount` which already equals `totalCount - 1`, making the result > 1",
+      "issue_number": 1980,
+      "issue_url": "https://github.com/hakimel/reveal.js/issues/1980",
+      "outcome": "Kutipan dari body PR #3907 yang berjudul fix progress. PR ditutup tanpa merge sebagai obsolete: hakimel menyatakan masalah sudah diperbaiki pada 2019 lewat clamping progress ke 1 dan PR dikhawatirkan memicu NaN pada deck satu slide; issue tetap ditutup hakimel tanpa PR merged."
+    },
+    {
+      "author_login": "waldenn",
+      "quote": "This fixes the issue I posted earlier today: https://github.com/hakimel/reveal.js/issues/3315",
+      "issue_number": 3315,
+      "issue_url": "https://github.com/hakimel/reveal.js/issues/3315",
+      "outcome": "Reporter-fix: kutipan body PR #3316 milik reporter sendiri. PR ditutup tanpa merge; collaborator Martinomagnifico menulis ide pada PR mengarah ke fix benar yang didorong hari yang sama, lalu menutup issue bersama commit perbaikan."
+    },
+    {
+      "author_login": "nicojs",
+      "quote": "Allow attribute manipulation of lists using `<!-- .element class=\"a-class\" -->` syntax.",
+      "issue_number": 3931,
+      "issue_url": "https://github.com/hakimel/reveal.js/issues/3931",
+      "outcome": "Reporter-fix: kutipan body PR #3934 milik reporter sendiri. PR ditutup tanpa merge; hakimel meneruskan fix lewat commit langsung pada issue dan mencatat pendekatan PR berisiko mematahkan sintaks .element yang sudah ada tanpa blank line."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign atau klaim: di sampel tidak ada jalur itu. Langsung buka PR kecil yang menautkan Fixes #N dan jelaskan mekanisme bug seperti body PR #3907/#3934, sambil sadar PR bisa ditutup tanpa merge meski idenya diterima.",
+    "Sebelum membuka PR, cek dulu apakah masalah sudah diperbaiki di master bertahun-tahun lalu (pelajaran #1980/#3907: clamping 2019 membuat PR baru obsolete) dan uji kasus tepi yang disebut maintainer, misalnya deck satu slide.",
+    "Sertakan reproduksi minimal dan pengukuran konkret (versi, browser, deck contoh): diagnosis terperinci jooyoungseo di #1587 memicu commit inert hakimel tiga hari kemudian meski tanpa PR dari pelapor, dan pola serupa terlihat pada fix langsung di #3888.",
+    "Untuk issue integrasi React jangan mengajukan workaround manual lagi sebelum mengecek @revealjs/react resmi reveal.js 6.0: klaster #2155/#2784/#2925/#3152/#3645/#3656 ditutup massal dengan pengumuman itu pada Maret 2026.",
+    "Jika maintainer menutup PR dengan commit alternatif (pola #3696 memakai flag initialized, pola #3316 oleh Martinomagnifico), terima dan verifikasi fix di master alih-alih bersikeras pada diff awal; merged=false di repo ini sering berarti diimplementasikan ulang, bukan ditolak mentah.",
+    "Label beginner hampir tidak ada (hanya help wanted yang hidup, 5 closed dalam pencarian): saring repo dengan label help wanted dan kejar issue yang maintainer-nya aktif menjawab langsung, bukan mengandalkan label good first issue."
+  ],
+  "caveats": [
+    "Sampel adalah fallback 20 closed terbaru secara updated desc karena gabungan berlabel hanya 5 (<8) dan daftar label repo hanya memuat help wanted dari daftar yang diminta; label easy pickings gagal 403 setelah retry tetapi memang tidak ada di daftar 13 label repo, jadi tidak ada varian beginner yang terlewat dari daftar label aktual.",
+    "Urutan updated desc sangat miring ke sapuan penutupan massal 2026 dan issue sangat lama yang di-necrobump (misalnya #1303 dari 2015 ditutup 2026, #1587 dari 2016 ditutup 2026), sehingga pola klaim/assign untuk pemula masa kini hanya terinferensi dari absennya mekanisme itu di thread-thread tersebut.",
+    "Status core disimpulkan dari author_association dan perilaku (hakimel OWNER sebagai penutup sekaligus fixer direct-commit, Martinomagnifico COLLABORATOR); self-merge/core-resolver dikeluarkan dari successful_claims sesuai aturan, dan tidak ada PR merged eksternal sama sekali di sampel untuk dihitung.",
+    "Kedua reporter-fix (#3315 waldenn, #3931 nicojs) ditandai sebagai reporter-fix dalam outcome failed_claims dan tidak dihitung sebagai klaim eksternal berhasil; kutipan failed untuk EarlMilktea, Jefsky, waldenn, dan nicojs berasal dari body PR masing-masing, sedangkan kutipan pinkboid berasal dari komentarnya di issue.",
+    "Cross-reference lintas-repo pada timeline (misalnya PR xability/maidr dan quarto-cli di #1587) dikeluarkan sebagai bukti penyelesaian dalam repo; yang dihitung hanya PR hakimel/reveal.js (3316, 3696, 3907, 3934), keempatnya closed tanpa merge, sehingga successful_claims kosong adalah hasil jujur sampel, bukan laporan yang hilang."
+  ]
+}

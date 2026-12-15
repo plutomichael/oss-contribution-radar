@@ -1,0 +1,86 @@
+{
+  "version": 4,
+  "repo": "dani-garcia/vaultwarden",
+  "sample_scope": "Search API closed per-label (updated desc): good first issue=33, help wanted=17, good-first-issue/beginner-friendly/beginner/easy/easy pickings/first-timers-only/starter=0; dedup union=46, >=8 so no fallback. Newest 20 by updated_at sampled; created 2018-07-20..2025-11-24, updated 2021-07-15..2026-05-14 (skew necrobump). Per issue: all comments, ASSIGNED/CLOSED/CROSS_REFERENCED timeline, assignees, cross-referenced PRs fetched directly (author/merged/merged_by).",
+  "sampled_issue_numbers": [
+    2690,
+    6489,
+    6203,
+    94,
+    3624,
+    4529,
+    4681,
+    255,
+    3413,
+    4112,
+    3613,
+    3003,
+    3534,
+    3350,
+    3247,
+    3055,
+    1427,
+    2154,
+    602,
+    1826
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di 20 issue berlabel pemula yang ditutup ini bukan klaim-assign-PR, melainkan perbaikan langsung oleh core: BlackDex (COLLABORATOR) biasanya melabeli, menyelidiki, membuat PR sendiri, lalu dani-garcia (OWNER) yang merge dan menutup — contoh #6203/PR6240, #3534/PR3546 (self-merge BlackDex), #3247/PR3252, #4112/PR4143, #2154/PR2194, #1826/PR1829, #3003/PR3059. Penugasan formal hampir tidak ada untuk kontributor luar: satu-satunya ASSIGNED di sampel adalah BlackDex menugaskan dirinya sendiri (#6203, #3003), tidak ada bot /assign dan tidak ada orang luar yang di-assign. Klaim luar yang eksplisit dan berujung PR sendiri yang di-merge hanya terlihat pada 0x0fbc di #4529 (menawarkan diri setelah label help wanted, BlackDex menyambut, PR4637 di-merge dani-garcia). Sejumlah PR luar yang di-merge justru senyap tanpa komentar klaim — matlink #3624/PR3754 dan pjsier #3055/PR3061 — sehingga tidak dihitung sebagai klaim sukses, hanya dicatat sebagai winner PR senyap. Ada juga reporter-fix: stefan0xC melaporkan sekaligus memperbaiki #3350 lewat PR3354, dan itr6 pada #255 berakhir sebagai PR dokumentasi Fail2Ban oleh pelapornya. Kegagalan nyata: PR BlockListed #3870 untuk #2690 ditutup tanpa merge dan issue-nya akhirnya dipindah ke Ideas (2026), serta tawaran manuschillerdev pada #94 tidak menghasilkan PR dari orangnya dan issue ditutup demi meta-issue #246, sementara owner sejak awal menyatakan SSO di luar scope. 'Closed' sering bukan berarti selesai: beberapa issue hanya dipindah ke Ideas (#2690, #6489), diarahkan ke upstream web-vault (#1427), dinyatakan sama dengan perilaku Bitwarden upstream (#3613), atau ditutup setelah workaround wiki ditemukan (#602).",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim formal/bot. Polanya komentar informal menawarkan diri, lalu maintainer merespons. Contoh satu-satunya rantai klaim→PR sendiri yang bersih di sampel: 0x0fbc menulis 'I can take a shot at it' pada #4529 dan BlackDex menjawab silakan dicoba. Lebih sering kontributor langsung membuka PR tanpa klaim (matlink #3624, pjsier #3055) atau core sendiri yang mengambil alih. Tawaran tanpa PR nyata (manuschillerdev #94) tidak berkembang.",
+    "assign": "Hampir tidak ada assignment eksternal. Timeline sampel hanya menunjukkan BlackDex menugaskan dirinya sendiri (#6203 pada 2025-08-27, #3003 pada 2023-01-03) sesudah ia membuat PR core-nya. Maintainer tidak me-restrict atau me-rotasi assignee pemula; label 'good first issue'/'help wanted' dari BlackDex/mprasil berfungsi sebagai sinyal terbuka, bukan reservasi. Untuk fitur besar, BlackDex justru meminta diskusi desain dulu di komentar sebelum PR (#2690: sediakan steps/details agar dibahas dulu).",
+    "pr": "PR luar yang sukses biasanya kecil, spesifik, dan terikat jelas ke satu issue (0x0fbc PR4637 Duo Universal Prompt; stefan0xC PR3354 endpoint bulk-delete), lalu di-merge oleh dani-garcia, bukan oleh penulisnya. Sebaliknya PR besar/WIP BlockListed #3870 untuk multi-domain (#2690) dibiarkan/ditutup tanpa merge karena maintainer menilai cakupannya belum menyelesaikan domain email dsb. Banyak issue pemula selesai lewat PR core yang di-merge dani-garcia (PR6240, PR3252, PR3059, PR2194) atau self-merge core (BlackDex PR3546), yang secara metodis dikeluarkan dari hitungan klaim eksternal. Pemenang senyap tanpa klaim (PR3754 matlink, PR3061 pjsier) di-merge dani-garcia tanpa komentar klaim di issue.",
+    "close": "Penutupan didominasi dani-garcia pada detik yang sama dengan merge PR yang memperbaiki (mis. #6203, #3350, #3055), BlackDex setelah PR-nya sendiri (#3534, #4529), atau BlackDex/dani-garcia tanpa PR sama sekali: dipindah ke Ideas (#2690 2026, #6489), ditutup demi meta-issue (#94 ke #246 pada 2018), diarahkan ke upstream (#1427 ditutup pelapor), atau dinyatakan perilaku upstream sudah benar (#3613). Jadi status closed di repo ini tidak otomatis berarti resolved oleh PR pemula; harus dibaca dari komentar penutup dan PR terkait."
+  },
+  "successful_claims": [
+    {
+      "author_login": "0x0fbc",
+      "quote": "I saw the 'help wanted'. Is there any specific assistance you're looking for? If there isn't anyone actively working on this, I can take a shot at it.",
+      "issue_number": 4529,
+      "issue_url": "https://github.com/dani-garcia/vaultwarden/issues/4529",
+      "pr_number": 4637,
+      "pr_url": "https://github.com/dani-garcia/vaultwarden/pull/4637"
+    },
+    {
+      "author_login": "stefan0xC",
+      "quote": "Nope, but I can try to fix it this weekend.",
+      "issue_number": 3350,
+      "issue_url": "https://github.com/dani-garcia/vaultwarden/issues/3350",
+      "pr_number": 3354,
+      "pr_url": "https://github.com/dani-garcia/vaultwarden/pull/3354",
+      "note": "reporter-fix flagged: issue author = PR author (stefan0xC), bukan klaim eksternal murni; PR merged_by dani-garcia"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "BlockListed",
+      "quote": "Very WIP PR, I just want some feedback about my approach for now.",
+      "issue_number": 2690,
+      "issue_url": "https://github.com/dani-garcia/vaultwarden/issues/2690",
+      "outcome": "Quote dari body PR3870 (bukan komentar issue). PR3870 closed tanpa merge; maintainer menilai belum menyelesaikan domain untuk email; issue #2690 akhirnya dipindah BlackDex ke Ideas pada 2026-05-14 dengan permintaan diskusi desain sebelum PR berikutnya."
+    },
+    {
+      "author_login": "manuschillerdev",
+      "quote": "I would love to have a shot at experimenting with https://github.com/ramosbugs/oauth2-rs and vaultwarden.",
+      "issue_number": 94,
+      "issue_url": "https://github.com/dani-garcia/vaultwarden/issues/94",
+      "outcome": "Tawaran eksperimen OIDC tanpa PR dari orangnya di issue ini; issue ditutup dani-garcia pada 2018 demi meta-issue #246, owner menyatakan di luar scope. PR SSO yang kemudian di-merge adalah PR3899 oleh Timshel, bukan kelanjutan klaim ini."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu di-assign: di sampel orang luar tidak pernah di-assign. Komentari issue 'help wanted' dengan tawaran eksplisit seperti 0x0fbc pada #4529 dan tanyakan ke BlackDex apakah ada yang sudah mengerjakan; atau langsung buka PR kecil yang terikat 'Fixes #N'.",
+    "Untuk fitur lebar (multi-domain #2690, SSO #94, koleksi 'My items' #6489) diskusikan desain dulu di issue/Discussions/Matrix Vaultwarden sebelum menulis PR besar — BlackDex berulang kali meminta steps/details dibahas dulu, dan owner menolak scope SSO sejak komentar pertama #94.",
+    "Jaga PR tetap sempit dan bisa diverifikasi pada image 'testing': pola yang lolos adalah satu endpoint/query/flow (bulk-delete collections/groups #3350, Duo Universal Prompt #4529), bukan PR WIP multi-domain yang menyisakan masalah email/domain seperti PR3870 BlockListed.",
+    "Sertakan diagnostics/support-string dan reproduksi dengan LOG_LEVEL=debug bila melaporkan bug; maintainer berulang kali mengembalikan issue tanpa log (mis. #3003 YubiKey, #4112 healthcheck) sebelum mau mengerjakan atau melabeli 'good first issue'.",
+    "Berdorongan dengan review dan merge oleh dani-garcia (merger tetap core meski PR penulis luar), bukan self-merge; maintainer yang membuka jalur biasanya BlackDex di komentar/timeline, jadi respons cepat ke pertanyaannya menentukan PR tidak dibiarkan menggantung.",
+    "Periksa apakah akar masalah ada di upstream web-vault/Bitwarden clients lebih dulu (#1427 diarahkan ke upstream, #3613 ditutup karena sama dengan Bitwarden self-hosted) — melabeli 'good first issue' di Vaultwarden tidak menjamin root-cause-nya ada di repo ini."
+  ],
+  "caveats": [
+    "Sampel 'updated desc' sangat miring ke issue lama yang hidup lagi karena komentar necrobump: komentar #94, #255, #1427, #2690, #3624 berlanjut bertahun-tahun sesudah penutupan awal, sehingga tanggal updated bukan tanggal penyelesaian.",
+    "Core dibedakan secara perilaku dari author_association COLLABORATOR/OWNER dan pola merger (BlackDex, dani-garcia, mprasil); self-merge core (BlackDex PR3546) dan PR core yang di-merge dani-garcia dikeluarkan dari successful_claims eksternal.",
+    "Ekstraksi timeline awal kehilangan struktur source PR, sehingga PR terkait diverifikasi ulang dengan fetch langsung per nomor PR (termasuk 4592/3899); referensi lintas-repo pada timeline (mis. PR berangka kecil milik repo lain pada #3350/#3247) tidak dipakai sebagai bukti.",
+    "Label 'help wanted'/'good first issue' umumnya ditambahkan BlackDex beberapa hari sampai bulan sesudah issue dibuat (mis. #3413 help-wanted sebulan setelah laporan, #3003 good-first-issue 11 hari sesudahnya), bukan label bawaan sejak terbit.",
+    "Beberapa penutupan adalah kurasi tracker (move to Ideas/Discussions, meta-issue) bukan resolusi kode, termasuk #2690 dan #6489 yang tampak 'completed' di metadata kini.",
+    "Tidak ditemukan penutupan bot/stale di sampel ini; klaim tidak adanya bot /assign hanya berlaku untuk 20 thread yang dibaca penuh."
+  ]
+}

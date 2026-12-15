@@ -1,0 +1,92 @@
+{
+  "version": 4,
+  "repo": "infiniflow/ragflow",
+  "sample_scope": "Search API per label (is:issue is:closed, updated desc, pacing 2.2s, retry 403): good first issue 3, good-first-issue 0, beginner-friendly 403 exhausted on Search (verified 0 via core Issues labels endpoint), beginner 0, easy 0, easy pickings 0, first-timers-only 0, starter 0, help wanted 1. Labelled union=4 (<8; labelled numbers 4310,434,433,18347), so fallback to newest 20 closed overall per task rule. Fallback Search also exhausted 403 retries, so newest 20 closed issues were taken via core Issues API (state=closed, sort=updated desc, PRs filtered out, paged until 20 issues). Sampled: 23563,21574,23539,19634,13145,23403,20502,21522,21912,20630,19395,23227,23320,23321,13399,15966,19391,18448,19887,19360. Per issue read all comments, ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED timeline, assignees, and every cross-referenced PR (author, merged/merged_by, body). Closed 2026-12-10..2026-12-15, created Feb-Oct 2026 for older items.",
+  "sampled_issue_numbers": [
+    23563,
+    21574,
+    23539,
+    19634,
+    13145,
+    23403,
+    20502,
+    21522,
+    21912,
+    20630,
+    19395,
+    23227,
+    23320,
+    23321,
+    13399,
+    15966,
+    19391,
+    18448,
+    19887,
+    19360
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan dalam sampel fallback ini adalah PR-first tanpa gerbang claim/assign: pelapor sering membuka issue lalu PR perbaikannya sendiri dalam menit yang sama (mis. #23563/#23647, #21574/#21575, #23539/#23540, #23403/#23404, #20630/#20631, #23227/#23229, #23320/#23322, #23321/#23323), dan maintainer yuzhichang/JinHai-CN me-merge PR itu lalu menutup issue. Komentar klaim informal ada tetapi tidak mengikat dan jarang berujung assign: pada #19887 pelapor bayerhazard secara eksplisit menulis tidak bisa meng-assign karena tidak punya triage rights dan meminta PR saja; pada #23539 klaim arnavdeore25 kepada pelapor diabaikan karena pelapor sudah punya PR sendiri yang di-merge. Hanya sedikit rantai eksternal yang bersih (penyelidik non-pelapor dengan komentar diagnosis lalu PR sendiri di-merge, seperti #20502 dan #21522); pemenang PR senyap seperti #21912 tidak dihitung sebagai klaim. Balapan PR dan PR yang macet nyata: #18448 menarik tiga PR yang semuanya closed-unmerged sebelum issue ditutup obsolete setelah implementasi Go menggantikan alat Python, #19887 PR perbaikannya closed-unmerged, dan #20630 klaim kolaborator tersisih oleh PR pelapor. Penutupan tidak selalu berarti resolusi: sapuan Desember oleh Yannnnnnny menutup issue pertanyaan/usang sebagai completed tanpa PR fix terkait (#13145, #13399, #15966, #19391, #18448, #19887), sebagian setelah dibuka lagi karena kebijakan 'only issues with a merged fix get closed'. Bot Dosu menjawab pertanyaan panjang tanpa mengambil alih pengerjaan.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim formal yang terlihat. Komentar informal seperti 'i want to work on this issue @LostSnowfluff' (#23539) atau 'I'll take this one' (#20630) tidak menahan orang lain dan tidak memicu assign; yang menentukan adalah siapa yang lebih dulu membuka PR yang dapat di-merge. Undangan maintainer bersifat umum, mis. 'You're very welcome to submit a PR' (#19634) dan 'we'd be happy to review a PR' (#21912), bukan reservasi issue.",
+    "assign": "Hampir tidak ada assignment. 19 dari 20 issue sampel berakhir tanpa assignee; satu-satunya ASSIGNED yang terlihat adalah self-assign Magicbook1108 pada #13399 tanpa PR hasil. Pelapor non-maintainer eksplisit tidak bisa assign: 'I can't assign the issue myself (no triage rights on this repo), so just open a PR referencing #19887' (#19887). Jadi assign bukan gerbang untuk kontributor luar di sampel ini.",
+    "pr": "Alur nyata adalah issue+PR berurutan, sering oleh orang yang sama dan dalam hitungan menit, dengan body PR berisi 'Fixes #N'. Maintainer kadang menolak PR pertama yang terlalu luas lalu meminta versi sempit: #23564 ditutup dan versi sempit #23647 oleh chaitanya0305 kemudian di-merge yuzhichang. Balapan terjadi saat beberapa orang membuka PR untuk issue sama (#18448: #18450, #18464, #18640 collaborator; #20630: #20631 pelapor vs #20720; #20502: PR terkait dan PR utama #20522); hanya PR yang bertahan review yang di-merge, yang lain closed-unmerged tanpa assign/unassign formal.",
+    "close": "Untuk fix yang di-merge, penutup biasanya sama dengan merger dan terjadi detik yang sama (yuzhichang menutup #23563, #21574, #23403, #21522, #21912 setelah merge; JinHai-CN me-merge #23540). Tetapi 'closed/completed' tidak selalu berarti resolved: sapuan Desember oleh Yannnnnnny menutup #13145, #13399, #15966 sebagai completed tanpa PR fix, dan #19391/#18448/#19887/#19360 ditutup obsolete setelah permukaan Python/dev-route dihapus di Go, sebagian setelah jay77721 sempat membuka lagi dengan alasan kebijakan hanya issue dengan merged fix yang boleh ditutup."
+  },
+  "successful_claims": [
+    {
+      "author_login": "bunnysayzz",
+      "quote": "Traced this one. deleteDatasetEngineData in internal/service/dataset/crud.go deletes the chunks and the metadata, but it never drops",
+      "issue_number": 20502,
+      "issue_url": "https://github.com/infiniflow/ragflow/issues/20502",
+      "pr_number": 20522,
+      "pr_url": "https://github.com/infiniflow/ragflow/pull/20522"
+    },
+    {
+      "author_login": "1BugKiller",
+      "quote": "I dug into this and the failure lines up with the code path exactly.",
+      "issue_number": 21522,
+      "issue_url": "https://github.com/infiniflow/ragflow/issues/21522",
+      "pr_number": 21567,
+      "pr_url": "https://github.com/infiniflow/ragflow/pull/21567"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "arnavdeore25",
+      "quote": "i want to work on this issue @LostSnowfluff",
+      "issue_number": 23539,
+      "issue_url": "https://github.com/infiniflow/ragflow/issues/23539",
+      "outcome": "Klaim kepada pelapor LostSnowfluff tidak berujung assign atau PR sendiri; pelapor sudah membuka PR #23540 menit setelah issue dan PR itu di-merge JinHai-CN, issue ditutup pelapor. Klaim tidak mengikat."
+    },
+    {
+      "author_login": "Harsh23Kashyap",
+      "quote": "I'll take this one.",
+      "issue_number": 20630,
+      "issue_url": "https://github.com/infiniflow/ragflow/issues/20630",
+      "outcome": "Klaim kolaborator ini kalah balapan: PR #20720 buatannya closed-unmerged; ia mundur ('I missed #20631. I'll leave the implementation with you') dan PR pelapor dakjdakd #20631 yang di-merge yuzhichang."
+    },
+    {
+      "author_login": "AbarnaaSree",
+      "quote": "Hi @bayerhazard, I’d like to work on this issue.",
+      "issue_number": 19887,
+      "issue_url": "https://github.com/infiniflow/ragflow/issues/19887",
+      "outcome": "Meminta assign/konfirmasi; pelapor menjawab tidak punya triage rights, cukup buka PR. PR fix yang ada (Ritiky23 #19890) closed-unmerged, PR test AbarnaaSree #19910 di-merge tetapi bukan fix issue; jalur Python kemudian dihapus dan issue ditutup obsolete dalam sapuan Desember tanpa merged fix untuk issue ini."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign: di repo ini pelapor non-maintainer sering tidak bisa assign (#19887), jadi langsung kerjakan dan buka PR yang terhubung 'Fixes #N' ke issue, persis pola PR yang di-merge pada #23539/#23540 dan #23321/#23323.",
+    "Sebelum membuka PR, periksa CROSS_REFERENCED timeline issue: balapan nyata terjadi di #18448 (tiga PR, semua closed-unmerged), #20630, dan #20502; PR kedua untuk fix yang sama hanya masuk akal bila PR pertama terbukti macet atau maintainer meminta ruang lingkup baru.",
+    "Tulis komentar diagnosis yang menunjuk path/fungsi persis sebelum atau bersama PR, seperti 1BugKiller pada #21522 (file, baris paging, beda ES vs OpenSearch) atau bunnysayzz pada #20502 (fungsi dataset dan fungsi pembanding yang sudah memanggil DropChunkStore); komentar klaim kosong tidak menahan siapa pun.",
+    "Ikuti arahan penyempitan maintainer secara harfiah: pada #23563 PR luas #23564 ditutup, lalu PR sempit #23647 yang hanya menyentuh rendering template yang diminta yuzhichang di-merge; mengirim ulang diff yang sama kecil kemungkinannya berhasil.",
+    "Bila hanya ingin mengambil issue orang lain, sapa pelapor/maintainer tetapi perlakukan itu sebagai pemberitahuan, bukan reservasi: klaim arnavdeore25 pada #23539 dan klaim meminta-assign pada #19887 sama-sama tidak menghentikan PR pihak lain; kecepatan membuka PR yang bisa direview adalah gerbang sebenarnya.",
+    "Untuk issue pertanyaan/fitur, sambutan 'welcome to submit a PR' (#19634, #21912) bukan assign: buka PR implementasi lengkap; ZedingZhang memenangkan #21912 lewat PR senyap #22624 tanpa komentar klaim, jadi bukti kerja di PR lebih penting daripada antrian klaim."
+  ],
+  "caveats": [
+    "Confidence low: union berlabel beginner hanya 4 (<8) sehingga sampel adalah fallback 20 closed overall, bukan kohor beginner; pola newcomer disimpulkan dari issue umum yang didominasi reporter self-fix.",
+    "Label beginner-friendly pada Search API kehabisan retry 403 (secondary rate limit); diverifikasi 0 lewat core Issues endpoint dengan parameter labels, tetapi perhitungan Search murni untuk label itu tidak terverifikasi.",
+    "Fallback Search juga 403 exhausted; 20 issue diambil lewat core Issues API state=closed sort=updated desc dengan PR difilter keluar dan paging sampai 20 issue, sehingga urutan setara updated-desc tetapi bukan hasil Search API.",
+    "Skew sapuan: sebagian besar sampel ditutup 10-15 Dec 2026 dan ordering updated-desc menarik issue lama yang ditutup Yannnnnnny dalam sapuan (termasuk ditutup sebagai completed tanpa merged fix), bukan issue baru yang baru saja diklaim.",
+    "Status core/eksternal disimpulkan perilaku dari author_association, merged_by, dan pola penutupan; kasus kolaborator (Harsh23Kashyap #19360/#20630, Souravrajvi0 MEMBER #19634) dikeluarkan dari successful_claims, dan reporter self-fix yang di-merge dicatat di narrative/steps bukan sebagai klaim eksternal.",
+    "Cross-reference non-PR dan PR untuk issue saudara disaring berdasarkan html_url repo ini; mis. PR #20512 pada #20502 menutup #20501, dan PR #23485 pada #23403 menutup #23470, keduanya tidak dihitung sebagai resolusi issue sampel."
+  ]
+}

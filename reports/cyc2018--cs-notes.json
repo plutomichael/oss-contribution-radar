@@ -1,0 +1,52 @@
+{
+  "version": 4,
+  "repo": "CyC2018/CS-Notes",
+  "sample_scope": "Search API per label (masing-masing terpisah, is:issue is:closed, sort updated desc, pace 2.2s, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0 (percobaan awal 403 rate-limit lalu berhasil 0 pada retry), easy pickings=0, first-timers-only=0, starter=0, help wanted=0. Union berlabel=0 (<8), sehingga fallback ke 20 issue closed terbaru secara keseluruhan via Search API (total_count=463): [1129,1139,1156,1410,1426,1430,1431,1442,1452,1497,1429,1091,1053,1176,1411,1370,1360,1257,1256,1195]. Untuk tiap issue dibaca seluruh komentar, timeline (ASSIGNED/CLOSED/CROSS_REFERENCED/referenced/locked), assignees saat ini, dan detail semua PR cross-referenced. Rentang updated sampel didominasi penutupan 2026-10-29 dan 2026-10-25, dengan issue tertua dibuat 2021-02-20.",
+  "sampled_issue_numbers": [
+    1129,
+    1139,
+    1156,
+    1410,
+    1426,
+    1430,
+    1431,
+    1442,
+    1452,
+    1497,
+    1429,
+    1091,
+    1053,
+    1176,
+    1411,
+    1370,
+    1360,
+    1257,
+    1256,
+    1195
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan dalam sampel ini bukan alur newcomer claim lalu assign lalu PR eksternal, melainkan tidak adanya jalur take-issue yang terlihat sama sekali. Sembilan label pemula yang dicari semuanya 0, tidak ada issue yang pernah memiliki assignee, dan tidak ada event ASSIGNED/UNASSIGNED di timeline ke-20 issue. Sebelas issue (1129, 1139, 1156, 1410, 1426, 1430, 1431, 1442, 1452, 1497, 1429) adalah sampah/non-teknis yang ditutup dan dikunci berturut-turut oleh pemilik CyC2018 pada 2026-10-29 dengan komentar deteksi otomatis spam. Tiga issue konten nyata, yaitu 1053 dan 1091 soal diagram adapter yang tertukar, serta 1176 soal label unlock pada diagram second-level locking protocol, tidak pernah di-claim siapa pun: pelapor hanya melaporkan kesalahan, dan pada 1176 seorang komentator menyetujui usulan unlock-s tanpa membuka PR. Ketiganya baru ditutup pada 2026-10-25 sebagai cross-reference dari PR #1453 milik CyC2018 sendiri yang di-author dan di-merge oleh CyC2018, sehingga sesuai aturan analisis ini dikecualikan sebagai core self-merge, bukan successful claim eksternal. Enam issue sisanya berakhir tanpa fix yang terdokumentasi: 1195 ditutup sendiri oleh pelapor setelah dua komentar menyetujui istilah yang lebih tepat, 1360 ditutup sendiri oleh pelapor setelah jawaban singkat, 1370, 1257, dan 1256 ditutup sendiri oleh pelapor segera setelah dibuat, serta 1411 ditutup pemilik tanpa penjelasan perbaikan. Karena itu tidak ada successful_claims maupun failed_claims yang dapat diverifikasi dari klaim eksternal dalam sampel ini; mengisi keduanya akan berarti mengarang.",
+  "how_take": {
+    "claim": "Tidak ditemukan mekanisme claim dalam 20 thread. Tidak ada komentar eksternal yang menyatakan ingin mengerjakan issue lalu diikuti PR miliknya; pada issue konten 1053/1091 pelapor hanya menunjuk bagian yang salah dan referensi, dan pada 1176 komentator zhejianggaoxiao hanya menyetujui bahwa gambar lama memakai unlock-s. Komentar persetujuan seperti itu bukan claim dan tidak berujung PR eksternal di sampel.",
+    "assign": "Tidak ada assign di sampel: nol assignee pada semua issue dan nol event ASSIGNED/UNASSIGNED di seluruh timeline. Tidak terlihat bot assign, maintainer assign, label pemula, maupun aturan menyebut siapa pun. Jadi jangan mengandalkan assign; issue berlabel pun tidak ditemukan (union 9 label = 0).",
+    "pr": "Satu-satunya PR lintas-referensi adalah #1453 milik CyC2018 (author = merged_by = CyC2018), yang menyebut #1053, #1091, dan #1176 di badan PR, menggambar ulang diagram, menempatkan gambar di notes/pics dengan sumber SVG di tools/diagram/src, lalu ditutup-referensi ke issue terkait. Ini core self-merge dalam review batch pemilik, bukan pola PR eksternal yang terbukti. Tidak ada PR eksternal, PR stuck, atau PR kalah-validasi dalam sampel.",
+    "close": "Close memiliki tiga makna berbeda. Pertama, sapuan spam 2026-10-29: CyC2018 menutup lalu mengunci 11 issue non-teknis dengan komentar '自动化检测' — closed di sini bukan resolved. Kedua, close oleh commit/PR #1453 CyC2018 pada 2026-10-25 untuk tiga kesalahan konten yang menunggu sejak 2021-2022. Ketiga, reporter menutup sendiri issue-nya (1195, 1360, 1370, 1257, 1256), termasuk issue kosong yang ditutup dalam menit yang sama."
+  },
+  "successful_claims": [],
+  "failed_claims": [],
+  "steps": [
+    "Laporkan kesalahan konten secara spesifik dan dapat diverifikasi: sebutkan file/bab dan bagian yang salah, isi yang sekarang tertulis, isi yang seharusnya, dan referensi otoritatif — model yang akhirnya diperbaiki pada #1053 adalah menunjukkan gambar UML yang benar versus yang ada di dokumen, dan #1091 menautkan Wikipedia Adapter pattern.",
+    "Jangan menunggu claim, assign, atau label pemula: dalam sampel tidak ada assignee, tidak ada event assign, dan kesembilan label pemula berjumlah 0. Siapkan perbaikanmu sendiri sejak awal daripada berharap ditugaskan.",
+    "Untuk perbaikan diagram, ikuti pola PR #1453: gambar hasil di notes/pics dan sumber SVG di tools/diagram/src, serta cantumkan nomor issue yang diperbaiki di badan PR agar cross-reference timeline terbentuk.",
+    "Espektasikan review batch oleh pemilik, bukan penyelesaian cepat: #1053, #1091, dan #1176 dibuka 2021-2022 dan baru diperbaiki lewat PR #1453 pada Oktober 2026, setelah bertahun-tahun hanya berisi laporan dan persetujuan komentar.",
+    "Jangan membuka issue kosong, satu kata, promosi, rekrutmen, atau lampiran dari luar konteks teknis: 11 issue semacam itu ditutup dan dikunci sekali sapuan pada 2026-10-29 dengan komentar deteksi otomatis dari CyC2018."
+  ],
+  "caveats": [
+    "Confidence rendah: fallback karena union 9 label beginner = 0 (<8), sehingga sampel adalah 20 closed terbaru keseluruhan, bukan kohort issue pemula.",
+    "Skew updated-desc sangat kuat: 11 dari 20 issue adalah sapuan spam 2026-10-29 dan 3 lainnya ditutup batch 2026-10-25, sehingga sampel tidak mewakili alur kontribusi normal yang berjalan.",
+    "Label easy sempat 403 (secondary rate limit bersama token) tetapi berhasil pada retry dalam fetch yang sama dengan hasil 0; tidak ada label yang dinyatakan nol hanya dari 403.",
+    "Core status diambil dari author_association OWNER untuk CyC2018 dan dari author==merged_by pada PR #1453; collaborators endpoint tidak dipakai.",
+    "Tidak adanya PR eksternal berarti jalur PR-first untuk newcomer tidak terbukti maupun tertolak oleh sampel ini; jangan membaca ketiadaannya sebagai jaminan PR eksternal akan ditolak.",
+    "Issue 1195 ditutup pelapor tanpa bukti fix di thread; komentar persetujuan bukan bukti perubahan konten, dan tidak diperlakukan sebagai resolusi."
+  ]
+}

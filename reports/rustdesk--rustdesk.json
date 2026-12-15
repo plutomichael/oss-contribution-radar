@@ -1,0 +1,71 @@
+{
+  "version": 4,
+  "repo": "rustdesk/rustdesk",
+  "sample_scope": "Search API per-label (repo:rustdesk/rustdesk is:issue is:closed, updated desc, 2.2s pacing, 403 retry): good first issue=93, help wanted=126, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0; union=182, no fallback. Newest 20 by updated_at sampled and fully read (all comments paginated, timeline ASSIGNED/CLOSED/CROSS_REFERENCED, assignees, same-repo cross-ref PRs fetched): issues 732,59,87,2424,2641,2798,2573,1098,65,609,2283,12069,6170,4856,286,3261,981,188,80,672. Mostly created 2021-2023 and closed 2022-2025, bumped to the top by later comments.",
+  "sampled_issue_numbers": [732, 59, 87, 2424, 2641, 2798, 2573, 1098, 65, 609, 2283, 12069, 6170, 4856, 286, 3261, 981, 188, 80, 672],
+  "confidence": "medium",
+  "narrative": "Pola dominan di 20 issue ini bukan claim-assign resmi: dari seluruh timeline hanya ada satu event ASSIGNED, yaitu rustdesk (OWNER) menugaskan dirinya sendiri pada #2573 setelah issue ditutup-buka kembali; tidak ada bot assign, perintah claim, atau self-assign pendatang baru yang terbukti. Maintainer yang menggerakkan triase: pemilik rustdesk berulang kali meminta pelapor mencoba nightly build, me-mention collaborator tertentu seperti fufesou, 21pages, dan Kingtous, lalu menutup issue; reporter kadang menutup sendiri setelah nightly terasa memperbaiki masalah (#2641, #732). Sebagian besar label good first issue/help wanted ternyata laporan bug pengguna akhir (koneksi, Wayland/X11, macOS permission), bukan tugas ter-scope, sehingga tidak ada rantai claim→PR eksternal di mayoritas sampel. PR eksternal yang merged umumnya silent winner tanpa komentar claim: dignow menggabungkan #4859 untuk #4856 dan #5208/#5219 untuk #2283 tanpa komentar pengklaiman di issue, dan keduanya di-merge oleh rustdesk. Pengecualian yang terbukti: pada #87 pemilik mengundang penulis issue mtoohey31 untuk mengerjakan fungsi deteksi display server, ia menjawab akan mencoba dan PR #89 langsung merged (ini reporter-fix, bukan klaim eksternal murni); pada #981 fazakis mengumumkan hack caffeinate-nya di komentar sebelum PR #2678 merged. Sebaliknya agarre pada #2283 hanya meminta panduan file lalu lenyap tanpa PR, vmfunc pada #65 berjanji mempelajari fitur lalu tidak menghasilkan PR, dan PR sabxp #3815 untuk #65 ditutup tanpa merge pada hari yang sama. Banyak resolusi dilakukan core/collaborator (fufesou untuk #2798/#672/#2283, 21pages terkait #732, Kingtous yang ditugaskan secara prosa untuk #188), sehingga excluded sebagai klaim pendatang; PR eksternal lain macet, misalnya hootanht #9941 untuk #3261 ditutup unmerged dan ujmyvq1582 #16173 untuk #1098 masih open dalam data yang diambil.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang terbukti di sampel. Yang muncul adalah undangan maintainer kepada orang spesifik — pada #87 pemilik berkata 'Wondering if you can work on it' kepada mtoohey31 yang menjawab akan mencoba — atau pengumuman sepihak seperti 'let me try' dari chiehw pada #609 dan hack caffeinate fazakis pada #981. Sebagian besar PR eksternal yang merged tidak didahului komentar claim sama sekali, jadi PR itu sendiri adalah sinyalnya, bukan reservasi issue.",
+    "assign": "Assignment formal praktis tidak ada: hanya 1 event ASSIGNED dalam 20 issue, rustdesk menugaskan dirinya sendiri pada #2573 (2023-01-31) sesudah siklus close/reopen, dan assignee tersisa hanya pemilik itu. Delegasi dilakukan lewat prose-mention, misalnya pemilik menulis '@Kingtous, @asur4s is busy... please follow up this' pada #188, bukan assign sistem. Tidak ada deadline/unassign untuk pendatang yang ditemukan.",
+    "pr": "PR yang terhubung ke issue dan langsung di-merge pemilik adalah jalur yang terbukti: mtoohey31 #89 menutup #87, fazakis #2678 menutup #981, dignow #4859 menutup #4856 dalam hari yang sama dan #5208/#5219 terkait #2283. Maintainer (rustdesk) hampir selalu pihak yang me-merge, termasuk untuk author eksternal. Kegagalan nyata: PR sabxp #3815 ditutup unmerged beberapa menit setelah dibuat, PR hootanht #9941 untuk issue macOS #3261 ditutup unmerged, PR ujmyvq1582 #16173 masih open, dan PR core fufesou #3852 untuk #59 superseded oleh #3902-nya sendiri. Collaborator fufesou/21pages menyelesaikan banyak issue sampel sehingga tidak dihitung sebagai klaim pendatang.",
+    "close": "Penutup dominan adalah pemilik rustdesk sendiri (hampir semua 20 issue), sering berbarengan atau sesudah merge PR terkait — contoh #87 closed saat PR #89 merged, #4856 closed sehari sesudah #4859 merged. Reporter juga menutup sendiri setelah nightly dinyatakan menyelesaikan masalah (#2641 oleh DrSchnagels, #732 oleh giou sesudah diskusi panjang). Close tidak selalu berarti fix terverifikasi terhubung: #6170 ditutup sebagai tracked-by #3565, #2424/HoloISO ditutup pemilik tanpa PR, dan #12069 ditutup pemilik tanpa PR same-repo di thread."
+  },
+  "successful_claims": [
+    {
+      "author_login": "mtoohey31",
+      "quote": "Sure, I can try giving it a go tomorrow.",
+      "issue_number": 87,
+      "issue_url": "https://github.com/rustdesk/rustdesk/issues/87",
+      "pr_number": 89,
+      "pr_url": "https://github.com/rustdesk/rustdesk/pull/89"
+    },
+    {
+      "author_login": "fazakis",
+      "quote": "Hi I intorduced a small hack to overcome this problem by integrating caffeinate in the source",
+      "issue_number": 981,
+      "issue_url": "https://github.com/rustdesk/rustdesk/issues/981",
+      "pr_number": 2678,
+      "pr_url": "https://github.com/rustdesk/rustdesk/pull/2678"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "agarre",
+      "quote": "Hi! I'm new here. I'm unsure about the location of the functions related to it in the code.",
+      "issue_number": 2283,
+      "issue_url": "https://github.com/rustdesk/rustdesk/issues/2283",
+      "outcome": "Meminta panduan file; fufesou menunjuk libs/clipboard, tetapi tidak ada PR dari agarre di thread. Issue akhirnya ditutup rustdesk pada 2023-08-02 sesudah PR core fufesou #4700 dan PR eksternal dignow #5208/#5219."
+    },
+    {
+      "author_login": "sabxp",
+      "quote": "It's not depending on adb, it's java code from API setDisplayPowerMode():",
+      "issue_number": 65,
+      "issue_url": "https://github.com/rustdesk/rustdesk/issues/65",
+      "outcome": "PR #3815 dari sabxp untuk privacy-mode Android ditutup unmerged pada hari yang sama; fitur kemudian didorong PR core fufesou #4473 dan diskusi maintainer, bukan PR sabxp."
+    },
+    {
+      "author_login": "vmfunc",
+      "quote": "I will try to learn more info about this ASAP",
+      "issue_number": 65,
+      "issue_url": "https://github.com/rustdesk/rustdesk/issues/65",
+      "outcome": "Niat eksplorasi awal pada issue privacy-mode milik rustdesk; tidak ada PR dari vmfunc di thread dan issue ditutup/dibuka kembali berulang oleh pemilik sebelum diimplementasikan core."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assignment: tidak ada self-claim/assign yang terbukti. Tulis di issue bahwa Anda bisa mengerjakan dan bagaimana akan mengujinya, atau langsung buka PR yang dirujuk ke issue — pola dignow (PR #4859/#5208 merged tanpa komentar claim) adalah pola eksternal yang terbukti berhasil.",
+    "Jika pemilik rustdesk mengundang atau me-mention Anda secara spesifik (seperti pada mtoohey31 di #87 atau delegasi prosa ke Kingtous di #188), kerjakan dan laporkan balik di thread yang sama; undangan itulah pengganti assign formal di repo ini.",
+    "Uji dengan nightly build terbaru dan sertakan lingkungan persis (OS/distro, X11 vs Wayland, versi, log) saat membuka PR: maintainer berulang kali menutup jalur hanya dengan 'try out nightly build' dan meminta log/tes ulang, dan PR Wayland/macOS yang tidak bisa direproduksi pemilik mudah macet seperti #9941.",
+    "Untuk area besar (misalnya clipboard Windows di #2283), minta peta file dari fufesou/rustdesk sebelum menulis kode — pertanyaan agarre dijawab dengan pointer ke libs/clipboard, tetapi tanpa PR lanjutan tidak ada reservasi apa pun.",
+    "Harapkan pemilik (rustdesk) yang me-merge dan menutup; tanggapi komentar tes nightly-nya di issue/PR agar PR tidak dibiarkan menggantung, karena kegagalan yang terlihat adalah PR ditutup unmerged (#3815) atau dibiarkan open (#16173), bukan unassign."
+  ],
+  "caveats": [
+    "Urutan updated desc sangat terdistorsi necrobump: komentar 2024-2026 mengangkat issue 2021-2023 ke atas (misalnya #732, #80, #65), jadi sampel ini kohort lama yang dibump, bukan pendatang baru terkini.",
+    "Label good first issue/help wanted di RustDesk banyak menempel pada laporan bug pengguna akhir, bukan tugas ter-scope untuk newcomer; hanya sebagian kecil sampel yang benar-benar bisa dibaca sebagai jalur take-issue.",
+    "mtoohey31 pada #87 adalah penulis issue sekaligus penulis PR (reporter-fix), dicatat apa adanya dan bukan klaim eksternal murni; silent winner seperti dignow sengaja tidak dimasukkan ke successful_claims karena tidak ada komentar claim di issue.",
+    "chiehw pada #609 berkata sudah diperbaiki lewat build source, tetapi tidak ada PR same-repo 2022 yang terhubung di timeline, sehingga tidak dihitung sebagai successful claim ber-PR maupun failed claim.",
+    "Status core disimpulkan secara behavioral dari author_association (OWNER rustdesk, COLLABORATOR fufesou/21pages, CONTRIBUTOR berulang) dan pola merger; endpoint collaborators tidak diverifikasi terpisah.",
+    "Cross-reference lintas-repo (misalnya PR mitmproxy pada #732, repo halil-yagli pada #188) dikeluarkan dari bukti PR; PR #1127 pada #732 menyebut fix #1113 sehingga diperlakukan sebagai terkait insidental, bukan resolusi #732.",
+    "Beberapa komentar/PR dalam data API bertanggal 2026 sesuai respons GitHub saat pengambilan data; tanggal tersebut dibaca apa adanya."
+  ]
+}

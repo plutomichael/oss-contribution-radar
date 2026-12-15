@@ -1,0 +1,93 @@
+{
+  "version": 4,
+  "repo": "nvm-sh/nvm",
+  "sample_scope": "Search API per label (repo:nvm-sh/nvm is:issue is:closed, sort updated desc, pace 2.2s, retry 403): 'good first issue'=0, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0 setelah retry paced terpisah (retry awal habis), 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0; union labelled=0 (<8) sehingga fallback ke 20 closed overall terbaru berdasarkan updated desc (updated 2026-11-19 s.d. 2026-12-13; issue dibuat 2014-12-10 s.d. 2026-12-08, banyak necrobump lama). Dibaca penuh per issue: semua komentar, timeline (assigned/unassigned/closed/cross-referenced), assignees, dan detail PR cross-referenced dalam repo ini.",
+  "sampled_issue_numbers": [
+    3935,
+    3416,
+    3055,
+    4032,
+    4033,
+    4031,
+    4006,
+    2324,
+    4013,
+    3647,
+    3930,
+    3099,
+    2813,
+    3584,
+    2352,
+    4005,
+    592,
+    3784,
+    3606,
+    3851
+  ],
+  "confidence": "low",
+  "narrative": "Di sampel fallback 20 closed overall ini tidak ada jalur claim/assign beginner: kesembilan label beginner bernilai 0, tidak ada satu pun event ASSIGNED/UNASSIGNED, dan assignees kosong di semua issue. Pola dominannya adalah PR-first tanpa assignment yang ditegaskan maintainer ljharb (MEMBER): pada #3606 ia menulis 'Issues in open source are never assigned', dan pada #3416 'Things aren't \\\"taken\\\" in open source :-) anyone's free to make a PR'. Kontributor eksternal yang berhasil umumnya tidak menunggu assignment, melainkan langsung membuka PR sempit yang terhubung ke issue, dengan bukti reproduksi/timing dan test lintas shell; contohnya rantai perf #3930/#3416/#3935 yang diselesaikan beberapa PR parsial berbeda (bukan satu claim eksklusif), serta PR docs kecil #4014. Sebaliknya PR besar yang tidak diminta (#3684 lazy loading untuk #3606) dan PR fitur berisiko (#4015 self-uninstall untuk #2324, ditutup unmerged setelah maintainer menilai manual removal tetap didukung) gagal, sementara fix sempit penggantinya (#3983 skip subshell) merged. Reporter-fix juga nyata tetapi bukan claim eksternal: penulis #4013 dan #3784 sendiri membuka PR yang merged, dan penulis #3930 sendiri membuka #3937. Semua PR merged eksternal di sampel di-merge oleh ljharb, dan ##2352 dikecualikan sebagai core self-merge (author=merged_by=ljharb). Penutupan tidak selalu berarti resolved: empat issue spam (#4032, #4033, #4005, #2813) ditutup ljharb dalam hitungan detik/menit tanpa PR, dan issue needs-followup seperti #3055, #3647, #3851, #4031 ditutup tanpa fix setelah diskusi/template tidak lengkap.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang mengikat. Komentar niat seperti 'Thanks @ljharb, I'll take this.' (#3416, hridhinvarkeyjoseph) atau tawaran 'Happy to send a PR with tests if that sounds ok!' (#3935) bersifat sukarela dan tidak menahan kontributor lain; beberapa PR merged masuk tanpa komentar claim sama sekali (silent PR winners, hanya dicatat di narasi).",
+    "assign": "Tidak ada assignment. Nol event ASSIGNED di 20 issue sampel dan assignees selalu kosong. Maintainer secara eksplisit menolak konsep assignment: 'Issues in open source are never assigned.' (#3606) dan 'Things aren't \\\"taken\\\" in open source :-)' (#3416).",
+    "pr": "PR-first dan race terbuka: siapa pun boleh membuka PR yang memakai Fixes/Refs/addresses issue. PR eksternal yang merged di sampel semuanya di-merge ljharb; kegagalan nyata terjadi bila scope terlalu besar/berisiko (#3684 lazy loading, #4015 self-uninstall) atau PR lama superseded (#704, #2260 untuk #592 yang akhirnya ditutup commit core 2026). Bukti yang berulang membantu: timing sebelum/sesudah untuk perf (#3930/#3416/#3935) dan test di sh/bash/zsh/dash (#4002, #3987).",
+    "close": "ljharb menutup hampir semua issue sampel, sering bersamaan dengan commit merge ('referenced' lalu 'closed') tetapi juga tanpa fix. Close dapat berarti resolved-by-PR, selesai parsial lalu ditutup maintainer (mis. #3416 'Let's close this for now', #3935 setelah #4030 merged), rejected/no-followup (#3851, #4031), atau spam dibuang (#4032/#4033/#4005/#2813, label non-issue/invalid). Tidak ada bot stale yang terlihat di sampel."
+  },
+  "successful_claims": [
+    {
+      "author_login": "hridhinvarkeyjoseph",
+      "quote": "Thanks @ljharb, I'll take this.",
+      "issue_number": 3416,
+      "issue_url": "https://github.com/nvm-sh/nvm/issues/3416",
+      "pr_number": 3996,
+      "pr_url": "https://github.com/nvm-sh/nvm/pull/3996"
+    },
+    {
+      "author_login": "hridhinvarkeyjoseph",
+      "quote": "Happy to send a PR with tests if that sounds ok!",
+      "issue_number": 3935,
+      "issue_url": "https://github.com/nvm-sh/nvm/issues/3935",
+      "pr_number": 4018,
+      "pr_url": "https://github.com/nvm-sh/nvm/pull/4018"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "Devjosef",
+      "quote": "i decided to tackle the problem and have now submitted a PR",
+      "issue_number": 3606,
+      "issue_url": "https://github.com/nvm-sh/nvm/issues/3606",
+      "outcome": "PR #3684 (lazy loading besar) closed unmerged; maintainer menegaskan issue tidak pernah di-assign, lalu digantikan fix sempit #3983 oleh Greg-Myers-SB yang merged."
+    },
+    {
+      "author_login": "HavishJadav",
+      "quote": "Add `nvm uninstall --self` to remove nvm and its managed versions after terminal confirmation.",
+      "issue_number": 2324,
+      "issue_url": "https://github.com/nvm-sh/nvm/issues/2324",
+      "outcome": "Quote dari PR body #4015 (bukan komentar issue). PR #4015 closed unmerged; ljharb menilai self-uninstall tidak worth the risk, manual removal tetap jalur yang didukung, lalu menutup #2324."
+    },
+    {
+      "author_login": "steelcowboy",
+      "quote": "I suggest we first try and see if we can find the user's shell and determine a good RC file to use based on that.",
+      "issue_number": 592,
+      "issue_url": "https://github.com/nvm-sh/nvm/issues/592",
+      "outcome": "Quote dari PR body #2260 (bukan komentar issue). PR #2260 closed unmerged, seperti PR #704 sebelumnya; #592 baru ditutup 2026 oleh commit core, bukan PR-nya."
+    }
+  ],
+  "steps": [
+    "Jangan minta di-assign atau menunggu 'taken': maintainer menolak assignment (#3606, #3416). Komentar rencana singkat boleh, tetapi nilai datang dari PR yang langsung dibuka dan terhubung dengan Fixes/Refs ke issue.",
+    "Kerjakan scope sesempit satu fungsi/file dengan test yang relevan: PR sempit seperti skip exact-version (#3937/#4018), skip subshell di README (#3983), atau satu baris help (#4014) lebih mudah merged daripada rewrite besar seperti lazy loading (#3684) atau fitur hapus-diri berisiko (#4015).",
+    "Untuk isu perf/startup, sertakan timing sebelum/sesudah yang dapat direproduksi dan cek cross-referenced PR terbaru dulu: #3930/#3416/#3935 adalah satu klaster yang diselesaikan banyak PR parsial, sehingga kerja duplikat mudah tersisih/superseded.",
+    "Lengkapi template secara penuh (nvm debug, nvm ls, cara install resmi): issue Homebrew/fish dan template kosong berulang ditolak atau ditutup tanpa fix (#3935, #3055, #3851); dukung didasarkan pada shell POSIX yang didukung.",
+    "Uji di sh, bash, zsh, dan dash bila menyentuh nvm.sh: pola yang dikutip dalam PR merged (#4002, #3987) menekankan portabilitas shell, bukan hanya bash di mesin sendiri.",
+    "Diskusikan risiko scope sebelum mengimplementasikan fitur destruktif (edit profil/rm): maintainer #2324 lebih memilih manual uninstall yang terdokumentasi; ide yang menyentuh deletion harus meyakinkan soal keamanan atau akan ditutup unmerged."
+  ],
+  "caveats": [
+    "Labelled union=0 untuk kesembilan label (termasuk 'easy'=0 pada retry paced terpisah), sehingga ini fallback 20 closed overall dengan confidence low, bukan sampel beginner.",
+    "Sampel updated-desc sangat miring: klaster perf 2026 (#3935/#3416/#3930) saling cross-reference PR yang sama (#3949, #3937), empat spam ditutup detik-an, dan issue lama necrobump (#592 dari 2014, #2352 dari 2020, #2813) ikut masuk; tanggal close tidak sebanding kohort newcomer.",
+    "Core status untuk ljharb terkonfirmasi MEMBER dari author_association komentar/timeline di sampel; kontributor lain dinilai dari aksi saja.",
+    "Reporter-fix tidak dihitung sebagai successful external claim: #3930→#3937 (penulis issue=penulis PR), #4013→#4014, #3784→#3785; core self-merge #2352→#2356 (ljharb) dikecualikan.",
+    "Silent PR winners merged tanpa komentar claim (mis. lazerg #4006→#4007, NUAAwqy #3584→#3987) hanya dicatat di narasi, tidak dimasukkan ke successful_claims.",
+    "Dua failed_claims memakai quote PR body (ditandai di outcome) karena penulisnya tidak berkomentar di issue; bukan komentar issue.",
+    "Tidak ada event ASSIGNED pada timeline yang diambil untuk 20 issue ini; pencarian PR hanya untuk cross-reference dalam repo nvm-sh/nvm."
+  ]
+}

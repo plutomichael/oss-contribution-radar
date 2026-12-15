@@ -1,0 +1,86 @@
+{
+  "version": 4,
+  "repo": "addyosmani/agent-skills",
+  "sample_scope": "Search API per-label (closed, updated desc, per_page=20, pace 2.2s, retry 403 dengan backoff): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0 (setelah retry 403), starter=0 (setelah retry 403), help wanted=0; union berlabel=0 (<8) sehingga fallback ke 20 issue closed terbaru keseluruhan (total closed 141). Sampel terbaru berdasarkan updated_at: 2026-11-18 s.d. 2026-12-14. Per issue dibaca seluruh komentar (termasuk halaman lanjutan), timeline ASSIGNED/UNASSIGNED/CLOSED/CROSS_REFERENCED, assignees saat ini, dan detail semua PR cross-referenced di repo ini (23 PR).",
+  "sampled_issue_numbers": [
+    861,
+    225,
+    485,
+    180,
+    95,
+    77,
+    824,
+    245,
+    819,
+    817,
+    833,
+    791,
+    597,
+    808,
+    814,
+    815,
+    804,
+    802,
+    805,
+    788
+  ],
+  "confidence": "medium",
+  "narrative": "Di sampel fallback 20 issue closed terbaru ini tidak ditemukan mekanisme claim-assign formal: tidak ada satu pun event ASSIGNED/UNASSIGNED pada timeline ke-20 issue, tidak ada label beginner/help-wanted, dan jalur yang benar-benar terbukti dari komentar klaim menuju PR sendiri yang merge oleh maintainer hanya satu, yaitu kaluli123123 pada #245 yang menulis akan mengambil deliverable yang disarankan maintainer lalu PR #558-nya dimerge addyosmani. Pola dominan justru PR-first tanpa klaim: banyak PR eksternal langsung dimerge addyosmani tanpa komentar klaim pendahulu di issue, misalnya #806 untuk #804, #807 untuk #802 setelah undangan sempit maintainer, #809 untuk #805, #820 untuk #819, #821 untuk #817, dan #795 untuk #788 setelah maintainer menyebut PR satu baris diterima; penulis yang diam ini bukan klaim dan tidak dihitung sebagai successful_claim. Balapan PR duplikat adalah gerbang nyata: pada #817 PR reporter leninworld #818 kalah dari #821 milik stella-h-choi, pada #819 PR #831 milik kartik70 kalah dari #820, pada #597 PR #621 milik aoright masih terbuka sementara #670 milik drakulavich yang merge, dan pada #95 klaim kaluli123123 untuk rename /review menghasilkan PR #551 yang ditutup tanpa merge. Reporter-fix juga nyata tetapi bukan klaim eksternal: adityaraoyt melaporkan dan sekaligus memperbaiki #833 lewat PR #834 yang merge, sedangkan leninworld melaporkan #817 dan PR reporter-fix-nya #818 ditutup tanpa merge. Penutupan sering merupakan sapuan triase maintainer, bukan bukti penyelesaian oleh pengklaim: addyosmani menutup banyak issue beberapa detik setelah PR terkait merge pada batch 2026-11-24 dan 2026-12-03, menutup #485 sebagai not planned karena proposal skill baru wajib bukti perbandingan with/without, menutup #791 setelah PR #801 milik pei711 ditutup karena reporter mengakui tidak ada host/transkrip terverifikasi, dan menutup noise seperti #861 yang salah remote oleh reporternya sendiri serta #225 yang off-topic soal Facebook; ada pula reporter bot devin-ai-integration[bot] pada #815 yang langsung ditolak maintainer. Jadi newcomer yang berhasil di repo ini umumnya tidak menunggu assignment, melainkan membaca scoping komentar maintainer, membuka PR kecil yang sudah cross-reference ke issue, menghindari duplikasi snippet yang sedang dikerjakan orang lain, dan kalah atau menang berdasarkan PR mana yang pertama dinilai layak merge oleh addyosmani.",
+  "how_take": {
+    "claim": "Tidak ada ritual claim/assign yang terlihat di sampel: 0 event ASSIGNED pada 20 timeline. Klaim eksplisit yang jarang justru berbentuk pernyataan mengambil scope sempit yang sudah disarankan maintainer, contoh kaluli123123 pada #245 mengambil deliverable keputusan agent-first CLI yang disarankan addyosmani, dan pada #95 mengambil rename /review mengikuti catatan penutup #181. Tawaran samar Danbakarya2023 pada #245 hanya diarahkan menjadi sumbangan komentar riset, bukan claim yang diakui. Sebagian besar pemenang PR tidak meninggalkan komentar klaim sama sekali, jadi membuka PR tanpa komentar 'saya ambil' adalah norma yang teramati, bukan pengecualian.",
+    "assign": "Tidak ditemukan assignment oleh bot maupun manusia di sampel fallback ini; assignees kosong dan timeline tidak menunjukkan ASSIGNED/UNASSIGNED. Yang menggantikan assign adalah undangan scoping dari addyosmani di komentar, misalnya pada #802 'Yes, I'd take that' dengan batasan hanya wording planning commands di tiga salinan, pada #788 undangan PR satu baris ke langkah verifikasi, dan pada #824 pernyataan bahwa PR docs kecil untuk isu lain diterima; undangan ini bukan assignment dan tidak melindungi dari PR duplikat.",
+    "pr": "PR-first dan balapan-duplikat: PR yang menyebut issue (misalnya 'Fixes #804' pada #806 dan 'Fixes #788' pada #795) di-cross-reference, lalu addyosmani secara pribadi memerge PR eksternal; tidak ada merge oleh bot pada sampel. Kegagalan tipikal adalah PR duplikat untuk snippet yang sama ditutup tanpa merge (#551, #818, #829, #831), PR yang gugur karena bukti tidak terverifikasi (#801), dan PR yang tetap terbuka sementara issue ditutup (#492 untuk #485, #621 untuk #597, #842 milik reporter sorcerai untuk #824). Untuk proposal skill baru, #485 menunjukkan PR implementasi saja tidak cukup: maintainer menuntut perbandingan with/without yang menunjukkan perbedaan keputusan model sebelum proposal diterima.",
+    "close": "Penutupan didominasi addyosmani (OWNER), sering 1-2 detik setelah PR terkait merge sebagai bagian batch triase 2026-11-24 dan 2026-12-03, sehingga 'closed' pada sampel ini sering berarti 'sudah ditriase/merge batch' bukan penutupan manual oleh pengklaim. Ada juga self-close reporter (#861 salah remote, #791 setelah mengakui bukti lemah) dan penolakan maintainer (#225 off-topic, #808 menunggu co-maintainer untuk integrasi host baru, #814 tidak melacak skor pihak ketiga, #815 reset disengaja). Karena itu status closed saja tidak membuktikan issue selesai oleh kontributor eksternal."
+  },
+  "successful_claims": [
+    {
+      "author_login": "kaluli123123",
+      "quote": "I’m taking the maintainer-suggested focused deliverable: a short decision reference defining when a CLI is agent-safe to recommend, plus links from the four",
+      "issue_number": 245,
+      "issue_url": "https://github.com/addyosmani/agent-skills/issues/245",
+      "pr_number": 558,
+      "pr_url": "https://github.com/addyosmani/agent-skills/pull/558"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "kaluli123123",
+      "quote": "I am taking the small, focused `/review` -> `/code-review` rename requested in the close note on #181. Scope: rename the three command entry points, update the",
+      "issue_number": 95,
+      "issue_url": "https://github.com/addyosmani/agent-skills/issues/95",
+      "outcome": "PR #551 miliknya ditutup tanpa merge (closed_at 2026-10-13); issue #95 akhirnya ditutup addyosmani pada 2026-12-03 dengan alasan tabrakan /review sudah didokumentasikan sebagai /agent-skills:review dan nama command ditunda ke rilis mayor berikutnya, bukan di-rename."
+    },
+    {
+      "author_login": "kartik70",
+      "quote": "PR opened to fix this: https://github.com/addyosmani/agent-skills/pull/831 — replaced the two verbatim phrases with paraphrased descriptions so the guidance is",
+      "issue_number": 819,
+      "issue_url": "https://github.com/addyosmani/agent-skills/issues/819",
+      "outcome": "PR #831 miliknya (2026-12-02) ditutup tanpa merge pada 2026-12-03; perbaikan yang sama dari stella-h-choi pada PR #820 sudah merge lebih dulu (2026-11-28) oleh addyosmani, sehingga klaim terlambat kalah balapan PR duplikat."
+    },
+    {
+      "author_login": "Danbakarya2023",
+      "quote": "how may help you sir !",
+      "issue_number": 245,
+      "issue_url": "https://github.com/addyosmani/agent-skills/issues/245",
+      "outcome": "Tawaran samar tanpa deliverable konkret diarahkan nucliweb (COLLABORATOR) hanya untuk membagikan catatan riset sebagai komentar; tidak ada assign, tidak ada PR darinya, dan issue kemudian diselesaikan lewat PR #558 milik kaluli123123."
+    }
+  ],
+  "steps": [
+    "Jangan menanti assignment: di sampel tidak ada ASSIGNED sama sekali, jadi baca komentar scoping addyosmani lalu langsung kirim PR sekecil mungkin yang menautkan issue; contoh penerima undangan adalah satu baris verifikasi #788 yang menjadi PR #795 dan wording planning #802 yang menjadi PR #807.",
+    "Sebelum membuka PR, cari PR terbuka untuk file/snippet yang sama dan koordinasikan di issue: #818 vs #821 pada #817, #820 vs #831 pada #819, dan #621 vs #670 pada #597 menunjukkan PR duplikat yang kalah ditutup tanpa merge; tawarkan menggabungkan kelebihan PR saingan seperti yang didiskusikan pada #817.",
+    "Untuk skill-gap baru, jangan hanya mengirim skill baru: sediakan bukti with/without bahwa model salah tanpa skill itu, karena #485 ditutup not planned oleh addyosmani dengan alasan tersebut dan menunjuk kebutuhan reopen dengan angka; PR #492 yang sudah ada tetap tidak merge.",
+    "Bawa bukti reproduksi yang terverifikasi, bukan asumsi: pada #791 PR #801 ditutup maintainer dan reporter mengakui tidak ada host/transkrip batas 15 KiB, sedangkan klaim yang kuat di sampel menyebut path/baris persis dan dampak terukur seperti #833 dan #804.",
+    "Jaga parity lintas salinan saat mengubah command/docs: rename pada #95 tertunda karena maintainer ingin perubahan bersih di semua direktori tool dan docs sekaligus dan akhirnya menunda ke rilis mayor, sedangkan #802 diterima justru karena dibatasi konsisten pada tiga salinan planning commands.",
+    "Harapkan merge dan close oleh addyosmani dalam batch triase (banyak penutupan 2026-11-24 dan 2026-12-03 terjadi sedetik setelah merge), dan jangan anggap PR yang masih terbuka otomatis gagal; cek komentar penutup maintainer untuk status akhir seperti 'triaged' pada #824 atau 'not planned' pada #485."
+  ],
+  "caveats": [
+    "Sampel adalah fallback karena union berlabel beginner = 0 dari sembilan label yang dicari; confidence diturunkan dan pola ini menggambarkan 20 closed terbaru keseluruhan, bukan kohort 'good first issue' yang terkurasi.",
+    "Dua label (first-timers-only, starter) sempat terkena 403 sekunder rate-limit dan hanya dicatat 0 setelah retry paced berhasil; label lain langsung 0.",
+    "Urutan updated desc didominasi batch sapuan maintainer 2026-11-24 dan 2026-12-03, sehingga banyak issue tertutup sedetik setelah merge; ini mencondongkan sampel ke triase massal, bukan permukaan issue baru yang segar.",
+    "Hanya 1 dari 20 issue yang memenuhi rantai klaim komentar eksplisit -> PR milik sendiri -> merge; PR merge lain tanpa komentar klaim diklasifikasikan sebagai pemenang diam (silent PR winners) dan tidak dihitung sebagai successful_claims.",
+    "Reporter-fix dipisahkan: adityaraoyt (#833 -> PR #834 merge) adalah reporter sekaligus penulis PR yang merge, sedangkan leninworld (#817 -> PR #818) dan sorcerai (#824 -> PR #842 masih terbuka) adalah reporter-fix yang gagal/tertunda; ketiganya dicatat di narasi, bukan sebagai klaim eksternal.",
+    "Status core disimpulkan secara perilaku dari author_association OWNER/COLLABORATOR dan peran merger addyosmani; endpoint collaborators tidak dipakai, jadi klasifikasi core bersifat inferensial.",
+    "Satu cross-reference asing dikeluarkan: PR DaRkS0/agent-skills#13 pada #788 berasal dari fork/repo lain dan tidak dipakai sebagai bukti.",
+    "Noise sampel fallback mencakup issue off-topic (#225), salah remote yang di-self-close (#861), dan reporter bot devin-ai-integration[bot] (#815); ketiganya dibaca penuh untuk membuktikan bahwa closed tidak selalu berarti resolved."
+  ]
+}

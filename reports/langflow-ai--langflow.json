@@ -1,0 +1,84 @@
+{
+  "version": 4,
+  "repo": "langflow-ai/langflow",
+  "sample_scope": "Search API per-label (closed, updated desc, 2.2s pace, 403 retry): good first issue=2 (#741,#95), good-first-issue=0, beginner-friendly=0, beginner=0, easy=0 (confirmed on paced retry after initial 403s), easy pickings=0, first-timers-only=0, starter=0, help wanted=3 (#45,#30,#23); labelled union=5 (<8) so fallback to newest 20 closed overall (updated 2026-11-30 to 2026-12-14, created 2026-11-07 to 2026-12-11). Per issue read all comments, ASSIGNED/CLOSED/CROSS_REFERENCED timeline, assignees, and cross-referenced PR author/merged/merged_by/title/body.",
+  "sampled_issue_numbers": [
+    17005,
+    16912,
+    16904,
+    16931,
+    16891,
+    16910,
+    16527,
+    16656,
+    16683,
+    16259,
+    16740,
+    16707,
+    16725,
+    16842,
+    16577,
+    16247,
+    16691,
+    16677,
+    16633,
+    16409
+  ],
+  "confidence": "low",
+  "narrative": "Pola dominan dalam sampel fallback ini bukan klaim-pemula lalu penugasan, melainkan penugasan internal dan perbaikan oleh core. Pada 18 dari 20 issue, MEMBER andifilhohub menugaskan dirinya sendiri dan memberi komentar kode jira (mis. LE-3698, LE-3627); ia juga menutup sebagian besar issue dengan komentar 'The [fix](...) has been merged' yang menautkan PR core. PR yang digabung sendiri oleh author core (erichare/Cristhianzl, merged_by=author) muncul berulang: 17045 membackport PR eksternal 17006 milik 0xArx yang tetap open, 16935 menggantikan PR open prassu017 (#16913), 16934 menggantikan PR open ashwanth2007, 16932 yang disebut 'builds on @prassu017's fix in #16892' justru digabung sebagai PR core sementara #16892 tetap open, dan 16701/16692/16700/16605 mengikuti pola sama. Artinya PR eksternal yang dibuka langsung (sering tanpa komentar klaim sama sekali) dapat dibiarkan stuck/open tanpa ditolak eksplisit, lalu core menggabungkan versi sendiri dan menutup issue. Pengecualian nyata adalah ankit201 di #16259: ia secara eksplisit bertanya 'could I take this on?', menerima diskusi scope dari ogabrielluiz, dan PR 16441 miliknya digabung oleh erichare — satu-satunya rantai klaim eksternal -> PR sendiri ter-merge yang terverifikasi di sampel. Ada juga pemenang PR senyap tanpa klaim: thomsjack (#16931, PR 16967 digabung erichare) dan Twiink (#16725, PR 16737+16738 digabung erichare), serta reporter-fix ogabrielluiz (#16910, ia penulis issue sekaligus PR 16911). Klaim yang gagal tercatat pada hpriyankaa (#16527, PR 16548 tetap open), jimmyallinai (#16683, PR 16684 tidak ter-merge dan digantikan PR core 16700), dan prassu017 (#16912) — tidak ada assignment kepada pengklaim eksternal dalam kasus-kasus itu. Tidak terlihat bot assign/stale yang menutup sampel ini; penutupan dilakukan manusia core, dan dua issue (#16527, #16656) ditutup core tanpa PR merged yang terhubung.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme klaim pemula yang mengikat. Pengklaim eksternal hanya berkomentar niat (hpriyankaa di #16527: 'I'd like to investigate...'; jimmyallinai di #16683 menjanjikan PR; prassu017 di #16912 mengumumkan PR yang sudah dibuka dan menawarkan diri untuk di-assign), tetapi tidak satu pun di sampel mereka yang kemudian di-assign. Sebaliknya ankit201 di #16259 berhasil karena klaim tertulis yang rinci ('could I take this on?' + rencana teknis) ditanggapi reporter/CONTRIBUTOR ogabrielluiz dan scope PR-nya dinegosiasikan di thread. Mayoritas kontributor eksternal di sampel tidak berkomentar klaim sama sekali dan langsung membuka PR (0xArx, ashwanth2007, umeGe, bit0620).",
+    "assign": "Assignment adalah urusan internal core, bukan hadiah klaim. andifilhohub (MEMBER) berulang kali self-assign sehari setelah issue dibuka lalu menempelkan kode LE-xxxx; assignee akhir hampir selalu dia, bukan pengklaim eksternal. Tidak ditemukan bot /assign, deadline, atau unassign-rotation dalam sampel. Pada #16259 yang berhasil, issue bahkan tanpa assignee eksternal — ankit201 tidak pernah di-assign, namun PR-nya tetap digabung erichare, jadi assignment bukan prasyarat merge.",
+    "pr": "Jalur yang bekerja adalah PR langsung dengan Fixes/Closes #N, idealnya kecil dan siap review, karena race-nya bukan antar-pemula melainkan melawan perbaikan core paralel. Bukti: PR eksternal sering tetap open ('stuck', misalnya 17006, 16913, 16906, 16892, 16651, 16833, 16548) sementara core menggabungkan PR sendiri yang kadang secara eksplisit backport/builds-on PR eksternal itu (17045: 'backports @0xArx's fix from #17006'; 16932: 'builds on @prassu017's fix in #16892'; 16981/16980 menimpa area yang sama dengan 16967 milik thomsjack). Pengecualian yang digabung apa adanya: 16441 (ankit201), 16967 (thomsjack), 16737+16738 (Twiink), 16911 (ogabrielluiz, reporter-fix). PR kedua dari pengklaim yang sama (#16738 menyusul #16737; follow-up 16459/16460 dari ankit201) dapat dibuka, tetapi follow-up ankit201 tetap open terpisah.",
+    "close": "Penutupan dilakukan manusia core, bukan merger otomatis semata: erichare menutup beberapa issue tepat saat PR digabung (mis. #16931, #16259), sedangkan andifilhohub menutup banyak issue dengan komentar templated 'The [fix](<PR core>) has been merged' beberapa hari setelah PR eksternal dibuka. 'Closed' tidak selalu berarti PR pengklaim ter-merge: pada #16527 issue ditutup andifilhohub padahal kedua PR eksternal (16539 azizu06, 16548 hpriyankaa) tetap open tidak ter-merge, dan #16656 ditutup tanpa PR sama sekali setelah core meminta reproduksi. Tidak ada penutupan stale-bot yang terlihat di sampel ini."
+  },
+  "successful_claims": [
+    {
+      "author_login": "ankit201",
+      "quote": "Hi @ogabrielluiz, could I take this on? I recently landed #16423 (guarded imports in `prepare_global_scope`), so I know `create_class` /",
+      "issue_number": 16259,
+      "issue_url": "https://github.com/langflow-ai/langflow/issues/16259",
+      "pr_number": 16441,
+      "pr_url": "https://github.com/langflow-ai/langflow/pull/16441"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "hpriyankaa",
+      "quote": "Hi! I'd like to investigate this issue and work on a fix.",
+      "issue_number": 16527,
+      "issue_url": "https://github.com/langflow-ai/langflow/issues/16527",
+      "outcome": "Tidak pernah di-assign; PR miliknya #16548 tetap open tidak ter-merge, issue ditutup andifilhohub tanpa PR merged terhubung (PR senyap azizu06 #16539 juga tetap open)."
+    },
+    {
+      "author_login": "jimmyallinai",
+      "quote": "I'm working on a fix for this and will open a PR against `release-1.14.0` shortly.",
+      "issue_number": 16683,
+      "issue_url": "https://github.com/langflow-ai/langflow/issues/16683",
+      "outcome": "Tidak di-assign (assignee andifilhohub); PR miliknya #16684 tidak ter-merge, digantikan PR core self-merged Cristhianzl #16700 yang menutup issue."
+    },
+    {
+      "author_login": "prassu017",
+      "quote": "@italojohnny I opened #16913 for this: stored system messages now come back as SystemMessage instead of AIMessage, with a round-trip test.",
+      "issue_number": 16912,
+      "issue_url": "https://github.com/langflow-ai/langflow/issues/16912",
+      "outcome": "Menawarkan diri untuk di-assign ('Happy to be assigned if that helps') tetapi tidak di-assign; PR #16913 tetap open, issue ditutup setelah PR core self-merged Cristhianzl #16935 digabung."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu assign: assignee di repo ini hampir selalu andifilhohub (core) untuk pekerjaan internal berlabel jira/LE-xxxx, dan pengklaim eksternal di sampel tidak pernah menerima assign. Terbuka langsung PR dengan 'Fixes #N' adalah jalur nyata masuknya kontributor eksternal.",
+    "Tulis komentar klaim yang spesifik seperti ankit201 di #16259 — tanyakan 'could I take this on?', sebutkan PR relevan yang pernah Anda landingkan dan rencana scope/head commit target yang sempit — lalu tunggu tanggapan reviewer thread; klaim generik ('I'd like to investigate', hpriyankaa) tidak menghasilkan assign maupun merge.",
+    "Asumsikan ada race dengan fix core paralel: PR eksternal yang lambat/besar berulang kali dibiarkan open sementara erichare/Cristhianzl menggabungkan backport atau versi mereka sendiri (17045, 16935, 16932). Kirim PR kecil dan lengkap (test reproduksi gagal-sebelum/sukses-sesudah) secepatnya, dan periksa apakah PR core saingan baru saja digabung sebelum menghabiskan waktu merebase.",
+    "Jika core menggabung versi mereka yang 'builds on'/'backports' PR Anda (16932 atas 16892, 17045 atas 17006), PR Anda kemungkinan tetap open tapi yatim — itu bukan penolakan tertulis; jangan hitung itu sebagai kemenangan, dan jangan buka PR duplikat kedua tanpa koordinasi thread (pola #16737/#16738 Twiink dan #16832 thomsjack menunjukkan banyak PR paralel satu issue tetap hidup).",
+    "Untuk issue tanpa reproduksi yang cukup (#16527, #16656), core menutup issue dengan meminta stack trace/flow JSON/log — sediakan artefak reproduksi itu di PR pertama Anda, karena tanpa itu issue dapat ditutup tanpa ada PR yang digabung sama sekali.",
+    "Reporter yang juga penulis fix (ogabrielluiz #16910 -> PR 16911 digabung erichare) dan kontributor tanpa klaim (thomsjack #16931 -> 16967) membuktikan PR senyap bisa digabung core bila lengkap; tetapi hanya rantai klaim tertulis ankit201 yang terverifikasi sebagai klaim->PR-sendiri-termerge di sampel ini."
+  ],
+  "caveats": [
+    "Confidence low: label beginner hanya menghasilkan union 5 issue (good first issue 2, help wanted 3, sisanya 0 termasuk easy=0 setelah retry 403 terjadwal), sehingga dipakai fallback newest 20 closed overall yang didominasi issue bug/jira internal Dec 2026 — bukan kohort beginner yang bersih.",
+    "Sampel updated-desc skew ke issue yang baru-baru ini disentuh core (Nov-Dec 2026) dan sangat didominasi pola self-assign andifilhohub + kode LE-xxxx; perilaku di luar jendela ini dapat berbeda.",
+    "Status core disimpulkan secara behavioral dari author_association MEMBER/CONTRIBUTOR/NONE dan pola merged_by==author pada PR core (erichare, Cristhianzl, andifilhohub); endpoint collaborators tidak dicek.",
+    "PR senyap yang digabung (thomsjack #16967, Twiink #16737/#16738) dan reporter-fix ogabrielluiz (#16911) sengaja tidak dimasukkan ke successful_claims karena tidak ada komentar klaim dari penulisnya di issue; mereka dicatat di narrative/steps saja.",
+    "Beberapa timeline CROSS_REFERENCED menunjuk PR non-issue/issue terkait (#16310 di #16259, #16406 di #16409 sebagai issue, bukan PR) — hanya PR dengan html_url di repo ini yang dipakai sebagai bukti PR.",
+    "Label easy sempat mengembalikan 403 pada 5 percobaan awal (secondary rate limit token bersama) dan baru 0 pada retry terjadwal terpisah; angka label lain berasal dari respons 200 langsung."
+  ]
+}

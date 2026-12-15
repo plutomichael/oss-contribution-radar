@@ -1,0 +1,90 @@
+{
+  "version": 4,
+  "repo": "Snailclimb/JavaGuide",
+  "sample_scope": "Search API per-label closed, updated desc: good first issue=2, good-first-issue=0, beginner-friendly=0 (403 paced retries exhausted then 0), beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0 (403 paced retries exhausted then 0), help wanted=63 (newest 30 returned); deduped union=31, no fallback, newest 20 by updated_at sampled (updated 2021-08-26 to 2026-08-24, heavily skewed by 2026-08-24 and 2023-10-31 owner sweep closes). Per issue read all comments, ASSIGNED/CLOSED/CROSS_REFERENCED timeline, assignees, and every cross-referenced PR (author/merged/merged_by/body).",
+  "sampled_issue_numbers": [
+    1823,
+    1318,
+    1152,
+    1113,
+    2768,
+    554,
+    18,
+    2352,
+    2490,
+    483,
+    1118,
+    1119,
+    1268,
+    1581,
+    1099,
+    1459,
+    1453,
+    1451,
+    461,
+    1341
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominannya bukan klaim formal lewat assignee, melainkan issue lama berlabel help wanted (63 total; good first issue hanya 2) yang sebagian besar tidak pernah diklaim eksternal sama sekali: dalam 20 sampel, hanya #1113 dan #18 yang punya rantai klaim eksternal sampai PR yang di-merge owner. Di #1113, LeBW berkomentar ke Snailclimb ingin mengklaim (认领) bagian deadlock, owner menjawab klon lalu PR saja dan menanyakan kesediaan mengklaim, LeBW mengiyakan, lalu PR #1181 miliknya di-merge Snailclimb — tetapi ia tidak pernah menjadi GitHub assignee dan issue-nya baru ditutup pada sweep massal 2026-08-24. Di #18, setelah bertahun-tahun hanya obrolan, 0xsatoshi99 menyatakan akan menerjemahkan mulai dari README, PR #2739 (README_EN.md) di-merge Snailclimb dan issue ditutup owner hari yang sama; namun PR-PR duplikat bertajuk Fixes #18 dari 0xsatoshi99 (#2734) dan 0xberlja tanpa komentar klaim (#2735-#2738) ditutup tanpa merge, dan PR lanjutan #2740 juga ditutup tanpa merge setelah issue terlanjur ditutup. Sisanya adalah kerja atau keputusan owner sendiri: Snailclimb mengubah label 待认领/已认领, meng-assign dirinya sendiri di #1119 dengan komentar 我准备认领了~, menutup issue dengan tautan situs/artikel eksternal, atau menutup massal dengan templat bahwa issue sudah lama tanpa kemajuan. Gerbang nyata di repo ini adalah persetujuan dan merge manual owner atas PR yang sempit dan jelas ruang lingkupnya, bukan assignment, bot klaim, atau balapan PR yang sehat.",
+  "how_take": {
+    "claim": "Klaim bersifat informal dalam komentar berbahasa Mandarin dengan kata 认领 dan menyebut @Snailclimb, bukan perintah bot. Contoh berhasil: LeBW di #1113 menulis ingin mengklaim (认领) bagian deadlock lalu mengiyakan tawaran owner untuk mengubah status; 0xsatoshi99 di #18 menyatakan akan berkontribusi pada English version mulai README.md. Klaim lemah tanpa tindak lanjut juga ada dan tidak berlanjut: gdouzwt di #18 (我可以翻译) dan HaiminLi di #483 yang bertanya apakah ada yang sudah mengerjakan Spring Cloud. Owner sendiri memakai bahasa yang sama di #1119 (我准备认领了~) untuk pekerjaan dirinya, jadi kata 认领 saja tidak membuktikan klaim eksternal.",
+    "assign": "GitHub assignment praktis tidak dipakai untuk kontributor eksternal dalam sampel: tidak ada bot /assign dan tidak ada kontributor eksternal yang menjadi assignee. Satu-satunya ASSIGNED adalah Snailclimb meng-assign dirinya sendiri di #1119 bersamaan dengan label 待认领 lalu 已认领. Di #1113 status dikelola lewat label 待认领 lalu 待处理 oleh owner, tanpa assignee; di #1099 owner menulis '已经设置为待认领的状态，期待有小伙伴可以认领' tetapi tidak ada yang mengambilnya dan tidak ada assignee.",
+    "pr": "PR yang sempit, satu file/bagian, dan terhubung ke nomor issue adalah yang lolos: #1181 LeBW (Update basis.md：添加死锁部分, body #1113) di-merge Snailclimb, dan #2739 0xsatoshi99 (README_EN.md, Fixes #18) di-merge Snailclimb. Sebaliknya PR besar/duplikat Fixes #18 (#2734 milik 0xsatoshi99, #2735-#2738 milik 0xberlja tanpa komentar klaim) dan PR lanjutan #2740 ditutup tanpa merge — race/duplikasi, bukan antrean assign. Tidak ada merged_by eksternal dalam sampel; semua merge oleh Snailclimb.",
+    "close": "Hampir semua issue ditutup manual oleh owner Snailclimb, sering bertahun-tahun kemudian dalam sweep (2023-10-31, 2026-04-13, 2026-08-24 dengan teks '已经开放较长时间且长期无进展...先将其关闭...欢迎通过 PR 或新 issue') atau dengan pernyataan sudah ada di situs/artikel lain, bukan otomatis oleh merge. Karena itu close ≠ resolved-by-PR: #1113 PR-nya merge 2021 tetapi issue baru tutup 2026; #18 ditutup owner pada hari PR #2739 merge. Pengecualian kecil: reporter FahimFBA menutup sendiri #1453. Tidak terlihat penutupan bot/stale dalam sampel."
+  },
+  "successful_claims": [
+    {
+      "author_login": "LeBW",
+      "quote": "好呀，我认领了，这两天写一下～",
+      "issue_number": 1113,
+      "issue_url": "https://github.com/Snailclimb/JavaGuide/issues/1113",
+      "pr_number": 1181,
+      "pr_url": "https://github.com/Snailclimb/JavaGuide/pull/1181"
+    },
+    {
+      "author_login": "0xsatoshi99",
+      "quote": "@Snailclimb , I am gonna contribute on your Javaguide's English version.",
+      "issue_number": 18,
+      "issue_url": "https://github.com/Snailclimb/JavaGuide/issues/18",
+      "pr_number": 2739,
+      "pr_url": "https://github.com/Snailclimb/JavaGuide/pull/2739"
+    }
+  ],
+  "failed_claims": [
+    {
+      "author_login": "gdouzwt",
+      "quote": "我可以翻译🤣",
+      "issue_number": 18,
+      "issue_url": "https://github.com/Snailclimb/JavaGuide/issues/18",
+      "outcome": "Komentar 2019 menawarkan terjemahan tanpa PR dan tanpa tindak lanjut; tujuh tahun kemudian issue ditangani lewat jalur lain (PR #2739). Klaim lisan tanpa PR tidak menghasilkan assignment apa pun."
+    },
+    {
+      "author_login": "HaiminLi",
+      "quote": "现在Spring Cloud有人开始整理的吗？我想整理Spring Cloud，但是了解的不是很全面，有没有一起合作的？",
+      "issue_number": 483,
+      "issue_url": "https://github.com/Snailclimb/JavaGuide/issues/483",
+      "outcome": "Tawaran mengerjakan Spring Cloud pada 2020 tidak berlanjut menjadi PR/assignment; issue akhirnya ditutup owner pada sweep 2023-10-31 tanpa ada pengambil eksternal."
+    },
+    {
+      "author_login": "0xsatoshi99",
+      "quote": "@Snailclimb , can you re-open this issue again so that I can continue translating for another markdown files?",
+      "issue_number": 18,
+      "issue_url": "https://github.com/Snailclimb/JavaGuide/issues/18",
+      "outcome": "Setelah PR README #2739 di-merge dan issue ditutup owner (2025-10-30), ia meminta reopen untuk melanjutkan terjemahan dan membuka PR #2740 (Java Basics); #2740 ditutup tanpa merge. Keberhasilan satu file tidak otomatis memperpanjang izin ke file berikutnya."
+    }
+  ],
+  "steps": [
+    "Klaim secara eksplisit dalam komentar ke @Snailclimb dengan ruang lingkup sempit memakai pengakuan 认领 (mis. bagian deadlock di basis.md pada #1113) dan tunggu respons owner; jangan mengandalkan menjadi GitHub assignee karena kontributor eksternal dalam sampel tidak pernah di-assign.",
+    "Kerjakan satu file/subbagian per PR dan cantumkan nomor issue (#1113 di body #1181; hanya README_EN.md pada #2739 yang di-merge) — PR comprehensive/duplikat berjudul Fixes #18 (#2734-#2738) semuanya ditutup tanpa merge.",
+    "Jangan meniru pola 0xberlja yang membuka #2735-#2738 tanpa komentar klaim sama sekali, dan jangan membuka PR lanjutan sebelum ada persetujuan: PR #2740 dari 0xsatoshi99 dibuka setelah issue ditutup dan akhirnya closed unmerged.",
+    "Setelah PR di-merge, periksa status issue-nya: merge tidak selalu menutup otomatis (#1113 merge 2021, tutup 2026 oleh sweep owner), jadi minta/konfirmasi penutupan atau label 已完成 dari owner bila perlu.",
+    "Untuk topik besar yang masih 待认领 (mis. Spring Cloud pada #483/#1099), tanyakan dulu siapa yang mengerjakan dan sebutkan batas yang sanggup Anda kerjakan; tawaran terbuka tanpa PR (HaiminLi, gdouzwt) hilang begitu saja dan issue akhirnya disapu tutup oleh owner."
+  ],
+  "caveats": [
+    "Sampel sangat skew ke masa lalu: ordering updated desc didominasi sweep penutupan owner 2026-08-24 dan 2023-10-31 atas issue 2019-2022, bukan kohort kontributor baru; 'closed' di sini sering berarti disapu/dinyatakan sudah di situs, bukan resolved oleh PR.",
+    "Label beginner-friendly dan starter: Search API mengembalikan 403 berulang meski sudah di-pace 2,2 detik dan retry; setelah retry habis keduanya tercatat 0, jadi nol tersebut kurang terverifikasi dibanding label lain. Union 31 terutama help wanted (63 total, hanya 30 terbaru terambil) dan good first issue (2); tidak ada fallback ke closed umum karena union ≥8.",
+    "Core status disimpulkan secara perilaku dari authorAssociation OWNER (Snailclimb) dan merged_by/actor timeline; tidak ada panggilan collaborators endpoint. Semua merge/close sampel oleh Snailclimb, jadi self-merge eksternal tidak ditemukan.",
+    "Issue #18 memuat PR silent tanpa komentar klaim (#2735-#2738 oleh 0xberlja, closed unmerged) yang dicatat di naratif tetapi sengaja tidak dimasukkan ke successful/failed_claims karena tidak ada quote klaim dari penulisnya.",
+    "Tidak ditemukan bot assign/close/stale dalam sampel ini; klaim tersebut terbatas pada 20 issue yang dibaca penuh beserta timeline dan cross-referenced PR-nya."
+  ]
+}

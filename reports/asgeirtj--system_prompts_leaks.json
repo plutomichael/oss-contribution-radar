@@ -1,0 +1,58 @@
+{
+  "version": 4,
+  "repo": "asgeirtj/system_prompts_leaks",
+  "sample_scope": "Labelled closed union = 0: per-label Search API (good first issue, good-first-issue, beginner-friendly, beginner, easy, easy pickings, first-timers-only, starter, help wanted; is:issue is:closed updated desc) returned 0 for quoted 'good first issue'/'help wanted' and REST closed+labels for those two repo labels also 0 (557; label 'easy' exhausted 403 retries but repo label list has no 'easy' label). Repo labels actually present: bug, documentation, duplicate, enhancement, good first issue, help wanted, invalid, question, wontfix. Fallback: newest 20 closed ISSUES overall via REST state=closed sort=updated desc (PRs excluded), sampled_issue_numbers below; per issue read all comments, timeline, assignees and cross-referenced PRs (none found). Closed 2026-10-29..2026-12-10, created 2026-07-01..2026-12-07.",
+  "sampled_issue_numbers": [
+    271,
+    254,
+    268,
+    263,
+    256,
+    149,
+    253,
+    260,
+    179,
+    241,
+    187,
+    175,
+    183,
+    190,
+    178,
+    164,
+    181,
+    226,
+    231,
+    189
+  ],
+  "confidence": "medium",
+  "narrative": "Pola dominan di 20 issue tertutup terbaru ini sama sekali bukan claim-assign-PR: tidak ada satu pun issue yang pernah di-assign (0 assignees, 0 event assigned/unassigned di timeline), tidak ada komentar klaim yang diakui maintainer, dan tidak ada satu pun PR cross-referenced yang menyelesaikan issue (satu-satunya cross-reference adalah issue #268 yang menunjuk #254). Pemilik repo asgeirtj (authorAssociation OWNER) menutup ke-20 issue sendiri, sering dalam sweep massal pada 2026-10-29 dan 2026-12-04/10: ia meng-commit file prompt sendiri lalu berkomentar hanya berisi link blob, misalnya 'Added: https://github.com/asgeirtj/system_prompts_leaks/blob/main/Google/gemini-4-hydrogen-neon-carbon.md' di #254/#268, 'https://github.com/asgeirtj/system_prompts_leaks/blob/main/GLM/glm-5.4.md' di #271, dan 'Added them' di #260. Issue yang tidak bisa direproduksi atau tidak jelas ditutup sebagai stale tanpa solusi (#241 'Closing this one as stale.', #175 ditolak karena prompt vendor-nya sudah open source, #183/#256/#226 ditutup senyap dalam sweep). Satu-satunya upaya sukarelawan dari non-maintainer untuk mencoba menyelesaikan request adalah nikitabaev71 di #241 ('ill try and see if it works'), yang gagal ('it didint work for me') dan issue akhirnya ditutup stale oleh owner setelah owner juga tidak bisa mereproduksi. Reporter kadang menempelkan isi prompt langsung di badan issue (#190 matkatmusic, #226 nikitabaev71, #179 dibantu Rezayavarzade123/Marcelo-Henry), tetapi itu bukan claim/PR eksternal: owner tetap yang memutuskan dan menutup. README menegaskan jalur kontribusinya: 'Got a different result? Open up a PR or send me a message' — bukan mengambil issue.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang berfungsi. Di 20 issue sampel tidak ada komentar 'saya kerjakan' yang diakui, tidak ada assignee, dan tidak ada event ASSIGNED. Satu-satunya percobaan sukarelawan, nikitabaev71 di #241 ('ill try and see if it works'), tidak pernah di-assign atau diakui dan berakhir gagal direproduksi. Komentar dari non-owner lain hanya obrolan/teknik ekstraksi (#179, #183, #190), bukan klaim atas issue.",
+    "assign": "Tidak ada assignment sama sekali: 0 dari 20 issue memiliki assignee, dan timeline tidak memuat event assigned/unassigned. Tidak ada bot assign, tidak ada penolakan eksplisit terhadap assign — assign memang bukan bagian dari alur repo ini; owner asgeirtj menangani/memutuskan sendiri issue mana yang ia kerjakan.",
+    "pr": "Tidak ada PR eksternal yang menyelesaikan issue dalam sampel: 0 cross-referenced PR (satu cross-reference #268 hanyalah penunjuk antar-issue ke #254). Penyelesaian terjadi lewat commit langsung owner, yang kemudian ia tautkan sebagai link blob di komentar penutup (#254, #263, #271, #260). Jalur PR memang dibuka repo — README: 'Got a different result? Open up a PR or send me a message' — tetapi untuk menambah prompt baru, bukan sebagai tindak lanjut claim atas issue. Reporter yang menempel prompt di badan issue (#190, #226) pun tidak membuka PR.",
+    "close": "Ke-20 issue ditutup oleh asgeirtj sendiri (20/20 event closed oleh OWNER), kerap sedetik setelah komentar link blob-nya (mis. #254, #263, #271) atau dalam sweep massal 2026-10-29/2026-12-04. state_reason hampir semua 'completed', tetapi 'tertutup' tidak selalu berarti terselesaikan: #241 ditutup stale setelah owner tidak bisa mereproduksi, #175 ditolak karena prompt Tura sudah open source, #164 duplicate, dan #183/#256/#226 ditutup senyap tanpa komentar penutup. Tidak ada bot stale/CI yang menutup dalam sampel; penutupan manual owner-lah gerbangnya."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "nikitabaev71",
+      "quote": "ill try and see if it works",
+      "issue_number": 241,
+      "issue_url": "https://github.com/asgeirtj/system_prompts_leaks/issues/241",
+      "outcome": "Upaya sukarelawan non-owner untuk mencoba request Sekai; gagal ('it didint work for me'), owner juga tidak bisa mereproduksi dan menutup issue sebagai stale pada 2026-10-29. Tidak pernah di-assign, tidak ada PR."
+    }
+  ],
+  "steps": [
+    "Jangan menunggu claim/assignment — tidak ada mekanisme itu di repo ini. Langsung buka PR berisi file prompt baru (README: 'Open up a PR or send me a message'), atau tempelkan hasil ekstraksi prompt di issue bila belum yakin; owner yang akan commit dan menutup.",
+    "Sertakan cara verifikasi/reproduksi yang bisa diikuti owner: di #241 owner meminta 'can you maybe tell me how to verify?', lalu menutup stale setelah 'Not able to reproduce'. Tanpa langkah reproduksi, request berisiko dibiarkan lalu disapu sebagai stale.",
+    "Sebutkan produk, model, dan versi secara spesifik dan cek dulu apakah prompt itu sudah ada di repo (di #189 owner menunjuk file agents yang sudah memuatnya) dan bukan prompt yang sudah dipublikasikan vendor secara open source (di #175 request ditolak dengan alasan persis itu).",
+    "Balas dengan cepat dan spesifik saat owner meminta klarifikasi (#149, #178): issue yang dibiarkan menggantung berakhir ditutup senyap dalam sweep owner (pola sweep 2026-10-29 dan 2026-12-04), bukan diteruskan ke sukarelawan lain."
+  ],
+  "caveats": [
+    "Fallback: union issue tertutup berlabel pemula = 0 terverifikasi ganda (Search API per label termasuk quoted \"good first issue\"/\"help wanted\" = 0; REST state=closed&labels untuk kedua label repo tersebut juga 0) sehingga sampel adalah 20 issue tertutup terbaru secara keseluruhan, bukan kohort beginner; confidence medium.",
+    "Label search 'easy' menghabiskan retry 403 (secondary rate limit) pada run pertama; label itu tidak ada di daftar label repo, dan label pemula aktual repo sudah diverifikasi 0 lewat REST, jadi fallback tetap sahih.",
+    "Skew sampel: ordering updated-desc didominasi sweep penutupan owner pada 2026-10-29 dan 2026-12-04/10; banyak issue lama ditutup senyap dalam sweep itu, sehingga sampel mencerminkan perilaku penutupan owner, bukan antrean terbuka saat ini.",
+    "Status core disimpulkan dari authorAssociation OWNER pada komentar asgeirtj; tidak ada cross-referenced PR yang perlu diverifikasi repo asal/tujuan dalam sampel ini (0 PR ditemukan).",
+    "Sampel kecil dan hanya issue; jalur PR langsung untuk prompt baru (dijanjikan README) tidak muncul sebagai penyelesaian issue dalam sampel, jadi tidak ada successful_claims eksternal yang bisa dikutip tanpa mengarang."
+  ]
+}

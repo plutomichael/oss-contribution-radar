@@ -1,0 +1,60 @@
+{
+  "version": 4,
+  "repo": "PaddlePaddle/PaddleOCR",
+  "sample_scope": "Search API per label (repo:PaddlePaddle/PaddleOCR is:issue is:closed, sort updated desc, pace 2.2s, retry 403 dengan backoff; label beginner dan starter sempat 403 lalu terkonfirmasi 0 pada retry): 'good first issue'=62, 'good-first-issue'=0, 'beginner-friendly'=0, 'beginner'=0, 'easy'=0, 'easy pickings'=0, 'first-timers-only'=0, 'starter'=0, 'help wanted'=0. Union ter-dedup 62 issue (>=8 sehingga TANPA fallback ke closed umum). Diambil 20 terbaru berdasarkan updated_at: [10232, 9282, 9674, 10480, 10478, 10195, 10191, 10189, 10172, 10139, 10106, 10082, 10079, 10038, 10002, 9997, 9977, 9975, 9933, 9920]. Updated_at sampel 2024-05-10 sampai 2025-09-10 (terbaru karena komentar necrobump pasca-close), dibuat sekitar Mei-Juli 2023, semua ditutup Mei 2024. Per issue dibaca penuh: semua komentar, timeline ASSIGNED/CLOSED/CROSS_REFERENCED/dan event label, assignees saat ini, dan setiap cross-reference. Label aktual pada issue adalah 'contrib/good-first-issue' (hasil search 'good first issue' tetap menangkapnya). Tidak ada satu pun PR yang ter-cross-reference di sampel; satu-satunya cross-reference berulang adalah issue kampanye #10223, bukan PR.",
+  "sampled_issue_numbers": [
+    10232,
+    9282,
+    9674,
+    10480,
+    10478,
+    10195,
+    10191,
+    10189,
+    10172,
+    10139,
+    10106,
+    10082,
+    10079,
+    10038,
+    10002,
+    9997,
+    9977,
+    9975,
+    9933,
+    9920
+  ],
+  "confidence": "low",
+  "narrative": "Sampel 20 issue 'good first issue' terbaru ini sama sekali bukan daftar tugas coding untuk pemula: semuanya adalah pertanyaan pemakaian OCR/tabel/training (mis. #10480 soal angka 0 hilang, #10139 soal posisi per-karakter, #9977 soal koreksi tabel), sebagian besar berbahasa Mandarin dan dibuka Mei-Juli 2023. Pola dominan yang terbaca dari thread penuh adalah bot-assign ke maintainer, bukan claim oleh kontributor eksternal. paddle-bot[bot] meng-assign issue sejak dibuat ke nama-nama berulang seperti tink2123, an1018, huangjun12, andyjiang1116, WenmuZhou, dan LDOUBLEV; label 'good first issue' justru baru ditambahkan massal kemudian, misalnya oleh ToddBear pada 30 Juni 2023 ke banyak issue lama sekaligus (sering berbarengan label expneeded), sehingga label tersebut di sampel ini tidak menandakan tugas yang siap dikerjakan pemula. Tidak ditemukan satu pun komentar klaim ('saya kerjakan/assign saya') dan tidak ada satu pun PR ter-cross-reference yang merged maupun closed di ke-20 issue; pengecualian cross-reference adalah issue kampanye '飞桨套件快乐开源常规赛' (#10223) yang dirujuk livingbody di #10232/#10038 dan raoyutian di #10480. Kontributor eksternal yang muncul hanya menjawab pertanyaan secara sukarela di komentar, misalnya livingbody yang menyatakan masalah #10232 selesai lewat arahan char_dict_file/model, atau gl94 yang menyarankan .copy() di #10189, tanpa membuka PR dan tanpa menjadi assignee. Nasib akhir hampir seragam: pada 8 Maret 2024 paddle-bot[bot] secara massal meng-assign ulang banyak issue ke tink2123, lalu pada Mei 2024 UserWangZz menutupnya satu per satu dengan teks baku bahwa issue sudah lama tidak diperbarui dan dapat dibuka kembali bila perlu, dan paddle-bot[bot] menambahkan label status/close beberapa detik kemudian. Artinya 'closed' di sampel ini berarti sweep dormansi, bukan resolved via PR. Tidak ada reporter-fix (pelapor tidak muncul sebagai penulis PR karena memang tidak ada PR) dan tidak ada core self-merge yang bisa dihitung sebagai keberhasilan eksternal. Karena sampel terbaru ini terdorong komentar pasca-close (mis. #10232 berkomentar lagi pada 2025-09-10) dan penutupan massal Mei 2024, pola take-issue untuk tugas kode yang sesungguhnya tidak terverifikasi dari sampel ini; confidence rendah.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim yang terlihat di sampel. Tidak ada kontributor eksternal yang menulis klaim pengerjaan untuk mengambil issue; yang ada adalah jawaban sukarela atas pertanyaan pemakaian (livingbody di #10232, raoyutian di #10480 menyarankan model V3 bahasa Inggris/angka, gl94 di #10189 menyarankan .copy()). Bahkan komentar '同问' (pertanyaan sama) di #9674 tidak berujung pada PR atau assignment.",
+    "assign": "Assignment dilakukan paddle-bot[bot] sejak issue dibuat, bukan respons atas claim. Assignee awal berputar pada nama maintainer yang sama (tink2123, an1018, huangjun12, andyjiang1116, WenmuZhou, LDOUBLEV), lalu pada 8 Maret 2024 banyak issue di-assign ulang secara massal ke tink2123 oleh bot yang sama. Tidak ada contoh assignee eksternal non-maintainer di sampel, dan tidak ada deadline/unassign yang tercatat.",
+    "pr": "Tidak ada PR yang ter-cross-reference di ke-20 issue. Satu-satunya cross-reference berulang adalah issue kampanye #10223 (bukan PR; PR #10223 di repo ini 404), yang dirujuk kontributor eksternal sebagai konteks aktivitas komunitas. Jadi jalur claim->PR->merge tidak teramati sama sekali di sampel; jawaban yang berhasil pun berhenti sebagai komentar, tanpa PR penutup.",
+    "close": "Hampir semua issue ditutup oleh UserWangZz (COLLABORATOR) pada Mei 2024 dengan teks baku '该issue长时间未更新，暂将此issue关闭，如有需要可重新开启。' (issue lama tidak diperbarui, ditutup sementara, dapat dibuka kembali bila perlu), kemudian paddle-bot[bot] menambahkan label status/close dalam hitungan detik. Close di sini adalah sweep dormansi, bukan bukti perbaikan ter-merge; beberapa dibuka kembali secara sosial lewat komentar (brianyuastri di #9674 meminta reopen pada 2024-10-16, tetapi tetap closed)."
+  },
+  "successful_claims": [],
+  "failed_claims": [
+    {
+      "author_login": "livingbody",
+      "quote": "the problem is solved.",
+      "issue_number": 10232,
+      "issue_url": "https://github.com/PaddlePaddle/PaddleOCR/issues/10232",
+      "outcome": "Bukan klaim assign/PR resmi: kontributor eksternal (CONTRIBUTOR) menyatakan masalah pelapor selesai lewat komentar soal char_dict_file dan meminta issue ditutup, tanpa membuka PR dan tanpa menjadi assignee (assignee bot: tink2123). Issue tidak langsung tertutup; baru ditutup 10 bulan kemudian (2024-05-14) oleh UserWangZz dalam sweep dormansi Mei 2024, lalu paddle-bot menambahkan status/close. Tidak ada PR merged yang menautkan resolusi ini."
+    }
+  ],
+  "steps": [
+    "Jangan memakai label 'contrib/good-first-issue' di repo ini sebagai daftar tugas coding: di sampel, label itu ditambahkan ToddBear secara massal pada 30 Juni 2023 ke issue-issue pertanyaan lama (sering bersama expneeded). Baca body issue dulu; jika isinya pertanyaan pemakaian/model/training, kontribusinya berupa jawaban komentar, bukan PR.",
+    "Lengkapi template body issue (Sistem/lingkungan, versi Paddle dan PaddleOCR, command, error lengkap) dalam bahasa Mandarin atau Inggris seperti format issue di repo ini; issue dengan label expneeded (#10232, #10478, #10189) menunjukkan info yang kurang menghambat jawaban.",
+    "Jika Anda kontributor eksternal yang menjawab, berikan jawaban substantif yang bisa diverifikasi di komentar (seperti arahan char_dict_file pada #10232 atau .copy() pada #10189) dan rujuk issue kampanye #10223 bila relevan; di sampel tidak ada jalur 'saya claim lalu di-assign untuk Anda'.",
+    "Jangan menunggu assignment ke diri sendiri: paddle-bot[bot] meng-assign issue ke maintainer (tink2123, an1018, huangjun12, WenmuZhou, LDOUBLEV, andyjiang1116) sejak dibuat dan pernah meng-assign ulang massal ke tink2123 pada 8 Maret 2024.",
+    "Bedakan resolved dari closed: sejak Mei 2024 issue lama ditutup UserWangZz dengan teks dormansi lalu diberi label status/close oleh paddle-bot[bot]. Jika issue Anda terdampak penutupan seperti itu, minta reopen dengan informasi/evidence baru di komentar (contoh brianyuastri di #9674), bukan menganggapnya sudah diperbaiki.",
+    "Untuk perbaikan kode sungguhan, kaitkan PR Anda secara eksplisit ke nomor issue di PR/komentar; sampel ini tidak memiliki satu pun PR ter-cross-reference, jadi klaim tanpa PR tidak menutup issue mana pun."
+  ],
+  "caveats": [
+    "Sampel sangat skew ke masa lalu: issue dibuat Mei-Juli 2023, label digabungkan massal 30 Juni 2023, di-assign ulang massal 8 Maret 2024, dan ditutup massal Mei 2024; urutan 'terbaru' berdasarkan updated_at didorong komentar necrobump pasca-close (terbaru #10232 pada 2025-09-10), bukan issue coding baru.",
+    "Ke-20 issue adalah pertanyaan pemakaian, bukan tugas kode; pola take-issue untuk bug/fitur yang dikerjakan via PR tidak terverifikasi dari sampel ini, sehingga confidence rendah dan successful_claims kosong secara jujur.",
+    "Status core disimpulkan secara perilaku dari author_association (COLLABORATOR untuk UserWangZz, an1018, ToddBear, shiyutang) dan dari pola assignment bot berulang (termasuk tink2123); endpoint collaborators tidak dipakai untuk memverifikasi keanggotaan resmi.",
+    "Cross-reference #10223 diverifikasi sebagai issue kampanye komunitas di repo yang sama, bukan PR (GET /pulls/10223 = 404), sehingga dikeluarkan dari bukti PR; tidak ada cross-repo PR yang ditemukan di timeline sampel.",
+    "Label beginner dan starter sempat terkena HTTP 403 (secondary rate limit) tetapi terkonfirmasi total_count=0 pada retry ter-pace; label lain langsung 0. Label aktual di issue adalah contrib/good-first-issue, yang ikut terkumpul pada query 'good first issue'."
+  ]
+}

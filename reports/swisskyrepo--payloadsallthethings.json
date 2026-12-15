@@ -1,0 +1,28 @@
+{
+  "version": 4,
+  "repo": "swisskyrepo/PayloadsAllTheThings",
+  "sample_scope": "Search API per label (closed, updated desc, pace 2.2s, retry 403): good first issue=0, good-first-issue=0, beginner-friendly=0, beginner=0, easy=0, easy pickings=0, first-timers-only=0, starter=0, help wanted=0; union=0. Karena union <8 dilakukan fallback newest 20 closed overall: total_count=0 (diulangi pada verifikasi kedua, juga 0). Metadata repo has_issues=false; REST list issues state=all dan state=closed hanya mengembalikan pull request. Tidak ada issue yang dapat dibaca thread-nya; sampled_issue_numbers kosong secara struktural, bukan karena kegagalan fetch.",
+  "sampled_issue_numbers": [],
+  "confidence": "high",
+  "narrative": "Pola dominannya bukan claim melainkan PR-first karena Issues dinonaktifkan: metadata GitHub menunjukkan has_issues=false (issues disabled), pencarian closed overall mengembalikan total_count=0 dua kali setelah retry 403, dan daftar semua/closed issues hanya berisi pull request (misalnya 881, 880, 878 semuanya PR), sementara pencarian closed PR mengembalikan 735 hasil. Label repo memang memuat 'help wanted', tetapi pencarian closed berlabel itu pun 0, sehingga tidak ada kohort beginner-labelled yang dapat ditelusuri. README dan CONTRIBUTING mengundang kontribusi langsung lewat pull request tanpa mekanisme claim atau assignment: 'Feel free to improve with your payloads and techniques!' dan 'PayloadsAllTheThings' Team pull requests.' Gerbang nyatanya adalah kepatuhan isi PR terhadap aturan sanitasi payload, format referensi, dan markdownlint, bukan siapa yang lebih dulu mengklaim issue.",
+  "how_take": {
+    "claim": "Tidak ada mekanisme claim: issues disabled (has_issues=false) sehingga tidak ada issue yang bisa diklaim, dan tidak ditemukan komentar klaim pada sampel karena sampel issue kosong. Kontribusi dimulai langsung dengan pull request sesuai ajakan README/CONTRIBUTING.",
+    "assign": "Tidak ada assignment: tidak ada assignee, bot assign, atau penolakan assign oleh maintainer yang dapat diamati karena tidak ada issue terbuka/tertutup sama sekali (pencarian closed overall=0). Label 'help wanted' ada di daftar label repo, tetapi tidak melekat pada closed issue mana pun dalam pencarian.",
+    "pr": "PR adalah satu-satunya jalur masuk: 735 closed PR ditemukan lewat pencarian, daftar issues API mengembalikan hanya PR, dan CONTRIBUTING.md menetapkan syarat konten untuk setiap PR (sanitasi payload, format referensi, markdownlint). Tidak ada 'Fixes #N' yang dapat ditautkan karena tidak ada issue tujuan; PR berdiri sendiri sebagai proposal perubahan dokumentasi/payload.",
+    "close": "Penutupan issue tidak dapat diamati karena issues disabled dan pencarian closed issue=0. Yang tertutup adalah pull request (735 closed PR); penutusan/merge PR, bukan issue close, adalah akhir alur kontribusi yang terlihat."
+  },
+  "successful_claims": [],
+  "failed_claims": [],
+  "steps": [
+    "Buka PR langsung (tidak ada issue untuk di-claim atau ditautkan): buat folder teknik baru dari _template_vuln bila menambah bab, dengan README.md, Intruder, Images, dan Files seperti struktur CONTRIBUTING.md.",
+    "Sanitasi setiap payload sesuai CONTRIBUTING.md: PoC RCE memakai id dan whoami, domain callback ditulis [ATTACKER.DOMAIN.TLD], IP memakai 10.10.10.10/10.10.10.11, user privileged memakai Administrator dan user biasa memakai User.",
+    "Tulis semua referensi dengan author, title, link, dan tanggal berformat 'Month Number, Year' (mis. December 25, 2024); referensi repo GitHub memakai format [author/tool](URL) - Description, dan pakai Wayback Machine bila sumber tidak lagi tersedia.",
+    "Jalankan markdownlint sebelum membuka PR dengan perintah Docker dari CONTRIBUTING.md (davidanson/markdownlint-cli2 dengan --config .github/.markdownlint.json --fix) karena setiap PR diperiksa markdownlint."
+  ],
+  "caveats": [
+    "Sampel kosong secara struktural: has_issues=false / issues disabled terkonfirmasi dari metadata repo, pencarian closed overall dua kali menghasilkan total_count=0 setelah retry 403 dengan jeda, dan REST list issues hanya mengembalikan pull request.",
+    "Label 'help wanted' memang ada di daftar label repo, tetapi pencarian per label untuk kesembilan label beginner/help wanted semuanya menghasilkan 0 closed issue, sehingga tidak ada label timing yang dapat dinilai.",
+    "Tidak dilakukan proxy-sampling PR sebagai pengganti issue agar tidak mencampuradukkan nomor PR dengan nomor issue; jumlah 735 closed PR hanya dipakai sebagai bukti jalur PR-first.",
+    "403 secondary rate limit terjadi pada beberapa panggilan Search awal dan ditangani dengan retry berjenjang; panggilan verifikasi berikutnya berhasil dan konsisten menghasilkan 0."
+  ]
+}
