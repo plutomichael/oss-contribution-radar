@@ -839,6 +839,17 @@
      "Tanggapi review dengan cepat dan terlihat: reviewer seperti GiannopoulosK, sarahboyce, dan charettes meminta squash commit dan kasus uji tambahan, dan penulis yang menindaklanjuti (Pranjul-00, annalauraw, benbacardi, HushmKun) adalah yang PR-nya sampai merged; untuk kasus ORM yang kompleks, member bahkan membuka refactor prasyarat sendiri untuk tiket yang sama (22041/22414 untuk 22040)."
     ],
     "caveats": "Karena has_issues=false, angka sampel adalah nomor PR GitHub yang merujuk tiket Trac (#<trac>) di judul, sehingga issue_number dan pr_number bernilai sama dan issue_url menunjuk URL PR. Assignment dan klaim di Trac tidak dapat diverifikasi dari GitHub, maka confidence medium: kutipan successful/failed adalah komentar kerja penulis di PR atau isi branch description PR (verbatim, terverifikasi sebagai substring), bukan komentar klaim 'saya ambil' di issue, karena tidak ditemukan komentar klaim semacam itu pada ke-20 sampel. Dua PR merged dikeluarkan dari hitungan eksternal karena core (16681 author_association MEMBER, dan 22421 author==merged_by jacobtylerwalls MEMBER). Association merger tidak dipakai untuk mengeluarkan PR eksternal yang di-merge maintainer, karena itu pola merge normal di repo ini."
+   },
+   "gsoc": {
+    "org": "Django Software Foundation",
+    "slug": "django-software-foundation-8o",
+    "years": [
+     2023,
+     2024,
+     2025,
+     2026
+    ],
+    "url": "https://summerofcode.withgoogle.com/programs/2026/organizations/django-software-foundation-8o"
    }
   },
   {
@@ -4653,6 +4664,14 @@
      "Beberapa PR disebut 'landed' di komentar tetapi di GitHub closed unmerged (mis. #43366 di #37323, #31038 di #30802, #41775 yang disebut di #38349) — kemungkinan ekspor internal Copybara; PR semacam itu tidak dimasukkan ke successful_claims karena merged=false/tidak terverifikasi via REST. Sebaliknya PR frreiss #26682 di #22926 memang merged tetapi kemudian dilaporkan reporter sebagai di-revert, sehingga dikecualikan dari successful_claims bersih.",
      "Author association CONTRIBUTOR/NONE di GitHub tidak membuktikan status newcomer secara definitif; klasifikasi dilakukan dengan membaca urutan komentar/timeline per issue, bukan regex, dan self-merge/member (yongtang #33310, copybara-service[bot] #92702) dikecualikan dari pola newcomer."
     ]
+   },
+   "gsoc": {
+    "org": "TensorFlow",
+    "slug": "tensorflow-d1",
+    "years": [
+     2023
+    ],
+    "url": "https://summerofcode.withgoogle.com/programs/2023/organizations/tensorflow-d1"
    }
   },
   {
@@ -8550,6 +8569,17 @@
      "Field author_association dari API untuk banyak user bernilai None, jadi pengecualian core/self-merge tidak didasarkan pada field itu: yang dikeluarkan adalah resolver yang terbukti reporter/maintainer Prow dari komentar dan aksi label/close mereka (mis. pohly pada #135058, danwinship pada #132954, ixdy pada #49673) dan PR merged_by bot Prow/Tide, bukan self-merge.",
      "Komentar yang terambil sama dengan comments_count issue untuk ke-20 sampel, dan timeline diambil satu halaman per_page=100; untuk tracker panjang seperti #109717 event ASSIGNED awal masih terlihat tetapi daftar assignee akhir dari field issue dipakai sebagai penyeimbang. Review PR (approve/lgtm) tidak diambil, jadi penilaian merge hanya dari state, merged_at, merged_by, dan komentar issue."
     ]
+   },
+   "gsoc": {
+    "org": "CNCF",
+    "slug": "cncf",
+    "years": [
+     2023,
+     2024,
+     2025,
+     2026
+    ],
+    "url": "https://summerofcode.withgoogle.com/programs/2026/organizations/cncf"
    }
   },
   {
@@ -9293,6 +9323,15 @@
      "Tidak ada successful_claims luar yang memenuhi kriteria non-core/non-bot dalam sampel; daftar kosong ini disengaja, bukan bukti bahwa repo tidak pernah menerima PR luar di luar sampel.",
      "Quote talshalti dan RohithPariki diambil verbatim dari body PR #54457/#55617 yang di-fetch terpisah, sedangkan dua quote lain verbatim dari komentar issue; semua quote ≤160 karakter."
     ]
+   },
+   "gsoc": {
+    "org": "Electron",
+    "slug": "electron",
+    "years": [
+     2024,
+     2025
+    ],
+    "url": "https://summerofcode.withgoogle.com/programs/2025/organizations/electron"
    }
   },
   {
@@ -13578,6 +13617,15 @@
      "Status core tidak dari API collaborators (403, butuh push access); core disimpulkan dari aksi self-merge/close/label berulang (justinmk, zeertzjq). glepnir borderline (prolifik PR merged by justinmk, tetapi juga menutup #43180 sebagai duplikat); tanpa glepnir, barrettruth adalah satu-satunya sukses non-core yang tidak ambigu dari merger pihak ketiga.",
      "PR #43184, #43135, #42335, #43185/#43189, #43095 adalah self-merge/kerja core dan dikeluarkan dari successful_claims sesuai instruksi."
     ]
+   },
+   "gsoc": {
+    "org": "Neovim",
+    "slug": "neovim",
+    "years": [
+     2025,
+     2026
+    ],
+    "url": "https://summerofcode.withgoogle.com/programs/2026/organizations/neovim"
    }
   },
   {
@@ -18939,6 +18987,16 @@
      "Setelah PR dibuka, pantau sampai maintainer me-merge; penutupan issue hampir selalu dilakukan maintainer yang sama (asmorkalov pada kasus kini, opencv-pushbot pada kasus lama), kecuali issue yang dipindah/didiagnosis ulang oleh reporter seperti 23982."
     ],
     "caveats": "Sampel adalah 20 closed issue berlabel 'good first issue' terbaru menurut updated desc Search API (126 total; label beginner/beginner-friendly/easy/help-wanted dkk hasilnya 0, jadi tidak perlu fallback overall). Rentang waktu sangat lebar (2017-2026) karena pengurutan updated sehingga issue lama yang disentuh lagi masuk sampel; praktik assignment dapat berubah antar-era. successful_claims hanya memasukkan klaim eksplisit pra-PR dari non-core non-reporter yang PR-nya sendiri merged: PR merged tanpa komentar klaim (krikera, paartheee, akormous, kianelbo, NickJackolson, Liangda-w, JayPol559, raaldrid) dan reporter-fix/core-resolver (Erellu 28436, dan-masek 13219, dkurt 24965/23585) sengaja dikeluarkan tetapi dicatat di narrative. Dhanwanth1803 pada 22747 membuka PR24384 merged sehari setelah komentar yang lebih berupa pertanyaan cara membuat PR, sehingga tidak dimasukkan sebagai klaim jelas. PR27104 (27092) dan PR9871 (9788) disebut di komentar/diketahui dari penutupan sehingga diverifikasi terpisah karena tidak muncul sebagai cross-reference timeline."
+   },
+   "gsoc": {
+    "org": "OpenCV",
+    "slug": "opencv",
+    "years": [
+     2023,
+     2024,
+     2025
+    ],
+    "url": "https://summerofcode.withgoogle.com/programs/2025/organizations/opencv"
    }
   },
   {
@@ -26095,6 +26153,17 @@
      "Tanggal merge pada beberapa PR pemenang sangat jauh setelah penutupan issue yang mereka tutup (mis. PR tarunchaudharydev #44833 merged 2026-11-19 untuk issue #44822 yang sudah closed 2026-10-02 oleh slice kksingh000, PR upadhyay74aman #42158 merged November untuk issue yang sudah ditutup Juli) — 'merged' pada fetch akhir tidak selalu berarti 'PR penutup'; successful_claims di atas hanya mengambil PR yang memang menutup issue-nya pada detik close timeline, kecuali tarunchaudharydev yang slice-nya adalah separuh resmi dari issue multi-bug #44822 dan merged kemudian sebagai kelanjutan yang disetujui hainenber.",
      "Tiga penutup issue di sampel adalah PR core self-merge (#33304 rusackas, #35089 rusackas, dan lokal #44822 sebagian oleh hainenber) dan satu penutupan tanpa PR sama sekali (#40403 sudah fixed di master): bila sampel dibaca mentah, rasio sukses komunitas akan terlihat lebih rendah daripada jalur PR eksternal yang sebenarnya, karena issue-issue yang PR komunitasnya merged cepat cenderung tidak sempat menumpuk klaim dan karena itu kurang terlihat di klaster updated-desc yang lama."
     ]
+   },
+   "gsoc": {
+    "org": "Apache Software Foundation",
+    "slug": "apache-software-foundation",
+    "years": [
+     2023,
+     2024,
+     2025,
+     2026
+    ],
+    "url": "https://summerofcode.withgoogle.com/programs/2026/organizations/apache-software-foundation"
    }
   },
   {
@@ -29444,6 +29513,14 @@
      "#20910 adalah umbrella meta-issue OpenVINO dengan banyak sub-PR; tidak ada satu PR penutup, jadi tidak dimasukkan ke successful_claims meski ada PR merged yang menunjuknya (#21739).",
      "Bot yang tercatat: github-actions[bot] (auto-assign triase, komentar sambutan di #22701/#22720, dan menurut reporter #23718 stale-bot menutup PR #23719) — tidak ada bot yang mengklaim atau mengerjakan issue sebagai author sukses."
     ]
+   },
+   "gsoc": {
+    "org": "JAX and Keras",
+    "slug": "jax-and-keras",
+    "years": [
+     2025
+    ],
+    "url": "https://summerofcode.withgoogle.com/programs/2025/organizations/jax-and-keras"
    }
   },
   {
@@ -33731,6 +33808,15 @@
      "Cross-reference PR #10085 (cagnusmarlsen, merged) muncul di #9996 setelah issue closed dan body-nya menutup issue lain (#10077), sehingga tidak dihitung sebagai resolver #9996.",
      "Klaim yang gagal dihitung dari komentar klaim di issue yang terverifikasi verbatim; belasan PR pesaing tanpa komentar klaim pada #14763 (mis. 14766, 14769, 14773, 14784, 14921, 14965) closed tanpa merge tetapi tidak dimasukkan ke failed_claims karena tidak ada quote klaimnya."
     ]
+   },
+   "gsoc": {
+    "org": "Joplin",
+    "slug": "joplin",
+    "years": [
+     2024,
+     2026
+    ],
+    "url": "https://summerofcode.withgoogle.com/programs/2026/organizations/joplin"
    }
   },
   {
@@ -37530,6 +37616,17 @@
      "Cross-reference lintas-repo dikeluarkan dari klaim: Distributed.jl #161 dan Pkg.jl #4908 pada #60479, docs.julialang.org #67 pada #50872, Ratios.jl/FastRationals.jl pada #11522; hanya PR JuliaLang/julia/pull/* yang dihitung. PR #52157 (BioTurboNick, relevan #47706) dan #57268 (mlechu, relevan duplikat #34072) diambil langsung karena hanya disebut di komentar penutup, bukan timeline cross-reference.",
      "Sebagian “failed claim” adalah kegagalan PR yang digantikan PR lain dengan pendekatan sama (xiao115255→kukanggg89, wofiporia→nol0gin yang mengkredit Hriday13), bukan penolakan personal; dan PR parsial yang merged (#33824, #34035, #35492) tidak dicantumkan sebagai successful_claims terminal melainkan dicatat di narasi."
     ]
+   },
+   "gsoc": {
+    "org": "The Julia Language",
+    "slug": "the-julia-language",
+    "years": [
+     2023,
+     2024,
+     2025,
+     2026
+    ],
+    "url": "https://summerofcode.withgoogle.com/programs/2026/organizations/the-julia-language"
    }
   },
   {
@@ -44812,6 +44909,17 @@
      "Event assigned pada #15737 tercatat dengan assignee null di timeline dan assignees snapshot kosong, sehingga diperlakukan sebagai tidak ada assignee efektif; kesimpulan assign-rare tidak bergantung pada satu event ini karena 16 issue lain juga tanpa assigned event yang efektif.",
      "Bot pull[bot] hanya terlihat sebagai referenced commit setelah merge (#15737) dan tidak ditemukan bot yang claim, assign, atau membuka PR terminal pada sampel; cross-reference kimmking #16676 (project quality analysis Dec 2026) muncul setelah close pada beberapa issue dan tidak dihitung sebagai penyelesaian."
     ]
+   },
+   "gsoc": {
+    "org": "Apache Software Foundation",
+    "slug": "apache-software-foundation",
+    "years": [
+     2023,
+     2024,
+     2025,
+     2026
+    ],
+    "url": "https://summerofcode.withgoogle.com/programs/2026/organizations/apache-software-foundation"
    }
   },
   {
@@ -54870,6 +54978,14 @@
      "Untuk issue umbrella #10144 dan #5850 serta seri #5010, successful_claims hanya mencantumkan PR representatif/penutup (masing-masing ada belasan/satu seri PR merged lain yang dirinci di narrative), bukan seluruh PR merged yang me-Refs issue tersebut.",
      "Bot tercatat: copybara-service[bot] melakukan merge dan penutupan mekanis pada hampir semua PR merged; tidak ditemukan bot auto-assign — berbeda dengan pola repo lain, tidak ada bukti github-actions meng-assign siapa pun di sampel ini."
     ]
+   },
+   "gsoc": {
+    "org": "JAX and Keras",
+    "slug": "jax-and-keras",
+    "years": [
+     2025
+    ],
+    "url": "https://summerofcode.withgoogle.com/programs/2025/organizations/jax-and-keras"
    }
   },
   {
@@ -65566,6 +65682,17 @@
      "Dua anomali verifikasi: body PR #24065 menyebut #24058 sebagai PR pemulih perilaku ssh-host, tetapi #24058 mengembalikan 404 via REST saat diambil sehingga tidak dikutip sebagai PR sukses; dan cross-reference lintas-repo (kubernetes/test-infra #38038, kubernetes/website #28141/#31186, kubernetes/org #6862) disaring berdasarkan URL repo penuh agar nomor PR minikube tidak tertukar — hanya #38038 yang diverifikasi merged dengan 'Fixes kubernetes/minikube#23848' dan dimasukkan.",
      "Klaim sukses hanya mencantumkan claimant dengan komentar klaim verbatim di issue; pemenang tanpa komentar klaim (sshnox #24161, florianaltendorfer #23905/#23919, locker95 untuk #11409, a4abdul7 untuk #7879 yang komentarnya berupa path '/assign' yang salah tempel) sengaja tidak dipaksa masuk daftar agar kutipan tetap berupa klaim, dan dibahas di narrative."
     ]
+   },
+   "gsoc": {
+    "org": "CNCF",
+    "slug": "cncf",
+    "years": [
+     2023,
+     2024,
+     2025,
+     2026
+    ],
+    "url": "https://summerofcode.withgoogle.com/programs/2026/organizations/cncf"
    }
   },
   {
@@ -76251,6 +76378,17 @@
      "Rawat PR dengan satu commit squash yang bersih, test yang relevan dengan area (frontend buddy_data/left-sidebar screenshot sebelum-sesudah dituntut pada #38264 — ravisharma-09 melepas klaim karena tidak bisa mereproduksi sehingga tidak bisa membuat screenshot valid — dan backend query-count pada #33276), lalu sebutkan status review secara eksplisit (sakshammittal77: '#40442 is in maintainer review, assigned to Evy.') alih-alih ping kosong."
     ],
     "caveats": "Sampel adalah 20 closed terbaru menurut updated_at yang didominasi label 'help wanted', bukan 'good first issue' murni; label beginner lain menghasilkan 0 pada fetch ini dan sebagian query kena 403 rate-limit sebelum retry, jadi temuan tidak boleh digeneralisasi sebagai perilaku seluruh label beginner. Timeline issue panjang melebihi 100 event sehingga halaman 2-3 dibaca terpisah untuk #39432/#24877/#22121/#33276/#29272/#38264; detail PR hanya untuk PR yang muncul sebagai cross-reference timeline (PR forward-repo yang disebut di komentar seperti milik arnavarya001 di #40026 tidak diverifikasi). successful_claims sengaja hanya berisi kontributor eksternal dengan komentar klaim/handoff yang jelas mengarah ke PR yang merge dan tidak direvert; resolver tanpa komentar klaim (oceankumar #40320, sahil839 #40130, Yogesh-Shivaji365 #39835, Aadyot1 #38601), PR merge-lalu-revert (VinayChauhan-06 #38118), serta PR lama pratik-pc (#35281, #40378) dikeluarkan dari daftar itu dan hanya dibahas di narrative. Beberapa issue lama menerima komentar claim baru dari bot setelah closed (mis. #33571/#32115 pada 2026-11-11) yang diabaikan sebagai noise pasca-closure. Tidak ada pemeriksaan isi diff PR; status merge diverifikasi dari field merged/merged_at endpoint PR."
+   },
+   "gsoc": {
+    "org": "Zulip",
+    "slug": "zulip",
+    "years": [
+     2023,
+     2024,
+     2025,
+     2026
+    ],
+    "url": "https://summerofcode.withgoogle.com/programs/2026/organizations/zulip"
    }
   },
   {
@@ -79629,6 +79767,17 @@
      "Bila PR orang lain sudah merged duluan, pivot ke review/testing PR tersebut seperti tawaran Abhishekmishra2808 dan jawaban funky-eyes pada #7967, alih-alih membuka PR duplikat; duplikasi beruntun tobehardest pada #5474 (lima PR) berakhir empat closed unmerged."
     ],
     "caveats": "Sampel adalah 20 update terbaru dari 106 closed 'good first issue'; halaman pertama Search API hanya mengembalikan 100 item sehingga union=100 bukan 106 penuh, dan urutan updated desc mengangkat issue 2023 yang ditutup ulang lewat PR 2026 (#6041, #5474). Klasifikasi core/resolver memakai peran teramati dalam sampel (assigner/merger/closer dominan: funky-eyes, maple525866, slievrly, WangzJi, xingfudeshi, lightClouds917); lokidundun tidak pernah menjadi assigner/merger/closer dalam sampel sehingga diperlakukan non-core, meski ia sering menjadi resolver pengganti. Beberapa penutup adalah direct PR tanpa komentar klaim (Sumit6307 #7967, lokidundun #5454, sddtc #6503, NiMv1 #6502, coyaSONG #8172 yang gagal) sehingga tidak dapat masuk successful/failed_claims yang mensyaratkan quote klaim verbatim. Body PR tidak dibaca mendalam selain metadata merge/close; status open pada #6524 adalah snapshot saat fetch."
+   },
+   "gsoc": {
+    "org": "Apache Software Foundation",
+    "slug": "apache-software-foundation",
+    "years": [
+     2023,
+     2024,
+     2025,
+     2026
+    ],
+    "url": "https://summerofcode.withgoogle.com/programs/2026/organizations/apache-software-foundation"
    }
   },
   {
@@ -82603,6 +82752,17 @@
      "Cross-reference dapat berasal dari repo pemilik lain (hanahmily/graphloom pada #14217) dan PR satelit yang masih open (#13989→#1526/#1528) tetap tercatat setelah issue ditutup; merged_by/author dibaca dari payload PR repo asalnya, bukan diasumsikan apache/skywalking.",
      "Kutipan dibatasi <=160 karakter dan hanya dari komentar yang memang menyatakan niat mengerjakan/melanjutkan; kontributor tanpa komentar klaim (Asthenia0412, atharrva01, toffentoffen) dibahas di narrative tetapi tidak dimasukkan ke successful_claims agar tidak mengarang kutipan."
     ]
+   },
+   "gsoc": {
+    "org": "Apache Software Foundation",
+    "slug": "apache-software-foundation",
+    "years": [
+     2023,
+     2024,
+     2025,
+     2026
+    ],
+    "url": "https://summerofcode.withgoogle.com/programs/2026/organizations/apache-software-foundation"
    }
   },
   {
@@ -88442,6 +88602,17 @@
      "Cross-reference lintas-repo dikeluarkan dari bukti PR (mis. jaeger-demo#273 di #10243, jaeger-demo#13 disebut di #10171); PR ysh-bot #10289 di #10264 adalah promosi feature-gate oleh bot, bukan klaim manusia.",
      "Sample bersifat sangat baru (updated 2026-11-25 sampai 2026-12-13) dan digerakkan gelombang penutupan Desember oleh jkowall/yurishkuro; pola assignment manual yang terlihat di sini belum tentu berlaku untuk kohort 'good first issue' yang lebih tua."
     ]
+   },
+   "gsoc": {
+    "org": "CNCF",
+    "slug": "cncf",
+    "years": [
+     2023,
+     2024,
+     2025,
+     2026
+    ],
+    "url": "https://summerofcode.withgoogle.com/programs/2026/organizations/cncf"
    }
   },
   {
@@ -92275,6 +92446,14 @@
      "Status core (JoanFM, joeyouss, alexcg1, CatStark, jacobowitz) disimpulkan dari pola perilaku assign/close dan author_association CONTRIBUTOR/MEMBER yang tersedia, bukan dari daftar kolaborator yang terverifikasi.",
      "Repo ini berganti nama (komentar lama menaut ke jina-ai/jina); URL issue/PR dilaporkan di bawah jina-ai/serve sesuai nama repo yang diminta."
     ]
+   },
+   "gsoc": {
+    "org": "Jina AI",
+    "slug": "jina-ai-sb",
+    "years": [
+     2023
+    ],
+    "url": "https://summerofcode.withgoogle.com/programs/2023/organizations/jina-ai-sb"
    }
   },
   {
@@ -94830,6 +95009,17 @@
      "Exclude core self-merges (terrymanu author==merged_by di #39512/#39552/#39568/#39583/#39584/#39585/#39588/#39589/#39591/#39622) dari klaim sukses; PR eksternal tanpa komentar klaim (ccxxxyy, ilyasahsan123 #39056) dicatat sebagai silent PR winner di narasi, bukan successful_claims.",
      "Satu cross-reference asing di #31505 (issue #31503) bukan PR dan dikeluarkan dari bukti PR; tidak ada PR reporter-fix (author issue == author PR) dalam sampel."
     ]
+   },
+   "gsoc": {
+    "org": "Apache Software Foundation",
+    "slug": "apache-software-foundation",
+    "years": [
+     2023,
+     2024,
+     2025,
+     2026
+    ],
+    "url": "https://summerofcode.withgoogle.com/programs/2026/organizations/apache-software-foundation"
    }
   },
   {
@@ -95426,6 +95616,17 @@
      "Landing via cherry-pick diverifikasi lewat commit_id pada event CLOSED untuk 7 issue; untuk #12299 ('Fixed in #12347' oleh zerolab, semua PR merged=False, tanpa closing commit) mekanisme landingnya tidak dapat diverifikasi dari REST timeline sehingga tidak diklaim sebagai keberhasilan siapa pun.",
      "Tidak ditemukan bot assignment/closure dalam sampel: tidak ada event assigned pada 20 issue; kesimpulan 'tidak ada assign untuk non-core' adalah generalisasi dari 20 thread yang semuanya dibaca penuh, bukan dari seluruh 258 issue berlabel."
     ]
+   },
+   "gsoc": {
+    "org": "Wagtail",
+    "slug": "wagtail",
+    "years": [
+     2023,
+     2024,
+     2025,
+     2026
+    ],
+    "url": "https://summerofcode.withgoogle.com/programs/2026/organizations/wagtail"
    }
   },
   {
@@ -101140,6 +101341,14 @@
      "Contoh reporter-fix tanpa klaim (#538 justadudewhohacks, issue author=PR author di tfjs-core#1186) dan silent PR winners tanpa komentar klaim (#1070, #1222) sengaja tidak dihitung sebagai successful_claims; mereka hanya konteks di narrative/how_take.",
      "Bot berperan sebagai penutup, bukan penyelesai: github-actions[bot] menutup #1165/#1238 sebagai stale; 'closed' pada issue-issue itu bukan bukti fix merged."
     ]
+   },
+   "gsoc": {
+    "org": "TensorFlow",
+    "slug": "tensorflow-d1",
+    "years": [
+     2023
+    ],
+    "url": "https://summerofcode.withgoogle.com/programs/2023/organizations/tensorflow-d1"
    }
   },
   {
@@ -134780,6 +134989,16 @@
      "Pemenang senyap dicatat di narasi, bukan successful_claims: estebank (#167458 untuk #166293) dan zakrad untuk #126009 tidak punya komentar klaim di issue, sehingga tidak diklaim sebagai claim berhasil.",
      "Tidak ada reporter-fix eksternal yang bersih dalam sampel: reporter yang juga fixer (maxdexh pada #167511/#167544) adalah MEMBER sehingga dikeluarkan sebagai core resolver."
     ]
+   },
+   "gsoc": {
+    "org": "The Rust Foundation",
+    "slug": "the-rust-foundation",
+    "years": [
+     2024,
+     2025,
+     2026
+    ],
+    "url": "https://summerofcode.withgoogle.com/programs/2026/organizations/the-rust-foundation"
    }
   },
   {
@@ -139481,6 +139700,14 @@
      "Beberapa PR cross-reference awal melampaui batas pengambilan 12 PR per issue (#27790, #25693) sehingga PR resolver #29994 dan #29769 diambil kembali secara manual dan terverifikasi merged_by=DavidAPierce; referensi silang lintas-repo dari mention komentar tidak dihitung sebagai bukti.",
      "Tidak ada klaim sukses yang dihitung dari pemenang senyap: untuk #29338/#29600/#19985/#21729/#18884/#25693/#25590/#25689/#25369/#24333/#21836/#27790 resolver eksternal tidak meninggalkan komentar klaim di issue, sehingga dicatat di narasi saja sesuai aturan bukti."
     ]
+   },
+   "gsoc": {
+    "org": "Gemini CLI",
+    "slug": "gemini-cli",
+    "years": [
+     2026
+    ],
+    "url": "https://summerofcode.withgoogle.com/programs/2026/organizations/gemini-cli"
    }
   },
   {
@@ -170998,6 +171225,17 @@
      "Timeline REST tidak selalu memuat cross-reference untuk PR yang menutup issue: PR14773 (arnolddumas) untuk #68241 ditemukan dari body issue/penyebutan, bukan event CROSS_REFERENCED; sebaliknya timeline #80642/#72542 memuat PR lintas-repo (typeshed, siliconcompiler) yang dikeluarkan sebagai bukti.",
      "Dua successful_claims terakhir (miikka, SofieTorch) adalah pengumuman PR sendiri di issue, bukan klaim pra-PR; klaim eksplisit pra-pengerjaan yang terverifikasi penuh hanya AbduazizZiyodov (#132467, disertai assignment) dan kostyafarber (#107689), ditambah takeover tertulis lul-cas di badan PR162167."
     ]
+   },
+   "gsoc": {
+    "org": "Python Software Foundation",
+    "slug": "python-software-foundation",
+    "years": [
+     2023,
+     2024,
+     2025,
+     2026
+    ],
+    "url": "https://summerofcode.withgoogle.com/programs/2026/organizations/python-software-foundation"
    }
   },
   {
@@ -171746,6 +171984,14 @@
      "Status core disimpulkan secara perilaku dari pola assign/close oleh maintainer dan bot (tensorflowbutler, google-ml-butler), bukan dari daftar collaborator yang diverifikasi; tidak ada PR merged dalam sampel untuk menilai core self-merge.",
      "Timeline dan komentar dibaca lengkap per issue dari REST API (paginated); tidak ada truncasi yang diketahui, tetapi body issue panjang dipotong dalam cache kerja — tindak lanjut klaim tetap diverifikasi dari komentar utuh yang tersimpan."
     ]
+   },
+   "gsoc": {
+    "org": "TensorFlow",
+    "slug": "tensorflow-d1",
+    "years": [
+     2023
+    ],
+    "url": "https://summerofcode.withgoogle.com/programs/2023/organizations/tensorflow-d1"
    }
   },
   {

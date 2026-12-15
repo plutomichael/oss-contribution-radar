@@ -26,6 +26,9 @@ const fmtDate = (v) => {
   return Number.isNaN(d.getTime()) ? String(v) : d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
 };
 const difficultyText = (d) => ({ 1: '1 · Gentle ramp', 2: '2 · Moderate', 3: '3 · Steep' }[d] || (isNum(d) ? String(d) : INSUFFICIENT));
+const gsocYears = (p) => (p?.gsoc && Array.isArray(p.gsoc.years) ? p.gsoc.years.filter((y) => Number.isFinite(y)) : []);
+const gsocTagText = (p) => { const y = gsocYears(p); return y.length ? `GSoC ’${String(y[y.length - 1]).slice(2)}` : 'GSoC'; };
+const gsocTitle = (p) => (p?.gsoc ? `${p.gsoc.org || 'Google Summer of Code'} — accepted org in ${gsocYears(p).join(', ') || 'GSoC'}` : 'Google Summer of Code');
 const projectLanguages = (p) => {
   const set = new Set();
   if (p.primary_language) set.add(p.primary_language);
@@ -52,6 +55,7 @@ function initialFilters() {
     resp: ['24h', '1wk'].includes(p.get('resp')) ? p.get('resp') : '',
     merge: ['1wk', '1mo'].includes(p.get('merge')) ? p.get('merge') : '',
     gfi: p.get('gfi') === '1',
+    gsoc: p.get('gsoc') === '1',
     guide: p.get('guide') === '1',
     notArchived: p.get('notArchived') === '1',
   };
@@ -62,6 +66,7 @@ function searchScore(p, q) {
     name: (p.name || '').toLowerCase(), full: (p.full_name || '').toLowerCase(),
     owner: (p.owner || '').toLowerCase(), desc: (p.description || '').toLowerCase(),
     topics: (p.topics || []).join(' ').toLowerCase(), lang: projectLanguages(p).join(' ').toLowerCase(),
+    gsoc: p.gsoc ? 'gsoc google summer of code' : '',
   };
   let s = 0;
   q.toLowerCase().split(/\s+/).filter(Boolean).forEach((t) => {
@@ -69,6 +74,7 @@ function searchScore(p, q) {
     if (hay.full.includes(t)) s += 6;
     if (hay.owner.includes(t)) s += 4;
     if (hay.lang.includes(t)) s += 4;
+    if (hay.gsoc && hay.gsoc.includes(t)) s += 3;
     if (hay.topics.includes(t)) s += 3;
     if (hay.desc.includes(t)) s += 2;
   });
@@ -90,6 +96,7 @@ function ProjectCard({ p }) {
       <div className="tags">
         <span className="tag">★ {fmtInt(p.stars)}</span>
         <span className="tag difficulty">Difficulty {difficultyText(p.difficulty)}</span>
+        {p.gsoc ? <a className="tag gsoc" href={p.gsoc.url || undefined} target="_blank" rel="noopener noreferrer" title={gsocTitle(p)}>{gsocTagText(p)}</a> : null}
         {p.archived ? <span className="tag warn">Archived</span> : null}
         {isNum(p.good_first_issue_count) && p.good_first_issue_count > 0
           ? <span className="tag good">{fmtInt(p.good_first_issue_count)} good-first-issues</span> : null}
@@ -222,6 +229,7 @@ function Detail({ p, envelope }) {
           {p.homepage_url ? <a className="btn" href={p.homepage_url} target="_blank" rel="noopener noreferrer">Homepage ›</a> : null}{' '}
           {p.archived ? <span className="badge archived">Archived</span> : null}{' '}
           <span className="badge">Difficulty {difficultyText(p.difficulty)}</span>{' '}
+          {p.gsoc ? <a className="badge gsoc" href={p.gsoc.url || undefined} target="_blank" rel="noopener noreferrer" title={gsocTitle(p)}>{gsocTagText(p)}</a> : null}{' '}
           {p.data_quality ? <span className="badge">Data quality: {p.data_quality}</span> : null}
         </p>
         {p.difficulty_reason ? <p className="muted">{p.difficulty_reason}</p> : null}
@@ -238,6 +246,7 @@ function Detail({ p, envelope }) {
         <div><dt>License</dt><dd>{p.license || <Insufficient />}</dd></div>
         <div><dt>Last push</dt><dd>{fmtDate(p.last_push_at)}</dd></div>
         <div><dt>CLA / DCO</dt><dd><ClaBadge value={p.requires_cla} /></dd></div>
+        {p.gsoc ? <div><dt>GSoC</dt><dd><a href={p.gsoc.url || undefined} target="_blank" rel="noopener noreferrer" title={gsocTitle(p)}>Yes — {p.gsoc.org || 'Google Summer of Code'} ({gsocYears(p).join(', ')})</a></dd></div> : null}
       </dl>
       {Array.isArray(p.topics) && p.topics.length ? <div className="tags">{p.topics.map((t) => <span className="tag" key={t}>#{t}</span>)}</div> : null}
       {Array.isArray(p.labels) && p.labels.length ? <div className="tags" style={{ marginTop: 8 }}>{p.labels.map((t) => <span className="tag" key={t}>{t}</span>)}</div> : null}
@@ -561,6 +570,7 @@ export default function App() {
     if (f.resp) p.set('resp', f.resp);
     if (f.merge) p.set('merge', f.merge);
     if (f.gfi) p.set('gfi', '1');
+    if (f.gsoc) p.set('gsoc', '1');
     if (f.guide) p.set('guide', '1');
     if (f.notArchived) p.set('notArchived', '1');
     const qs = p.toString();
@@ -585,6 +595,7 @@ export default function App() {
       if (f.diff && p.difficulty !== Number(f.diff)) return false;
       if (!isNum(p.stars) || p.stars < minStars) return false;
       if (f.gfi && !(isNum(p.good_first_issue_count) && p.good_first_issue_count > 0)) return false;
+      if (f.gsoc && !p.gsoc) return false;
       if (f.guide && !(p.contributing && p.contributing.guide_url)) return false;
       if (f.notArchived && p.archived) return false;
       // Responsiveness: null medians excluded only while a bucket is active
@@ -607,7 +618,7 @@ export default function App() {
     return arr;
   }, [projects, f]);
 
-  const clearFilters = () => setF({ q: '', langs: new Set(), diff: '', minStars: 10000, sort: 'best', resp: '', merge: '', gfi: false, guide: false, notArchived: false });
+  const clearFilters = () => setF({ q: '', langs: new Set(), diff: '', minStars: 10000, sort: 'best', resp: '', merge: '', gfi: false, gsoc: false, guide: false, notArchived: false });
   const toggleLang = (l) => setF((prev) => {
     const langs = new Set(prev.langs);
     if (langs.has(l)) langs.delete(l); else langs.add(l);
@@ -708,6 +719,7 @@ export default function App() {
                   <legend>Must have</legend>
                   <div className="checks">
                     <label className="check"><input type="checkbox" checked={f.gfi} onChange={(e) => set({ gfi: e.target.checked })} /><span>Has good-first-issues<span className="hint">good_first_issue_count &gt; 0</span></span></label>
+                    <label className="check"><input type="checkbox" checked={f.gsoc} onChange={(e) => set({ gsoc: e.target.checked })} /><span>GSoC participant<span className="hint">org accepted into Google Summer of Code (2023–2026)</span></span></label>
                     <label className="check"><input type="checkbox" checked={f.guide} onChange={(e) => set({ guide: e.target.checked })} /><span>Has a contributing guide<span className="hint">guide_url present</span></span></label>
                     <label className="check"><input type="checkbox" checked={f.notArchived} onChange={(e) => set({ notArchived: e.target.checked })} /><span>Exclude archived<span className="hint">archived = false</span></span></label>
                   </div>

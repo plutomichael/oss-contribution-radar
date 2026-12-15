@@ -123,6 +123,8 @@ article.card:hover { transform: translateY(-2px) scale(1.01); }
 .tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .tag { background: var(--apple-filter-bg); border-radius: 980px; padding: 3px 11px; font-size: 12px; color: var(--apple-text-secondary); }
 .tag.good { color: var(--apple-link); background: rgba(0,113,227,0.1); }
+.tag.gsoc { color: #fff; background: var(--apple-blue); font-weight: 600; text-decoration: none; }
+a.tag.gsoc:hover { background: var(--apple-focus); }
 .tag.warn { color: var(--apple-primary); background: var(--apple-track); }
 .difficulty { font-weight: 600; }
 .card footer { margin-top: auto; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; padding-top: 16px; }
@@ -191,6 +193,8 @@ ol.steps li { line-height: 1.47; margin: 0.5em 0; }
 .badge { display: inline-block; border-radius: 980px; padding: 3px 12px; font-size: 12px; background: var(--apple-track); color: var(--apple-primary); }
 .badge.archived { background: var(--apple-primary); color: #f5f5f7; }
 .badge.ok { background: rgba(0,113,227,0.1); color: var(--apple-link); }
+.badge.gsoc { background: var(--apple-blue); color: #fff; font-weight: 600; text-decoration: none; }
+a.badge.gsoc:hover { background: var(--apple-focus); }
 .badge.unknown { background: var(--apple-track); color: var(--apple-text-secondary); }
 .hidden { display: none !important; }
 footer.site { color: var(--apple-text-tertiary); padding-top: 18px; margin-top: 40px; font-size: 14px; }
